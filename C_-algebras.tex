@@ -15422,7 +15422,7 @@ Elliott--Evans construction.
 
 \chapter{The Elliott--Evans AT Decomposition}
 
-The preceding chapter identified the only plausible elementary building
+The preceding chapter identified natural elementary building
 blocks for an approximation which retains both the matrix sizes dictated by
 continued fractions and the nontrivial \(K_1\)-theory of the rotation
 algebra.  Elliott and Evans proved that these blocks do in fact assemble
@@ -15459,13 +15459,21 @@ recognizes a circle algebra from a rational commutation relation.
   single cycle because \((p,m)=1\). After relabelling them, we may suppose
   that \(Xe_jX^*=e_{j+1}\), with indices read modulo \(m\). The elements
   \[
-    e_{j+1,j}=e_{j+1}Xe_j
+    e_{j+1,j}=e_{j+1}Xe_j,\qquad 0\leq j\leq m-2,
   \]
-  and their products and adjoints form a full system of matrix units. The
+  together with the diagonal projections, their products and adjoints,
+  form a full system of matrix units. Every diagonal projection is nonzero,
+  since their sum is one and \(X\) permutes them transitively.
+  The closing link \(e_0Xe_{m-1}\) is not an extra matrix unit.
+  More explicitly, \(v_j=X^je_0\) gives matrix units \(v_iv_j^*\).
+  The
   remaining corner variable is the unitary \(e_0X^me_0\). Indeed, \(X^m\)
   commutes with every \(e_j\), and its restrictions to the corners
   \(e_jC^*(X,W)e_j\) are unitarily equivalent. Their common spectrum is
-  therefore \(\operatorname{sp}(X^m)=\mathbb T\). Hence
+  therefore \(\operatorname{sp}(X^m)=\mathbb T\).
+  Every word reduces to a linear combination of \(X^aW^b\);
+  compression by \(e_0\) kills the terms with \(m\nmid a\), and
+  \(W\) acts as a scalar on \(e_0\). Hence
   \[
     e_0C^*(X,W)e_0=C^*(e_0X^me_0)\cong C(\mathbb T),
   \]
@@ -15508,230 +15516,1049 @@ denoted by \({}_B\langle\cdot,\cdot\rangle\) and
       =\langle f,f\rangle_A\langle f,f\rangle_A
       =\langle f,{}_B\langle f,f\rangle f\rangle_A=e,
   \]
-  and \(e=e^*\). The same identity shows directly that \(\Phi_f\) is
-  multiplicative and preserves adjoints. Substituting the two displayed
-  formulas into one another and using
-  \({}_B\langle f,f\rangle=1_B\) proves that they are inverse maps.
+  and \(e=e^*\). Also \(fe=f\), and
+  \(f\Phi_f(b)={}_B\langle f,f\rangle bf=bf\).
+  Consequently
+  \[
+    \Phi_f(b)\Phi_f(c)=\langle f,bf\Phi_f(c)\rangle_A
+       =\langle f,bcf\rangle_A.
+  \]
+  Adjointability of the left action gives
+  \(\Phi_f(b)^*=\langle bf,f\rangle_A=\Phi_f(b^*)\).
+  The range lies in \(eAe\). For \(a\in eAe\), compatibility gives
+  \[
+    \Phi_f({}_B\langle fa,f\rangle)=\langle f,fa\rangle_A=a,
+    \qquad
+    {}_B\langle f\Phi_f(b),f\rangle
+       ={}_B\langle bf,f\rangle=b.
+  \]
+  These are the required inverse identities.
 \end{proof}
 
 \section{The Elliott--Lin cut-down}
 
-We now prove the approximation statement which supplies the substantive
-part of the Elliott--Evans theorem. The proof is the two-dimensional
-specialization of the cut-down calculation in
-\cite[pp.~122--130]{ElliottLin1996}; its Morita equivalence is Rieffel's
-Schwartz-space construction \cite{Rieffel1988}.
+We use the two-dimensional specialization of
+\cite[pp.~122--130]{ElliottLin1996}. The analytic input is the
+Heisenberg imprimitivity theorem of
+\cite[Theorem~2.15]{Rieffel1988}. We prove its lattice case below,
+including the Fourier identities, positivity, and completion needed here.
+The Hilbert-module definitions and the Cauchy--Schwarz inequality are
+those developed in Chapter~14. No general imprimitivity theorem is
+assumed in the proof of the cut-down.
 
-Let
+Choose consecutive convergents
 \[
-  \frac pq<\theta<\frac{p'}{q'}
+ p/q<\theta<p'/q',\qquad q<q',
+ \qquad \alpha=q\theta-p,\quad \alpha'=p'-q'\theta,
+ \qquad h=q\alpha'/q'.
 \]
-be consecutive convergents, with \(q<q'\), and put
-\[
-  \alpha=q\theta-p,
-  \qquad
-  \alpha'=p'-q'\theta.
-\]
-Proposition~\ref{prop:ConvergentErrorPartition} gives
+We use the infinitely many pairs whose lower convergent precedes their
+upper convergent. Omitting finitely many pairs, we may assume \(q\geq2\).
+The determinant identity gives
 \begin{equation}\label{eq:ElliottLinPartition}
-  q'\alpha+q\alpha'=1.
+ q'\alpha+q\alpha'=1,\qquad \alpha+h=1/q'.
 \end{equation}
-Moreover, \(q\alpha'<1/2\), while \(q,q'\to\infty\) and
-\(\alpha,\alpha'\to0\) along the continued fraction expansion.
+If \(q=q_n\), then \(q_{n+2}\geq q'+q>2q\) and
+\(\alpha'<1/q_{n+2}\). Thus \(q\alpha'<1/2\), so \(h<\alpha\).
+In particular \(1/q'<2\alpha\), and \(q,q'\to\infty\).
 
-\begin{proposition}[Elliott--Lin cut-down]
-  \label{prop:ElliottLinCutDown}
-  For each pair of consecutive convergents as above there are complementary
-  projections \(e_0,e_1\in A_\theta\) and unital subalgebras
-  \[
-    D_0\subseteq e_0A_\theta e_0,
-    \qquad
-    D_1\subseteq e_1A_\theta e_1
-  \]
-  such that
-  \[
-    D_0\cong M_{q'}(C(\mathbb T)),
-    \qquad
-    D_1\cong M_q(C(\mathbb T)).
-  \]
-  As \(q\to\infty\),
-  \[
-    \lVert[e_0,U]\rVert+\lVert[e_0,V]\rVert\longrightarrow0,
-  \]
-  and the two compressed generators satisfy
-  \begin{align}
-    \operatorname{dist}(e_0Ue_0,D_0)&\leq\frac{12}{\sqrt q},
-    &
-    \operatorname{dist}(e_0Ve_0,D_0)&\leq\frac{6\pi}{q},
-    \label{eq:ElliottLinFirstCorner}\\
-    \operatorname{dist}(e_1Ue_1,D_1)
-      &\leq4\left(\frac\pi q+\frac3{\sqrt q}\right),
-    &
-    \operatorname{dist}(e_1Ve_1,D_1)&\leq6\pi\alpha.
-    \label{eq:ElliottLinSecondCorner}
-  \end{align}
-\end{proposition}
+\subsection{The cutoff and the Fourier conventions}
 
-\begin{proof}
-  Choose a smooth function \(f_0\colon\mathbb R\to[0,1]\), supported in
-  \([0,1/q']\), which is one on
-  \([q\alpha'/q',\alpha]\) and satisfies
-  \[
-    f_0(t-\alpha)=1-f_0(t)
-    \qquad(\alpha\leq t\leq1/q').
-  \]
-  For \(0\leq X\leq1\), define periodic functions
-  \begin{align*}
-    F(X)&=\sum_{n\in\mathbb Z}
-      f_0\left(\frac X{q'}+\frac n{q'}\right),\\
-    G(X)&=
-    \begin{cases}
-      \displaystyle\sum_{n\in\mathbb Z}
-      \sqrt{
-        f_0\left(\frac X{q'}+\frac n{q'}\right)
-        \left(1-f_0\left(\frac X{q'}+\frac n{q'}\right)\right)},
-        &\alpha\leq X/q'\leq1/q',\\[6pt]
-      0,&0\leq X/q'\leq\alpha.
-    \end{cases}
-  \end{align*}
-  Functional calculus in \(C^*(V)\) now gives the Powers--Rieffel
-  projection
-  \begin{equation}\label{eq:ElliottLinProjection}
-    e_0=U^qG(V^{-q'})+F(V^{-q'})+G(V^{-q'})U^{-q},
-    \qquad e_1=1-e_0.
-  \end{equation}
-  Indeed, the symmetry imposed on \(f_0\) is precisely the pair of
-  identities which makes the off-diagonal coefficients in \(e_0^2-e_0\)
-  vanish and makes its central coefficient zero. The canonical trace is
-  \[
-    \tau(e_0)=q'\alpha,
-    \qquad
-    \tau(e_1)=q\alpha',
-  \]
-  in agreement with \eqref{eq:ElliottLinPartition}. Commuting \(U\) and
-  \(V\) through \eqref{eq:ElliottLinProjection} replaces the arguments of
-  \(f_0\) by the translates determined by
-  \(q\theta-p=\alpha\) and \(p'-q'\theta=\alpha'\). The square-root
-  estimate used in \cite[Lemma~2]{ElliottLin1996}, applied to these
-  translates, gives
-  \[
-    \lVert[e_0,U]\rVert+\lVert[e_0,V]\rVert\longrightarrow0.
-  \]
+Let \(\widetilde f\) be the trapezoidal function supported on
+\([0,\alpha+h]\), increasing linearly from zero to one on \([0,h]\),
+equal to one on \([h,\alpha]\), and decreasing linearly to zero on
+\([\alpha,\alpha+h]\).
+Choose a smooth increasing function \(r:[0,h]\to[0,1]\), flat at
+the endpoints, such that
+\[
+ r(h-x)=1-r(x),\qquad
+ \|\sqrt r-\sqrt{x/h}\|_\infty\leq\eta,\qquad
+ \|\sqrt{1-r}-\sqrt{1-x/h}\|_\infty\leq\eta,
+ \qquad \eta=\sqrt{\alpha'/q'}.
+\]
+Such a function can be obtained by uniformly approximating
+\(\arcsin\sqrt{x/h}\) by a smooth increasing function flat at the endpoints,
+with endpoint values \(0,\pi/2\), and imposing the symmetry
+\(s(h-x)=\pi/2-s(x)\); then put \(r=\sin^2s\).
+Define \(f_0\) by using \(r(x)\) on \([0,h]\), one on
+\([h,\alpha]\), \(1-r(x-\alpha)\) on \([\alpha,\alpha+h]\),
+and zero elsewhere. Both square roots on the transition intervals
+are smooth. This choice ensures
+\begin{equation}\label{eq:ELRootEstimate}
+ |\sqrt{f_0(x+t)}-\sqrt{f_0(x)}|
+ \leq 2\eta+\sqrt{|t|/h}.
+\end{equation}
+Indeed, the square of the piecewise linear model is not needed:
+\(\widetilde f\) itself is \(1/h\)-Lipschitz,
+\(|\sqrt a-\sqrt b|\leq\sqrt{|a-b|}\) for \(a,b\geq0\),
+and \(\|\sqrt{f_0}-\sqrt{\widetilde f}\|_\infty\leq\eta\).
+The symmetry also gives
+\[
+ \sum_{n\in\mathbb Z}f_0(x+n\alpha)=1,\qquad
+ \int_{\mathbb R}f_0(x)\,dx=\alpha.
+\]
+There are at most two nonzero terms in this periodization.
 
-  We record the corner calculation, including the estimates, because this
-  is the step which cannot be recovered from the continued-fraction
-  recurrence alone. Apply Rieffel's equivalence bimodule associated with a
-  lattice \(D\) and its annihilator \(D^\perp\) in
-  \(M\times\widehat M\), where
-  \[
-    M=\mathbb R\times\mathbb Z_q\times\mathbb Z_{q'}.
-  \]
-  Its dense submodule is the Schwartz space \(\mathcal S(M)\). For the
-  first corner take the vector supported on the zero elements of the two
-  finite cyclic factors and having real component \(\sqrt{f_0}\). After
-  normalization, its left inner product is one and its right inner product
-  is \(e_0\). Lemma~\ref{lemma:TwistedFourierCorner} therefore identifies
-  \(e_0A_\theta e_0\) with the twisted group algebra of \(D^\perp\).
+For a real variable \(X\) modulo one, put
+\[
+ F(X)=\sum_{n\in\mathbb Z}f_0((X+n)/q'),
+\]
+and let \(G(X)\), on \(0\leq X\leq1\), equal
+\(\sqrt{f_0(X/q')(1-f_0(X/q'))}\) on
+\(q'\alpha\leq X\leq1\), and zero otherwise.
+The endpoint values make these smooth periodic functions.
+We regard a periodic function \(H\) as a function on \(\mathbb T\)
+by \(H(e^{2\pi iX})=H(X)\). In particular,
+\(H(Z)=\sum_k\widehat H(k)Z^k\), where
+\(\widehat H(k)=\int_0^1H(X)e^{-2\pi ikX}\,dX\).
+Define
+\begin{equation}\label{eq:ElliottLinProjection}
+ e_0=U^qG(V^{-q'})+F(V^{-q'})+G(V^{-q'})U^{-q},
+ \qquad e_1=1-e_0.
+\end{equation}
+The calculation below proves directly that these are projections.
 
-  In the natural frame of that twisted group algebra there are unitaries
-  \(S_0,T_0\) such that
-  \[
-    \operatorname{sp}(S_0)=\mathbb T,
-    \qquad T_0^{q'}=1,
-    \qquad
-    S_0T_0=e^{-2\pi ip'/q'}T_0S_0.
-  \]
-  The inner products of the translated Schwartz vector vanish outside two
-  adjacent Fourier coefficients. Applying the elementary inequality for
-  their positive square roots and summing those two coefficients gives
-  \begin{align*}
-    \bigl\lVert\Phi_0^{-1}(e_0Ue_0)-S_0\bigr\rVert
-      &\leq\frac{12}{\sqrt q},\\
-    \bigl\lVert\Phi_0^{-1}(e_0Ve_0)-T_0\bigr\rVert
-      &\leq\frac{6\pi}{q}.
-  \end{align*}
-  Since \((p',q')=1\), Lemma~\ref{lemma:CircleAlgebraRecognition} shows that
-  \[
-    C^*(S_0,T_0)\cong M_{q'}(C(\mathbb T)).
-  \]
-  Its image under \(\Phi_0\) is the required algebra \(D_0\), and the last
-  two estimates are \eqref{eq:ElliottLinFirstCorner}.
+Here are the bimodule formulas used for that calculation. Set
+\[
+ M=\mathbb R\times\mathbb Z_q\times\mathbb Z_{q'},\qquad
+ G_M=M\times\widehat M.
+\]
+Write a point of \(G_M\) as \((s,a,b;t,c,d)\), with character
+\[
+ \chi_{t,c,d}(x,n,m)=
+ \exp 2\pi i(xt+nc/q+md/q').
+\]
+Lebesgue measure and counting measure are used on \(M\); the dual finite
+groups have normalized counting measure. For \(w=(s,\chi)\), set
+\(\pi_w\xi(y)=\chi(y)\xi(y+s)\).
+Then \(\pi_w\pi_z=\beta(w,z)\pi_{w+z}\), where
+\(\beta((s,\chi),(t,\psi))=\psi(s)\).
 
-  For the complementary corner one uses the Schwartz vector obtained from
-  \(\sqrt{1-f_0}\) on one half of its support and from a translated copy of
-  \(\sqrt{f_0}\) on the other. Its left inner product is one and its right
-  inner product is \(e_1\). The corresponding natural-frame unitaries
-  \(S_1,T_1\) satisfy the hypotheses of
-  Lemma~\ref{lemma:CircleAlgebraRecognition} with \(m=q\). Thus
-  \[
-    C^*(S_1,T_1)\cong M_q(C(\mathbb T)).
-  \]
-  The same two-coefficient computation gives
-  \begin{align*}
-    \bigl\lVert\Phi_1^{-1}(e_1Ue_1)-S_1\bigr\rVert
-      &\leq4\left(\frac\pi q+\frac3{\sqrt q}\right),\\
-    \bigl\lVert\Phi_1^{-1}(e_1Ve_1)-T_1\bigr\rVert
-      &\leq6\pi\alpha.
-  \end{align*}
-  Taking \(D_1=\Phi_1(C^*(S_1,T_1))\) proves
-  \eqref{eq:ElliottLinSecondCorner} and completes the construction.
-\end{proof}
+If \(D\) is a lattice of covolume \(c_D\), let
+\[
+ D^\perp=\{w:\beta(w,z)=\beta(z,w)\text{ for all }z\in D\}.
+\]
+Use canonical unitaries \(u_z\) in \(C^*(D,\overline\beta)\)
+and \(v_w\) in \(C^*(D^\perp,\beta)\), with
+\(u_zu_{z'}=\overline{\beta(z,z')}u_{z+z'}\) and
+\(v_wv_{w'}=\beta(w,w')v_{w+w'}\). In the counting-measure
+normalization their inner products on \(\mathcal S(M)\) are
+\begin{align}
+ {}_B\langle\xi,\zeta\rangle
+ &=\sum_{w=(s,\chi)\in D^\perp}
+   \left(\int_M\xi(y)\overline{\zeta(y+s)}\overline{\chi(y)}\,dy\right)v_w,
+ \label{eq:ELLeftInner}\\
+ \langle\xi,\zeta\rangle_A
+ &=c_D\sum_{z=(s,\chi)\in D}
+   \left(\int_M\overline{\xi(y)}\zeta(y+s)\chi(y)\,dy\right)u_z.
+ \label{eq:ELRightInner}
+\end{align}
+The right action is
+\(\xi u_z=\pi_z^*\xi=\beta(z,z)\pi_{-z}\xi\).
+Indeed, \(\pi_z\pi_{-z}=\overline{\beta(z,z)}I\), which fixes
+the phase in this formula.
+These are also the formulas of \cite[p.~124]{ElliottLin1996}, with the
+factor \(c_D\) moved from Haar measure on \(D\) into the coefficients
+in \eqref{eq:ELRightInner}.
 
-\begin{remark}
-  The last calculation is not an appeal to the Elliott--Evans theorem. It
-  is the independent cut-down proof of Elliott and Lin. The functions in
-  \eqref{eq:ElliottLinProjection}, the two twisted Fourier transforms, and
-  all four constants in
-  \eqref{eq:ElliottLinFirstCorner}--\eqref{eq:ElliottLinSecondCorner} are
-  those computed in \cite[pp.~124--130]{ElliottLin1996}.
-\end{remark}
+\subsection{Fourier analysis and the lattice bimodule}
 
-\section{From local approximation to an inductive limit}
+We now justify these formulas. Throughout this subsection
+\(M=\mathbb R\times F\), where \(F\) is a finite abelian group;
+the preceding choice is \(F=\mathbb Z_q\times\mathbb Z_{q'}\).
+We write scalar inner products linearly in the first variable:
+\((f,g)=\int_M f\overline g\).
+The space \(\mathcal S(M)\) consists of tuples of Schwartz functions
+on \(\mathbb R\), indexed by \(F\). Haar measure on \(F\) is counting
+measure and that on \(\widehat F\) is counting measure divided by
+\(|F|\). Put
+\[
+ \kappa(z,w)=\beta(z,w)\overline{\beta(w,z)},\qquad
+ (\mathcal F_s H)(z)=\int_{G_M}\kappa(z,w)H(w)\,dw.
+\]
+This is the symplectic Fourier transform; its sign convention is part
+of the definition.
 
-We shall use the following standard local characterization of AT algebras.
-For completeness, the perturbation argument is included.
-
-\begin{lemma}\label{lemma:LocalCircleApproximationAT}
-  Let \(A\) be a separable unital \cstar. Suppose that, for every finite
-  set \(\mathcal F\subset A\) and every \(\varepsilon>0\), there is a
-  unital subalgebra \(D\subset A\), isomorphic to a finite direct sum of
-  matrix algebras over \(C(\mathbb T)\), such that
-  \[
-    \operatorname{dist}(a,D)<\varepsilon
-    \qquad(a\in\mathcal F).
-  \]
-  Then \(A\) is an AT algebra.
+\begin{lemma}[Fourier inversion and lattice summation]
+\label{lemma:ELLatticePoisson}
+The ordinary Fourier transform and its inverse preserve Schwartz
+functions on \(M\) and satisfy Parseval's identity. The transform
+\(\mathcal F_s\) preserves \(\mathcal S(G_M)\) and
+\(\mathcal F_s^2H=H\).
+If \(L\subset G_M\) is a lattice, then \(L^\perp\) is a lattice,
+\((L^\perp)^\perp=L\), and their covolumes satisfy
+\(c_{L^\perp}=c_L^{-1}\). Moreover,
+\begin{equation}\label{eq:ELPoisson}
+ \sum_{\ell\in L}H(\ell)
+   =\frac1{c_L}\sum_{w\in L^\perp}(\mathcal F_s H)(w)
+ \qquad(H\in\mathcal S(G_M)).
+\end{equation}
+All the series in this identity converge absolutely.
 \end{lemma}
 
 \begin{proof}
-  Each algebra \(M_r(C(\mathbb T))\) is generated by a system of matrix
-  units and one unitary in a diagonal corner. These relations are stable:
-  approximate matrix units can be perturbed to matrix units, and an
-  approximate unitary can be replaced by the unitary in its polar
-  decomposition. The same holds for finite direct sums, after first
-  perturbing their almost central summand projections.
+Here are the analytic details in the elementary groups under consideration.
+On \(\mathbb R\), use
+\(\widehat f(t)=\int f(x)e^{-2\pi ixt}\,dx\).
+Differentiation under the integral and integration by parts show that
+every \(t^j\widehat f^{(k)}(t)\) is bounded: it is a constant multiple
+of the transform of a derivative of \(x^kf(x)\), an integrable function.
+Thus \(\widehat f\) is Schwartz. To verify inversion without assuming it,
+the Gaussian integral gives
+\[
+ \int_{\mathbb R}e^{-\pi x^2}e^{-2\pi ixt}\,dx=e^{-\pi t^2}.
+\]
+Indeed, the value at zero is one by squaring the integral and using
+polar coordinates, and differentiation followed by integration by parts
+gives the differential equation \(I'(t)=-2\pi tI(t)\).
+For \(\varepsilon>0\), Fubini and this Gaussian formula give
+\[
+ \int\widehat f(t)e^{2\pi ixt}e^{-\pi\varepsilon t^2}\,dt
+ =\int f(y)\varepsilon^{-1/2}
+                  e^{-\pi(x-y)^2/\varepsilon}\,dy.
+\]
+The right side tends to \(f(x)\): split the integral at
+\(|x-y|=\delta\), use continuity on the first part, and the vanishing
+Gaussian tail on the second. Dominated convergence on the left proves
+inversion. Inserting the inverse transform of \(g\) in
+\(\int f\overline g\), with Fubini, proves Parseval.
+The finite-group assertions follow from
+\[
+ \frac1{|F|}\sum_{\chi\in\widehat F}\chi(a)\overline{\chi(b)}
+       =\mathbf1_{\{a=b\}}.
+\]
+For \(a\ne b\), multiplication of the sum by a character nontrivial
+at \(a-b\) leaves it unchanged and forces it to vanish; for \(a=b\)
+the identity is immediate. Such characters are obtained on each cyclic
+factor of \(F\). Applying the real and finite formulas successively
+proves the assertions on \(M\). On \(G_M\), the same formulas, with
+the two coordinates interchanged and one sign reversed, give
+\(\mathcal F_s^2=I\).
 
-  Let \((a_n)\) be dense in the unit ball of \(A\), and choose a summable
-  sequence \((\varepsilon_n)\) of positive numbers. Inductively apply the
-  hypothesis to \(a_1,\ldots,a_n\) and to a fixed finite generating set of
-  the preceding circle algebra \(D_{n-1}\). Stability of the relations
-  gives a unital homomorphism
-  \[
-    \varphi_{n-1}\colon D_{n-1}\longrightarrow D_n
-  \]
-  which, on that generating set, differs from the inclusion into \(A\) by
-  less than \(\varepsilon_n\). Consequently the canonical maps of the
-  inductive system \((D_n,\varphi_n)\) form a Cauchy sequence on a dense
-  \(^*\)-subalgebra. Their limit is a homomorphism
-  \[
-    \varinjlim(D_n,\varphi_n)\longrightarrow A.
-  \]
-  At the \(n\)-th step we may also require the approximation on a finite
-  \(2^{-n}\)-net in the unit ball of each of the first \(n\) stages. Since
-  their inclusions into \(A\) are isometric and the accumulated errors are
-  summable, the limit homomorphism is isometric on a dense union. It is
-  surjective because its image approximates every \(a_n\). Hence it is an
-  isomorphism, and \(A\) is an AT algebra.
+Write \(G_M=\mathbb R^2\times K\), with \(K=F\times\widehat F\).
+The group \(L_0=L\cap(\mathbb R^2\times\{0\})\) has finite index
+in \(L\). It is discrete and cocompact in \(\mathbb R^2\), hence is
+generated by a real basis of \(\mathbb R^2\). To see the last assertion,
+take a shortest nonzero vector \(v\), and a shortest vector \(w\)
+outside its line; discreteness gives the minima and cocompactness
+ensures that \(w\) exists. If these did not generate, reduction of a
+vector in another coset would give a nonzero \(av+bw\) with
+\(|a|,|b|\leq1/2\). For \(b=0\) it is shorter than \(v\);
+for \(b\ne0\) it is outside the line of \(v\) and shorter than
+\(w\), by the triangle inequality, strict when both coefficients are
+nonzero. Both alternatives contradict the choice. The annihilation
+conditions for this basis force
+the real coordinates of an element of \(L^\perp\) into a real lattice.
+The remaining conditions are finitely many congruences, so
+\(L^\perp\) is discrete and contains a finite-index sublattice of
+that real lattice. Thus it too is cocompact.
+
+The quotient \(G_M/L_0\) is a two-dimensional torus times a finite
+group. Its characters are the usual integral Fourier modes and finite
+characters. A function on \(G_M/L\) is a function on this quotient
+invariant under the finite subgroup \(L/L_0\); its Fourier modes are
+exactly the characters trivial on \(L\), namely
+\(x\mapsto\kappa(w,x)\), \(w\in L^\perp\).
+These characters separate points of \(G_M/L\). For completeness,
+Fourier uniqueness on the torus follows by convolution with products
+of the kernels
+\[
+ K_N(t)=\frac1N\left|\sum_{j=0}^{N-1}e^{2\pi ijt}\right|^2.
+\]
+They are nonnegative, have integral one, and their integrals outside
+any neighbourhood of zero tend to zero, since
+\(K_N(t)\leq1/(N\sin^2\pi t)\) there. Uniform continuity therefore
+gives uniform convergence of these convolutions for continuous
+functions. Finite Fourier inversion handles the finite factor, and
+averaging over \(L/L_0\) gives the same conclusion on \(G_M/L\).
+In particular, separation gives \((L^\perp)^\perp=L\).
+
+For Schwartz \(H\), its periodization
+\(P(x)=\sum_{\ell\in L}H(x+\ell)\) and all its derivatives converge
+uniformly on compact sets. This follows by comparison with
+\(\sum_{n\in\mathbb Z^2}(1+|n|)^{-N}\), \(N>2\), on the finitely
+many cosets of \(L_0\). Give \(G_M/L\) its probability Haar measure.
+The Fourier coefficient of \(P\) at the character
+\(x\mapsto\overline{\kappa(w,x)}\) is, by unfolding a fundamental
+domain,
+\[
+ \frac1{c_L}\int_{G_M}H(x)\kappa(w,x)\,dx
+       =\frac1{c_L}(\mathcal F_sH)(w).
+\]
+Integration by parts in the two torus coordinates shows that the
+Fourier coefficients of this smooth periodization are absolutely
+summable. Fourier uniqueness just proved identifies their uniformly
+convergent series with \(P\). Evaluating at zero proves
+\eqref{eq:ELPoisson}. Applying it also to \(L^\perp\) and
+\(\mathcal F_sH\), and using \(\mathcal F_s^2H=H\), gives
+\(c_Lc_{L^\perp}=1\); choose, for example, a positive Gaussian in
+the real coordinates and the constant function on the finite group
+so that the sum being cancelled is nonzero.
+\end{proof}
+
+\begin{lemma}[Faithfulness of the lattice representations]
+\label{lemma:ELFaithfulLattice}
+For a lattice \(L\subset G_M\), the representation
+\(v_\ell\mapsto\pi_\ell\) of \(C^*(L,\beta)\) on \(L^2(M)\)
+is faithful. The right representation
+\(u_\ell\mapsto\pi_\ell^*\) of \(C^*(L,\overline\beta)\)
+is faithful as well, regarded as a representation of its opposite
+algebra. In either twisted algebra every nonzero closed ideal
+invariant under all character automorphisms is the whole algebra.
+\end{lemma}
+
+\begin{proof}
+For a character \(\rho\) of the discrete finitely generated abelian
+group \(L\), the formula \(\gamma_\rho(v_\ell)=\rho(\ell)v_\ell\)
+preserves the defining relations and gives an automorphism. Averaging
+this norm-continuous action over the compact group \(\widehat L\)
+gives a positive map \(E\) whose range is \(\mathbb C1\): on finite
+Fourier sums it keeps just the coefficient at zero, and those sums
+are dense. Moreover, \(E\) is faithful. If \(a\geq0\) and \(E(a)=0\),
+then for every state \(\varphi\) the continuous nonnegative function
+\(\rho\mapsto\varphi(\gamma_\rho(a))\) has integral zero. It vanishes
+everywhere, in particular at the identity, whence \(a=0\).
+A nonzero invariant ideal contains some nonzero positive \(a\),
+then contains \(E(a)=\lambda1\) with \(\lambda>0\), proving the
+last assertion.
+
+Every character of \(L\) extends to a character of \(G_M\) in this
+elementary situation. Indeed, first prescribe a real linear functional
+on the basis of \(L_0\) in the preceding proof, taking arbitrary real
+lifts of its two character values. After dividing by this real
+character, the remaining character is trivial on \(L_0\), and is a
+character of the subgroup \(L/L_0\) of the finite group \(K\).
+It extends to \(K\): adjoining one element of order \(r\) modulo the
+subgroup requires choosing an \(r\)-th root of the prescribed value
+of its \(r\)-fold multiple, and iteration finishes the extension.
+Every character of \(G_M\) has the form \(\kappa(y,\cdot)\), as is
+seen directly from the real and finite dual coordinates.
+Now
+\[
+ \pi_y\pi_\ell\pi_y^*=\kappa(y,\ell)\pi_\ell.
+\]
+Consequently the kernel of the integrated representation is invariant
+under every \(\gamma_\rho\). The representation is unital, so its
+kernel is not the whole algebra; the ideal assertion makes it zero.
+Finally, taking adjoints reverses multiplication and conjugates the
+cocycle:
+\(\pi_{\ell'}^*\pi_\ell^*
+ =\overline{\beta(\ell,\ell')}\pi_{\ell+\ell'}^*\).
+The identical kernel argument proves faithfulness for the right action.
+\end{proof}
+
+\begin{lemma}[The fundamental identity]
+\label{lemma:ELFundamentalIdentity}
+For \(f,g,h,k\in\mathcal S(M)\) and a lattice \(D\),
+\begin{equation}\label{eq:ELFundamentalIdentity}
+ \sum_{w\in D^\perp}(f,\pi_w g)(\pi_w h,k)
+ =c_D\sum_{z\in D}(\pi_z h,g)(f,\pi_z k).
+\end{equation}
+Both sums are absolutely convergent.
+\end{lemma}
+
+\begin{proof}
+The coefficient \(w\mapsto(f,\pi_w g)\) is Schwartz on \(G_M\).
+In fact, \((x,s)\mapsto f(x)\overline{g(x+s)}\) is Schwartz
+on the two real coordinates, separately for the finitely many finite
+coordinates, and its partial Fourier transform in \(x\) is precisely
+this coefficient. The preceding lemma on Fourier transforms therefore
+applies. Its restriction to any lattice is rapidly decreasing and
+summable by the lattice comparison used in the proof of
+Lemma~\ref{lemma:ELLatticePoisson}.
+
+Parseval on \(M\), followed by integration in the translation variable,
+gives the orthogonality formula
+\[
+ \int_{G_M}(f,\pi_w g)\overline{(h,\pi_w k)}\,dw
+       =(f,h)\overline{(g,k)}.
+\]
+To verify the order of the factors, for a fixed translation \(s\)
+Parseval gives
+\(\int_M f(x)\overline{h(x)}\overline{g(x+s)}k(x+s)\,dx\);
+integrating in \(s\) gives the displayed product. All functions are
+Schwartz, so the uses of Fubini are justified.
+Set \(H(w)=(f,\pi_w g)\overline{(k,\pi_w h)}\).
+Unitarity and \(\pi_z\pi_w=\kappa(z,w)\pi_w\pi_z\) imply
+\[
+ \kappa(z,w)(f,\pi_w g)=(\pi_z f,\pi_w\pi_z g).
+\]
+The orthogonality formula yields
+\((\mathcal F_sH)(z)=(\pi_z f,k)\overline{(\pi_z g,h)}\).
+Apply \eqref{eq:ELPoisson} with \(L=D^\perp\), whose reciprocal
+covolume is \(c_D\). Replacing \(z\) by \(-z\) in the resulting
+sum changes its summand into
+\((f,\pi_z k)\overline{(g,\pi_z h)}\): the phases in
+\(\pi_z^*=\beta(z,z)\pi_{-z}\) cancel between the two factors.
+This proves \eqref{eq:ELFundamentalIdentity}.
+\end{proof}
+
+\begin{theorem}[Heisenberg imprimitivity for the lattices used here]
+\label{thm:ELLatticeImprimitivity}
+Let \(D\) be a lattice in \(G_M\), where \(M=\mathbb R\times F\)
+and \(F\) is finite abelian. Set
+\[
+ A=C^*(D,\overline\beta),\qquad B=C^*(D^\perp,\beta).
+\]
+The actions \(v_w f=\pi_wf\) and \(fu_z=\pi_z^*f\), together with
+\eqref{eq:ELLeftInner} and \eqref{eq:ELRightInner}, make
+\(\mathcal S(M)\) a pre-imprimitivity bimodule over the dense
+algebras of rapidly decreasing Fourier series in \(B\) and \(A\).
+Its completion in
+\(\|f\|_E=\|\langle f,f\rangle_A\|^{1/2}\) is a full right
+Hilbert \(A\)-module \(E\), and the left action identifies
+\(B\) isometrically with \(\mathcal K_A(E)\).
+\end{theorem}
+
+\begin{proof}
+We verify the algebraic, order, and norm requirements separately.
+This is the lattice specialization of the argument underlying
+\cite[Propositions~2.8--2.14 and Theorem~2.15]{Rieffel1988};
+the preceding lemmas supply its Fourier and faithfulness ingredients.
+
+\emph{Convergence and algebraic identities.}
+Let \(\mathcal S(D)\) mean rapidly decreasing sequences on the free
+integer coordinates of \(D\), with arbitrary finite coordinates.
+Their twisted products are rapidly decreasing: use
+\(1+|z|\leq(1+|t|)(1+|z-t|)\) in the convolution sum and then
+summability with an exponent greater than the rank of \(D\).
+The coefficient calculation in Lemma~\ref{lemma:ELFundamentalIdentity}
+shows that both inner products have such coefficients. In particular
+they converge in the universal \(C^*\)-norm, since
+\(\|\sum a_z u_z\|\leq\sum|a_z|\).
+Rapidly decreasing sums of the operators \(\pi_z\) and \(\pi_z^*\)
+preserve \(\mathcal S(M)\). Indeed, differentiating a modulated
+translate introduces only powers of its modulation coordinate, and
+multiplication by \(x^j\) is expanded using
+\(x=(x+s)-s\); each Schwartz seminorm is consequently bounded by a
+fixed polynomial in \(|z|\) times finitely many seminorms of the
+original function. Summation against a rapidly decreasing sequence
+is therefore legitimate in every seminorm.
+
+The cocycle multiplication gives associative left and right actions.
+They commute because \(\kappa(w,z)=1\) for
+\(w\in D^\perp,z\in D\). The identities for the inner products are
+\begin{align*}
+ {}_B\langle bf,g\rangle&=b,{}_B\langle f,g\rangle,&
+ {}_B\langle f,g\rangle^*&={}_B\langle g,f\rangle,\\
+ \langle f,ga\rangle_A&=\langle f,g\rangle_Aa,&
+ \langle f,g\rangle_A^*&=\langle g,f\rangle_A,\\
+ \langle bf,g\rangle_A&=\langle f,b^*g\rangle_A.
+\end{align*}
+Here initially \(a,b\) have rapidly decreasing coefficients.
+For clarity, on left generators the first identity is the coefficient
+calculation
+\[
+ (\pi_t f,\pi_wg)=\beta(t,w-t)(f,\pi_{w-t}g).
+\]
+On right generators it is
+\[
+ (\pi_z\pi_t^*g,f)
+   =\overline{\beta(z-t,t)}(\pi_{z-t}g,f).
+\]
+These are exactly the two twisted convolution rules. For the adjoint
+identities use \(v_w^*=\beta(w,w)v_{-w}\),
+\(u_z^*=\overline{\beta(z,z)}u_{-z}\), and conjugate the scalar
+coefficients. The last identity follows from
+\(\pi_z b^*=b^*\pi_z\) in the scalar coefficient formula.
+Linear combination and absolute convergence prove all the displayed
+identities. Conjugate linearity in the first variable on the right,
+linearity in the first variable on the left, and the remaining module
+identities follow from these and taking adjoints.
+
+\emph{Compatibility.}
+For \(f,g,h,k\in\mathcal S(M)\), the left side of
+\eqref{eq:ELFundamentalIdentity} is
+\(({}_B\langle f,g\rangle h,k)\). Its right side is
+\((f\langle g,h\rangle_A,k)\), since
+\((\pi_z^* f,k)=(f,\pi_z k)\). Density of \(\mathcal S(M)\)
+in \(L^2(M)\) therefore proves
+\begin{equation}\label{eq:ELBimoduleCompatibility}
+ {}_B\langle f,g\rangle h=f\langle g,h\rangle_A.
+\end{equation}
+The asserted density follows, for example, by first truncating an
+\(L^2(\mathbb R)\) function and then convolving with smooth compactly
+supported approximate identities, on each of the finitely many components.
+
+\emph{Positivity and definiteness.}
+Write \(R(a)h=ha\) for the right action on \(L^2(M)\); it is an
+anti-representation, so it still preserves adjoints, positivity, and
+norms by Lemma~\ref{lemma:ELFaithfulLattice}.
+Putting \(g=f,k=h\) in \eqref{eq:ELFundamentalIdentity} gives
+\[
+ ({}_B\langle f,f\rangle h,h)
+       =c_D\sum_{z\in D}|(\pi_z h,f)|^2\geq0.
+\]
+Applying the same identity with the two lattices interchanged, and
+replacing \(z\) by \(-z\), gives
+\[
+ (R(\langle f,f\rangle_A)h,h)
+       =\sum_{w\in D^\perp}|(\pi_w h,f)|^2\geq0.
+\]
+The phase cancellation is the same as in the preceding lemma; the
+factor \(c_D\) cancels the reciprocal covolume.
+These inequalities on a dense subspace prove positivity as bounded
+operators. Faithfulness of the two representations then proves
+positivity in \(B\) and \(A\) themselves. The coefficient at zero
+is respectively \(\|f\|_2^2\) and \(c_D\|f\|_2^2\).
+It vanishes only when \(f=0\), so both inner products are definite.
+
+\emph{The action estimate.}
+For a finite Fourier sum \(b\in B\), set
+\(a_h=\langle h,h\rangle_A\geq0\). Compatibility and the algebraic
+identities above give
+\begin{align*}
+ (R(\langle bf,bf\rangle_A)h,h)
+ &=({}_B\langle h,bf\rangle bf,h)\\
+ &=(bf,{}_B\langle bf,h\rangle h)\\
+ &=(bf,b(fa_h))
+   =\|bR(a_h)^{1/2}f\|_2^2\\
+ &\leq\|b\|^2\|R(a_h)^{1/2}f\|_2^2\\
+ &=\|b\|^2(R(\langle f,f\rangle_A)h,h).
+\end{align*}
+The square root in this calculation is an operator on \(L^2(M)\);
+it need not preserve Schwartz functions. It commutes with \(b\),
+because the two represented algebras commute. Faithfulness of \(R\)
+and density of the test vectors imply
+\begin{equation}\label{eq:ELActionBound}
+ \langle bf,bf\rangle_A
+       \leq\|b\|^2\langle f,f\rangle_A.
+\end{equation}
+On the right, the module identity gives directly
+\(\|fa\|_E^2=\|a^*\langle f,f\rangle_Aa\|
+ \leq\|a\|^2\|f\|_E^2\).
+
+\emph{Fullness.}
+Let \(I_B\) be the closed linear span of the left inner products.
+The first two algebraic identities make it a closed two-sided ideal:
+first multiply by finite Fourier sums and then use their norm density.
+It is nonzero, since the coefficient at zero of a nonzero self-inner
+product is nonzero. Moreover,
+\[
+ {}_B\langle\pi_y f,\pi_y g\rangle
+       =\gamma_{\kappa(y,\cdot)}({}_B\langle f,g\rangle).
+\]
+Indeed, conjugating \(\pi_w\) by \(\pi_y\) in its coefficient
+multiplies that coefficient by \(\kappa(y,w)\).
+The character-extension argument in
+Lemma~\ref{lemma:ELFaithfulLattice} proves invariance under every
+character, whence \(I_B=B\). The same proof works on the right:
+the closed span \(I_A\) is an ideal, its self-inner products have
+nonzero constant coefficients, and simultaneous replacement of
+\(f,g\) by \(\pi_y f,\pi_y g\) multiplies the coefficient at \(z\)
+by \(\kappa(z,y)\). These too exhaust all characters. Thus \(I_A=A\).
+
+\emph{Completion and compact operators.}
+The positive definite right inner product satisfies Cauchy--Schwarz
+by Proposition~\ref{prop:HilbertModuleCS}, whose proof uses only the
+algebraic identities and positivity already established. Hence
+\(\|\cdot\|_E\) is a norm, and completion extends the inner product
+and the right action continuously to a Hilbert \(A\)-module.
+For arbitrary \(a\in A\), approximate by finite Fourier sums in the
+right-action estimate; this both defines the action and proves that
+it is independent of the approximation. Equation~\eqref{eq:ELActionBound}
+does the same for the left action of every \(b\in B\).
+The adjoint identity shows that this action is a \(^*\)-homomorphism
+\(\lambda:B\to\mathcal L_A(E)\).
+
+It is injective. The zero-coefficient functional is contractive
+(it is the character average), so
+\[
+ c_D\|f\|_2^2\leq\|\langle f,f\rangle_A\|=\|f\|_E^2.
+\]
+If \(\lambda(b)=0\), approximate \(b\) by finite Fourier sums \(b_n\).
+Then \(b_nf\to0\) in \(E\), hence also in \(L^2(M)\), while
+\(b_nf\to\pi(b)f\) in \(L^2(M)\). Thus \(\pi(b)f=0\) for all
+Schwartz \(f\); faithfulness on \(L^2(M)\) gives \(b=0\).
+An injective \(^*\)-homomorphism of \(C^*\)-algebras is isometric,
+so \(\lambda(B)\) is closed. Compatibility now says that
+\[
+ \lambda({}_B\langle f,g\rangle)=\Theta_{f,g},\qquad
+ \Theta_{f,g}(h)=f\langle g,h\rangle_A.
+\]
+Since the left inner products span densely in \(B\), its image is
+the closed span of these rank-one operators. Schwartz vectors are
+dense in \(E\), and Cauchy--Schwarz gives
+\(\|\Theta_{f,g}\|\leq\|f\|_E\|g\|_E\), so this closed span is
+exactly \(\mathcal K_A(E)\). Right fullness was already proved.
+The left inner product extends as
+\(\lambda^{-1}(\Theta_{f,g})\); its positivity and compatibility
+persist by continuity. This proves all assertions of the theorem.
+\end{proof}
+
+\subsection{The two lattice calculations}
+
+We apply Theorem~\ref{thm:ELLatticeImprimitivity} twice. The lattices,
+normalizing vectors, and Fourier coefficients are computed separately;
+the second corner does not use the first lattice.
+
+\begin{proposition}[Elliott--Lin cut-down]\label{prop:ElliottLinCutDown}
+ For the pairs above, \(e_0,e_1\) are complementary projections.
+ There are subalgebras \(D_i\subseteq e_iA_\theta e_i\), with unit \(e_i\),
+ such that
+ \[
+ D_0\cong M_{q'}(C(\mathbb T)),\qquad
+ D_1\cong M_q(C(\mathbb T)),
+ \qquad \tau(e_0)=q'\alpha,\quad\tau(e_1)=q\alpha'.
+ \]
+ There are unitaries \(u_i,v_i\) in these respective corners, belonging
+ to \(D_i\), for which
+ \begin{align}
+ \|e_0Ue_0-u_0\|&\leq12/\sqrt q,
+ &\|e_0Ve_0-v_0\|&\leq6\pi/q,
+ \label{eq:ElliottLinFirstCorner}\\
+ \|e_1Ue_1-u_1\|&\leq4(\pi/q+3/\sqrt q),
+ &\|e_1Ve_1-v_1\|&\leq6\pi\alpha.
+ \label{eq:ElliottLinSecondCorner}
+ \end{align}
+ Moreover \(\|[e_0,U]\|+\|[e_0,V]\|\to0\).
+\end{proposition}
+
+\begin{proof}
+We give the two lattice calculations separately. Residues in the following
+arrays are read in the finite group indicated by their column.
+
+\emph{The first corner.}
+Let \(D^{(0)}\) be generated by
+\[
+ \begin{array}{c|rrr|rrr}
+ &s&a&b&t&c&d\\ \hline
+ \epsilon_1&\alpha/q&p&0&0&0&0\\
+ \epsilon_2&0&0&1&1&1&0
+ \end{array}
+\]
+and identify \(u_{\epsilon_1}=U,\ u_{\epsilon_2}=V\).
+Indeed \(\beta(\epsilon_1,\epsilon_2)=e^{2\pi i\theta}\) and
+\(\beta(\epsilon_2,\epsilon_1)=1\), so \(VU=e^{2\pi i\theta}UV\).
+The universal map is injective by simplicity of \(A_\theta\).
+A fundamental domain can be taken with real coordinates
+\([0,\alpha)\), \([0,qq')\), with the first two finite coordinates and
+the \(c\)-coordinate zero and \(d\) arbitrary.
+Its measure is \(q'\alpha\).
+
+The annihilator is generated by
+\[
+ \begin{array}{c|rrr|rrr}
+ &s&a&b&t&c&d\\ \hline
+ \delta_1&0&0&0&1/\alpha&q'&0\\
+ \delta_2&1/(qq')&p&0&0&0&p'\\
+ \delta_3&0&0&1&0&0&0
+ \end{array}
+\]
+where \(\delta_3\) has order \(q'\).
+For completeness, the annihilator equations are
+\[
+ t\alpha/q+cp/q\in\mathbb Z,\qquad
+ s+a/q-d/q'\in\mathbb Z.
+\]
+They give exactly this group. To see generation, first subtract a multiple
+of \(\delta_1\) to remove \(c\), and then a multiple of \(\delta_2\)
+to remove \(a,d\); the remaining \(t\) is a multiple of \(q/\alpha\)
+and the remaining \(s\) an integer. These are obtained from
+\(q\delta_1\) and \(qq'\delta_2\). Finally remove \(b\) using \(\delta_3\).
+Put \(Z=v_{\delta_1},\ T=v_{\delta_2},\ W=v_{-\delta_3}\).
+
+Let \(f(x,n,m)=\sqrt{f_0(x)}\) when \(n=m=0\), and zero otherwise.
+In \eqref{eq:ELLeftInner}, its self-inner product vanishes off the
+multiples of \(\delta_1\). Indeed the finite coordinates require a
+multiple of \(q\) in the \(\delta_2\)-direction and zero in the
+\(\delta_3\)-direction; a nonzero such multiple translates the real support
+by at least \(1/q'\), and the supports do not overlap.
+The remaining coefficients are
+\[
+ {}_B\langle f,f\rangle(n\delta_1)
+ =\alpha\int_{\mathbb R} f_0(\alpha X)e^{-2\pi inX}\,dX
+ =\alpha\,\mathbf1_{\{n=0\}}.
+\]
+Thus \(\xi_0=\alpha^{-1/2}f\) has left inner product one.
+On the right, the finite coordinates force
+\(z=ql\epsilon_1+q'k\epsilon_2\).
+Its coefficient in \(\langle\xi_0,\xi_0\rangle_A\) is
+\[
+ \int_{\mathbb R}
+ \sqrt{f_0(X/q')f_0(X/q'+l\alpha)}\,e^{2\pi ikX}\,dX.
+\]
+Only \(l=0,1,-1\) occur. The \(l=0\) coefficients give
+\(F(V^{-q'})\); the \(l=-1\) coefficients give
+\(G(V^{-q'})U^{-q}\), and the \(l=1\) part is its adjoint.
+This proves \(\langle\xi_0,\xi_0\rangle_A=e_0\).
+The corner lemma proves that \(e_0\) is a projection and identifies
+its corner with \(B^{(0)}=C^*((D^{(0)})^\perp,\beta)\).
+The constant coefficient is \(q'\int f_0=q'\alpha\), giving its trace.
+
+Write \(\Psi_0:e_0A_\theta e_0\to B^{(0)}\) for the inverse corner map.
+The right actions used in computing it are
+\[
+ (fU)(x,n,m)=f(x-\alpha/q,n-p,m),\qquad
+ (fV)(x,n,m)=e^{-2\pi i(x+n/q)}f(x,n,m-1).
+\]
+Substitution in \eqref{eq:ELLeftInner} gives
+\begin{align*}
+ \Psi_0(e_0Ue_0)&=H_0(Z)T^{-1}+H_1(Z)T^{q-1},\\
+ \Psi_0(e_0Ve_0)&=J(Z)W,
+\end{align*}
+where, with \(y_n=\alpha(X+n)\) and \(\epsilon=\alpha'/q'\),
+\begin{align*}
+ H_0(X)&=\sum_n\sqrt{f_0(y_n)f_0(y_n-\epsilon)},\\
+ H_1(X)&=\sum_n\sqrt{f_0(y_n)f_0(y_n+1/q'-\epsilon)},\\
+ J(X)&=\sum_n f_0(y_n)e^{-2\pi iy_n}.
+\end{align*}
+Here is the coefficient calculation specifying the first formula:
+the possible indices are \(n\delta_1+(-1+ql)\delta_2\);
+their coefficients are
+\[
+ \int_{\mathbb R}
+ \sqrt{f_0(\alpha X)f_0(\alpha X-\epsilon+l/q')}
+ e^{-2\pi inX}\,dX .
+\]
+Support leaves \(l=0,1\). For the second formula the only indices
+are \(n\delta_1-\delta_3\), with coefficients
+\(\int f_0(\alpha X)e^{-2\pi i\alpha X}e^{-2\pi inX}\,dX\).
+Thus the displayed expressions retain the entire coefficient functions;
+they are not assertions that only two scalar Fourier coefficients survive.
+
+By \eqref{eq:ELRootEstimate},
+\[
+ |\sqrt{f_0(x-\epsilon)}-\sqrt{f_0(x)}|
+ \leq2\eta+1/\sqrt q\leq3/\sqrt q.
+\]
+Using \(\sum_n f_0(y_n)=1\), at most two nonzero terms, and
+\(f_0(y)f_0(y+1/q')=0\), we obtain
+\[
+ \|H_0-1\|_\infty\leq6/\sqrt q,\qquad
+ \|H_1\|_\infty\leq6/\sqrt q.
+\]
+Also \(\|J-1\|_\infty\leq2\pi/q'\leq6\pi/q\), since every nonzero
+term has \(0\leq y_n\leq1/q'\).
+Consequently the two compressed generators are within the first pair of
+bounds of \(T^{-1}\) and \(W\).
+Now \(W^{q'}=1\) and
+\(T^{-1}W=e^{-2\pi ip'/q'}WT^{-1}\).
+The spectrum of \(T\) is \(\mathbb T\): the group
+\((D^{(0)})^\perp\cong\mathbb Z^2\oplus\mathbb Z_{q'}\)
+has characters taking any prescribed value on \(\delta_2\), and the
+corresponding automorphisms multiply \(T\) by that value.
+Lemma~\ref{lemma:CircleAlgebraRecognition} gives
+\(C^*(T^{-1},W)\cong M_{q'}(C(\mathbb T))\).
+Its image is \(D_0\).
+
+\emph{The complementary corner.}
+Use a different lattice \(D^{(1)}\), with generators
+\[
+ \begin{array}{c|rrr|rrr}
+ &s&a&b&t&c&d\\ \hline
+ \epsilon_1&-\alpha'/q'&-1&0&0&0&-1\\
+ \epsilon_2&0&0&p'&1&0&0
+ \end{array}.
+\]
+Again \(u_{\epsilon_1}=U,\ u_{\epsilon_2}=V\) gives
+\(C^*(D^{(1)},\overline\beta)\cong A_\theta\), since
+\[
+ \frac{\beta(\epsilon_1,\epsilon_2)}
+      {\beta(\epsilon_2,\epsilon_1)}
+ =\exp(2\pi i(p'-\alpha')/q')=e^{2\pi i\theta}.
+\]
+A fundamental domain uses \([0,q\alpha')\), \([0,q')\) for the real
+coordinates, \(a=b=d=0\), and arbitrary \(c\); its measure is \(q\alpha'\).
+The annihilator is generated by
+\[
+ \begin{array}{c|rrr|rrr}
+ &s&a&b&t&c&d\\ \hline
+ \delta_1&1/q'&0&0&0&0&q\\
+ \delta_2&0&0&p'&1/(q\alpha')&p&0\\
+ \delta_3&0&1&0&0&0&0
+ \end{array},
+\]
+where \(\delta_3\) has order \(q\).
+The defining equations in this case are
+\[
+ -t\alpha'/q'-c/q+b/q'\in\mathbb Z,\qquad
+ s-dp'/q'\in\mathbb Z .
+\]
+The displayed generators satisfy them. Conversely the second equation
+allows removal of \(d,s\) by multiples of \(\delta_1\), using
+\(qp'\equiv1\pmod{q'}\); the first then allows removal of \(b,c,t\)
+by multiples of \(\delta_2\), using \(p'q-pq'=1\).
+The free coordinate \(a\) is removed with \(\delta_3\).
+Write again \(Z=v_{\delta_1},\ T=v_{\delta_2},\ W=v_{-\delta_3}\);
+these symbols now belong to the second algebra.
+
+Define the real-component function
+\[
+ g(x)=
+ \begin{cases}
+ \sqrt{1-f_0(x)}\,e^{\pi ix/h},&0\leq x\leq h,\\
+ \sqrt{f_0(x+h)}\,e^{\pi ix/h},&-h\leq x\leq0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+It is smooth, including at zero, by flatness of the chosen cutoff.
+Let \(f(x,n,m)=g(x)\) on \(n=m=0\), and zero otherwise.
+The identities needed below are
+\begin{align}
+ \sum_n|g(x+nh)|^2&=1,\label{eq:ELgPartition}\\
+ \sum_n|g((X+n)/q')|^2&=1-F(X),\label{eq:ELgComplement}\\
+ \sum_n g((X+n)/q'+h)\overline{g((X+n)/q')}&=-G(X).
+ \label{eq:ELgOverlap}
+\end{align}
+For the first identity, reduce to \(0\leq x\leq h\) and add
+\(1-f_0(x)\) and \(f_0(x)\).
+For the second, the two end intervals modulo \(1/q'=\alpha+h\)
+are exactly the complement of the plateau of \(f_0\).
+For the third, overlap requires \(-h\leq x\leq0\);
+the phase quotient is \(e^{\pi i}=-1\), and the product of the
+moduli is \(\sqrt{f_0(x+h)(1-f_0(x+h))}\).
+The sign in \eqref{eq:ELgOverlap} is essential.
+With the phase used here (and in the source), the right-hand side is
+\(-G\), rather than the \(+G\) printed in identity~(c) on
+p.~128 of \cite{ElliottLin1996}. The direct substitution just given
+fixes the sign and yields \(1-e_0\), as required.
+
+Formula~\eqref{eq:ELLeftInner} now has nonzero self-inner-product
+coefficients only at \(q'k\delta_2\); they equal
+\[
+ h\int_{\mathbb R}|g(hX)|^2 e^{-2\pi ikX}\,dX
+   =h\,\mathbf1_{\{k=0\}}.
+\]
+Indeed a nonzero \(\delta_1\)-index shifts the support by
+at least \(1/q'>2h\), and the finite coordinates force the other indices.
+Thus \(\xi_1=h^{-1/2}f\) has left inner product one.
+On the right only \(ql\epsilon_1+q'k\epsilon_2\) survive, with coefficients
+\[
+ \int_{\mathbb R}\overline{g(X/q')}g(X/q'-lh)e^{2\pi ikX}\,dX.
+\]
+Only \(l=0,1,-1\) contribute.
+Equations~\eqref{eq:ELgComplement}--\eqref{eq:ELgOverlap} identify these
+coefficients with those of \(1-e_0\).
+Hence \(\langle\xi_1,\xi_1\rangle_A=e_1\), and the corner lemma
+gives the second isomorphism
+\(\Psi_1:e_1A_\theta e_1\to B^{(1)}\).
+
+The right actions here are
+\[
+ (fU)(x,n,m)=e^{2\pi im/q'}f(x+\alpha'/q',n+1,m),
+ \qquad
+ (fV)(x,n,m)=e^{-2\pi ix}f(x,n,m-p').
+\]
+Writing \(y_n=h(X+n)\), substitution in
+\eqref{eq:ELLeftInner} gives
+\begin{align*}
+ \Psi_1(e_1Ue_1)&=H'_0(T^{q'})W^{-1}
+                  +H'_1(T^{q'})ZW^{-1},\\
+ \Psi_1(e_1Ve_1)&=J'(T^{q'})T^{-1},
+\end{align*}
+where
+\begin{align*}
+ H'_0(X)&=\sum_n g(y_n)\overline{g(y_n-\epsilon)},\\
+ H'_1(X)&=\sum_n g(y_n)\overline{g(y_n-\epsilon+1/q')},\\
+ J'(X)&=\sum_n|g(y_n)|^2e^{2\pi i\alpha(X+n)},
+ \qquad \epsilon=\alpha'/q'.
+\end{align*}
+More explicitly, the first expression has coefficients only at
+\(j\delta_1+q'k\delta_2+\delta_3\), with \(j=0,1\).
+They are
+\(\int g(hX)\overline{g(hX-\epsilon+j/q')}e^{-2\pi ikX}\,dX\).
+The second has coefficients only at \((-1+q'k)\delta_2\), given by
+\(\int|g(hX)|^2e^{2\pi i\alpha X}e^{-2\pi ikX}\,dX\).
+These descriptions follow by first matching the finite coordinates in
+the two factors of \eqref{eq:ELLeftInner}, and then using the supports
+\([-h,h]\).
+
+The piecewise linear model for \(|g|^2\) is the tent function
+\((1-|x|/h)_+\).
+Our cutoff approximates its square root within \(\eta\).
+The phase therefore gives, for every \(x,t\in\mathbb R\),
+\[
+ |g(x+t)-g(x)|\leq\pi|t|/h+2\eta+\sqrt{|t|/h}.
+\]
+This follows by separating phase and modulus, using
+\(|e^{iu}-e^{iv}|\leq|u-v|\) and the \(1/h\)-Lipschitz
+property of the tent function.
+At \(t=\epsilon\), the bound is
+\(b_q=\pi/q+3/\sqrt q\).
+Using \eqref{eq:ELgPartition}, at most two nonzero terms, and
+\(g(y)\overline{g(y+1/q')}=0\), we get
+\[
+ \|H'_0-1\|_\infty\leq2b_q,\qquad
+ \|H'_1\|_\infty\leq2b_q.
+\]
+Also \(|X+n|\leq1\) whenever \(g(h(X+n))\ne0\); hence
+\(\|J'-1\|_\infty\leq2\pi\alpha\leq6\pi\alpha\).
+This proves the second pair of estimates with approximating
+unitaries \(W^{-1}\) and \(T^{-1}\).
+
+Finally \(W^q=1\), \(\operatorname{sp}(T)=\mathbb T\), and
+\[
+ T^{-1}W^{-1}=e^{2\pi ip/q}W^{-1}T^{-1}.
+\]
+The spectrum assertion follows from characters on the free
+\(\delta_2\)-coordinate, as in the first corner.
+Apply Lemma~\ref{lemma:CircleAlgebraRecognition} to
+\(X=T^{-1}\), with finite-order unitary \(W^{-1}\) and integer \(-p\).
+Their algebra is \(M_q(C(\mathbb T))\); its image is \(D_1\).
+Notice that the finite-order unitary approximates \(U\) in this corner,
+whereas it approximates \(V\) in the first.
+
+It remains to justify approximate centrality without an additional
+cutoff estimate. If \(x\) is unitary, \(e\) is a projection, and
+\(\|exe-w\|\leq d\) for a unitary \(w\in eAe\), then
+\[
+ \|ex(1-e)\|^2=\|e-exex^*e\|\leq2d,\qquad
+ \|(1-e)xe\|^2=\|e-ex^*exe\|\leq2d .
+\]
+Here \(\|exe\|\leq1=\|w\|\) bounds each difference of products.
+Thus \(\|[e,x]\|\leq2\sqrt{2d}\).
+Apply this to the first corner estimates, which tend to zero.
+The trace of \(e_1\) follows from \(e_1=1-e_0\) and
+\eqref{eq:ElliottLinPartition}. This completes the proof.
+\end{proof}
+
+\section{From local approximation to an inductive limit}
+
+The general local-to-inductive-limit principle is proved in
+\cite[Proposition~3.5 and Corollary~3.10]{Thiel2019}.
+For our circle blocks, the following proof supplies both the required
+perturbation and the diagonal construction. In particular, it keeps the
+approximating class unchanged and produces unital maps.
+
+\begin{lemma}\label{lemma:CircleBlockPerturbation}
+ Let \(D=\bigoplus_{\ell=1}^L M_{r_\ell}(C(\mathbb T))\) be a unital
+ subalgebra of a unital \cstar\ \(A\).
+ For every finite \(F\subset D\) and every \(\varepsilon>0\), there are
+ a finite \(G\subset D\) and \(\delta>0\) such that the following holds:
+ if \(E\subset A\) is a unital subalgebra with the same unit and
+ \(\operatorname{dist}(g,E)<\delta\) for all \(g\in G\), then there is a
+ unital homomorphism \(\psi:D\to E\) satisfying
+ \(\|\psi(x)-x\|<\varepsilon\) for \(x\in F\).
+\end{lemma}
+
+\begin{proof}
+ Choose matrix units \(e^{(\ell)}_{ij}\) and the corner unitaries
+ \(z_\ell=ze^{(\ell)}_{11}\). Take \(G\) to contain these generators.
+ We first construct exact generators in \(E\) approaching the original
+ ones as \(\delta\to0\).
+
+ Order all diagonal projections \(e^{(\ell)}_{ii}\) as \(e_1,\ldots,e_N\).
+ Choose self-adjoint \(b_j\in E\) approaching \(e_j\).
+ Inductively, having orthogonal projections \(p_1,\ldots,p_{j-1}\in E\)
+ close to \(e_1,\ldots,e_{j-1}\), compress \(b_j\) by
+ \(1-\sum_{i<j}p_i\) and take its spectral projection for \((1/2,\infty)\).
+ Its spectrum is separated from \(1/2\) when the errors are small,
+ and the resulting \(p_j\) approaches \(e_j\).
+ Perform this for \(j<N\), and set \(p_N=1-\sum_{j<N}p_j\).
+ Continuity follows, for example, by approximating the cutoff function
+ uniformly on two fixed disjoint neighborhoods of zero and one.
+ Relabel these projections \(p^{(\ell)}_i\).
+
+ Choose \(b^{(\ell)}_i\in E\) close to \(e^{(\ell)}_{i1}\), and put
+ \(y^{(\ell)}_i=p^{(\ell)}_i b^{(\ell)}_i p^{(\ell)}_1\).
+ For sufficiently small errors, both
+ \(y_i^*y_i\) and \(y_iy_i^*\) are invertible in their respective corners:
+ they approach \(p_1\) and \(p_i\).
+ Thus
+ \[
+ v^{(\ell)}_i=y^{(\ell)}_i
+       ((y^{(\ell)}_i)^*y^{(\ell)}_i)^{-1/2},
+ \qquad v^{(\ell)}_1=p^{(\ell)}_1
+ \]
+ satisfy \(v_i^*v_i=p_1,\ v_iv_i^*=p_i\) and approach
+ \(e^{(\ell)}_{i1}\).
+ Their products \(v_i v_j^*\) are exact matrix units.
+ Compress an approximant to \(z_\ell\) by \(p^{(\ell)}_1\) and take
+ its polar unitary \(w_\ell\) in that corner. It approaches \(z_\ell\).
+ Functional calculus defines a homomorphism by
+ \[
+ \psi\!\left(\sum_{\ell,i,j}
+      e^{(\ell)}_{i1} f^{(\ell)}_{ij}(z_\ell)e^{(\ell)}_{1j}\right)
+   =\sum_{\ell,i,j}v^{(\ell)}_i
+      f^{(\ell)}_{ij}(w_\ell)(v^{(\ell)}_j)^* .
+ \]
+ The functional calculus is taken in each diagonal corner; its unit is
+ the corresponding diagonal projection. Orthogonality of the \(p_i\)
+ proves multiplicativity between different summands, and
+ \(\sum_{\ell,i}p^{(\ell)}_i=1\) proves unitality.
+
+ Finally approximate every element of \(F\) by a polynomial in the fixed
+ generators and their adjoints. The images of these finitely many
+ polynomials approach the original polynomials as \(\delta\to0\).
+ Both the inclusion and \(\psi\) are contractive, so the polynomial
+ approximation errors contribute at most twice their original size.
+ Choosing them smaller than \(\varepsilon/3\) and then \(\delta\)
+ sufficiently small proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lemma:LocalCircleApproximationAT}
+ Let \(\mathcal C\) be any class of finite direct sums of matrix algebras
+ over \(C(\mathbb T)\). Suppose that a separable unital \cstar\ \(A\)
+ has the following property: for every finite \(F\subset A\) and
+ every \(\varepsilon>0\), there is a unital subalgebra \(D\subset A\),
+ isomorphic to an algebra in \(\mathcal C\), with
+ \(\operatorname{dist}(x,D)<\varepsilon\) for \(x\in F\).
+ Then \(A\) is isomorphic to an inductive limit of algebras from
+ \(\mathcal C\), with unital connecting homomorphisms.
+ In particular \(A\) is AT.
+\end{lemma}
+
+\begin{proof}
+ Fix a sequence \((a_j)\) dense in \(A\), and positive numbers
+ \(\epsilon_n\) with \(\sum_n\epsilon_n<\infty\).
+ We construct subalgebras \(D_n\subset A\), unital homomorphisms
+ \(\phi_n:D_n\to D_{n+1}\), and finite sets \(S_n\subset D_n\).
+ After choosing \(D_k\), choose a dense sequence \((d_{k,j})_{j\geq1}\)
+ in \(D_k\). Write \(\phi_{n,k}=\phi_{n-1}\cdots\phi_k\) for \(n>k\)
+ and \(\phi_{k,k}=\mathrm{id}\).
+
+ Choose \(D_1\) approximating \(a_1\) within \(\epsilon_1\).
+ At stage \(n\), include in \(S_n\):
+ the image \(\phi_{n-1}(S_{n-1})\) if \(n>1\);
+ all \(\phi_{n,k}(d_{k,j})\) with \(k,j\leq n\);
+ and elements \(b_{n,j}\in D_n\), \(j\leq n\), such that
+ \(\|b_{n,j}-a_j\|<\epsilon_n\).
+ Apply Lemma~\ref{lemma:CircleBlockPerturbation} to \(S_n,\epsilon_n\).
+ The local approximation hypothesis provides \(D_{n+1}\) sufficiently
+ close to its finite test set and to \(a_1,\ldots,a_{n+1}\).
+ It supplies a unital \(\phi_n\) with
+ \begin{equation}\label{eq:ELIntertwiningControl}
+ \|\phi_n(x)-x\|<\epsilon_n\qquad(x\in S_n),
+ \end{equation}
+ and the next \(b_{n+1,j}\).
+ Thus the induction can be continued.
+
+ Let \(B=\varinjlim(D_n,\phi_n)\), with canonical maps \(\iota_n\).
+ For \(x=d_{k,j}\), every image \(\phi_{n,k}(x)\) belongs to \(S_n\)
+ once \(n\geq\max\{k,j\}\).
+ Equation~\eqref{eq:ELIntertwiningControl} makes
+ \((\phi_{n,k}(x))_{n\geq k}\), viewed inside \(A\), a Cauchy sequence.
+ For arbitrary \(x\in D_k\), approximate \(x\) by the dense sequence
+ \((d_{k,j})\); contractivity of all \(\phi_{n,k}\) gives the same Cauchy
+ property. Set
+ \[
+ \lambda_k(x)=\lim_{n\to\infty}\phi_{n,k}(x)\quad\text{in }A.
+ \]
+ These are unital homomorphisms and
+ \(\lambda_{k+1}\phi_k=\lambda_k\). They induce a homomorphism
+ \(\lambda:B\to A\).
+
+ The norm formula for inductive limits gives, for every \(x\in D_k\),
+ \[
+ \|\lambda(\iota_k(x))\|
+   =\lim_{n\to\infty}\|\phi_{n,k}(x)\|
+   =\|\iota_k(x)\|.
+ \]
+ Thus \(\lambda\) is isometric on the dense union of the stage images
+ and hence on \(B\). Notice that this argument does not assume that the
+ connecting maps are injective.
+
+ For \(n\geq j\), the propagated images of \(b_{n,j}\in S_n\)
+ remain in subsequent test sets, so
+ \[
+ \|\lambda(\iota_n(b_{n,j}))-a_j\|
+ \leq \epsilon_n+\sum_{m=n}^{\infty}\epsilon_m\longrightarrow0.
+ \]
+ The range of an isometric homomorphism is closed. It therefore contains
+ every \(a_j\), and density proves that \(\lambda\) is surjective.
+ Each \(D_n\) belongs to the originally prescribed class \(\mathcal C\);
+ no enlargement of the class was used.
 \end{proof}
 
 \section{The theorem}
@@ -15789,9 +16616,12 @@ shorter cut-down argument of \cite{ElliottLin1996}.
   many elements of \(\mathcal F\) by such polynomials. Uniform continuity
   of these finitely many polynomial expressions shows that, on choosing
   \(q\) sufficiently large, every element of \(\mathcal F\) is within
-  \(\varepsilon\) of \(D\). Lemma~\ref{lemma:LocalCircleApproximationAT}
-  now supplies the asserted inductive system and proves that \(A_\theta\)
-  is AT.
+  \(\varepsilon\) of \(D\). Apply
+  Lemma~\ref{lemma:LocalCircleApproximationAT} to the class consisting
+  precisely of the blocks
+  \(M_{q'}(C(\mathbb T))\oplus M_q(C(\mathbb T))\) obtained from these
+  pairs of convergents. The lemma preserves this class and the units,
+  and therefore supplies exactly the asserted inductive system.
 \end{proof}
 
 The proof shows more than the abstract existence of an inductive system:
@@ -15803,8 +16633,8 @@ have traces \(q'\alpha\) and \(q\alpha'\), whose sum is one by
 
 \section{K-theory and the role of the connecting maps}
 
-Continuity of \(K\)-theory for inductive limits, established in
-Chapter~9, gives
+Continuity of \(K_0\), proved in Chapter~9, and of \(K_1\), proved
+in Chapter~10, gives
 \begin{align*}
   K_i(A_\theta)
     &\cong
@@ -15818,8 +16648,9 @@ isomorphic to \(\mathbb Z^2\).  The building blocks already have groups
 of this rank, but this observation does not make the connecting maps
 formal.  On \(K_0\), their action must be compatible with the order and
 with the distinguished unit.  On \(K_1\), it must encode the winding data
-which yield the required direct limit \(\mathbb Z^2\).  The concrete maps
-constructed by Elliott and Evans accomplish both tasks simultaneously.
+which yield the required direct limit \(\mathbb Z^2\).
+The connecting maps obtained above exist by perturbation; this argument
+does not compute their winding numbers or multiplicity matrices.
 
 This also explains why the Effros--Shen system and the Elliott--Evans
 system should not be conflated.  The former is an AF inductive system whose
@@ -15835,9 +16666,13 @@ Theorem~\ref{thm:ElliottEvansAT} makes a precise approximation statement:
 given a finite set \(F\subset A_\theta\) and \(\varepsilon>0\), there is
 a building block \(\mathcal B_k\) such that every element of \(F\) is
 within \(\varepsilon\) of the image of \(\mathcal B_k\) in the inductive
-limit realization.  The approximants are circle algebras, not matrix
-algebras, and the assertion is one of norm approximation of elements after
-the Elliott--Evans construction has been made.
+limit realization. The local construction also supplies embedded
+circle subalgebras approximating \(F\).
+The connecting homomorphisms in the inductive system have not been
+asserted to be injective; their stage images must not automatically be
+identified with the original embedded local subalgebras.
+Both statements concern norm approximation in \(A_\theta\), using circle
+variables rather than only matrix algebras.
 
 It does not assert that the clock-and-shift matrices of Chapter~21 converge
 to the canonical generators in operator norm, nor does it furnish a
@@ -15962,6 +16797,14 @@ framework to which that later metric analysis will be attached.
   \textit{The structure of the irrational rotation \(C^*\)-algebra},
   Annals of Mathematics (2) \textbf{138}, no.~3 (1993), 477--501,
   \url{https://doi.org/10.2307/2946553}.
+
+\bibitem{Thiel2019}
+  H. Thiel,
+  \textit{Inductive limits of projective \(C^*\)-algebras},
+  Journal of Noncommutative Geometry \textbf{13}, no.~4 (2019), 1435--1462,
+  \url{https://doi.org/10.4171/JNCG/350}.
+  Freely available version: \url{https://arxiv.org/abs/1105.1979}.
+  Section~3, in particular Proposition~3.5 and Corollary~3.10.
 
 \bibitem{ElliottLin1996}
   G. A. Elliott and Q. Lin,
@@ -16112,3 +16955,4 @@ framework to which that later metric analysis will be attached.
 
 \end{thebibliography}
 \end{document}
+
