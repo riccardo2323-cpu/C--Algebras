@@ -15180,8 +15180,8 @@ The central character of \(\rho_{z,w}\) is given by
   isomorphism.
 
   Let \(\pi\) be an irreducible representation of \(A_{p/q}\).  By Schur's
-  lemma, \(\pi\) maps every central element to a scalar.  Corollary~
-  \ref{cor:RationalRotationCentreSpectrum} therefore gives a point
+  lemma, \(\pi\) maps every central element to a scalar.
+  Corollary~\ref{cor:RationalRotationCentreSpectrum} therefore gives a point
   \((z,w)\in\mathbb T^2\) such that
   \[
     \pi(U^q)=z1,
@@ -15422,277 +15422,326 @@ Elliott--Evans construction.
 
 \chapter{The Elliott--Evans AT Decomposition}
 
-The preceding chapter identified the only plausible elementary building
-blocks for an approximation which retains both the matrix sizes dictated by
-continued fractions and the nontrivial \(K_1\)-theory of the rotation
-algebra.  Elliott and Evans proved that these blocks do in fact assemble
-into an inductive-limit description of \(A_\theta\).  This is a structural
-theorem, not a consequence of the scalar commutation-defect estimate of
-Chapter~21.
+The preceding chapter identified the circle-algebra blocks dictated by the
+continued fractions of \(\theta\).  We now prove that they approximate the
+canonical generators of \(A_\theta\), and hence that \(A_\theta\) is an AT
+algebra.  The argument follows the original two-tower construction of
+Elliott and Evans \cite[Sections~1--5]{ElliottEvans1993}.  The two towers
+are indispensable: one models \(U\), the other models \(V\), and their
+units are made complementary by a controlled unitary equivalence.
 
-\section{Two elementary lemmas}
+\section{The basic two-tower approximation}
 
-We first isolate the two general facts used in the construction. The first
-recognizes a circle algebra from a rational commutation relation.
-
-\begin{lemma}\label{lemma:CircleAlgebraRecognition}
-  Let \(X\) and \(W\) be unitaries in a unital \cstar\ such that
-  \[
-    \operatorname{sp}(X)=\mathbb T,
-    \qquad W^m=1,
-    \qquad XW=\eta^{-p}WX,
-    \qquad \eta=e^{2\pi i/m},
-  \]
-  where \(m\geq1\) and \((p,m)=1\). Then
-  \[
-    C^*(X,W)\cong M_m(C(\mathbb T)).
-  \]
-\end{lemma}
-
-\begin{proof}
-  The spectral projections of \(W\) are
-  \[
-    e_j=\frac1m\sum_{k=0}^{m-1}\eta^{-jk}W^k,
-    \qquad 0\leq j<m.
-  \]
-  They are mutually orthogonal, have sum one, and \(X\) permutes them in a
-  single cycle because \((p,m)=1\). After relabelling them, we may suppose
-  that \(Xe_jX^*=e_{j+1}\), with indices read modulo \(m\). The elements
-  \[
-    e_{j+1,j}=e_{j+1}Xe_j
-  \]
-  and their products and adjoints form a full system of matrix units. The
-  remaining corner variable is the unitary \(e_0X^me_0\). Indeed, \(X^m\)
-  commutes with every \(e_j\), and its restrictions to the corners
-  \(e_jC^*(X,W)e_j\) are unitarily equivalent. Their common spectrum is
-  therefore \(\operatorname{sp}(X^m)=\mathbb T\). Hence
-  \[
-    e_0C^*(X,W)e_0=C^*(e_0X^me_0)\cong C(\mathbb T),
-  \]
-  and the matrix units identify the whole algebra with
-  \(M_m(C(\mathbb T))\).
-\end{proof}
-
-The second fact explains how the Morita-equivalence calculation below
-produces an actual corner isomorphism. We use the convention that the left
-and right inner products of a \(B\)-\(A\) imprimitivity bimodule \(Y\) are
-denoted by \({}_B\langle\cdot,\cdot\rangle\) and
-\(\langle\cdot,\cdot\rangle_A\), respectively.
-
-\begin{lemma}[Twisted Fourier transform]\label{lemma:TwistedFourierCorner}
-  Let \(Y\) be a \(B\)-\(A\) imprimitivity bimodule and let \(f\in Y\)
-  satisfy \({}_B\langle f,f\rangle=1_B\). Then
-  \[
-    e=\langle f,f\rangle_A
-  \]
-  is a projection and
-  \[
-    \Phi_f\colon B\longrightarrow eAe,
-    \qquad
-    \Phi_f(b)=\langle f,bf\rangle_A,
-  \]
-  is a \(^*\)-isomorphism. Its inverse is
-  \[
-    \Phi_f^{-1}(eae)={}_B\langle fa,f\rangle.
-  \]
-\end{lemma}
-
-\begin{proof}
-  The compatibility identity
-  \[
-    {}_B\langle x,y\rangle z=x\langle y,z\rangle_A
-  \]
-  gives
-  \[
-    e^2
-      =\langle f,f\rangle_A\langle f,f\rangle_A
-      =\langle f,{}_B\langle f,f\rangle f\rangle_A=e,
-  \]
-  and \(e=e^*\). The same identity shows directly that \(\Phi_f\) is
-  multiplicative and preserves adjoints. Substituting the two displayed
-  formulas into one another and using
-  \({}_B\langle f,f\rangle=1_B\) proves that they are inverse maps.
-\end{proof}
-
-\section{The Elliott--Lin cut-down}
-
-We now prove the approximation statement which supplies the substantive
-part of the Elliott--Evans theorem. The proof is the two-dimensional
-specialization of the cut-down calculation in
-\cite[pp.~122--130]{ElliottLin1996}; its Morita equivalence is Rieffel's
-Schwartz-space construction \cite{Rieffel1988}.
-
-Let
+We continue to write \(\gamma_{z,w}\) for the gauge automorphism determined
+by
 \[
-  \frac pq<\theta<\frac{p'}{q'}
-\]
-be consecutive convergents, with \(q<q'\), and put
-\[
-  \alpha=q\theta-p,
+  \gamma_{z,w}(U)=zU,
   \qquad
-  \alpha'=p'-q'\theta.
+  \gamma_{z,w}(V)=wV.
 \]
-Proposition~\ref{prop:ConvergentErrorPartition} gives
-\begin{equation}\label{eq:ElliottLinPartition}
-  q'\alpha+q\alpha'=1.
-\end{equation}
-Moreover, \(q\alpha'<1/2\), while \(q,q'\to\infty\) and
-\(\alpha,\alpha'\to0\) along the continued fraction expansion.
+The following is the quantitative core of the construction.
 
-\begin{proposition}[Elliott--Lin cut-down]
-  \label{prop:ElliottLinCutDown}
-  For each pair of consecutive convergents as above there are complementary
-  projections \(e_0,e_1\in A_\theta\) and unital subalgebras
+\begin{theorem}[Elliott--Evans approximation theorem]
+  \label{thm:ElliottEvansApproximation}
+  There is a continuous function \(C\colon(0,\infty)\to(0,\infty)\) with
+  the following property.  Suppose that
   \[
-    D_0\subseteq e_0A_\theta e_0,
+    \begin{pmatrix}p'&p\\q'&q\end{pmatrix}\in\operatorname{SL}(2,\mathbb Z),
+    \qquad q,q'>0,
+    \qquad \frac pq<\theta<\frac{p'}{q'},
+  \]
+  and put
+  \[
+    \kappa=\frac{\theta-p/q}{p'/q'-\theta}.
+  \]
+  Then \(A_\theta\) contains a unital subalgebra
+  \[
+    D_\theta(p/q,p'/q')
+      \cong M_q(C(\mathbb T))\oplus M_{q'}(C(\mathbb T))
+  \]
+  and elements \(\widetilde U,\widetilde V\in D_\theta(p/q,p'/q')\)
+  such that
+  \[
+    \max\{\lVert U-\widetilde U\rVert,
+             \lVert V-\widetilde V\rVert\}
+      \leq C(\kappa)\max\left\{\frac1q,\frac1{q'}\right\}.
+  \]
+  The subalgebra and the two approximants may be chosen continuously as
+  \(\theta\) varies in \((p/q,p'/q')\).
+\end{theorem}
+
+\begin{proof}
+  Set
+  \[
+    \beta=p'-q'\theta,
     \qquad
-    D_1\subseteq e_1A_\theta e_1
+    \beta'=q\theta-p.
+  \]
+  Both numbers are positive and unimodularity gives the fundamental
+  partition identity
+  \begin{equation}\label{eq:EETowerPartition}
+    q\beta+q'\beta'=qp'-q'p=1.
+  \end{equation}
+  Notice also that
+  \[
+    \kappa=\frac{q'\beta'}{q\beta}.
+  \]
+
+  We first build a tower of height \(q\).  Choose smooth functions
+  \(f,g\in C(\mathbb T)=C^*(U)\), with \(0\leq f\leq1\), such that \(f\)
+  is supported in an interval of length \(1/q\), has integral \(\beta\),
+  and
+  \[
+    g+V^{-q'}gV^{q'}=(f-f^2)^{1/2},
+    \qquad
+    (f+V^{q'}fV^{-q'})g=g.
+  \]
+  The usual Rieffel calculation then shows that
+  \begin{equation}\label{eq:EERieffelBase}
+    e_\beta=V^{-q'}g+f+gV^{q'}
+  \end{equation}
+  is a projection of trace \(\beta\) and \(K_0\)-class \((p',-q')\).
+  If
+  \[
+    \alpha=\gamma_{e^{2\pi ip/q},1},
+  \]
+  the projections \(\alpha^j(e_\beta)\), \(0\leq j<q\), are mutually
+  orthogonal.  Their sum will be denoted by \(r\).
+
+  Apply the Fourier automorphism \(U\mapsto V\), \(V\mapsto U^{-1}\) to
+  the same construction, with \((q',\beta')\) in place of
+  \((q,\beta)\).  This gives a projection \(e_{\beta'}\) of trace
+  \(\beta'\) and class \((-p,q)\).  With
+  \[
+    \alpha'=\gamma_{1,e^{-2\pi ip'/q'}},
+  \]
+  the projections \((\alpha')^j(e_{\beta'})\), \(0\leq j<q'\), form a
+  second tower; write \(s\) for their sum.  Equation
+  \eqref{eq:EETowerPartition} says that \(\tau(r)+\tau(s)=1\), and the
+  corresponding \(K_0\)-calculation gives
+  \[
+    [s]_0=[1-r]_0.
+  \]
+
+  More is needed than equality of traces.  Both \(s\) and \(1-r\) belong
+  to the fixed-point algebra
+  \[
+    B=C^*(U^q,V^{q'})\cong A_{qq'\theta}.
+  \]
+  We must first check that their equality in \(K_0(A_\theta)\) already
+  holds in \(K_0(B)\).  The map induced by the inclusion
+  \(B\hookrightarrow A_\theta\) is injective: its image contains the
+  independent classes
+  \[
+    [1]_0=(1,0),
+    \qquad
+    [r]_0=q(p',-q').
+  \]
+  Since both \(K_0\)-groups have rank two, a homomorphism whose image
+  contains two independent elements has trivial kernel.  Hence
+  \[
+    [s]_0=[1-r]_0
+    \quad\text{in }K_0(B).
+  \]
+  Their complements also have the same \(K_0(B)\)-class.  Cancellation in
+  the rotation algebra \(B\) supplies partial isometries matching both
+  pairs, and their sum is a unitary \(w\in B\) such that
+  \[
+    wsw^*=1-r.
+  \]
+  We recall why this unitary can be controlled.  Modulo integers,
+  \[
+    qq'\theta=\frac{\kappa}{1+\kappa}.
+  \]
+  After rounding the corners of the functions used in
+  \eqref{eq:EERieffelBase}, the projections \(s\) and \(1-r\) are
+  differentiable continuous fields over \(0<t<1\), where
+  \(t=\kappa/(1+\kappa)\).  Local partial isometries between two such
+  fields can be glued over intervals: at a common endpoint their quotient
+  is a unitary in a Rieffel corner, and such a unitary is a monomial in the
+  two corner generators multiplied by finitely many exponentials.  The
+  monomial and each exponential extend continuously to neighbouring
+  fibres.  Smoothing the resulting field under the gauge action, followed
+  by polar decomposition, gives a differentiable field of unitaries
+  \(w(t)\) with \(w(t)s(t)w(t)^*=1-r(t)\).  On every compact subinterval
+  the two gauge derivatives of \(w(t)\) are uniformly bounded.  Consequently
+  there is a continuous function \(C_1(\kappa)\) such that
+  \begin{equation}\label{eq:EEUnitaryControl}
+    \max\{\lVert UwU^*-w\rVert,\lVert VwV^*-w\rVert\}
+      \leq C_1(\kappa)
+        \max\left\{\frac1q,\frac1{q'}\right\}.
+  \end{equation}
+  This is the continuous-field argument of
+  \cite[pp.~482--487, Lemma~2]{ElliottEvans1993}.
+
+  The smoothed base projections satisfy, for another continuous function
+  \(C_0\),
+  \begin{align}
+    \lVert Ue_\beta-e_\beta\rVert,
+    \quad
+    \lVert Ve_\beta V^*-\alpha(e_\beta)\rVert
+      &\leq C_0(\kappa)\max\{q^{-1},(q')^{-1}\},
+      \label{eq:EEFirstBaseEstimates}\\
+    \lVert Ue_{\beta'}U^*-\alpha'(e_{\beta'})\rVert,
+    \quad
+    \lVert Ve_{\beta'}-e_{\beta'}\rVert
+      &\leq C_0(\kappa)\max\{q^{-1},(q')^{-1}\}.
+      \label{eq:EESecondBaseEstimates}
+  \end{align}
+  Indeed, conjugation translates the functions defining the projections;
+  a first-order Taylor estimate bounds the change by the relevant gauge
+  derivative times \(\beta\) or \(\beta'\).  The derivative bounds are of
+  order \(q\) and \(q'\), while
+  \(\beta<1/q\) and \(\beta'<1/q'\), giving precisely
+  \eqref{eq:EEFirstBaseEstimates}--\eqref{eq:EESecondBaseEstimates}.
+
+  We now close the first tower.  Put \(e_{11}=e_\beta\),
+  \(e_{22}=\alpha(e_\beta)\), and take the partial-isometric part
+  \(e_{21}\) of the polar decomposition of \(e_{22}Ve_{11}\).  When the
+  estimate is non-vacuous,
+  \((e_{22}Ve_{11})^*(e_{22}Ve_{11})\) and
+  \((e_{22}Ve_{11})(e_{22}Ve_{11})^*\) are within distance less than one
+  of \(e_{11}\) and \(e_{22}\), respectively.  Functional calculus
+  therefore gives
+  \(e_{21}^*e_{21}=e_{11}\) and \(e_{21}e_{21}^*=e_{22}\).
+  Its \(\alpha\)-translates complete to matrix units
+  \((e_{ij})_{1\leq i,j\leq q}\) with unit \(r\).  The last translate has
+  the form
+  \[
+    \alpha^{q-1}(e_{21})=z_qe_{1q},
+    \qquad z_q\in e_{11}A_\theta e_{11}\ \text{unitary}.
+  \]
+  Orthogonality of the supports and ranges of the translates turns a sum
+  of \(q\) local errors into their supremum, rather than their sum.  Thus
+  \begin{align}
+    \operatorname{dist}\left(Ur,C^*((e_{ij}),z_q)\right)
+      &\leq3C_0(\kappa)\max\{q^{-1},(q')^{-1}\},\\
+    \operatorname{dist}\left(Vr,C^*((e_{ij}),z_q)\right)
+      &\leq3C_0(\kappa)\max\{q^{-1},(q')^{-1}\}.
+  \end{align}
+  The matrix units and \(z_q\) generate a quotient of
+  \(M_q(C(\mathbb T))\).  At this stage we postpone checking that the
+  spectrum of the closing unitary is the whole circle.
+
+  The second tower gives, in exactly the same way, matrix units of size
+  \(q'\) and a closing unitary, hence a quotient of
+  \(M_{q'}(C(\mathbb T))\).  Conjugating this block by \(w\) places its
+  unit at \(1-r\).  Equation \eqref{eq:EEUnitaryControl} shows that the
+  conjugation adds at most \(C_1(\kappa)\max\{q^{-1},(q')^{-1}\}\) to each
+  approximation error.  The two blocks are now orthogonal and their units
+  sum to one.
+
+  It remains to exclude proper quotients of the two circle algebras.  By
+  construction, the approximant to \(U\) in the first summand and the
+  approximant to \(V\) in the second have trivial \(K_1\)-class.  Whenever
+  the estimate is strictly smaller than two, the direct-sum approximants
+  have the same \(K_1(A_\theta)\)-classes as \(U\) and \(V\).  Since these
+  two classes generate \(K_1(A_\theta)\cong\mathbb Z^2\), the approximant
+  to \(V\) in the first summand and the approximant to \(U\) in the second
+  must both have nonzero \(K_1\)-class.  A unitary whose spectrum omits a
+  point of \(\mathbb T\) has a continuous logarithm and is null-homotopic.
+  Thus both closing unitaries have full spectrum, and the two quotients are
+  \(M_q(C(\mathbb T))\) and \(M_{q'}(C(\mathbb T))\).
+
+  If the numerical estimate is at least two, it is vacuous.  In that case
+  the closing unitaries may be replaced, within the same continuously
+  varying corners, by full-spectrum extensions; this is the final
+  extension step of \cite[Lemma~2 and p.~491]{ElliottEvans1993}, and it
+  does not alter a vacuous bound.  Hence in every case the direct sum is
+  the desired algebra \(D_\theta(p/q,p'/q')\).  Taking, for example,
+  \[
+    C(\kappa)=2\bigl(3C_0(\kappa)+C_1(\kappa)\bigr)
+  \]
+  proves the estimate.  Every ingredient was chosen as a continuous field,
+  so the final subalgebra and approximants depend continuously on
+  \(\theta\).  This completes the proof of
+  \cite[Theorem~1]{ElliottEvans1993}.
+\end{proof}
+
+\section{Balanced unimodular intervals}
+
+The constant in Theorem~\ref{thm:ElliottEvansApproximation} depends on the
+ratio \(\kappa\).  It is therefore not enough that the denominators tend to
+infinity: the two errors must remain comparable.  The needed arithmetic
+fact is \cite[Lemma~3]{ElliottEvans1993}.
+
+\begin{lemma}[Elliott--Evans]\label{lemma:EEBalancedIntervals}
+  Let \(\theta\) be irrational.  There are infinitely many matrices
+  \[
+    \begin{pmatrix}p'&p\\q'&q\end{pmatrix}
+      \in\operatorname{SL}(2,\mathbb Z),
+    \qquad q,q'>0,
   \]
   such that
   \[
-    D_0\cong M_{q'}(C(\mathbb T)),
+    \frac pq<\theta<\frac{p'}{q'},
     \qquad
-    D_1\cong M_q(C(\mathbb T)).
+    \frac14<\frac{\theta-p/q}{p'/q'-\theta}<4.
   \]
-  As \(q\to\infty\),
-  \[
-    \lVert[e_0,U]\rVert+\lVert[e_0,V]\rVert\longrightarrow0,
-  \]
-  and the two compressed generators satisfy
-  \begin{align}
-    \operatorname{dist}(e_0Ue_0,D_0)&\leq\frac{12}{\sqrt q},
-    &
-    \operatorname{dist}(e_0Ve_0,D_0)&\leq\frac{6\pi}{q},
-    \label{eq:ElliottLinFirstCorner}\\
-    \operatorname{dist}(e_1Ue_1,D_1)
-      &\leq4\left(\frac\pi q+\frac3{\sqrt q}\right),
-    &
-    \operatorname{dist}(e_1Ve_1,D_1)&\leq6\pi\alpha.
-    \label{eq:ElliottLinSecondCorner}
-  \end{align}
-\end{proposition}
+\end{lemma}
 
 \begin{proof}
-  Choose a smooth function \(f_0\colon\mathbb R\to[0,1]\), supported in
-  \([0,1/q']\), which is one on
-  \([q\alpha'/q',\alpha]\) and satisfies
+  Consecutive convergents give infinitely many unimodular intervals
+  containing \(\theta\).  Starting from one of them, interchange the two
+  sides and replace \(\theta\) by \(-\theta\), if necessary, so that
+  \(q/q'<1\).  If the mediant lies to the right of \(\theta\), replace the
+  right endpoint by the mediant and repeat.  This stops after finitely many
+  steps, and we may therefore assume
   \[
-    f_0(t-\alpha)=1-f_0(t)
-    \qquad(\alpha\leq t\leq1/q').
+    \frac{p+p'}{q+q'}<\theta.
   \]
-  For \(0\leq X\leq1\), define periodic functions
-  \begin{align*}
-    F(X)&=\sum_{n\in\mathbb Z}
-      f_0\left(\frac X{q'}+\frac n{q'}\right),\\
-    G(X)&=
-    \begin{cases}
-      \displaystyle\sum_{n\in\mathbb Z}
-      \sqrt{
-        f_0\left(\frac X{q'}+\frac n{q'}\right)
-        \left(1-f_0\left(\frac X{q'}+\frac n{q'}\right)\right)},
-        &\alpha\leq X/q'\leq1/q',\\[6pt]
-      0,&0\leq X/q'\leq\alpha.
-    \end{cases}
-  \end{align*}
-  Functional calculus in \(C^*(V)\) now gives the Powers--Rieffel
-  projection
-  \begin{equation}\label{eq:ElliottLinProjection}
-    e_0=U^qG(V^{-q'})+F(V^{-q'})+G(V^{-q'})U^{-q},
-    \qquad e_1=1-e_0.
-  \end{equation}
-  Indeed, the symmetry imposed on \(f_0\) is precisely the pair of
-  identities which makes the off-diagonal coefficients in \(e_0^2-e_0\)
-  vanish and makes its central coefficient zero. The canonical trace is
+  Let \(a\geq1\) be maximal with
   \[
-    \tau(e_0)=q'\alpha,
-    \qquad
-    \tau(e_1)=q\alpha',
+    \frac{p+ap'}{q+aq'}<\theta.
   \]
-  in agreement with \eqref{eq:ElliottLinPartition}. Commuting \(U\) and
-  \(V\) through \eqref{eq:ElliottLinProjection} replaces the arguments of
-  \(f_0\) by the translates determined by
-  \(q\theta-p=\alpha\) and \(p'-q'\theta=\alpha'\). The square-root
-  estimate used in \cite[Lemma~2]{ElliottLin1996}, applied to these
-  translates, gives
+  Then
   \[
-    \lVert[e_0,U]\rVert+\lVert[e_0,V]\rVert\longrightarrow0.
+    \frac pq<\frac{p+ap'}{q+aq'}<\theta
+      <\frac{p+(a+1)p'}{q+(a+1)q'}<\frac{p'}{q'}.
+  \]
+  If
+  \[
+    \lambda=\frac{\theta-p/q}{p'/q'-\theta},
+  \]
+  unimodularity reduces the two endpoint comparisons to
+  \[
+    a\frac{q'}q<\lambda<(a+1)\frac{q'}q.
   \]
 
-  We record the corner calculation, including the estimates, because this
-  is the step which cannot be recovered from the continued-fraction
-  recurrence alone. Apply Rieffel's equivalence bimodule associated with a
-  lattice \(D\) and its annihilator \(D^\perp\) in
-  \(M\times\widehat M\), where
+  Put \(b=\lfloor a/2\rfloor\) and replace the left endpoint by
+  \((p+bp')/(q+bq')\).  The new pair is still unimodular and brackets
+  \(\theta\).  For its error ratio \(\lambda_1\), the same calculation
+  gives
   \[
-    M=\mathbb R\times\mathbb Z_q\times\mathbb Z_{q'}.
+    \frac{a-b}{b+q/q'}<\lambda_1
+      <\frac{a+1-b}{b+q/q'}.
   \]
-  Its dense submodule is the Schwartz space \(\mathcal S(M)\). For the
-  first corner take the vector supported on the zero elements of the two
-  finite cyclic factors and having real component \(\sqrt{f_0}\). After
-  normalization, its left inner product is one and its right inner product
-  is \(e_0\). Lemma~\ref{lemma:TwistedFourierCorner} therefore identifies
-  \(e_0A_\theta e_0\) with the twisted group algebra of \(D^\perp\).
+  If \(a=2b\), this implies \(1/2<\lambda_1<2\); if
+  \(a=2b+1>1\), it implies \(1<\lambda_1<3\).  Thus the required bounds
+  follow whenever \(a>1\).
 
-  In the natural frame of that twisted group algebra there are unitaries
-  \(S_0,T_0\) such that
+  It remains to consider the case in which \(a=1\) eventually at every
+  step.  This is precisely the case in which all but finitely many partial
+  quotients of \(\theta\) are equal to one.  For successive convergents we
+  then have \(q'/q\to(1+\sqrt5)/2\), and the unweakened comparison above
+  gives
   \[
-    \operatorname{sp}(S_0)=\mathbb T,
-    \qquad T_0^{q'}=1,
-    \qquad
-    S_0T_0=e^{-2\pi ip'/q'}T_0S_0.
+    \frac{q'}q<\lambda_1<2\frac{q'}q.
   \]
-  The inner products of the translated Schwartz vector vanish outside two
-  adjacent Fourier coefficients. Applying the elementary inequality for
-  their positive square roots and summing those two coefficients gives
-  \begin{align*}
-    \bigl\lVert\Phi_0^{-1}(e_0Ue_0)-S_0\bigr\rVert
-      &\leq\frac{12}{\sqrt q},\\
-    \bigl\lVert\Phi_0^{-1}(e_0Ve_0)-T_0\bigr\rVert
-      &\leq\frac{6\pi}{q}.
-  \end{align*}
-  Since \((p',q')=1\), Lemma~\ref{lemma:CircleAlgebraRecognition} shows that
-  \[
-    C^*(S_0,T_0)\cong M_{q'}(C(\mathbb T)).
-  \]
-  Its image under \(\Phi_0\) is the required algebra \(D_0\), and the last
-  two estimates are \eqref{eq:ElliottLinFirstCorner}.
-
-  For the complementary corner one uses the Schwartz vector obtained from
-  \(\sqrt{1-f_0}\) on one half of its support and from a translated copy of
-  \(\sqrt{f_0}\) on the other. Its left inner product is one and its right
-  inner product is \(e_1\). The corresponding natural-frame unitaries
-  \(S_1,T_1\) satisfy the hypotheses of
-  Lemma~\ref{lemma:CircleAlgebraRecognition} with \(m=q\). Thus
-  \[
-    C^*(S_1,T_1)\cong M_q(C(\mathbb T)).
-  \]
-  The same two-coefficient computation gives
-  \begin{align*}
-    \bigl\lVert\Phi_1^{-1}(e_1Ue_1)-S_1\bigr\rVert
-      &\leq4\left(\frac\pi q+\frac3{\sqrt q}\right),\\
-    \bigl\lVert\Phi_1^{-1}(e_1Ve_1)-T_1\bigr\rVert
-      &\leq6\pi\alpha.
-  \end{align*}
-  Taking \(D_1=\Phi_1(C^*(S_1,T_1))\) proves
-  \eqref{eq:ElliottLinSecondCorner} and completes the construction.
+  For all sufficiently large pairs, therefore,
+  \(1<\lambda_1<4\).  The construction never decreases the denominators,
+  so applying it to arbitrarily late convergents yields infinitely many
+  distinct balanced intervals.
 \end{proof}
-
-\begin{remark}
-  The last calculation is not an appeal to the Elliott--Evans theorem. It
-  is the independent cut-down proof of Elliott and Lin. The functions in
-  \eqref{eq:ElliottLinProjection}, the two twisted Fourier transforms, and
-  all four constants in
-  \eqref{eq:ElliottLinFirstCorner}--\eqref{eq:ElliottLinSecondCorner} are
-  those computed in \cite[pp.~124--130]{ElliottLin1996}.
-\end{remark}
 
 \section{From local approximation to an inductive limit}
 
-We shall use the following standard local characterization of AT algebras.
-For completeness, the perturbation argument is included.
+We shall use the standard local characterization of AT algebras.  The
+perturbation argument is included because it is the precise bridge from
+Theorem~\ref{thm:ElliottEvansApproximation} to an inductive system.
 
 \begin{lemma}\label{lemma:LocalCircleApproximationAT}
-  Let \(A\) be a separable unital \cstar. Suppose that, for every finite
+  Let \(A\) be a separable unital \cstar.  Suppose that, for every finite
   set \(\mathcal F\subset A\) and every \(\varepsilon>0\), there is a
   unital subalgebra \(D\subset A\), isomorphic to a finite direct sum of
   matrix algebras over \(C(\mathbb T)\), such that
@@ -15704,149 +15753,170 @@ For completeness, the perturbation argument is included.
 \end{lemma}
 
 \begin{proof}
-  Each algebra \(M_r(C(\mathbb T))\) is generated by a system of matrix
-  units and one unitary in a diagonal corner. These relations are stable:
-  approximate matrix units can be perturbed to matrix units, and an
-  approximate unitary can be replaced by the unitary in its polar
-  decomposition. The same holds for finite direct sums, after first
-  perturbing their almost central summand projections.
+  A matrix algebra over \(C(\mathbb T)\) is generated by matrix units and
+  one unitary in a diagonal corner.  These relations are stable: approximate
+  matrix units may be perturbed to matrix units, and an approximate unitary
+  may be replaced by the unitary in its polar decomposition.  The same is
+  true for finite direct sums, after perturbing the almost central summand
+  projections.
 
   Let \((a_n)\) be dense in the unit ball of \(A\), and choose a summable
-  sequence \((\varepsilon_n)\) of positive numbers. Inductively apply the
-  hypothesis to \(a_1,\ldots,a_n\) and to a fixed finite generating set of
-  the preceding circle algebra \(D_{n-1}\). Stability of the relations
-  gives a unital homomorphism
+  sequence \((\varepsilon_n)\) of positive numbers.  Inductively apply the
+  hypothesis to \(a_1,\ldots,a_n\) and to a finite generating set of the
+  preceding circle algebra \(D_{n-1}\).  Stability gives a unital
+  homomorphism
   \[
     \varphi_{n-1}\colon D_{n-1}\longrightarrow D_n
   \]
-  which, on that generating set, differs from the inclusion into \(A\) by
-  less than \(\varepsilon_n\). Consequently the canonical maps of the
-  inductive system \((D_n,\varphi_n)\) form a Cauchy sequence on a dense
-  \(^*\)-subalgebra. Their limit is a homomorphism
+  which differs from the inclusion into \(A\), on those generators, by
+  less than \(\varepsilon_n\).  The resulting maps into \(A\) are Cauchy on
+  a dense \(^*\)-subalgebra and hence define a homomorphism
   \[
     \varinjlim(D_n,\varphi_n)\longrightarrow A.
   \]
-  At the \(n\)-th step we may also require the approximation on a finite
-  \(2^{-n}\)-net in the unit ball of each of the first \(n\) stages. Since
-  their inclusions into \(A\) are isometric and the accumulated errors are
-  summable, the limit homomorphism is isometric on a dense union. It is
-  surjective because its image approximates every \(a_n\). Hence it is an
-  isomorphism, and \(A\) is an AT algebra.
+  To control injectivity, choose a countable dense subset of the unit ball
+  of every \(D_i\), enumerate all these elements as they appear, and add
+  successively larger finite initial segments to the control sets.  Choose
+  the later perturbation tolerances diagonally so that the accumulated
+  error on the \(m\)-th nonzero controlled element is less than
+  \(2^{-m}\) times its norm.  Since the original inclusions into \(A\) are
+  isometric, the usual one-sided approximate-intertwining estimate then
+  makes the limit map isometric on a dense union.  Its range is dense
+  because it approximates every \(a_n\), and it is closed because the map
+  is isometric.  It is therefore an isomorphism.
 \end{proof}
 
-\section{The theorem}
-
-We can now prove the main result of \cite{ElliottEvans1993}, using the
-shorter cut-down argument of \cite{ElliottLin1996}.
+\section{The AT theorem}
 
 \begin{theorem}[Elliott--Evans]\label{thm:ElliottEvansAT}
-  Let \(\theta\in(0,1)\setminus\mathbb Q\). For every finite set
-  \(\mathcal F\subset A_\theta\) and every \(\varepsilon>0\), there are
-  consecutive convergent denominators \(q<q'\) and a unital subalgebra
-  \[
-    D\subset A_\theta,
-    \qquad
-    D\cong M_{q'}(C(\mathbb T))\oplus M_q(C(\mathbb T)),
-  \]
-  such that
-  \[
-    \operatorname{dist}(a,D)<\varepsilon
-    \qquad(a\in\mathcal F).
-  \]
-  Consequently there are unital connecting homomorphisms \(\varphi_k\)
-  and pairs \((r_k,s_k)\) of successive convergent denominators for which
-  \[
-    A_\theta\cong
-    \varinjlim\bigl(
-      M_{r_k}(C(\mathbb T))\oplus M_{s_k}(C(\mathbb T)),
-      \varphi_k
-    \bigr).
-  \]
-  In particular, \(A_\theta\) is an AT algebra.
+  If \(\theta\in(0,1)\setminus\mathbb Q\), then \(A_\theta\) is a unital
+  inductive limit of finite direct sums of matrix algebras over
+  \(C(\mathbb T)\).  In particular, \(A_\theta\) is an AT algebra.
 \end{theorem}
 
 \begin{proof}
-  First suppose that \(\mathcal F=\{U,V\}\). Apply
-  Proposition~\ref{prop:ElliottLinCutDown} and put
+  Choose the infinitely many balanced unimodular intervals supplied by
+  Lemma~\ref{lemma:EEBalancedIntervals}.  In its proof the construction is
+  applied to arbitrarily late pairs of consecutive convergents and does
+  not decrease either denominator.  Thus both denominators tend to
+  infinity, while the ratios \(\kappa\) remain in the compact interval
+  \([1/4,4]\).  Since \(C\) in
+  Theorem~\ref{thm:ElliottEvansApproximation} is continuous,
   \[
-    D=D_0\oplus D_1\subset A_\theta.
+    \sup_{1/4\leq t\leq4}C(t)<\infty.
   \]
-  Since \(e_0+e_1=1\), for \(x=U,V\) we have
+  The theorem therefore gives unital subalgebras
   \[
-    x-(e_0xe_0+e_1xe_1)=e_0xe_1+e_1xe_0,
+    M_q(C(\mathbb T))\oplus M_{q'}(C(\mathbb T))\subset A_\theta
   \]
-  and therefore
-  \[
-    \lVert x-(e_0xe_0+e_1xe_1)\rVert
-      \leq2\lVert[e_0,x]\rVert.
-  \]
-  The commutator term and all four errors in
-  \eqref{eq:ElliottLinFirstCorner}--\eqref{eq:ElliottLinSecondCorner} tend
-  to zero. Thus \(U\) and \(V\) are arbitrarily close to \(D\).
+  whose distances from both \(U\) and \(V\) tend to zero.
 
   Every element of \(A_\theta=C^*(U,V)\) is a norm limit of a
-  noncommutative polynomial in \(U,V,U^*,V^*\). Approximate the finitely
-  many elements of \(\mathcal F\) by such polynomials. Uniform continuity
-  of these finitely many polynomial expressions shows that, on choosing
-  \(q\) sufficiently large, every element of \(\mathcal F\) is within
-  \(\varepsilon\) of \(D\). Lemma~\ref{lemma:LocalCircleApproximationAT}
-  now supplies the asserted inductive system and proves that \(A_\theta\)
-  is AT.
+  noncommutative polynomial in \(U,V,U^*,V^*\).  Hence every finite subset
+  of \(A_\theta\) is approximated arbitrarily closely by one of the displayed
+  circle algebras.  Lemma~\ref{lemma:LocalCircleApproximationAT} now gives
+  the required inductive-limit decomposition.  This is the first assertion
+  of \cite[Theorem~4]{ElliottEvans1993}.
 \end{proof}
 
-The proof shows more than the abstract existence of an inductive system:
-the two summands at each approximation stage are the complementary corners
-of the explicit projection \eqref{eq:ElliottLinProjection}. Their matrix
-sizes are the consecutive denominators \(q'\) and \(q\), while their units
-have traces \(q'\alpha\) and \(q\alpha'\), whose sum is one by
-\eqref{eq:ElliottLinPartition}.
+\section{A natural explicit inductive system}
 
-\section{K-theory and the role of the connecting maps}
+The preceding proof produces an inductive system by perturbing successive
+local approximants; it does not claim that those perturbation maps have a
+canonical formula.  Elliott and Evans give a particularly natural abstract
+system separately in \cite[Remark~5]{ElliottEvans1993}.  We record it
+because it displays both the continued-fraction multiplicities and the two
+winding directions.
 
-Continuity of \(K\)-theory for inductive limits, established in
-Chapter~9, gives
-\begin{align*}
-  K_i(A_\theta)
-    &\cong
-      \varinjlim\bigl(K_i(\mathcal B_k),(\varphi_k)_*\bigr),
-      \qquad i=0,1,\\
-  \mathcal B_k
-    &=M_{r_k}(C(\mathbb T))\oplus M_{s_k}(C(\mathbb T)).
-\end{align*}
-By Chapter~13, both \(K_0(A_\theta)\) and \(K_1(A_\theta)\) are
-isomorphic to \(\mathbb Z^2\).  The building blocks already have groups
-of this rank, but this observation does not make the connecting maps
-formal.  On \(K_0\), their action must be compatible with the order and
-with the distinguished unit.  On \(K_1\), it must encode the winding data
-which yield the required direct limit \(\mathbb Z^2\).  The concrete maps
-constructed by Elliott and Evans accomplish both tasks simultaneously.
+Write \(\theta=[a_0;a_1,a_2,\ldots]\), put
+\[
+  M(a)=\begin{pmatrix}a&1\\1&0\end{pmatrix},
+  \qquad
+  P_n=M(a_{4n})M(a_{4n-1})M(a_{4n-2})M(a_{4n-3}),
+\]
+and define
+\[
+  \binom{r_n}{s_n}=P_n\cdots P_1\binom10,
+  \qquad
+  B_n=M_{r_n}(C(\mathbb T))\oplus M_{s_n}(C(\mathbb T)).
+\]
+Discarding a finite initial segment if necessary, all entries of the
+matrices \(P_n\) are positive.  Suppose
+\[
+  P_{n+1}=\begin{pmatrix}a&b\\c&d\end{pmatrix};
+\]
+then \(r_{n+1}=ar_n+bs_n\) and \(s_{n+1}=cr_n+ds_n\).
 
-This also explains why the Effros--Shen system and the Elliott--Evans
-system should not be conflated.  The former is an AF inductive system whose
-stages are finite-dimensional and whose limit has \(K_1=0\).  The latter
-is an AT inductive system whose stages carry circle variables and whose
-limit is \(A_\theta\).  Their common continued-fraction denominators
-express a shared arithmetic skeleton; their different building blocks
-record different operator-algebraic information.
+For \(m\geq1\), let
+\[
+  S_m(z)=
+  \begin{pmatrix}
+    0&&&z\\
+    1&0&&\\
+     &\ddots&\ddots&\\
+     &&1&0
+  \end{pmatrix}\in M_m(C(\mathbb T)).
+\]
+The homomorphism \(\varphi_n\colon B_n\to B_{n+1}\) is obtained as
+follows.  Into the first target summand, embed the first source summand with
+multiplicity \(a\), sending its central unitary \(z1_{r_n}\) to
+\(1_{r_n}\otimes S_a(z)\), and embed the second with multiplicity \(b\),
+sending \(z1_{s_n}\) to \(1_{s_n}\otimes S_b(1)\).  Into the second target
+summand, embed the first source summand with multiplicity \(c\), using
+\(S_c(1)\), and the second with multiplicity \(d\), using \(S_d(z)\).
+On the constant matrix subalgebras all four embeddings are the usual
+amplifications \(x\mapsto x\otimes1\).  The dimension identities above
+show that these four blocks fill the two target summands and that
+\(\varphi_n\) is unital.
+
+Under the rank bases for \(K_0(B_n)\cong\mathbb Z^2\),
+\[
+  (\varphi_n)_{*0}=P_{n+1}.
+\]
+The loop \(S_m(z)\) has determinant \((-1)^{m-1}z\), while \(S_m(1)\)
+has winding number zero.  Therefore, in the two standard winding bases,
+\[
+  (\varphi_n)_{*1}=\operatorname{id}_{\mathbb Z^2}.
+\]
+The continued-fraction matrix calculation of Chapter~20 shows that the
+limit has
+\[
+  (K_0,K_0^+,[1]_0)\cong
+    (\mathbb Z+\mathbb Z\theta,
+     (\mathbb Z+\mathbb Z\theta)\cap[0,\infty),1),
+  \qquad
+  K_1\cong\mathbb Z^2.
+\]
+The strict positivity of the connecting matrices from some stage onward
+gives simplicity.  For this particular system, the block maps above also
+force the inverse system of trace spaces to have a single point; Elliott
+and Evans verify this together with the displayed \(K\)-groups in
+\cite[Remark~5]{ElliottEvans1993}.  Thus the limit is unital, simple and
+has a unique trace.  The real-rank-zero criterion applies because \(K_0\)
+separates trace states, and the real-rank-zero AT classification theorem
+invoked in the second assertion of \cite[Theorem~4]{ElliottEvans1993}
+identifies this explicit limit with \(A_\theta\).
+
+This last identification uses classification; it is not part of the local
+two-tower estimate.  Conversely, the proof of
+Theorem~\ref{thm:ElliottEvansAT} establishes the AT property without first
+assuming the explicit formulas for the maps \(\varphi_n\).
 
 \section{What the approximation does and does not assert}
 
-Theorem~\ref{thm:ElliottEvansAT} makes a precise approximation statement:
-given a finite set \(F\subset A_\theta\) and \(\varepsilon>0\), there is
-a building block \(\mathcal B_k\) such that every element of \(F\) is
-within \(\varepsilon\) of the image of \(\mathcal B_k\) in the inductive
-limit realization.  The approximants are circle algebras, not matrix
-algebras, and the assertion is one of norm approximation of elements after
-the Elliott--Evans construction has been made.
+Theorem~\ref{thm:ElliottEvansApproximation} gives norm approximation inside
+\(A_\theta\) by circle algebras.  It does not say that the clock-and-shift
+matrices of Chapter~21 converge to \(U\) and \(V\) in operator norm, nor
+does it give a canonical embedding of a rational matrix fibre into
+\(A_\theta\).  The circle variables are essential: cutting both circles at
+one point kills \(K_1\) and leads instead to the AF embedding discussed at
+the end of Chapter~20.
 
-It does not assert that the clock-and-shift matrices of Chapter~21 converge
-to the canonical generators in operator norm, nor does it furnish a
-canonical embedding of a rational matrix fibre into \(A_\theta\).
-Neither does it by itself provide a metric convergence result in the sense
-of noncommutative metric geometry.  Such a result requires a choice of
-Lip-norms and quantitative estimates comparing the resulting compact
-quantum metric spaces.  The present part has established the algebraic
-framework to which that later metric analysis will be attached.
+Nor does the AT decomposition by itself provide convergence in a
+noncommutative metric geometry.  Such a statement requires additional
+Lip-norms and quantitative comparison of compact quantum metric spaces.
+The present part supplies the algebraic approximation on which that later
+metric analysis can be built.  This completes Part~III.
 
 \begin{thebibliography}{99}
 
