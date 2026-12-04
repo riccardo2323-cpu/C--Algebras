@@ -15203,6 +15203,182 @@ The central character of \(\rho_{z,w}\) is given by
   rational rotation algebra.
 \end{remark}
 
+\section{The matrix bundle of a rational rotation algebra}
+
+The preceding fibre calculation has a global form.  It is useful to record
+it because it explains exactly how the full rational algebra differs from
+the trivial algebra \(C(\mathbb T^2,M_q(\mathbb C))\).  The construction
+below is the two-dimensional bundle model developed in
+\cite[Sections~3--4]{Lawton2021}.
+
+Let \(G=\mathbb Z_q^2\).  On \(\mathbb T^2\times M_q(\mathbb C)\) define
+an action of \(G\) by
+\begin{equation}\label{eq:RationalMatrixBundleAction}
+  (r,s)\cdot(z,w,T)
+   =\bigl(\omega^rz,\omega^sw,
+      C_q^rD_{p,q}^{-s}TD_{p,q}^{s}C_q^{-r}\bigr).
+\end{equation}
+Although \(C_q\) and \(D_{p,q}^{-1}\) commute only up to a scalar, their
+inner automorphisms commute.  Hence \eqref{eq:RationalMatrixBundleAction}
+is indeed an action.  It is free on the first two coordinates, and the
+orbit space of the base is again a torus, identified by
+\[
+  (z,w)\longmapsto(z^q,w^q).
+\]
+The quotient
+\begin{equation}\label{eq:RationalMatrixBundle}
+  \mathbb E_{p,q}
+    =\bigl(\mathbb T^2\times M_q(\mathbb C)\bigr)/G
+      \longrightarrow\mathbb T^2
+\end{equation}
+is therefore a locally trivial bundle of full matrix algebras.
+
+\begin{theorem}\label{thm:RationalRotationSectionAlgebra}
+  There is a canonical isomorphism
+  \[
+    A_{p/q}\cong\Gamma(\mathbb T^2,\mathbb E_{p,q}).
+  \]
+  Under this isomorphism, the universal generators are represented on the
+  covering torus by the equivariant matrix-valued functions
+  \[
+    \mathsf U(z,w)=zD_{p,q},
+    \qquad
+    \mathsf V(z,w)=wC_q.
+  \]
+\end{theorem}
+
+\begin{proof}
+  A section of \(\mathbb E_{p,q}\) is equivalently a continuous function
+  \(F:\mathbb T^2\to M_q(\mathbb C)\) satisfying
+  \begin{equation}\label{eq:RationalEquivariantSections}
+    F(\omega^rz,\omega^sw)
+      =C_q^rD_{p,q}^{-s}F(z,w)D_{p,q}^{s}C_q^{-r}.
+  \end{equation}
+  Since
+  \[
+    C_qD_{p,q}C_q^*=\omega D_{p,q},
+    \qquad
+    D_{p,q}^{-1}C_qD_{p,q}=\omega C_q,
+  \]
+  the two displayed functions satisfy
+  \eqref{eq:RationalEquivariantSections}.  Moreover,
+  \[
+    \mathsf V\mathsf U=\omega\mathsf U\mathsf V.
+  \]
+  The universal property consequently gives a unital homomorphism
+  \[
+    \Phi:A_{p/q}\longrightarrow
+       \Gamma(\mathbb T^2,\mathbb E_{p,q}).
+  \]
+
+  To prove density of its range, expand an equivariant trigonometric
+  polynomial in the matrix basis
+  \[
+    D_{p,q}^aC_q^b,
+    \qquad 0\leq a,b<q.
+  \]
+  Conjugation by \(C_q\) multiplies this basis vector by \(\omega^a\),
+  while conjugation by \(D_{p,q}^{-1}\) multiplies it by \(\omega^b\).
+  Thus its scalar coefficient has the form
+  \[
+    z^aw^b h(z^q,w^q)
+  \]
+  for a scalar trigonometric polynomial \(h\).  The corresponding term is
+  \[
+    h(\mathsf U^q,\mathsf V^q)\mathsf U^a\mathsf V^b,
+  \]
+  and hence belongs to the range of \(\Phi\).  Averaging ordinary
+  matrix-valued trigonometric polynomials over the finite group \(G\)
+  shows that equivariant trigonometric polynomials are dense in the
+  section algebra.  The range of a homomorphism from a \(C^*\)-algebra is
+  closed, so \(\Phi\) is surjective.
+
+  Evaluation over a point of the quotient torus is precisely one of the
+  representations \(\rho_{z,w}\) constructed above.  If \(\Phi(a)=0\),
+  all these irreducible representations annihilate \(a\).  Theorem
+  \ref{thm:RationalRotationFibres} lists every irreducible representation
+  of \(A_{p/q}\); therefore \(a=0\).  Thus \(\Phi\) is injective.
+\end{proof}
+
+The bundle \(\mathbb E_{p,q}\) need not be trivial as a bundle of
+algebras.  This is the global information lost when one replaces the
+rational rotation algebra by a single matrix fibre.  Since
+\(H^3(\mathbb T^2,\mathbb Z)=0\), its Dixmier--Douady class vanishes, and
+the bundle is the endomorphism bundle of a rank-\(q\) vector bundle
+\(E_{p,q}\):
+\[
+  \mathbb E_{p,q}\cong\operatorname{End}(E_{p,q}).
+\]
+Consequently \(\Gamma(E_{p,q})\) is an imprimitivity bimodule between
+\(A_{p/q}\) and \(C(\mathbb T^2)\).  In particular,
+\begin{equation}\label{eq:RationalRotationMoritaKTheory}
+  A_{p/q}\sim_M C(\mathbb T^2),
+  \qquad
+  K_0(A_{p/q})\cong K_1(A_{p/q})\cong\mathbb Z^2.
+\end{equation}
+The explicit clutching description of this bundle is given in
+\cite[Sections~2--3]{Lawton2021}; the Morita conclusion is the standard
+endomorphism-bundle equivalence developed in Chapter~14.
+
+\section{Two explicit matrix fibres}
+
+\begin{example}[The fibre for \(p/q=1/2\)]
+  Here \(\omega=-1\) and
+  \[
+    D_{1,2}=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+    \qquad
+    C_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+  \]
+  Thus \(C_2D_{1,2}=-D_{1,2}C_2\), and
+  \[
+    1_2,\quad D_{1,2},\quad C_2,\quad D_{1,2}C_2
+  \]
+  form a basis of \(M_2(\mathbb C)\).  Over \((z,w)\in\mathbb T^2\),
+  choose \(\alpha^2=z\) and \(\beta^2=w\).  The fibre representation is
+  \[
+    U\longmapsto
+      \alpha\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+    \qquad
+    V\longmapsto
+      \beta\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+  \]
+  Replacing either square root by its negative conjugates the pair by one
+  of the two generating matrices.  Hence the fibre depends only on the
+  central character \((z,w)\), not on the chosen roots.
+\end{example}
+
+\begin{example}[The fibre for \(p/q=2/5\)]
+  Put \(\omega=e^{4\pi i/5}\).  Then
+  \[
+    D_{2,5}=\operatorname{diag}
+      (1,\omega^{-1},\omega^{-2},\omega^{-3},\omega^{-4}),
+    \qquad
+    C_5=
+      \begin{pmatrix}
+        0&0&0&0&1\\
+        1&0&0&0&0\\
+        0&1&0&0&0\\
+        0&0&1&0&0\\
+        0&0&0&1&0
+      \end{pmatrix}.
+  \]
+  The spectral projection onto \(\mathbb Ce_j\) is
+  \[
+    P_j=\frac15\sum_{k=0}^4\omega^{jk}D_{2,5}^k,
+    \qquad 0\leq j<5.
+  \]
+  Therefore all matrix units occur explicitly as
+  \[
+    E_{rs}=C_5^{\,r-s}P_s,
+    \qquad 0\leq r,s<5.
+  \]
+  This gives a concrete verification that the clock-and-shift pair
+  generates the full fibre \(M_5(\mathbb C)\).  Varying the two central
+  scalars produces the matrix bundle of
+  Theorem~\ref{thm:RationalRotationSectionAlgebra}, not a single copy of
+  \(M_5(\mathbb C)\).
+\end{example}
+
 \section{Rational fibres are not exact models}
 
 It is tempting to use a convergent \(p_n/q_n\) and regard the associated
@@ -15441,6 +15617,129 @@ by
 \]
 The following is the quantitative core of the construction.
 
+We first isolate three elementary mechanisms which are used inside the
+two-tower argument.  Writing them separately makes clear where the circle
+variable in a building block comes from.
+
+\begin{lemma}[localized Powers--Rieffel base]
+  \label{lem:EELocalizedPowersRieffelBase}
+  Suppose that
+  \[
+    \begin{pmatrix}p'&p\\q'&q\end{pmatrix}\in\operatorname{SL}(2,\mathbb Z),
+    \qquad \frac pq<\theta<\frac{p'}{q'},
+  \]
+  and set \(\beta=p'-q'\theta\).  There is a smooth Powers--Rieffel
+  projection
+  \[
+    e_\beta=V^{-q'}g+f+gV^{q'},
+    \qquad f,g\in C^\infty(\mathbb T)\subseteq C^*(U),
+  \]
+  such that
+  \[
+    \tau(e_\beta)=\beta,
+    \qquad [e_\beta]_0=(p',-q'),
+  \]
+  and the projections
+  \[
+    \alpha^j(e_\beta),
+    \qquad 0\leq j<q,
+    \qquad
+    \alpha=\gamma_{e^{2\pi ip/q},1},
+  \]
+  are mutually orthogonal.
+\end{lemma}
+
+\begin{proof}
+  The unitaries \(U\) and \(V^{-q'}\) satisfy
+  \[
+    V^{-q'}U=e^{2\pi i\beta}UV^{-q'}.
+  \]
+  Moreover, the determinant identity gives
+  \[
+    q\beta+q'(q\theta-p)=1,
+  \]
+  and hence \(0<\beta<1/q\).  Apply the explicit construction in the
+  proof of Theorem~\ref{thm:PowersRieffelProjection}.  As in the first
+  tower of \cite[pp.~480--482]{ElliottEvans1993}, choose \(f\) supported
+  in an interval of length \(1/q\), vanishing at its endpoints, and choose
+  \(g\) on the corresponding transition subintervals so that the
+  Powers--Rieffel relations hold.  Since \((p,q)=1\), the \(q\) translates
+  of the interior of this interval by \(p/q\) are pairwise disjoint.
+  Direct multiplication of the three-term Fourier expressions, using the
+  same relations at the endpoints, then gives
+  \(\alpha^j(e_\beta)\alpha^k(e_\beta)=0\) whenever \(j\ne k\).
+
+  The construction gives \(\tau(e_\beta)=\beta\).  Under the coordinates
+  for \(K_0(A_\theta)\) fixed in Chapter~13, the trace sends \((m,n)\) to
+  \(m+n\theta\) and is injective.  Since
+  \(\beta=p'-q'\theta\), the class is \((p',-q')\).
+\end{proof}
+
+\begin{lemma}[polar correction between nearby projections]
+  \label{lem:EEPolarCorrection}
+  Let \(p,q\) be projections in a unital \(C^*\)-algebra and let
+  \(x\in qAp\).  If
+  \[
+    \|x^*x-p\|<1,
+    \qquad
+    \|xx^*-q\|<1,
+  \]
+  then
+  \[
+    v=x(x^*x)^{-1/2}\in qAp
+  \]
+  is a partial isometry satisfying \(v^*v=p\) and \(vv^*=q\).
+\end{lemma}
+
+\begin{proof}
+  The first inequality makes \(x^*x\) invertible in the corner \(pAp\),
+  so functional calculus defines \((x^*x)^{-1/2}\).  Thus \(v^*v=p\).
+  The range projection \(vv^*\) is the support projection of \(xx^*\).
+  The second inequality makes \(xx^*\) invertible in \(qAq\), so its
+  support is \(q\).  Hence \(vv^*=q\).
+\end{proof}
+
+\begin{lemma}[closing a cyclic tower]
+  \label{lem:EEClosingCyclicTower}
+  Let \(e_1,\ldots,e_q\) be mutually orthogonal equivalent projections,
+  and let \((e_{ij})_{1\leq i,j\leq q}\) be matrix units with
+  \(e_{ii}=e_i\).  If \(z\) is a unitary in \(e_1Ae_1\), then
+  \[
+    C^*((e_{ij}),z)\cong M_q(C^*(z)).
+  \]
+  In particular, if \(\operatorname{sp}(z)=\mathbb T\), then
+  \[
+    C^*((e_{ij}),z)\cong M_q(C(\mathbb T)).
+  \]
+\end{lemma}
+
+\begin{proof}
+  The map
+  \[
+    M_q(C^*(z))\longrightarrow C^*((e_{ij}),z),
+    \qquad
+    (a_{ij})\longmapsto
+       \sum_{i,j=1}^q e_{i1}a_{ij}e_{1j},
+  \]
+  is a surjective homomorphism, and compression by the matrix units gives
+  its inverse.  Continuous functional calculus identifies
+  \(C^*(z)\) with \(C(\operatorname{sp}(z))\).  The final assertion
+  follows when the spectrum is the whole circle.
+\end{proof}
+
+\begin{lemma}\label{lem:EEFullSpectrumFromKOne}
+  If a unitary \(z\) has nonzero \(K_1\)-class, then
+  \(\operatorname{sp}(z)=\mathbb T\).
+\end{lemma}
+
+\begin{proof}
+  If a point \(\lambda\in\mathbb T\) were absent from the spectrum, a
+  continuous branch of the logarithm would exist on
+  \(\operatorname{sp}(z)\).  Thus \(z=e^{ih}\) for a self-adjoint \(h\),
+  and \(t\mapsto e^{ith}\) would be a homotopy from \(1\) to \(z\).
+  This would give \([z]_1=0\), a contradiction.
+\end{proof}
+
 \begin{theorem}[Elliott--Evans approximation theorem]
   \label{thm:ElliottEvansApproximation}
   There is a continuous function \(C\colon(0,\infty)\to(0,\infty)\) with
@@ -15487,26 +15786,14 @@ The following is the quantitative core of the construction.
     \kappa=\frac{q'\beta'}{q\beta}.
   \]
 
-  We first build a tower of height \(q\).  Choose smooth functions
-  \(f,g\in C(\mathbb T)=C^*(U)\), with \(0\leq f\leq1\), such that \(f\)
-  is supported in an interval of length \(1/q\), has integral \(\beta\),
-  and
-  \[
-    g+V^{-q'}gV^{q'}=(f-f^2)^{1/2},
-    \qquad
-    (f+V^{q'}fV^{-q'})g=g.
-  \]
-  The usual Rieffel calculation then shows that
+  We first build a tower of height \(q\).  Apply
+  Lemma~\ref{lem:EELocalizedPowersRieffelBase} and write
   \begin{equation}\label{eq:EERieffelBase}
-    e_\beta=V^{-q'}g+f+gV^{q'}
+    e_\beta=V^{-q'}g+f+gV^{q'}.
   \end{equation}
-  is a projection of trace \(\beta\) and \(K_0\)-class \((p',-q')\).
-  If
-  \[
-    \alpha=\gamma_{e^{2\pi ip/q},1},
-  \]
-  the projections \(\alpha^j(e_\beta)\), \(0\leq j<q\), are mutually
-  orthogonal.  Their sum will be denoted by \(r\).
+  With \(\alpha=\gamma_{e^{2\pi ip/q},1}\), its mutually orthogonal
+  translates \(\alpha^j(e_\beta)\), \(0\leq j<q\), form the first tower.
+  Their sum will be denoted by \(r\).
 
   Apply the Fourier automorphism \(U\mapsto V\), \(V\mapsto U^{-1}\) to
   the same construction, with \((q',\beta')\) in place of
@@ -15604,6 +15891,8 @@ The following is the quantitative core of the construction.
   of \(e_{11}\) and \(e_{22}\), respectively.  Functional calculus
   therefore gives
   \(e_{21}^*e_{21}=e_{11}\) and \(e_{21}e_{21}^*=e_{22}\).
+  This is precisely Lemma~\ref{lem:EEPolarCorrection} applied to
+  \(e_{22}Ve_{11}\).
   Its \(\alpha\)-translates complete to matrix units
   \((e_{ij})_{1\leq i,j\leq q}\) with unit \(r\).  The last translate has
   the form
@@ -15619,9 +15908,10 @@ The following is the quantitative core of the construction.
     \operatorname{dist}\left(Vr,C^*((e_{ij}),z_q)\right)
       &\leq3C_0(\kappa)\max\{q^{-1},(q')^{-1}\}.
   \end{align}
-  The matrix units and \(z_q\) generate a quotient of
-  \(M_q(C(\mathbb T))\).  At this stage we postpone checking that the
-  spectrum of the closing unitary is the whole circle.
+  By Lemma~\ref{lem:EEClosingCyclicTower}, the matrix units and \(z_q\)
+  generate \(M_q(C^*(z_q))\), a quotient of \(M_q(C(\mathbb T))\).  At
+  this stage we postpone checking that the spectrum of the closing unitary
+  is the whole circle.
 
   The second tower gives, in exactly the same way, matrix units of size
   \(q'\) and a closing unitary, hence a quotient of
@@ -15638,9 +15928,10 @@ The following is the quantitative core of the construction.
   have the same \(K_1(A_\theta)\)-classes as \(U\) and \(V\).  Since these
   two classes generate \(K_1(A_\theta)\cong\mathbb Z^2\), the approximant
   to \(V\) in the first summand and the approximant to \(U\) in the second
-  must both have nonzero \(K_1\)-class.  A unitary whose spectrum omits a
-  point of \(\mathbb T\) has a continuous logarithm and is null-homotopic.
-  Thus both closing unitaries have full spectrum, and the two quotients are
+  must both have nonzero \(K_1\)-class.  Lemma
+  \ref{lem:EEFullSpectrumFromKOne} therefore implies that both closing
+  unitaries have full spectrum.  Lemma
+  \ref{lem:EEClosingCyclicTower} now identifies the two summands with
   \(M_q(C(\mathbb T))\) and \(M_{q'}(C(\mathbb T))\).
 
   If the numerical estimate is at least two, it is vacuous.  In that case
@@ -15902,6 +16193,96 @@ two-tower estimate.  Conversely, the proof of
 Theorem~\ref{thm:ElliottEvansAT} establishes the AT property without first
 assuming the explicit formulas for the maps \(\varphi_n\).
 
+\section{Two quadratic examples}
+
+The explicit system becomes particularly transparent for quadratic
+irrationals, because their continued fractions are eventually periodic.
+The two simplest examples already display very different rates of growth.
+
+\begin{example}[The golden-mean system]
+  Let
+  \[
+    \theta=\frac{\sqrt5-1}{2}=[0;1,1,1,\ldots].
+  \]
+  With
+  \[
+    F=\begin{pmatrix}1&1\\1&0\end{pmatrix},
+  \]
+  every four-step connecting matrix in the explicit Elliott--Evans system
+  is
+  \begin{equation}\label{eq:GoldenEEConnectingMatrix}
+    P=F^4=\begin{pmatrix}5&3\\3&2\end{pmatrix}.
+  \end{equation}
+  If \(F_0=0\), \(F_1=1\) are the Fibonacci numbers, then
+  \[
+    P^n\binom10=\binom{F_{4n+1}}{F_{4n}}.
+  \]
+  Thus the first three circle-algebra stages are
+  \[
+    M_5(C(\mathbb T))\oplus M_3(C(\mathbb T)),
+  \]
+  \[
+    M_{34}(C(\mathbb T))\oplus M_{21}(C(\mathbb T)),
+  \]
+  and
+  \[
+    M_{233}(C(\mathbb T))\oplus M_{144}(C(\mathbb T)).
+  \]
+
+  The map from one stage to the next has a completely visible form.  The
+  first target summand contains five amplified copies of the first source
+  summand and three of the second; the second target summand contains
+  three copies of the first and two of the second.  Among these four
+  families, the two diagonal families carry the circle once through the
+  cyclic matrices \(S_5(z)\) and \(S_2(z)\), while the off-diagonal
+  families have winding zero.  Consequently
+  \[
+    (\varphi_n)_{*0}
+       =\begin{pmatrix}5&3\\3&2\end{pmatrix},
+    \qquad
+    (\varphi_n)_{*1}=1_{\mathbb Z^2}.
+  \]
+  This single example exhibits the entire chain
+  \[
+    \text{Fibonacci arithmetic}
+      \longrightarrow\text{multiplicity matrix}
+      \longrightarrow\text{circle-algebra system}
+      \longrightarrow A_\theta.
+  \]
+\end{example}
+
+\begin{example}[The silver-mean system]
+  Let
+  \[
+    \theta=\sqrt2-1=[0;2,2,2,\ldots].
+  \]
+  Now
+  \[
+    G=\begin{pmatrix}2&1\\1&0\end{pmatrix},
+    \qquad
+    G^4=\begin{pmatrix}29&12\\12&5\end{pmatrix}.
+  \]
+  Hence the first two size vectors are
+  \[
+    \begin{pmatrix}29&12\\12&5\end{pmatrix}\binom10
+       =\binom{29}{12},
+    \qquad
+    \begin{pmatrix}29&12\\12&5\end{pmatrix}\binom{29}{12}
+       =\binom{985}{408}.
+  \]
+  The corresponding blocks begin with
+  \[
+    M_{29}(C(\mathbb T))\oplus M_{12}(C(\mathbb T))
+  \]
+  and
+  \[
+    M_{985}(C(\mathbb T))\oplus M_{408}(C(\mathbb T)).
+  \]
+  The continued fraction is no more complicated than in the golden case,
+  but the larger partial quotient produces much faster growth of the
+  building blocks.
+\end{example}
+
 \section{What the approximation does and does not assert}
 
 Theorem~\ref{thm:ElliottEvansApproximation} gives norm approximation inside
@@ -16146,6 +16527,43 @@ Recall the gauge action
   therefore ergodic, and Theorem~\ref{thm:TorusActionLipNorm} applies.
 \end{proof}
 
+The action formula also permits an exact computation on the Fourier
+monomials.  We use the same symbol \(L_\theta\) for the natural complex
+extension of the seminorm in \eqref{eq:RotationLipNorm}.
+
+\begin{proposition}\label{prop:RotationMonomialLipNorm}
+  For every \((m,n)\in\mathbb Z^2\),
+  \[
+    L_\theta(U^mV^n)=\sqrt{m^2+n^2}.
+  \]
+  In particular,
+  \[
+    L_\theta(U)=L_\theta(V)=1.
+  \]
+\end{proposition}
+
+\begin{proof}
+  The assertion is immediate for \((m,n)=(0,0)\), so assume otherwise.
+  Write \(z=e^{is}\) and \(w=e^{it}\), with
+  \((s,t)\in[-\pi,\pi]^2\).  Since
+  \[
+    \gamma_{z,w}(U^mV^n)=e^{i(ms+nt)}U^mV^n,
+  \]
+  one has
+  \[
+    \frac{\|\gamma_{z,w}(U^mV^n)-U^mV^n\|}{\ell(z,w)}
+      =\frac{|e^{i(ms+nt)}-1|}{\sqrt{s^2+t^2}}.
+  \]
+  The inequalities \(|e^{ix}-1|\leq|x|\) and Cauchy--Schwarz give the
+  upper bound \(\sqrt{m^2+n^2}\).  For the reverse inequality, approach
+  the identity along
+  \[
+    (s,t)=r\frac{(m,n)}{\sqrt{m^2+n^2}}
+  \]
+  and let \(r\to0\).  The quotient tends to
+  \(\sqrt{m^2+n^2}\).
+\end{proof}
+
 The seminorm \(L_\theta\) is the metric structure to which the fuzzy tori
 will converge.  It depends on the chosen length function, just as a
 classical Lipschitz seminorm depends on the metric on the underlying space.
@@ -16372,7 +16790,7 @@ finite abelian group \(\mathbb Z_q^2\).
 \begin{proof}
   The \(q^2\) matrices
   \[
-    D_{p,q}^{,m}C_q^{,n},
+    D_{p,q}^{m}C_q^{n},
     \qquad 0\leq m,n<q,
   \]
   form a basis of \(M_q(\mathbb C)\).  Equation
@@ -16405,6 +16823,69 @@ and let \(\ell_q\) denote its restriction to \(\mathbb U_q^2\).  Define
   \cite[Theorem-Definition~3.2.1]{Latremoliere2015Fuzzy}.
 \end{proof}
 
+The finite Lip-norm is just as explicit on its Fourier basis.  For
+\(r\in\mathbb Z_q\), let \(\widetilde r\) denote a representative of
+smallest absolute value.
+
+\begin{proposition}\label{prop:FuzzyMonomialLipNorm}
+  For \(0\leq m,n<q\),
+  \begin{equation}\label{eq:FuzzyMonomialLipFormula}
+    L_{p,q}(D_{p,q}^mC_q^n)
+      =\max_{(r,s)\in\mathbb Z_q^2\setminus\{(0,0)\}}
+       \frac{|e^{2\pi i(mr+ns)/q}-1|}
+       {\dfrac{2\pi}{q}\sqrt{\widetilde r^{,2}+\widetilde s^{,2}}}.
+  \end{equation}
+  If \(q\geq2\), then
+  \[
+    L_{p,q}(D_{p,q})=L_{p,q}(C_q)
+       =\frac{q\sin(\pi/q)}{\pi}.
+  \]
+  For every fixed \((m,n)\in\mathbb Z^2\),
+  \[
+    \lim_{q\to\infty}L_{p,q}(D_{p,q}^mC_q^n)
+       =\sqrt{m^2+n^2},
+  \]
+  independently of the coprime numerators \(p\).
+\end{proposition}
+
+\begin{proof}
+  At \((z,w)=(e^{2\pi ir/q},e^{2\pi is/q})\), the dual action
+  multiplies \(D_{p,q}^mC_q^n\) by
+  \(e^{2\pi i(mr+ns)/q}\), while the restricted geodesic length is
+  \[
+    \frac{2\pi}{q}
+       \sqrt{\widetilde r^{,2}+\widetilde s^{,2}}.
+  \]
+  This proves \eqref{eq:FuzzyMonomialLipFormula}.  For \((m,n)=(1,0)\),
+  taking \(s=0\) minimizes the denominator for each \(r\), and the
+  quotient becomes
+  \[
+    \frac{q\sin(\pi|\widetilde r|/q)}
+         {\pi|\widetilde r|}.
+  \]
+  Since \(x\mapsto\sin x/x\) decreases on \((0,\pi)\), its maximum is
+  attained at \(|\widetilde r|=1\).  This gives the formula for
+  \(D_{p,q}\); the proof for \(C_q\) is identical.
+
+  For fixed \((m,n)\), the same estimate used in
+  Proposition~\ref{prop:RotationMonomialLipNorm} bounds every quotient by
+  \(\sqrt{m^2+n^2}\).  In the maximum choose the group element represented
+  by \((r,s)=(m,n)\).  As \(q\to\infty\), the corresponding quotient
+  tends to \(\sqrt{m^2+n^2}\), which proves the limit.
+\end{proof}
+
+\begin{example}[The metric generators of the \(5\)-dimensional fibre]
+  For either \(p=1\) or \(p=2\),
+  \[
+    L_{p,5}(D_{p,5})=L_{p,5}(C_5)
+       =\frac{5\sin(\pi/5)}{\pi}\approx0.935489.
+  \]
+  The abstract algebra is \(M_5(\mathbb C)\) in both cases, but its
+  preferred Fourier generators remember the multiplier \(p/5\).  The
+  displayed Lip-norm of each generator is nevertheless determined only by
+  the common dual action and the restricted geodesic length.
+\end{example}
+
 \section{What has to converge}
 
 For an irrational \(\theta\), the limit object is
@@ -16420,6 +16901,71 @@ subalgebras of \(A_\theta\) carrying its \(K_1\)-information.  A fuzzy
 torus is a full matrix algebra with trivial \(K_1\), but it can nevertheless
 approach \(A_\theta\) in propinquity because the Lip-norm controls metric
 rather than inductive-limit or \(K\)-theoretic structure.
+
+\section{Two different rational approximations}
+
+For a rational parameter \(p/q\), two distinct quantum metric spaces now
+occur.  The first is the full rational rotation algebra \(A_{p/q}\),
+equipped with the Lip-norm arising from its gauge action of
+\(\mathbb T^2\).  The second is the matrix fibre \(M_q(\mathbb C)\),
+equipped with the finite dual action of \(\mathbb U_q^2\).  They must not
+be identified:
+\[
+  \begin{array}{c|c|c}
+    &K_0&K_1\\ \hline
+    A_{p/q}&\mathbb Z^2&\mathbb Z^2\\
+    M_q(\mathbb C)&\mathbb Z&0.
+  \end{array}
+\]
+
+For \(t\in\mathbb R\), rational or irrational, let \(L_t^{\mathrm{full}}\)
+denote the action Lip-norm on \(A_t\) defined from the full gauge action
+and the fixed geodesic length.  The proof of
+Theorem~\ref{thm:RotationAlgebraQuantumMetric} applies verbatim in the
+rational case: the fixed-point algebra of the gauge action is still
+scalar.
+
+\begin{theorem}[continuity of the full rotation algebras]
+  \label{thm:FullRotationAlgebraContinuity}
+  If \(t_j\to\theta\), then
+  \[
+    \Lambda\bigl((A_{t_j},L_{t_j}^{\mathrm{full}}),
+                  (A_\theta,L_\theta)\bigr)\longrightarrow0.
+  \]
+  In particular, this holds for \(t_j=p_j/q_j\), without requiring that
+  the \(p_j/q_j\) be convergents.
+\end{theorem}
+
+\begin{proof}
+  Identify \(A_t\) with the twisted group algebra
+  \(C^*(\mathbb Z^2,\sigma_t)\).  Pointwise convergence
+  \(\sigma_{t_j}\to\sigma_\theta\), with the acting group fixed equal to
+  \(\mathbb T^2\), is the case \(c=(\infty,\infty)\) of
+  \cite[Theorem~5.2.5]{Latremoliere2015Fuzzy}.  That theorem gives the
+  asserted convergence for the quantum propinquity.  Rieffel's earlier
+  result gives the corresponding convergence for quantum
+  Gromov--Hausdorff distance; see
+  \cite[Sections~9--11]{Rieffel2004QGH}.
+\end{proof}
+
+For continued-fraction convergents there are therefore two parallel
+limits:
+\begin{equation}\label{eq:TwoRationalApproximationRoutes}
+  \begin{tikzcd}[column sep=large]
+    (A_{p_n/q_n},L_{p_n/q_n}^{\mathrm{full}})
+      \arrow[dr,"\Lambda\to0"',dashrightarrow]&&
+    (M_{q_n}(\mathbb C),L_{p_n,q_n})
+      \arrow[dl,"\Lambda\to0",dashrightarrow]\\
+    &(A_\theta,L_\theta)&
+  \end{tikzcd}.
+\end{equation}
+The left-hand objects are infinite-dimensional matrix bundles retaining
+the two \(K_1\)-classes; the right-hand objects are single matrix fibres.
+The fibre map \(A_{p_n/q_n}\twoheadrightarrow M_{q_n}(\mathbb C)\) is a
+quotient determined by a central character, not an identification and not
+an inclusion into \(A_\theta\).  The two arrows in
+\eqref{eq:TwoRationalApproximationRoutes} therefore encode genuinely
+different approximation procedures.
 
 \chapter{Explicit Bridges for Fuzzy Tori}
 
@@ -16499,6 +17045,82 @@ normalized sum over \(\mathbb U_q^2\).
   \(S\).  The same computation then proves both estimates for the fuzzy
   tori.  This is the
   specialization of \cite[Theorem~3.3.2]{Latremoliere2015Fuzzy}.
+\end{proof}
+
+\section{An explicit Fej\'er window}
+
+The smoothing polynomial in the preceding proposition can be chosen
+canonically.  For \(N\geq0\), let
+\[
+  F_N(e^{is})
+    =\frac1{N+1}\left|\sum_{k=0}^Ne^{iks}\right|^2
+    =\sum_{|m|\leq N}
+       \left(1-\frac{|m|}{N+1}\right)e^{ims}
+\]
+be the one-variable Fej\'er kernel, normalized with respect to Haar
+probability measure, and put
+\[
+  \Phi_N(z,w)=F_N(z)F_N(w).
+\]
+
+\begin{proposition}\label{prop:ExplicitFejerWindow}
+  The operator \(\alpha_t^{\Phi_N}\) has the explicit form
+  \begin{equation}\label{eq:ExplicitFejerSmoothing}
+    \alpha_t^{\Phi_N}(a)
+      =\sum_{|m|,|n|\leq N}
+        \left(1-\frac{|m|}{N+1}\right)
+        \left(1-\frac{|n|}{N+1}\right)E_{m,n}^t(a),
+  \end{equation}
+  where \(E_{m,n}^t\) is the \((m,n)\)-Fourier coefficient for the
+  relevant dual action.  If \(q>2N\), the same formula holds on the fuzzy
+  torus after reduction modulo \(q\), and no two modes displayed in
+  \eqref{eq:ExplicitFejerSmoothing} collide.
+
+  Moreover, for every \(0<\delta<\pi\), both the Haar integral and, when
+  \(q>2N\), the normalized Haar sum satisfy
+  \begin{equation}\label{eq:FejerMomentBound}
+    \int_{\mathbb T^2}\Phi_N(g)\ell(g)\,dg
+      \leq \sqrt2\,\delta
+       +\frac{2\pi\sqrt2}
+        {(N+1)\sin^2(\delta/2)}.
+  \end{equation}
+  Consequently the parameters in uniform Fourier smoothing may be chosen
+  explicitly: first choose \(\delta\) and then \(N\) so that the
+  right-hand side is below the desired error, and finally take \(q>2N\).
+\end{proposition}
+
+\begin{proof}
+  The Fourier expansion of \(F_N\) gives
+  \eqref{eq:ExplicitFejerSmoothing}.  Its support is the square
+  \([-N,N]^2\cap\mathbb Z^2\), on which reduction modulo \(q\) is
+  injective when \(q>2N\).  In that case discrete Fourier orthogonality
+  also shows that the normalized sum of \(\Phi_N\) over
+  \(\mathbb U_q^2\) is one.
+
+  On the square \(|s|,|t|<\delta\), the geodesic length is at most
+  \(\sqrt2\delta\).  Outside this square it is at most
+  \(\pi\sqrt2\).  The identity
+  \[
+    F_N(e^{is})
+       =\frac{\sin^2((N+1)s/2)}
+              {(N+1)\sin^2(s/2)}
+  \]
+  gives
+  \[
+    F_N(e^{is})
+       \leq\frac1{(N+1)\sin^2(\delta/2)}
+       \qquad(\delta\leq|s|\leq\pi).
+  \]
+  The \(F_N\)-mass of this set is therefore at most the same quantity.
+  The union bound for the two coordinates gives an outside mass at most
+  \[
+    \frac2{(N+1)\sin^2(\delta/2)}.
+  \]
+  Multiplying the inside and outside masses by the corresponding length
+  bounds proves \eqref{eq:FejerMomentBound}.  The identical argument works
+  for normalized sums over \(\mathbb U_q\): discrete Fourier
+  orthogonality gives total mass one, while the pointwise estimate gives
+  the same tail bound.
 \end{proof}
 
 \section{A common representation space}
@@ -16886,6 +17508,93 @@ stronger than the elementary defect estimate for the two generators in
 Chapter~21: it controls all products among the Fourier modes actually used
 by the bridge.
 
+\section{Three arithmetic profiles}
+
+The quantity appearing in \eqref{eq:ConvergentCocycleWindowBound} is
+simple enough to compute.  Put
+\[
+  B_n(R)=\frac{2\pi R^2}{q_nq_{n+1}}.
+\]
+The following examples list \(B_n(1)\); for a Fourier window of radius
+\(R\), every entry is multiplied by \(R^2\).
+
+\begin{example}[The golden mean]
+  For
+  \[
+    \theta=\frac{\sqrt5-1}{2}=[0;1,1,1,\ldots],
+  \]
+  the denominators are Fibonacci numbers.  The first values are
+  \[
+    \begin{array}{c|r|r|c}
+      n&q_n&q_{n+1}&B_n(1)\\ \hline
+      1&1&2&3.14159265\\
+      2&2&3&1.04719755\\
+      3&3&5&0.41887902\\
+      4&5&8&0.15707963\\
+      5&8&13&0.06041524\\
+      6&13&21&0.02301533
+    \end{array}
+  \]
+  Since \(q_{n+1}/q_n\to(1+\sqrt5)/2\), the fixed-window cocycle error
+  decreases exponentially in \(n\).
+\end{example}
+
+\begin{example}[The silver mean]
+  For
+  \[
+    \theta=\sqrt2-1=[0;2,2,2,\ldots],
+  \]
+  the denominators satisfy \(q_{n+1}=2q_n+q_{n-1}\).  Starting with the
+  convergents \(0/1,1/2,2/5,\ldots\), one obtains
+  \[
+    \begin{array}{c|r|r|c}
+      n&q_n&q_{n+1}&B_n(1)\\ \hline
+      0&1&2&3.14159265\\
+      1&2&5&0.62831853\\
+      2&5&12&0.10471976\\
+      3&12&29&0.01805513\\
+      4&29&70&0.00309517\\
+      5&70&169&0.00053112
+    \end{array}
+  \]
+  Here \(q_{n+1}/q_n\to1+\sqrt2\), so the denominators and the quality of
+  the fixed-window approximation grow faster than in the golden case.
+\end{example}
+
+\begin{example}[A single large partial quotient]
+  Consider the irrational number
+  \[
+    \theta=[0;1,1,1,50,1,1,1,\ldots].
+  \]
+  Omitting the repeated initial denominator \(1\), its denominators begin
+  with
+  \[
+    1,2,3,152,155,307,462.
+  \]
+  Thus
+  \[
+    \begin{array}{c|r|r|c}
+      &q_n&q_{n+1}&B_n(1)\\ \hline
+      &1&2&3.14159265\\
+      &2&3&1.04719755\\
+      &3&152&0.01377892\\
+      &152&155&0.00026669\\
+      &155&307&0.00013204\\
+      &307&462&0.00004430
+    \end{array}
+  \]
+  The jump from \(3\) to \(152\) is caused by the coefficient \(50\).
+  At that one stage, the cocycle estimate is about thirty times smaller
+  than the golden-mean estimate with the same preceding denominator
+  \(q_n=3\).  This is the first concrete indication of how Diophantine
+  data can affect the metric approximation.
+\end{example}
+
+These tables concern the multiplier on a fixed Fourier window.  They do
+not by themselves compare the full propinquity distances: the window
+radius, smoothing kernel, pivot and state-space approximation also vary
+with the target accuracy.
+
 \section{What the theorem does not yet measure}
 
 Equation~\eqref{eq:ConvergentCocycleWindowBound} is an honest arithmetic
@@ -17174,6 +17883,13 @@ noncommutative metric geometry.  This completes Part~IV.
   Indiana University Mathematics Journal
   \textbf{29}, no.~2 (1980), 191--204,
   \url{https://doi.org/10.1512/iumj.1980.29.29013}.
+
+\bibitem{Lawton2021}
+  W. M. Lawton,
+  \textit{Tutorial on rational rotation \(C^*\)-algebras},
+  arXiv:2111.02932 [math.OA],
+  2021,
+  \url{https://arxiv.org/abs/2111.02932}.
 
 \bibitem{Rieffel1998Metrics}
   M. A. Rieffel,

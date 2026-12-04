@@ -23,7 +23,7 @@ speculative claims.
 
 ## Current state
 
-Parts I--IV are written through Chapter 28. The current PDF has 303 pages.
+Parts I--IV are written through Chapter 28. The current PDF has 311 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra; Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum Gromov--Hausdorff propinquity.
@@ -109,12 +109,14 @@ This distinction must never be blurred.
 
 21. **Rational rotation algebras and matrix models**: clock-and-shift
     representations and the distinction between a matrix fibre and the full
-    rational rotation algebra.
+    rational rotation algebra, including its matrix-bundle realization and
+    explicit fibres for parameters `1/2` and `2/5`.
 22. **Circle-algebra building blocks**: the passage from the AF arithmetic
     shadow to blocks retaining the missing `K_1` information, organized by
     the convergents `p_n/q_n`.
 23. **The Elliott--Evans AT decomposition**: the circle-algebra inductive
-    system and the AT decomposition of `A_\theta`.
+    system and the AT decomposition of `A_\theta`, with the tower mechanisms
+    isolated as lemmas and worked golden- and silver-mean systems.
 
 The essential point is that the Effros--Shen AF model records the scaled
 ordered `K_0`, whereas the Elliott--Evans system reconstructs the irrational
@@ -123,19 +125,22 @@ rotation algebra itself and retains its topological direction.
 ### Part IV: Metric Geometry and Fuzzy Tori
 
 24. **Compact quantum metric spaces**: Lip-norms, Monge--Kantorovich metrics,
-    and Rieffel's compactness criterion.
+    Rieffel's compactness criterion, and explicit Lip-norms of Fourier
+    monomials.
 25. **Bridges and the quantum propinquity**: height, reach, length, tunnels,
     and the metric framework used for convergence.
 26. **Fuzzy tori**: finite clock-and-shift matrix algebras with their dual
-    finite-group actions and Lip-norms.
+    finite-group actions and Lip-norms, including explicit monomial formulas
+    and the distinction between full rational tori and matrix fibres.
 27. **Explicit bridges for fuzzy tori**: common representations, Fourier
-    smoothing, pivots, and control of height and reach following
-    Latremoliere's construction.
+    smoothing, an explicit two-variable Fejer window, pivots, and control of
+    height and reach following Latremoliere's construction.
 28. **Convergence along continued fractions**: for the convergents
     `p_n/q_n` of `\theta`,
     `\Lambda((M_{q_n},L_{p_n,q_n}),(A_\theta,L_\theta))\to0`, together with
     the explicit fixed-Fourier-window cocycle estimate
-    `2\pi R^2/(q_nq_{n+1})`.
+    `2\pi R^2/(q_nq_{n+1})` and worked golden, silver, and large-partial-
+    quotient examples.
 
 ## Planned later part
 
@@ -167,6 +172,7 @@ The bibliography and `Biblio/` include or support work from:
 - Rieffel for compact quantum metric spaces and Lip-norms from compact-group
   actions;
 - Latremoliere for the quantum propinquity and convergence of fuzzy tori.
+- Lawton for the matrix-bundle model of rational rotation algebras.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.
