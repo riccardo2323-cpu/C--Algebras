@@ -1,12 +1,13 @@
 # Current status and next work
 
-Last updated: 25 November 2026.
+Last updated: 4 December 2026.
 
 ## Completed
 
-- Parts I and II are present in `C_-algebras.tex` through Chapter 20.
-- Part II ends with the Effros--Shen AF algebra and explicitly announces the
-  transition to Part III.
+- Parts I--IV are present in `C_-algebras.tex` through Chapter 28.
+- Part III culminates in the Elliott--Evans AT decomposition.
+- Part IV develops compact quantum metric spaces, the propinquity, fuzzy tori,
+  explicit bridges, and convergence along the continued-fraction convergents.
 - The source and current PDF are stored in the private GitHub repository
   `riccardo2323-cpu/C--Algebras` together with `Biblio/`.
 - GitHub Actions successfully compiles the complete book and uploads the PDF
@@ -18,46 +19,35 @@ Last updated: 25 November 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 263 PDF pages.
+- Current length: 303 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
-- Three pre-existing `Underfull \vbox` warnings remain on PDF pages 71, 88,
-  and 89.
+- Three pre-existing `Underfull \vbox` warnings remain on PDF pages 73, 90,
+  and 91.
 
 Any later check should compare against this baseline and must not describe
 those three warnings as newly introduced.
 
 ## Immediate next decision
 
-The next mathematical task is to design Part III before writing Chapter 21.
-The broad target is to move from the arithmetic AF model to approximations of
-the rotation algebra itself.
+Design Part V only after a primary-source survey of quantitative fuzzy-torus
+convergence and Diophantine dependence. The first concrete question is whether
+partial quotients or Diophantine type yield effective bounds for the
+propinquity beyond the fixed-Fourier-window cocycle estimate already proved in
+Chapter 28.
 
-Candidate ingredients, not yet an approved chapter list:
+Before writing Part V:
 
-1. rational parameters and clock-and-shift matrix representations;
-2. estimates derived from convergents `p_n/q_n`;
-3. finite-dimensional approximants and their limitations;
-4. circle algebras and the Elliott--Evans AT description of `A_\theta`;
-5. explicit connecting maps and their K-theory;
-6. preparation for a noncommutative metric treatment of fuzzy tori.
-
-Before adding Chapter 21:
-
-- inspect the relevant original sources and authoritative expositions;
-- decide whether the Elliott--Evans theorem belongs at the end of Part III or
-  is the main culmination of Part III;
-- separate algebraic approximation from metric convergence;
-- make clear that matching ordered K0-data alone does not approximate or
-  identify `A_\theta`;
-- agree with Riccardo on the exact chapter sequence.
+- survey primary literature for quantitative rates and nearby open problems;
+- distinguish established estimates from plausible extrapolations;
+- agree with Riccardo on a precise theorem target;
+- do not state a universal propinquity rate unless it is proved in full.
 
 ## Longer-term targets
 
-- Fix the division between Parts III and IV.
-- Develop fuzzy tori with enough quantitative detail to expose dependence on
-  the continued-fraction coefficients of `\theta`.
+- Develop sharper quantitative control that may expose dependence on the
+  continued-fraction coefficients of `\theta`.
 - Survey current work on fuzzy tori and Diophantine approximation using
   primary sources.
 - Identify statements that are open, folklore, or insufficiently explored.
@@ -72,7 +62,7 @@ A fresh Codex chat should:
 2. inspect the current Git state and the relevant portion of
    `C_-algebras.tex`;
 3. summarize in a few sentences where the book currently stands;
-4. ask for or confirm the precise Part III objective before writing new
+4. ask for or confirm the precise Part V objective before writing new
    chapters;
 5. never rely on an old line number or an older PDF without checking the
    current source.

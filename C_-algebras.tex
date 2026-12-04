@@ -15918,6 +15918,1008 @@ Lip-norms and quantitative comparison of compact quantum metric spaces.
 The present part supplies the algebraic approximation on which that later
 metric analysis can be built.  This completes Part~III.
 
+\part{Metric Geometry and Fuzzy Tori}
+
+\chapter{Compact Quantum Metric Spaces}
+
+The approximation in Part~III takes place inside the normed category of
+\cstars.  A sequence of matrix algebras cannot converge in norm to
+\(A_\theta\), since there is no canonical common ambient algebra and the
+\(K_1\)-groups are different.  We therefore add metric data to the algebras
+and compare the resulting state spaces.  The terminology in this part is
+that of Rieffel \cite{Rieffel1998Metrics,Rieffel2004QGH} and
+Latr\'emoli\`ere \cite{Latremoliere2016Propinquity}; the word
+\textit{quantum} means noncommutative and carries no additional physical
+hypothesis.
+
+\section{From Lipschitz seminorms to state-space metrics}
+
+Let \((X,d)\) be a compact metric space.  The ordinary Lipschitz seminorm is
+\[
+  \operatorname{Lip}_d(f)
+    =\sup_{x\neq y}\frac{|f(x)-f(y)|}{d(x,y)}
+    \qquad(f\in C(X)).
+\]
+It vanishes precisely on the constant functions.  The formula
+\[
+  \operatorname{mk}_{\operatorname{Lip}_d}(\mu,\nu)
+   =\sup\left\{
+      \left|\int_Xf\,d\mu-\int_Xf\,d\nu\right|:
+      f=f^*,\ \operatorname{Lip}_d(f)\leq1
+    \right\}
+\]
+is the Monge--Kantorovich metric on the probability measures on \(X\).
+The following definition retains these two properties without requiring a
+space of points.
+
+\begin{definition}\label{def:QuantumCompactMetricSpace}
+  Let \(A\) be a unital \cstar.  A \textit{Lip-norm} on \(A\) is a possibly
+  infinite-valued seminorm \(L\) on \(A_{sa}\), finite on a dense real
+  subspace, such that
+  \[
+    \{a\in A_{sa}:L(a)=0\}=\mathbb R1_A
+  \]
+  and the metric
+  \begin{equation}\label{eq:MongeKantorovichMetric}
+    \operatorname{mk}_L(\varphi,\psi)
+      =\sup\{|\varphi(a)-\psi(a)|:a\in A_{sa},\ L(a)\leq1\}
+  \end{equation}
+  induces the weak-* topology on the state space \(S(A)\).  The pair
+  \((A,L)\) is then called a \textit{compact quantum metric space}.
+\end{definition}
+
+As usual, a seminorm given only on a dense domain is extended by the value
+\(+\infty\).  Definition~\ref{def:QuantumCompactMetricSpace} reduces to the
+classical one on \(C(X)\): evaluation identifies \(X\) with a subset of
+\(S(C(X))\), and the restriction of
+\(\operatorname{mk}_{\operatorname{Lip}_d}\) to point masses is exactly
+\(d\).
+
+The weak-* condition has a useful norm-theoretic form.
+
+\begin{theorem}[Rieffel's total-boundedness criterion]
+  \label{thm:RieffelTotalBoundedness}
+  Let \(L\) be a seminorm on a dense real subspace of \(A_{sa}\), vanishing
+  precisely on \(\mathbb R1_A\), and let \(\mu\in S(A)\).  Then \(L\) is a
+  Lip-norm if and only if
+  \begin{equation}\label{eq:LipBallSlice}
+    \mathcal B_{L,\mu}
+      =\{a\in A_{sa}:L(a)\leq1,\ \mu(a)=0\}
+  \end{equation}
+  is totally bounded in the norm of \(A\).
+\end{theorem}
+
+\begin{proof}
+  The slice in \eqref{eq:LipBallSlice} is a set of representatives for the
+  image of the \(L\)-unit ball in \(A_{sa}/\mathbb R1_A\).  Suppose first
+  that it is totally bounded.  If a net \((\varphi_i)\) converges weak-* to
+  \(\varphi\), then the functions
+  \(a\mapsto\varphi_i(a)-\varphi(a)\) are uniformly bounded and converge
+  pointwise to zero.  They therefore converge uniformly on the compact
+  closure of \(\mathcal B_{L,\mu}\).  Formula
+  \eqref{eq:MongeKantorovichMetric} gives
+  \(\operatorname{mk}_L(\varphi_i,\varphi)\to0\).
+
+  Conversely, suppose that \(\operatorname{mk}_L\) induces the weak-*
+  topology.  The compact space \(S(A)\), endowed with this metric, has
+  finite diameter.  Hence \(\mathcal B_{L,\mu}\) is norm bounded: for
+  \(a\in\mathcal B_{L,\mu}\),
+  \[
+    \|a\|=\sup_{\varphi\in S(A)}|\varphi(a)|
+      \leq\operatorname{diam}(S(A),\operatorname{mk}_L).
+  \]
+  Regard every \(a\in\mathcal B_{L,\mu}\) as the continuous function
+  \(\widehat a(\varphi)=\varphi(a)\) on \(S(A)\).  These functions are
+  uniformly bounded and are equicontinuous for \(\operatorname{mk}_L\).
+  Arzel\`a--Ascoli shows that they form a totally bounded subset of
+  \(C(S(A))\).  Since \(a\mapsto\widehat a\) is isometric on \(A_{sa}\),
+  the required total boundedness follows.  This is the criterion of
+  \cite[Theorem~1.9]{Rieffel1998Metrics}; see also
+  \cite[Theorem~4.5]{Rieffel2004QGH}.
+\end{proof}
+
+\section{Length functions and ergodic actions}
+
+\begin{definition}
+  A \textit{length function} on a group \(G\) is a function
+  \(\ell:G\to[0,\infty)\) such that
+  \[
+    \ell(g)=0\Longleftrightarrow g=e,
+    \qquad \ell(g^{-1})=\ell(g),
+    \qquad \ell(gh)\leq\ell(g)+\ell(h).
+  \]
+\end{definition}
+
+Let \(G\) be compact, let \(\ell\) be continuous, and let
+\(\alpha:G\to\operatorname{Aut}(A)\) be a strongly continuous action.  Set
+\begin{equation}\label{eq:ActionLipNorm}
+  L_{\alpha,\ell}(a)
+    =\sup_{g\neq e}\frac{\|\alpha_g(a)-a\|}{\ell(g)}.
+\end{equation}
+The action is \textit{ergodic} if its fixed-point algebra is
+\(\mathbb C1_A\).
+
+\begin{proposition}\label{prop:ActionLeibniz}
+  The seminorm in \eqref{eq:ActionLipNorm} is lower semicontinuous and
+  satisfies
+  \[
+    L_{\alpha,\ell}(ab)
+      \leq\|a\|L_{\alpha,\ell}(b)
+           +L_{\alpha,\ell}(a)\|b\|
+  \]
+  whenever the right-hand side is finite.  Its kernel is the self-adjoint
+  part of the fixed-point algebra.
+\end{proposition}
+
+\begin{proof}
+  For every \(g\neq e\), the map
+  \(a\mapsto\|\alpha_g(a)-a\|/\ell(g)\) is continuous; their supremum is
+  therefore lower semicontinuous.  Moreover,
+  \[
+    \alpha_g(ab)-ab
+      =\alpha_g(a)(\alpha_g(b)-b)+(\alpha_g(a)-a)b.
+  \]
+  Since automorphisms are isometric, division by \(\ell(g)\) and taking
+  the supremum gives the asserted inequality.  Finally,
+  \(L_{\alpha,\ell}(a)=0\) precisely when \(\alpha_g(a)=a\) for every
+  \(g\).
+\end{proof}
+
+We shall need the following special case of Rieffel's theorem on ergodic
+compact-group actions \cite[Theorem~2.3]{Rieffel1998Metrics}.
+
+\begin{theorem}\label{thm:TorusActionLipNorm}
+  Let \(A\) carry an ergodic action \(\alpha\) of \(\mathbb T^2\), and
+  suppose that each spectral subspace
+  \[
+    A_{m,n}=\{a\in A:\alpha_{z,w}(a)=z^mw^na\}
+  \]
+  is finite-dimensional.  For every continuous length function \(\ell\)
+  on \(\mathbb T^2\), the restriction of
+  \(L_{\alpha,\ell}\) to \(A_{sa}\) is a Lip-norm.  Together with
+  Proposition~\ref{prop:ActionLeibniz}, it makes \(A\) a Leibniz compact
+  quantum metric space.
+\end{theorem}
+
+\begin{proof}
+  Let \(E(a)=\int_{\mathbb T^2}\alpha_g(a)\,dg\).  Ergodicity gives
+  \(E(a)=\mu(a)1_A\) for a state \(\mu\).  If
+  \(L_{\alpha,\ell}(a)\leq1\) and \(\mu(a)=0\), then
+  \[
+    \|a\|=\|a-E(a)\|
+      \leq\int_{\mathbb T^2}\|a-\alpha_g(a)\|\,dg
+      \leq\int_{\mathbb T^2}\ell(g)\,dg.
+  \]
+  Given \(\varepsilon>0\), choose a nonnegative trigonometric polynomial
+  \(\phi\) with integral one and
+  \(\int\phi(g)\ell(g)\,dg<\varepsilon\).  The convolution operator
+  \[
+    \alpha^\phi(a)=\int_{\mathbb T^2}\phi(g)\alpha_g(a)\,dg
+  \]
+  has finite-dimensional range, because \(\phi\) has finite Fourier
+  support and the spectral subspaces are finite-dimensional.  Furthermore,
+  \[
+    \|a-\alpha^\phi(a)\|
+       \leq\int\phi(g)\|a-\alpha_g(a)\|\,dg
+       \leq\varepsilon L_{\alpha,\ell}(a).
+  \]
+  Thus the set \(\mathcal B_{L_{\alpha,\ell},\mu}\) is uniformly
+  approximated by a bounded subset of a finite-dimensional space and is
+  totally bounded.  Theorem~\ref{thm:RieffelTotalBoundedness} completes the
+  proof.  The product estimate is Proposition~\ref{prop:ActionLeibniz}; its
+  restrictions to the Jordan and Lie products give the Leibniz property on
+  \(A_{sa}\).
+\end{proof}
+
+\section{The metric geometry of the irrational rotation algebra}
+
+Fix the geodesic length on \(\mathbb T^2\),
+\[
+  \ell(e^{is},e^{it})
+    =\min_{k,l\in\mathbb Z}
+       \sqrt{(s+2\pi k)^2+(t+2\pi l)^2}.
+\]
+Recall the gauge action
+\[
+  \gamma_{z,w}(U)=zU,
+  \qquad
+  \gamma_{z,w}(V)=wV.
+\]
+
+\begin{theorem}\label{thm:RotationAlgebraQuantumMetric}
+  Let \(\theta\) be irrational and define
+  \begin{equation}\label{eq:RotationLipNorm}
+    L_\theta(a)
+      =\sup_{(z,w)\neq(1,1)}
+        \frac{\|\gamma_{z,w}(a)-a\|}
+             {\ell(z,w)}
+      \qquad(a\in(A_\theta)_{sa}).
+  \end{equation}
+  Then \((A_\theta,L_\theta)\) is a Leibniz compact quantum metric space.
+\end{theorem}
+
+\begin{proof}
+  The \((m,n)\)-spectral subspace of the gauge action is
+  \(\mathbb CU^mV^n\).  If an element is fixed by the whole action, all its
+  nonconstant Fourier coefficients vanish.  The Fej\'er sums for the gauge
+  action converge in norm, so the fixed element is scalar.  The action is
+  therefore ergodic, and Theorem~\ref{thm:TorusActionLipNorm} applies.
+\end{proof}
+
+The seminorm \(L_\theta\) is the metric structure to which the fuzzy tori
+will converge.  It depends on the chosen length function, just as a
+classical Lipschitz seminorm depends on the metric on the underlying space.
+
+\chapter{Bridges and the Quantum Propinquity}
+
+Rieffel's quantum Gromov--Hausdorff distance compares state spaces, but
+distance zero need not determine the multiplication of the underlying
+\cstars.  The propinquity of Latr\'emoli\`ere repairs this defect by using
+bridges inside ambient \cstars.  We record exactly the part of the theory
+needed for fuzzy tori; symmetry and the triangle inequality are proved in
+\cite[Proposition~4.7]{Latremoliere2016Propinquity}, while the coincidence
+theorem is \cite[Theorem~5.13]{Latremoliere2016Propinquity}.
+
+\section{Leibniz quantum compact metric spaces}
+
+For \(a,b\in A_{sa}\), put
+\[
+  a\circ b=\frac{ab+ba}{2},
+  \qquad
+  \{a,b\}=\frac{ab-ba}{2i}.
+\]
+
+\begin{definition}
+  A compact quantum metric space \((A,L)\) is \textit{Leibniz} if \(L\) is
+  lower semicontinuous and
+  \begin{align*}
+    L(a\circ b)&\leq\|a\|L(b)+L(a)\|b\|,\\
+    L(\{a,b\})&\leq\|a\|L(b)+L(a)\|b\|
+  \end{align*}
+  for all \(a,b\in A_{sa}\) in the domain of \(L\).
+\end{definition}
+
+The two inequalities retain both the Jordan product and the commutator, and
+therefore remember the \cstar\ multiplication.  The seminorms arising from
+group actions in Chapter~24 are Leibniz by
+Proposition~\ref{prop:ActionLeibniz}.
+
+\section{Bridges}
+
+\begin{definition}\label{def:QuantumBridge}
+  A \textit{bridge} from a Leibniz compact quantum metric space
+  \((A,L_A)\) to \((B,L_B)\) is a quadruple
+  \[
+    \gamma=(D,\pi_A,\pi_B,\omega),
+  \]
+  where \(D\) is a unital \cstar, \(\pi_A:A\to D\) and
+  \(\pi_B:B\to D\) are unital injective *-homomorphisms, and
+  \(\omega\in D\) has a nonempty \textit{one-level set}
+  \[
+    S_1(\omega)=
+      \{\varphi\in S(D):
+        \varphi(\omega d)=\varphi(d\omega)=\varphi(d)
+        \text{ for every }d\in D\}.
+  \]
+  The element \(\omega\) is the \textit{pivot}.  The associated bridge
+  seminorm is
+  \[
+    \operatorname{bn}_\gamma(a,b)
+       =\|\pi_A(a)\omega-\omega\pi_B(b)\|.
+  \]
+\end{definition}
+
+Write
+\[
+  \mathcal L_A=\{a\in A_{sa}:L_A(a)\leq1\},
+  \qquad
+  \mathcal L_B=\{b\in B_{sa}:L_B(b)\leq1\}.
+\]
+
+\begin{definition}\label{def:BridgeLength}
+  The \textit{reach} of \(\gamma\) is
+  \[
+    \varrho(\gamma)
+      =\operatorname{Haus}_{\|\cdot\|_D}
+        \bigl(\pi_A(\mathcal L_A)\omega,
+              \omega\pi_B(\mathcal L_B)\bigr).
+  \]
+  Its \textit{height} is
+  \[
+    \varsigma(\gamma)
+      =\max_{C\in\{A,B\}}
+       \operatorname{Haus}_{\operatorname{mk}_{L_C}}
+       \bigl(S(C),
+       \{\varphi\circ\pi_C:\varphi\in S_1(\omega)\}\bigr).
+  \]
+  The \textit{length} of the bridge is
+  \[
+    \lambda(\gamma)=\max\{\varrho(\gamma),\varsigma(\gamma)\}.
+  \]
+\end{definition}
+
+The reach compares observables of Lipschitz seminorm at most one; the height
+ensures that the pivot sees enough states on both sides.
+
+\section{The propinquity}
+
+A \textit{trek} is a finite chain of bridges joining successive Leibniz
+compact quantum metric spaces.  Its length is the sum of the lengths of its
+bridges.
+
+\begin{definition}\label{def:QuantumPropinquity}
+  The \textit{quantum Gromov--Hausdorff propinquity} between \((A,L_A)\)
+  and \((B,L_B)\) is
+  \[
+    \Lambda((A,L_A),(B,L_B))
+      =\inf\{\text{length of a trek from }(A,L_A)\text{ to }(B,L_B)\}.
+  \]
+\end{definition}
+
+\begin{theorem}[Latr\'emoli\`ere]\label{thm:PropinquityMetric}
+  On Leibniz compact quantum metric spaces, the propinquity is symmetric and
+  satisfies the triangle inequality.  Moreover,
+  \[
+    \Lambda((A,L_A),(B,L_B))=0
+  \]
+  if and only if there is a *-isomorphism \(h:A\to B\) such that
+  \(L_B(h(a))=L_A(a)\) for every \(a\in A_{sa}\).
+\end{theorem}
+
+The proof combines \cite[Proposition~4.7]{Latremoliere2016Propinquity} with
+the coincidence theorem
+\cite[Theorem~5.13]{Latremoliere2016Propinquity}.  We shall use the
+following immediate, but fundamental, consequence of the definition.
+
+\begin{proposition}\label{prop:SingleBridgeBound}
+  If \(\gamma\) is a bridge from \((A,L_A)\) to \((B,L_B)\), then
+  \[
+    \Lambda((A,L_A),(B,L_B))\leq\lambda(\gamma).
+  \]
+\end{proposition}
+
+\begin{proof}
+  The one-bridge chain consisting only of \(\gamma\) is a trek from
+  \((A,L_A)\) to \((B,L_B)\), of length \(\lambda(\gamma)\).  Take the
+  infimum over all treks in Definition~\ref{def:QuantumPropinquity}.
+\end{proof}
+
+The work in the next chapters is therefore concrete: for every
+\(\varepsilon>0\), we shall construct a bridge from a sufficiently large
+fuzzy torus to \(A_\theta\) whose reach and height are both smaller than
+\(\varepsilon\).
+
+\chapter{Fuzzy Tori}
+
+The clock-and-shift matrices of Chapter~21 now acquire a different role.
+There they appeared as fibres of a rational rotation algebra and as
+approximate solutions of the irrational commutation relation.  Here the
+matrix algebra which they generate is endowed with a Lip-norm and becomes
+an object in noncommutative metric geometry.  These matrix algebras are
+\emph{external} approximants: no inclusion into \(A_\theta\) is asserted.
+
+\section{Finite twisted tori}
+
+Let \(p\) and \(q\) be relatively prime integers with \(q\geq1\), and retain
+the matrices \(D_{p,q}\) and \(C_q\) of Chapter~21.  Thus
+\[
+  C_qD_{p,q}=e^{2\pi ip/q}D_{p,q}C_q,
+  \qquad D_{p,q}^q=C_q^q=1_q.
+\]
+
+\begin{definition}\label{def:FuzzyTorus}
+  The \textit{fuzzy torus} with parameters \((p,q)\) is
+  \[
+    \mathcal F_{p,q}=C^*(D_{p,q},C_q)\subseteq M_q(\mathbb C).
+  \]
+\end{definition}
+
+\begin{proposition}\label{prop:FuzzyTorusMatrixAlgebra}
+  If \((p,q)=1\), then
+  \[
+    \mathcal F_{p,q}=M_q(\mathbb C).
+  \]
+\end{proposition}
+
+\begin{proof}
+  The eigenvalues \(e^{-2\pi ipj/q}\), \(0\leq j<q\), of \(D_{p,q}\) are
+  pairwise distinct.  Polynomial functional calculus in \(D_{p,q}\)
+  therefore produces every diagonal matrix unit \(e_{jj}\).  Since
+  \(C_qe_j=e_{j+1}\), multiplication by powers of \(C_q\) then produces
+  all matrix units.  Hence \(D_{p,q}\) and \(C_q\) generate
+  \(M_q(\mathbb C)\).
+\end{proof}
+
+This algebra is equivalently the twisted group \cstar
+\[
+  C^*(\mathbb Z_q^2,\sigma_{p/q}),
+  \qquad
+  \sigma_t((m,n),(r,s))=e^{2\pi itnr}.
+\]
+Indeed, if \(u\) and \(v\) denote the canonical unitaries associated with
+\((1,0)\) and \((0,1)\), respectively, then
+\(vu=e^{2\pi ip/q}uv\) and \(u^q=v^q=1\).  The displayed multiplier is
+cohomologous to the skew-bicharacter convention used in
+\cite[Section~3.1]{Latremoliere2015Fuzzy}; changing a multiplier by a
+coboundary gives an isomorphic twisted group \cstar.  We use the above
+representative because it agrees directly with the convention
+\(VU=e^{2\pi i\theta}UV\) fixed earlier in this book.
+
+The distinction from the rational rotation algebra is essential:
+\(A_{p/q}\) has centre \(C(\mathbb T^2)\), whereas \(\mathcal F_{p,q}\) is
+the fibre obtained by imposing \(U^q=V^q=1\).
+
+\section{The dual action and its Lip-norm}
+
+Write
+\[
+  \mathbb U_q=\{z\in\mathbb T:z^q=1\}.
+\]
+For \((z,w)\in\mathbb U_q^2\), the assignments
+\begin{equation}\label{eq:FuzzyGaugeAction}
+  \beta^{p,q}_{z,w}(D_{p,q})=zD_{p,q},
+  \qquad
+  \beta^{p,q}_{z,w}(C_q)=wC_q
+\end{equation}
+preserve the defining relations and determine an action of
+\(\mathbb U_q^2\) on \(\mathcal F_{p,q}\).  It is the dual action of the
+finite abelian group \(\mathbb Z_q^2\).
+
+\begin{proposition}\label{prop:FuzzyGaugeErgodic}
+  The action \(\beta^{p,q}\) is ergodic.
+\end{proposition}
+
+\begin{proof}
+  The \(q^2\) matrices
+  \[
+    D_{p,q}^{,m}C_q^{,n},
+    \qquad 0\leq m,n<q,
+  \]
+  form a basis of \(M_q(\mathbb C)\).  Equation
+  \eqref{eq:FuzzyGaugeAction} multiplies such a matrix by \(z^mw^n\).
+  Averaging over \(\mathbb U_q^2\) annihilates every basis vector except
+  the identity.  Hence the fixed-point algebra is \(\mathbb C1_q\).
+\end{proof}
+
+Let \(\ell\) be the geodesic length on \(\mathbb T^2\) fixed in Chapter~24
+and let \(\ell_q\) denote its restriction to \(\mathbb U_q^2\).  Define
+\begin{equation}\label{eq:FuzzyLipNorm}
+  L_{p,q}(a)
+    =\max_{(z,w)\in\mathbb U_q^2\setminus\{(1,1)\}}
+       \frac{\|\beta^{p,q}_{z,w}(a)-a\|}{\ell(z,w)}
+  \qquad(a\in M_q(\mathbb C)_{sa}).
+\end{equation}
+
+\begin{theorem}\label{thm:FuzzyQuantumMetric}
+  The pair \((M_q(\mathbb C),L_{p,q})\) is a Leibniz compact quantum metric
+  space.
+\end{theorem}
+
+\begin{proof}
+  Proposition~\ref{prop:FuzzyGaugeErgodic} identifies the kernel of
+  \(L_{p,q}\) with \(\mathbb R1_q\).  The quotient of the \(L_{p,q}\)-unit
+  ball by the scalars is bounded and finite-dimensional, hence totally
+  bounded.  Theorem~\ref{thm:RieffelTotalBoundedness} gives the Lip-norm
+  property, while Proposition~\ref{prop:ActionLeibniz} gives the Leibniz
+  inequalities.  This is the two-dimensional matrix case of
+  \cite[Theorem-Definition~3.2.1]{Latremoliere2015Fuzzy}.
+\end{proof}
+
+\section{What has to converge}
+
+For an irrational \(\theta\), the limit object is
+\((A_\theta,L_\theta)\), with the full gauge action of \(\mathbb T^2\).
+For a rational approximant \(p/q\), the object to compare with it is
+\((M_q(\mathbb C),L_{p,q})\), with the action of the finite subgroup
+\(\mathbb U_q^2\).  Both Lip-norms come from the same length function;
+only the acting group and the twisting parameter vary.
+
+This also explains why the AT decomposition of Part~III and the present
+approximation are not competing constructions.  The AT blocks are
+subalgebras of \(A_\theta\) carrying its \(K_1\)-information.  A fuzzy
+torus is a full matrix algebra with trivial \(K_1\), but it can nevertheless
+approach \(A_\theta\) in propinquity because the Lip-norm controls metric
+rather than inductive-limit or \(K\)-theoretic structure.
+
+\chapter{Explicit Bridges for Fuzzy Tori}
+
+We now specialize the explicit construction of
+\cite[Sections~3.3--5.2]{Latremoliere2015Fuzzy} to two-dimensional rotation
+algebras.  The proof has three ingredients.  Fourier convolution reduces
+the Lip-balls to a fixed finite set of modes; all algebras are represented
+on one Hilbert space; and a finite-rank diagonal pivot suppresses the
+boundary created by passing from \(\mathbb Z^2\) to \(\mathbb Z_q^2\).
+
+For \(x=(x_1,x_2)\in\mathbb Z^2\), write
+\[
+  |x|_1=|x_1|+|x_2|.
+\]
+For a finite Fourier sum we use the notation
+\[
+  W_t(f)=\sum_{x\in\mathbb Z^2}f(x)W_t^x,
+\]
+where \(W_t^{(1,0)}=U\), \(W_t^{(0,1)}=V\), and the multiplication is
+twisted by \(\sigma_t\).  When \(t=p/q\), the same notation denotes the
+corresponding element of \(M_q(\mathbb C)\), with indices reduced modulo
+\(q\).
+
+\section{Uniform Fourier truncation}
+
+For a continuous function \(\phi\) on \(\mathbb T^2\), set
+\begin{equation}\label{eq:FourierSmoothingOperator}
+  \alpha_t^\phi(a)
+    =\int_{\mathbb T^2}\phi(z,w)\gamma^t_{z,w}(a)\,dz\,dw
+\end{equation}
+in the infinite case.  For a fuzzy torus, the integral is replaced by the
+normalized sum over \(\mathbb U_q^2\).
+
+\begin{proposition}[uniform Fourier smoothing]
+  \label{prop:UniformFourierSmoothing}
+  For every \(\varepsilon>0\), there are a nonnegative trigonometric
+  polynomial \(\phi\) of integral one, a finite set
+  \(S\subseteq\mathbb Z^2\) containing \(0\), and \(Q\in\mathbb N\) such
+  that, whenever \(q\geq Q\), the quotient map
+  \(\mathbb Z^2\to\mathbb Z_q^2\) is injective on \(S\), the range of
+  \(\alpha_t^\phi\) is spanned by the modes indexed by \(S\), and
+  \begin{align}
+    \|a-\alpha_t^\phi(a)\|&\leq\varepsilon L_t(a),
+      \label{eq:SmoothingNormEstimate}\\
+    L_t(\alpha_t^\phi(a))&\leq L_t(a)
+      \label{eq:SmoothingLipEstimate}
+  \end{align}
+  for both \(t=\theta\) on \(A_\theta\) and \(t=p/q\) on a fuzzy torus.
+\end{proposition}
+
+\begin{proof}
+  Choose a nonnegative trigonometric polynomial \(\phi\), of integral one,
+  concentrated sufficiently near \((1,1)\) that
+  \[
+    \int_{\mathbb T^2}\phi(g)\ell(g)\,dg<\frac{\varepsilon}{2}.
+  \]
+  Such polynomials are obtained from the two-variable Fej\'er kernels.  If
+  \(L_t(a)<\infty\), then
+  \[
+    \|a-\alpha_t^\phi(a)\|
+      \leq\int\phi(g)\|a-\gamma_g^t(a)\|\,dg
+      \leq L_t(a)\int\phi(g)\ell(g)\,dg.
+  \]
+  Since the action is abelian, \(\alpha_t^\phi\) commutes with every
+  \(\gamma_g^t\); it is contractive because \(\phi\geq0\) and has integral
+  one.  Hence
+  \[
+    \|\gamma_g^t(\alpha_t^\phi(a))-\alpha_t^\phi(a)\|
+      \leq\|\gamma_g^t(a)-a\|,
+  \]
+  which proves \eqref{eq:SmoothingLipEstimate}.  Fourier orthogonality
+  shows that the range is spanned by the finite support \(S\) of
+  \(\widehat\phi\).  The normalized Haar sums on \(\mathbb U_q^2\)
+  converge to the Haar integral on \(\mathbb T^2\).  Thus, after increasing
+  \(Q\), their \(\phi\ell\)-moments are smaller than \(\varepsilon\), their
+  \(\phi\)-sums equal one, and reduction modulo \(q\) is injective on
+  \(S\).  The same computation then proves both estimates for the fuzzy
+  tori.  This is the
+  specialization of \cite[Theorem~3.3.2]{Latremoliere2015Fuzzy}.
+\end{proof}
+
+\section{A common representation space}
+
+Let \(H=\ell^2(\mathbb Z^2)\), with canonical basis
+\((e_x)_{x\in\mathbb Z^2}\).  The regular projective representations of
+the twisted group algebras can be placed faithfully on this one Hilbert
+space.  For finite groups, one first takes the regular representation on
+\(\ell^2(\mathbb Z_q^2)\) and then repeats it on the translates of a fixed
+fundamental domain in \(\mathbb Z^2\).  Denote the resulting faithful
+representations by
+\[
+  \pi_{\theta}:A_\theta\longrightarrow\mathcal B(H),
+  \qquad
+  \pi_{p,q}:M_q(\mathbb C)\longrightarrow\mathcal B(H).
+\]
+Although the regular representation of the finite twisted group algebra
+has multiplicity \(q\), it is faithful and its image is still isomorphic to
+\(M_q(\mathbb C)\).
+
+The following finite-window statement is the part of the continuous-field
+construction that will be used below.
+
+\begin{theorem}[finite-window continuity]
+  \label{thm:FiniteWindowContinuity}
+  Let \(S\subseteq\mathbb Z^2\) be finite and let \(T\) be a finite-rank
+  diagonal operator on \(H\).  If \(q_j\to\infty\) and
+  \(p_j/q_j\to\theta\), then, uniformly for \(f\) in bounded subsets of
+  the finite-dimensional space supported on \(S\),
+  \begin{align*}
+    \|W_{p_j/q_j}(f)\|&\longrightarrow\|W_\theta(f)\|,\\
+    L_{p_j,q_j}(W_{p_j/q_j}(f))
+      &\longrightarrow L_\theta(W_\theta(f)),\\
+    \|\bigl(\pi_\theta(W_\theta(f))
+       -\pi_{p_j,q_j}(W_{p_j/q_j}(f))\bigr)T\|&\longrightarrow0.
+  \end{align*}
+\end{theorem}
+
+\begin{proof}
+  For fixed support \(S\), reduction modulo \(q_j\) is injective once
+  \(q_j\) is large.  The matrix coefficients of the regular projective
+  representations are then finite sums of values of the multiplier
+  \(\sigma_t(x,y)=e^{2\pi itx_2y_1}\); they converge as
+  \(p_j/q_j\to\theta\).  Right multiplication by the finite-rank operator
+  \(T\) turns this coefficientwise convergence into norm convergence on a
+  finite-dimensional range.  Continuity of the \(C^*\)-norms and of the
+  Lip-norms on a fixed Fourier space is the continuous-field result
+  \cite[Theorems~4.2.1 and~4.2.7]{Latremoliere2015Fuzzy}.  Uniformity on
+  bounded sets follows because the coefficient space is finite-dimensional.
+\end{proof}
+
+\section{The diagonal pivot}
+
+For \(N,M\in\mathbb N\setminus\{0\}\), define
+\[
+  w_{N,M}(x)=
+  \begin{cases}
+    1,&|x|_1\leq N,\\
+    \dfrac{N+M-|x|_1}{M},&N<|x|_1<N+M,\\
+    0,&|x|_1\geq N+M,
+  \end{cases}
+\]
+and let
+\begin{equation}\label{eq:FuzzyPivot}
+  \omega_{N,M}e_x=w_{N,M}(x)e_x.
+\end{equation}
+The pivot is a positive finite-rank contraction and equals the identity on
+the range of the projection
+\[
+  P_N:H\longrightarrow
+     \operatorname{span}\{e_x:|x|_1\leq N\}.
+\]
+
+\begin{lemma}[pivot commutator estimate]
+  \label{lem:PivotCommutator}
+  Let \(h\in\mathbb Z^2\).  If \(q\) is large enough that the support of
+  \(\omega_{N,M}\) does not meet the boundary of the chosen fundamental
+  domain for \(\mathbb Z_q^2\), then
+  \[
+    \|[\omega_{N,M},\pi_{p,q}(W_{p/q}^h)]\|
+       \leq\frac{|h|_1}{M}.
+  \]
+  The same inequality holds for \(\pi_\theta(W_\theta^h)\).
+\end{lemma}
+
+\begin{proof}
+  A regular projective unitary sends a basis vector to a scalar multiple of
+  another basis vector whose index differs by \(h\).  Consequently the
+  commutator sends \(e_x\) to a vector of norm
+  \[
+    |w_{N,M}(x-h)-w_{N,M}(x)|.
+  \]
+  The scalar function \(r\mapsto w_{N,M}(r)\) has slope at most \(1/M\),
+  and \(\bigl||x-h|_1-|x|_1\bigr|\leq|h|_1\).  Taking the supremum over
+  the orthonormal basis gives the inequality.  In the finite case the
+  support condition prevents wrap-around.  This is
+  \cite[Theorem~5.1.5]{Latremoliere2015Fuzzy} in dimension two.
+\end{proof}
+
+\section{Control of the height}
+
+We first isolate the state-space approximation used by the pivot.  A
+positive trace-class operator \(R\) on \(H\) with \(\operatorname{Tr}(R)=1\)
+defines the normal state
+\[
+  \psi_R(T)=\operatorname{Tr}(RT)
+  \qquad(T\in\mathcal B(H)).
+\]
+
+\begin{lemma}\label{lem:FiniteRankNormalStates}
+  Let \(\pi:A\to\mathcal B(H)\) be a faithful unital representation and
+  let \(L\) be a Lip-norm on \(A\).  For every \(\varepsilon>0\), there are
+  \(N\) and finitely many positive trace-class operators
+  \(R_1,\ldots,R_s\), each of trace one and satisfying
+  \[
+    P_NR_jP_N=R_j,
+  \]
+  such that the restrictions \(\psi_{R_j}\circ\pi\) are
+  \(\varepsilon\)-dense in \((S(A),\operatorname{mk}_L)\).
+\end{lemma}
+
+\begin{proof}
+  Since \(\pi\) is faithful, the restrictions of normal states of
+  \(\mathcal B(H)\) are weak-* dense in \(S(A)\).  The metric
+  \(\operatorname{mk}_L\) induces the weak-* topology and makes \(S(A)\)
+  compact, so finitely many such restrictions form an
+  \(\varepsilon/2\)-net.  Every density operator is approximated in trace
+  norm by a positive finite-rank density operator: compress by \(P_N\),
+  let \(N\to\infty\), and normalize.  If \(D\) is the diameter of
+  \((S(A),\operatorname{mk}_L)\), then for every \(a\) with \(L(a)\leq1\)
+  one may add a scalar so that its norm is at most \(D\); differences of
+  states are unchanged by this scalar.  Since
+  \[
+    |\operatorname{Tr}((R-R')T)|
+       \leq\|R-R'\|_1\|T\|,
+  \]
+  a common sufficiently large \(N\) preserves the required density.  This
+  is the argument of
+  \cite[Lemmas~5.2.2--5.2.3]{Latremoliere2015Fuzzy}.
+\end{proof}
+
+The finite-dimensional state spaces attached to a fixed collection of
+Fourier modes vary continuously with the twisting parameter.  More
+precisely, Rieffel's continuous-field lemma
+\cite[Lemma~10.11]{Rieffel2004QGH} implies that a finite family of
+continuous states which is dense at \(\theta\) remains uniformly dense for
+all sufficiently large fuzzy tori with \(p/q\) close to \(\theta\).  This
+is the only continuous-field result about states needed in the proof.
+
+\begin{proposition}\label{prop:FuzzyBridgeHeight}
+  Given \(\varepsilon>0\), there are \(N,M,Q\) and \(\delta>0\) such that,
+  whenever \(q\geq Q\) and \(|p/q-\theta|<\delta\), the quadruple
+  \begin{equation}\label{eq:ExplicitFuzzyBridge}
+    \gamma_{p,q}^{N,M}
+      =\bigl(\mathcal B(H),\pi_\theta,\pi_{p,q},\omega_{N,M}\bigr)
+  \end{equation}
+  is a bridge and its height is at most \(\varepsilon\).
+\end{proposition}
+
+\begin{proof}
+  Apply Proposition~\ref{prop:UniformFourierSmoothing} with error
+  \(\varepsilon/4\), and let \(V\) be its finite-dimensional Fourier
+  range.  Lemma~\ref{lem:FiniteRankNormalStates}, followed by Rieffel's
+  continuous-field lemma on the order-unit space \(V\), gives a finite
+  collection of density operators \(R_j\), supported in a common
+  \(P_NH\), whose restrictions are \(\varepsilon/2\)-dense for both
+  algebras once \(q\) is large and \(p/q\) is close to \(\theta\).
+
+  Choose any \(M\).  Since \(P_N\omega_{N,M}=P_N\), each state
+  \(\psi_{R_j}\) satisfies
+  \[
+    \psi_{R_j}(\omega_{N,M}T)
+      =\psi_{R_j}(T\omega_{N,M})=\psi_{R_j}(T)
+    \qquad(T\in\mathcal B(H)).
+  \]
+  Lemma~3.4 of \cite{Latremoliere2016Propinquity} therefore places
+  \(\psi_{R_j}\) in the one-level set of the pivot, which is consequently
+  nonempty.  The restrictions of these one-level states are dense on the
+  smoothed Lip-balls; estimate \eqref{eq:SmoothingNormEstimate} adds at most
+  \(\varepsilon/2\) when one returns to the full Lip-balls.  Thus the two
+  Hausdorff distances in the definition of height are at most
+  \(\varepsilon\).  This is the specialized form of Claims~5.2.6--5.2.7
+  in \cite{Latremoliere2015Fuzzy}.
+\end{proof}
+
+\section{Control of the reach}
+
+\begin{proposition}\label{prop:FuzzyBridgeReach}
+  Given \(\varepsilon>0\), the parameters in
+  Proposition~\ref{prop:FuzzyBridgeHeight} can be chosen so that the reach
+  of \(\gamma_{p,q}^{N,M}\) is also at most \(\varepsilon\).
+\end{proposition}
+
+\begin{proof}
+  Choose the smoothing polynomial so that the error in
+  \eqref{eq:SmoothingNormEstimate} is at most \(\varepsilon/4\), and let
+  \(S\) be its Fourier support.  Put
+  \[
+    K=\max\{|h|_1:h\in S\}.
+  \]
+  On the real self-adjoint part of the span of the nonconstant modes in
+  \(S\), the Lip-norms are genuine norms.  By finite-window continuity and
+  compactness of the coefficient unit sphere, there is a uniform number
+  \(y>0\) such that
+  \[
+    L_t(W_t(f))\geq y\|f\|_1
+  \]
+  for all parameters sufficiently close to \(\theta\).  Choose \(M\) so
+  large that \(K/M<\varepsilon y/4\), and then choose \(N\) as in the
+  height construction.
+
+  Theorem~\ref{thm:FiniteWindowContinuity}, after shrinking the parameter
+  neighborhood, gives uniformly on this coefficient sphere
+  \begin{align*}
+    |L_\theta(W_\theta(f))-L_{p,q}(W_{p/q}(f))|
+       &<\frac{\varepsilon y}{4},\\
+    \|\bigl(\pi_\theta(W_\theta(f))
+       -\pi_{p,q}(W_{p/q}(f))\bigr)\omega_{N,M}\|
+       &<\frac{\varepsilon y}{8}.
+  \end{align*}
+  Lemma~\ref{lem:PivotCommutator}, after increasing \(M\) if necessary,
+  bounds the commutator with the finite Fourier sum by
+  \(\varepsilon y/8\).  The triangle inequality therefore bounds the
+  corresponding bridge seminorm by \(\varepsilon y/4\).
+
+  Let \(a\in(A_\theta)_{sa}\) with \(L_\theta(a)\leq1\), and put
+  \(a'=\alpha_\theta^\phi(a)\).  Separate the scalar Fourier coefficient
+  of \(a'\); scalars match exactly across the bridge.  Rescale its remaining
+  coefficient vector by the ratio of the two Lip-norms and call the
+  resulting element in the fuzzy torus \(b\).  The preceding two estimates
+  give
+  \[
+    L_{p,q}(b)\leq L_\theta(a')\leq1,
+    \qquad
+    \|\pi_\theta(a')\omega_{N,M}
+       -\omega_{N,M}\pi_{p,q}(b)\|
+       \leq\frac{3\varepsilon}{4}.
+  \]
+  Finally,
+  \[
+    \|\pi_\theta(a-a')\omega_{N,M}\|
+       \leq\|a-a'\|\leq\frac{\varepsilon}{4},
+  \]
+  so the bridge seminorm between \(a\) and \(b\) is at most
+  \(\varepsilon\).  Reversing the roles of the two algebras gives the
+  opposite approximation of Lip-balls.  Their Hausdorff distance, and
+  hence the reach, is at most \(\varepsilon\).  These are precisely the
+  reach estimates in Claim~5.2.8 of
+  \cite{Latremoliere2015Fuzzy}, written for \(d=2\).
+\end{proof}
+
+Combining the last two propositions with
+Proposition~\ref{prop:SingleBridgeBound} gives the local convergence theorem
+that will be applied to continued fractions.
+
+\begin{theorem}[explicit fuzzy-torus bridge]
+  \label{thm:ExplicitFuzzyBridge}
+  For every \(\varepsilon>0\), there are \(Q\in\mathbb N\) and
+  \(\delta>0\) such that, if \((p,q)=1\), \(q\geq Q\), and
+  \(|p/q-\theta|<\delta\), then
+  \[
+    \Lambda\bigl((M_q(\mathbb C),L_{p,q}),(A_\theta,L_\theta)\bigr)
+      <\varepsilon.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Propositions~\ref{prop:FuzzyBridgeHeight} and
+  \ref{prop:FuzzyBridgeReach} give a bridge
+  \(\gamma_{p,q}^{N,M}\) of length at most \(\varepsilon\), after an
+  immaterial shrinking of \(\varepsilon\) in their construction.
+  Proposition~\ref{prop:SingleBridgeBound} gives the asserted inequality.
+  This is Theorem~5.2.5 of \cite{Latremoliere2015Fuzzy} for the family of
+  two-dimensional rotation cocycles.
+\end{proof}
+
+\chapter{Convergence Along Continued Fractions}
+
+The preceding theorem applies to every sequence of reduced rational
+parameters tending to \(\theta\) whose denominators tend to infinity.
+Continued fractions provide a canonical such sequence, and they also give
+the sharp arithmetic estimate on every fixed Fourier window.
+
+Let
+\[
+  \theta=[0;a_1,a_2,\ldots]\in(0,1)\setminus\mathbb Q
+\]
+and let \(p_n/q_n\) be its convergents.  Put
+\[
+  \mathcal F_n=M_{q_n}(\mathbb C),
+  \qquad L_n=L_{p_n,q_n}.
+\]
+
+\section{The convergence theorem}
+
+\begin{theorem}[fuzzy tori along convergents]
+  \label{thm:FuzzyToriConvergents}
+  With the notation above,
+  \begin{equation}\label{eq:FuzzyToriConvergence}
+    \lim_{n\to\infty}
+      \Lambda\bigl((\mathcal F_n,L_n),(A_\theta,L_\theta)\bigr)=0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Consecutive numerator-denominator pairs are coprime, so every
+  \(\mathcal F_n\) is the full matrix algebra described in
+  Proposition~\ref{prop:FuzzyTorusMatrixAlgebra}.  Moreover,
+  \(q_n\to\infty\) and \(p_n/q_n\to\theta\) by
+  Corollary~\ref{cor:CFConvergenceAndBounds}.  Given \(\varepsilon>0\),
+  choose \(Q\) and \(\delta\) from
+  Theorem~\ref{thm:ExplicitFuzzyBridge}.  For all sufficiently large \(n\),
+  one has \(q_n\geq Q\) and
+  \(|p_n/q_n-\theta|<\delta\).  The required propinquity is then smaller
+  than \(\varepsilon\).
+\end{proof}
+
+Thus finite matrix algebras converge to an infinite-dimensional simple
+\cstar\ while their \(K_1\)-groups remain zero.  There is no contradiction:
+propinquity convergence is controlled by the Lip-norms and does not imply
+eventual constancy of \(K\)-theory.  Likewise, the theorem produces bridges,
+not embeddings \(M_{q_n}(\mathbb C)\hookrightarrow A_\theta\).
+
+\section{The arithmetic estimate on a Fourier window}
+
+Theorem~\ref{thm:FuzzyToriConvergents} is qualitative, as is the source
+theorem.  Nevertheless its proof contains a precise place where continued
+fractions enter quantitatively.  If \(x=(x_1,x_2)\) and
+\(y=(y_1,y_2)\), then
+\begin{align}
+  |\sigma_\theta(x,y)-\sigma_t(x,y)|
+    &=|e^{2\pi i\theta x_2y_1}-e^{2\pi itx_2y_1}|\notag\\
+    &\leq2\pi|x_2y_1|\,|\theta-t|.
+    \label{eq:CocycleWindowEstimate}
+\end{align}
+Consequently, if \(|x|_1,|y|_1\leq R\), then
+\begin{equation}\label{eq:CocycleWindowEstimateR}
+  |\sigma_\theta(x,y)-\sigma_t(x,y)|
+    \leq2\pi R^2|\theta-t|.
+\end{equation}
+
+\begin{proposition}[quantitative window criterion]
+  \label{prop:QuantitativeWindowCriterion}
+  For every \(\varepsilon>0\), the proof of
+  Theorem~\ref{thm:ExplicitFuzzyBridge} determines a Fourier radius \(R\),
+  pivot parameters \(N,M\), a denominator threshold \(Q\), and a tolerance
+  \(\eta>0\) with the following property.  If \((p,q)=1\), \(q\geq Q\),
+  reduction modulo \(q\) is injective on the Fourier ball of radius \(R\),
+  and
+  \[
+    \max_{|x|_1,|y|_1\leq R}
+       |\sigma_\theta(x,y)-\sigma_{p/q}(x,y)|<\eta,
+  \]
+  then
+  \[
+    \Lambda\bigl((M_q(\mathbb C),L_{p,q}),(A_\theta,L_\theta)\bigr)
+       <\varepsilon.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Proposition~\ref{prop:UniformFourierSmoothing} chooses a finite Fourier
+  support; enlarge it to the \(|\cdot|_1\)-ball of radius \(R\).  The
+  height construction then chooses \(N\), and the commutator estimate
+  chooses \(M\).  All remaining comparisons in the reach proof take place
+  on this fixed finite-dimensional coefficient space.  The norms,
+  Lip-norms, represented finite-window operators, and finite-dimensional
+  state spaces depend continuously on the finitely many multiplier values
+  \(\sigma_t(x,y)\).  Compactness of the relevant coefficient balls makes
+  this dependence uniform.  Hence there is a common tolerance \(\eta\)
+  and a threshold \(Q\) for which both height and reach are smaller than
+  \(\varepsilon\).  This is the quantitative content of Claims~5.2.6--5.2.9
+  in \cite{Latremoliere2015Fuzzy}.
+\end{proof}
+
+For a convergent, Corollary~\ref{cor:CFConvergenceAndBounds} and
+\eqref{eq:CocycleWindowEstimateR} give the explicit bound
+\begin{equation}\label{eq:ConvergentCocycleWindowBound}
+  \max_{|x|_1,|y|_1\leq R}
+    |\sigma_\theta(x,y)-\sigma_{p_n/q_n}(x,y)|
+      <\frac{2\pi R^2}{q_nq_{n+1}}.
+\end{equation}
+For every fixed \(R\), the right-hand side tends to zero.  This estimate is
+stronger than the elementary defect estimate for the two generators in
+Chapter~21: it controls all products among the Fourier modes actually used
+by the bridge.
+
+\section{What the theorem does not yet measure}
+
+Equation~\eqref{eq:ConvergentCocycleWindowBound} is an honest arithmetic
+input, but it is not by itself a closed formula for the propinquity.  The
+Fourier radius \(R\), the smoothing error, the pivot width \(M\), and the
+state-space approximation used for the height all depend on the target
+accuracy.  The proof of the general convergence theorem does not provide a
+universal expression of the form
+\[
+  \Lambda\bigl((\mathcal F_n,L_n),(A_\theta,L_\theta)\bigr)
+    \leq C\left|\theta-\frac{p_n}{q_n}\right|^\alpha
+\]
+with constants independent of \(\theta\).  Claiming such a rate here would
+go beyond the cited theorem.
+
+This boundary is mathematically useful.  The present part proves that the
+canonical Diophantine approximants converge and identifies the finite
+Fourier estimate through which the arithmetic enters.  A later part may
+ask whether bounded partial quotients, exceptionally large partial
+quotients, or other Diophantine conditions lead to sharper choices of the
+windows and pivots, and hence to effective rates.  That is a new problem;
+it is not smuggled into the qualitative theorem proved above.
+
+We have therefore reached the promised conclusion of Part~IV:
+\[
+  \boxed{
+  \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
+                (A_\theta,L_\theta)\bigr)\longrightarrow0.}
+\]
+The arithmetic of Part~II selected the denominators, Part~III explained
+the internal AT structure of \(A_\theta\), and Part~IV has now shown that
+the corresponding external matrix models converge to the same algebra in
+noncommutative metric geometry.  This completes Part~IV.
+
 \begin{thebibliography}{99}
 
 \bibitem{MGJ90}
@@ -16172,6 +17174,37 @@ metric analysis can be built.  This completes Part~III.
   Indiana University Mathematics Journal
   \textbf{29}, no.~2 (1980), 191--204,
   \url{https://doi.org/10.1512/iumj.1980.29.29013}.
+
+\bibitem{Rieffel1998Metrics}
+  M. A. Rieffel,
+  \textit{Metrics on states from actions of compact groups},
+  Documenta Mathematica \textbf{3} (1998), 215--230,
+  \url{https://doi.org/10.4171/DM/41}.
+
+\bibitem{Rieffel2004QGH}
+  M. A. Rieffel,
+  \textit{Gromov--Hausdorff distance for quantum metric spaces},
+  Memoirs of the American Mathematical Society,
+  vol.~168, no.~796,
+  American Mathematical Society,
+  Providence, RI,
+  2004,
+  \url{https://doi.org/10.1090/memo/0796}.
+
+\bibitem{Latremoliere2016Propinquity}
+  F. Latr\'emoli\`ere,
+  \textit{The quantum Gromov--Hausdorff propinquity},
+  Transactions of the American Mathematical Society
+  \textbf{368}, no.~1 (2016), 365--411,
+  \url{https://doi.org/10.1090/tran/6334}.
+
+\bibitem{Latremoliere2015Fuzzy}
+  F. Latr\'emoli\`ere,
+  \textit{Convergence of fuzzy tori and quantum tori for the quantum
+  Gromov--Hausdorff propinquity: an explicit approach},
+  M\"unster Journal of Mathematics
+  \textbf{8}, no.~1 (2015), 57--98,
+  \url{https://doi.org/10.17879/65219678202}.
 
 \bibitem{Ostrowski1922}
   A. Ostrowski,

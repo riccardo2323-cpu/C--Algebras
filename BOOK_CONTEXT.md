@@ -23,9 +23,10 @@ speculative claims.
 
 ## Current state
 
-Parts I and II are written through Chapter 20. The current PDF has 263 pages.
-Part II is explicitly completed at the end of Chapter 20. Chapter 21, when
-approved, will begin Part III.
+Parts I--IV are written through Chapter 28. The current PDF has 303 pages.
+Part III culminates in the Elliott--Evans AT decomposition of the irrational
+rotation algebra; Part IV establishes convergence of fuzzy tori to the
+quantum torus for the quantum Gromov--Hausdorff propinquity.
 
 ### Part I: Foundations of C*-Algebras and K-Theory
 
@@ -104,22 +105,45 @@ or strongly Morita equivalent:
 
 This distinction must never be blurred.
 
-## Planned later parts
+### Part III: Finite Models and the Elliott--Evans Approximation
 
-The division of Parts III and IV is not yet final. The durable plan is:
+21. **Rational rotation algebras and matrix models**: clock-and-shift
+    representations and the distinction between a matrix fibre and the full
+    rational rotation algebra.
+22. **Circle-algebra building blocks**: the passage from the AF arithmetic
+    shadow to blocks retaining the missing `K_1` information, organized by
+    the convergents `p_n/q_n`.
+23. **The Elliott--Evans AT decomposition**: the circle-algebra inductive
+    system and the AT decomposition of `A_\theta`.
 
-- **Part III**: finite-dimensional and circle-algebra models arising from the
-  convergents `p_n/q_n`; likely ingredients include clock-and-shift matrices,
-  rational rotation algebras, the Elliott--Evans AT structure, and explicit
-  connecting maps.
-- **Part IV**: convergence and geometry of fuzzy tori, including an appropriate
-  noncommutative metric framework and quantitative control of approximants.
-- **Part V**: the interaction between fuzzy tori and Diophantine properties of
-  `\theta`, with the goal of identifying underexplored or genuinely open
-  questions and, if possible, proving new results.
+The essential point is that the Effros--Shen AF model records the scaled
+ordered `K_0`, whereas the Elliott--Evans system reconstructs the irrational
+rotation algebra itself and retains its topological direction.
 
-Do not invent a fixed Chapter 21 outline from these themes. Inspect the current
-literature and agree on a precise Part III structure with Riccardo first.
+### Part IV: Metric Geometry and Fuzzy Tori
+
+24. **Compact quantum metric spaces**: Lip-norms, Monge--Kantorovich metrics,
+    and Rieffel's compactness criterion.
+25. **Bridges and the quantum propinquity**: height, reach, length, tunnels,
+    and the metric framework used for convergence.
+26. **Fuzzy tori**: finite clock-and-shift matrix algebras with their dual
+    finite-group actions and Lip-norms.
+27. **Explicit bridges for fuzzy tori**: common representations, Fourier
+    smoothing, pivots, and control of height and reach following
+    Latremoliere's construction.
+28. **Convergence along continued fractions**: for the convergents
+    `p_n/q_n` of `\theta`,
+    `\Lambda((M_{q_n},L_{p_n,q_n}),(A_\theta,L_\theta))\to0`, together with
+    the explicit fixed-Fourier-window cocycle estimate
+    `2\pi R^2/(q_nq_{n+1})`.
+
+## Planned later part
+
+- **Part V**: investigate the interaction between fuzzy tori and Diophantine
+  properties of `\theta`, especially whether continued-fraction data yield
+  effective propinquity bounds or reveal underexplored phenomena. This is a
+  research target: no universal rate or original theorem should be asserted
+  without a complete proof and a primary-source survey.
 
 ## Principal sources already used
 
@@ -139,6 +163,10 @@ The bibliography and `Biblio/` include or support work from:
 - Morse--Hedlund and Lothaire for Sturmian words;
 - Ostrowski for numeration;
 - Bratteli and Effros--Shen for the AF model.
+- Elliott and Evans for the AT decomposition of irrational rotation algebras;
+- Rieffel for compact quantum metric spaces and Lip-norms from compact-group
+  actions;
+- Latremoliere for the quantum propinquity and convergence of fuzzy tori.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.
