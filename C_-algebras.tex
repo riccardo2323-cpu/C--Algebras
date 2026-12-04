@@ -17820,6 +17820,487 @@ the internal AT structure of \(A_\theta\), and Part~IV has now shown that
 the corresponding external matrix models converge to the same algebra in
 noncommutative metric geometry.  This completes Part~IV.
 
+\part{Quantitative Approximation and Diophantine Rates}
+
+Part~IV proved that the fuzzy tori selected by the convergents of
+\(\theta\) converge to \(A_\theta\) for the quantum propinquity.  Its
+proof deliberately separated the effective part of the argument from the
+compactness argument used to control the height of the bridges.  We now
+make the effective part explicit.
+
+The first chapter quantifies Fourier smoothing, both on the rotation
+algebra and on its matrix models.  The second estimates Fourier
+coefficients, the loss caused by the pivot, and the arithmetic defect of
+twisted multiplication on a finite window.  Every result in these two
+chapters is proved with explicit constants.  The remaining passage from
+these estimates to a closed propinquity rate requires an effective
+state-space approximation; that question is left for the next chapter
+and is not assumed here.
+
+\chapter{Quantitative Fourier Smoothing}
+
+We retain the geodesic length and the action Lip-norms of Part~IV.  Write
+\(dm(t)=dt/(2\pi)\) for Haar probability measure on \(\mathbb T\), and
+identify \(t\in[-\pi,\pi]\) with \(e^{it}\).  Thus
+\[
+  d_{\mathbb T}(e^{it},1)=|t|.
+\]
+The elementary estimates in this chapter replace the qualitative choice
+of a Fourier window in Proposition~\ref{prop:UniformFourierSmoothing} by
+an explicit one.
+
+\section{The first moment of the Fej\'er kernel}
+
+For \(N\geq0\), let \(F_N\) and \(\Phi_N=F_N\otimes F_N\) be the kernels
+introduced before Proposition~\ref{prop:ExplicitFejerWindow}, and put
+\begin{equation}\label{eq:FejerFirstMoment}
+  I_N=\int_{\mathbb T}d_{\mathbb T}(z,1)F_N(z)\,dm(z).
+\end{equation}
+
+\begin{lemma}[explicit Fej\'er moment]\label{lem:ExplicitFejerMoment}
+  For every \(N\geq0\),
+  \begin{equation}\label{eq:ExplicitFejerMomentBound}
+    I_N\leq
+      \frac{1}{2\pi(N+1)}
+      +\frac{\pi\log(\pi(N+1))}{N+1}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Set \(a=(N+1)^{-1}\).  The two elementary bounds
+  \[
+    F_N(e^{it})\leq N+1
+  \]
+  and
+  \[
+    F_N(e^{it})
+      =\frac{\sin^2((N+1)t/2)}{(N+1)\sin^2(t/2)}
+      \leq\frac{\pi^2}{(N+1)t^2}
+      \qquad(0<|t|\leq\pi)
+  \]
+  follow respectively from the defining sum and from
+  \(\sin(|t|/2)\geq |t|/\pi\).  Splitting the integral at \(a\) gives
+  \begin{align*}
+    I_N
+      &\leq\frac1\pi\int_0^a t(N+1)\,dt
+        +\frac1\pi\int_a^\pi
+           t\frac{\pi^2}{(N+1)t^2}\,dt\\
+      &=\frac{1}{2\pi(N+1)}
+        +\frac{\pi\log(\pi(N+1))}{N+1}.
+  \end{align*}
+\end{proof}
+
+\begin{proposition}[quantitative Fej\'er smoothing]
+  \label{prop:QuantitativeFejerSmoothing}
+  Let \(t=\theta\), or let \(t=p/q\) and work on the corresponding fuzzy
+  torus.  In the infinite case,
+  \begin{align}
+    L_\theta(\alpha_\theta^{\Phi_N}(a))
+       &\leq L_\theta(a),\label{eq:QuantFejerLip}\\
+    \|a-\alpha_\theta^{\Phi_N}(a)\|
+       &\leq 2I_NL_\theta(a).\label{eq:QuantFejerNorm}
+  \end{align}
+  If \(q>2N\), then
+  \begin{align}
+    L_{p,q}(\alpha_{p/q}^{\Phi_N}(a))
+       &\leq L_{p,q}(a),\label{eq:FiniteQuantFejerLip}\\
+    \|a-\alpha_{p/q}^{\Phi_N}(a)\|
+       &\leq
+       \left(2I_N+\frac{4\pi(N+1)}{q^2}\right)L_{p,q}(a).
+       \label{eq:FiniteQuantFejerNorm}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  Since the geodesic distance on \(\mathbb T^2\) is bounded by the sum of
+  the two coordinate distances, Fubini's theorem and
+  \(\int_{\mathbb T}F_N\,dm=1\) give
+  \[
+    \int_{\mathbb T^2}\Phi_N(g)\ell(g)\,dg\leq2I_N.
+  \]
+  The proof of Proposition~\ref{prop:UniformFourierSmoothing} now gives
+  \eqref{eq:QuantFejerLip} and \eqref{eq:QuantFejerNorm}.
+
+  It remains to estimate the corresponding discrete moment.  The Fourier
+  series of the distance function is
+  \begin{equation}\label{eq:CircleDistanceFourierSeries}
+    |t|=\frac\pi2-\frac4\pi
+       \sum_{\substack{k\geq1\\ k\ \mathrm{odd}}}
+       \frac{\cos(kt)}{k^2},
+       \qquad -\pi\leq t\leq\pi.
+  \end{equation}
+  In particular, its complex Fourier coefficients satisfy
+  \( |\widehat d(k)|\leq2/(\pi k^2)\) for \(k\neq0\).  If \(q>2N\),
+  discrete Fourier orthogonality and the support of \(\widehat F_N\) yield
+  \begin{align*}
+   &\left|
+      \frac1q\sum_{z\in\mathbb U_q}d_{\mathbb T}(z,1)F_N(z)-I_N
+    \right|\\
+   &\qquad\leq
+      \frac{2(N+1)}{\pi q^2}
+      \sum_{\ell\neq0}\frac1{(|\ell|-1/2)^2}
+      =\frac{2\pi(N+1)}{q^2}.
+  \end{align*}
+  Here we used
+  \(\sum_{|k|\leq N}\widehat F_N(k)=F_N(1)=N+1\) and
+  \(\sum_{\ell\neq0}(|\ell|-1/2)^{-2}=\pi^2\).  Applying this estimate to
+  the two coordinates gives a discrete \(\Phi_N\ell\)-moment at most
+  \(2I_N+4\pi(N+1)/q^2\).  The same averaging argument proves
+  \eqref{eq:FiniteQuantFejerLip} and \eqref{eq:FiniteQuantFejerNorm}.
+\end{proof}
+
+The logarithm in \eqref{eq:ExplicitFejerMomentBound} reflects the
+\(t^{-2}\) tail of the Fej\'er kernel.  Squaring the kernel removes this
+loss.
+
+\section{A Jackson-type window}
+
+For \(m\geq1\), set
+\begin{equation}\label{eq:JacksonKernelDefinition}
+  c_m=\int_{\mathbb T}F_m(z)^2\,dm(z),
+  \qquad
+  J_m(z)=\frac{F_m(z)^2}{c_m}.
+\end{equation}
+Then \(J_m\) is a nonnegative trigonometric polynomial of degree \(2m\)
+and integral one.
+
+\begin{lemma}[moment of the Jackson-type kernel]
+  \label{lem:JacksonMoment}
+  One has
+  \begin{equation}\label{eq:JacksonNormalization}
+    c_m=1+\frac{m(2m+1)}{3(m+1)}\geq\frac{m+1}{3}.
+  \end{equation}
+  Moreover, if
+  \[
+    K_m=\int_{\mathbb T}d_{\mathbb T}(z,1)J_m(z)\,dm(z),
+  \]
+  then
+  \begin{equation}\label{eq:JacksonMomentBound}
+    K_m\leq
+      \frac{3}{2(m+1)}\left(\frac1\pi+\pi^3\right).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Parseval's identity and the Fourier coefficients of \(F_m\) give
+  \begin{align*}
+    c_m
+      &=\sum_{|k|\leq m}
+        \left(1-\frac{|k|}{m+1}\right)^2\\
+      &=1+\frac{2}{(m+1)^2}\sum_{k=1}^m k^2
+       =1+\frac{m(2m+1)}{3(m+1)},
+  \end{align*}
+  from which the lower bound follows.
+
+  Put \(a=(m+1)^{-1}\).  On \(|t|\leq a\),
+  \(J_m(e^{it})\leq3(m+1)\).  On \(a\leq|t|\leq\pi\), the estimate in
+  the proof of Lemma~\ref{lem:ExplicitFejerMoment} gives
+  \[
+    J_m(e^{it})
+       \leq\frac{3\pi^4}{(m+1)^3t^4}.
+  \]
+  Therefore
+  \begin{align*}
+    K_m
+      &\leq\frac1\pi\int_0^a3(m+1)t\,dt
+       +\frac1\pi\int_a^\pi
+          \frac{3\pi^4}{(m+1)^3t^3}\,dt\\
+      &\leq\frac{3}{2\pi(m+1)}
+       +\frac{3\pi^3}{2(m+1)},
+  \end{align*}
+  as required.
+\end{proof}
+
+Put \(\Psi_m=J_m\otimes J_m\), and define the smoothing maps by the same
+formula as in \eqref{eq:FourierSmoothingOperator}.
+
+\begin{theorem}[explicit smoothing without logarithmic loss]
+  \label{thm:JacksonSmoothing}
+  On \(A_\theta\),
+  \begin{align}
+    L_\theta(\alpha_\theta^{\Psi_m}(a))
+       &\leq L_\theta(a),\label{eq:JacksonLip}\\
+    \|a-\alpha_\theta^{\Psi_m}(a)\|
+       &\leq
+       \frac{3(\pi^{-1}+\pi^3)}{m+1}L_\theta(a).
+       \label{eq:JacksonNorm}
+  \end{align}
+  The range of \(\alpha_\theta^{\Psi_m}\) is contained in the Fourier
+  square \([-2m,2m]^2\).
+
+  If \(q>4m\), the corresponding fuzzy-torus map satisfies
+  \begin{align}
+    L_{p,q}(\alpha_{p/q}^{\Psi_m}(a))
+       &\leq L_{p,q}(a),\label{eq:FiniteJacksonLip}\\
+    \|a-\alpha_{p/q}^{\Psi_m}(a)\|
+       &\leq
+       \left(
+         \frac{3(\pi^{-1}+\pi^3)}{m+1}
+         +\frac{12\pi(m+1)}{q^2}
+       \right)L_{p,q}(a).
+       \label{eq:FiniteJacksonNorm}
+  \end{align}
+\end{theorem}
+
+\begin{proof}
+  The continuous \(\Psi_m\ell\)-moment is at most \(2K_m\), so
+  Lemma~\ref{lem:JacksonMoment} and the usual averaging argument prove
+  \eqref{eq:JacksonLip} and \eqref{eq:JacksonNorm}.  The assertion about
+  the range follows because \(J_m\) has degree \(2m\).
+
+  The Fourier coefficients of \(J_m\) are nonnegative, since they are the
+  convolution of the nonnegative Fourier coefficients of \(F_m\).
+  Moreover,
+  \[
+    \sum_{|k|\leq2m}\widehat J_m(k)=J_m(1)
+      =\frac{(m+1)^2}{c_m}\leq3(m+1).
+  \]
+  Repeating the aliasing computation in the proof of
+  Proposition~\ref{prop:QuantitativeFejerSmoothing}, now with degree
+  \(2m<q/2\), gives
+  \[
+    \left|
+      \frac1q\sum_{z\in\mathbb U_q}d_{\mathbb T}(z,1)J_m(z)-K_m
+    \right|
+       \leq\frac{6\pi(m+1)}{q^2}.
+  \]
+  The two-variable moment is consequently at most
+  \(2K_m+12\pi(m+1)/q^2\), which proves
+  \eqref{eq:FiniteJacksonLip} and \eqref{eq:FiniteJacksonNorm}.
+\end{proof}
+
+Thus a window of radius \(R=2m\) approximates either Lip-ball with error
+\(O(R^{-1})\); on the fuzzy torus there is the additional, explicit
+aliasing term \(O(Rq^{-2})\).
+
+\chapter{Finite Windows and Arithmetic Defects}
+
+Fourier smoothing reduces the metric problem to a finite-dimensional
+coefficient space.  We now quantify the three losses visible on that
+space: the size of its coefficient ball, the commutator with the bridge
+pivot, and the change in twisted multiplication when the parameter is
+replaced by a rational approximant.
+
+For \(R\geq1\), write
+\[
+  S_R=\{h\in\mathbb Z^2:|h|_1\leq R\}.
+\]
+If \(f\) is supported on \(S_R\), set
+\(\|f\|_1=\sum_h|f(h)|\).  The scalar coefficient will always be treated
+separately, because an action Lip-norm vanishes on scalars.
+
+\section{Coefficient bounds}
+
+\begin{proposition}[Fourier coefficients of a Lip-element]
+  \label{prop:LipFourierCoefficientBounds}
+  Let
+  \[
+    a=\sum_{h\in S_R}a_hW_\theta^h\in A_\theta
+    \qquad\text{and}\qquad a_0=0.
+  \]
+  Then, for \(h\neq0\),
+  \begin{equation}\label{eq:ContinuousCoefficientDecay}
+    |a_h|\leq\frac{L_\theta(a)}{|h|_2},
+  \end{equation}
+  and hence
+  \begin{equation}\label{eq:ContinuousCoefficientBudget}
+    \sum_{h\in S_R}|a_h|\leq4\sqrt2\,R L_\theta(a).
+  \end{equation}
+
+  Let instead
+  \[
+    b=\sum_{h\in S_R}b_hW_{p/q}^h\in M_q(\mathbb C),
+    \qquad b_0=0,
+  \]
+  and suppose \(q\geq4R\).  Then
+  \begin{align}
+    |b_h|&\leq
+      \frac{\pi L_{p,q}(b)}{\sqrt2\,|h|_2}
+      \qquad(h\neq0),\label{eq:FiniteCoefficientDecay}\\
+    \sum_{h\in S_R}|b_h|&\leq4\pi R L_{p,q}(b).
+      \label{eq:FiniteCoefficientBudget}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  The Fourier projection onto the \(h\)-spectral subspace is contractive
+  and commutes with the dual action.  It is therefore Lip-contractive.
+  Proposition~\ref{prop:RotationMonomialLipNorm} gives
+  \[
+    |a_h||h|_2=L_\theta(a_hW_\theta^h)\leq L_\theta(a),
+  \]
+  which proves \eqref{eq:ContinuousCoefficientDecay}.
+
+  For the fuzzy torus, choose in
+  \eqref{eq:FuzzyMonomialLipFormula} the pair whose nonzero coordinates
+  are the signs of those of \(h\).  If \(k=|h|_1\leq R\), then
+  \(\pi k/q\leq\pi/4\), and \(\sin x\geq2x/\pi\) on
+  \([0,\pi/2]\).  Consequently
+  \begin{equation}\label{eq:FiniteMonomialLowerBound}
+    L_{p,q}(W_{p/q}^h)
+       \geq\frac{\sqrt2}{\pi}|h|_2.
+  \end{equation}
+  Lip-contractivity of the finite Fourier projection proves
+  \eqref{eq:FiniteCoefficientDecay}.
+
+  Finally, the shell \(|h|_1=k\) has \(4k\) points, and
+  \(|h|_2\geq k/\sqrt2\).  Summing
+  \eqref{eq:ContinuousCoefficientDecay} and
+  \eqref{eq:FiniteCoefficientDecay} over \(1\leq k\leq R\) yields
+  \eqref{eq:ContinuousCoefficientBudget} and
+  \eqref{eq:FiniteCoefficientBudget}.
+\end{proof}
+
+\section{Aliasing and the pivot}
+
+\begin{lemma}[collision thresholds]\label{lem:WindowCollisionThresholds}
+  Reduction modulo \(q\) is injective on \(S_R\) whenever \(q>2R\).
+  If \(q>4R\), it is injective on \(S_R+S_R=S_{2R}\); in particular,
+  multiplication of two polynomials supported on \(S_R\) creates no
+  collision among their product modes.
+\end{lemma}
+
+\begin{proof}
+  If two points of \(S_R\) have the same reduction, each coordinate of
+  their difference is a multiple of \(q\) and has absolute value at most
+  \(2R\).  Thus the difference is zero when \(q>2R\).  Apply the same
+  argument to \(S_{2R}\) for the second assertion.
+\end{proof}
+
+\begin{proposition}[the explicit cost of the pivot]
+  \label{prop:QuantitativePivotCost}
+  Let \(a=\sum_{h\in S_R}a_hW_\theta^h\) with \(a_0=0\).  Then
+  \begin{equation}\label{eq:ContinuousPivotCost}
+    \|[\omega_{N,M},\pi_\theta(a)]\|
+      \leq\frac{2\sqrt2\,R(R+1)}{M}L_\theta(a).
+  \end{equation}
+  If \(b=\sum_{h\in S_R}b_hW_{p/q}^h\), \(b_0=0\), \(q\geq4R\), and
+  the support condition of Lemma~\ref{lem:PivotCommutator} holds, then
+  \begin{equation}\label{eq:FinitePivotCost}
+    \|[\omega_{N,M},\pi_{p,q}(b)]\|
+      \leq\frac{2\pi R(R+1)}{M}L_{p,q}(b).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Lemma~\ref{lem:PivotCommutator} and the triangle inequality give
+  \[
+    \|[\omega_{N,M},\pi_t(W_t(f))]\|
+       \leq\frac1M\sum_{h\in S_R}|f(h)|\,|h|_1.
+  \]
+  On the shell \(|h|_1=k\),
+  \eqref{eq:ContinuousCoefficientDecay} bounds each coefficient by
+  \(\sqrt2 L_\theta(a)/k\).  The contribution of that shell after
+  multiplication by \(|h|_1\) is at most
+  \(4\sqrt2 kL_\theta(a)\).  Summing
+  \(k=1,\ldots,R\) proves \eqref{eq:ContinuousPivotCost}.  The finite
+  estimate follows identically from the bound
+  \(|b_h|\leq\pi L_{p,q}(b)/|h|_1\), which is a consequence of
+  \eqref{eq:FiniteCoefficientDecay}.
+\end{proof}
+
+The quadratic factor in \(R\) is important: mode-by-mode commutator
+control does not automatically produce an \(O(R/M)\) estimate on the
+whole Lip-ball.  Any sharper global rate must either improve the
+coefficient summation or use a pivot adapted to the window.
+
+\section{Twisted multiplication on a fixed window}
+
+For finitely supported functions \(f,g:\mathbb Z^2\to\mathbb C\), define
+their twisted convolution by
+\begin{equation}\label{eq:TwistedConvolutionDefinition}
+  (f*_t g)(z)
+     =\sum_{x+y=z}f(x)g(y)\sigma_t(x,y).
+\end{equation}
+It is the coefficient vector of \(W_t(f)W_t(g)\).
+
+\begin{proposition}[arithmetic defect of multiplication]
+  \label{prop:TwistedConvolutionDefect}
+  If \(f\) and \(g\) are supported on \(S_R\), then, for all
+  \(s,t\in\mathbb R\),
+  \begin{equation}\label{eq:TwistedConvolutionDefect}
+    \|f*_t g-f*_s g\|_1
+       \leq2\pi R^2|t-s|\,\|f\|_1\|g\|_1.
+  \end{equation}
+  If \(p_n/q_n\) is a convergent of \(\theta\), then
+  \begin{equation}\label{eq:ConvergentTwistedConvolutionDefect}
+    \|f*_\theta g-f*_{p_n/q_n}g\|_1
+       <\frac{2\pi R^2}{q_nq_{n+1}}\,
+          \|f\|_1\|g\|_1.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  By \eqref{eq:CocycleWindowEstimateR},
+  \[
+    |\sigma_t(x,y)-\sigma_s(x,y)|
+       \leq2\pi R^2|t-s|
+       \qquad(x,y\in S_R).
+  \]
+  Insert this estimate in \eqref{eq:TwistedConvolutionDefinition}, sum
+  over \(z\), and use the convolution inequality on \(\ell^1(\mathbb
+  Z^2)\).  The convergent estimate follows from
+  \(|\theta-p_n/q_n|<1/(q_nq_{n+1})\).
+\end{proof}
+
+For example, if \(f(0)=g(0)=0\), both
+\(W_\theta(f)\) and \(W_\theta(g)\) belong to the continuous Lip-unit
+ball, and both coefficient functions are supported on \(S_R\), then
+Proposition~\ref{prop:LipFourierCoefficientBounds} gives the completely
+explicit estimate
+\begin{equation}\label{eq:LipBallConvolutionDefect}
+  \|f*_\theta g-f*_{p_n/q_n}g\|_1
+     <\frac{64\pi R^4}{q_nq_{n+1}}.
+\end{equation}
+The power \(R^4\) is not asserted to be optimal.  It records exactly the
+cost of combining the uniform cocycle estimate with the elementary
+coefficient budget.
+
+\section{The remaining obstruction}
+
+The preceding two chapters make four parts of the bridge construction
+effective:
+\[
+  \begin{array}{c|c}
+    \text{operation}&\text{explicit loss}\\ \hline
+    \text{Jackson-type smoothing on }A_\theta
+      &O(R^{-1})\\
+    \text{finite-grid aliasing}&O(Rq^{-2})\\
+    \text{pivot commutator on a Fourier Lip-ball}&O(R^2M^{-1})\\
+    \text{cocycle defect for }p_n/q_n
+      &O(R^2(q_nq_{n+1})^{-1})
+  \end{array}
+\]
+and Proposition~\ref{prop:LipFourierCoefficientBounds} supplies explicit
+coefficient budgets whenever products of modes must be estimated.
+
+What is not yet effective is the height argument in
+Proposition~\ref{prop:FuzzyBridgeHeight}.  There the restrictions of
+states to a finite Fourier space are covered by finitely many normal
+states supported in \(P_NH\).  Compactness proves that such an \(N\)
+exists, but the cited proof does not give a closed bound for \(N\) in
+terms of the window radius and the target accuracy.  Without that bound,
+optimizing \(R\), \(M\), and \(q_n\) cannot produce a proved universal
+rate for the propinquity.  The next chapter will address precisely this
+state-space problem; no solution of it is assumed in the results above.
+
+\begin{comment}
+PART V ROADMAP -- OPEN CHAPTER (DO NOT PROMOTE TO THE TEXT YET)
+
+Chapter 31: Effective Height and Diophantine Propinquity Rates
+
+1. Replace the compactness step in Proposition~\ref{prop:FuzzyBridgeHeight}
+   by a quantitative approximation of the state space restricted to a
+   Fourier window.
+2. Derive an explicit bound for the supporting rank N in terms of the
+   window radius R and an error epsilon.
+3. Combine that bound with Theorem~\ref{thm:JacksonSmoothing},
+   Proposition~\ref{prop:QuantitativePivotCost}, and
+   Proposition~\ref{prop:TwistedConvolutionDefect}.
+4. Only after Step 2 is proved, optimize the parameters and state a
+   propinquity rate along the convergents p_n/q_n.
+\end{comment}
+
 \begin{thebibliography}{99}
 
 \bibitem{MGJ90}
