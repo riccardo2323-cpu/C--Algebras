@@ -100,6 +100,13 @@
 \part{\texorpdfstring{Foundations of \(C^*\)-Algebras and \(K\)-Theory}
                      {Foundations of C*-Algebras and K-Theory}}
 \chapter{Basics of \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
+This chapter introduces the structural language used throughout the book.
+Starting from the \(C^*\)-identity, we develop the spectrum, functional
+calculus, positivity, ideals, quotients and traces.  The point is not merely
+to collect basic definitions: these notions provide the order-theoretic and
+spectral tools on which representations, \(K\)-theory and the later study of
+the noncommutative torus will depend.
+
 \section{Definition}
 \begin{definition}
   A \textnormal{\(C^*\)-algebra} \(A\) is a complex Banach *-algebra satisfying
@@ -126,6 +133,11 @@
 \end{definition}
 
 \section{Examples}
+The abstract definition is broad enough to include function algebras,
+operator algebras and finite-dimensional matrix algebras.  The following
+examples provide the concrete models to which the general theory will
+repeatedly return.
+
 \begin{example}\label{example:125}
   Suppose that \(A\) and \(B\) are \cstars, we form their direct
   sum
@@ -153,6 +165,10 @@ is a unital \cstar.
 \end{example}
 
 \section{Spectrum}
+The spectrum replaces the set of eigenvalues when an operator acts on an
+infinite-dimensional space or when no representation has yet been chosen.
+Its elementary properties are the starting point for functional calculus.
+
 \begin{lemma}
   \begin{enumerate}
     \item If \(a\) is an element of a unital Banach algebra \(A\) and \(\|a-1\|<1\), then \(a\) is invertible.
@@ -310,6 +326,11 @@ where the last equality holds observing that:
 \end{exercise}
 
 \section{Commutative \texorpdfstring{\(C^*\)}{C*}-algebras}
+The Gelfand transform turns a commutative \cstar\ into an algebra of
+continuous functions on its character space.  This correspondence is the
+commutative model against which the noncommutative examples in later
+chapters will be compared.
+
 \begin{definition}
   Let \(A\) be an algebra over \(\mathbb{C}\). We define \(\mathcal{M}(A)\) to be the set of non-zero homomorphisms to \(\mathbb{C}\).
 \end{definition}
@@ -537,11 +558,9 @@ In the non-unital case, if \(x\) is a normal element of \(A\) and
 \end{exercise}
 
 \section{Further consequences of the \texorpdfstring{\(C^*\)}{C*}-condition}
-In this section, we will prove three more important results on the structure
-of \cstars.\\
-The first is a nice and somewhat surprising extension of our earlier result
-that any *-homomorphism between \cstars\ is necessarily a contraction
-(Corollary \ref{cor:137}). If we additionally assume the map is injective, then it is
+We now collect three structural consequences of the \(C^*\)-identity.  The
+first strengthens the fact that every *-homomorphism between \cstars\ is a
+contraction (Corollary~\ref{cor:137}): if the map is injective, then it is
 actually isometric.
 \begin{lemma}\label{lemma:151}
   Let \(A\) and \(B\) be unital \cstars\ and \(\rho: A \rightarrow B\) be an
@@ -609,6 +628,10 @@ actually isometric.
 \end{exercise}
 
 \section{Positivity}
+Positivity equips the self-adjoint part of a \cstar\ with an order compatible
+with its algebraic and spectral structure.  The positive and negative parts
+of a self-adjoint element will also underlie positive functionals and traces.
+
 \begin{lemma}\label{lemma:161}
   Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\).
   \begin{enumerate}
@@ -907,6 +930,11 @@ actually isometric.
 \end{exercise}
 
 \section{Finite-dimensional \texorpdfstring{\(C^*\)}{C*}-algebras}\label{sec:17}
+Finite-dimensional \cstars\ admit a complete structure theorem: they are
+finite direct sums of full matrix algebras.  Besides providing the basic
+examples, these algebras will form the building blocks of the inductive
+systems considered later.
+
 \begin{theorem}\label{theorem:171}
   Let \(A\) be a unital, finite-dimensional \cstar. Then
   there exist positive integers \(K\) and \(N_1,\ldots,N_K\) such that
@@ -1402,16 +1430,13 @@ x_0) = 0\} \cong  C_0(X \setminus \{x_0\})\) which simply restricts the function
 \end{exercise}
 
 \section{Ideals and quotients}
-In this section, we consider ideals in a \cstar. Now ideals come in many
-forms; they can be either one-sided or two-sided and they may or may not be
-closed. We will concentrate here on closed, two-sided ideals. Generally, one
-sided ideals are rather difficult to describe. (For a simple tractable case, see
-Exercise~\ref{ex:192} below.) Ideals that are not closed can be even worse, although
-in specific situations, there are ones of interest that arise. For an example,
-the set of all finite rank operators in \(\mathcal{B}(\mathcal{H})\) is an ideal which is not closed. For
-another example, consider a locally compact, non-compact Hausdorff space
-\(X\). The set of all compactly supported continuous functions on \(X\) is an ideal
-in \(C_0(X)\).\par
+Ideals in a \cstar\ may be one-sided or two-sided, closed or non-closed.  The
+quotient theory relevant to this book is governed by closed two-sided ideals,
+and we concentrate on them here.  One-sided ideals are generally subtler; a
+tractable case appears in Exercise~\ref{ex:192}.  Non-closed ideals remain
+important in examples: the finite-rank operators form such an ideal in
+\(\mathcal{B}(\mathcal{H})\), as do the compactly supported continuous
+functions in \(C_0(X)\) when \(X\) is locally compact and non-compact.\par
 If \(A\) is a \cstar\ and \(I\) is a closed subspace, then we may form the
 quotient space \(A/I\). We remark that the norm on the quotient \(A/I\) is defined
 by
@@ -1529,6 +1554,11 @@ and we state our main result.
   Theorem~\ref{theorem:191} and Theorem~\ref{theorem:152}.)
 \end{exercise}
 \section{Traces}
+Traces measure elements without distinguishing the order of multiplication.
+Their interaction with positivity makes them especially effective on
+projections, and later the canonical trace of the noncommutative torus will
+determine the order on its \(K_0\)-group.
+
 \begin{definition}
   Let \(A\) be a unital \cstar. A linear functional \(\phi\) on
   \(A\) is said to be positive if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\). A trace on \(A\) is a
@@ -1621,7 +1651,19 @@ than being a homomorphism.
 \end{exercise}
 
 \chapter{Functionals and representations}\label{Petersen:chapter3}
+The preceding chapter studied a \cstar\ through its elements.  We now pass to
+the linear functionals and operator representations that detect those
+elements.  Positive functionals lead naturally to the GNS construction,
+while multiplier algebras allow non-unital algebras to be handled without
+artificially discarding their ambient symmetries.  Together these ideas form
+the representation-theoretic language used later for group algebras and
+crossed products.
+
 \section{Positive functionals}
+Positive functionals are the scalar-valued counterparts of positive
+elements.  Their order properties force boundedness and yield a
+Cauchy--Schwarz inequality, the two facts needed for the GNS construction.
+
 \begin{definition}
   Let \(A^*\) denote the dual space of a \cstar\ \(A\) (this notation should not lead 
   to confusion with the set of adjoints as long as it is applied only to self-adjoint sets).
@@ -1732,10 +1774,10 @@ and concrete algebras of operators on Hilbert spaces.
 \end{proof}
 
 \section{Representations}
-The study of \cstars\ is motivated by the prime example of closed * algebras 
-of operators on Hilbert space. With this in mind, it is natural to
-find ways that a given abstract \cstar\ may act as operators on Hilbert
-space. Such an object is called a representation of the \cstar.
+The motivating examples of \cstars\ are norm-closed *-algebras of operators
+on Hilbert space.  A representation realizes an abstract \cstar\ in this
+concrete form and allows its algebraic properties to be studied by operator
+theory.
 \begin{definition}
   Let \(A\) be a *-algebra. A \textnormal{representation} of \(A\) is a pair,
   \((\pi, \mathcal{H})\), where \(\mathcal{H}\) is a Hilbert space and \(\pi : A \rightarrow \mathcal{B}(\mathcal{H})\) 
@@ -1862,6 +1904,11 @@ As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
 \end{proof}
 
 \section{Multipliers}\label{section:centralizers}
+For a non-unital algebra, the multiplier algebra provides the largest natural
+ambient unital algebra in which multiplication by elements of the original
+algebra remains internal.  This viewpoint will be indispensable when group
+actions and crossed products are represented nondegenerately.
+
 \begin{definition}
   Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
   We say that an operator \(x\) in \(\mathcal{B}(\mathcal{H})\) is a \textnormal{left} (respectively, \textnormal{right})
@@ -1999,6 +2046,10 @@ notion of centralizers as follows.
 \end{exercise}
 
 \section{The GNS construction}
+The GNS construction converts positivity into a representation.  Starting
+from a positive functional, it produces a Hilbert space, a representation and
+a distinguished vector whose matrix coefficient recovers the functional.
+
 \begin{definition}
   Let \(A\) be a \cstar. A linear functional \(\phi\) on \(A\) is
   \textnormal{positive} if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\). The linear
@@ -2396,7 +2447,18 @@ states. Such points are often called \textit{pure states}.
 \end{exercise}
 
 \chapter{Group \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
+Group \cstars\ translate the algebraic structure of a group into operator
+algebra.  We begin with unitary representations and the group algebra, then
+compare the full and reduced completions through the regular representation.
+The abelian case recovers classical harmonic analysis, whereas amenability
+explains when the two completions coincide.  These constructions prepare the
+passage from groups to actions in the next chapter.
+
 \section{Group representations}
+Unitary representations encode a group by operators preserving Hilbert-space
+geometry.  The regular representation will supply the canonical model from
+which reduced group \cstars\ are constructed.
+
 \begin{definition}
   Let \(G\) be a discrete group. A \textnormal{unitary representation} of
   \(G\) is a pair \((u,\mathcal{H})\), where \(\mathcal{H}\) is a complex Hilbert space and \(u\) is a group 
@@ -2458,6 +2520,10 @@ which sends each group element to the identity operator.
 \end{proof}   
 
 \section{Group algebras}
+The group algebra is the algebraic meeting point of group multiplication and
+linear analysis.  Its different \(C^*\)-completions will reflect different
+families of unitary representations.
+
 \begin{definition}
   Let \(G\) be a group. Its (complex) \textnormal{group algebra}, denoted
   \(\mathbb{C}G\), consists of all formal sums \(\sum_{g\in G} a_g g\), where each \(a_g\) is a complex number
@@ -2562,6 +2628,10 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
 \end{exercise}
 
 \section{Finite groups}
+For finite groups no completion issue arises: the group algebra is already
+finite-dimensional.  Its unique \(C^*\)-norm gives the simplest instance of
+the general construction.
+
 \begin{theorem}
   Let \(G\) be a finite group. Then there is a unique norm on
   \(\mathbb{C}G\) in which it is a \cstar.
@@ -2629,6 +2699,10 @@ of an element \(g\), \(\{hgh^{-1} | h \in G\}\), is called a \textit{conjugacy c
 \end{exercise}
 
 \section{The \texorpdfstring{\(C^*\)-algebra}{C*algebra} of a discrete group}
+For an infinite discrete group, the algebraic group algebra must be completed.
+The full completion records all unitary representations, while the reduced
+completion is determined by the regular representation.
+
 \begin{definition}
   Let \(G\) be a discrete group. The \(\ell^1\)-norm on \(\mathbb{C}G\) is defined
   by
@@ -2816,6 +2890,10 @@ of an element \(g\), \(\{hgh^{-1} | h \in G\}\), is called a \textit{conjugacy c
 \end{exercise}
 
 \section{Abelian groups}
+When the group is abelian, characters diagonalize its representation theory.
+Pontryagin duality then identifies the corresponding group \cstar\ with a
+commutative function algebra.
+
 \begin{definition}
   Let \(G\) be a discrete abelian group. Its \textnormal{dual group}, denoted
   \(\hat{G}\), consists of all group homomorphisms \(\chi: G \rightarrow \mathbb{T}\).\footnote{\(\mathbb{T}\)
@@ -2950,11 +3028,11 @@ Section~\ref{section:28}.
 
 
 \section{Locally compact groups}\label{section:28}
-In this section, \(G\) denotes a locally compact group, i.e., \(G\) is a group and 
-a locally compact Hausdorff space, and the map \((s,t)\mapsto s^{-1}t\) is continuous 
-from \(G\times G\) to \(G\).\par
-The central fact of the theory is the existence of a nonzero left-invariant Radon measure \(\mu_G\)
-on \(G\), i.e., \(\mu_G(sE)=\mu_G(E)\) for each Borel set \(E\) in \(G\) and each \(s\) in \(G\).
+We now pass from discrete groups to locally compact groups.  Throughout this
+section, \(G\) is a locally compact Hausdorff group; equivalently, the map
+\((s,t)\mapsto s^{-1}t\) is continuous.  The analytic foundation is the
+existence of a nonzero left-invariant Radon measure \(\mu_G\), satisfying
+\(\mu_G(sE)=\mu_G(E)\) for every Borel set \(E\) and every \(s\in G\).
 We call \(\mu_G\) a (\textit{left}) \textit{Haar measure} on \(G\). Since \(\mu_G\) is unique 
 up to scalar multiples, we talk about \textit{the} Haar measure. If \(\mu_G\) is finite
 (which happens if and only if \(G\) is compact), we assume that \(\mu_G(G)=1\), and if \(G\) is discrete and infinite, we assume
@@ -3207,6 +3285,10 @@ bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
 \end{proof}
 
 \section{The regular representation}
+Haar measure makes translation unitary on \(L^2(G)\).  Integrating this action
+against functions and measures produces the regular representation in the
+locally compact setting.
+
 Let \(L^2(G)\) be the Hilbert space of (classes of) square-integrable functions with
 respect to Haar measure. It is well known that, for all \(\mu\) in \(M(G)\) and \(f\) in
 \(L^2(G)\), we can define the convolution \(\mu \times f\) in \(L^2(G)\). It is straightforward to
@@ -3315,10 +3397,10 @@ spectively.
 \end{proof}
 
 \section{Amenable groups}
-We need only one result (\ref{Petersen:739}) from the theory of amenable groups, 
-unfortunately, a rather deep result. Since the theory is not (yet) a standard part of
-harmonic analysis, we give a self-contained exposition in this section. First, we
-give some definitions and explanatory remarks.
+Amenability is the condition that ultimately makes the full and reduced group
+\cstars\ coincide.  The later argument uses only
+Theorem~\ref{Petersen:739}, but that result is substantial; we therefore
+develop the required portion of the theory here.
 \begin{definition}
   If \(f\) is a function on a locally compact group \(G\) and \(s\in G\), then we denote by \(\lambda_s f\)
   the function \(t\mapsto f(s^{-1}t)\). We say that \(f\) is \textit{left uniformly continuous}
@@ -3514,11 +3596,10 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
 \end{proof}
 
 \section{The group \texorpdfstring{\(\mathbb{F}_2\)}{F2}}
-In this section, we investigate the \cstars\ associated with the free group
-on two generators, denoted \(\mathbb{F}_2\). Here, the key point is that \cstar\ is
-plural: the full and reduced \cstars\ are different. This is because \(\mathbb{F}_2\) is
-not amenable. Rather than go too far into that, we will mainly concentrate
-on just how different these \cstars\ are.\par
+The free group on two generators, \(\mathbb F_2\), is the basic example for
+which the full and reduced group \cstars\ differ.  Its non-amenability is
+therefore visible at the level of operator algebras.  We use this example to
+make the distinction between the two completions concrete.\par
 We will begin with a brief review of the group \(\mathbb{F}_2\). We denote the 
 generators by \(a\) and \(b\). A word in \(a,b,a^{-1},b^{-1}\) is simply a finite string of these
 symbols written sequentially. There is also a special word e which is the
@@ -3716,12 +3797,23 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
 \end{exercise}
 
 \chapter{Crossed Products}\label{chapter:crossedproduct}
+Crossed products encode an algebra together with a group action in a single
+\cstar.  After introducing dynamical systems and covariant representations,
+we construct crossed products first for discrete groups and then for locally
+compact groups.  Regular representations, dual actions and duality will be
+developed in the form needed later for the noncommutative torus and for the
+\(K\)-theory of crossed products.
+
 \section{Dynamical systems}
 \begin{comment}
 azioni di gruppi su spazi compatti;
 automorfismi di C(X);
 esempi.
 \end{comment}
+An action by automorphisms allows the symmetries of a \cstar\ to be studied
+within the algebra itself.  The continuity condition below is the one needed
+to integrate the action in the crossed-product construction.
+
 \begin{definition}
   A \textnormal{\(C^*\)-dynamical system} \((A, G, \alpha)\) consists of a \cstar\ 
   \(A\) together with a homomorphism \(\alpha\)
@@ -3782,10 +3874,10 @@ esempi.
 \end{proof}
 
 \section{Covariant representations}
-
-
-
-
+To represent an algebra and an action simultaneously, the representation of
+the algebra and the unitary representation of the group must satisfy a
+compatibility relation.  Covariant representations formalize precisely this
+requirement.
 
 \begin{definition}
   Given a \(C^*\)-dynamical system \((A, G, \alpha)\), a \textnormal{covariant 
@@ -3839,11 +3931,10 @@ In these notes, we will restrict our attention to crossed products by discrete
 groups. Because the Haar measure is then just counting measure, the notions simplify in this setting. 
 
 \section{The crossed product \texorpdfstring{\(A\rtimes_\alpha G\)}{Ax alpha G}, discrete case}
-The covariance relation shows that the algebra \(A\) and
-the group \(G\) may be represented simultaneously on the
-same Hilbert space.
-The crossed product \(A\rtimes_\alpha G\) will be defined
-so as to encode all covariant representations.\par
+For a discrete group, convolution is expressed by sums and the construction
+is algebraically transparent.  The crossed product
+\(A\rtimes_\alpha G\) is the universal \cstar\ encoding all covariant
+representations of the system.\par
 Let \((A,G,\alpha)\) be a \(C^*\)-dynamical system and assume
 that \(G\) is discrete.
 We define \(A[G]\) to be the collection of all functions
@@ -4012,7 +4103,9 @@ Thus the displayed formula defines a \(C^*\)-norm on \(A[G]\); compare \cite[Lem
 \end{definition}
 
 \section{The crossed product \texorpdfstring{\(A\rtimes_\alpha G\)}{Ax alpha G}, general case}
-Consider now a \(C^*\)-dynamical system \((A,G,\alpha)\) (hence \(G\) is from now locally compact).
+We now replace counting measure by Haar measure and extend the construction
+to a locally compact group \(G\).  Let \((A,G,\alpha)\) be a
+\(C^*\)-dynamical system.
 We define involution and convolution on the linear space \(C_C(G,A)\) of continuous functions from \(G\) to \(A\) with compact supports by
 \begin{align*}
   f^*(t)&={\Delta(t)}^{-1}\alpha_t({f(t^{-1})}^*),\\
@@ -4387,6 +4480,10 @@ onto \(B(A\rtimes_\alpha G)\).
 \end{proof}
 
 \section{Regular representations of crossed products}
+Regular representations combine a representation of \(A\) with the regular
+representation of \(G\).  They provide the canonical concrete models of the
+crossed product and lead to the reduced norm.
+
 \begin{definition}\label{Petersen:771}
   Given a \(C^*\)-dynamical system \((A,G,\alpha)\) and a representation
   \((\pi,\mathcal{H})\) of \(A\), define the covariant representation \((\tilde{\pi},\lambda,L^2(G,\mathcal{H}))\) by
@@ -4736,10 +4833,12 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
 \end{proof}
 
 \section{Crossed products with abelian groups}
-In this section, \(G\) will denote an abelian locally compact group, and \(\hat{G}\) its dual
-group, and we will use the additive notation for the group operations. For \(t\) in
-\(G\) and \(\sigma\) in \(\hat{G}\), we denote by \((t,\sigma)\) the evaluation of the character \(\sigma\) at \(t\), and
-we define the (inverse) Fourier transform of a measure \(\mu\) in \(M(G)\) by \(\hat{\mu}(\sigma) =\int(t,\sigma)\,d\mu(t)\). 
+When \(G\) is abelian, its dual group acts naturally on the crossed product.
+This additional symmetry is the starting point of crossed-product duality.
+Throughout this section we use additive notation for \(G\) and \(\hat G\).
+For \(t\in G\) and \(\sigma\in\hat G\), let \((t,\sigma)\) denote evaluation
+of \(\sigma\) at \(t\), and define the Fourier transform of
+\(\mu\in M(G)\) by \(\hat{\mu}(\sigma)=\int(t,\sigma)\,d\mu(t)\).
 Note that \(\hat{\mu} \in C^b( \hat{G})\) and that \(\hat{f} \in C_0(\hat{G})\) if \(f \in L^1(G)\).
 \footnote{\(C^b(X)\) defines the set of the bounded continuous functions, \(C_0(X)\) is the subset of functions vanishing at infinity.}\par
 As a reminder that \(G\) is now abelian, we refer to a system \((A,G,\alpha)\) as
@@ -4809,6 +4908,10 @@ a \(C^*\)-dynamical \textit{a-system}.
 \end{proof}
 
 \section{Duality theory for crossed products}
+Duality reconstructs the original algebra, up to stabilization, from an
+abelian crossed product and its dual action.  We first examine the trivial
+action and then pass to the general form needed for Takai duality.
+
 Given a \cstar\ \(A\) and an abelian group \(G\) with dual group \(\hat{G}\), define a \(C^*\)-dynamical system
 \((A,\hat{G},\iota)\) by taking \(\iota_\sigma(x)=x\) for all \(\sigma\) in \(\hat{G}\) and \(x\) in \(A\).
 If \(A\subset \mathcal{B}(\mathcal{H})\), then consider the regular representation of \(A\rtimes_\iota\hat{G}\) on \(L^2(\hat{G},\mathcal{H})\), where
@@ -4925,6 +5028,9 @@ it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
 \end{proof}
 
 \section{The crossed product \texorpdfstring{\(C(S^1)\rtimes \mathbb{Z}\)}{CS1xZ}}
+Rotation of the circle gives the model crossed product that will become the
+noncommutative torus.  We record it here first as a dynamical construction.
+
 Let \(\theta\) in \(\mathbb {R}\) and define
 \[
 R_\theta(z)=e^{2\pi i\theta}z,
@@ -5008,11 +5114,18 @@ will motivate the definition of the noncommutative torus in the next chapter.
 
 
 \chapter{The Noncommutative Torus}
-
-
-
+The noncommutative torus is the central example of this book.  It may be
+described either by two unitaries satisfying a twisted commutation relation
+or as a crossed product arising from a rotation of the circle.  The first
+description makes its internal algebraic structure explicit; the second
+connects it with dynamics and later makes its \(K\)-theory accessible.  We
+also separate the rational and irrational cases and construct the canonical
+trace that will eventually determine the order on \(K_0\).
 
 \section{Definition}
+We begin with the universal description, which treats the two canonical
+unitaries symmetrically and makes no prior choice of crossed-product model.
+
 \begin{definition}
 Let \(\theta\) in \(\mathbb R\).
 A pair of unitaries \(u,v\) in a \cstar\ \(B\) is called
@@ -5062,6 +5175,10 @@ Hence \(A_0\) is commutative.
 
 
 \section{Realization as a crossed product}
+The universal relation is equivalent to covariance for rotation of the
+circle.  This identifies the abstractly generated algebra with the dynamical
+model constructed in the preceding chapter.
+
 \begin{theorem}\label{theorem:noncommutativeTorusCrossedProduct}
 Let \(\alpha_\theta:\mathbb Z\to\operatorname{Aut}(C(S^1))\) be the action determined by
 \[
@@ -5182,8 +5299,9 @@ rotation algebra; compare \cite[Chapter~VI, Section~1]{Davidson1996}.
 
 \section{Rational and irrational parameters}
 
-The structure of \(A_\theta\) depends strongly on whether
-\(\theta\) is rational or irrational.
+The structure of \(A_\theta\) depends sharply on whether \(\theta\) is
+rational or irrational.  The distinction is already visible in its centre
+and simplicity properties.
 
 \begin{proposition}
 If \(\theta=0\), then
@@ -5287,6 +5405,10 @@ The center of a simple unital \cstar\ is trivial.
 
 
 \section{The canonical trace}
+The Fourier expansion has a distinguished constant coefficient.  Extracting
+it defines the canonical trace, which will later pair with \(K_0(A_\theta)\)
+and recover its order structure.
+
 Let
 \[
 \mathcal A_\theta
@@ -5439,7 +5561,17 @@ irrational rotation algebra; see \cite[p.~415]{Rieffel1981}.
 
 
 \chapter{Projections and Unitary Elements}
+Projections and unitaries are the two geometric classes of elements from
+which operator \(K\)-theory is built.  This chapter studies their homotopy and
+equivalence relations before any group completion is introduced.  The
+resulting semigroup of projection classes will become \(K_0\), while stable
+homotopy classes of unitaries will later give \(K_1\).
+
 \section{Homotopy classes of unitary elements}
+Homotopy records when two unitaries can be joined without leaving the unitary
+group.  Stabilization will turn these path components into an invariant of
+the ambient algebra.
+
 \begin{definition}
   Let X be a topological space. Two points \(a,b\) in \(X\) are 
   \textnormal{homotopic} in \(X\), written \(a \thicksim_h b\) in \(X\), if 
@@ -5811,6 +5943,10 @@ Hence \(s=a^{-1}\).
 \end{proof}
 
 \section{Equivalence of projections}
+For projections, the relevant relation is implemented by partial isometries.
+Murray--von Neumann equivalence identifies projections representing the same
+stable geometry, even when they are not equal.
+
 \begin{definition}
   Recall that an element \(p\) in a \cstar\ is a projection if \(p=p^2=p^*\).
   The set of all projections in a \cstar\ \(A\) is denoted by \(\mathcal{P}(A)\).
@@ -6035,6 +6171,10 @@ equivalence; Proposition~\ref{prop:528} says that the three relations actually a
 \end{example}
 
 \section{Semigroups of projections}
+Direct sum adds equivalence classes of projections.  After stabilization this
+operation produces an abelian semigroup, the immediate precursor of
+\(K_0(A)\).
+
 \begin{definition}[The semigroup \(\mathcal{P}_\infty(A)\)]\label{def:PinftyA}
   Put 
   \[
@@ -6209,17 +6349,17 @@ In the next chapter we shall, for each unital \cstar\ \(A\), construct an Abelia
 
 
 \chapter{The \texorpdfstring{\(K_0\)}{K0}-Group of a Unital \texorpdfstring{\(C^*\)}{C*}-Algebra}
-An abelian group \(K_0(A)\) is associated to each unital \cstar\ \(A\).
-The group \(K_0(A)\) arises from the abelian semigroup \((\mathcal{D}(A),+)\) and the Grothendieck construction.
-We shall see that \(K_0\) is a functor from the category of unital \cstars\ to the category of abelian groups,
-and some properties of \(K_0\) will be derived. Some examples of \(K_0\)-groups can be found at the end of the chapter.\par
-We extend \(K_0\) to a functor from the category of all \cstars\ (unital or
-not) in Chapter \ref{chap:K0Functor}.
+The projection semigroup constructed in the preceding chapter contains
+addition but not subtraction.  The Grothendieck construction supplies the
+missing inverses and produces the group \(K_0(A)\) of a unital \cstar\ \(A\).
+We establish its functoriality and compute several first examples.  The
+restriction to unital algebras is temporary: Chapter~\ref{chap:K0Functor}
+will extend the construction to arbitrary \cstars.
 
 \section{Definition of the \texorpdfstring{\(K_0\)}{K0}-group of a unital \texorpdfstring{\(C^*\)}{C*}-algebra}
-One can associate an abelian group to every abelian semigroup in a way analogous to how one obtains
-the integers from the natural numbers, and in much the same way as one obtains the rational numbers from the integers.
-We describe here how this works.
+The Grothendieck construction associates an abelian group with every abelian
+semigroup by formally adjoining additive inverses.  Applied to stable
+projection classes, it defines \(K_0\).
 
 \begin{definition}[The Grothendieck construction]
   Let \((S,+)\) be an abelian semigroup. Define an equivalence relation \(\sim\) on \(S\times S\) by \((x_1,y_1)\sim (x_2,y_2)\) 
@@ -6425,6 +6565,10 @@ commutative.
 \end{proof}
 
 \section{Functoriality of \texorpdfstring{\(K_0\)}{K0}}\label{sec:622}
+Every unital *-homomorphism carries projections to projections and respects
+their stable equivalence.  The resulting maps on \(K_0\) are compatible with
+identities and composition, making \(K_0\) a functor.
+
 \begin{definition}
   A \textnormal{category} \(\mathbf{C}\) consists of a class \(\mathbf{\mathcal{O}(C)}\) of \textnormal{objects}
   and for each pair of objects \(A, B\) in \(\mathbf{\mathcal{O}(C)}\) a set \(\textnormal{Mor}(A,B)\) of \textnormal{morphisms} (from \(A\) to \(B\)) with an 
@@ -6682,15 +6826,13 @@ universal property; it does not mean that the functor \(K_0\) is being applied t
 \end{proof}
 
 \chapter{The Functor \texorpdfstring{\(K_0\)}{K0}}\label{chap:K0Functor}
-We extend the functor \(K_0\) considered in the previous Chapter to a functor from the
-category of all \cstars, unital or not. The \(K_0\)-group of a non-unital \cstar\
-is defined as a relative \(K\)-group, and it is shown this definition is
-coherent with the definition of \(K_0\) for unital \cstars.\par
-We give a standard picture of \(K_0\) (a concrete description of the elements
-  in \(K_0(A)\)). This new standard picture is less pedestrian than the standard
-picture for \(K_0\) for unital \cstars\ in Proposition \ref{prop:617}, reflecting
-the greater complexity of \(K_0\) in the non-unital case.\par
-It is shown that \(K_0\) is a functor which is half exact, split exact, and stable.
+Unitization extends \(K_0\) from unital algebras to all \cstars, but the
+extension must remember which part comes from the adjoined scalar unit.  We
+therefore define \(K_0(A)\) as a relative group and verify that it agrees with
+the preceding construction when \(A\) is unital.  A concrete standard picture
+then makes its elements manageable in practice.  The chapter concludes with
+the three structural properties needed later: half exactness, split exactness
+and stability.
 
 \section{Definition and functoriality of \texorpdfstring{\(K_0\)}{K0}}
 \begin{definition}
@@ -6811,9 +6953,9 @@ when \(A\) is any \cstar, unital or not.
 \end{example}
 
 \section{The standard picture of the group \texorpdfstring{\(K_0(A)\)}{K0(A)}}
-Proposition \ref{prop:Lars722} and Lemma \ref{lemma:Lars723} below contain the standard picture of \(K_0\):
-a handy description of what elements in it look like. These results will
-be invoked whenever explicit calculations involving \(K_0\)-groups are performed.\par
+Proposition~\ref{prop:Lars722} and Lemma~\ref{lemma:Lars723} give the standard
+picture of \(K_0\), a concrete description of its elements suited to explicit
+calculations.\par
 Recall from Section~\ref{sec:adjoiningUnit} the scalar maps
 \[
   s_n:M_n(\tilde{A})\to M_n(\tilde{A}).
@@ -6964,7 +7106,9 @@ is a *-homomorphism, then we get a commuting diagram
 \end{proof}
 
 \section{Half and split exactness and stability of \texorpdfstring{\(K_0\)}{K0}}
-We begin with a description of what happens when units are adjoined to a short exact sequence.
+We now establish the formal properties that allow \(K_0\) to interact with
+extensions and matrix stabilization.  The first step describes what happens
+when units are adjoined to a short exact sequence.
 The straightforward proof is left to the reader.
 \begin{lemma}\label{lemma:Lars431}
   Let
@@ -7129,14 +7273,14 @@ The straightforward proof is left to the reader.
 \end{proof}
 
 \chapter{Inductive Limits of \texorpdfstring{\(C^*\)}{C*}-Algebras}
-An inductive limit of a sequence of \cstars\ is an analogue of a limit of a sequence
-of points in a topological space. More specifically, an inductive limit of an increasing sequence
-of sub-\cstars\ of a given \cstar\ is the closure of the union of the \cstars\ in  the sequence. Forming 
-inductive limits is a way of making new \cstars\ from old ones.\par
-We define abstractly inductive limits in arbitrary categories, and it is 
-shown that inductive limits exist in the category of \cstars\ and in the category of (ordered) abelian groups.
-The main result of this chapter says that \(K_0\) is continuous in the sense that forming
-inductive limits commutes with the functor \(K_0\).
+Inductive limits assemble a sequence of algebras and connecting maps into a
+single \cstar.  For an increasing sequence already contained in an ambient
+algebra, the construction reduces to the closure of the union; the abstract
+definition retains the same idea without requiring a common ambient space.
+We construct these limits for \cstars\ and for ordered abelian groups.  The
+main result is the continuity of \(K_0\): applying \(K_0\) before or after
+forming the inductive limit gives the same group.  This principle will later
+make finite-dimensional and circle-algebra approximations computable.
 
 \section{Products and sums of \texorpdfstring{\cstars}{C*-algebras}}
 To a family \(\{A_{i}\}_{i\in I}\) of \cstars\ we associate two new \cstars\, the product 
@@ -7231,6 +7375,10 @@ the following useful lemma describing the situation when \(I=\mathbb{N}\).
 \end{proof}
 
 \section{Inductive limits}
+An inductive sequence records objects together with maps from each stage to
+the next.  Its limit is characterized not by a particular construction but
+by the universal property below.
+
 \begin{definition}
   An \textnormal{inductive sequence} (or a sequence for short) in a category \(\mathcal{C}\) is a sequence
   \(\{A_n\}_{n=1}^\infty\) of objects in \(\mathcal{C}\) and a sequence \(\varphi_n:A_n\to A_{n+1}\) of morphisms
@@ -7538,6 +7686,10 @@ we shall refer to \textit{the} inductive limit (rather than \textit{an} inductiv
 \end{proof}
 
 \section{Continuity of \texorpdfstring{\(K_0\)}{K0}}
+Continuity means that projection classes appearing in the limit are already
+detected, up to controlled perturbation, at a finite stage.  The following
+lemmas supply the perturbation theory needed to prove this principle.
+
 \begin{lemma}\label{lemma:Lars631}
   Let \(A\) be a \cstar.
   \begin{enumerate}
@@ -7703,9 +7855,16 @@ we shall refer to \textit{the} inductive limit (rather than \textit{an} inductiv
 
 \chapter{The Functor \texorpdfstring{\(K_1\)}{K1}}
 
+Where \(K_0\) records stable projection classes, \(K_1\) records stable
+homotopy classes of unitaries.  We develop the construction for arbitrary
+\cstars, establish functoriality and homotopy invariance, and then study the
+index map associated with an extension.  These results supply the second
+half of the six-term exact sequence used throughout the following chapters.
+
 \section{Definition and functoriality of \texorpdfstring{\(K_1\)}{K1}}
-The construction in this section, including the standard picture and functorial properties of \(K_1\),
-follows \cite[Sections~8.1--8.2]{RordamLarsenLaustsen2000}.
+Stable homotopy classes of unitaries provide the concrete model of \(K_1\).
+The construction, its standard picture and its functorial properties follow
+\cite[Sections~8.1--8.2]{RordamLarsenLaustsen2000}.
 \begin{definition}
   Let \(A\) be a unital \cstar. We denote
   \begin{align*}
@@ -7959,8 +8118,10 @@ It is also clear from the definition that \(K_1\) of the zero algebra and the ze
 \end{proof}
 
 \section{The index map}
-The construction of the index map for extensions and its relation with Fredholm
-operators in this section follow \cite[Sections~9.1--9.4]{RordamLarsenLaustsen2000}.
+The boundary map from \(K_1\) to \(K_0\) measures the obstruction to lifting
+a unitary through an extension.  Its construction and its relation with
+Fredholm operators follow
+\cite[Sections~9.1--9.4]{RordamLarsenLaustsen2000}.
 Let \(\mathcal{H}\) be a separable, infinite dimensional Hilbert space. We denote by \(\mathcal{F}\)
 the algebra of finite rank operators on \(\mathcal{H}\) (a two-sided *-ideal in \(\mathcal{B}(\mathcal{H})\)),
 by \(\mathcal{K}\) the \cstar\ of compact operators on \(\mathcal{H}\) (the norm closure of \(\mathcal{F}\) and the only non-trivial, norm closed, two-sided
@@ -8686,7 +8847,16 @@ Calkin algebra; compare \cite[Example~9.4.3]{RordamLarsenLaustsen2000}.
 \end{exercise}
   
 \chapter{Exact sequences in K-theory}
+The separate functors \(K_0\) and \(K_1\) fit into a single periodic theory.
+Suspension defines the higher groups, Bott periodicity reduces them to two
+degrees, and every short exact sequence of \cstars\ gives a cyclic six-term
+exact sequence.  This chapter develops that machinery and illustrates how an
+extension can turn a difficult computation into two simpler ones.
+
 \section{Higher \texorpdfstring{\(K\)}{K}-Groups}
+Suspension shifts degree and allows \(K_0\) and \(K_1\) to be placed in a
+single sequence of functors.  We begin with the underlying function algebra.
+
 The \textit{suspension} \(S A\) of a \cstar\ \(A\) is defined as
 \[
   S A=\{f\in C([0,1],A)| f(0)=f(1)=0\},
@@ -8822,9 +8992,9 @@ This Proposition serves only as an intermediate step towards the fundamental 6-t
 Observe that \(K_{n+2}(A)\cong K_n(A)\) (as we will see in the next section), and the apparently infinite sequence (\ref{seq:813}) shrinks to a much more useful finite one, which contains only \(K_0\) and \(K_1\).
 
 \section{Bott periodicity}
-In this section we will prove the fundamental result of Bott that \(K_0(A)\cong K_1(S A)\) for any \cstar\ \(A\).
-Combined with Theorem~\ref{theorem:812}, it says that \(K_{n+2}\cong K_n(A)\) (the \textit{Bott periodicity}).\par
-We begin by defining a \textit{Bott map}
+Bott periodicity identifies \(K_0(A)\) with \(K_1(SA)\) for every \cstar\
+\(A\).  Together with Theorem~\ref{theorem:812}, it makes the higher
+\(K\)-groups periodic of period two.  We begin by defining the Bott map
 \[
   \beta_A:K_0(A)\rightarrow K_1(S A)
 \]
@@ -9043,8 +9213,9 @@ for any \cstar\ \(A\) and \(j=0,1\). Thus, for any natural \(n\) we have
 Furthermore, naturality of the maps \(\theta_*\) and \(\beta_*\) easily implies that the functors \(K_{n+2}\) and \(K_n\) are isomorphic.
 
 \section{The six-term exact sequence}
-With the Bott periodicity theorem at hand, we are now ready to present the 6-term exact
-sequence of \(K\)-theory — a tool of paramount importance in applications. Let
+Bott periodicity closes the long exact sequence associated with an extension
+into a cyclic six-term sequence.  This is the principal computational tool of
+operator \(K\)-theory.  Let
 \[
   \begin{tikzcd}
     0\arrow[r]&J\arrow[r,"\varphi"]&A\arrow[r,"\psi"]&B\arrow[r]&0
@@ -9505,23 +9676,23 @@ where \(\psi\) is defined by \(C\mapsto u\), \(D\mapsto 0\), \(E\mapsto 0\). Thi
 \end{proof}
 
 \chapter{K-Theory of Crossed Products}
-The aim of this chapter is to derive the Pimsner--Voiculescu exact sequence 
-from the Connes--Thom isomorphism, following the strategy of \cite[Chapter~V, Sections~10.3, 10.4 and 10.9]{Blackadar1998}. 
-We shall, however, rearrange the order of the arguments so that every result is proved before it is used. 
-We begin with the mapping torus associated with an automorphism and compute the maps occurring in its six-term exact 
-sequence. We then give a complete proof of the Connes--Thom isomorphism by means of the Wiener--Hopf extension. 
-This proof rests on Takai duality, Bott periodicity and the six-term exact sequence, but is independent of the 
-Pimsner--Voiculescu theorem. Finally, for an automorphism \(\alpha\) of a \cstar\ \(A\), 
-we apply these results to the dual action on \(A\rtimes_\alpha\mathbb{Z}\). 
-Takai duality identifies the relevant double crossed product with \(A\otimes\mathcal{K}\), 
-while the mapping-torus construction identifies the maps in \(K\)-theory with \(1-\alpha_*\). 
-Combining these ingredients yields the Pimsner--Voiculescu exact sequence without any circular dependence among the results.
+This chapter derives the Pimsner--Voiculescu exact sequence from the
+Connes--Thom isomorphism, following the strategy of
+\cite[Chapter~V, Sections~10.3, 10.4 and 10.9]{Blackadar1998}.  The arguments
+are arranged so that every result is proved before it is used.  We first
+study the mapping torus of an automorphism and the maps in its six-term exact
+sequence.  The Wiener--Hopf extension then yields the Connes--Thom
+isomorphism from Takai duality, Bott periodicity and exactness, independently
+of Pimsner--Voiculescu.  Finally, we apply these results to the dual action on
+a crossed product by \(\mathbb Z\).  Takai duality and the mapping-torus maps
+then combine to produce the Pimsner--Voiculescu sequence without circular
+dependence.
 
 \section{The Mapping Torus}
-The P--V exact sequence can be obtained almost immediately from the Thom
-isomorphism by invoking a theorem of Green \cite{Green1977} on Morita equivalence. We
-will give an alternate argument, based on the elementary structure of crossed
-products. The concept we need is that of the mapping torus:
+Green's Morita-equivalence theorem \cite{Green1977} gives a short route from
+the Thom isomorphism to the Pimsner--Voiculescu sequence.  We instead use an
+argument based directly on the structure of crossed products.  Its first
+ingredient is the mapping torus.
 \begin{definition}
   Let \(\alpha\in\operatorname{Aut}(A)\). The \textnormal{mapping torus} of \(\alpha\) is 
   \[
@@ -9674,10 +9845,15 @@ products. The concept we need is that of the mapping torus:
 
 
 \section{The Connes--Thom Isomorphism}
+The Connes--Thom isomorphism shifts \(K\)-theory by one when a \cstar\ is
+crossed with an action of \(\mathbb R\).  We prove it through a sequence of
+reductions designed to keep the later Pimsner--Voiculescu argument
+non-circular.
+
 \begin{theorem}[Connes' Thom isomorphism]\label{ConnesThomIsomorphism}
   If \(\alpha:\mathbb{R}\to\operatorname{Aut}(A)\), then \(K_i(A\rtimes_\alpha\mathbb{R})\cong K_{1-i}(A)\), \(i=0,1\).
 \end{theorem}
-We prove the Thom isomorphism by means of a series of reductions.
+We begin with the required reductions.
 
 \begin{definition}
   If \(\alpha\) is an action of \(\mathbb{R}\) on \ \cstar\ \(A\), we form the
@@ -10063,6 +10239,14 @@ the six-term exact sequence of a mapping torus.
 
 
 \chapter{K-Theory of the Noncommutative Torus}
+
+The machinery of the preceding chapters now returns to the central example.
+The crossed-product model of \(A_\theta\) and the Pimsner--Voiculescu sequence
+determine its two \(K\)-groups.  The Powers--Rieffel projection and the
+canonical trace then recover the positive cone and the order unit.  Thus the
+chapter passes from the abstract groups to the scaled ordered invariant that
+will connect the noncommutative torus with continued fractions and Morita
+equivalence.
 
 \section{\texorpdfstring{\(K_0(A_\theta)\)}{K0(A theta)}}
 
@@ -10633,11 +10817,13 @@ nonzero element is either positive or negative.
 \end{proof}
 
 \chapter{Classification and Morita Equivalence}
-Morita equivalence provides a natural notion of equivalence for \cstars
-which is weaker than isomorphism but preserves their essential
-representation-theoretic and \(K\)-theoretic structure. In this chapter
-we develop the necessary Hilbert-module framework and apply it to the
-classification of irrational rotation algebras.
+Morita equivalence is weaker than isomorphism but preserves the
+representation-theoretic and \(K\)-theoretic structure relevant here.  We
+develop the required Hilbert-module and imprimitivity framework, relate it to
+full corners and linking algebras, and then apply Rieffel's transformation
+group equivalence to irrational rotation algebras.  The resulting modular
+action on the parameter gives the classification up to strong Morita
+equivalence and completes the operator-algebraic foundation of the book.
 
 \section{Hilbert Modules and Imprimitivity Bimodules}
 The basic material on Hilbert modules used in this section follows
@@ -11055,6 +11241,11 @@ representations, it is Rieffel's induction in stages
 \end{proof}
 
 \section{Full Corners, Linking Algebras and Traces}
+
+Full corners and linking algebras turn Morita equivalence into concrete
+matrix-like constructions.  They also make it possible to compare traces on
+equivalent algebras and to track the scaling that later appears for rotation
+algebras.
 
 \begin{definition}
   Let \(A\) be a unital \cstar\ and let \(p\in A\) be a projection. The

@@ -23,7 +23,7 @@ speculative claims.
 
 ## Current state
 
-Parts I--IV are written through Chapter 28. The current PDF has 311 pages.
+Parts I--IV are written through Chapter 28. The current PDF has 315 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra; Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum Gromov--Hausdorff propinquity.
