@@ -17835,12 +17835,11 @@ make the effective part explicit.
 The first chapter quantifies Fourier smoothing, both on the rotation
 algebra and on its matrix models.  The second estimates Fourier
 coefficients, the loss caused by the pivot, and the arithmetic defect of
-twisted multiplication on a finite window.  Every result in these two
-chapters is proved with explicit constants.  The remaining passage from
-these estimates to a closed propinquity rate requires both an effective
-state-space approximation and quantitative control of the finite-window
-reach comparison.  Those questions are left for the next chapter and are
-not assumed here.
+twisted multiplication on a finite window.  The next two chapters replace
+the qualitative continuity input in the reach argument by quantitative
+perturbation estimates.  Finally, a F\o lner construction makes the height
+effective and all the parameters are optimized along the convergents of
+\(\theta\).
 
 \chapter{Quantitative Fourier Smoothing}
 
@@ -18348,27 +18347,30 @@ coefficient ball.  Consequently an effective height estimate is
 necessary but not sufficient: a quantitative finite-window Lip-norm and
 representation comparison, or a different reach argument, is also
 required.  Chapters~\ref{chap:DilationsHR}--\ref{chap:QuantitativePerturbations}
-resolve the second problem.  The quantitative height estimate remains open.
+resolve the second problem.  Chapter~\ref{chap:EffectiveHeight} resolves
+the first one.
 
 \begin{comment}
-PART V ROADMAP -- UPDATED AFTER CHAPTERS 31--32
+PART V ROADMAP -- COMPLETED WITH CHAPTERS 33--34
 
-Chapters 31--32 prove Step 2 below.  The remaining open chapter is now:
-Chapter 33: Effective Height and Diophantine Propinquity Rates
+Chapters 31--32 prove Step 2 below.  Chapters 33--34 complete Steps 1,
+3 and 4.
 
-1. Replace the compactness step in Proposition~\ref{prop:FuzzyBridgeHeight}
+1. DONE IN CHAPTER 33: replace the compactness step in
+   Proposition~\ref{prop:FuzzyBridgeHeight}
    by a quantitative approximation of the state space restricted to a
    Fourier window, and bound the supporting rank N in terms of R and
    epsilon.
 2. DONE IN CHAPTERS 31--32: quantitative finite-window bounds for the
    Lip-norm comparison and for the represented operators compressed by the
    pivot.
-3. Satisfy the resulting joint constraints on N, M, R, and q; then combine
+3. DONE IN CHAPTER 34: satisfy the resulting joint constraints on N, M,
+   R, and q; then combine
    them with Theorem~\ref{thm:JacksonSmoothing},
    Proposition~\ref{prop:QuantitativePivotCost}, and
    Proposition~\ref{prop:TwistedConvolutionDefect}.
-4. Only after Steps 1--3 are proved, optimize the parameters and state a
-   propinquity rate along the convergents p_n/q_n.
+4. DONE IN CHAPTER 34: optimize the parameters and state a propinquity
+   rate along the convergents p_n/q_n.
 \end{comment}
 
 \chapter{Dilations and the Haagerup--R\o rdam Distance}
@@ -19400,8 +19402,408 @@ window: use \(4\sqrt{H_R}\) on the continuous side and
 \(2\pi\sqrt{H_R}\) on the finite side.  Thus the two quantities displayed
 in the final section of Chapter~30 now have explicit moduli.  The reach no
 longer contains a qualitative compactness step.  The remaining obstruction
-to a closed propinquity rate is the height: one must still bound the
-supporting rank required to approximate the relevant state spaces.
+at this point is the height: one must still bound the supporting rank
+required to approximate the relevant state spaces.  This is the purpose of
+the next chapter.
+
+\chapter{Effective Control of the Height}
+\label{chap:EffectiveHeight}
+
+The qualitative height argument in
+Proposition~\ref{prop:FuzzyBridgeHeight} first covers a compact state space
+by finitely many normal states and then truncates their density operators.
+That order of argument hides the required rank.  We reverse it.  A square
+F\o lner set produces, from every state, a normal state with prescribed
+finite support, and its error on a Fourier mode is exactly a boundary
+ratio.  Fourier energy then turns the mode-by-mode estimate into a linear
+bound in the window radius.
+
+\section{Twisted F\o lner states}
+
+Let \(G\) be either \(\mathbb Z^2\) or a finite quotient of
+\(\mathbb Z^2\), let \(\sigma\) be a normalized multiplier on \(G\), and
+write \(u_g u_h=\sigma(g,h)u_{g+h}\) for the canonical unitaries of
+\(C^*(G,\sigma)\).  On \(\ell^2(G)\), put
+\[
+  \lambda_\sigma(g)e_x=\sigma(g,x)e_{g+x}.
+\]
+
+\begin{lemma}[twisted F\o lner realization]
+  \label{lem:TwistedFolnerRealization}
+  Let \(F\subseteq G\) be a nonempty finite set.  For every state
+  \(\varphi\) of \(C^*(G,\sigma)\), there is a positive trace-class
+  operator \(D_{\varphi,F}\) on \(\ell^2(G)\), of trace one and supported
+  on \(\ell^2(F)\), such that
+  \begin{equation}\label{eq:FolnerStateCoefficient}
+    \operatorname{Tr}\!\left(
+      D_{\varphi,F}\lambda_\sigma(g)
+    \right)
+      =\frac{|F\cap(F-g)|}{|F|}\,\varphi(u_g)
+      \qquad(g\in G).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Let \((\pi_\varphi,H_\varphi,\xi_\varphi)\) be the GNS representation
+  of \(\varphi\), and let \(\lambda\) be the ordinary left regular
+  representation of \(G\).  The formula
+  \[
+    \delta(u_g)=u_g\otimes\lambda(g)
+  \]
+  defines a coaction, since both sides preserve the twisted multiplication.
+  Hence
+  \[
+    \rho(u_g)=\pi_\varphi(u_g)\otimes\lambda(g)
+  \]
+  is a representation on \(H_\varphi\otimes\ell^2(G)\).
+
+  The unitary
+  \[
+    V(\eta\otimes e_x)=e_x\otimes\pi_\varphi(u_x)^*\eta
+  \]
+  satisfies
+  \[
+    V\rho(u_g)V^*=\lambda_\sigma(g)\otimes1_{H_\varphi}.
+  \]
+  Indeed, on \(e_x\otimes\eta\) the cocycle identity reduces both sides
+  to \(\sigma(g,x)e_{g+x}\otimes\eta\).  This is the twisted form of
+  Fell absorption.
+
+  Put
+  \[
+    \zeta_F=|F|^{-1/2}\sum_{x\in F}e_x,
+    \qquad
+    \eta_F=V(\xi_\varphi\otimes\zeta_F).
+  \]
+  The first tensor coordinate of \(\eta_F\) is supported on \(F\).  The
+  partial trace over \(H_\varphi\) of the rank-one density
+  \(|\eta_F\rangle\langle\eta_F|\) is therefore a density operator
+  \(D_{\varphi,F}\) supported on \(\ell^2(F)\).  Finally,
+  \begin{align*}
+    \operatorname{Tr}(D_{\varphi,F}\lambda_\sigma(g))
+      &=\langle\rho(u_g)(\xi_\varphi\otimes\zeta_F),
+                   \xi_\varphi\otimes\zeta_F\rangle\\
+      &=\varphi(u_g)\langle\lambda(g)\zeta_F,\zeta_F\rangle\\
+      &=\frac{|F\cap(F-g)|}{|F|}\varphi(u_g).
+  \end{align*}
+\end{proof}
+
+For an odd integer \(L=2r+1\), let
+\[
+  F_L=\{-r,-r+1,\ldots,r\}^2.
+\]
+It is contained in the \(\ell^1\)-ball of radius \(L-1\).  If
+\(|h_j|<L\), then
+\begin{equation}\label{eq:SquareFolnerRatio}
+  \frac{|F_L\cap(F_L-h)|}{|F_L|}
+    =\prod_{j=1}^2\left(1-\frac{|h_j|}{L}\right),
+\end{equation}
+and consequently
+\begin{equation}\label{eq:SquareFolnerBoundary}
+  0\leq1-\frac{|F_L\cap(F_L-h)|}{|F_L|}
+     \leq\frac{|h|_1}{L}.
+\end{equation}
+For \(G=(\mathbb Z/q\mathbb Z)^2\), the same formula holds whenever the
+square and its translate by \(h\) do not wrap around the chosen centered
+fundamental domain.
+
+\section{An explicit supporting rank}
+
+Recall that \(P_N\) denotes the projection onto the span of the basis
+vectors \(e_x\) with \(|x|_1\leq N\).
+
+\begin{theorem}[effective approximation by normal states]
+  \label{thm:EffectiveNormalStateApproximation}
+  Let \(R\geq1\), let \(L>R\) be odd, and set \(N=L-1\).  For every
+  state \(\varphi\) of \(A_\theta\), there is a density operator
+  \(D_\varphi\) satisfying
+  \[
+    P_ND_\varphi P_N=D_\varphi
+  \]
+  and, for every self-adjoint Fourier polynomial \(a\) supported on
+  \(S_R\),
+  \begin{equation}\label{eq:ContinuousFolnerStateError}
+    |\varphi(a)-\operatorname{Tr}(D_\varphi\pi_\theta(a))|
+       \leq\frac{2\sqrt{2R(R+1)}}{L}L_\theta(a).
+  \end{equation}
+
+  If \(q>2(L+R)\), then for every state \(\varphi\) of the fuzzy torus
+  there is such a density operator, supported in the same \(P_NH\), for
+  which
+  \begin{equation}\label{eq:FiniteFolnerStateError}
+    |\varphi(b)-\operatorname{Tr}(D_\varphi\pi_{p,q}(b))|
+       \leq\frac{\sqrt2\pi\sqrt{R(R+1)}}{L}L_{p,q}(b)
+  \end{equation}
+  for every self-adjoint Fourier polynomial \(b\) supported on \(S_R\).
+\end{theorem}
+
+\begin{proof}
+  Apply Lemma~\ref{lem:TwistedFolnerRealization} with \(F=F_L\).
+  Equations~\eqref{eq:FolnerStateCoefficient} and
+  \eqref{eq:SquareFolnerBoundary} give
+  \[
+    |\varphi(W_t(f))-\operatorname{Tr}(D_\varphi\pi_t(W_t(f)))|
+       \leq\frac1L\sum_{h\in S_R}|f(h)|\,|h|_1.
+  \]
+  The estimate in the proof of
+  Proposition~\ref{prop:QuantitativePivotCost} bounds the sum on the
+  right by
+  \[
+    2\sqrt{R(R+1)}
+      \left(\sum_{h\in S_R}|h|_2^2|f(h)|^2\right)^{1/2}.
+  \]
+  Now use \eqref{eq:ContinuousFourierEnergy} in the infinite case and
+  \eqref{eq:FiniteFourierEnergy} in the finite case.  The assumption on
+  \(q\) prevents wrap-around in \eqref{eq:SquareFolnerRatio}.  The regular
+  representation convention of Chapter~26 differs from
+  \(\lambda_\sigma\) only by the relabeling and diagonal gauge used there;
+  these preserve the centered square and hence the support projection
+  \(P_N\).  In the finite case we use the corresponding copy of
+  \(\ell^2((\mathbb Z/q\mathbb Z)^2)\) inside the common bridge Hilbert
+  space.
+\end{proof}
+
+The supporting radius is therefore linear in \(R/\varepsilon\).  More
+precisely, both errors in the preceding theorem are at most
+\(\varepsilon\) if \(L\) is any odd integer larger than
+\begin{equation}\label{eq:ExplicitSupportingSide}
+  \frac{\sqrt2\pi\sqrt{R(R+1)}}{\varepsilon};
+\end{equation}
+then \(N=L-1\).  No compactness or unspecified finite net is used.
+
+\section{The quantitative height bound}
+
+Put
+\begin{equation}\label{eq:JacksonUniversalConstant}
+  J_0=3(\pi^{-1}+\pi^3)
+\end{equation}
+and, for \(m\geq1\), define
+\begin{equation}\label{eq:TotalSmoothingLoss}
+  s(m,q)=\frac{J_0}{m+1}+\frac{12\pi(m+1)}{q^2}.
+\end{equation}
+The second term is omitted on the continuous torus.  We retain it in the
+common bound.
+
+\begin{theorem}[effective height]
+  \label{thm:EffectiveFuzzyHeight}
+  Let \(m\geq1\), put \(R=4m\), let \(L>R\) be odd, and set \(N=L-1\).
+  Let \(M\geq1\), and suppose
+  \[
+    q>2(N+M+R).
+  \]
+  Then the bridge \(\gamma_{p,q}^{N,M}\) of
+  \eqref{eq:ExplicitFuzzyBridge} has height at most
+  \begin{equation}\label{eq:EffectiveHeightBound}
+    \mathsf H(m,L,q)
+      =2s(m,q)+\frac{\sqrt2\pi\sqrt{R(R+1)}}{L}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Smooth a Lip-unit element with the Jackson map of
+  Theorem~\ref{thm:JacksonSmoothing}.  Its Fourier support lies in
+  \([-2m,2m]^2\subseteq S_R\), its Lip-norm does not increase, and its
+  norm distance from the original element is at most \(s(m,q)\).
+  Theorem~\ref{thm:EffectiveNormalStateApproximation} supplies, for every
+  state on either algebra, a normal state supported in \(P_NH\), with
+  window error bounded by the last term of
+  \eqref{eq:EffectiveHeightBound}.  Passing from the original element to
+  its smoothing in each of the two states costs at most \(2s(m,q)\).
+
+  Since \(P_N\omega_{N,M}=P_N\), every density operator obtained above
+  defines a one-level state of the pivot, exactly as in the proof of
+  Proposition~\ref{prop:FuzzyBridgeHeight}.  The two Hausdorff distances
+  defining the height are consequently bounded by
+  \eqref{eq:EffectiveHeightBound}.
+\end{proof}
+
+\chapter{Diophantine Propinquity Rates}
+\label{chap:DiophantinePropinquityRates}
+
+We now combine the effective height with the quantitative reach estimates.
+The first theorem retains all parameters.  Besides giving a directly
+checkable bound, it makes clear where arithmetic, Fourier smoothing and
+finite-dimensional geometry enter separately.
+
+For \(R\geq1\), put
+\begin{align}
+  C_R&=2\pi\sqrt{H_R},\label{eq:MasterCoefficientConstant}\\
+  P_R&=\sqrt2\pi\sqrt{R(R+1)}.\label{eq:MasterPivotConstant}
+\end{align}
+For \(\delta=|\theta-p/q|\), define
+\begin{align}
+  \eta_{p,q}
+    &=28\sqrt{2\pi\delta}+\frac\pi q,
+       \label{eq:MasterEta}\\
+  E(R,K;p,q)
+    &=R^2\eta_{p,q}+\frac{\sqrt2R}{K}
+       +\frac{\pi(K+2^{-1/2})R^2}{q}.
+       \label{eq:MasterLipError}
+\end{align}
+
+\begin{theorem}[a completely effective bridge bound]
+  \label{thm:MasterEffectiveBridgeBound}
+  Choose integers \(m,M,K\geq1\) and an odd integer \(L>4m\).  Put
+  \[
+    R=4m,\qquad N=L-1.
+  \]
+  Suppose
+  \begin{equation}\label{eq:MasterSizeConditions}
+    q>\max\{4R,\,2K+1,\,2(N+M+R)\}.
+  \end{equation}
+  Then
+  \begin{equation}\label{eq:MasterPropinquityBound}
+  \begin{split}
+    &\Lambda\bigl((M_q(\mathbb C),L_{p,q}),
+                        (A_\theta,L_\theta)\bigr)\\
+    &\quad\leq
+      \max\left\{
+        2s(m,q)+\frac{P_R}{L},
+        s(m,q)+2\pi\delta R(N+M)C_R
+          +\frac{P_R}{M}+E(R,K;p,q)C_R^2
+      \right\}.
+  \end{split}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  The first entry in the maximum is the height estimate
+  \eqref{eq:EffectiveHeightBound}.  We prove the second entry bounds the
+  reach.
+
+  Start with a self-adjoint Lip-unit element and apply the Jackson map.
+  This costs at most \(s(m,q)\) and produces a polynomial supported in
+  \(S_R\).  Its nonconstant coefficient vector \(f\) satisfies
+  \begin{equation}\label{eq:MasterCoefficientBudgetUse}
+    \|f\|_1\leq C_R
+  \end{equation}
+  by Proposition~\ref{prop:LipFourierCoefficientBounds}; the larger of
+  the continuous and finite constants was used in the definition of
+  \(C_R\).
+
+  Proposition~\ref{prop:CompressedRegularComparison} and
+  \eqref{eq:MasterCoefficientBudgetUse} bound the represented-window
+  difference by
+  \[
+    2\pi\delta R(N+M)C_R.
+  \]
+  Proposition~\ref{prop:QuantitativePivotCost} bounds the commutator with
+  the pivot by \(P_R/M\).  Finally,
+  Theorem~\ref{thm:QuantitativeFourierWindowLip} shows that the two
+  Lip-norms differ by at most
+  \(E(R,K;p,q)\|f\|_1\).  Rescale the target polynomial by the larger of
+  one and its Lip-norm.  The rescaling changes its norm by at most
+  \[
+    E(R,K;p,q)\|f\|_1^2
+      \leq E(R,K;p,q)C_R^2.
+  \]
+  Scalars agree exactly across the bridge.  Adding the four displayed
+  losses gives the second entry of
+  \eqref{eq:MasterPropinquityBound}.  The same argument with the two
+  algebras interchanged gives the opposite Hausdorff approximation of the
+  Lip-balls.  Hence it bounds the reach.  The length of a bridge is the
+  maximum of height and reach, and
+  Proposition~\ref{prop:SingleBridgeBound} completes the proof.
+\end{proof}
+
+The formula is already an explicit answer for an arbitrary rational
+approximant.  Continued fractions permit a transparent asymptotic
+optimization.
+
+\begin{theorem}[rate along the convergents]
+  \label{thm:DiophantinePropinquityRate}
+  Let \(p_n/q_n\) be the convergents of an irrational number \(\theta\).
+  There is a universal, effectively computable constant \(C>0\) such
+  that, for all sufficiently large \(n\),
+  \begin{equation}\label{eq:FinalDiophantineRate}
+    \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
+                       (A_\theta,L_\theta)\bigr)
+      \leq
+      C\frac{(1+\log q_n)^{2/5}}{q_n^{1/5}}.
+  \end{equation}
+  In particular, the convergence has a uniform quantitative rate along
+  the continued-fraction approximants.
+\end{theorem}
+
+\begin{proof}
+  Write
+  \[
+    X_q=\left(\frac{q}{(1+\log q)^2}\right)^{1/5}.
+  \]
+  For \(X_q\geq8\), make the concrete choices
+  \[
+    m=\left\lfloor\frac{X_q}{4}\right\rfloor,
+    \qquad R=4m,
+    \qquad L=R^2+1,
+    \qquad M=R^2,
+    \qquad K=\left\lceil\sqrt{\frac qR}\right\rceil.
+  \]
+  Here \(L\) is odd because \(R\) is a multiple of four.  Moreover
+  \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
+  \(R=O(q^{1/5})\), the three inequalities
+  \[
+    4R<q,
+    \qquad 2K+1<q,
+    \qquad 2(L-1+M+R)=4R^2+2R<q
+  \]
+  hold for all sufficiently large \(q\).  Thus
+  \eqref{eq:MasterSizeConditions} is satisfied.
+
+  Since
+  \[
+    \left|\theta-\frac{p_n}{q_n}\right|
+      \leq\frac1{q_nq_{n+1}}\leq\frac1{q_n^2},
+  \]
+  one has \(\eta_{p_n,q_n}=O(q_n^{-1})\).  Moreover,
+  \begin{align*}
+    s(m,q_n)&=O(R^{-1}),&
+    \frac{P_R}{L}+\frac{P_R}{M}&=O(R^{-1}),\\
+    E(R,K;p_n,q_n)C_R^2
+      &=O\!\left(
+          (1+\log R)\frac{R^{3/2}}{\sqrt{q_n}}
+        \right),&
+    \delta R(N+M)C_R
+      &=O\!\left(\frac{R^3\sqrt{1+\log R}}{q_n^2}\right).
+  \end{align*}
+  The last term is of smaller order.  The definition of \(X_q\) balances
+  the first term with the finite-difference term:
+  \[
+    R^{-1}\asymp
+      (1+\log R)\frac{R^{3/2}}{\sqrt q}
+      =O\!\left(\frac{(1+\log q)^{2/5}}{q^{1/5}}\right).
+  \]
+  Substitution in the completely explicit formula
+  \eqref{eq:MasterPropinquityBound} proves
+  \eqref{eq:FinalDiophantineRate}.  Because every implicit comparison in
+  this parameter choice may be replaced by ceilings and the constants in
+  \eqref{eq:MasterPropinquityBound} are displayed, the constant \(C\) is
+  universal and effectively computable.
+\end{proof}
+
+\section{What the rate records}
+
+The exponent \(1/5\) is the result of this bridge construction, not a
+claim of optimality.  It balances three mechanisms: the \(R^{-1}\)
+Jackson smoothing error, the supporting radius \(N=O(R^2)\) required to
+make the height of the same order, and the
+\(R^{3/2}q^{-1/2}\) directional finite-difference loss in the reach.
+The arithmetic estimate
+\(|\theta-p_n/q_n|\leq(q_nq_{n+1})^{-1}\) enters explicitly in
+\eqref{eq:MasterEta} and in the compressed-representation term.  The
+additional \(q_n^{-1}\) cost of passing from the rational rotation algebra
+to one matrix fibre prevents the general bound
+\eqref{eq:FinalDiophantineRate} from improving solely when
+\(q_{n+1}\) is exceptionally large.
+
+The main new point is independent of the final optimization: the former
+compactness assertion \(\forall\varepsilon\,\exists N\) has been replaced
+by the explicit F\o lner estimate
+\[
+  N+1>
+    \frac{\sqrt2\pi\sqrt{R(R+1)}}{\varepsilon}.
+\]
+Together with the quantitative reach estimates, this closes every
+parameter in the fuzzy-torus bridge and completes Part~V.
 
 \begin{thebibliography}{99}
 
