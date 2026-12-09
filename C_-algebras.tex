@@ -19265,17 +19265,17 @@ For a Fourier polynomial in \(A_t\), let
       \leq{}&L_{p,q}(W_{p/q}^{(q)}(f))
        +\eta(t,p/q)m_{12}(f)\notag\\
       &+\frac{\sqrt2}{K}m_2(f)
-       +\frac{\pi(K+2^{-1/2})}{q}m_{22}(f).
+       +\frac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f),
        \label{eq:ContinuousLipUpperComparison}
   \end{align}
-  In particular,
+  where \(m_3(f)=\sum_h|f_h||h|_2^3\).  In particular,
   \begin{equation}\label{eq:AbsoluteLipWindowComparison}
   \begin{split}
     &\left|L_t(W_t(f))-L_{p,q}(W_{p/q}^{(q)}(f))\right|\\
     &\quad\leq
       \left(
         R^2\eta(t,p/q)+\frac{\sqrt2R}{K}
-        +\frac{\pi(K+2^{-1/2})R^2}{q}
+        +\frac{2\pi^2(K+2^{-1/2})^2R^3}{3q^2}
       \right)\|f\|_1.
   \end{split}
   \end{equation}
@@ -19314,20 +19314,24 @@ For a Fourier polynomial in \(A_t\), let
   \]
   Apply Theorem~\ref{thm:QuantitativeFourierWindowNorm} to the coefficient
   vector \(i\langle h,w\rangle f_h\) to get a further loss at most
-  \(\eta(t,p/q)m_{12}(f)\).  Finally,
-  \(|e^{iu}-1-iu|\leq u^2/2\) gives
+  \(\eta(t,p/q)m_{12}(f)\).  Finally, use the symmetric difference.
+  Since \(|\sin u-u|\leq|u|^3/6\),
   \[
   \left\|
     \delta_w(W_{p/q}^{(q)}(f))
-      -\frac{\beta_x(W_{p/q}^{(q)}(f))-W_{p/q}^{(q)}(f)}{|x|_2}
+      -\frac{\beta_x(W_{p/q}^{(q)}(f))
+              -\beta_{-x}(W_{p/q}^{(q)}(f))}{2|x|_2}
   \right\|
-   \leq\frac{\pi(K+2^{-1/2})}{q}m_{22}(f).
+   \leq
+     \frac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f).
   \]
-  The difference quotient is bounded by the finite Lip-norm.  Take the
-  supremum over \(v\) and use
+  Both increments in the symmetric difference have norm at most
+  \(|x|_2L_{p,q}(W_{p/q}^{(q)}(f))\); hence the symmetric quotient is
+  bounded by the finite Lip-norm.  Take the supremum over \(v\) and use
   Lemma~\ref{lem:LipNormDirectionalDerivatives} to obtain
   \eqref{eq:ContinuousLipUpperComparison}.  On \(S_R\),
-  \(m_{12}(f),m_{22}(f)\leq R^2\|f\|_1\) and
+  \(m_{12}(f)\leq R^2\|f\|_1\),
+  \(m_3(f)\leq R^3\|f\|_1\), and
   \(m_2(f)\leq R\|f\|_1\), proving
   \eqref{eq:AbsoluteLipWindowComparison}.
 \end{proof}
@@ -19381,7 +19385,8 @@ Let \(p_n/q_n\) be a convergent of \(\theta\).  Then
     \leq\frac{28\sqrt{2\pi}}{\sqrt{q_nq_{n+1}}}
        +\frac\pi{q_n}.
 \end{equation}
-Choosing an integer \(K\) of order \(\sqrt{q_n/R}\) in
+Choosing an integer \(K\) of order
+\(\bigl(q_n^2/R^2\bigr)^{1/3}\) in
 \eqref{eq:AbsoluteLipWindowComparison} balances the directional sampling
 and finite-difference errors.  For fixed \(R\), this yields
 \begin{equation}\label{eq:ConvergentLipWindowRate}
@@ -19390,7 +19395,7 @@ and finite-difference errors.  For fixed \(R\), this yields
   \leq
   O\!\left(
     \frac{R^2}{\sqrt{q_nq_{n+1}}}
-    +\frac{R^{3/2}}{\sqrt{q_n}}
+    +\frac{R^{5/3}}{q_n^{2/3}}
     +\frac{R^2}{q_n}
   \right)\|f\|_1,
 \end{equation}
@@ -19628,18 +19633,42 @@ finite-dimensional geometry enter separately.
 For \(R\geq1\), put
 \begin{align}
   C_R&=2\pi\sqrt{H_R},\label{eq:MasterCoefficientConstant}\\
-  P_R&=\sqrt2\pi\sqrt{R(R+1)}.\label{eq:MasterPivotConstant}
+  P_R&=\sqrt2\pi\sqrt{R(R+1)},\label{eq:MasterPivotConstant}\\
+  D_0&=\pi\sqrt2.\label{eq:UniformCenteredRadius}
 \end{align}
 For \(\delta=|\theta-p/q|\), define
 \begin{align}
   \eta_{p,q}
     &=28\sqrt{2\pi\delta}+\frac\pi q,
        \label{eq:MasterEta}\\
-  E(R,K;p,q)
-    &=R^2\eta_{p,q}+\frac{\sqrt2R}{K}
-       +\frac{\pi(K+2^{-1/2})R^2}{q}.
+  \mathcal E(R,K;p,q)
+    &=\pi R\sqrt{R(R+1)}\,\eta_{p,q}
+       +\frac{\sqrt2\pi\sqrt{R(R+1)}}{K}\notag\\
+    &\quad
+       +\frac{2\pi^3(K+2^{-1/2})^2
+                    R^2\sqrt{R(R+1)}}{3q^2}.
        \label{eq:MasterLipError}
 \end{align}
+
+\begin{lemma}[uniform radius of the centered Lip-ball]
+  \label{lem:UniformCenteredLipRadius}
+  On either the continuous or a fuzzy torus, every element \(a\) whose
+  scalar Fourier coefficient is zero satisfies
+  \[
+    \|a\|\leq D_0L(a).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let \(E\) denote averaging over the continuous or finite dual action.
+  Since \(E(a)=0\),
+  \[
+    a=\int(a-\alpha_g(a))\,dg.
+  \]
+  The geodesic length of every group element is at most
+  \(\pi\sqrt2=D_0\).  The defining inequality for the action Lip-norm
+  and the triangle inequality for the integral give the result.
+\end{proof}
 
 \begin{theorem}[a completely effective bridge bound]
   \label{thm:MasterEffectiveBridgeBound}
@@ -19660,7 +19689,7 @@ For \(\delta=|\theta-p/q|\), define
       \max\left\{
         2s(m,q)+\frac{P_R}{L},
         s(m,q)+2\pi\delta R(N+M)C_R
-          +\frac{P_R}{M}+E(R,K;p,q)C_R^2
+          +\frac{P_R}{M}+D_0\mathcal E(R,K;p,q)
       \right\}.
   \end{split}
   \end{equation}
@@ -19681,6 +19710,23 @@ For \(\delta=|\theta-p/q|\), define
   the continuous and finite constants was used in the definition of
   \(C_R\).
 
+  We do not use this \(\ell^1\)-budget for the Lip-norm comparison.  The
+  energy estimates \eqref{eq:ContinuousFourierEnergy} and
+  \eqref{eq:FiniteFourierEnergy} give, uniformly on either Lip-unit ball,
+  \[
+    \left(\sum_h|h|_2^2|f_h|^2\right)^{1/2}
+       \leq\frac\pi{\sqrt2}.
+  \]
+  Since \(|S_R\setminus\{0\}|=2R(R+1)\), Cauchy--Schwarz yields
+  \begin{align*}
+    m_2(f)&\leq\pi\sqrt{R(R+1)},\\
+    m_{12}(f)&\leq\pi R\sqrt{R(R+1)},\\
+    m_3(f)&\leq\pi R^2\sqrt{R(R+1)}.
+  \end{align*}
+  Theorem~\ref{thm:QuantitativeFourierWindowLip} therefore bounds the
+  difference of the two Lip-norms by
+  \(\mathcal E(R,K;p,q)\).
+
   Proposition~\ref{prop:CompressedRegularComparison} and
   \eqref{eq:MasterCoefficientBudgetUse} bound the represented-window
   difference by
@@ -19688,15 +19734,13 @@ For \(\delta=|\theta-p/q|\), define
     2\pi\delta R(N+M)C_R.
   \]
   Proposition~\ref{prop:QuantitativePivotCost} bounds the commutator with
-  the pivot by \(P_R/M\).  Finally,
-  Theorem~\ref{thm:QuantitativeFourierWindowLip} shows that the two
-  Lip-norms differ by at most
-  \(E(R,K;p,q)\|f\|_1\).  Rescale the target polynomial by the larger of
-  one and its Lip-norm.  The rescaling changes its norm by at most
-  \[
-    E(R,K;p,q)\|f\|_1^2
-      \leq E(R,K;p,q)C_R^2.
-  \]
+  the pivot by \(P_R/M\).  Rescale the target polynomial by the larger of
+  one and its Lip-norm.  Lemma~\ref{lem:UniformCenteredLipRadius} shows
+  that the rescaling changes its norm by at most
+  \(D_0\mathcal E(R,K;p,q)\): indeed, if its Lip-norm is \(B>1\), then
+  \(B-1\leq\mathcal E(R,K;p,q)\), while multiplication by \(B^{-1}\)
+  changes its norm by at most
+  \((1-B^{-1})D_0B=D_0(B-1)\).
   Scalars agree exactly across the bridge.  Adding the four displayed
   losses gives the second entry of
   \eqref{eq:MasterPropinquityBound}.  The same argument with the two
@@ -19719,7 +19763,7 @@ optimization.
     \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
                        (A_\theta,L_\theta)\bigr)
       \leq
-      C\frac{(1+\log q_n)^{2/5}}{q_n^{1/5}}.
+      \frac{C}{q_n^{1/4}}.
   \end{equation}
   In particular, the convergence has a uniform quantitative rate along
   the continued-fraction approximants.
@@ -19728,7 +19772,7 @@ optimization.
 \begin{proof}
   Write
   \[
-    X_q=\left(\frac{q}{(1+\log q)^2}\right)^{1/5}.
+    X_q=q^{1/4}.
   \]
   For \(X_q\geq8\), make the concrete choices
   \[
@@ -19736,11 +19780,12 @@ optimization.
     \qquad R=4m,
     \qquad L=R^2+1,
     \qquad M=R^2,
-    \qquad K=\left\lceil\sqrt{\frac qR}\right\rceil.
+    \qquad
+    K=\left\lceil\left(\frac{q^2}{R^2}\right)^{1/3}\right\rceil.
   \]
   Here \(L\) is odd because \(R\) is a multiple of four.  Moreover
   \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
-  \(R=O(q^{1/5})\), the three inequalities
+  \(R=O(q^{1/4})\) and \(K=O(q^{1/2})\), the three inequalities
   \[
     4R<q,
     \qquad 2K+1<q,
@@ -19758,19 +19803,21 @@ optimization.
   \begin{align*}
     s(m,q_n)&=O(R^{-1}),&
     \frac{P_R}{L}+\frac{P_R}{M}&=O(R^{-1}),\\
-    E(R,K;p_n,q_n)C_R^2
+    \mathcal E(R,K;p_n,q_n)
       &=O\!\left(
-          (1+\log R)\frac{R^{3/2}}{\sqrt{q_n}}
+          \frac{R^2}{q_n}
+          +\frac{R^{5/3}}{q_n^{2/3}}
         \right),&
     \delta R(N+M)C_R
       &=O\!\left(\frac{R^3\sqrt{1+\log R}}{q_n^2}\right).
   \end{align*}
-  The last term is of smaller order.  The definition of \(X_q\) balances
-  the first term with the finite-difference term:
+  The represented-window term is of smaller order.  The definition of
+  \(X_q\) balances the smoothing error with the symmetric-difference
+  term:
   \[
     R^{-1}\asymp
-      (1+\log R)\frac{R^{3/2}}{\sqrt q}
-      =O\!\left(\frac{(1+\log q)^{2/5}}{q^{1/5}}\right).
+      \frac{R^{5/3}}{q^{2/3}}
+      =O(q^{-1/4}).
   \]
   Substitution in the completely explicit formula
   \eqref{eq:MasterPropinquityBound} proves
@@ -19782,11 +19829,14 @@ optimization.
 
 \section{What the rate records}
 
-The exponent \(1/5\) is the result of this bridge construction, not a
+The exponent \(1/4\) is the result of this bridge construction, not a
 claim of optimality.  It balances three mechanisms: the \(R^{-1}\)
 Jackson smoothing error, the supporting radius \(N=O(R^2)\) required to
 make the height of the same order, and the
-\(R^{3/2}q^{-1/2}\) directional finite-difference loss in the reach.
+\(R^{5/3}q^{-2/3}\) symmetric directional finite-difference loss in the
+reach.  The cancellation in the symmetric difference and the direct use
+of Fourier energy are what remove, respectively, the former exponent
+\(1/5\) and its logarithmic loss.
 The arithmetic estimate
 \(|\theta-p_n/q_n|\leq(q_nq_{n+1})^{-1}\) enters explicitly in
 \eqref{eq:MasterEta} and in the compressed-representation term.  The
