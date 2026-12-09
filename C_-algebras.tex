@@ -19224,7 +19224,7 @@ Put
   Proposition~\ref{prop:RationalFibreNormCost}.
 \end{proof}
 
-\section{Quantitative comparison of the Lip-norms}
+\section{Operator-valued sampling and the rational fibre}
 
 For a Fourier polynomial in \(A_t\), let
 \[
@@ -19251,172 +19251,273 @@ For a Fourier polynomial in \(A_t\), let
   supremum over \(x\) give the reverse inequality.
 \end{proof}
 
-\begin{theorem}[quantitative Fourier-window Lip-norm]
-  \label{thm:QuantitativeFourierWindowLip}
-  Let \(f\) be supported on \(S_R\), let \(K\geq2\) be an integer, and
-  suppose \(q>2K+1\).  Then
-  \begin{equation}\label{eq:FiniteLipUpperComparison}
-    L_{p,q}(W_{p/q}^{(q)}(f))
-      \leq L_t(W_t(f))+\eta(t,p/q)m_{12}(f),
-  \end{equation}
-  and
-  \begin{equation}\label{eq:ContinuousLipUpperComparison}
-    L_t(W_t(f))
+\begin{lemma}[operator-valued sampling]
+  \label{lem:OperatorValuedSampling}
+  Let \(E\) be a complex Banach space and let \(F\colon\mathbb R\to E\)
+  be a trigonometric polynomial of degree at most \(n\).  If
+  \(\pi n<q\), then
+  \begin{equation}\label{eq:OperatorValuedSampling}
+    \|F\|_\infty
       \leq
-      \frac{
-        L_{p,q}(W_{p/q}^{(q)}(f))
-        +\eta(t,p/q)m_{12}(f)
-        +\dfrac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f)
-      }{1-\sqrt2/K},
+      \frac{\max_{0\leq j<q}\|F(2\pi j/q)\|}
+           {1-\pi^2n^2/(2q^2)}.
   \end{equation}
-  where \(m_3(f)=\sum_h|f_h||h|_2^3\).  In particular,
-  \begin{equation}\label{eq:AbsoluteLipWindowComparison}
-  \begin{split}
-    &\left|L_t(W_t(f))-L_{p,q}(W_{p/q}^{(q)}(f))\right|\\
-    &\quad\leq\max\left\{
-      \eta(t,p/q)m_{12}(f),
-      \frac{
-        \dfrac{\sqrt2}{K}L_{p,q}(W_{p/q}^{(q)}(f))
-        +\eta(t,p/q)m_{12}(f)
-        +\dfrac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f)
-      }{1-\sqrt2/K}
-      \right\}.
-  \end{split}
+\end{lemma}
+
+\begin{proof}
+  Choose \(t_0\) at which \(\|F(t_0)\|=\|F\|_\infty\), and choose a
+  norm-one functional \(\varphi\in E^*\), multiplied by a scalar of
+  modulus one, such that \(\varphi(F(t_0))=\|F\|_\infty\).  The real part
+  of \(\varphi\circ F\) has a maximum at \(t_0\), so its first derivative
+  vanishes there.  Let \(2\pi j/q\) be a nearest grid point.  The scalar
+  Bernstein inequality for trigonometric polynomials
+  \cite[Vol.~II, Chapter~X]{Zygmund2002} and Taylor's formula give
+  \[
+    \|F(2\pi j/q)\|
+      \geq \operatorname{Re}\varphi(F(2\pi j/q))
+      \geq\left(1-\frac{\pi^2n^2}{2q^2}\right)\|F\|_\infty.
+  \]
+  This proves the assertion.  Applying the scalar Bernstein inequality
+  after a norming functional also shows, and will be used below, that
+  \(\|F^{(r)}\|_\infty\leq n^r\|F\|_\infty\).
+\end{proof}
+
+For integers \(R,K,q\) with \(K>\sqrt2\), put
+\begin{align}
+  \zeta(R,K,q)
+    &=\frac{7\pi^2R^2(K+\sqrt2)^2}{6q^2},
+      \label{eq:SamplingZeta}\\
+  \Gamma(R,K,q)
+    &=\frac{1+[K(K-\sqrt2)]^{-1}}
+      {(1-\zeta(R,K,q))(1-\pi\sqrt2R/q)}.
+      \label{eq:RationalLiftGamma}
+\end{align}
+
+\begin{theorem}[quantitative lift from one rational fibre]
+  \label{thm:QuantitativeRationalFibreLift}
+  Suppose \(q>2(K+\sqrt2)\), \(\zeta(R,K,q)<1\), and
+  \(\pi\sqrt2R<q\).  If
+  \[
+    b=\sum_{h\in S_R}b_hD_{p,q}^{h_1}C_q^{h_2}
+       \in M_q(\mathbb C)
+  \]
+  and
+  \[
+    \widetilde b=\sum_{h\in S_R}b_hW_{p/q}^h\in A_{p/q},
+  \]
+  then
+  \begin{equation}\label{eq:QuantitativeRationalFibreLift}
+    L_{p/q}(\widetilde b)
+       \leq\Gamma(R,K,q)L_{p,q}(b).
+  \end{equation}
+  If \(b\) is self-adjoint and \(q>2R\), then \(\widetilde b\) is
+  self-adjoint as well.
+\end{theorem}
+
+\begin{proof}
+  Fix \(k\in\mathbb Z^2\setminus\{0\}\) with
+  \(|k|_2\leq K+\sqrt2\), put \(w=k/|k|_2\), and define the
+  \(M_q(\mathbb C)\)-valued polynomial
+  \[
+    F_k(t)=\sum_{h\in S_R}b_h
+      e^{it\langle h,k\rangle}D_{p,q}^{h_1}C_q^{h_2}.
+  \]
+  Its degree is at most \(n=R|k|_2\).  Notice that
+  \(\zeta(R,K,q)<1\) implies \(\pi n<q\), so
+  Lemma~\ref{lem:OperatorValuedSampling} applies.  Set \(a=2\pi/q\),
+  \(G_k=F_k'\), and
+  \[
+    H_k(t)=\frac{F_k(t+a)-F_k(t-a)}{2a}.
+  \]
+  At every grid point \(t_j=2\pi j/q\), the finite gauge action is
+  isometric and the two increments in the last quotient have length
+  \(a|k|_2\).  Thus
+  \[
+    \|H_k(t_j)\|\leq |k|_2L_{p,q}(b).
+  \]
+  Symmetry of the quotient and the vector-valued Bernstein inequality from
+  Lemma~\ref{lem:OperatorValuedSampling} give
+  \[
+    \|G_k-H_k\|_\infty
+       \leq\frac{a^2}{6}\|G_k''\|_\infty
+       \leq\frac{2\pi^2n^2}{3q^2}\|G_k\|_\infty.
+  \]
+  Apply \eqref{eq:OperatorValuedSampling} to \(G_k\) and combine the last
+  two estimates.  Since
+  \(\pi^2n^2/(2q^2)+2\pi^2n^2/(3q^2)
+     =7\pi^2n^2/(6q^2)\), one obtains
+  \begin{equation}\label{eq:LatticeDirectionalDerivative}
+    \|\delta_w b\|
+      =\frac{\|G_k(0)\|}{|k|_2}
+      \leq\frac{L_{p,q}(b)}{1-\zeta(R,K,q)}.
+  \end{equation}
+
+  Now let \(v\in\mathbb R^2\) be a unit vector.  The point \(Kv\) is a
+  convex combination \(\sum_j\lambda_jk_j\) of the four integer vertices
+  of the unit square containing it.  Thus
+  \[
+    v=\sum_j\mu_j\frac{k_j}{|k_j|_2},
+    \qquad
+    \mu_j=\frac{\lambda_j|k_j|_2}{K}\geq0.
+  \]
+  Write \(k_j=Kv+e_j\).  Then \(|e_j|_2\leq\sqrt2\) and
+  \(\sum_j\lambda_je_j=0\).  Taylor's formula for the Euclidean norm,
+  whose Hessian has norm at most \((K-\sqrt2)^{-1}\) on these segments,
+  yields
+  \[
+    \sum_j\mu_j
+      =\frac1K\sum_j\lambda_j|Kv+e_j|_2
+      \leq1+\frac1{K(K-\sqrt2)}.
+  \]
+  Combining this with \eqref{eq:LatticeDirectionalDerivative} bounds
+  \(\|\delta_vb\|\) by the numerator and first denominator in
+  \eqref{eq:RationalLiftGamma} times \(L_{p,q}(b)\).
+
+  It remains to take the supremum over the fibres of \(A_{p/q}\).
+  Proposition~\ref{prop:RationalFibreNormCost} shows that every fibre is
+  unitarily equivalent to the standard fibre followed by a gauge shift
+  \(y\) with \(|y|_2\leq\pi\sqrt2/q\).  For fixed \(v\), the fibre values
+  of \(\delta_v\widetilde b\) form a matrix-valued trigonometric polynomial
+  of bandwidth at most \(R\).  Grid shifts are inner in the standard
+  fibre, so its global supremum is already attained over a grid fundamental
+  square.  The Bernstein inequality therefore gives, with \(M_v\) denoting
+  this supremum,
+  \[
+    M_v\leq\|\delta_vb\|+\frac{\pi\sqrt2R}{q}M_v.
+  \]
+  Solve for \(M_v\), take the supremum over \(v\), and use
+  Lemma~\ref{lem:LipNormDirectionalDerivatives}.  This proves
+  \eqref{eq:QuantitativeRationalFibreLift}.  The last assertion follows
+  from injectivity of reduction modulo \(q\) on \(S_R\).
+\end{proof}
+
+The quotient map \(A_{p/q}\to M_q(\mathbb C)\) intertwines the finite
+gauge action with the restriction of the continuous gauge action.  Hence
+\begin{equation}\label{eq:RationalQuotientLipContraction}
+  L_{p,q}(\rho_{p,q}(a))\leq L_{p/q}(a).
+\end{equation}
+
+\section{Gaussian transport between rotation parameters}
+
+For \(h=(h_1,h_2)\in\mathbb Z^2\), introduce the symmetric Weyl mode
+\begin{equation}\label{eq:SymmetricWeylMode}
+  \mathcal W_t^h=e^{\pi ith_1h_2}W_t^h.
+\end{equation}
+
+\begin{theorem}[gauge-equivariant Gaussian transport]
+  \label{thm:GaussianParameterTransport}
+  For every \(s,t\in\mathbb R\), there is a unital completely positive map
+  \(\Phi_{s,t}\colon A_s\to A_t\) such that
+  \begin{equation}\label{eq:GaussianTransportModes}
+    \Phi_{s,t}(\mathcal W_s^h)
+      =e^{-\frac\pi2|s-t||h|_2^2}\mathcal W_t^h
+      \qquad(h\in\mathbb Z^2).
+  \end{equation}
+  It intertwines the gauge actions and consequently
+  \begin{equation}\label{eq:GaussianTransportLipContraction}
+    L_t(\Phi_{s,t}(a))\leq L_s(a).
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Represent a grid point by
-  \(x\in(2\pi/q)\mathbb Z^2\cap[-\pi,\pi]^2\), and set
+  Apply Lemma~\ref{lem:SimultaneousWeylVectors} with \(\Theta_t\) as the
+  parameter of the compressed vectors and \(\Theta_s\) as the parameter
+  of the dilating vectors.  With its notation, compression from
+  \(\Gamma(K)\) to \(\Gamma(H)\) defines a ucp map from \(A_s\) to
+  \(A_t\).  For
+  \(z_h=\sum_jh_jz_j=x_h+y_h\), the Weyl formula gives
   \[
-    g_x(h)=(e^{i\langle h,x\rangle}-1)f_h.
+    P_{\Gamma(H)}W(z_h)|_{\Gamma(H)}
+       =e^{-\|y_h\|^2/2}W(x_h).
   \]
-  Theorem~\ref{thm:QuantitativeFourierWindowNorm} gives
+  The Gram matrix chosen in the proof of
+  Lemma~\ref{lem:SimultaneousWeylVectors} is
   \[
-    \|\beta_x(W_{p/q}^{(q)}(f))-W_{p/q}^{(q)}(f)\|
-    \leq
-    \|\gamma_x(W_t(f))-W_t(f)\|+\eta(t,p/q)m_1(g_x).
+    \frac12\|\Theta_t-\Theta_s\|1_2
+       +\frac i2(\Theta_t-\Theta_s).
   \]
-  Since
-  \(|e^{i\langle h,x\rangle}-1|\leq|h|_2|x|_2\), one has
-  \(m_1(g_x)\leq|x|_2m_{12}(f)\).  Divide by the geodesic length and take
-  the maximum over the grid to prove
-  \eqref{eq:FiniteLipUpperComparison}.
-
-  For the reverse estimate, fix \(v\in\mathbb R^2\) with \(|v|_2=1\), and
-  round the two coordinates of \(Kv\) to obtain \(k\in\mathbb Z^2\).  Put
-  \(w=k/|k|_2\).  Then
+  Since \(h\) is real and the second summand is imaginary antisymmetric,
   \[
-    |v-w|_2\leq\frac{\sqrt2}{K},
-    \qquad |k|_2\leq K+2^{-1/2}.
+    \|y_h\|^2
+       =\frac12\|\Theta_t-\Theta_s\||h|_2^2
+       =\pi|t-s||h|_2^2.
   \]
-  The assumption on \(q\) makes \(x=2\pi k/q\) the shortest representative
-  of a grid element.  By
-  Lemma~\ref{lem:LipNormDirectionalDerivatives} and linearity in the
-  direction,
-  \[
-    \|\delta_v(W_t(f))-\delta_w(W_t(f))\|
-       \leq |v-w|_2L_t(W_t(f))
-       \leq\frac{\sqrt2}{K}L_t(W_t(f)).
-  \]
-  Apply Theorem~\ref{thm:QuantitativeFourierWindowNorm} to the coefficient
-  vector \(i\langle h,w\rangle f_h\) to get a further loss at most
-  \(\eta(t,p/q)m_{12}(f)\).  Finally, use the symmetric difference.
-  Since \(|\sin u-u|\leq|u|^3/6\),
-  \[
-  \left\|
-    \delta_w(W_{p/q}^{(q)}(f))
-      -\frac{\beta_x(W_{p/q}^{(q)}(f))
-              -\beta_{-x}(W_{p/q}^{(q)}(f))}{2|x|_2}
-  \right\|
-   \leq
-     \frac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f).
-  \]
-  Both increments in the symmetric difference have norm at most
-  \(|x|_2L_{p,q}(W_{p/q}^{(q)}(f))\); hence the symmetric quotient is
-  bounded by the finite Lip-norm.  Take the supremum over \(v\), move the
-  term \((\sqrt2/K)L_t(W_t(f))\) to the left, and use \(K\geq2\).
-  This proves \eqref{eq:ContinuousLipUpperComparison}.  Subtracting the
-  finite Lip-norm from this inequality, and combining the result with
-  \eqref{eq:FiniteLipUpperComparison}, proves
-  \eqref{eq:AbsoluteLipWindowComparison}.
+  The identity
+  \(W(h_1x_1+h_2x_2)=e^{\pi ith_1h_2}W_t^h\) proves
+  \eqref{eq:GaussianTransportModes}.  This is the mode-by-mode content of
+  the Weyl compression in
+  \cite[Theorem~5.4]{GerholdPandeyShalitSolel2021}.
+  Compression is contractive and commutes with the gauge action, which
+  proves \eqref{eq:GaussianTransportLipContraction}.
 \end{proof}
 
-\section{The represented finite-window estimate}
-
-The second qualitative term in Proposition~\ref{prop:FuzzyBridgeReach} can
-be controlled without dilation theory.  It is local on the support of the
-pivot, where the regular projective representations have the same shift and
-only their phases differ.
-
-\begin{proposition}[compressed regular representations]
-  \label{prop:CompressedRegularComparison}
-  Let \(f\) be supported on \(S_R\).  If
-  \(q>2(N+M+R)\), then
-  \begin{equation}\label{eq:CompressedRegularComparison}
-  \left\|
-    \bigl(\pi_t(W_t(f))
-       -\pi_{p,q}(W_{p/q}^{(q)}(f))\bigr)\omega_{N,M}
-  \right\|
-  \leq
-    2\pi|t-p/q|R(N+M)\|f\|_1.
+\begin{proposition}[transport inside the regular bridge]
+  \label{prop:GaussianRegularTransport}
+  Let \(a\in A_s\) be a Fourier polynomial supported on \(S_R\).  Then
+  \begin{equation}\label{eq:GaussianRegularTransport}
+    \|\bigl(\pi_s(a)-\pi_t(\Phi_{s,t}(a))\bigr)
+          \omega_{N,M}\|
+      \leq2\pi|s-t|(N+M+R)L_s(a).
   \end{equation}
+  If one endpoint is the fuzzy quotient with denominator \(q\), the same
+  estimate holds provided \(q>2(N+M+R)\).
 \end{proposition}
 
 \begin{proof}
-  With the multiplier convention of Chapter~26, the regular representation
-  satisfies
+  Assume first that \(s<t\), and for \(r\in[s,t]\) put
+  \(a_r=\Phi_{s,r}(a)\).  In the ordered Fourier basis, its coefficient at
+  \(h\) is multiplied by
   \[
-    \pi_t(W_t^h)e_x=e^{2\pi itx_2h_1}e_{x-h}.
+    e^{-\frac\pi2(r-s)|h|_2^2}e^{\pi i(r-s)h_1h_2}.
   \]
-  On the support of \(\omega_{N,M}\), one has \(|x|_1<N+M\).  The condition
-  on \(q\) ensures that neither \(x\) nor \(x-h\) crosses the boundary of
-  the centered fundamental domain, so the finite regular representation has
-  the same shift.  Moreover,
+  Moreover
   \[
-    |e^{2\pi itx_2h_1}-e^{2\pi i(p/q)x_2h_1}|
-      \leq2\pi|t-p/q|\,|x_2|\,|h_1|
-      \leq2\pi|t-p/q|R(N+M).
+    \pi_r(W_r^h)e_x=e^{2\pi irx_2h_1}e_{x-h}.
   \]
-  The difference for one mode is a weighted shift and its norm after right
-  multiplication by the diagonal pivot is bounded by this number.  Sum
-  against \(|f_h|\).
+  Differentiation therefore produces three terms: the heat generator
+  \(\frac\pi2(\delta_1^2+\delta_2^2)\), the phase term
+  \(-i\pi\delta_1\delta_2\), and
+  \(2\pi\pi_r(\delta_1a_r)X_2\), where \(X_2e_x=x_2e_x\).
+  The one-variable Bernstein inequality for the gauge orbits gives
+  \[
+    \|\delta_j^2a_r\|\leq R L_r(a_r),
+    \qquad
+    \|\delta_1\delta_2a_r\|\leq R L_r(a_r).
+  \]
+  By \eqref{eq:GaussianTransportLipContraction},
+  \(L_r(a_r)\leq L_s(a)\), while
+  \(\|X_2\omega_{N,M}\|\leq N+M\).  Consequently
+  \[
+    \left\|\frac d{dr}\bigl(\pi_r(a_r)\omega_{N,M}\bigr)\right\|
+       \leq2\pi(N+M+R)L_s(a).
+  \]
+  Integration proves \eqref{eq:GaussianRegularTransport}; the case
+  \(t<s\) is identical.  At a fuzzy endpoint, the size assumption prevents
+  wrap-around on the support of the pivot, so the finite and infinite
+  regular formulas agree there.
 \end{proof}
 
 \section{Consequences along convergents}
 
-Let \(p_n/q_n\) be a convergent of \(\theta\).  Then
-\begin{equation}\label{eq:ConvergentFiniteWindowEta}
-  \eta(\theta,p_n/q_n)
-    \leq\frac{28\sqrt{2\pi}}{\sqrt{q_nq_{n+1}}}
-       +\frac\pi{q_n}.
+Let \(p_n/q_n\) be a convergent of \(\theta\).  Choose
+\(K_n\asymp(q_n/R)^{1/2}\).  Whenever \(R=o(q_n)\), the explicit formula
+\eqref{eq:RationalLiftGamma} gives
+\begin{equation}\label{eq:ConvergentRationalLiftRate}
+  \Gamma(R,K_n,q_n)-1=O(R/q_n).
 \end{equation}
-On the finite Lip-unit ball, the energy estimate
-\eqref{eq:FiniteFourierEnergy} bounds \(m_{12}(f)\) by \(O(R^2)\) and
-\(m_3(f)\) by \(O(R^3)\).  Hence choosing an integer \(K\) of order
-\(q_n^{2/3}/R\) in \eqref{eq:AbsoluteLipWindowComparison} balances the
-absorbed directional error and the symmetric finite-difference error.
-Together with the one-sided estimate
-\eqref{eq:FiniteLipUpperComparison}, this gives, uniformly on the two
-Lip-unit portions of the window,
-\begin{equation}\label{eq:ConvergentLipWindowRate}
+The Gaussian transport is Lip-contractive in the other direction, and
+Proposition~\ref{prop:GaussianRegularTransport} costs only
+\begin{equation}\label{eq:ConvergentGaussianRegularRate}
   O\!\left(
-    \frac{R^2}{\sqrt{q_nq_{n+1}}}
-    +\frac{R^2}{q_n}
-    +\frac{R}{q_n^{2/3}}
-  \right),
+    \frac{N+M+R}{q_nq_{n+1}}
+  \right)
 \end{equation}
-with an absolute and explicitly recoverable constant.
-
-Together with Proposition~\ref{prop:LipFourierCoefficientBounds}, the last
-two theorems are uniform on the scalar-free Lip-unit portions of a fixed
-window: use \(4\sqrt{H_R}\) on the continuous side and
-\(2\pi\sqrt{H_R}\) on the finite side.  Thus the two quantities displayed
-in the final section of Chapter~30 now have explicit moduli.  The reach no
-longer contains a qualitative compactness step.  The remaining obstruction
-at this point is the height: one must still bound the supporting rank
-required to approximate the relevant state spaces.  This is the purpose of
-the next chapter.
+inside the regular bridge.  Thus the former coefficientwise
+\(O(R^2/q_n)\) Lip-norm loss and the
+\(O(R(N+M)\sqrt{\log R}/(q_nq_{n+1}))\) represented-window loss are both
+removed.  The remaining obstruction is the height: one must still bound
+the supporting rank required to approximate the relevant state spaces.
+This is the purpose of the next chapter.
 
 \chapter{Effective Control of the Height}
 \label{chap:EffectiveHeight}
@@ -19639,24 +19740,13 @@ finite-dimensional geometry enter separately.
 
 For \(R\geq1\), put
 \begin{align}
-  C_R&=2\pi\sqrt{H_R},\label{eq:MasterCoefficientConstant}\\
   P_R&=\sqrt2\pi\sqrt{R(R+1)},\label{eq:MasterPivotConstant}\\
   D_0&=\pi\sqrt2.\label{eq:UniformCenteredRadius}
 \end{align}
-For \(\delta=|\theta-p/q|\), define
-\begin{align}
-  \eta_{p,q}
-    &=28\sqrt{2\pi\delta}+\frac\pi q,
-       \label{eq:MasterEta}\\
-  \mathcal E(R,K;p,q)
-    &=\frac{1}{1-\sqrt2/K}\left(
-       \pi R\sqrt{R(R+1)}\,\eta_{p,q}
-       +\frac{\sqrt2}{K}\right.\notag\\
-    &\hspace{42mm}\left.
-       +\frac{2\pi^3(K+2^{-1/2})^2
-                    R^2\sqrt{R(R+1)}}{3q^2}\right).
-       \label{eq:MasterLipError}
-\end{align}
+For the rest of the chapter, write
+\begin{equation}\label{eq:MasterParameterDifference}
+  \delta=\left|\theta-\frac pq\right|.
+\end{equation}
 
 \begin{lemma}[uniform radius of the centered Lip-ball]
   \label{lem:UniformCenteredLipRadius}
@@ -19680,14 +19770,14 @@ For \(\delta=|\theta-p/q|\), define
 
 \begin{theorem}[a completely effective bridge bound]
   \label{thm:MasterEffectiveBridgeBound}
-  Choose integers \(m,M\geq1\), \(K\geq2\), and an odd integer
+  Choose integers \(m,M\geq1\), \(K>\sqrt2\), and an odd integer
   \(L>4m\).  Put
   \[
     R=4m,\qquad N=L-1.
   \]
-  Suppose
+  Suppose \(\zeta(R,K,q)<1\), \(\pi\sqrt2R<q\), and
   \begin{equation}\label{eq:MasterSizeConditions}
-    q>\max\{4R,\,2K+1,\,2(N+M+R)\}.
+    q>\max\{4R,\,2(K+\sqrt2),\,2(N+M+R)\}.
   \end{equation}
   Then
   \begin{equation}\label{eq:MasterPropinquityBound}
@@ -19697,8 +19787,9 @@ For \(\delta=|\theta-p/q|\), define
     &\quad\leq
       \max\left\{
         2s(m,q)+\frac{P_R}{L},
-        s(m,q)+2\pi\delta R(N+M)C_R
-          +\frac{P_R}{M}+D_0\mathcal E(R,K;p,q)
+        s(m,q)+2\pi\delta(N+M+R)
+          +\frac{P_R}{M}
+          +D_0\bigl(\Gamma(R,K,q)-1\bigr)
       \right\}.
   \end{split}
   \end{equation}
@@ -19710,56 +19801,45 @@ For \(\delta=|\theta-p/q|\), define
   reach.
 
   Start with a self-adjoint Lip-unit element and apply the Jackson map.
-  This costs at most \(s(m,q)\) and produces a polynomial supported in
-  \(S_R\).  Its nonconstant coefficient vector \(f\) satisfies
-  \begin{equation}\label{eq:MasterCoefficientBudgetUse}
-    \|f\|_1\leq C_R
-  \end{equation}
-  by Proposition~\ref{prop:LipFourierCoefficientBounds}; the larger of
-  the continuous and finite constants was used in the definition of
-  \(C_R\).
+  This costs at most \(s(m,q)\), produces a polynomial supported in
+  \(S_R\), preserves self-adjointness, and does not increase the Lip-norm.
+  Scalars will be matched exactly, so we suppress the common scalar
+  coefficient below.
 
-  We do not use this \(\ell^1\)-budget for the Lip-norm comparison.  The
-  energy estimates \eqref{eq:ContinuousFourierEnergy} and
-  \eqref{eq:FiniteFourierEnergy} give, uniformly on either Lip-unit ball,
-  \[
-    \left(\sum_h|h|_2^2|f_h|^2\right)^{1/2}
-       \leq\frac\pi{\sqrt2}.
-  \]
-  Since \(|S_R\setminus\{0\}|=2R(R+1)\), Cauchy--Schwarz yields
-  \begin{align*}
-    m_{12}(f)&\leq\pi R\sqrt{R(R+1)},\\
-    m_3(f)&\leq\pi R^2\sqrt{R(R+1)}.
-  \end{align*}
-  For a continuous source, \eqref{eq:FiniteLipUpperComparison} bounds the
-  increase of the finite Lip-norm by the first term in the numerator of
-  \(\mathcal E(R,K;p,q)\).  For a finite source, its Lip-norm is at most
-  one, so \eqref{eq:AbsoluteLipWindowComparison}, together with the last
-  two estimates, bounds the increase of the continuous Lip-norm by
-  \(\mathcal E(R,K;p,q)\).  Thus this single quantity controls the
-  rescaling in both directions.
-
-  Proposition~\ref{prop:CompressedRegularComparison} and
-  \eqref{eq:MasterCoefficientBudgetUse} bound the represented-window
+  Begin on \(A_\theta\).  Apply the Gaussian transport
+  \(\Phi_{\theta,p/q}\), and then the standard fibre quotient.  Equations
+  \eqref{eq:GaussianTransportLipContraction} and
+  \eqref{eq:RationalQuotientLipContraction} show that the resulting matrix
+  polynomial still has Lip-norm at most one.  Proposition
+  \ref{prop:GaussianRegularTransport} bounds the represented-window
   difference by
   \[
-    2\pi\delta R(N+M)C_R.
+    2\pi\delta(N+M+R).
   \]
-  Proposition~\ref{prop:QuantitativePivotCost} bounds the commutator with
-  the pivot by \(P_R/M\).  Rescale the target polynomial by the larger of
-  one and its Lip-norm.  Lemma~\ref{lem:UniformCenteredLipRadius} shows
-  that the rescaling changes its norm by at most
-  \(D_0\mathcal E(R,K;p,q)\): indeed, if its Lip-norm is \(B>1\), then
-  \(B-1\leq\mathcal E(R,K;p,q)\), while multiplication by \(B^{-1}\)
-  changes its norm by at most
-  \((1-B^{-1})D_0B=D_0(B-1)\).
-  Scalars agree exactly across the bridge.  Adding the four displayed
-  losses gives the second entry of
-  \eqref{eq:MasterPropinquityBound}.  The same argument with the two
-  algebras interchanged gives the opposite Hausdorff approximation of the
-  Lip-balls.  Hence it bounds the reach.  The length of a bridge is the
-  maximum of height and reach, and
-  Proposition~\ref{prop:SingleBridgeBound} completes the proof.
+
+  Conversely, begin with a matrix polynomial \(b\) of Lip-norm at most
+  one.  Theorem~\ref{thm:QuantitativeRationalFibreLift} gives a
+  self-adjoint lift \(\widetilde b\in A_{p/q}\) satisfying
+  \[
+    L_{p/q}(\widetilde b)\leq\Gamma(R,K,q).
+  \]
+  Divide its nonconstant part by \(\Gamma(R,K,q)\), and transport the
+  result to \(A_\theta\).  The target again has Lip-norm at most one.
+  Lemma~\ref{lem:UniformCenteredLipRadius} bounds the cost of the rescaling
+  in the represented norm by
+  \[
+    D_0\left(1-\Gamma(R,K,q)^{-1}\right)
+       \leq D_0\bigl(\Gamma(R,K,q)-1\bigr),
+  \]
+  while Proposition~\ref{prop:GaussianRegularTransport} supplies the same
+  parameter-transport bound as in the other direction.
+
+  Finally, Proposition~\ref{prop:QuantitativePivotCost} bounds the
+  commutator with the pivot by \(P_R/M\) in either direction.  Adding the
+  smoothing, transport, commutator, and possible rescaling losses gives
+  the second entry of \eqref{eq:MasterPropinquityBound}.  Hence it bounds
+  the reach.  The length of the bridge is the maximum of height and reach,
+  and Proposition~\ref{prop:SingleBridgeBound} completes the proof.
 \end{proof}
 
 The formula is already an explicit answer for an arbitrary rational
@@ -19775,7 +19855,7 @@ optimization.
     \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
                        (A_\theta,L_\theta)\bigr)
       \leq
-      \frac{C}{q_n^{1/3}}.
+      \frac{C}{q_n^{1/2}}.
   \end{equation}
   In particular, the convergence has a uniform quantitative rate along
   the continued-fraction approximants.
@@ -19784,7 +19864,7 @@ optimization.
 \begin{proof}
   Write
   \[
-    X_q=q^{1/3}.
+    X_q=\frac{q^{1/2}}{16}.
   \]
   For \(X_q\geq8\), make the concrete choices
   \[
@@ -19793,14 +19873,15 @@ optimization.
     \qquad L=R^2+1,
     \qquad M=R^2,
     \qquad
-    K=\left\lceil\frac{q^{2/3}}{R}\right\rceil.
+    K=\left\lceil\sqrt{\frac qR}\right\rceil.
   \]
   Here \(L\) is odd because \(R\) is a multiple of four.  Moreover
   \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
-  \(R=O(q^{1/3})\) and \(K=O(q^{1/3})\), the three inequalities
+  \(R=O(q^{1/2})\), \(K=O(q^{1/4})\), and \(R\leq q^{1/2}/16\), the
+  three inequalities
   \[
     4R<q,
-    \qquad 2K+1<q,
+    \qquad 2(K+\sqrt2)<q,
     \qquad 2(L-1+M+R)=4R^2+2R<q
   \]
   hold for all sufficiently large \(q\).  Thus
@@ -19811,25 +19892,21 @@ optimization.
     \left|\theta-\frac{p_n}{q_n}\right|
       \leq\frac1{q_nq_{n+1}}\leq\frac1{q_n^2},
   \]
-  one has \(\eta_{p_n,q_n}=O(q_n^{-1})\).  Moreover,
+  Moreover, \(\zeta(R,K,q_n)=O(R/q_n)\), and expansion of the two
+  denominators in \eqref{eq:RationalLiftGamma} gives
+  \(\Gamma(R,K,q_n)-1=O(R/q_n)\).  The remaining terms satisfy
   \begin{align*}
     s(m,q_n)&=O(R^{-1}),&
     \frac{P_R}{L}+\frac{P_R}{M}&=O(R^{-1}),\\
-    \mathcal E(R,K;p_n,q_n)
-      &=O\!\left(
-          \frac{R^2}{q_n}
-          +\frac1K+\frac{K^2R^3}{q_n^2}
-        \right),&
-    \delta R(N+M)C_R
-      &=O\!\left(\frac{R^3\sqrt{1+\log R}}{q_n^2}\right).
+    \Gamma(R,K,q_n)-1&=O(R/q_n),&
+    \delta(N+M+R)&=O(R^2/q_n^2).
   \end{align*}
-  The represented-window term is of smaller order.  The definition of
-  \(X_q\) balances the smoothing error with the absorbed directional and
-  symmetric-difference terms:
+  The parameter-transport term is of smaller order.  The definition of
+  \(X_q\) balances the smoothing and rational-fibre losses:
   \[
     R^{-1}\asymp
-      \frac{R}{q^{2/3}}
-      =O(q^{-1/3}).
+      \frac{R}{q}
+      =O(q^{-1/2}).
   \]
   Substitution in the completely explicit formula
   \eqref{eq:MasterPropinquityBound} proves
@@ -19841,21 +19918,19 @@ optimization.
 
 \section{What the rate records}
 
-The exponent \(1/3\) is the result of this bridge construction, not a
-claim of optimality.  It balances three mechanisms: the \(R^{-1}\)
-Jackson smoothing error, the supporting radius \(N=O(R^2)\) required to
-make the height of the same order, and the
-\(Rq^{-2/3}\) optimized directional finite-difference loss in the reach.
-The cancellation in the symmetric difference, the direct use of Fourier
-energy, and absorption of the angular error into the continuous Lip-norm
-are what remove, respectively, the original exponent \(1/5\), its
-logarithmic loss, and the intermediate exponent \(1/4\).
+The exponent \(1/2\) is the result of this bridge construction, not a
+claim of optimality.  It balances the \(R^{-1}\) Jackson and height errors
+with the \(R/q\) cost of lifting one rational matrix fibre.  Two changes
+are decisive.  Operator-valued sampling and the convex interpolation of
+four lattice directions replace the former first-order angular loss by a
+quadratic one.  Gauge-equivariant Gaussian transport replaces the
+coefficientwise perturbation estimate and keeps the Lip-norm contractive.
 The arithmetic estimate
 \(|\theta-p_n/q_n|\leq(q_nq_{n+1})^{-1}\) enters explicitly in
-\eqref{eq:MasterEta} and in the compressed-representation term.  The
-additional \(q_n^{-1}\) cost of passing from the rational rotation algebra
-to one matrix fibre prevents the general bound
-\eqref{eq:FinalDiophantineRate} from improving solely when
+\eqref{eq:GaussianRegularTransport} through the represented-window term.
+The \(R/q_n\) cost of passing from one matrix fibre back to the full
+rational rotation algebra is independent of \(q_{n+1}\); therefore the
+general bound \eqref{eq:FinalDiophantineRate} does not improve solely when
 \(q_{n+1}\) is exceptionally large.
 
 The main new point is independent of the final optimization: the former
@@ -20187,6 +20262,16 @@ parameter in the fuzzy-torus bridge and completes Part~V.
   Memoirs of the American Mathematical Society
   \textbf{252}, no.~1204 (2018),
   \url{https://doi.org/10.1090/memo/1204}.
+
+\bibitem{Zygmund2002}
+  A. Zygmund,
+  \textit{Trigonometric Series},
+  third edition, vols.~I--II,
+  Cambridge Mathematical Library,
+  Cambridge University Press,
+  Cambridge,
+  2002,
+  \url{https://doi.org/10.1017/CBO9781316036587}.
 
 \bibitem{Ostrowski1922}
   A. Ostrowski,
