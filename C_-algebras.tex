@@ -19253,30 +19253,34 @@ For a Fourier polynomial in \(A_t\), let
 
 \begin{theorem}[quantitative Fourier-window Lip-norm]
   \label{thm:QuantitativeFourierWindowLip}
-  Let \(f\) be supported on \(S_R\), let \(K\geq1\) be an integer, and
+  Let \(f\) be supported on \(S_R\), let \(K\geq2\) be an integer, and
   suppose \(q>2K+1\).  Then
   \begin{equation}\label{eq:FiniteLipUpperComparison}
     L_{p,q}(W_{p/q}^{(q)}(f))
       \leq L_t(W_t(f))+\eta(t,p/q)m_{12}(f),
   \end{equation}
   and
-  \begin{align}
+  \begin{equation}\label{eq:ContinuousLipUpperComparison}
     L_t(W_t(f))
-      \leq{}&L_{p,q}(W_{p/q}^{(q)}(f))
-       +\eta(t,p/q)m_{12}(f)\notag\\
-      &+\frac{\sqrt2}{K}m_2(f)
-       +\frac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f),
-       \label{eq:ContinuousLipUpperComparison}
-  \end{align}
+      \leq
+      \frac{
+        L_{p,q}(W_{p/q}^{(q)}(f))
+        +\eta(t,p/q)m_{12}(f)
+        +\dfrac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f)
+      }{1-\sqrt2/K},
+  \end{equation}
   where \(m_3(f)=\sum_h|f_h||h|_2^3\).  In particular,
   \begin{equation}\label{eq:AbsoluteLipWindowComparison}
   \begin{split}
     &\left|L_t(W_t(f))-L_{p,q}(W_{p/q}^{(q)}(f))\right|\\
-    &\quad\leq
-      \left(
-        R^2\eta(t,p/q)+\frac{\sqrt2R}{K}
-        +\frac{2\pi^2(K+2^{-1/2})^2R^3}{3q^2}
-      \right)\|f\|_1.
+    &\quad\leq\max\left\{
+      \eta(t,p/q)m_{12}(f),
+      \frac{
+        \dfrac{\sqrt2}{K}L_{p,q}(W_{p/q}^{(q)}(f))
+        +\eta(t,p/q)m_{12}(f)
+        +\dfrac{2\pi^2(K+2^{-1/2})^2}{3q^2}m_3(f)
+      }{1-\sqrt2/K}
+      \right\}.
   \end{split}
   \end{equation}
 \end{theorem}
@@ -19307,10 +19311,13 @@ For a Fourier polynomial in \(A_t\), let
     \qquad |k|_2\leq K+2^{-1/2}.
   \]
   The assumption on \(q\) makes \(x=2\pi k/q\) the shortest representative
-  of a grid element.  First,
+  of a grid element.  By
+  Lemma~\ref{lem:LipNormDirectionalDerivatives} and linearity in the
+  direction,
   \[
     \|\delta_v(W_t(f))-\delta_w(W_t(f))\|
-       \leq\frac{\sqrt2}{K}m_2(f).
+       \leq |v-w|_2L_t(W_t(f))
+       \leq\frac{\sqrt2}{K}L_t(W_t(f)).
   \]
   Apply Theorem~\ref{thm:QuantitativeFourierWindowNorm} to the coefficient
   vector \(i\langle h,w\rangle f_h\) to get a further loss at most
@@ -19327,12 +19334,11 @@ For a Fourier polynomial in \(A_t\), let
   \]
   Both increments in the symmetric difference have norm at most
   \(|x|_2L_{p,q}(W_{p/q}^{(q)}(f))\); hence the symmetric quotient is
-  bounded by the finite Lip-norm.  Take the supremum over \(v\) and use
-  Lemma~\ref{lem:LipNormDirectionalDerivatives} to obtain
-  \eqref{eq:ContinuousLipUpperComparison}.  On \(S_R\),
-  \(m_{12}(f)\leq R^2\|f\|_1\),
-  \(m_3(f)\leq R^3\|f\|_1\), and
-  \(m_2(f)\leq R\|f\|_1\), proving
+  bounded by the finite Lip-norm.  Take the supremum over \(v\), move the
+  term \((\sqrt2/K)L_t(W_t(f))\) to the left, and use \(K\geq2\).
+  This proves \eqref{eq:ContinuousLipUpperComparison}.  Subtracting the
+  finite Lip-norm from this inequality, and combining the result with
+  \eqref{eq:FiniteLipUpperComparison}, proves
   \eqref{eq:AbsoluteLipWindowComparison}.
 \end{proof}
 
@@ -19385,19 +19391,20 @@ Let \(p_n/q_n\) be a convergent of \(\theta\).  Then
     \leq\frac{28\sqrt{2\pi}}{\sqrt{q_nq_{n+1}}}
        +\frac\pi{q_n}.
 \end{equation}
-Choosing an integer \(K\) of order
-\(\bigl(q_n^2/R^2\bigr)^{1/3}\) in
-\eqref{eq:AbsoluteLipWindowComparison} balances the directional sampling
-and finite-difference errors.  For fixed \(R\), this yields
+On the finite Lip-unit ball, the energy estimate
+\eqref{eq:FiniteFourierEnergy} bounds \(m_{12}(f)\) by \(O(R^2)\) and
+\(m_3(f)\) by \(O(R^3)\).  Hence choosing an integer \(K\) of order
+\(q_n^{2/3}/R\) in \eqref{eq:AbsoluteLipWindowComparison} balances the
+absorbed directional error and the symmetric finite-difference error.
+Together with the one-sided estimate
+\eqref{eq:FiniteLipUpperComparison}, this gives, uniformly on the two
+Lip-unit portions of the window,
 \begin{equation}\label{eq:ConvergentLipWindowRate}
-  \left|L_\theta(W_\theta(f))
-       -L_{p_n,q_n}(W_{p_n/q_n}^{(q_n)}(f))\right|
-  \leq
   O\!\left(
     \frac{R^2}{\sqrt{q_nq_{n+1}}}
-    +\frac{R^{5/3}}{q_n^{2/3}}
     +\frac{R^2}{q_n}
-  \right)\|f\|_1,
+    +\frac{R}{q_n^{2/3}}
+  \right),
 \end{equation}
 with an absolute and explicitly recoverable constant.
 
@@ -19642,11 +19649,12 @@ For \(\delta=|\theta-p/q|\), define
     &=28\sqrt{2\pi\delta}+\frac\pi q,
        \label{eq:MasterEta}\\
   \mathcal E(R,K;p,q)
-    &=\pi R\sqrt{R(R+1)}\,\eta_{p,q}
-       +\frac{\sqrt2\pi\sqrt{R(R+1)}}{K}\notag\\
-    &\quad
+    &=\frac{1}{1-\sqrt2/K}\left(
+       \pi R\sqrt{R(R+1)}\,\eta_{p,q}
+       +\frac{\sqrt2}{K}\right.\notag\\
+    &\hspace{42mm}\left.
        +\frac{2\pi^3(K+2^{-1/2})^2
-                    R^2\sqrt{R(R+1)}}{3q^2}.
+                    R^2\sqrt{R(R+1)}}{3q^2}\right).
        \label{eq:MasterLipError}
 \end{align}
 
@@ -19672,7 +19680,8 @@ For \(\delta=|\theta-p/q|\), define
 
 \begin{theorem}[a completely effective bridge bound]
   \label{thm:MasterEffectiveBridgeBound}
-  Choose integers \(m,M,K\geq1\) and an odd integer \(L>4m\).  Put
+  Choose integers \(m,M\geq1\), \(K\geq2\), and an odd integer
+  \(L>4m\).  Put
   \[
     R=4m,\qquad N=L-1.
   \]
@@ -19719,13 +19728,16 @@ For \(\delta=|\theta-p/q|\), define
   \]
   Since \(|S_R\setminus\{0\}|=2R(R+1)\), Cauchy--Schwarz yields
   \begin{align*}
-    m_2(f)&\leq\pi\sqrt{R(R+1)},\\
     m_{12}(f)&\leq\pi R\sqrt{R(R+1)},\\
     m_3(f)&\leq\pi R^2\sqrt{R(R+1)}.
   \end{align*}
-  Theorem~\ref{thm:QuantitativeFourierWindowLip} therefore bounds the
-  difference of the two Lip-norms by
-  \(\mathcal E(R,K;p,q)\).
+  For a continuous source, \eqref{eq:FiniteLipUpperComparison} bounds the
+  increase of the finite Lip-norm by the first term in the numerator of
+  \(\mathcal E(R,K;p,q)\).  For a finite source, its Lip-norm is at most
+  one, so \eqref{eq:AbsoluteLipWindowComparison}, together with the last
+  two estimates, bounds the increase of the continuous Lip-norm by
+  \(\mathcal E(R,K;p,q)\).  Thus this single quantity controls the
+  rescaling in both directions.
 
   Proposition~\ref{prop:CompressedRegularComparison} and
   \eqref{eq:MasterCoefficientBudgetUse} bound the represented-window
@@ -19763,7 +19775,7 @@ optimization.
     \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
                        (A_\theta,L_\theta)\bigr)
       \leq
-      \frac{C}{q_n^{1/4}}.
+      \frac{C}{q_n^{1/3}}.
   \end{equation}
   In particular, the convergence has a uniform quantitative rate along
   the continued-fraction approximants.
@@ -19772,7 +19784,7 @@ optimization.
 \begin{proof}
   Write
   \[
-    X_q=q^{1/4}.
+    X_q=q^{1/3}.
   \]
   For \(X_q\geq8\), make the concrete choices
   \[
@@ -19781,11 +19793,11 @@ optimization.
     \qquad L=R^2+1,
     \qquad M=R^2,
     \qquad
-    K=\left\lceil\left(\frac{q^2}{R^2}\right)^{1/3}\right\rceil.
+    K=\left\lceil\frac{q^{2/3}}{R}\right\rceil.
   \]
   Here \(L\) is odd because \(R\) is a multiple of four.  Moreover
   \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
-  \(R=O(q^{1/4})\) and \(K=O(q^{1/2})\), the three inequalities
+  \(R=O(q^{1/3})\) and \(K=O(q^{1/3})\), the three inequalities
   \[
     4R<q,
     \qquad 2K+1<q,
@@ -19806,18 +19818,18 @@ optimization.
     \mathcal E(R,K;p_n,q_n)
       &=O\!\left(
           \frac{R^2}{q_n}
-          +\frac{R^{5/3}}{q_n^{2/3}}
+          +\frac1K+\frac{K^2R^3}{q_n^2}
         \right),&
     \delta R(N+M)C_R
       &=O\!\left(\frac{R^3\sqrt{1+\log R}}{q_n^2}\right).
   \end{align*}
   The represented-window term is of smaller order.  The definition of
-  \(X_q\) balances the smoothing error with the symmetric-difference
-  term:
+  \(X_q\) balances the smoothing error with the absorbed directional and
+  symmetric-difference terms:
   \[
     R^{-1}\asymp
-      \frac{R^{5/3}}{q^{2/3}}
-      =O(q^{-1/4}).
+      \frac{R}{q^{2/3}}
+      =O(q^{-1/3}).
   \]
   Substitution in the completely explicit formula
   \eqref{eq:MasterPropinquityBound} proves
@@ -19829,14 +19841,15 @@ optimization.
 
 \section{What the rate records}
 
-The exponent \(1/4\) is the result of this bridge construction, not a
+The exponent \(1/3\) is the result of this bridge construction, not a
 claim of optimality.  It balances three mechanisms: the \(R^{-1}\)
 Jackson smoothing error, the supporting radius \(N=O(R^2)\) required to
 make the height of the same order, and the
-\(R^{5/3}q^{-2/3}\) symmetric directional finite-difference loss in the
-reach.  The cancellation in the symmetric difference and the direct use
-of Fourier energy are what remove, respectively, the former exponent
-\(1/5\) and its logarithmic loss.
+\(Rq^{-2/3}\) optimized directional finite-difference loss in the reach.
+The cancellation in the symmetric difference, the direct use of Fourier
+energy, and absorption of the angular error into the continuous Lip-norm
+are what remove, respectively, the original exponent \(1/5\), its
+logarithmic loss, and the intermediate exponent \(1/4\).
 The arithmetic estimate
 \(|\theta-p_n/q_n|\leq(q_nq_{n+1})^{-1}\) enters explicitly in
 \eqref{eq:MasterEta} and in the compressed-representation term.  The
