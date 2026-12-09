@@ -5,9 +5,10 @@ Last updated: 9 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 28.
-- Part V is present through Chapter 30, with quantitative Fourier smoothing,
-  Fourier-energy estimates, improved `O(R/M)` pivot costs, and arithmetic
-  defect bounds.
+- Part V is present through Chapter 32, with quantitative Fourier smoothing,
+  Fourier-energy estimates, improved `O(R/M)` pivot costs, arithmetic defect
+  bounds, the full dilation machinery behind the Haagerup--Rørdam estimate,
+  and quantitative finite-window reach comparisons.
 - Part III culminates in the Elliott--Evans AT decomposition.
 - Part IV develops compact quantum metric spaces, the propinquity, fuzzy tori,
   explicit bridges, and convergence along the continued-fraction convergents.
@@ -22,7 +23,7 @@ Last updated: 9 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 327 PDF pages.
+- Current length: 344 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -30,16 +31,13 @@ Last updated: 9 December 2026.
 
 ## Immediate next decision
 
-Chapter 31 is intentionally open. A closed propinquity rate requires both:
-
-- a quantitative replacement for the compactness argument controlling the
-  height, including an explicit supporting rank;
-- quantitative finite-window bounds for the Lip-norm and represented-operator
-  comparisons used in the reach.
-
-Only after both estimates are proved should the parameters be optimized along
-continued-fraction convergents. Do not infer a global rate from the already
-proved local cocycle and pivot estimates alone.
+Chapter 33 is intentionally open. Chapters 31--32 now provide the quantitative
+finite-window Lip-norm and represented-operator comparisons required for the
+reach. A closed propinquity rate still requires a quantitative replacement
+for the compactness argument controlling the height, including an explicit
+supporting rank. Only after that estimate is proved should all parameters be
+optimized along continued-fraction convergents. Do not infer a global rate
+from the reach estimates alone.
 
 ## Longer-term targets
 

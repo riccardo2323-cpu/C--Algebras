@@ -3810,6 +3810,7 @@ azioni di gruppi su spazi compatti;
 automorfismi di C(X);
 esempi.
 \end{comment}
+
 An action by automorphisms allows the symmetries of a \cstar\ to be studied
 within the algebra itself.  The continuity condition below is the one needed
 to integrate the action in the crossed-product construction.
@@ -18327,8 +18328,8 @@ product estimate is also required, the simultaneous sufficient
 condition is \(q>16m\), rather than merely the condition \(q>4m\) needed
 for the Jackson smoothing map itself.
 
-Two qualitative compactness steps still prevent these estimates from
-forming a closed propinquity rate.  First, in the height argument of
+At this stage, two qualitative compactness steps still prevent these
+estimates from forming a closed propinquity rate.  First, in the height argument of
 Proposition~\ref{prop:FuzzyBridgeHeight}, restrictions of states to a
 finite Fourier space are covered by finitely many normal states supported
 in \(P_NH\).  Compactness proves that a suitable \(N\) exists, but does
@@ -18346,19 +18347,22 @@ become small, but supplies no modulus in \(|\theta-p/q|\) for the full
 coefficient ball.  Consequently an effective height estimate is
 necessary but not sufficient: a quantitative finite-window Lip-norm and
 representation comparison, or a different reach argument, is also
-required.  No solution of either problem is assumed above.
+required.  Chapters~\ref{chap:DilationsHR}--\ref{chap:QuantitativePerturbations}
+resolve the second problem.  The quantitative height estimate remains open.
 
 \begin{comment}
-PART V ROADMAP -- OPEN CHAPTER (DO NOT PROMOTE TO THE TEXT YET)
+PART V ROADMAP -- UPDATED AFTER CHAPTERS 31--32
 
-Chapter 31: Effective Height and Diophantine Propinquity Rates
+Chapters 31--32 prove Step 2 below.  The remaining open chapter is now:
+Chapter 33: Effective Height and Diophantine Propinquity Rates
 
 1. Replace the compactness step in Proposition~\ref{prop:FuzzyBridgeHeight}
    by a quantitative approximation of the state space restricted to a
    Fourier window, and bound the supporting rank N in terms of R and
    epsilon.
-2. Prove quantitative finite-window bounds for the Lip-norm comparison
-   and for the represented operators compressed by the pivot.
+2. DONE IN CHAPTERS 31--32: quantitative finite-window bounds for the
+   Lip-norm comparison and for the represented operators compressed by the
+   pivot.
 3. Satisfy the resulting joint constraints on N, M, R, and q; then combine
    them with Theorem~\ref{thm:JacksonSmoothing},
    Proposition~\ref{prop:QuantitativePivotCost}, and
@@ -18366,6 +18370,1038 @@ Chapter 31: Effective Height and Diophantine Propinquity Rates
 4. Only after Steps 1--3 are proved, optimize the parameters and state a
    propinquity rate along the convergents p_n/q_n.
 \end{comment}
+
+\chapter{Dilations and the Haagerup--R\o rdam Distance}
+\label{chap:DilationsHR}
+
+The preceding chapter isolated a quantitative obstruction which is not a
+defect of Fourier truncation.  Even on a fixed Fourier window, changing the
+twisting parameter changes the ambient \(C^*\)-norm, and coefficientwise
+convergence in a regular representation is not uniform on the whole Hilbert
+space.  A local estimate therefore requires a way of realizing two rotation
+relations by genuinely close unitary operators.  The appropriate mechanism
+is dilation theory.
+
+This chapter develops the required machinery rather than treating it as a
+black box.  Completely positive maps give the passage from compressions to
+representations, Arveson's theorem permits those maps to be extended, and
+Voiculescu's absorption theorem makes the resulting representations
+comparable.  Their combination produces the Haagerup--R\o rdam estimate used
+in the next chapter.  The development follows Arveson
+\cite[Sections~1.1--1.2]{Arveson1969}, Davidson
+\cite[Section~II.5]{Davidson1996}, and
+Gerhold--Pandey--Shalit--Solel
+\cite[Section~2]{GerholdPandeyShalitSolel2021}.
+
+\section{Completely positive maps}
+
+An \textnormal{operator system} in a unital \cstar\ \(A\) is a norm-closed
+self-adjoint linear subspace \(S\subseteq A\) containing \(1_A\).  If
+\(\phi\colon S\to B\) is linear, its \(n\)-th amplification is
+\[
+  \phi^{(n)}\colon M_n(S)\longrightarrow M_n(B),
+  \qquad [s_{ij}]\longmapsto[\phi(s_{ij})].
+\]
+
+\begin{definition}
+  The map \(\phi\) is \textnormal{completely positive} if every
+  \(\phi^{(n)}\) is positive.  It is \textnormal{unital completely positive},
+  abbreviated \textnormal{ucp}, if it is completely positive and
+  \(\phi(1)=1\).
+\end{definition}
+
+Every *-homomorphism is completely positive.  Compressions of
+representations provide the other basic examples: if
+\(\pi\colon A\to\mathcal B(K)\) is a representation and
+\(V\colon H\to K\) is bounded, then
+\[
+  \phi(a)=V^*\pi(a)V
+\]
+is completely positive.  Indeed,
+\(\phi^{(n)}(x)=V^{(n)*}\pi^{(n)}(x)V^{(n)}\) for \(x\in M_n(A)\).
+
+We first prove the extension theorem in the form needed below.  The following
+finite-dimensional duality is the only matrix-order ingredient.
+
+\begin{lemma}[matrix-functional duality]
+  \label{lem:MatrixFunctionalDuality}
+  Let \(S\) be an operator system and let \(n\geq1\).  For a linear map
+  \(\phi\colon S\to M_n(\mathbb C)\), define
+  \[
+    \widehat\phi([s_{ij}])
+      =\frac1n\sum_{i,j=1}^n
+        \langle\phi(s_{ij})e_j,e_i\rangle.
+  \]
+  Then \(\phi\) is completely positive if and only if
+  \(\widehat\phi\) is positive on the operator system \(M_n(S)\).
+  Moreover, \(\phi\) is unital if and only if
+  \(\widehat\phi(1_{M_n(S)})=1\).
+\end{lemma}
+
+\begin{proof}
+  Put \(\Omega=n^{-1/2}\sum_i e_i\otimes e_i\).  If \(\phi\) is completely
+  positive and \(x=[s_{ij}]\geq0\), then
+  \[
+    \widehat\phi(x)
+      =\langle\phi^{(n)}(x)\Omega,\Omega\rangle\geq0.
+  \]
+  Conversely, every vector in \(\mathbb C^m\otimes\mathbb C^n\) has Schmidt
+  rank at most \(n\).  It can therefore be written, after restricting the
+  first tensor factor to a subspace of dimension at most \(n\), as
+  \((T\otimes1)\Omega\) for a suitable matrix \(T\).  If
+  \(x\in M_m(S)_+\), compression to that subspace and conjugation by \(T\)
+  produce an element of \(M_n(S)_+\).  Positivity of
+  \(\widehat\phi\) then gives
+  \(\langle\phi^{(m)}(x)\xi,\xi\rangle\geq0\).  Since \(m\), \(x\), and
+  \(\xi\) were arbitrary, \(\phi\) is completely positive.  The last
+  assertion follows by evaluating the displayed functional at the identity.
+\end{proof}
+
+\begin{theorem}[Arveson extension theorem]
+  \label{thm:ArvesonExtension}
+  Let \(S\subseteq A\) be an operator system and let
+  \(\phi\colon S\to\mathcal B(H)\) be ucp.  There is a ucp map
+  \(\widetilde\phi\colon A\to\mathcal B(H)\) extending \(\phi\).
+\end{theorem}
+
+\begin{proof}
+  Suppose first that \(H=\mathbb C^n\).  By
+  Lemma~\ref{lem:MatrixFunctionalDuality}, \(\widehat\phi\) is a state on
+  \(M_n(S)\).  Hahn--Banach extends it to a norm-one functional
+  \(F\) on \(M_n(A)\) with \(F(1)=1\); hence \(F\) is positive.  Apply the
+  converse part of Lemma~\ref{lem:MatrixFunctionalDuality} to the linear map
+  \(\widetilde\phi\colon A\to M_n(\mathbb C)\) corresponding to \(F\).
+  It is ucp and agrees with \(\phi\) on \(S\).
+
+  For general \(H\), direct the finite-rank projections \(P\) on \(H\) by
+  inclusion.  The compression
+  \[
+    s\longmapsto P\phi(s)P\big|_{PH}
+  \]
+  is ucp into \(\mathcal B(PH)\), and hence has a ucp extension
+  \(\psi_P\colon A\to\mathcal B(PH)\) by the finite-dimensional case.
+  Fix a state \(\tau\) of \(A\) and set, relative to
+  \(H=PH\oplus(1-P)H\),
+  \[
+    \Phi_P(a)=\psi_P(a)\oplus\tau(a)(1-P).
+  \]
+  Each \(\Phi_P\) is ucp.  For every \(a\in A\), the operators
+  \(\Phi_P(a)\) lie in the weak-operator compact ball of radius \(\|a\|\).
+  Tychonoff's theorem therefore gives a subnet converging pointwise in the
+  weak operator topology to a linear map \(\widetilde\phi\).  Positivity of
+  every matrix amplification is weak-operator closed, so
+  \(\widetilde\phi\) is ucp.  Finally, for \(s\in S\),
+  \[
+    \Phi_P(s)=P\phi(s)P+\tau(s)(1-P)\longrightarrow\phi(s)
+  \]
+  strongly as \(P\to1\).  Thus \(\widetilde\phi|_S=\phi\).
+\end{proof}
+
+This proof is equivalent to Arveson's extension theorem but avoids the
+BW-topology and the Krein--\v Smulian theorem used in the original argument.
+
+\begin{theorem}[Stinespring dilation]
+  \label{thm:StinespringDilation}
+  Let \(A\) be a unital \cstar\ and let
+  \(\phi\colon A\to\mathcal B(H)\) be ucp.  There are a Hilbert space
+  \(K\), a unital representation \(\pi\colon A\to\mathcal B(K)\), and an
+  isometry \(V\colon H\to K\) such that
+  \[
+    \phi(a)=V^*\pi(a)V
+    \qquad(a\in A).
+  \]
+\end{theorem}
+
+\begin{proof}
+  On the algebraic tensor product \(A\odot H\), define
+  \[
+    \left\langle\sum_i a_i\otimes\xi_i,
+      \sum_j b_j\otimes\eta_j\right\rangle
+      =\sum_{i,j}\langle\phi(b_j^*a_i)\xi_i,\eta_j\rangle.
+  \]
+  Complete positivity makes this form positive semidefinite.  Quotient by
+  its null space and complete to obtain \(K\).  Left multiplication gives
+  \[
+    \pi(a)[b\otimes\xi]=[ab\otimes\xi].
+  \]
+  The \(C^*\)-inequality shows that \(\pi(a)\) is bounded by \(\|a\|\), and
+  the definition of the inner product gives
+  \(\pi(a^*)=\pi(a)^*\).  Hence \(\pi\) is a representation.  The map
+  \(V\xi=[1\otimes\xi]\) is an isometry because \(\phi(1)=1\), and
+  \[
+    \langle V^*\pi(a)V\xi,\eta\rangle
+      =\langle\phi(a)\xi,\eta\rangle.
+  \]
+\end{proof}
+
+\begin{lemma}[multiplicative domain]
+  \label{lem:MultiplicativeDomain}
+  If \(\phi\colon A\to B\) is ucp and
+  \[
+    \phi(a^*a)=\phi(a)^*\phi(a),
+    \qquad
+    \phi(aa^*)=\phi(a)\phi(a)^*,
+  \]
+  then \(\phi(ab)=\phi(a)\phi(b)\) and
+  \(\phi(ba)=\phi(b)\phi(a)\) for every \(b\in A\).
+\end{lemma}
+
+\begin{proof}
+  In a Stinespring representation \(\phi(x)=V^*\pi(x)V\), the first
+  equality says
+  \[
+    V^*\pi(a)^*(1-VV^*)\pi(a)V=0.
+  \]
+  Hence \((1-VV^*)\pi(a)V=0\).  The second equality gives the analogous
+  statement for \(a^*\).  Thus \(VH\) reduces \(\pi(a)\), and inserting
+  \(VV^*\) proves both identities.
+\end{proof}
+
+In particular, if a ucp map restricts to a *-homomorphism on a
+\(C^*\)-subalgebra, that subalgebra lies in its multiplicative domain.
+
+\section{Quasicentral approximate units}
+
+Let \(J\) be an ideal of a \cstar\ \(A\).  An approximate unit
+\((e_\lambda)\) for \(J\) is \textnormal{quasicentral in \(A\)} if
+\[
+  \|e_\lambda a-ae_\lambda\|\longrightarrow0
+  \qquad(a\in A).
+\]
+
+\begin{proposition}\label{prop:QuasicentralApproximateUnit}
+  Every closed ideal \(J\) of a \cstar\ \(A\) has a positive contractive
+  approximate unit quasicentral in \(A\).  If \(A\) is separable, it may be
+  chosen to be a sequence.
+\end{proposition}
+
+\begin{proof}
+  Let \((e_\lambda)\) be a positive contractive approximate unit for
+  \(J\), and let \(\mathcal C\) be the convex hull of its tails.  Fix a
+  finite set \(F\subseteq A\), a tail, and \(\varepsilon>0\).  We claim
+  that some \(e\in\mathcal C\) in that tail satisfies
+  \[
+    \max_{a\in F}\|ae-ea\|<\varepsilon.
+  \]
+  Otherwise, after placing the commutators in the finite direct sum
+  \(\bigoplus_{a\in F}A\), Hahn--Banach would give a bounded functional
+  separating zero from their convex set.  Represent that functional as a
+  vector functional in the universal representation of the direct sum.
+  The strong limit of the approximate unit is the projection onto the
+  closed subspace generated by \(J\); this projection commutes with the
+  representation of \(A\).  The separating functional must consequently
+  tend to zero on the commutators, a contradiction.
+
+  Directing the resulting convex combinations by finite subsets, tolerances,
+  and tails gives a quasicentral approximate unit.  Starting from an
+  increasing approximate unit, successive tails may be taken beyond the
+  finitely many terms used at the preceding stage; the resulting convex
+  combinations are then increasing.  In the separable case a diagonal choice
+  over a dense sequence in \(A\) produces a sequence.  In particular, when
+  \(J=\mathcal K(H)\), starting with finite-rank projections makes every term
+  of the resulting sequence finite-rank.
+\end{proof}
+
+\section{Glimm approximation and Voiculescu absorption}
+
+Throughout this section, \(H\) is separable and infinite-dimensional,
+\(\mathcal K=\mathcal K(H)\), and \(A\subseteq\mathcal B(H)\) is a separable
+unital \cstar.  We write
+\(q\colon\mathcal B(H)\to\mathcal B(H)/\mathcal K\) for the Calkin quotient.
+
+\begin{lemma}[Glimm]
+  \label{lem:GlimmApproximation}
+  Let \(\varphi\) be a state of \(A\) satisfying
+  \(\varphi(A\cap\mathcal K)=0\).  There are unit vectors
+  \(\xi_n\to0\) weakly such that
+  \[
+    \langle a\xi_n,\xi_n\rangle\longrightarrow\varphi(a)
+    \qquad(a\in A).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Replacing \(A\) by \(A+\mathcal K\), extend \(\varphi\) by
+  \(\varphi(a+k)=\varphi(a)\); this is well-defined and remains a state.
+  Let \(E\) be the set of weak-* limits of vector states associated with
+  weakly null sequences of unit vectors.  A diagonal argument shows that
+  \(E\) is nonempty and weak-* closed.  It is convex: if
+  \((\xi_n)\) and \((\eta_n)\) give two elements of \(E\), pass to a
+  subsequence and perturb \(\eta_n\) so that it is orthogonal to the
+  finitely many vectors needed to kill the mixed matrix coefficients of a
+  prescribed dense sequence in \(A\); then
+  \(2^{-1/2}(\xi_n+\eta_n)\) gives their midpoint.  Dyadic approximation
+  gives convexity.
+
+  If \(\varphi\notin E\), separation provides \(a=a^*\in A\) with
+  \[
+    \varphi(a)>\sup_{\psi\in E}\psi(a).
+  \]
+  Put
+  \[
+    \alpha=\min\operatorname{spec}(q(a)),
+    \qquad
+    \beta=\max\operatorname{spec}(q(a)).
+  \]
+  Let \(f(t)=\max\{\alpha,\min\{t,\beta\}\}\).  Functional calculus in the
+  Calkin algebra gives \(q(f(a))=f(q(a))=q(a)\), so \(f(a)-a\) is compact
+  and neither \(\varphi\) nor any member of \(E\) distinguishes \(f(a)\)
+  from \(a\).  Since \(\alpha1\leq f(a)\leq\beta1\), all their values lie in
+  \([\alpha,\beta]\).
+
+  For every \(\varepsilon>0\), the spectral projection of \(f(a)\) for
+  \((\beta-\varepsilon,\beta]\) has infinite rank; otherwise its image in
+  the Calkin algebra would vanish and the spectrum of \(q(f(a))\) would have
+  maximum at most \(\beta-\varepsilon\).  An orthonormal sequence in that
+  spectral subspace has a subsequence whose vector states converge on
+  \(A\), producing an element of \(E\) whose value at \(a\) is at least
+  \(\beta-\varepsilon\).  Closedness of \(E\) gives the endpoint \(\beta\).
+  The same argument gives \(\alpha\), and convexity therefore shows that the
+  values of \(E\) on \(a\) are exactly \([\alpha,\beta]\).  Since
+  \(\varphi\) annihilates \(\mathcal K\), it factors through a state of
+  \(q(A)\), so \(\varphi(a)\) belongs to this interval.  This contradicts
+  the separating inequality.
+\end{proof}
+
+\begin{lemma}[matrix Glimm approximation]
+  \label{lem:MatrixGlimmApproximation}
+  Let \(\phi\colon A\to M_n(\mathbb C)\) be ucp and suppose
+  \(\phi(A\cap\mathcal K)=0\).  There are isometries
+  \(V_k\colon\mathbb C^n\to H\), converging weakly to zero, such that
+  \[
+    \|V_k^*aV_k-\phi(a)\|\longrightarrow0
+    \qquad(a\in A).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Apply Lemma~\ref{lem:GlimmApproximation} in \(M_n(A)\subseteq
+  \mathcal B(H^{(n)})\) to the state \(\widehat\phi\) from
+  Lemma~\ref{lem:MatrixFunctionalDuality}.  Write the resulting unit vector
+  as \((\xi_1^{(k)},\ldots,\xi_n^{(k)})\), and define
+  \(U_ke_j=\sqrt n\,\xi_j^{(k)}\).  Applying the convergence to scalar
+  matrices shows that \(U_k^*U_k\to1_n\); applying it to matrices with a
+  single entry \(a\) shows that
+  \(U_k^*aU_k\to\phi(a)\).  The isometric factor in the polar decomposition
+  of \(U_k\) is therefore defined for large \(k\), differs from \(U_k\) in
+  norm by a quantity tending to zero, and has the required properties.
+\end{proof}
+
+\begin{theorem}[Voiculescu approximation]
+  \label{thm:VoiculescuApproximation}
+  Let \(\phi\colon A\to\mathcal B(K)\) be ucp, where
+  \(K\) is separable, and suppose \(\phi(A\cap\mathcal K)=0\).  There are
+  isometries \(V_j\colon K\to H\) such that
+  \[
+    \phi(a)-V_j^*aV_j\in\mathcal K(K),
+    \qquad
+    \|\phi(a)-V_j^*aV_j\|\longrightarrow0
+  \]
+  for every \(a\in A\).
+\end{theorem}
+
+\begin{proof}
+  Put \(B=C^*(\phi(A),\mathcal K(K))\).  By
+  Proposition~\ref{prop:QuasicentralApproximateUnit}, choose increasing
+  finite-rank positive contractions \(E_m\to1\) strongly, quasicentral for
+  \(B\).  For every \(\varepsilon>0\), uniform polynomial approximation to
+  the square-root function gives a \(\delta>0\) such that
+  \[
+    \|ea-ae\|<\delta
+      \quad\Longrightarrow\quad
+    \|e^{1/2}a-ae^{1/2}\|<\varepsilon
+  \]
+  whenever \(0\leq e\leq1\) and \(\|a\|\leq1\).  Passing to a sufficiently
+  rapid subsequence and applying this observation to
+  \(E_m-E_{m-1}\), we may therefore arrange that, with
+  \(F_m=(E_m-E_{m-1})^{1/2}\),
+  \[
+    \sum_m\|\phi(a_r)F_m-F_m\phi(a_r)\|<\infty
+    \qquad(r\geq1)
+  \]
+  for a fixed dense sequence \((a_r)\) in the unit ball of \(A\).
+  Let \(P_m\) be the range projection of \(E_m\).  On the Hilbert space
+  \(P_mK\), the compressed map \(a\mapsto P_m\phi(a)P_m\) is ucp and vanishes on
+  \(A\cap\mathcal K\).  Lemma~\ref{lem:MatrixGlimmApproximation}, together
+  with a diagonal choice, gives isometries
+  \(U_m\colon P_mK\to H\) whose ranges are mutually orthogonal and such
+  that
+  \[
+    \sum_m\|P_m\phi(a_r)P_m-U_m^*a_rU_m\|<\infty
+    \qquad(r\geq1).
+  \]
+  The ranges may also be chosen orthogonal to the finitely many earlier
+  spaces \(U_jP_jK\) and \(a_rU_jP_jK\): weak convergence to zero in
+  Lemma~\ref{lem:MatrixGlimmApproximation}, followed by compression to the
+  orthogonal complement and polar decomposition, preserves the prescribed
+  finite list of estimates.  Consequently
+  \[
+    U_m^*a_rU_n=0
+    \qquad\bigl(r\leq\max\{m,n\},\ m\neq n\bigr).
+  \]
+
+  The strongly convergent sum
+  \[
+    V=\sum_m U_mF_m
+  \]
+  is an isometry because \(\sum_mF_m^2=1\).  For every member \(a_r\) of the
+  dense sequence, direct expansion gives
+  \[
+  \begin{split}
+    \phi(a_r)-V^*a_rV
+      ={}&\sum_m(\phi(a_r)F_m-F_m\phi(a_r))F_m\\
+       &+\sum_{m\neq n}F_mU_m^*a_rU_nF_n\\
+       &+\sum_mF_m
+          (P_m\phi(a_r)P_m-U_m^*a_rU_m)F_m.
+  \end{split}
+  \]
+  The first and third series converge in norm and consist of finite-rank
+  operators.  The middle sum is finite by the displayed orthogonality.
+  Hence the difference is compact for every \(a_r\), and density gives the
+  same conclusion for every \(a\in A\).
+
+  Apply this construction to the infinite amplification
+  \(\phi^{(\infty)}\) on \(K^{(\infty)}\).  Writing the resulting isometry
+  by columns \([V_1,V_2,\ldots]\), compactness of
+  \(\phi(a)^{(\infty)}-V^*aV\) gives
+  \(\|\phi(a)-V_j^*aV_j\|\to0\) for every \(a\).
+\end{proof}
+
+For representations, the preceding theorem has the following absorption
+form.  Write \(\rho_1\simeq_{\mathcal K}\rho_2\) if there are unitaries
+\(W_j\) such that
+\(\rho_1(a)-W_j\rho_2(a)W_j^*\) is compact and tends to zero in norm for
+every \(a\).
+
+\begin{corollary}[Voiculescu absorption]
+  \label{cor:VoiculescuAbsorption}
+  Let \(A\subseteq\mathcal B(H)\) be separable and unital, and let
+  \(\rho\colon A\to\mathcal B(K)\) be a nondegenerate representation such
+  that \(\rho(A\cap\mathcal K)=0\).  Then
+  \[
+    \operatorname{id}_A\simeq_{\mathcal K}
+      \operatorname{id}_A\oplus\rho.
+  \]
+\end{corollary}
+
+\begin{proof}
+  Apply Theorem~\ref{thm:VoiculescuApproximation} to the infinite
+  amplification \(\rho^{(\infty)}\), and choose an isometry
+  \(V\colon K^{(\infty)}\to H\) such that
+  \(aV-V\rho(a)^{(\infty)}\) is compact.  Let \(J_n\colon K\to
+  K^{(\infty)}\) be the injection into the \(n\)-th summand, and let \(S_n\)
+  be the isometry which fixes the first \(n-1\) summands and shifts every
+  later summand one place to the right.  Thus
+  \(S_nS_n^*=1-J_nJ_n^*\), \(S_n^*S_n=1\), and \(S_n\to1\) strongly.  The
+  row operator
+  \[
+    W_n=\bigl[\,1-VV^*+VS_nV^*,\;VJ_n\,\bigr]
+      \colon H\oplus K\longrightarrow H
+  \]
+  is unitary.  Expanding
+  \(aW_n-W_n(a\oplus\rho(a))\), every entry is a compact operator built
+  from \(aV-V\rho(a)^{(\infty)}\).  The tail projections and \(J_n\)
+  converge strongly to zero; multiplication of a compact operator by them
+  therefore converges to zero in norm.  Hence the displayed difference is
+  compact and tends to zero.
+\end{proof}
+
+\section{Unitary tuples and dilation distances}
+
+For a \(d\)-tuple \(u=(u_1,\ldots,u_d)\) of unitaries, write
+\(u\sim v\) if there is a *-isomorphism
+\(C^*(u)\to C^*(v)\) sending \(u_k\) to \(v_k\).  Put
+\(\|u-v\|=\max_k\|u_k-v_k\|\), and define
+\begin{equation}\label{eq:HRDistanceDefinition}
+  d_{\mathrm{HR}}(u,v)
+   =\inf\{\|U-V\|:U\sim u,\ V\sim v,
+       \ U,V\in\mathcal B(H)^d\}.
+\end{equation}
+The Hilbert space may be fixed separable and infinite-dimensional by taking
+infinite amplifications.
+
+For \(c\geq1\), write \(u\prec cv\) if there are equivalent copies
+\(U\sim u\), \(V\sim v\), acting on \(H\subseteq K\), such that
+\[
+  U=P_H(cV)|_H.
+\]
+Define
+\[
+  c(u,v)=\inf\{c:u\prec cv\},
+  \qquad
+  d_{\mathrm D}(u,v)
+    =\log\max\{c(u,v),c(v,u)\}.
+\]
+
+Arveson extension and Stinespring dilation justify a technical point used
+below.  If a faithful representation of a generated algebra occurs as a
+corner of a dilation, extend the associated ucp map to all of
+\(\mathcal B(H)\) by Theorem~\ref{thm:ArvesonExtension} and dilate it by
+Theorem~\ref{thm:StinespringDilation}.  The multiplicative-domain lemma shows
+that the original representation is a reducing summand.  After an infinite
+amplification the complementary summand can be grouped into the other block;
+the tuple remains equivalent because the resulting representation is still
+faithful.  Thus the homomorphisms implementing a dilation may be taken to be
+defined on all of \(\mathcal B(H)\).
+
+\begin{theorem}[dilation versus Haagerup--R\o rdam distance]
+  \label{thm:DilationHRComparison}
+  If \(u\prec cv\) and \(v\prec cu\), then
+  \begin{equation}\label{eq:DilationHRComparison}
+    d_{\mathrm{HR}}(u,v)\leq28\sqrt{1-c^{-2}}.
+  \end{equation}
+  Consequently,
+  \begin{equation}\label{eq:HRDilationHolder}
+    d_{\mathrm{HR}}(u,v)\leq56d_{\mathrm D}(u,v)^{1/2}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  After infinite amplification, both dilation relations may be written on
+  one infinite-dimensional Hilbert space as
+  \[
+    c\pi(u)=
+      \begin{pmatrix}v&x\\y&z\end{pmatrix},
+    \qquad
+    c\rho(v)=
+      \begin{pmatrix}u&r\\s&t\end{pmatrix},
+  \]
+  where \(\pi\) and \(\rho\) are *-homomorphisms defined on
+  \(\mathcal B(H)\).  Since \(u\) and \(v\) are unitary tuples,
+  \[
+    \|x\|=\|y\|=\|r\|=\|s\|=\sqrt{c^2-1}.
+  \]
+  Apply \(\pi^{(2)}\rho\) to the first block relation and
+  \(\pi^{(4)}\rho^{(2)}\pi\) to the second.  After permuting summands, this
+  gives equivalent copies
+  \[
+    v\sim V=
+    \begin{pmatrix}
+      c^{-2}v&*&*\\
+      *&c^{-1}\pi(t)&*\\
+      *&*&c^{-2}z
+    \end{pmatrix}
+  \]
+  and
+  \[
+    u\sim U=
+    \begin{pmatrix}
+      c^{-3}v&*&*&*\\
+      *&c^{-2}\pi(t)&*&*\\
+      *&*&c^{-3}z&*\\
+      *&*&*&c^{-1}\pi^{(2)}\rho(z)
+    \end{pmatrix}.
+  \]
+  Every off-diagonal block displayed as \(*\) has norm at most
+  \(c^{-1}\sqrt{c^2-1}\).
+
+  The infinite amplification ensures that \(C^*(z)\cap\mathcal K=0\).
+  Corollary~\ref{cor:VoiculescuAbsorption}, applied to
+  \(\pi^{(2)}\rho|_{C^*(z)}\), supplies unitaries
+  \(w_n\colon H\to H\oplus H^4\) such that
+  \[
+    \|w_nzw_n^*-(z\oplus\pi^{(2)}\rho(z))\|\longrightarrow0.
+  \]
+  Set \(W_n=1_H\oplus1_{H^2}\oplus w_n\).  Comparing the two block
+  matrices gives
+  \[
+  \begin{split}
+    \limsup_n\|W_nVW_n^*-U\|
+    \leq{}&\frac{24}{c}\sqrt{c^2-1}
+      +(c^{-2}-c^{-3})(2+c)\\
+      &+(c^{-1}-c^{-2}).
+  \end{split}
+  \]
+  The first term counts the off-diagonal blocks; the other two are the
+  differences of the corresponding diagonal blocks.  Since
+  \(c-1\leq\sqrt{c^2-1}\) and \((2+c)/c\leq3\), the right-hand side is at
+  most
+  \[
+    \frac{28}{c}\sqrt{c^2-1}=28\sqrt{1-c^{-2}}.
+  \]
+  This proves \eqref{eq:DilationHRComparison}.
+
+  Put \(\delta=d_{\mathrm D}(u,v)\), and let \(c\downarrow e^\delta\).
+  Then
+  \[
+    d_{\mathrm{HR}}(u,v)\leq28\sqrt{1-e^{-2\delta}}.
+  \]
+  For \(0\leq\delta\leq1/2\),
+  \(1-e^{-2\delta}\leq e^{2\delta}-1\leq4\delta\); for
+  \(\delta>1/2\), the right-hand side is at most
+  \(28\leq56\sqrt\delta\).  This proves
+  \eqref{eq:HRDilationHolder}.
+\end{proof}
+
+The constant \(28\) is not intrinsic; it is the explicit output of the block
+estimate.  The exponent \(1/2\), in contrast, is the structural feature that
+will control perturbations of rotation parameters.
+
+\chapter{Quantitative Perturbations of Rotation Algebras}
+\label{chap:QuantitativePerturbations}
+
+We now apply the dilation estimate to the algebras that motivated it.  The
+first goal is intrinsic: rotation algebras with nearby parameters admit
+faithful realizations whose canonical generators are H\"older-close.  The
+second goal is the one required by the fuzzy-torus bridge: on a prescribed
+Fourier window, both the action Lip-norm and the regular representations
+compressed by the pivot admit explicit comparison estimates.  This removes
+the two qualitative continuity assertions used in the reach argument of
+Proposition~\ref{prop:FuzzyBridgeReach}; the height remains a separate
+problem.
+
+\section{Weyl representations of noncommutative tori}
+
+Let \(\Theta=(\theta_{kl})\in M_d(\mathbb R)\) be antisymmetric.  Denote by
+\(A_\Theta\) the universal unital \cstar\ generated by unitaries
+\(u_1,\ldots,u_d\) satisfying
+\begin{equation}\label{eq:HigherTorusRelations}
+  u_lu_k=e^{i\theta_{kl}}u_ku_l
+  \qquad(1\leq k,l\leq d).
+\end{equation}
+Write \(u_\Theta=(u_1,\ldots,u_d)\).
+
+For a complex Hilbert space \(H\), let
+\[
+  \Gamma(H)=\bigoplus_{m=0}^\infty H^{\otimes_s m}
+\]
+be its symmetric Fock space.  The exponential vectors
+\[
+  e(x)=\sum_{m=0}^\infty\frac{x^{\otimes m}}{\sqrt{m!}}
+  \qquad(x\in H)
+\]
+form a total set and satisfy
+\(\langle e(x),e(y)\rangle=e^{\langle x,y\rangle}\).  We use inner products
+linear in the first variable.
+
+For \(z\in H\), define the Weyl operator on exponential vectors by
+\begin{equation}\label{eq:WeylOperatorDefinition}
+  W(z)e(x)
+   =\exp\!\left(-\frac{\|z\|^2}{2}-\langle x,z\rangle\right)e(z+x).
+\end{equation}
+The exponential-vector inner-product formula shows that this prescription
+extends to a unitary.  Direct substitution gives
+\begin{equation}\label{eq:WeylCommutation}
+  W(y)W(z)=e^{2i\operatorname{Im}\langle y,z\rangle}W(z)W(y).
+\end{equation}
+
+\begin{lemma}[faithful Weyl representation]
+  \label{lem:FaithfulWeylRepresentation}
+  Suppose \(x_1,\ldots,x_d\in H\) are linearly independent and
+  \[
+    2\operatorname{Im}\langle x_l,x_k\rangle=\theta_{kl}.
+  \]
+  Then \(u_k\mapsto W(x_k)\) determines a faithful representation of
+  \(A_\Theta\).
+\end{lemma}
+
+\begin{proof}
+  Equation~\eqref{eq:WeylCommutation} gives a surjective homomorphism onto
+  \(C^*(W(x_1),\ldots,W(x_d))\).  For
+  \(\lambda_k=e^{it_k}\), linear independence permits the choice of
+  \(x\in\operatorname{span}\{x_1,\ldots,x_d\}\) satisfying
+  \(\langle x_k,x\rangle=-it_k/2\).  Conjugation by \(W(x)\) therefore sends
+  \(W(x_k)\) to \(\lambda_kW(x_k)\).  Thus the quotient map intertwines the
+  full gauge actions.
+
+  Average either gauge action over \(\mathbb T^d\).  On the universal
+  algebra this is the canonical expectation onto the scalar coefficient.
+  The expectation is faithful: if \(E(a^*a)=0\), then for every state
+  \(\omega\) the nonnegative continuous function
+  \(\lambda\mapsto\omega(\gamma_\lambda(a^*a))\) has integral zero, hence
+  vanishes at the identity; states separate positive elements, so \(a=0\).
+  If a positive element belongs to the kernel of the quotient map, gauge
+  equivariance forces its faithful expectation to vanish.  Hence the element
+  is zero and the quotient map is injective.
+\end{proof}
+
+\begin{lemma}\label{lem:WeylVectorsForParameter}
+  For every real antisymmetric \(d\times d\) matrix \(\Theta\), there are
+  linearly independent vectors \(x_1,\ldots,x_d\) in a \(d\)-dimensional
+  Hilbert space such that
+  \[
+    2\operatorname{Im}\langle x_l,x_k\rangle=\theta_{kl}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let \(e_1,\ldots,e_d\) be an orthonormal basis.  Put \(x_1=e_1\), and
+  recursively choose
+  \[
+    x_k=e_k+\widetilde x_k,
+    \qquad \widetilde x_k\in\operatorname{span}\{e_1,\ldots,e_{k-1}\},
+  \]
+  so that \(\langle x_l,\widetilde x_k\rangle=i\theta_{kl}/2\) for
+  \(l<k\).  The preceding vectors form a basis of the indicated span, so
+  the conditions determine \(\widetilde x_k\); the coefficient of \(e_k\)
+  makes the resulting family linearly independent.
+\end{proof}
+
+\begin{lemma}[simultaneous Weyl vectors]
+  \label{lem:SimultaneousWeylVectors}
+  Let \(\Theta,\Theta'\) be real antisymmetric \(d\times d\) matrices.
+  There are Hilbert spaces \(H\subseteq K\), with
+  \(\dim H=d\) and \(\dim K=2d\), and linearly independent vectors
+  \(z_1,\ldots,z_d\in K\) such that, writing
+  \(x_k=P_Hz_k\) and \(y_k=P_{H^\perp}z_k\),
+  \begin{align*}
+    2\operatorname{Im}\langle x_l,x_k\rangle&=\theta_{kl},\\
+    2\operatorname{Im}\langle z_l,z_k\rangle&=\theta'_{kl},\\
+    \|y_k\|^2&=\frac12\|\Theta'-\Theta\|.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  Choose \(x_1,\ldots,x_d\) by
+  Lemma~\ref{lem:WeylVectorsForParameter}.  Since
+  \(i(\Theta'-\Theta)\) is self-adjoint,
+  \[
+    \frac12\|\Theta'-\Theta\|1_d
+       +\frac i2(\Theta'-\Theta)\geq0.
+  \]
+  Choose a matrix \(Y\) whose Gram matrix is the displayed positive
+  matrix, and let \(y_k\) be its columns.  Its diagonal entries give the
+  norm formula, while its imaginary off-diagonal entries give
+  \[
+    2\operatorname{Im}\langle y_l,y_k\rangle
+       =\theta'_{kl}-\theta_{kl}.
+  \]
+  Set \(K=H\oplus\mathbb C^d\) and \(z_k=x_k\oplus y_k\).  Projection onto
+  \(H\) proves linear independence and addition of the two imaginary parts
+  gives the required parameter \(\Theta'\).
+\end{proof}
+
+\section{The H\"older perturbation theorem}
+
+\begin{theorem}[quantitative perturbation of noncommutative tori]
+  \label{thm:QuantitativeTorusPerturbation}
+  For real antisymmetric matrices \(\Theta,\Theta'\),
+  \begin{equation}\label{eq:DilationConstantTori}
+    c(u_\Theta,u_{\Theta'})\leq
+       \exp\!\left(\frac14\|\Theta-\Theta'\|\right),
+  \end{equation}
+  and
+  \begin{equation}\label{eq:HRTorusPerturbation}
+    d_{\mathrm{HR}}(u_\Theta,u_{\Theta'})\leq
+       28\|\Theta-\Theta'\|^{1/2}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Use Lemma~\ref{lem:SimultaneousWeylVectors} and regard
+  \(\Gamma(H)\) as the natural subspace of \(\Gamma(K)\).  Let
+  \(P\colon\Gamma(K)\to\Gamma(H)\) be the orthogonal projection.  From the
+  exponential-vector expansion,
+  \[
+    Pe(z)=e(P_Hz).
+  \]
+  Hence, for \(x\in H\), equation~\eqref{eq:WeylOperatorDefinition} gives
+  \[
+    PW(z_k)e(x)
+      =e^{-\|y_k\|^2/2}W(x_k)e(x).
+  \]
+  Since exponential vectors are total,
+  \[
+    PW(z_k)|_{\Gamma(H)}
+      =\exp\!\left(-\frac14\|\Theta-\Theta'\|\right)W(x_k).
+  \]
+  Lemma~\ref{lem:FaithfulWeylRepresentation} identifies the two Weyl tuples
+  with \(u_\Theta\) and \(u_{\Theta'}\).  Thus \(u_\Theta\) is the
+  compression of
+  \(e^{\|\Theta-\Theta'\|/4}u_{\Theta'}\), proving
+  \eqref{eq:DilationConstantTori}.  Interchanging the parameters gives the
+  reverse dilation and therefore
+  \[
+    d_{\mathrm D}(u_\Theta,u_{\Theta'})\leq
+      \frac14\|\Theta-\Theta'\|.
+  \]
+  Theorem~\ref{thm:DilationHRComparison} now yields
+  \[
+    d_{\mathrm{HR}}(u_\Theta,u_{\Theta'})
+       \leq56\left(\frac14\|\Theta-\Theta'\|\right)^{1/2},
+  \]
+  which is \eqref{eq:HRTorusPerturbation}.
+\end{proof}
+
+This is Corollary~5.5 of
+\cite{GerholdPandeyShalitSolel2021}, with all the dilation ingredients made
+explicit.  For the convention of this book, put
+\[
+  \Theta_t=
+  \begin{pmatrix}0&2\pi t\\-2\pi t&0\end{pmatrix}.
+\]
+Then \(A_{\Theta_t}=A_t\) and
+\(\|\Theta_t-\Theta_s\|=2\pi|t-s|\).  Consequently
+\begin{equation}\label{eq:RotationParameterHRBound}
+  d_{\mathrm{HR}}(u_t,u_s)\leq28\sqrt{2\pi|t-s|}.
+\end{equation}
+
+\section{Norms on a finite Fourier window}
+
+For \(f\) supported on \(S_R\), put
+\[
+  W_t(f)=\sum_{h\in S_R}f_hU_t^{h_1}V_t^{h_2}.
+\]
+When \(t=p/q\), the same notation on the fuzzy torus means
+\[
+  W_{p/q}^{(q)}(f)
+    =\sum_{h\in S_R}f_hD_{p,q}^{h_1}C_q^{h_2}.
+\]
+Define the weighted coefficient sums
+\begin{align*}
+  m_1(f)&=\sum_h|f_h||h|_1,&
+  m_2(f)&=\sum_h|f_h||h|_2,\\
+  m_{12}(f)&=\sum_h|f_h||h|_1|h|_2,&
+  m_{22}(f)&=\sum_h|f_h||h|_2^2.
+\end{align*}
+
+\begin{proposition}[full rational torus versus one fibre]
+  \label{prop:RationalFibreNormCost}
+  If \((p,q)=1\), then
+  \begin{equation}\label{eq:RationalFibreNormCost}
+    0\leq
+    \|W_{p/q}(f)\|_{A_{p/q}}
+      -\|W_{p/q}^{(q)}(f)\|
+    \leq\frac\pi q m_1(f).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The first inequality follows because the standard matrix fibre is a
+  quotient of \(A_{p/q}\).  By
+  Theorem~\ref{thm:RationalRotationFibres}, every irreducible representation
+  has the form
+  \[
+    U\longmapsto\alpha D_{p,q},
+    \qquad V\longmapsto\beta C_q,
+  \]
+  where \(\alpha^q\) and \(\beta^q\) prescribe the central character.  The
+  roots may be multiplied by powers of \(e^{2\pi ip/q}\), which exhaust all
+  \(q\)-th roots of unity; hence they can be chosen with
+  \(|\arg\alpha|,|\arg\beta|\leq\pi/q\).  Therefore
+  \[
+    |\alpha^{h_1}\beta^{h_2}-1|
+       \leq\frac\pi q|h|_1.
+  \]
+  The triangle inequality bounds the norm in every fibre by the norm in the
+  standard fibre plus \(\pi m_1(f)/q\).  Taking the supremum over all
+  irreducible representations proves the result.
+\end{proof}
+
+Put
+\begin{equation}\label{eq:FiniteWindowEta}
+  \eta(t,p/q)
+    =28\sqrt{2\pi|t-p/q|}+\frac\pi q.
+\end{equation}
+
+\begin{theorem}[quantitative Fourier-window norm]
+  \label{thm:QuantitativeFourierWindowNorm}
+  If \(f\) is supported on \(S_R\), then
+  \begin{equation}\label{eq:QuantitativeFourierWindowNorm}
+    \left|
+      \|W_t(f)\|-\|W_{p/q}^{(q)}(f)\|
+    \right|
+      \leq\eta(t,p/q)m_1(f)
+      \leq R\eta(t,p/q)\|f\|_1.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  By \eqref{eq:RotationParameterHRBound}, for every \(\varepsilon>0\) there
+  are faithful realizations of the canonical generators of \(A_t\) and
+  \(A_{p/q}\) on one Hilbert space such that the two corresponding
+  generators differ in norm by at most
+  \(28\sqrt{2\pi|t-p/q|}+\varepsilon\).  Telescoping products, also for
+  negative powers, gives
+  \[
+    \|U_t^{h_1}V_t^{h_2}-U_{p/q}^{h_1}V_{p/q}^{h_2}\|
+       \leq |h|_1
+          \bigl(28\sqrt{2\pi|t-p/q|}+\varepsilon\bigr).
+  \]
+  Sum against \(|f_h|\), let \(\varepsilon\downarrow0\), and then use
+  Proposition~\ref{prop:RationalFibreNormCost}.
+\end{proof}
+
+\section{Quantitative comparison of the Lip-norms}
+
+For a Fourier polynomial in \(A_t\), let
+\[
+  \delta_v(W_t^h)=i\langle h,v\rangle W_t^h
+  \qquad(v\in\mathbb R^2).
+\]
+
+\begin{lemma}\label{lem:LipNormDirectionalDerivatives}
+  For every Fourier polynomial \(a\in A_t\),
+  \[
+    L_t(a)=\sup_{|v|_2=1}\|\delta_v(a)\|.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The lower bound follows by taking difference quotients along the
+  one-parameter subgroup in direction \(v\).  Conversely, if \(x=|x|_2v\)
+  is the shortest representative of a torus element, then
+  \[
+    \gamma_x(a)-a
+       =\int_0^{|x|_2}\gamma_{sv}(\delta_v(a))\,ds.
+  \]
+  Gauge automorphisms are isometric, so division by \(|x|_2\) and the
+  supremum over \(x\) give the reverse inequality.
+\end{proof}
+
+\begin{theorem}[quantitative Fourier-window Lip-norm]
+  \label{thm:QuantitativeFourierWindowLip}
+  Let \(f\) be supported on \(S_R\), let \(K\geq1\) be an integer, and
+  suppose \(q>2K+1\).  Then
+  \begin{equation}\label{eq:FiniteLipUpperComparison}
+    L_{p,q}(W_{p/q}^{(q)}(f))
+      \leq L_t(W_t(f))+\eta(t,p/q)m_{12}(f),
+  \end{equation}
+  and
+  \begin{align}
+    L_t(W_t(f))
+      \leq{}&L_{p,q}(W_{p/q}^{(q)}(f))
+       +\eta(t,p/q)m_{12}(f)\notag\\
+      &+\frac{\sqrt2}{K}m_2(f)
+       +\frac{\pi(K+2^{-1/2})}{q}m_{22}(f).
+       \label{eq:ContinuousLipUpperComparison}
+  \end{align}
+  In particular,
+  \begin{equation}\label{eq:AbsoluteLipWindowComparison}
+  \begin{split}
+    &\left|L_t(W_t(f))-L_{p,q}(W_{p/q}^{(q)}(f))\right|\\
+    &\quad\leq
+      \left(
+        R^2\eta(t,p/q)+\frac{\sqrt2R}{K}
+        +\frac{\pi(K+2^{-1/2})R^2}{q}
+      \right)\|f\|_1.
+  \end{split}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Represent a grid point by
+  \(x\in(2\pi/q)\mathbb Z^2\cap[-\pi,\pi]^2\), and set
+  \[
+    g_x(h)=(e^{i\langle h,x\rangle}-1)f_h.
+  \]
+  Theorem~\ref{thm:QuantitativeFourierWindowNorm} gives
+  \[
+    \|\beta_x(W_{p/q}^{(q)}(f))-W_{p/q}^{(q)}(f)\|
+    \leq
+    \|\gamma_x(W_t(f))-W_t(f)\|+\eta(t,p/q)m_1(g_x).
+  \]
+  Since
+  \(|e^{i\langle h,x\rangle}-1|\leq|h|_2|x|_2\), one has
+  \(m_1(g_x)\leq|x|_2m_{12}(f)\).  Divide by the geodesic length and take
+  the maximum over the grid to prove
+  \eqref{eq:FiniteLipUpperComparison}.
+
+  For the reverse estimate, fix \(v\in\mathbb R^2\) with \(|v|_2=1\), and
+  round the two coordinates of \(Kv\) to obtain \(k\in\mathbb Z^2\).  Put
+  \(w=k/|k|_2\).  Then
+  \[
+    |v-w|_2\leq\frac{\sqrt2}{K},
+    \qquad |k|_2\leq K+2^{-1/2}.
+  \]
+  The assumption on \(q\) makes \(x=2\pi k/q\) the shortest representative
+  of a grid element.  First,
+  \[
+    \|\delta_v(W_t(f))-\delta_w(W_t(f))\|
+       \leq\frac{\sqrt2}{K}m_2(f).
+  \]
+  Apply Theorem~\ref{thm:QuantitativeFourierWindowNorm} to the coefficient
+  vector \(i\langle h,w\rangle f_h\) to get a further loss at most
+  \(\eta(t,p/q)m_{12}(f)\).  Finally,
+  \(|e^{iu}-1-iu|\leq u^2/2\) gives
+  \[
+  \left\|
+    \delta_w(W_{p/q}^{(q)}(f))
+      -\frac{\beta_x(W_{p/q}^{(q)}(f))-W_{p/q}^{(q)}(f)}{|x|_2}
+  \right\|
+   \leq\frac{\pi(K+2^{-1/2})}{q}m_{22}(f).
+  \]
+  The difference quotient is bounded by the finite Lip-norm.  Take the
+  supremum over \(v\) and use
+  Lemma~\ref{lem:LipNormDirectionalDerivatives} to obtain
+  \eqref{eq:ContinuousLipUpperComparison}.  On \(S_R\),
+  \(m_{12}(f),m_{22}(f)\leq R^2\|f\|_1\) and
+  \(m_2(f)\leq R\|f\|_1\), proving
+  \eqref{eq:AbsoluteLipWindowComparison}.
+\end{proof}
+
+\section{The represented finite-window estimate}
+
+The second qualitative term in Proposition~\ref{prop:FuzzyBridgeReach} can
+be controlled without dilation theory.  It is local on the support of the
+pivot, where the regular projective representations have the same shift and
+only their phases differ.
+
+\begin{proposition}[compressed regular representations]
+  \label{prop:CompressedRegularComparison}
+  Let \(f\) be supported on \(S_R\).  If
+  \(q>2(N+M+R)\), then
+  \begin{equation}\label{eq:CompressedRegularComparison}
+  \left\|
+    \bigl(\pi_t(W_t(f))
+       -\pi_{p,q}(W_{p/q}^{(q)}(f))\bigr)\omega_{N,M}
+  \right\|
+  \leq
+    2\pi|t-p/q|R(N+M)\|f\|_1.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  With the multiplier convention of Chapter~26, the regular representation
+  satisfies
+  \[
+    \pi_t(W_t^h)e_x=e^{2\pi itx_2h_1}e_{x-h}.
+  \]
+  On the support of \(\omega_{N,M}\), one has \(|x|_1<N+M\).  The condition
+  on \(q\) ensures that neither \(x\) nor \(x-h\) crosses the boundary of
+  the centered fundamental domain, so the finite regular representation has
+  the same shift.  Moreover,
+  \[
+    |e^{2\pi itx_2h_1}-e^{2\pi i(p/q)x_2h_1}|
+      \leq2\pi|t-p/q|\,|x_2|\,|h_1|
+      \leq2\pi|t-p/q|R(N+M).
+  \]
+  The difference for one mode is a weighted shift and its norm after right
+  multiplication by the diagonal pivot is bounded by this number.  Sum
+  against \(|f_h|\).
+\end{proof}
+
+\section{Consequences along convergents}
+
+Let \(p_n/q_n\) be a convergent of \(\theta\).  Then
+\begin{equation}\label{eq:ConvergentFiniteWindowEta}
+  \eta(\theta,p_n/q_n)
+    \leq\frac{28\sqrt{2\pi}}{\sqrt{q_nq_{n+1}}}
+       +\frac\pi{q_n}.
+\end{equation}
+Choosing an integer \(K\) of order \(\sqrt{q_n/R}\) in
+\eqref{eq:AbsoluteLipWindowComparison} balances the directional sampling
+and finite-difference errors.  For fixed \(R\), this yields
+\begin{equation}\label{eq:ConvergentLipWindowRate}
+  \left|L_\theta(W_\theta(f))
+       -L_{p_n,q_n}(W_{p_n/q_n}^{(q_n)}(f))\right|
+  \leq
+  O\!\left(
+    \frac{R^2}{\sqrt{q_nq_{n+1}}}
+    +\frac{R^{3/2}}{\sqrt{q_n}}
+    +\frac{R^2}{q_n}
+  \right)\|f\|_1,
+\end{equation}
+with an absolute and explicitly recoverable constant.
+
+Together with Proposition~\ref{prop:LipFourierCoefficientBounds}, the last
+two theorems are uniform on the scalar-free Lip-unit portions of a fixed
+window: use \(4\sqrt{H_R}\) on the continuous side and
+\(2\pi\sqrt{H_R}\) on the finite side.  Thus the two quantities displayed
+in the final section of Chapter~30 now have explicit moduli.  The reach no
+longer contains a qualitative compactness step.  The remaining obstruction
+to a closed propinquity rate is the height: one must still bound the
+supporting rank required to approximate the relevant state spaces.
 
 \begin{thebibliography}{99}
 
@@ -18475,6 +19511,19 @@ Chapter 31: Effective Height and Diophantine Propinquity Rates
   American Mathematical Society,
   Providence, RI,
   1996.
+
+\bibitem{Arveson1969}
+  W. B. Arveson,
+  \textit{Subalgebras of \(C^*\)-algebras},
+  Acta Mathematica \textbf{123} (1969), 141--224,
+  \url{https://doi.org/10.1007/BF02392388}.
+
+\bibitem{GerholdPandeyShalitSolel2021}
+  M. Gerhold, S. K. Pandey, O. M. Shalit and B. Solel,
+  \textit{Dilations of unitary tuples},
+  Journal of the London Mathematical Society (2)
+  \textbf{104}, no.~5 (2021), 2053--2081,
+  \url{https://doi.org/10.1112/jlms.12491}.
 
 \bibitem{ElliottEvans1993}
   G. A. Elliott and D. E. Evans,

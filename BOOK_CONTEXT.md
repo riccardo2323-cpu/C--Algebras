@@ -151,12 +151,22 @@ rotation algebra itself and retains its topological direction.
 30. **Finite windows and arithmetic defects**: Fourier-energy coefficient
     estimates, `O(R/M)` continuous and finite pivot bounds, collision
     thresholds, and an explicit convergent-dependent multiplication defect.
+31. **Dilations and the Haagerup--Rørdam distance**: completely positive
+    maps, Arveson's extension theorem, Stinespring dilation, quasicentral
+    approximate units, Glimm approximation, Voiculescu absorption, and the
+    explicit estimate
+    `d_HR(u,v) <= 28 sqrt(1-c^{-2}) <= 56 d_D(u,v)^{1/2}`.
+32. **Quantitative perturbations of rotation algebras**: faithful Weyl
+    representations, the Gerhold--Pandey--Shalit--Solel Hölder estimate,
+    quantitative finite-Fourier-window norm and Lip-norm comparisons, and a
+    compressed regular-representation estimate for the fuzzy-torus pivot.
 
-The open target is Chapter 31: an effective state-space approximation and a
-quantitative finite-window reach comparison. Both are required before the
-parameters can be optimized into a proved universal propinquity rate. No such
-rate or originality claim should be stated without a complete proof and a
-primary-source survey.
+The reach estimates that were qualitative at the end of Chapter 30 now have
+explicit moduli. The open target is Chapter 33: an effective state-space
+approximation for the height, including an explicit supporting rank. Only
+after that estimate is proved should all parameters be optimized into a
+proved universal propinquity rate. No such rate or originality claim should
+be stated without a complete proof and a primary-source survey.
 
 ## Principal sources already used
 
@@ -185,6 +195,10 @@ The bibliography and `Biblio/` include or support work from:
   tori;
 - Drucker--de Wolf for a concise published account of the classical Jackson
   kernel construction.
+- Arveson and Davidson for completely positive extensions, Glimm
+  approximation, and Voiculescu absorption;
+- Gerhold--Pandey--Shalit--Solel for dilation distance and quantitative
+  perturbations of noncommutative tori.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.
