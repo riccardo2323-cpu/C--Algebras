@@ -2,6 +2,13 @@
 
 Data della revisione: 5 dicembre 2026.
 
+**Stato al 9 dicembre 2026.** Le proposte sono state ricontrollate contro le
+fonti primarie e applicate al libro. La stima energetica è stata inoltre
+estesa, con una dimostrazione separata, al toro fuzzy: ciò migliora anche il
+costo finito del pivot da ordine `R²/M` a ordine `R/M`. Questo documento resta
+come traccia della revisione; le formule definitive sono quelle del sorgente
+corrente.
+
 ## Scopo e versione esaminata
 
 Questo documento serve come consegna operativa per revisionare la Parte V del libro, capitoli 29–30, senza ricostruire la conversazione precedente. Distingue correzioni necessarie, miglioramenti facoltativi dimostrati e lavoro quantitativo ancora aperto.
@@ -12,7 +19,9 @@ Questo documento serve come consegna operativa per revisionare la Parte V del li
 - Parte V: circa righe 17823–18302. I numeri di riga sono indicativi e possono cambiare; cercare soprattutto le etichette LaTeX riportate sotto.
 - La revisione riguarda i due capitoli e i passaggi della Parte IV necessari a interpretarli. Non certifica l'intero libro né l'originalità dei risultati.
 
-Non sono state applicate modifiche al libro durante questa revisione. Il documento contiene proposte da verificare contro la versione corrente prima di implementarle. Il testo da inserire nel libro deve restare in inglese.
+Al momento della revisione originaria non erano state applicate modifiche al
+libro. Esse sono state successivamente verificate e implementate. Il testo del
+libro resta in inglese.
 
 ## 1. Risultati da conservare
 
@@ -25,9 +34,9 @@ Le dimostrazioni e le costanti seguenti sono state ricontrollate direttamente. L
 | `lem:JacksonMoment` | Corretti normalizzazione e limite superiore del primo momento |
 | `thm:JacksonSmoothing` | Corretti errore continuo, contrattività e termine discreto `12π(m+1)/q²`, sotto `q>4m` |
 | `prop:LipFourierCoefficientBounds` | Corrette le stime continue e finite con le ipotesi indicate |
-| `prop:QuantitativePivotCost` | Corrette le maggiorazioni quadratiche in `R`, usando il lemma sul pivot e la sua condizione di supporto |
+| `prop:QuantitativePivotCost` | Le maggiorazioni originarie erano valide ma sono state sostituite dalle stime energetiche di ordine `R/M`, nel caso continuo e in quello finito |
 | `prop:TwistedConvolutionDefect` | Corretta la stima non stretta generale; correggere il caso degenere nella versione stretta per i convergenti |
-| `eq:LipBallConvolutionDefect` | Corretta la stima con `64πR⁴/(q_n q_{n+1})`; migliorabile, non falsa |
+| `eq:LipBallConvolutionDefect` | La stima originaria era valida ma è stata migliorata a `32πR²H_R/(q_n q_{n+1})` |
 
 Controlli utili per chi modifica il testo:
 
@@ -197,7 +206,12 @@ $$
 
 Il coefficiente scalare non contribuisce. Si può mantenere `a_0=0` per coerenza con il testo.
 
-**Implementazione:** introdurre M1 prima di `prop:QuantitativePivotCost`, aggiornare la sua sola stima continua e la discussione successiva. Non sostituire la stima finita usando questa dimostrazione: la Lip-norm finita è definita da un'azione discreta, che richiede un argomento separato. Nella tabella finale distinguere costo continuo migliorato e costo finito ancora quadratico; non dichiarare automaticamente migliorato il costo globale del ponte.
+**Implementazione:** M1 è stata introdotta prima di
+`prop:QuantitativePivotCost`. Per il caso finito non basta copiare questa
+dimostrazione: nel libro è stato aggiunto l'argomento separato richiesto,
+usando una traslazione elementare dell'azione duale, l'ortogonalità per la
+traccia normalizzata e la disuguaglianza del seno. Esso dà
+`Σ|h|₂²|b_h|²≤(π²/2)L_{p,q}(b)²` e quindi un costo finito di ordine `R/M`.
 
 ### M3. Migliorare il budget dei coefficienti continui
 
@@ -301,7 +315,8 @@ Xiao Xiong, Quanhua Xu, Zhi Yin, *Sobolev, Besov and Triebel–Lizorkin spaces o
 Andrew Drucker, Ronald de Wolf, *Uniform Approximation by (Quantum) Polynomials*, versione datata 10 agosto 2010.
 
 - [PDF degli autori](https://homepages.cwi.nl/~rdewolf/publ/qc/jackson-qic.pdf)
-- Pagina 9, formula (7): kernel di Jackson come quadrato normalizzato del kernel di Fejér, grado e approssimazione.
+- Sezione 5, formula (12) nella versione pubblicata: kernel di Jackson come
+  quadrato normalizzato del kernel di Fejér, grado e approssimazione.
 - Uso: documentare il carattere classico della costruzione. Le costanti specifiche del capitolo 29 restano dimostrate dai calcoli del libro.
 
 ## 6. Consegna operativa per la chat che applicherà le modifiche
@@ -310,7 +325,9 @@ Andrew Drucker, Ronald de Wolf, *Uniform Approximation by (Quantum) Polynomials*
 2. Applicare C1–C3; allineare i rinvii C4 consultando la versione effettivamente citata.
 3. Integrare una citazione per il carattere classico del kernel di Jackson.
 4. Se si adottano M1–M4, inserirne le dimostrazioni complete in inglese, esplicitando la normalizzazione angolare e il loro ambito continuo.
-5. Aggiornare le formule riepilogative senza attribuire al caso finito miglioramenti non dimostrati.
+5. Aggiornare le formule riepilogative; l'estensione finita richiede e ora
+   possiede un argomento separato basato sull'azione duale a un passo e sulla
+   traccia normalizzata.
 6. Precisare la roadmap secondo la sezione 4. Non promuovere il capitolo 31 commentato a risultato dimostrato.
 7. Ricontrollare etichette, rinvii, bibliografia e tutte le condizioni congiunte sui parametri; compilare il documento e controllare il rendering delle formule modificate.
 8. Riportare quali interventi sono stati applicati e quali questioni restano aperte. Non inventare dimostrazioni mancanti e non presentare una stima locale come tasso globale di propinquity.

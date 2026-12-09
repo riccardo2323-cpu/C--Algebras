@@ -16949,7 +16949,7 @@ Indeed, if \(u\) and \(v\) denote the canonical unitaries associated with
 \((1,0)\) and \((0,1)\), respectively, then
 \(vu=e^{2\pi ip/q}uv\) and \(u^q=v^q=1\).  The displayed multiplier is
 cohomologous to the skew-bicharacter convention used in
-\cite[Section~3.1]{Latremoliere2015Fuzzy}; changing a multiplier by a
+\cite[Section~3]{Latremoliere2015Fuzzy}; changing a multiplier by a
 coboundary gives an isomorphic twisted group \cstar.  We use the above
 representative because it agrees directly with the convention
 \(VU=e^{2\pi i\theta}UV\) fixed earlier in this book.
@@ -17011,12 +17011,13 @@ and let \(\ell_q\) denote its restriction to \(\mathbb U_q^2\).  Define
   bounded.  Theorem~\ref{thm:RieffelTotalBoundedness} gives the Lip-norm
   property, while Proposition~\ref{prop:ActionLeibniz} gives the Leibniz
   inequalities.  This is the two-dimensional matrix case of
-  \cite[Theorem-Definition~3.2.1]{Latremoliere2015Fuzzy}.
+  \cite[Theorem~3.15]{Latremoliere2015Fuzzy}.
 \end{proof}
 
 The finite Lip-norm is just as explicit on its Fourier basis.  For
 \(r\in\mathbb Z_q\), let \(\widetilde r\) denote a representative of
-smallest absolute value.
+smallest absolute value.  As for \(L_\theta\), we use the same symbol
+\(L_{p,q}\) for the natural complex extension of the seminorm.
 
 \begin{proposition}\label{prop:FuzzyMonomialLipNorm}
   For \(0\leq m,n<q\),
@@ -17024,7 +17025,7 @@ smallest absolute value.
     L_{p,q}(D_{p,q}^mC_q^n)
       =\max_{(r,s)\in\mathbb Z_q^2\setminus\{(0,0)\}}
        \frac{|e^{2\pi i(mr+ns)/q}-1|}
-       {\dfrac{2\pi}{q}\sqrt{\widetilde r^{,2}+\widetilde s^{,2}}}.
+       {\dfrac{2\pi}{q}\sqrt{\widetilde r^{2}+\widetilde s^{2}}}.
   \end{equation}
   If \(q\geq2\), then
   \[
@@ -17045,7 +17046,7 @@ smallest absolute value.
   \(e^{2\pi i(mr+ns)/q}\), while the restricted geodesic length is
   \[
     \frac{2\pi}{q}
-       \sqrt{\widetilde r^{,2}+\widetilde s^{,2}}.
+       \sqrt{\widetilde r^{2}+\widetilde s^{2}}.
   \]
   This proves \eqref{eq:FuzzyMonomialLipFormula}.  For \((m,n)=(1,0)\),
   taking \(s=0\) minimizes the denominator for each \(r\), and the
@@ -17132,7 +17133,7 @@ scalar.
   \(C^*(\mathbb Z^2,\sigma_t)\).  Pointwise convergence
   \(\sigma_{t_j}\to\sigma_\theta\), with the acting group fixed equal to
   \(\mathbb T^2\), is the case \(c=(\infty,\infty)\) of
-  \cite[Theorem~5.2.5]{Latremoliere2015Fuzzy}.  That theorem gives the
+  \cite[Theorem~5.12]{Latremoliere2015Fuzzy}.  That theorem gives the
   asserted convergence for the quantum propinquity.  Rieffel's earlier
   result gives the corresponding convergence for quantum
   Gromov--Hausdorff distance; see
@@ -17161,7 +17162,7 @@ different approximation procedures.
 \chapter{Explicit Bridges for Fuzzy Tori}
 
 We now specialize the explicit construction of
-\cite[Sections~3.3--5.2]{Latremoliere2015Fuzzy} to two-dimensional rotation
+\cite[Sections~3--5]{Latremoliere2015Fuzzy} to two-dimensional rotation
 algebras.  The proof has three ingredients.  Fourier convolution reduces
 the Lip-balls to a fixed finite set of modes; all algebras are represented
 on one Hilbert space; and a finite-rank diagonal pivot suppresses the
@@ -17235,7 +17236,7 @@ normalized sum over \(\mathbb U_q^2\).
   \(\phi\)-sums equal one, and reduction modulo \(q\) is injective on
   \(S\).  The same computation then proves both estimates for the fuzzy
   tori.  This is the
-  specialization of \cite[Theorem~3.3.2]{Latremoliere2015Fuzzy}.
+  specialization of \cite[Theorem~3.19]{Latremoliere2015Fuzzy}.
 \end{proof}
 
 \section{An explicit Fej\'er window}
@@ -17359,7 +17360,8 @@ construction that will be used below.
   \(T\) turns this coefficientwise convergence into norm convergence on a
   finite-dimensional range.  Continuity of the \(C^*\)-norms and of the
   Lip-norms on a fixed Fourier space is the continuous-field result
-  \cite[Theorems~4.2.1 and~4.2.7]{Latremoliere2015Fuzzy}.  Uniformity on
+  \cite[Theorem~4.10, Corollary~4.12, and
+  Theorem~4.16]{Latremoliere2015Fuzzy}.  Uniformity on
   bounded sets follows because the coefficient space is finite-dimensional.
 \end{proof}
 
@@ -17408,7 +17410,7 @@ the range of the projection
   and \(\bigl||x-h|_1-|x|_1\bigr|\leq|h|_1\).  Taking the supremum over
   the orthonormal basis gives the inequality.  In the finite case the
   support condition prevents wrap-around.  This is
-  \cite[Theorem~5.1.5]{Latremoliere2015Fuzzy} in dimension two.
+  \cite[Theorem~5.6]{Latremoliere2015Fuzzy} in dimension two.
 \end{proof}
 
 \section{Control of the height}
@@ -17450,7 +17452,7 @@ defines the normal state
   \]
   a common sufficiently large \(N\) preserves the required density.  This
   is the argument of
-  \cite[Lemmas~5.2.2--5.2.3]{Latremoliere2015Fuzzy}.
+  \cite[Lemmas~5.9--5.10]{Latremoliere2015Fuzzy}.
 \end{proof}
 
 The finite-dimensional state spaces attached to a fixed collection of
@@ -17493,7 +17495,7 @@ is the only continuous-field result about states needed in the proof.
   smoothed Lip-balls; estimate \eqref{eq:SmoothingNormEstimate} adds at most
   \(\varepsilon/2\) when one returns to the full Lip-balls.  Thus the two
   Hausdorff distances in the definition of height are at most
-  \(\varepsilon\).  This is the specialized form of Claims~5.2.6--5.2.7
+  \(\varepsilon\).  This is the specialized form of Claims~5.13--5.14
   in \cite{Latremoliere2015Fuzzy}.
 \end{proof}
 
@@ -17559,7 +17561,7 @@ is the only continuous-field result about states needed in the proof.
   \(\varepsilon\).  Reversing the roles of the two algebras gives the
   opposite approximation of Lip-balls.  Their Hausdorff distance, and
   hence the reach, is at most \(\varepsilon\).  These are precisely the
-  reach estimates in Claim~5.2.8 of
+  reach estimates in Claim~5.15 of
   \cite{Latremoliere2015Fuzzy}, written for \(d=2\).
 \end{proof}
 
@@ -17584,7 +17586,7 @@ that will be applied to continued fractions.
   \(\gamma_{p,q}^{N,M}\) of length at most \(\varepsilon\), after an
   immaterial shrinking of \(\varepsilon\) in their construction.
   Proposition~\ref{prop:SingleBridgeBound} gives the asserted inequality.
-  This is Theorem~5.2.5 of \cite{Latremoliere2015Fuzzy} for the family of
+  This is Theorem~5.12 of \cite{Latremoliere2015Fuzzy} for the family of
   two-dimensional rotation cocycles.
 \end{proof}
 
@@ -17683,8 +17685,9 @@ Consequently, if \(|x|_1,|y|_1\leq R\), then
   \(\sigma_t(x,y)\).  Compactness of the relevant coefficient balls makes
   this dependence uniform.  Hence there is a common tolerance \(\eta\)
   and a threshold \(Q\) for which both height and reach are smaller than
-  \(\varepsilon\).  This is the quantitative content of Claims~5.2.6--5.2.9
-  in \cite{Latremoliere2015Fuzzy}.
+  \(\varepsilon\).  This is the qualitative content of
+  Claims~5.13--5.15 and Conclusion~5.16 in
+  \cite{Latremoliere2015Fuzzy}.
 \end{proof}
 
 For a convergent, Corollary~\ref{cor:CFConvergenceAndBounds} and
@@ -17833,9 +17836,10 @@ algebra and on its matrix models.  The second estimates Fourier
 coefficients, the loss caused by the pivot, and the arithmetic defect of
 twisted multiplication on a finite window.  Every result in these two
 chapters is proved with explicit constants.  The remaining passage from
-these estimates to a closed propinquity rate requires an effective
-state-space approximation; that question is left for the next chapter
-and is not assumed here.
+these estimates to a closed propinquity rate requires both an effective
+state-space approximation and quantitative control of the finite-window
+reach comparison.  Those questions are left for the next chapter and are
+not assumed here.
 
 \chapter{Quantitative Fourier Smoothing}
 
@@ -17955,6 +17959,11 @@ loss.
 
 \section{A Jackson-type window}
 
+The kernel used below is the classical Jackson kernel: the square of a
+Fej\'er kernel, normalized to have integral one.  This construction and
+its role in Jackson's approximation theorem are recalled, for example,
+in \cite[Section~5, in particular formula~(12)]{DruckerDeWolf2011}.
+
 For \(m\geq1\), set
 \begin{equation}\label{eq:JacksonKernelDefinition}
   c_m=\int_{\mathbb T}F_m(z)^2\,dm(z),
@@ -18069,7 +18078,8 @@ formula as in \eqref{eq:FourierSmoothingOperator}.
   \eqref{eq:FiniteJacksonLip} and \eqref{eq:FiniteJacksonNorm}.
 \end{proof}
 
-Thus a window of radius \(R=2m\) approximates either Lip-ball with error
+Thus, by taking \(R=4m\), the square \([-2m,2m]^2\) is contained in
+\(S_R\), and the corresponding window approximates either Lip-ball with error
 \(O(R^{-1})\); on the fuzzy torus there is the additional, explicit
 aliasing term \(O(Rq^{-2})\).
 
@@ -18081,7 +18091,7 @@ space: the size of its coefficient ball, the commutator with the bridge
 pivot, and the change in twisted multiplication when the parameter is
 replaced by a rational approximant.
 
-For \(R\geq1\), write
+For \(R\in\mathbb N\), \(R\geq1\), write
 \[
   S_R=\{h\in\mathbb Z^2:|h|_1\leq R\}.
 \]
@@ -18104,7 +18114,8 @@ separately, because an action Lip-norm vanishes on scalars.
   \end{equation}
   and hence
   \begin{equation}\label{eq:ContinuousCoefficientBudget}
-    \sum_{h\in S_R}|a_h|\leq4\sqrt2\,R L_\theta(a).
+    \sum_{h\in S_R}|a_h|\leq4\sqrt{H_R}\,L_\theta(a),
+    \qquad H_R=\sum_{k=1}^R\frac1k.
   \end{equation}
 
   Let instead
@@ -18117,7 +18128,7 @@ separately, because an action Lip-norm vanishes on scalars.
     |b_h|&\leq
       \frac{\pi L_{p,q}(b)}{\sqrt2\,|h|_2}
       \qquad(h\neq0),\label{eq:FiniteCoefficientDecay}\\
-    \sum_{h\in S_R}|b_h|&\leq4\pi R L_{p,q}(b).
+    \sum_{h\in S_R}|b_h|&\leq2\pi\sqrt{H_R}\,L_{p,q}(b).
       \label{eq:FiniteCoefficientBudget}
   \end{align}
 \end{proposition}
@@ -18143,10 +18154,47 @@ separately, because an action Lip-norm vanishes on scalars.
   Lip-contractivity of the finite Fourier projection proves
   \eqref{eq:FiniteCoefficientDecay}.
 
-  Finally, the shell \(|h|_1=k\) has \(4k\) points, and
-  \(|h|_2\geq k/\sqrt2\).  Summing
-  \eqref{eq:ContinuousCoefficientDecay} and
-  \eqref{eq:FiniteCoefficientDecay} over \(1\leq k\leq R\) yields
+  For the sharper sums, let \(\delta_j\) be the canonical derivations
+  \(\delta_j(W_\theta^h)=ih_jW_\theta^h\).  These are the infinitesimal
+  generators of the two coordinate actions, and therefore
+  \(\|\delta_j(a)\|\leq L_\theta(a)\).  Orthogonality of the Fourier
+  monomials for the canonical trace gives
+  \begin{equation}\label{eq:ContinuousFourierEnergy}
+    \sum_{h\in S_R}|h|_2^2|a_h|^2
+      =\sum_{j=1}^2\|\delta_j(a)\|_{2,\tau}^2
+      \leq2L_\theta(a)^2.
+  \end{equation}
+  We use the normalization \(\delta_j=(2\pi)^{-1}\partial_j\) relative
+  to the derivations in \cite[Section~2.1]{XiongXuYin2018}; the Fourier
+  orthogonality and trace are recalled in Section~1.2 of that reference.
+
+  In the finite case, let \(\beta_j\) be the dual action by one step in
+  the \(j\)-th coordinate.  Since that step has length \(2\pi/q\),
+  \[
+    \|\beta_j(b)-b\|_{2,\operatorname{tr}_q}
+       \leq\frac{2\pi}{q}L_{p,q}(b).
+  \]
+  The modes in \(S_R\) are distinct modulo \(q\), and hence orthonormal
+  for the normalized matrix trace.  Thus
+  \[
+    \|\beta_j(b)-b\|_{2,\operatorname{tr}_q}^2
+      =4\sum_{h\in S_R}\sin^2\!\left(\frac{\pi h_j}{q}\right)|b_h|^2.
+  \]
+  Since \(|h_j|\leq R\leq q/4\) and
+  \(\sin x\geq2x/\pi\) on \([0,\pi/2]\), it follows that
+  \begin{equation}\label{eq:FiniteFourierEnergy}
+    \sum_{h\in S_R}|h|_2^2|b_h|^2
+      \leq\frac{\pi^2}{2}L_{p,q}(b)^2.
+  \end{equation}
+
+  Finally, the shell \(|h|_1=k\) has \(4k\) points and
+  \(|h|_2\geq k/\sqrt2\), so
+  \[
+    \sum_{h\in S_R\setminus\{0\}}\frac1{|h|_2^2}
+      \leq8H_R.
+  \]
+  Cauchy--Schwarz, first with \eqref{eq:ContinuousFourierEnergy} and then
+  with \eqref{eq:FiniteFourierEnergy}, proves
   \eqref{eq:ContinuousCoefficientBudget} and
   \eqref{eq:FiniteCoefficientBudget}.
 \end{proof}
@@ -18164,7 +18212,11 @@ separately, because an action Lip-norm vanishes on scalars.
   If two points of \(S_R\) have the same reduction, each coordinate of
   their difference is a multiple of \(q\) and has absolute value at most
   \(2R\).  Thus the difference is zero when \(q>2R\).  Apply the same
-  argument to \(S_{2R}\) for the second assertion.
+  argument to \(S_{2R}\) for the second assertion.  For completeness,
+  \(S_R+S_R=S_{2R}\): one inclusion follows from the triangle
+  inequality, while for \(z\in S_{2R}\) one may split a shortest lattice
+  path from \(0\) to \(z\), after its first \(\min\{R,|z|_1\}\) steps,
+  into two vectors belonging to \(S_R\).
 \end{proof}
 
 \begin{proposition}[the explicit cost of the pivot]
@@ -18172,13 +18224,13 @@ separately, because an action Lip-norm vanishes on scalars.
   Let \(a=\sum_{h\in S_R}a_hW_\theta^h\) with \(a_0=0\).  Then
   \begin{equation}\label{eq:ContinuousPivotCost}
     \|[\omega_{N,M},\pi_\theta(a)]\|
-      \leq\frac{2\sqrt2\,R(R+1)}{M}L_\theta(a).
+      \leq\frac{2\sqrt{2R(R+1)}}{M}L_\theta(a).
   \end{equation}
   If \(b=\sum_{h\in S_R}b_hW_{p/q}^h\), \(b_0=0\), \(q\geq4R\), and
   the support condition of Lemma~\ref{lem:PivotCommutator} holds, then
   \begin{equation}\label{eq:FinitePivotCost}
     \|[\omega_{N,M},\pi_{p,q}(b)]\|
-      \leq\frac{2\pi R(R+1)}{M}L_{p,q}(b).
+      \leq\frac{\sqrt2\,\pi\sqrt{R(R+1)}}{M}L_{p,q}(b).
   \end{equation}
 \end{proposition}
 
@@ -18188,21 +18240,21 @@ separately, because an action Lip-norm vanishes on scalars.
     \|[\omega_{N,M},\pi_t(W_t(f))]\|
        \leq\frac1M\sum_{h\in S_R}|f(h)|\,|h|_1.
   \]
-  On the shell \(|h|_1=k\),
-  \eqref{eq:ContinuousCoefficientDecay} bounds each coefficient by
-  \(\sqrt2 L_\theta(a)/k\).  The contribution of that shell after
-  multiplication by \(|h|_1\) is at most
-  \(4\sqrt2 kL_\theta(a)\).  Summing
-  \(k=1,\ldots,R\) proves \eqref{eq:ContinuousPivotCost}.  The finite
-  estimate follows identically from the bound
-  \(|b_h|\leq\pi L_{p,q}(b)/|h|_1\), which is a consequence of
-  \eqref{eq:FiniteCoefficientDecay}.
+  Since \(|h|_1^2\leq2|h|_2^2\) and
+  \(|S_R\setminus\{0\}|=2R(R+1)\), Cauchy--Schwarz gives
+  \[
+    \sum_{h\in S_R}|f(h)|\,|h|_1
+      \leq2\sqrt{R(R+1)}
+         \left(\sum_{h\in S_R}|h|_2^2|f(h)|^2\right)^{1/2}.
+  \]
+  Applying \eqref{eq:ContinuousFourierEnergy} proves
+  \eqref{eq:ContinuousPivotCost}; applying
+  \eqref{eq:FiniteFourierEnergy} proves \eqref{eq:FinitePivotCost}.
 \end{proof}
 
-The quadratic factor in \(R\) is important: mode-by-mode commutator
-control does not automatically produce an \(O(R/M)\) estimate on the
-whole Lip-ball.  Any sharper global rate must either improve the
-coefficient summation or use a pivot adapted to the window.
+The Fourier-energy estimate is essential here: summing the
+mode-by-mode coefficient bounds would lose an additional factor of
+order \(R\).
 
 \section{Twisted multiplication on a fixed window}
 
@@ -18225,7 +18277,7 @@ It is the coefficient vector of \(W_t(f)W_t(g)\).
   If \(p_n/q_n\) is a convergent of \(\theta\), then
   \begin{equation}\label{eq:ConvergentTwistedConvolutionDefect}
     \|f*_\theta g-f*_{p_n/q_n}g\|_1
-       <\frac{2\pi R^2}{q_nq_{n+1}}\,
+       \leq\frac{2\pi R^2}{q_nq_{n+1}}\,
           \|f\|_1\|g\|_1.
   \end{equation}
 \end{proposition}
@@ -18240,7 +18292,7 @@ It is the coefficient vector of \(W_t(f)W_t(g)\).
   Insert this estimate in \eqref{eq:TwistedConvolutionDefinition}, sum
   over \(z\), and use the convolution inequality on \(\ell^1(\mathbb
   Z^2)\).  The convergent estimate follows from
-  \(|\theta-p_n/q_n|<1/(q_nq_{n+1})\).
+  \(|\theta-p_n/q_n|\leq1/(q_nq_{n+1})\).
 \end{proof}
 
 For example, if \(f(0)=g(0)=0\), both
@@ -18250,39 +18302,51 @@ Proposition~\ref{prop:LipFourierCoefficientBounds} gives the completely
 explicit estimate
 \begin{equation}\label{eq:LipBallConvolutionDefect}
   \|f*_\theta g-f*_{p_n/q_n}g\|_1
-     <\frac{64\pi R^4}{q_nq_{n+1}}.
+     \leq\frac{32\pi R^2H_R}{q_nq_{n+1}}.
 \end{equation}
-The power \(R^4\) is not asserted to be optimal.  It records exactly the
-cost of combining the uniform cocycle estimate with the elementary
-coefficient budget.
+This is the cost of combining the uniform cocycle estimate with the
+Fourier-energy coefficient budget.
 
 \section{The remaining obstruction}
 
-The preceding two chapters make four parts of the bridge construction
-effective:
+The preceding two chapters make the following parts of the bridge
+construction effective:
 \[
   \begin{array}{c|c}
     \text{operation}&\text{explicit loss}\\ \hline
-    \text{Jackson-type smoothing on }A_\theta
-      &O(R^{-1})\\
+    \text{Jackson-type smoothing}&O(R^{-1})\\
     \text{finite-grid aliasing}&O(Rq^{-2})\\
-    \text{pivot commutator on a Fourier Lip-ball}&O(R^2M^{-1})\\
+    \text{coefficient budget}&O(\sqrt{\log R})\\
+    \text{continuous and finite pivot commutators}&O(RM^{-1})\\
     \text{cocycle defect for }p_n/q_n
       &O(R^2(q_nq_{n+1})^{-1})
   \end{array}
 \]
-and Proposition~\ref{prop:LipFourierCoefficientBounds} supplies explicit
-coefficient budgets whenever products of modes must be estimated.
+The Jackson window lies in \(S_{4m}\).  Thus, if the collision-free
+product estimate is also required, the simultaneous sufficient
+condition is \(q>16m\), rather than merely the condition \(q>4m\) needed
+for the Jackson smoothing map itself.
 
-What is not yet effective is the height argument in
-Proposition~\ref{prop:FuzzyBridgeHeight}.  There the restrictions of
-states to a finite Fourier space are covered by finitely many normal
-states supported in \(P_NH\).  Compactness proves that such an \(N\)
-exists, but the cited proof does not give a closed bound for \(N\) in
-terms of the window radius and the target accuracy.  Without that bound,
-optimizing \(R\), \(M\), and \(q_n\) cannot produce a proved universal
-rate for the propinquity.  The next chapter will address precisely this
-state-space problem; no solution of it is assumed in the results above.
+Two qualitative compactness steps still prevent these estimates from
+forming a closed propinquity rate.  First, in the height argument of
+Proposition~\ref{prop:FuzzyBridgeHeight}, restrictions of states to a
+finite Fourier space are covered by finitely many normal states supported
+in \(P_NH\).  Compactness proves that a suitable \(N\) exists, but does
+not give a bound for it in terms of the window radius and the target
+accuracy.  Second, the reach argument in
+Proposition~\ref{prop:FuzzyBridgeReach} uses uniform continuity on the
+finite coefficient sphere to control both
+\[
+  |L_\theta(W_\theta(f))-L_{p,q}(W_{p/q}(f))|
+  \quad\text{and}\quad
+  \|(\pi_\theta(W_\theta(f))-\pi_{p,q}(W_{p/q}(f)))\omega_{N,M}\|.
+\]
+Claim~5.15 of \cite{Latremoliere2015Fuzzy} proves that these quantities
+become small, but supplies no modulus in \(|\theta-p/q|\) for the full
+coefficient ball.  Consequently an effective height estimate is
+necessary but not sufficient: a quantitative finite-window Lip-norm and
+representation comparison, or a different reach argument, is also
+required.  No solution of either problem is assumed above.
 
 \begin{comment}
 PART V ROADMAP -- OPEN CHAPTER (DO NOT PROMOTE TO THE TEXT YET)
@@ -18291,13 +18355,15 @@ Chapter 31: Effective Height and Diophantine Propinquity Rates
 
 1. Replace the compactness step in Proposition~\ref{prop:FuzzyBridgeHeight}
    by a quantitative approximation of the state space restricted to a
-   Fourier window.
-2. Derive an explicit bound for the supporting rank N in terms of the
-   window radius R and an error epsilon.
-3. Combine that bound with Theorem~\ref{thm:JacksonSmoothing},
+   Fourier window, and bound the supporting rank N in terms of R and
+   epsilon.
+2. Prove quantitative finite-window bounds for the Lip-norm comparison
+   and for the represented operators compressed by the pivot.
+3. Satisfy the resulting joint constraints on N, M, R, and q; then combine
+   them with Theorem~\ref{thm:JacksonSmoothing},
    Proposition~\ref{prop:QuantitativePivotCost}, and
    Proposition~\ref{prop:TwistedConvolutionDefect}.
-4. Only after Step 2 is proved, optimize the parameters and state a
+4. Only after Steps 1--3 are proved, optimize the parameters and state a
    propinquity rate along the convergents p_n/q_n.
 \end{comment}
 
@@ -18593,6 +18659,20 @@ Chapter 31: Effective Height and Diophantine Propinquity Rates
   M\"unster Journal of Mathematics
   \textbf{8}, no.~1 (2015), 57--98,
   \url{https://doi.org/10.17879/65219678202}.
+
+\bibitem{DruckerDeWolf2011}
+  A. Drucker and R. de Wolf,
+  \textit{Uniform approximation by (quantum) polynomials},
+  Quantum Information \& Computation
+  \textbf{11}, nos.~3--4 (2011), 215--225,
+  \url{https://arxiv.org/abs/1008.1599}.
+
+\bibitem{XiongXuYin2018}
+  X. Xiong, Q. Xu and Z. Yin,
+  \textit{Sobolev, Besov and Triebel--Lizorkin spaces on quantum tori},
+  Memoirs of the American Mathematical Society
+  \textbf{252}, no.~1204 (2018),
+  \url{https://doi.org/10.1090/memo/1204}.
 
 \bibitem{Ostrowski1922}
   A. Ostrowski,

@@ -1,10 +1,13 @@
 # Current status and next work
 
-Last updated: 4 December 2026.
+Last updated: 9 December 2026.
 
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 28.
+- Part V is present through Chapter 30, with quantitative Fourier smoothing,
+  Fourier-energy estimates, improved `O(R/M)` pivot costs, and arithmetic
+  defect bounds.
 - Part III culminates in the Elliott--Evans AT decomposition.
 - Part IV develops compact quantum metric spaces, the propinquity, fuzzy tori,
   explicit bridges, and convergence along the continued-fraction convergents.
@@ -19,30 +22,24 @@ Last updated: 4 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 315 PDF pages.
+- Current length: 327 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
-- Three pre-existing `Underfull \vbox` warnings remain on PDF pages 73, 90,
-  and 91.
-
-Any later check should compare against this baseline and must not describe
-those three warnings as newly introduced.
+- The current build log contains no `Overfull` or `Underfull` box warnings.
 
 ## Immediate next decision
 
-Design Part V only after a primary-source survey of quantitative fuzzy-torus
-convergence and Diophantine dependence. The first concrete question is whether
-partial quotients or Diophantine type yield effective bounds for the
-propinquity beyond the fixed-Fourier-window cocycle estimate already proved in
-Chapter 28.
+Chapter 31 is intentionally open. A closed propinquity rate requires both:
 
-Before writing Part V:
+- a quantitative replacement for the compactness argument controlling the
+  height, including an explicit supporting rank;
+- quantitative finite-window bounds for the Lip-norm and represented-operator
+  comparisons used in the reach.
 
-- survey primary literature for quantitative rates and nearby open problems;
-- distinguish established estimates from plausible extrapolations;
-- agree with Riccardo on a precise theorem target;
-- do not state a universal propinquity rate unless it is proved in full.
+Only after both estimates are proved should the parameters be optimized along
+continued-fraction convergents. Do not infer a global rate from the already
+proved local cocycle and pivot estimates alone.
 
 ## Longer-term targets
 

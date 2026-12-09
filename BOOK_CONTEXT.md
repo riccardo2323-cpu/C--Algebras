@@ -23,10 +23,12 @@ speculative claims.
 
 ## Current state
 
-Parts I--IV are written through Chapter 28. The current PDF has 315 pages.
+Parts I--V are written through Chapter 30. The current PDF has 327 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra; Part IV establishes convergence of fuzzy tori to the
-quantum torus for the quantum Gromov--Hausdorff propinquity.
+quantum torus for the quantum Gromov--Hausdorff propinquity. Part V has begun
+the quantitative analysis but deliberately stops before claiming a closed
+propinquity rate.
 
 ### Part I: Foundations of C*-Algebras and K-Theory
 
@@ -142,13 +144,19 @@ rotation algebra itself and retains its topological direction.
     `2\pi R^2/(q_nq_{n+1})` and worked golden, silver, and large-partial-
     quotient examples.
 
-## Planned later part
+### Part V: Quantitative Approximation and Diophantine Rates
 
-- **Part V**: investigate the interaction between fuzzy tori and Diophantine
-  properties of `\theta`, especially whether continued-fraction data yield
-  effective propinquity bounds or reveal underexplored phenomena. This is a
-  research target: no universal rate or original theorem should be asserted
-  without a complete proof and a primary-source survey.
+29. **Quantitative Fourier smoothing**: explicit Fejer and Jackson windows,
+    including continuous and finite-grid error bounds.
+30. **Finite windows and arithmetic defects**: Fourier-energy coefficient
+    estimates, `O(R/M)` continuous and finite pivot bounds, collision
+    thresholds, and an explicit convergent-dependent multiplication defect.
+
+The open target is Chapter 31: an effective state-space approximation and a
+quantitative finite-window reach comparison. Both are required before the
+parameters can be optimized into a proved universal propinquity rate. No such
+rate or originality claim should be stated without a complete proof and a
+primary-source survey.
 
 ## Principal sources already used
 
@@ -173,6 +181,10 @@ The bibliography and `Biblio/` include or support work from:
   actions;
 - Latremoliere for the quantum propinquity and convergence of fuzzy tori.
 - Lawton for the matrix-bundle model of rational rotation algebras.
+- Xiong--Xu--Yin for Fourier analysis and canonical derivations on quantum
+  tori;
+- Drucker--de Wolf for a concise published account of the classical Jackson
+  kernel construction.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.
