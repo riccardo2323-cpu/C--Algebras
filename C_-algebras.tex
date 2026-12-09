@@ -17334,6 +17334,25 @@ Although the regular representation of the finite twisted group algebra
 has multiplicity \(q\), it is faithful and its image is still isomorphic to
 \(M_q(\mathbb C)\).
 
+We fix the regular convention explicitly.  For ordered monomials
+\(W_t^h=U_t^{h_1}V_t^{h_2}\), use
+\begin{equation}\label{eq:OrderedRegularConvention}
+  \pi_t(W_t^h)e_x
+    =e^{2\pi it h_1(x_2-h_2)}e_{x-h}.
+\end{equation}
+Indeed, if \(\lambda_{\sigma_t}(h)e_y
+=e^{2\pi it h_2y_1}e_{y+h}\), the unitary
+\[
+  Q_te_y=e^{-2\pi it y_1y_2}e_{-y}
+\]
+satisfies \(Q_t\lambda_{\sigma_t}(h)Q_t^*=\pi_t(W_t^h)\).
+For \(t=p/q\), the phase of \(Q_t\) is well defined modulo \(q\);
+the same conjugation is used in each finite block.  Choose centered
+representatives for these blocks.  Reflection and this diagonal gauge
+preserve every centered square strictly inside the block and its
+\(\ell^1\)-radius.  In particular, they preserve the support projections
+used below whenever the corresponding no-wrap condition holds.
+
 The following finite-window statement is the part of the continuous-field
 construction that will be used below.
 
@@ -18437,7 +18456,10 @@ finite-dimensional duality is the only matrix-order ingredient.
   Then \(\phi\) is completely positive if and only if
   \(\widehat\phi\) is positive on the operator system \(M_n(S)\).
   Moreover, \(\phi\) is unital if and only if
-  \(\widehat\phi(1_{M_n(S)})=1\).
+  \[
+    \widehat\phi(E_{ij}\otimes1_S)=\frac{\delta_{ij}}n
+       \qquad(1\leq i,j\leq n).
+  \]
 \end{lemma}
 
 \begin{proof}
@@ -18456,7 +18478,11 @@ finite-dimensional duality is the only matrix-order ingredient.
   \(\widehat\phi\) then gives
   \(\langle\phi^{(m)}(x)\xi,\xi\rangle\geq0\).  Since \(m\), \(x\), and
   \(\xi\) were arbitrary, \(\phi\) is completely positive.  The last
-  assertion follows by evaluating the displayed functional at the identity.
+  assertion follows from
+  \(n\widehat\phi(E_{ij}\otimes1_S)
+    =\langle\phi(1_S)e_j,e_i\rangle\).
+  In contrast, \(\widehat\phi(1)=1\) only specifies the normalized trace
+  of \(\phi(1_S)\), and does not by itself imply unitality.
 \end{proof}
 
 \begin{theorem}[Arveson extension theorem]
@@ -18473,7 +18499,10 @@ finite-dimensional duality is the only matrix-order ingredient.
   \(F\) on \(M_n(A)\) with \(F(1)=1\); hence \(F\) is positive.  Apply the
   converse part of Lemma~\ref{lem:MatrixFunctionalDuality} to the linear map
   \(\widetilde\phi\colon A\to M_n(\mathbb C)\) corresponding to \(F\).
-  It is ucp and agrees with \(\phi\) on \(S\).
+  It is completely positive and agrees with \(\phi\) on \(S\), since
+  \(F\) agrees with \(\widehat\phi\) on all of \(M_n(S)\).
+  In particular, \(F(E_{ij}\otimes1_S)=\delta_{ij}/n\) for all \(i,j\),
+  so the last assertion of the lemma makes \(\widetilde\phi\) unital.
 
   For general \(H\), direct the finite-rank projections \(P\) on \(H\) by
   inclusion.  The compression
@@ -18752,7 +18781,7 @@ unital \cstar.  We write
   \begin{split}
     \phi(a_r)-V^*a_rV
       ={}&\sum_m(\phi(a_r)F_m-F_m\phi(a_r))F_m\\
-       &+\sum_{m\neq n}F_mU_m^*a_rU_nF_n\\
+       &-\sum_{m\neq n}F_mU_m^*a_rU_nF_n\\
        &+\sum_mF_m
           (P_m\phi(a_r)P_m-U_m^*a_rU_m)F_m.
   \end{split}
@@ -19472,12 +19501,21 @@ For \(h=(h_1,h_2)\in\mathbb Z^2\), introduce the symmetric Weyl mode
   \]
   Moreover
   \[
-    \pi_r(W_r^h)e_x=e^{2\pi irx_2h_1}e_{x-h}.
+    \pi_r(W_r^h)e_x=e^{2\pi irh_1(x_2-h_2)}e_{x-h},
   \]
-  Differentiation therefore produces three terms: the heat generator
-  \(\frac\pi2(\delta_1^2+\delta_2^2)\), the phase term
-  \(-i\pi\delta_1\delta_2\), and
-  \(2\pi\pi_r(\delta_1a_r)X_2\), where \(X_2e_x=x_2e_x\).
+  by \eqref{eq:OrderedRegularConvention}.  Since
+  \(\delta_j(W_r^h)=ih_jW_r^h\), differentiation of each monomial gives
+  \begin{align*}
+    \frac d{dr}\bigl(\pi_r(a_r)\omega_{N,M}\bigr)
+      =\biggl[&\pi_r\!\left(
+         \frac\pi2(\delta_1^2+\delta_2^2)a_r
+           +i\pi\delta_1\delta_2a_r\right)\\
+        &+2\pi\pi_r(\delta_1a_r)X_2\biggr]\omega_{N,M},
+  \end{align*}
+  where \(X_2e_x=x_2e_x\).  In fact, the two phase derivatives combine
+  to \(2\pi ih_1x_2-\pi ih_1h_2\), which accounts for the sign of the
+  mixed term.  The identity holds in norm after multiplication by the
+  finite-rank pivot.
   The one-variable Bernstein inequality for the gauge orbits gives
   \[
     \|\delta_j^2a_r\|\leq R L_r(a_r),
@@ -19491,8 +19529,12 @@ For \(h=(h_1,h_2)\in\mathbb Z^2\), introduce the symmetric Weyl mode
     \left\|\frac d{dr}\bigl(\pi_r(a_r)\omega_{N,M}\bigr)\right\|
        \leq2\pi(N+M+R)L_s(a).
   \]
-  Integration proves \eqref{eq:GaussianRegularTransport}; the case
-  \(t<s\) is identical.  At a fuzzy endpoint, the size assumption prevents
+  Integration proves \eqref{eq:GaussianRegularTransport}.  For \(t<s\),
+  put \(a_r=\Phi_{s,r}(a)\) on \([t,s]\).  The heat term changes sign,
+  since the damping factor is now
+  \(e^{-\pi(s-r)|h|_2^2/2}\); the phase terms are unchanged.
+  The same norm bound and integration therefore apply.
+  At a fuzzy endpoint, the size assumption prevents
   wrap-around on the support of the pivot, so the finite and infinite
   regular formulas agree there.
 \end{proof}
@@ -19526,10 +19568,11 @@ The qualitative height argument in
 Proposition~\ref{prop:FuzzyBridgeHeight} first covers a compact state space
 by finitely many normal states and then truncates their density operators.
 That order of argument hides the required rank.  We reverse it.  A square
-F\o lner set produces, from every state, a normal state with prescribed
-finite support, and its error on a Fourier mode is exactly a boundary
-ratio.  Fourier energy then turns the mode-by-mode estimate into a linear
-bound in the window radius.
+F\o lner set first gives a normal state with prescribed finite support and
+a Fourier-window error controlled by its boundary ratio.  We then replace
+the uniform vector by Fej\'er coefficients.  Their autocorrelation is
+the Jackson multiplier, so the resulting normal states approximate the
+entire Lip-ball without a separate Fourier-window truncation.
 
 \section{Twisted F\o lner states}
 
@@ -19601,6 +19644,38 @@ write \(u_g u_h=\sigma(g,h)u_{g+h}\) for the canonical unitaries of
   \end{align*}
 \end{proof}
 
+\begin{lemma}[weighted regular realization]
+  \label{lem:WeightedRegularRealization}
+  Let \(\zeta\in\ell^2(G)\) be a unit vector supported on a finite set
+  \(F\).  For every state \(\varphi\) of \(C^*(G,\sigma)\), there is a
+  density operator \(D_{\varphi,\zeta}\), supported on \(\ell^2(F)\),
+  such that
+  \begin{equation}\label{eq:WeightedStateCoefficient}
+    \operatorname{Tr}(D_{\varphi,\zeta}\lambda_\sigma(g))
+      =\varphi(u_g)\langle\lambda(g)\zeta,\zeta\rangle
+      \qquad(g\in G).
+  \end{equation}
+  Its rank is at most \(|F|\).
+\end{lemma}
+
+\begin{proof}
+  Use the GNS representation and the unitary \(V\) from the preceding
+  proof, but set \(\eta=V(\xi_\varphi\otimes\zeta)\).  Its norm is one
+  and its first tensor coordinate is supported on \(F\).  The partial
+  trace \(D_{\varphi,\zeta}\) of
+  \(|\eta\rangle\langle\eta|\) over \(H_\varphi\) is positive, has trace
+  one, and has range in \(\ell^2(F)\).  For any \(g\in G\),
+  \begin{align*}
+    \operatorname{Tr}(D_{\varphi,\zeta}\lambda_\sigma(g))
+      &=\langle(\lambda_\sigma(g)\otimes1)\eta,\eta\rangle\\
+      &=\langle(\pi_\varphi(u_g)\otimes\lambda(g))
+                    (\xi_\varphi\otimes\zeta),
+                    \xi_\varphi\otimes\zeta\rangle\\
+      &=\varphi(u_g)\langle\lambda(g)\zeta,\zeta\rangle.
+  \end{align*}
+  This proves the identity and the rank bound.
+\end{proof}
+
 For an odd integer \(L=2r+1\), let
 \[
   F_L=\{-r,-r+1,\ldots,r\}^2.
@@ -19668,10 +19743,11 @@ vectors \(e_x\) with \(|x|_1\leq N\).
   Now use \eqref{eq:ContinuousFourierEnergy} in the infinite case and
   \eqref{eq:FiniteFourierEnergy} in the finite case.  The assumption on
   \(q\) prevents wrap-around in \eqref{eq:SquareFolnerRatio}.  The regular
-  representation convention of Chapter~26 differs from
-  \(\lambda_\sigma\) only by the relabeling and diagonal gauge used there;
-  these preserve the centered square and hence the support projection
-  \(P_N\).  In the finite case we use the corresponding copy of
+  representation convention \eqref{eq:OrderedRegularConvention} is
+  obtained from \(\lambda_\sigma\) by the unitary \(Q_t\) defined there.
+  Replace the density by \(Q_tD_{\varphi,F_L}Q_t^*\).
+  Reflection and the diagonal phase preserve its centered-square support
+  and hence its containment in \(P_NH\).  In the finite case we use the corresponding copy of
   \(\ell^2((\mathbb Z/q\mathbb Z)^2)\) inside the common bridge Hilbert
   space.
 \end{proof}
@@ -19697,38 +19773,118 @@ and, for \(m\geq1\), define
 The second term is omitted on the continuous torus.  We retain it in the
 common bound.
 
+\begin{theorem}[Jackson realization of states]
+  \label{thm:JacksonStateRealization}
+  Let \(j\geq1\) be an integer.  For every state \(\varphi\) of
+  \(A_\theta\), there is a density operator \(D_{\varphi,j}\), supported
+  on the centered square \([-j,j]^2\), such that
+  \begin{equation}\label{eq:JacksonStateIdentity}
+    \operatorname{Tr}(D_{\varphi,j}\pi_\theta(a))
+       =\varphi(\alpha_\theta^{\Psi_j}(a))
+       \qquad(a\in A_\theta).
+  \end{equation}
+  Consequently its restriction has Monge--Kantorovich distance at most
+  \(J_0/(j+1)\) from \(\varphi\).
+  If \(q>4j\), the analogous assertion holds for every state of
+  \(M_q(\mathbb C)\), with \(\pi_{p,q}\) and
+  \(\alpha_{p/q}^{\Psi_j}\), and with distance at most
+  \begin{equation}\label{eq:JacksonStateFiniteError}
+    H_J(j,q)=\frac{J_0}{j+1}+\frac{12\pi(j+1)}{q^2}.
+  \end{equation}
+  In both cases \(P_{2j}D_{\varphi,j}P_{2j}=D_{\varphi,j}\) and
+  \(\operatorname{rank}D_{\varphi,j}\leq(2j+1)^2\).
+\end{theorem}
+
+\begin{proof}
+  Write
+  \[
+    a_k=\left(1-\frac{|k|}{j+1}\right)_+,\qquad
+    \xi_j(k)=\frac{a_k}{\sqrt{c_j}},\qquad
+    \zeta_j=\xi_j\otimes\xi_j,
+  \]
+  where \(c_j\) is defined in \eqref{eq:JacksonKernelDefinition}.
+  Parseval gives \(\sum_k a_k^2=c_j\), so \(\xi_j\) and \(\zeta_j\)
+  are unit vectors.  Moreover,
+  \[
+    \left|\sum_k\xi_j(k)z^k\right|^2
+        =\frac{F_j(z)^2}{c_j}=J_j(z).
+  \]
+  Since \(a_k\) is real and even, the autocorrelation
+  \(\langle\lambda(h)\xi_j,\xi_j\rangle\) is
+  \(\widehat J_j(h)\), independently of the sign convention for Fourier
+  coefficients.  Taking tensor products gives the multiplier
+  \(\widehat\Psi_j(h)\).
+
+  Apply Lemma~\ref{lem:WeightedRegularRealization} with \(\zeta_j\),
+  and conjugate its density by \(Q_\theta\) from
+  \eqref{eq:OrderedRegularConvention}.  On each monomial the resulting
+  state equals
+  \(\widehat\Psi_j(h)\varphi(W_\theta^h)\), which is precisely
+  \(\varphi(\alpha_\theta^{\Psi_j}(W_\theta^h))\).
+  Equality on all of \(A_\theta\) follows by linearity, density of Fourier
+  polynomials, and continuity.  Importantly, the density depends on
+  \(\varphi\) and \(j\), not on the element being tested.
+  By \eqref{eq:JacksonNorm},
+  \[
+    |\varphi(a)-\operatorname{Tr}(D_{\varphi,j}\pi_\theta(a))|
+       \leq\|a-\alpha_\theta^{\Psi_j}(a)\|
+       \leq\frac{J_0}{j+1}L_\theta(a).
+  \]
+
+  In the finite case, periodize \(\xi_j\) to \(\mathbb Z_q\).
+  As \(q>4j\), its support points are distinct and its norm is still one.
+  For \(\bar h\in\mathbb Z_q\), its cyclic autocorrelation is
+  \[
+    \sum_{\ell\in\mathbb Z}\widehat J_j(h+\ell q)
+      =\frac1q\sum_{z\in\mathbb U_q}J_j(z)z^{-h}.
+  \]
+  The equality is finite Fourier orthogonality; equivalently, expand
+  the two periodized vectors and group their differences modulo \(q\).
+  The discrete mean of \(J_j\) is one, since its degree is \(2j<q\)
+  and its constant coefficient is one.  Thus the two-variable
+  autocorrelation is exactly the multiplier of the normalized finite
+  smoothing map.  The weighted lemma, followed by conjugation by
+  \(Q_{p/q}\) on the central finite block, proves the finite counterpart
+  of \eqref{eq:JacksonStateIdentity}.  Extend the density by zero to the
+  common Hilbert space.  Equation~\eqref{eq:FiniteJacksonNorm} now yields
+  \eqref{eq:JacksonStateFiniteError}.
+
+  In either case the support remains in \([-j,j]^2\), whose points have
+  \(\ell^1\)-norm at most \(2j\) and whose cardinality is \((2j+1)^2\).
+  This proves the support and rank assertions.
+\end{proof}
+
 \begin{theorem}[effective height]
   \label{thm:EffectiveFuzzyHeight}
-  Let \(m\geq1\), put \(R=4m\), let \(L>R\) be odd, and set \(N=L-1\).
-  Let \(M\geq1\), and suppose
-  \[
-    q>2(N+M+R).
-  \]
+  Let \(j,M\geq1\) and \(N\geq2j\) be integers, and suppose \(q>4j\).
   Then the bridge \(\gamma_{p,q}^{N,M}\) of
   \eqref{eq:ExplicitFuzzyBridge} has height at most
   \begin{equation}\label{eq:EffectiveHeightBound}
-    \mathsf H(m,L,q)
-      =2s(m,q)+\frac{\sqrt2\pi\sqrt{R(R+1)}}{L}.
+    H_J(j,q)=\frac{J_0}{j+1}+\frac{12\pi(j+1)}{q^2}.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Smooth a Lip-unit element with the Jackson map of
-  Theorem~\ref{thm:JacksonSmoothing}.  Its Fourier support lies in
-  \([-2m,2m]^2\subseteq S_R\), its Lip-norm does not increase, and its
-  norm distance from the original element is at most \(s(m,q)\).
-  Theorem~\ref{thm:EffectiveNormalStateApproximation} supplies, for every
-  state on either algebra, a normal state supported in \(P_NH\), with
-  window error bounded by the last term of
-  \eqref{eq:EffectiveHeightBound}.  Passing from the original element to
-  its smoothing in each of the two states costs at most \(2s(m,q)\).
-
-  Since \(P_N\omega_{N,M}=P_N\), every density operator obtained above
-  defines a one-level state of the pivot, exactly as in the proof of
-  Proposition~\ref{prop:FuzzyBridgeHeight}.  The two Hausdorff distances
-  defining the height are consequently bounded by
-  \eqref{eq:EffectiveHeightBound}.
+  For each state on either algebra, Theorem~\ref{thm:JacksonStateRealization}
+  supplies a density \(D\) with \(P_NDP_N=D\) and restriction within
+  \(H_J(j,q)\) of that state.  Since \(\omega_{N,M}P_N=P_N\),
+  \(\omega_{N,M}D=D=D\omega_{N,M}\).  Cyclicity of the trace gives
+  \[
+    \operatorname{Tr}(D\omega_{N,M}T)
+     =\operatorname{Tr}(DT\omega_{N,M})=\operatorname{Tr}(DT)
+       \qquad(T\in\mathcal B(H)).
+  \]
+  Thus each such density defines a one-level state.  Their restrictions
+  approximate every state on each endpoint with the stated error; the
+  reverse directed Hausdorff distances vanish because these restrictions
+  are themselves states.  This proves the height bound and also shows
+  that the one-level set is nonempty.
 \end{proof}
+
+The index \(j\) used for the height is independent of the smoothing index
+\(m\) used for the reach.  In particular, with \(N=2j\) the height is
+\(O(N^{-1})+O(N/q^2)\); this is a bound in the supporting radius, not in
+the rank of the density.
 
 \chapter{Diophantine Propinquity Rates}
 \label{chap:DiophantinePropinquityRates}
@@ -19770,14 +19926,11 @@ For the rest of the chapter, write
 
 \begin{theorem}[a completely effective bridge bound]
   \label{thm:MasterEffectiveBridgeBound}
-  Choose integers \(m,M\geq1\), \(K>\sqrt2\), and an odd integer
-  \(L>4m\).  Put
-  \[
-    R=4m,\qquad N=L-1.
-  \]
+  Choose integers \(m,j,M\geq1\), \(K>\sqrt2\), and \(N\geq2j\).
+  Put \(R=4m\).
   Suppose \(\zeta(R,K,q)<1\), \(\pi\sqrt2R<q\), and
   \begin{equation}\label{eq:MasterSizeConditions}
-    q>\max\{4R,\,2(K+\sqrt2),\,2(N+M+R)\}.
+    q>\max\{4j,\,4R,\,2(K+\sqrt2),\,2(N+M+R)\}.
   \end{equation}
   Then
   \begin{equation}\label{eq:MasterPropinquityBound}
@@ -19786,7 +19939,7 @@ For the rest of the chapter, write
                         (A_\theta,L_\theta)\bigr)\\
     &\quad\leq
       \max\left\{
-        2s(m,q)+\frac{P_R}{L},
+        H_J(j,q),
         s(m,q)+2\pi\delta(N+M+R)
           +\frac{P_R}{M}
           +D_0\bigl(\Gamma(R,K,q)-1\bigr)
@@ -19867,39 +20020,43 @@ optimization.
     X_q=\frac{q^{1/2}}{16}.
   \]
   For \(X_q\geq8\), make the concrete choices
-  \[
-    m=\left\lfloor\frac{X_q}{4}\right\rfloor,
-    \qquad R=4m,
-    \qquad L=R^2+1,
-    \qquad M=R^2,
-    \qquad
-    K=\left\lceil\sqrt{\frac qR}\right\rceil.
-  \]
-  Here \(L\) is odd because \(R\) is a multiple of four.  Moreover
-  \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
+  \begin{align*}
+    m&=\left\lfloor\frac{X_q}{4}\right\rfloor,
+    &R&=4m,
+    &j&=\left\lfloor\frac q{16}\right\rfloor,\\
+    N&=2j,
+    &M&=R^2,
+    &K&=\left\lceil\sqrt{\frac qR}\right\rceil.
+  \end{align*}
+  Here \(X_q/2\leq R\leq X_q\), once \(X_q\geq8\).  Since
   \(R=O(q^{1/2})\), \(K=O(q^{1/4})\), and \(R\leq q^{1/2}/16\), the
-  three inequalities
+  size inequalities
   \[
-    4R<q,
-    \qquad 2(K+\sqrt2)<q,
-    \qquad 2(L-1+M+R)=4R^2+2R<q
+    4j<q,\qquad 4R<q,\qquad 2(K+\sqrt2)<q
   \]
-  hold for all sufficiently large \(q\).  Thus
+  hold for all sufficiently large \(q\), as does
+  \[
+    2(N+M+R)\leq\frac q4+\frac q{128}+\frac{\sqrt q}{8}<q.
+  \]
+  Thus
   \eqref{eq:MasterSizeConditions} is satisfied.
 
-  Since
+  For a convergent,
   \[
     \left|\theta-\frac{p_n}{q_n}\right|
       \leq\frac1{q_nq_{n+1}}\leq\frac1{q_n^2},
   \]
-  Moreover, \(\zeta(R,K,q_n)=O(R/q_n)\), and expansion of the two
+  and \(\zeta(R,K,q_n)=O(R/q_n)\).  In particular, eventually
+  \(\zeta(R,K,q_n)<1\) and \(\pi\sqrt2R<q_n\).
+  Expansion of the two
   denominators in \eqref{eq:RationalLiftGamma} gives
   \(\Gamma(R,K,q_n)-1=O(R/q_n)\).  The remaining terms satisfy
   \begin{align*}
     s(m,q_n)&=O(R^{-1}),&
-    \frac{P_R}{L}+\frac{P_R}{M}&=O(R^{-1}),\\
+    \frac{P_R}{M}&=O(R^{-1}),\\
     \Gamma(R,K,q_n)-1&=O(R/q_n),&
-    \delta(N+M+R)&=O(R^2/q_n^2).
+    \delta(N+M+R)&=O(q_{n+1}^{-1}),\\
+    H_J(j,q_n)&=O(q_n^{-1}).
   \end{align*}
   The parameter-transport term is of smaller order.  The definition of
   \(X_q\) balances the smoothing and rational-fibre losses:
@@ -19919,8 +20076,10 @@ optimization.
 \section{What the rate records}
 
 The exponent \(1/2\) is the result of this bridge construction, not a
-claim of optimality.  It balances the \(R^{-1}\) Jackson and height errors
-with the \(R/q\) cost of lifting one rational matrix fibre.  Two changes
+claim of optimality.  It balances the \(R^{-1}\) smoothing error and the
+pivot cost against the \(R/q\) cost of lifting one rational matrix fibre.
+The weighted Jackson states make the height \(O(q^{-1})\) for the choices
+above, so the height no longer determines this exponent.  Two changes
 are decisive.  Operator-valued sampling and the convex interpolation of
 four lattice directions replace the former first-order angular loss by a
 quadratic one.  Gauge-equivariant Gaussian transport replaces the
@@ -19933,15 +20092,21 @@ rational rotation algebra is independent of \(q_{n+1}\); therefore the
 general bound \eqref{eq:FinalDiophantineRate} does not improve solely when
 \(q_{n+1}\) is exceptionally large.
 
-The main new point is independent of the final optimization: the former
-compactness assertion \(\forall\varepsilon\,\exists N\) has been replaced
-by the explicit F\o lner estimate
-\[
-  N+1>
-    \frac{\sqrt2\pi\sqrt{R(R+1)}}{\varepsilon}.
-\]
-Together with the quantitative reach estimates, this closes every
-parameter in the fuzzy-torus bridge and completes Part~V.
+The state-space construction is independent of this optimization:
+Theorem~\ref{thm:JacksonStateRealization} realizes Jackson smoothing by
+densities supported in a square of side \(2j+1\), with rank at most
+\((2j+1)^2\), and controls the entire Lip-ball.  Together with the reach
+estimates, it makes every parameter of the bridge explicit.
+
+The present majorant still contains \(s(m,q)\geq J_0/(m+1)\) and
+\(P_R/M\).  Since the no-wrap condition implies \(M<q/2\), these terms
+are bounded below, within this majorant, by positive universal multiples
+of \(R^{-1}\) and \(R/q\), respectively.  Their balance prevents this
+particular estimate from giving an exponent larger than \(1/2\).
+This is not a lower bound for the propinquity: a different bridge or
+sharper reach estimates might yield a better rate.  In particular,
+optimality of a parameter exponent for the Haagerup--R{\o}rdam distance
+would not establish optimality of the denominator exponent here.
 
 \begin{thebibliography}{99}
 
@@ -20282,4 +20447,5 @@ parameter in the fuzzy-torus bridge and completes Part~V.
 
 \end{thebibliography}
 \end{document}
+
 
