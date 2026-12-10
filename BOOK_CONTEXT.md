@@ -23,12 +23,13 @@ speculative claims.
 
 ## Current state
 
-Parts I--V are written through Chapter 30. The current PDF has 327 pages.
+Parts I--V are written through Chapter 35. The current PDF has 362 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra; Part IV establishes convergence of fuzzy tori to the
-quantum torus for the quantum Gromov--Hausdorff propinquity. Part V has begun
-the quantitative analysis but deliberately stops before claiming a closed
-propinquity rate.
+quantum torus for the quantum Gromov--Hausdorff propinquity. Part V completes
+the quantitative analysis with effective height estimates, a proved universal
+propinquity rate, and a careful separation between limitations of the present
+majorant and intrinsic optimality questions.
 
 ### Part I: Foundations of C*-Algebras and K-Theory
 
@@ -160,13 +161,21 @@ rotation algebra itself and retains its topological direction.
     representations, the Gerhold--Pandey--Shalit--Solel Hölder estimate,
     quantitative finite-Fourier-window norm and Lip-norm comparisons, and a
     compressed regular-representation estimate for the fuzzy-torus pivot.
+33. **Effective control of height**: uniform and Jackson-weighted state
+    realizations, explicit support and rank bounds, and a height estimate of
+    order `O(q^{-1})`.
+34. **Diophantine propinquity rates**: simultaneous parameter choices and the
+    proved universal estimate `O(q_n^{-1/2})` along continued-fraction
+    convergents.
+35. **Precision of approximation and questions of optimality**: a complete
+    parameter ledger, comparison of the two state constructions, proof of the
+    `q^{-1/2}` barrier for the present majorant, and precise separation of
+    three different lower-bound problems.
 
-The reach estimates that were qualitative at the end of Chapter 30 now have
-explicit moduli. The open target is Chapter 33: an effective state-space
-approximation for the height, including an explicit supporting rank. Only
-after that estimate is proved should all parameters be optimized into a
-proved universal propinquity rate. No such rate or originality claim should
-be stated without a complete proof and a primary-source survey.
+Part V is complete. Its final barrier result concerns the explicit majorant
+proved in the book; it is not asserted to be a lower bound for all bridges or
+for the propinquity itself. The next planned block is Part VI, beginning with
+the smooth noncommutative torus in Chapter 36.
 
 ## Principal sources already used
 

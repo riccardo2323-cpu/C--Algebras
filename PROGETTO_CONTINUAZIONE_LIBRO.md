@@ -1,12 +1,12 @@
 # Progetto di continuazione del libro
 
-Aggiornamento: 9 dicembre 2026.
+Aggiornamento: 10 dicembre 2026.
 
 ## Scopo e autorità del documento
 
-Questo documento raccoglie le decisioni e le idee emerse per la prosecuzione del libro sulle C*-algebre e sul toro noncommutativo. Sostituisce il precedente documento di correzioni come consegna per il lavoro futuro; non è un elenco di modifiche già applicate al sorgente.
+Questo documento raccoglie le decisioni e le idee emerse per la prosecuzione del libro sulle C*-algebre e sul toro noncommutativo. Sostituisce il precedente documento di correzioni come consegna per il lavoro futuro e registra anche la conclusione effettiva della Parte V.
 
-Le correzioni della Parte V e la costruzione degli stati pesati di Jackson sono state integrate nel file TeX consegnato in questa conversazione. Prima di lavorare sul repository, controllare che quel file sia stato effettivamente caricato: non assumere che il ramo GitHub contenga già la revisione.
+Le correzioni dei capitoli 31--34, la costruzione degli stati pesati di Jackson, la dimostrazione interna della disuguaglianza di Bernstein e il capitolo 35 sono integrate nel sorgente corrente.
 
 Il sorgente corrente resta l'autorità per gli enunciati, le convenzioni, i risultati disponibili e la numerazione. Leggere anche AGENTS.md, BOOK_CONTEXT.md e OPEN_TASKS.md; se i documenti di contesto sono arretrati rispetto al TeX, aggiornarli dopo aver verificato il sorgente.
 
@@ -14,7 +14,7 @@ Questo è un progetto editoriale e matematico. Non costituisce una certificazion
 
 ## 1. Decisioni fondamentali
 
-- **La Parte V non termina con il capitolo 34: aggiungere il capitolo 35 come capitolo conclusivo.**
+- **La Parte V termina con il capitolo 35, ora completato come capitolo conclusivo.**
 - **La Parte VI comincia dal capitolo 36.**
 - Il seguito deve costruire sistematicamente l'analisi e la geometria differenziale noncommutativa, mantenendo il toro come esempio guida.
 - Cinque capitoli complessivi sarebbero troppo pochi per questa ambizione e per il livello di completezza richiesto.
@@ -47,7 +47,7 @@ La completezza riguarda una teoria con prerequisiti dichiarati, non una ricostru
 
 **Collocazione vincolante: ultimo capitolo della Parte V, prima dell'apertura della Parte VI.**
 
-Il capitolo deve chiudere criticamente il percorso quantitativo dei capitoli 29–34 e formulare problemi precisi. Non deve annunciare come ottenuti miglioramenti ancora da dimostrare.
+Il capitolo chiude criticamente il percorso quantitativo dei capitoli 29–34 e formula problemi precisi. Non annuncia come ottenuti miglioramenti ancora da dimostrare.
 
 ### Contenuti da sviluppare
 
@@ -76,7 +76,7 @@ Per scelte compatibili con le condizioni del ponte, l'altezza è O(q^−1). La s
 
 ### Criterio di completamento
 
-Il capitolo 35 può essere completo anche senza risolvere i problemi di ricerca. Deve contenere dimostrazioni complete delle conclusioni affermate e una formulazione precisa delle questioni irrisolte. La prosecuzione del libro non deve dipendere dalla soluzione preventiva dell'ottimalità globale.
+Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. Contiene dimostrazioni complete delle conclusioni affermate e una formulazione precisa delle questioni irrisolte. La prosecuzione del libro non dipende dalla soluzione preventiva dell'ottimalità globale.
 
 ## 4. Architettura del seguito
 
@@ -232,9 +232,9 @@ Per l'algebra liscia, Sobolev, calcolo pseudodifferenziale, coomologia ciclica e
 
 ## 11. Ordine operativo
 
-1. Verificare che il TeX corrente includa la revisione dei capitoli 31–34 e gli stati pesati di Jackson.
-2. Preparare l'enunciato e la struttura del **capitolo 35, conclusione della Parte V**.
-3. Costruire una mappa delle dipendenze per la Parte VI e una lista esplicita dei prerequisiti.
+1. Considerare la Parte V completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
+2. Costruire una mappa delle dipendenze per la Parte VI e una lista esplicita dei prerequisiti.
+3. Scegliere le fonti e i risultati d'arrivo del **capitolo 36, apertura della Parte VI**.
 4. Per ogni capitolo, scegliere risultati d'arrivo e fonti prima della stesura.
 5. Scrivere e verificare un blocco coerente alla volta, senza introdurre riferimenti circolari.
 6. Alternare sviluppo dei fondamenti e studio di problemi precisi; non attendere una scoperta per proseguire i capitoli di base.

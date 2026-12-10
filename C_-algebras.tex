@@ -19280,6 +19280,85 @@ For a Fourier polynomial in \(A_t\), let
   supremum over \(x\) give the reverse inequality.
 \end{proof}
 
+We shall repeatedly differentiate trigonometric polynomials in norm.  The
+sharp scalar estimate needed for this purpose is proved here from the Riesz
+interpolation formula; compare \cite[Vol.~II, Chapter~X]{Zygmund2002}.
+
+\begin{lemma}[Bernstein inequality for trigonometric polynomials]
+  \label{lem:ScalarBernsteinInequality}
+  If
+  \[
+    T(x)=\sum_{|k|\leq n}a_ke^{ikx},
+  \]
+  then, for every integer \(r\geq1\),
+  \begin{equation}\label{eq:ScalarBernsteinInequality}
+    \|T^{(r)}\|_\infty\leq n^r\|T\|_\infty.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The case \(n=0\) is immediate.  Assume \(n\geq1\).  It is enough to prove
+  the assertion for the first derivative and then
+  iterate, since differentiation does not increase the degree.  Put
+  \[
+    \vartheta_j=\frac{(2j-1)\pi}{2n},
+    \qquad
+    c_j=\frac{(-1)^{j+1}}
+      {4n\sin^2(\vartheta_j/2)}
+    \qquad(1\leq j\leq2n).
+  \]
+  We first verify the Riesz interpolation identity
+  \begin{equation}\label{eq:RieszDerivativeInterpolation}
+    T'(x)=\sum_{j=1}^{2n}c_jT(x+\vartheta_j).
+  \end{equation}
+  Let \(z_j=e^{i\vartheta_j}\), so that the \(z_j\)'s are the roots of
+  \(P(z)=z^{2n}+1\).  For integers \(k\), set
+  \[
+    A_k=\sum_{j=1}^{2n}\frac{z_j^k}{(z_j-1)^2},
+    \qquad
+    B_k=\sum_{j=1}^{2n}\frac{z_j^k}{z_j-1}.
+  \]
+  The logarithmic derivative of \(P\) at \(1\) gives
+  \[
+    B_0=-n,
+    \qquad
+    A_0=\left(\frac{P'(1)}{P(1)}\right)^2
+          -\frac{P''(1)}{P(1)}=n-n^2.
+  \]
+  Moreover,
+  \[
+    B_{k+1}-B_k=\sum_jz_j^k,
+    \qquad
+    A_{k+1}-A_k=B_k.
+  \]
+  Since \(\sum_jz_j^k=0\) for \(1\leq k<2n\), it follows that
+  \(B_k=n\) for \(1\leq k\leq2n\).  As
+  \(A_1=A_0+B_0=-n^2\), we obtain
+  \begin{equation}\label{eq:RieszRootSum}
+    A_k=n(k-n-1)
+    \qquad(1\leq k\leq2n+1).
+  \end{equation}
+  Now \(z_j^n=i(-1)^{j+1}\) and
+  \(4\sin^2(\vartheta_j/2)=-(z_j-1)^2/z_j\), whence
+  \[
+    c_j=\frac{i z_j^{n+1}}{n(z_j-1)^2}.
+  \]
+  Therefore, for every \(-n\leq k\leq n\),
+  \[
+    \sum_{j=1}^{2n}c_jz_j^k
+      =\frac i n A_{n+k+1}=ik.
+  \]
+  This proves \eqref{eq:RieszDerivativeInterpolation} on each monomial and
+  hence on \(T\).  Finally,
+  \[
+    \sum_{j=1}^{2n}|c_j|
+      =-\frac1nA_1=n,
+  \]
+  so \eqref{eq:RieszDerivativeInterpolation} yields
+  \(\|T'\|_\infty\leq n\|T\|_\infty\).  Iteration proves
+  \eqref{eq:ScalarBernsteinInequality}.
+\end{proof}
+
 \begin{lemma}[operator-valued sampling]
   \label{lem:OperatorValuedSampling}
   Let \(E\) be a complex Banach space and let \(F\colon\mathbb R\to E\)
@@ -19299,15 +19378,15 @@ For a Fourier polynomial in \(A_t\), let
   modulus one, such that \(\varphi(F(t_0))=\|F\|_\infty\).  The real part
   of \(\varphi\circ F\) has a maximum at \(t_0\), so its first derivative
   vanishes there.  Let \(2\pi j/q\) be a nearest grid point.  The scalar
-  Bernstein inequality for trigonometric polynomials
-  \cite[Vol.~II, Chapter~X]{Zygmund2002} and Taylor's formula give
+  Lemma~\ref{lem:ScalarBernsteinInequality} and Taylor's formula give
   \[
     \|F(2\pi j/q)\|
       \geq \operatorname{Re}\varphi(F(2\pi j/q))
       \geq\left(1-\frac{\pi^2n^2}{2q^2}\right)\|F\|_\infty.
   \]
-  This proves the assertion.  Applying the scalar Bernstein inequality
-  after a norming functional also shows, and will be used below, that
+  This proves the assertion.  Applying
+  Lemma~\ref{lem:ScalarBernsteinInequality} after a norming functional also
+  shows, and will be used below, that
   \(\|F^{(r)}\|_\infty\leq n^r\|F\|_\infty\).
 \end{proof}
 
@@ -19409,8 +19488,8 @@ For integers \(R,K,q\) with \(K>\sqrt2\), put
   of \(\delta_v\widetilde b\) form a matrix-valued trigonometric polynomial
   of bandwidth at most \(R\).  Grid shifts are inner in the standard
   fibre, so its global supremum is already attained over a grid fundamental
-  square.  The Bernstein inequality therefore gives, with \(M_v\) denoting
-  this supremum,
+  square.  Lemma~\ref{lem:ScalarBernsteinInequality}, applied after a
+  norming functional, therefore gives, with \(M_v\) denoting this supremum,
   \[
     M_v\leq\|\delta_vb\|+\frac{\pi\sqrt2R}{q}M_v.
   \]
@@ -19516,7 +19595,8 @@ For \(h=(h_1,h_2)\in\mathbb Z^2\), introduce the symmetric Weyl mode
   to \(2\pi ih_1x_2-\pi ih_1h_2\), which accounts for the sign of the
   mixed term.  The identity holds in norm after multiplication by the
   finite-rank pivot.
-  The one-variable Bernstein inequality for the gauge orbits gives
+  Lemma~\ref{lem:ScalarBernsteinInequality}, applied to the one-variable
+  gauge orbits, gives
   \[
     \|\delta_j^2a_r\|\leq R L_r(a_r),
     \qquad
@@ -20073,40 +20153,229 @@ optimization.
   universal and effectively computable.
 \end{proof}
 
-\section{What the rate records}
+\chapter{Precision of Approximation and Questions of Optimality}
+\label{chap:ApproximationPrecision}
+\chaptermark{Precision and Optimality}
 
-The exponent \(1/2\) is the result of this bridge construction, not a
-claim of optimality.  It balances the \(R^{-1}\) smoothing error and the
-pivot cost against the \(R/q\) cost of lifting one rational matrix fibre.
-The weighted Jackson states make the height \(O(q^{-1})\) for the choices
-above, so the height no longer determines this exponent.  Two changes
-are decisive.  Operator-valued sampling and the convex interpolation of
-four lattice directions replace the former first-order angular loss by a
-quadratic one.  Gauge-equivariant Gaussian transport replaces the
-coefficientwise perturbation estimate and keeps the Lip-norm contractive.
-The arithmetic estimate
-\(|\theta-p_n/q_n|\leq(q_nq_{n+1})^{-1}\) enters explicitly in
-\eqref{eq:GaussianRegularTransport} through the represented-window term.
-The \(R/q_n\) cost of passing from one matrix fibre back to the full
-rational rotation algebra is independent of \(q_{n+1}\); therefore the
-general bound \eqref{eq:FinalDiophantineRate} does not improve solely when
-\(q_{n+1}\) is exceptionally large.
+The preceding chapters produce a fully explicit bridge and a universal
+\(q_n^{-1/2}\) rate.  The purpose of this final chapter of Part~V is to
+record exactly what that estimate proves, which parameters it uses, and
+which questions remain open.  In particular, a limitation of the displayed
+majorant must not be confused with a lower bound for the propinquity.
 
-The state-space construction is independent of this optimization:
-Theorem~\ref{thm:JacksonStateRealization} realizes Jackson smoothing by
-densities supported in a square of side \(2j+1\), with rank at most
-\((2j+1)^2\), and controls the entire Lip-ball.  Together with the reach
-estimates, it makes every parameter of the bridge explicit.
+\section{The parameter and error ledger}
 
-The present majorant still contains \(s(m,q)\geq J_0/(m+1)\) and
-\(P_R/M\).  Since the no-wrap condition implies \(M<q/2\), these terms
-are bounded below, within this majorant, by positive universal multiples
-of \(R^{-1}\) and \(R/q\), respectively.  Their balance prevents this
-particular estimate from giving an exponent larger than \(1/2\).
-This is not a lower bound for the propinquity: a different bridge or
-sharper reach estimates might yield a better rate.  In particular,
-optimality of a parameter exponent for the Haagerup--R{\o}rdam distance
-would not establish optimality of the denominator exponent here.
+The construction uses several independent scales.  Keeping them separate is
+essential both for optimization and for any future improvement.
+
+\begin{description}
+  \item[\(p/q\)] is the rational rotation parameter; the corresponding
+    matrix algebra is \(M_q(\mathbb C)\), of vector-space dimension \(q^2\).
+  \item[\(m,R\)] are the Jackson smoothing scale and the Fourier radius,
+    related by \(R=4m\).
+  \item[\(j\)] is the weighted-state scale; it gives the support square
+    \([-j,j]^2\) and rank at most \((2j+1)^2\).
+  \item[\(N\)] is the radius of the flat part of the pivot and satisfies
+    \(N\geq2j\).
+  \item[\(M\)] is the width of the taper of the pivot and controls the
+    commutator cost.
+  \item[\(K\)] is the lattice-direction scale in the rational-fibre lift
+    and satisfies \(K>\sqrt2\).
+\end{description}
+
+Thus \(q\), \(N\), the supporting rank, and the dimension \(q^2\) of the
+matrix algebra are different quantities.  The explicit majorant in
+\eqref{eq:MasterPropinquityBound} consists of the following terms:
+\begin{align*}
+  H_J(j,q)
+    &\quad\text{for the height},\\
+  s(m,q)
+    &\quad\text{for Jackson smoothing},\\
+  2\pi\delta(N+M+R)
+    &\quad\text{for transport of the rotation parameter},\\
+  \frac{P_R}{M}
+    &\quad\text{for the commutator with the pivot},\\
+  D_0\bigl(\Gamma(R,K,q)-1\bigr)
+    &\quad\text{for lifting a matrix fibre to the rational torus}.
+\end{align*}
+Every quantity on this list is explicit.  The first is a height term; the
+remaining four contribute to the reach.
+
+\section{Uniform and weighted state realizations}
+
+The two state-space constructions of Chapter~\ref{chap:EffectiveHeight} solve
+different approximation problems.
+
+\begin{proposition}[comparison of the state realizations]
+  \label{prop:UniformWeightedStateComparison}
+  Let \(\varphi\) be a state of a continuous or fuzzy rotation algebra.
+  The following assertions hold.
+  \begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item For an element supported on \(S_R\), the uniform square
+      F\o lner construction with side \(L\) gives a density supported in
+      \(P_{L-1}\), of rank at most \(L^2\), and an error of order \(R/L\)
+      on the Lip-unit ball.
+    \item The weighted construction with parameter \(j\) gives a density
+      supported in \(P_{2j}\), of rank at most \((2j+1)^2\), and controls
+      the entire Lip-unit ball with error at most \(H_J(j,q)\), without a
+      preliminary Fourier truncation.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  The first assertion is Theorem~\ref{thm:EffectiveNormalStateApproximation},
+  together with \(|F_L|=L^2\).  Its estimate is imposed only after a Fourier
+  radius \(R\) has been chosen.  The second assertion is
+  Theorem~\ref{thm:JacksonStateRealization}: the autocorrelation of the
+  Fej\'er-weighted vector is the Jackson multiplier itself, so the norm
+  estimate \eqref{eq:FiniteJacksonNorm} applies directly to every element of
+  the Lip-unit ball.  The support and rank bounds are part of that theorem.
+\end{proof}
+
+The improvement is therefore structural rather than merely a change of
+constant.  The uniform vector realizes a boundary-ratio multiplier and must
+be combined with a separately selected Fourier window.  The weighted vector
+realizes the smoothing multiplier already used in the approximation
+argument.  For any fixed \(0<c<1/4\), taking \(j=\lfloor cq\rfloor\) gives
+\[
+  H_J(j,q)=O(q^{-1}),
+\]
+while retaining \(q>4j\).  Hence the height can be made smaller than the
+eventual \(q^{-1/2}\) reach bound.
+
+\section{Optimization of the proved majorant}
+
+The source of the exponent can now be isolated.  With
+\(K\asymp(q/R)^{1/2}\), equation~\eqref{eq:RationalLiftGamma} gives
+\[
+  \Gamma(R,K,q)-1=O(R/q).
+\]
+Taking \(M\asymp R^2\) makes the pivot contribution \(P_R/M=O(R^{-1})\),
+and Jackson smoothing also costs \(O(R^{-1})\).  Along a convergent,
+\[
+  \delta(N+M+R)
+    \leq\frac{N+M+R}{q_nq_{n+1}}.
+\]
+The choices in Theorem~\ref{thm:DiophantinePropinquityRate} make this and the
+height lower-order terms.  The dominant balance is consequently
+\[
+  R^{-1}\asymp R/q,
+\]
+which forces \(R\asymp q^{1/2}\).
+
+The converse statement below concerns only the explicit expression that has
+been proved.  It is useful because it identifies precisely what must change
+before the present method can yield a better exponent.
+
+\begin{proposition}[barrier inside the present majorant]
+  \label{prop:PresentMajorantBarrier}
+  Let \(\mathcal B(m,j,N,M,K,q)\) denote the right-hand side of
+  \eqref{eq:MasterPropinquityBound}, under the hypotheses of
+  Theorem~\ref{thm:MasterEffectiveBridgeBound}.  There is a universal
+  constant \(c_0>0\) such that
+  \[
+    \mathcal B(m,j,N,M,K,q)\geq\frac{c_0}{\sqrt q}.
+  \]
+  One may take
+  \(c_0=2\sqrt{\sqrt2\pi J_0}\).
+\end{proposition}
+
+\begin{proof}
+  Recall that \(R=4m\geq4\).  Since \(m+1\leq R/2\),
+  \[
+    s(m,q)\geq\frac{J_0}{m+1}\geq\frac{2J_0}{R}.
+  \]
+  The no-wrap condition \(q>2(N+M+R)\) implies \(M<q/2\).  Since
+  \(P_R=\sqrt2\pi\sqrt{R(R+1)}\geq\sqrt2\pi R\),
+  \[
+    \frac{P_R}{M}>\frac{2\sqrt2\pi R}{q}.
+  \]
+  All terms in the reach expression are nonnegative.  Therefore
+  \[
+    \mathcal B(m,j,N,M,K,q)
+      \geq
+      \max\left\{\frac{2J_0}{R},
+                   \frac{2\sqrt2\pi R}{q}\right\}
+      \geq\frac{2\sqrt{\sqrt2\pi J_0}}{\sqrt q},
+  \]
+  where the last inequality follows from
+  \(\max\{x,y\}\geq\sqrt{xy}\).
+\end{proof}
+
+Together with Theorem~\ref{thm:DiophantinePropinquityRate}, this proves that
+the exponent \(1/2\) is sharp for the particular displayed majorant, up to
+universal constants.  Proposition~\ref{prop:PresentMajorantBarrier} is not a
+lower bound for the length of every bridge, and still less for the
+propinquity.
+
+\section{Where the arithmetic enters}
+
+For convergents, the fine Diophantine information occurs in the transport
+term through
+\[
+  \left|\theta-\frac{p_n}{q_n}\right|
+    \leq\frac1{q_nq_{n+1}}.
+\]
+Thus an exceptionally large \(q_{n+1}\) improves the represented-window
+transport.  It does not improve the present dominant term by itself.  The
+cost \(R/q_n\) of lifting one matrix fibre back to the full rational rotation
+algebra depends on \(q_n\), not on \(q_{n+1}\), while smoothing and the pivot
+cost contribute \(R^{-1}\).  Consequently the general estimate remains
+\(O(q_n^{-1/2})\) even for a very large next partial quotient.
+
+This does not show that fine arithmetic is invisible to the intrinsic
+distance.  It shows only that the current bridge loses that information in a
+different component before the improved transport term can become dominant.
+
+\section{Three distinct lower-bound problems}
+
+Questions of optimality occur at three levels.
+\begin{enumerate}
+  \item A \textnormal{state-realization lower bound} fixes a representation,
+    a support or rank constraint, and a distance on states, and asks how well
+    all states can be approximated by the permitted densities.
+  \item A \textnormal{bridge-class lower bound} fixes a family of pivots,
+    smoothing maps, and comparison representations, and asks for the least
+    length attainable inside that family.
+  \item An \textnormal{intrinsic lower bound} estimates
+    \[
+      \Lambda\bigl((M_q(\mathbb C),L_{p,q}),(A_\theta,L_\theta)\bigr)
+    \]
+    from below, independently of the chosen construction.
+\end{enumerate}
+These problems are not interchangeable.  A bridge gives an upper bound for
+the propinquity, so a lower bound within one bridge family need not survive
+after other bridges or tunnels are allowed.  Likewise, a rank obstruction
+for a prescribed realization of states need not obstruct a different pivot.
+The same warning applies to the Haagerup--R{\o}rdam distance: sharpness of its
+parameter exponent would not by itself determine the denominator exponent
+of the propinquity considered here.
+
+\section{Questions left by the construction}
+
+The results of Part~V lead to the following precise problems.
+\begin{enumerate}
+  \item Determine the optimal trade-off between supporting rank and uniform
+    Monge--Kantorovich error for the states of a fuzzy or quantum torus, first
+    within the weighted regular construction and then without that
+    restriction.
+  \item Decide whether the \(R/q\) rational-fibre lift cost can be reduced,
+    avoided by a different comparison algebra, or replaced by an estimate
+    retaining information about \(q_{n+1}\).
+  \item Construct a bridge or tunnel for which the fine arithmetic of the
+    partial quotients enters the dominant term, or prove that this cannot
+    happen in a clearly specified class of constructions.
+  \item Find nontrivial intrinsic lower bounds for the propinquity along
+    rational approximants and compare them with the universal upper bound of
+    Theorem~\ref{thm:DiophantinePropinquityRate}.
+\end{enumerate}
+These are research questions arising from the proved estimates.  No claim is
+made here that they are new or open in the literature without further
+bibliographic verification.
+
+Part~V has now made every parameter in the fuzzy-torus bridge effective,
+proved a universal rate along continued-fraction convergents, and separated
+the limitation of that construction from the intrinsic optimality problem.
 
 \begin{thebibliography}{99}
 
