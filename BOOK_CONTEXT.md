@@ -18,20 +18,20 @@ The desired progression is increasingly structural:
    original results connecting fuzzy tori and Diophantine approximation.
 
 Riccardo described each later part as a deeper "heart" of the preceding one.
-Part V is intended as the possible research frontier, not as a collection of
-speculative claims.
+The later research frontier must remain distinct from established results and
+must not become a collection of speculative claims.
 
 ## Current state
 
-Parts I--V are written through Chapter 35. The current PDF has 362 pages.
+Parts I--IV are written through Chapter 35. The current PDF has 358 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
-rotation algebra; Part IV establishes convergence of fuzzy tori to the
-quantum torus for the quantum Gromov--Hausdorff propinquity. Part V completes
-the quantitative analysis with effective height estimates, a proved universal
-propinquity rate, and a careful separation between limitations of the present
-majorant and intrinsic optimality questions.
+rotation algebra. Part IV establishes convergence of fuzzy tori to the
+quantum torus for the quantum propinquity and completes the quantitative
+analysis with effective height estimates, a proved universal rate, and a
+careful separation between limitations of the present majorant and intrinsic
+optimality questions.
 
-### Part I: Foundations of C*-Algebras and K-Theory
+### Part I: Foundations of C*-Algebras and Dynamics
 
 1. **Basics of C*-algebras**: spectrum, commutative algebras, positivity,
    finite-dimensional algebras, unitization, ideals, quotients, and traces.
@@ -46,6 +46,9 @@ majorant and intrinsic optimality questions.
    realization, rational and irrational parameters, and the canonical trace.
 6. **Projections and unitaries**: homotopy, Murray--von Neumann equivalence,
    and projection semigroups.
+
+### Part II: K-Theory, Crossed Products and Morita Equivalence
+
 7. **The K0-group of a unital C*-algebra**.
 8. **The functor K0**: the standard picture, stability, and exactness
    properties.
@@ -63,13 +66,13 @@ majorant and intrinsic optimality questions.
     equivalence theorem, the modular action, and classification up to strong
     Morita equivalence.
 
-The crucial output of Part I is
+The crucial output of Part II is
 
 `(K_0(A_\theta),K_0(A_\theta)^+,[1]_0)` identified with
 `(\mathbb Z+\mathbb Z\theta,(\mathbb Z+\mathbb Z\theta)\cap[0,\infty),1)`,
 together with the modular/Morita behavior of the parameter.
 
-### Part II: The Arithmetic of the Noncommutative Torus
+### Part III: Arithmetic, Symbolic Dynamics and Finite Models
 
 15. **Continued fractions and Diophantine approximation**: convergents,
     intermediate fractions, Farey geometry, and best approximations of the
@@ -93,8 +96,18 @@ together with the modular/Morita behavior of the parameter.
     `M_{q_n}(\mathbb C)\oplus M_{q_{n-1}}(\mathbb C)`, simplicity, unique
     trace, periodic diagrams, and comparison with the irrational rotation
     algebra.
+21. **Rational rotation algebras and matrix models**: clock-and-shift
+    representations and the distinction between a matrix fibre and the full
+    rational rotation algebra, including its matrix-bundle realization and
+    explicit fibres for parameters `1/2` and `2/5`.
+22. **Circle-algebra building blocks**: the passage from the AF arithmetic
+    shadow to blocks retaining the missing `K_1` information, organized by
+    the convergents `p_n/q_n`.
+23. **The Elliott--Evans AT decomposition**: the circle-algebra inductive
+    system and the AT decomposition of `A_\theta`, with the tower mechanisms
+    isolated as lemmas and worked golden- and silver-mean systems.
 
-The conceptual chain completed by Part II is
+The conceptual chain completed by Part III is
 
 `continued fractions -> Christoffel/Sturmian words -> return-time towers ->`
 `Bratteli diagrams -> ordered K_0(A_\theta)`.
@@ -108,24 +121,11 @@ or strongly Morita equivalent:
 
 This distinction must never be blurred.
 
-### Part III: Finite Models and the Elliott--Evans Approximation
-
-21. **Rational rotation algebras and matrix models**: clock-and-shift
-    representations and the distinction between a matrix fibre and the full
-    rational rotation algebra, including its matrix-bundle realization and
-    explicit fibres for parameters `1/2` and `2/5`.
-22. **Circle-algebra building blocks**: the passage from the AF arithmetic
-    shadow to blocks retaining the missing `K_1` information, organized by
-    the convergents `p_n/q_n`.
-23. **The Elliott--Evans AT decomposition**: the circle-algebra inductive
-    system and the AT decomposition of `A_\theta`, with the tower mechanisms
-    isolated as lemmas and worked golden- and silver-mean systems.
-
 The essential point is that the Effros--Shen AF model records the scaled
 ordered `K_0`, whereas the Elliott--Evans system reconstructs the irrational
 rotation algebra itself and retains its topological direction.
 
-### Part IV: Metric Geometry and Fuzzy Tori
+### Part IV: Metric and Quantitative Approximation
 
 24. **Compact quantum metric spaces**: Lip-norms, Monge--Kantorovich metrics,
     Rieffel's compactness criterion, and explicit Lip-norms of Fourier
@@ -144,8 +144,6 @@ rotation algebra itself and retains its topological direction.
     the explicit fixed-Fourier-window cocycle estimate
     `2\pi R^2/(q_nq_{n+1})` and worked golden, silver, and large-partial-
     quotient examples.
-
-### Part V: Quantitative Approximation and Diophantine Rates
 
 29. **Quantitative Fourier smoothing**: explicit Fejer and Jackson windows,
     including continuous and finite-grid error bounds.
@@ -172,9 +170,9 @@ rotation algebra itself and retains its topological direction.
     `q^{-1/2}` barrier for the present majorant, and precise separation of
     three different lower-bound problems.
 
-Part V is complete. Its final barrier result concerns the explicit majorant
+Part IV is complete. Its final barrier result concerns the explicit majorant
 proved in the book; it is not asserted to be a lower bound for all bridges or
-for the propinquity itself. The next planned block is Part VI, beginning with
+for the propinquity itself. The next planned block is Part V, beginning with
 the smooth noncommutative torus in Chapter 36.
 
 ## Principal sources already used
@@ -224,7 +222,7 @@ page rather than citing a general book without a locator.
   being used later and needed a proved foundation.
 - The noncommutative torus is introduced first by generators and relations;
   its crossed-product realization follows afterward.
-- Part II was designed around the author's continued-fraction interests and
+- Part III was designed around the author's continued-fraction interests and
   the Smith--Christoffel--Sturmian bridge, not around physical Hamiltonians or
   temperature.
 - The comments containing the multi-part roadmap have intentionally been

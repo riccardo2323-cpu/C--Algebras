@@ -97,8 +97,8 @@
 \maketitle
 
 \tableofcontents
-\part{\texorpdfstring{Foundations of \(C^*\)-Algebras and \(K\)-Theory}
-                     {Foundations of C*-Algebras and K-Theory}}
+\part{\texorpdfstring{Foundations of \(C^*\)-Algebras and Dynamics}
+                     {Foundations of C*-Algebras and Dynamics}}
 \chapter{Basics of \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
 This chapter introduces the structural language used throughout the book.
 Starting from the \(C^*\)-identity, we develop the spectrum, functional
@@ -6349,6 +6349,9 @@ In the next chapter we shall, for each unital \cstar\ \(A\), construct an Abelia
 
 
 
+\part{\texorpdfstring{\(K\)-Theory, Crossed Products and Morita Equivalence}
+                     {K-Theory, Crossed Products and Morita Equivalence}}
+
 \chapter{The \texorpdfstring{\(K_0\)}{K0}-Group of a Unital \texorpdfstring{\(C^*\)}{C*}-Algebra}
 The projection semigroup constructed in the preceding chapter contains
 addition but not subtraction.  The Grothendieck construction supplies the
@@ -12214,15 +12217,19 @@ elementary arithmetic observation.
 \end{remark}
 
 
-\part{The Arithmetic of the Noncommutative Torus}
+\part{Arithmetic, Symbolic Dynamics and Finite Models}
 \begin{comment}
-  Parte I: fondamenti sulle \(C^*\)-algebre, prodotti incrociati, \(K\)-teoria, successione di Pimsner–Voiculescu, toro non commutativo e Morita equivalenza. È la parte che stai completando ora.
+  Parte I: fondamenti sulle \(C^*\)-algebre, rappresentazioni, algebre di gruppo,
+  prodotti incrociati, toro non commutativo, proiezioni e unitari.
 
-  Parte II: dal toro non commutativo all’aritmetica di \(\theta\): frazioni continue, approssimanti razionali, parole di Christoffel/Sturmiane e il collegamento con il risultato della tua tesi magistrale. Era l’idea che ti era piaciuta particolarmente e che avevi collegato al tuo “Putnam”.
+  Parte II: \(K\)-teoria, successioni esatte, Pimsner--Voiculescu, ordine su
+  \(K_0(A_\theta)\), classificazione e Morita equivalence.
 
-  Parti III e IV: dovevano costruire il ponte tecnico fra l’aritmetica della Parte II e la frontiera finale: approssimazioni matriciali, modelli finito-dimensionali, algebre AF/AT, convergenza e geometria dei tori fuzzy. Non avevamo ancora fissato definitivamente la divisione fra le due parti.
+  Parte III: dall'aritmetica di \(\theta\) alle parole, alle torri, alle
+  algebre AF/AT e alla decomposizione di Elliott--Evans.
 
-  Parte V: fuzzy tori e approssimazione diofantea, con l’obiettivo di arrivare a problemi di frontiera e possibilmente a risultati originali.
+  Parte IV: geometria metrica, fuzzy tori, convergenza, stime quantitative e
+  problemi di ottimalità.
 \end{comment}
 
 \chapter{Continued Fractions and Diophantine Approximation}
@@ -15131,8 +15138,8 @@ matrix.
 
 \section{End of the Arithmetic Bridge}
 
-The construction of this chapter completes the second part of the book.
-Starting from the irrational parameter \(\theta\), we have obtained the
+The construction of this chapter completes the arithmetic movement of
+Part~III.  Starting from the irrational parameter \(\theta\), we have obtained the
 chain
 \[
   \begin{tikzcd}[column sep=small,row sep=small]
@@ -15160,15 +15167,14 @@ matrices.
 
 What remains is no longer to identify the common arithmetic invariant, but
 to compare the algebras themselves by increasingly accurate
-finite-dimensional and circle-algebra models.  That is the starting point
-of Part~III.
-
-\part{Finite-Dimensional and Circle-Algebra Approximations}
+finite-dimensional and circle-algebra models.  This opens the second
+movement of Part~III.
 
 \chapter{Rational Rotation Algebras and Matrix Fibres}
 
-The arithmetic of Part~II associates to the irrational parameter \(\theta\)
-its convergents \(p_n/q_n\).  The first purpose of the present part is to
+The arithmetic developed in the preceding chapters associates to the
+irrational parameter \(\theta\) its convergents \(p_n/q_n\).  The next
+purpose of the present part is to
 understand what the rational parameters \(p/q\) contribute to the study of
 \(A_\theta\).  They provide exact finite-dimensional representations of the
 rational rotation algebras and approximate matrix solutions of the defining
@@ -16491,7 +16497,7 @@ Lip-norms and quantitative comparison of compact quantum metric spaces.
 The present part supplies the algebraic approximation on which that later
 metric analysis can be built.  This completes Part~III.
 
-\part{Metric Geometry and Fuzzy Tori}
+\part{Metric and Quantitative Approximation}
 
 \chapter{Compact Quantum Metric Spaces}
 
@@ -17824,45 +17830,45 @@ universal expression of the form
 with constants independent of \(\theta\).  Claiming such a rate here would
 go beyond the cited theorem.
 
-This boundary is mathematically useful.  The present part proves that the
-canonical Diophantine approximants converge and identifies the finite
-Fourier estimate through which the arithmetic enters.  A later part may
-ask whether bounded partial quotients, exceptionally large partial
-quotients, or other Diophantine conditions lead to sharper choices of the
-windows and pivots, and hence to effective rates.  That is a new problem;
-it is not smuggled into the qualitative theorem proved above.
+This boundary is mathematically useful.  These chapters prove that the
+canonical Diophantine approximants converge and identify the finite Fourier
+estimate through which the arithmetic enters.  The quantitative chapters
+that follow ask how far this argument can be made effective and whether
+finer Diophantine information can improve the available choices of windows
+and pivots.  Those questions are not smuggled into the qualitative theorem
+proved above.
 
-We have therefore reached the promised conclusion of Part~IV:
+We have therefore reached the qualitative conclusion of Part~IV:
 \[
   \boxed{
   \Lambda\bigl((M_{q_n}(\mathbb C),L_{p_n,q_n}),
                 (A_\theta,L_\theta)\bigr)\longrightarrow0.}
 \]
-The arithmetic of Part~II selected the denominators, Part~III explained
-the internal AT structure of \(A_\theta\), and Part~IV has now shown that
-the corresponding external matrix models converge to the same algebra in
-noncommutative metric geometry.  This completes Part~IV.
-
-\part{Quantitative Approximation and Diophantine Rates}
-
-Part~IV proved that the fuzzy tori selected by the convergents of
-\(\theta\) converge to \(A_\theta\) for the quantum propinquity.  Its
-proof deliberately separated the effective part of the argument from the
-compactness argument used to control the height of the bridges.  We now
-make the effective part explicit.
-
-The first chapter quantifies Fourier smoothing, both on the rotation
-algebra and on its matrix models.  The second estimates Fourier
-coefficients, the loss caused by the pivot, and the arithmetic defect of
-twisted multiplication on a finite window.  The next two chapters replace
-the qualitative continuity input in the reach argument by quantitative
-perturbation estimates.  Finally, a F\o lner construction makes the height
-effective and all the parameters are optimized along the convergents of
-\(\theta\).
+The arithmetic and AT constructions of Part~III selected the denominators
+and explained the internal structure of \(A_\theta\).  The first half of
+Part~IV has now shown that the corresponding external matrix models converge
+to the same algebra in noncommutative metric geometry.  We next turn from
+qualitative convergence to effective rates.
 
 \chapter{Quantitative Fourier Smoothing}
 
-We retain the geodesic length and the action Lip-norms of Part~IV.  Write
+The preceding chapters proved that the fuzzy tori selected by the
+convergents of \(\theta\) converge to \(A_\theta\) for the quantum
+propinquity.  Their proof deliberately separated the effective part of the
+argument from the compactness argument used to control the height of the
+bridges.  We now make the effective part explicit.
+
+This chapter quantifies Fourier smoothing, both on the rotation algebra and
+on its matrix models.  Chapter~30 estimates Fourier coefficients, the loss
+caused by the pivot, and the arithmetic defect of twisted multiplication on
+a finite window.  Chapters~\ref{chap:DilationsHR}--\ref{chap:QuantitativePerturbations}
+replace the qualitative continuity input in the reach argument by
+quantitative perturbation estimates.  Finally, a F\o lner construction makes
+the height effective and all the parameters are optimized along the
+convergents of \(\theta\).
+
+We retain the geodesic length and the action Lip-norms of the preceding
+chapters.  Write
 \(dm(t)=dt/(2\pi)\) for Haar probability measure on \(\mathbb T\), and
 identify \(t\in[-\pi,\pi]\) with \(e^{it}\).  Thus
 \[
@@ -18370,7 +18376,7 @@ resolve the second problem.  Chapter~\ref{chap:EffectiveHeight} resolves
 the first one.
 
 \begin{comment}
-PART V ROADMAP -- COMPLETED WITH CHAPTERS 33--34
+PART IV QUANTITATIVE ROADMAP -- COMPLETED WITH CHAPTERS 33--34
 
 Chapters 31--32 prove Step 2 below.  Chapters 33--34 complete Steps 1,
 3 and 4.
@@ -20158,7 +20164,7 @@ optimization.
 \chaptermark{Precision and Optimality}
 
 The preceding chapters produce a fully explicit bridge and a universal
-\(q_n^{-1/2}\) rate.  The purpose of this final chapter of Part~V is to
+\(q_n^{-1/2}\) rate.  The purpose of this final chapter of Part~IV is to
 record exactly what that estimate proves, which parameters it uses, and
 which questions remain open.  In particular, a limitation of the displayed
 majorant must not be confused with a lower bound for the propinquity.
@@ -20353,7 +20359,7 @@ of the propinquity considered here.
 
 \section{Questions left by the construction}
 
-The results of Part~V lead to the following precise problems.
+The results of Part~IV lead to the following precise problems.
 \begin{enumerate}
   \item Determine the optimal trade-off between supporting rank and uniform
     Monge--Kantorovich error for the states of a fuzzy or quantum torus, first
@@ -20373,7 +20379,7 @@ These are research questions arising from the proved estimates.  No claim is
 made here that they are new or open in the literature without further
 bibliographic verification.
 
-Part~V has now made every parameter in the fuzzy-torus bridge effective,
+Part~IV has now made every parameter in the fuzzy-torus bridge effective,
 proved a universal rate along continued-fraction convergents, and separated
 the limitation of that construction from the intrinsic optimality problem.
 

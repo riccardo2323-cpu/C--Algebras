@@ -89,7 +89,7 @@ and timestamped backups must remain untracked.
   functions. Do not change it to `C_c` without explicit permission.
 - Use `M_n(\mathbb C)` when the scalar field should be visible; omit it only
   when the surrounding convention makes the meaning unambiguous.
-- For continued fractions in Part II, normally
+- For continued fractions in Part III, normally
   `\theta=[0;a_1,a_2,\ldots]\in(0,1)\setminus\mathbb Q`, with convergents
   `p_n/q_n`.
 - The positive approximation errors are

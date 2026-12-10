@@ -4,7 +4,7 @@ Aggiornamento: 10 dicembre 2026.
 
 ## Scopo e autorità del documento
 
-Questo documento raccoglie le decisioni e le idee emerse per la prosecuzione del libro sulle C*-algebre e sul toro noncommutativo. Sostituisce il precedente documento di correzioni come consegna per il lavoro futuro e registra anche la conclusione effettiva della Parte V.
+Questo documento raccoglie le decisioni e le idee emerse per la prosecuzione del libro sulle C*-algebre e sul toro noncommutativo. Sostituisce il precedente documento di correzioni come consegna per il lavoro futuro e registra anche la conclusione effettiva della Parte IV.
 
 Le correzioni dei capitoli 31--34, la costruzione degli stati pesati di Jackson, la dimostrazione interna della disuguaglianza di Bernstein e il capitolo 35 sono integrate nel sorgente corrente.
 
@@ -14,8 +14,8 @@ Questo è un progetto editoriale e matematico. Non costituisce una certificazion
 
 ## 1. Decisioni fondamentali
 
-- **La Parte V termina con il capitolo 35, ora completato come capitolo conclusivo.**
-- **La Parte VI comincia dal capitolo 36.**
+- **La Parte IV termina con il capitolo 35, ora completato come capitolo conclusivo.**
+- **La Parte V comincia dal capitolo 36.**
 - Il seguito deve costruire sistematicamente l'analisi e la geometria differenziale noncommutativa, mantenendo il toro come esempio guida.
 - Cinque capitoli complessivi sarebbero troppo pochi per questa ambizione e per il livello di completezza richiesto.
 - Il progetto comprende anche ricerca matematica: nuove dimostrazioni, eventuali rafforzamenti e possibili risultati originali, senza prometterne anticipatamente l'esistenza.
@@ -41,11 +41,11 @@ Per rendere operativo questo obiettivo:
 
 La completezza riguarda una teoria con prerequisiti dichiarati, non una ricostruzione implicita di tutta la matematica dalle fondamenta.
 
-## 3. Conclusione della Parte V
+## 3. Conclusione della Parte IV
 
 ### Capitolo 35 — Precision of Approximation and Questions of Optimality
 
-**Collocazione vincolante: ultimo capitolo della Parte V, prima dell'apertura della Parte VI.**
+**Collocazione vincolante: ultimo capitolo della Parte IV, prima dell'apertura della Parte V.**
 
 Il capitolo chiude criticamente il percorso quantitativo dei capitoli 29–34 e formula problemi precisi. Non annuncia come ottenuti miglioramenti ancora da dimostrare.
 
@@ -82,16 +82,16 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 
 | Parte | Titolo di lavoro | Funzione |
 |---|---|---|
-| V, conclusione | Quantitative Approximation and Diophantine Rates | Chiudere con il capitolo 35 e distinguere risultati, limiti del metodo e problemi |
-| VI | Analysis and Differential Calculus on the Noncommutative Torus | Costruire gli strumenti analitici e differenziali |
-| VII | Spectral Geometry, Connections and Index Theory | Collegare geometria, analisi e topologia |
-| VIII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
+| IV, conclusione | Metric and Quantitative Approximation | Chiudere con il capitolo 35 e distinguere risultati, limiti del metodo e problemi |
+| V | Analysis and Differential Calculus on the Noncommutative Torus | Costruire gli strumenti analitici e differenziali |
+| VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
+| VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
 
-Una prima previsione è di 6–8 capitoli per la Parte VI, 7–9 per la Parte VII e 4–6 per la Parte VIII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
+Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
 
-## 5. Parte VI — Analisi e calcolo differenziale
+## 5. Parte V — Analisi e calcolo differenziale
 
-La Parte VI inizia dal **capitolo 36**. La sequenza seguente propone otto unità, eventualmente da dividere o riordinare.
+La Parte V inizia dal **capitolo 36**. La sequenza seguente propone otto unità, eventualmente da dividere o riordinare.
 
 ### 36. The Smooth Noncommutative Torus
 
@@ -117,7 +117,7 @@ Studiare proiezioni lisce, moduli finitamente generati proiettivi e passaggio da
 
 ### 41. Connections and Curvature
 
-Definire connessioni, connessione di Grassmann, compatibilità hermitiana, curvatura e trasformazioni di gauge. Sviluppare esempi espliciti. Questo capitolo fornisce i fondamenti; lo studio approfondito dei moduli di Heisenberg può seguire nella Parte VII.
+Definire connessioni, connessione di Grassmann, compatibilità hermitiana, curvatura e trasformazioni di gauge. Sviluppare esempi espliciti. Questo capitolo fornisce i fondamenti; lo studio approfondito dei moduli di Heisenberg può seguire nella Parte VI.
 
 ### 42. Differential Operators and Ellipticity
 
@@ -129,9 +129,14 @@ Costruire simboli, quantizzazione, composizione e aggiunti; sviluppare la parame
 
 Questo argomento potrebbe richiedere più di un capitolo.
 
-## 6. Parte VII — Geometria spettrale e indice
+## 6. Parte VI — Foliazioni, groupoidi, geometria spettrale e indice
 
-La numerazione definitiva dipenderà dall'articolazione della Parte VI. I blocchi proposti sono:
+La numerazione definitiva dipenderà dall'articolazione della Parte V. La Parte VI deve aprirsi con due capitoli sostanziali:
+
+- **Groupoids and Groupoid \(C^*\)-Algebras**: groupoidi localmente compatti, sistemi di Haar, algebra di convoluzione, completamenti pieni e ridotti, groupoidi di trasformazione ed equivalenza di groupoidi.
+- **The Kronecker Foliation and its Noncommutative Leaf Space**: foglie, olonomia, trasversali complete, riduzione al groupoide della rotazione e dimostrazione della Morita equivalence fra l'algebra della foliazione e \(A_\theta\).
+
+Seguono i blocchi di geometria spettrale:
 
 - Costruzione delle triple spettrali e degli operatori di Dirac sul toro.
 - Compattezza del risolvente, sommabilità e proprietà analitiche necessarie.
@@ -151,7 +156,7 @@ La numerazione definitiva dipenderà dall'articolazione della Parte VI. I blocch
 
 Non concentrare coomologia ciclica, caratteri di Chern e indice in un unico capitolo schematico soltanto per contenere la lunghezza.
 
-## 7. Parte VIII — Approssimazione della geometria
+## 7. Parte VII — Approssimazione della geometria
 
 L'obiettivo è comprendere quali strutture geometriche vengono effettivamente conservate dai modelli finiti.
 
@@ -194,7 +199,7 @@ Cercare situazioni in cui q_(n+1), i quozienti parziali o altre proprietà diofa
 
 ### D. Approssimazione differenziale, spettrale e modulare
 
-Dopo aver costruito gli strumenti delle Parti VI–VII, formulare problemi quantitativi per operatori, connessioni e moduli. Precisare prima la nozione di convergenza; non trasferire automaticamente i tassi della Parte V a strutture più ricche.
+Dopo aver costruito gli strumenti delle Parti V–VI, formulare problemi quantitativi per operatori, connessioni e moduli. Precisare prima la nozione di convergenza; non trasferire automaticamente i tassi della Parte IV a strutture più ricche.
 
 ## 9. Come trattare possibili risultati originali
 
@@ -232,9 +237,9 @@ Per l'algebra liscia, Sobolev, calcolo pseudodifferenziale, coomologia ciclica e
 
 ## 11. Ordine operativo
 
-1. Considerare la Parte V completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
-2. Costruire una mappa delle dipendenze per la Parte VI e una lista esplicita dei prerequisiti.
-3. Scegliere le fonti e i risultati d'arrivo del **capitolo 36, apertura della Parte VI**.
+1. Considerare la Parte IV completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
+2. Costruire una mappa delle dipendenze per la Parte V e una lista esplicita dei prerequisiti.
+3. Scegliere le fonti e i risultati d'arrivo del **capitolo 36, apertura della Parte V**.
 4. Per ogni capitolo, scegliere risultati d'arrivo e fonti prima della stesura.
 5. Scrivere e verificare un blocco coerente alla volta, senza introdurre riferimenti circolari.
 6. Alternare sviluppo dei fondamenti e studio di problemi precisi; non attendere una scoperta per proseguire i capitoli di base.
@@ -245,4 +250,4 @@ Per l'algebra liscia, Sobolev, calcolo pseudodifferenziale, coomologia ciclica e
 
 Leggere questo progetto insieme al sorgente corrente e alle istruzioni del repository. Non iniziare automaticamente a scrivere tutte le parti proposte: individuare il prossimo blocco richiesto dall'autore.
 
-Conservare in ogni caso queste due decisioni: **capitolo 35 ancora nella Parte V; capitolo 36 come apertura della Parte VI**. L'ambizione è una trattazione con dimostrazioni complete e spazio per ricerca autentica, senza confondere obiettivi, prove e originalità.
+Conservare in ogni caso queste decisioni: **capitolo 35 come chiusura della Parte IV; capitolo 36 come apertura della Parte V; i due capitoli su groupoidi e foliazione di Kronecker come apertura della Parte VI**. L'ambizione è una trattazione con dimostrazioni complete e spazio per ricerca autentica, senza confondere obiettivi, prove e originalità.
