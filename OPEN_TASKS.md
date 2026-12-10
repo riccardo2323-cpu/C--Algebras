@@ -5,6 +5,8 @@ Last updated: 10 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
+- Appendix A now contains the functional-analytic background used in the
+  main text, with proofs and references to Conway and Folland.
 - Part IV contains metric convergence, quantitative Fourier smoothing,
   Fourier-energy estimates,
   improved `O(R/M)` pivot costs, arithmetic defect bounds, the full dilation
@@ -27,7 +29,7 @@ Last updated: 10 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 358 PDF pages.
+- Current length: 366 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.

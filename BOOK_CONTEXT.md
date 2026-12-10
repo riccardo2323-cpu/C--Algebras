@@ -23,7 +23,11 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Parts I--IV are written through Chapter 35. The current PDF has 358 pages.
+Parts I--IV are written through Chapter 35. Appendix A supplies the functional-
+analytic background used throughout the book: weak and weak-star topologies,
+Tychonoff and Banach--Alaoglu, Hahn--Banach, the Baire-category consequences,
+the two Riesz representation theorems, compact operators and operator
+topologies. The current PDF has 366 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative

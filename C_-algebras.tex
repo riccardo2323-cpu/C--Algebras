@@ -377,7 +377,8 @@ chapters will be compared.
     \phi(1)=\lim_\alpha \phi_\alpha(1)=1,
   \]
   we conclude that \(\phi\in\mathcal{M}(A)\). It follows that \(\mathcal{M}(A)\) is closed in the unit ball,
-  which is weak-* compact by Banach-Alaoglu.
+  which is weak-* compact by the Banach--Alaoglu theorem
+  (Theorem~\ref{thm:AppendixBanachAlaoglu}).
 \end{proof}
 \begin{lemma}\label{lemma:144}
   Let \(a\) be an element in a unital commutative \cstar\ \(A\).
@@ -1945,7 +1946,9 @@ notion of centralizers as follows.
   If \(\rho(\cdot,\cdot)\) is a quasicentralizer of \(A\), then for each 
   \(x\) in \(A^1\), the left centralizer \(\rho(x,\cdot)\) is a bounded map, say \(\|\rho(x,\cdot)\|=\lambda_x\), from the above.
   However, for a fixed \(y\) in \(A\), the right centralizer \(\rho(\cdot,y)\) is also bounded.
-  It follows from the uniform boundedness theorem that the set \(\{\lambda_x| x\in A^1\}\) is bounded.
+  It follows from the uniform boundedness theorem
+  (Theorem~\ref{thm:AppendixUniformBoundedness}) that the set
+  \(\{\lambda_x:x\in A^1\}\) is bounded.
   Consequently, \(\rho(\cdot,\cdot)\) is a bounded map on \(A\times A\).
 \end{proof}
 \begin{proposition}\label{Petersen:3123}
@@ -2425,7 +2428,8 @@ states. Such points are often called \textit{pure states}.
 \end{remark}
 \begin{exercise}
   Let \(X\) be a compact, Hausdorff space and let \(A = C(X)\).
-  The Riesz representation theorem states that every linear functional \(\phi\) on \(A\)
+  The Riesz--Markov--Kakutani theorem
+  (Theorem~\ref{thm:AppendixRieszMarkov}) states that every linear functional \(\phi\) on \(A\)
   is given as
   \[\phi(f) = \int_X f(x)d\mu(x),\]
   for some finite Borel measure \(\mu\) on \(X\).
@@ -8128,7 +8132,8 @@ Fredholm operators follow
 \cite[Sections~9.1--9.4]{RordamLarsenLaustsen2000}.
 Let \(\mathcal{H}\) be a separable, infinite dimensional Hilbert space. We denote by \(\mathcal{F}\)
 the algebra of finite rank operators on \(\mathcal{H}\) (a two-sided *-ideal in \(\mathcal{B}(\mathcal{H})\)),
-by \(\mathcal{K}\) the \cstar\ of compact operators on \(\mathcal{H}\) (the norm closure of \(\mathcal{F}\) and the only non-trivial, norm closed, two-sided
+by \(\mathcal{K}\) the \cstar\ of compact operators on \(\mathcal{H}\) (the norm closure of \(\mathcal{F}\), as proved in
+Proposition~\ref{prop:AppendixCompactBasic}, and the only non-trivial, norm closed, two-sided
 ideal of \(\mathcal{B}(\mathcal{H})\)), by \(\mathcal{Q}=\mathcal{B}(\mathcal{H})/\mathcal{K}\) the Calkin algebra, and by \(\pi:\mathcal{B}(\mathcal{H})\rightarrow\mathcal{Q}\)
 the natural surjection.
   
@@ -20383,7 +20388,576 @@ Part~IV has now made every parameter in the fuzzy-torus bridge effective,
 proved a universal rate along continued-fraction convergents, and separated
 the limitation of that construction from the intrinsic optimality problem.
 
+\appendix
+
+\chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
+
+This appendix collects the functional-analytic results used throughout the
+book.  Its purpose is not merely to list prerequisites: the proofs isolate
+the precise forms needed for \(C^*\)-algebras, representation theory and
+operator \(K\)-theory.  The organization follows Chapters~I--VI of
+Conway~\cite{Conway1990}; the measure-theoretic form of the Riesz
+representation theorem follows Folland~\cite[Chapters~4 and~7]{Folland1999}.
+
+Throughout the appendix, scalar fields are either \(\mathbb R\) or
+\(\mathbb C\), and all linear functionals and operators between normed spaces
+are understood to be continuous unless explicitly stated otherwise.
+
+\section{Weak and weak-star topologies}
+
+Let \(X\) be a normed space.  The \emph{weak topology} on \(X\), denoted by
+\(\sigma(X,X^*)\), is the coarsest topology for which every member of \(X^*\)
+is continuous.  Thus a net \((x_i)\) converges weakly to \(x\) precisely when
+\[
+  f(x_i)\longrightarrow f(x)\qquad(f\in X^*).
+\]
+The \emph{weak-star topology} on \(X^*\), denoted by \(\sigma(X^*,X)\), is the
+topology of pointwise convergence on \(X\):
+\[
+  f_i\overset{w^*}{\longrightarrow}f
+  \quad\Longleftrightarrow\quad
+  f_i(x)\longrightarrow f(x)\qquad(x\in X).
+\]
+Basic weak and weak-star neighbourhoods are therefore obtained by imposing
+finitely many scalar inequalities.  Nets, rather than sequences, are used
+because these topologies need not be first countable.
+
+We shall use the following topological theorem without proof.  Standard
+set-theoretic and measure-theoretic tools used below---Zorn's lemma,
+Urysohn's lemma, the Caratheodory construction and polar decomposition of a
+complex measure---are regarded as part of the underlying topology and
+measure theory.
+
+\begin{theorem}[Tychonoff]\label{thm:AppendixTychonoff}
+  An arbitrary product of compact topological spaces is compact in the
+  product topology.
+\end{theorem}
+
+\begin{theorem}[Banach--Alaoglu]\label{thm:AppendixBanachAlaoglu}
+  The closed unit ball \(X^*_1\) is compact in the weak-star topology.
+\end{theorem}
+
+\begin{proof}
+  For each \(x\in X\), let
+  \(D_x=\{z\in\mathbb C:|z|\leq\|x\|\}\) in the complex case, with the
+  analogous closed interval in the real case.  Each \(D_x\) is compact, and
+  hence
+  \[
+    P=\prod_{x\in X}D_x
+  \]
+  is compact by Theorem~\ref{thm:AppendixTychonoff}.  Map \(X^*_1\) into
+  \(P\) by \(J(f)=(f(x))_{x\in X}\).  The topology induced by \(P\) on
+  \(J(X^*_1)\) is exactly the weak-star topology.
+
+  It remains to show that the image is closed.  A point
+  \(a=(a_x)_{x\in X}\) belongs to \(J(X^*_1)\) if and only if
+  \[
+    a_{x+y}=a_x+a_y,
+    \qquad a_{\lambda x}=\lambda a_x,
+    \qquad |a_x|\leq\|x\|
+  \]
+  for all \(x,y\in X\) and all scalars \(\lambda\).  Each equality describes
+  a closed subset of \(P\), and the last inequalities are already built into
+  the factors \(D_x\).  Hence \(J(X^*_1)\) is closed in \(P\), and is
+  therefore compact.
+\end{proof}
+
+The same argument shows that every norm-bounded closed ball of \(X^*\) is
+weak-star compact.  Notice that compactness here is compactness for nets; in
+general it does not assert weak-star sequential compactness.
+
+\section{The Hahn--Banach theorem}
+
+We begin with the real form.  The formulation by sublinear functionals is
+the most flexible one and immediately yields the norm-preserving extension
+theorem used in the main text.
+
+\begin{theorem}[Hahn--Banach, real form]\label{thm:AppendixHahnBanachReal}
+  Let \(X\) be a real vector space, let \(p:X\to\mathbb R\) be sublinear, let
+  \(M\subseteq X\) be a linear subspace, and let \(f:M\to\mathbb R\) be
+  linear with \(f(x)\leq p(x)\) for every \(x\in M\).  There exists a linear
+  map \(F:X\to\mathbb R\) extending \(f\) such that \(F(x)\leq p(x)\) for
+  every \(x\in X\).
+\end{theorem}
+
+\begin{proof}
+  First suppose that \(x_0\notin M\) and seek an extension to
+  \(M+\mathbb Rx_0\) of the form
+  \[
+    F(m+tx_0)=f(m)+tc.
+  \]
+  The domination condition is equivalent to
+  \[
+    f(m)-p(m-x_0)\leq c\leq p(n+x_0)-f(n)
+    \qquad(m,n\in M).
+  \]
+  Such a \(c\) exists because sublinearity and the hypothesis on \(f\) give
+  \[
+    f(m)+f(n)=f(m+n)\leq p(m+n)
+      \leq p(m-x_0)+p(n+x_0).
+  \]
+
+  Now order all dominated linear extensions of \(f\) by extension.  Every
+  chain has an upper bound obtained by taking the union of its domains and
+  maps, so Zorn's lemma gives a maximal extension.  If its domain were not
+  all of \(X\), the one-dimensional argument would extend it further, a
+  contradiction.
+\end{proof}
+
+\begin{theorem}[Hahn--Banach, normed-space form]\label{thm:AppendixHahnBanach}
+  Let \(M\) be a linear subspace of a real or complex normed space \(X\), and
+  let \(f\in M^*\).  There exists \(F\in X^*\) such that
+  \(F|_M=f\) and \(\|F\|=\|f\|\).
+\end{theorem}
+
+\begin{proof}
+  In the real case apply Theorem~\ref{thm:AppendixHahnBanachReal} to
+  \(p(x)=\|f\|\|x\|\).  Applying the domination to both \(x\) and \(-x\)
+  gives \(|F(x)|\leq\|f\|\|x\|\), while restriction gives the reverse norm
+  inequality.
+
+  In the complex case apply the real result to \(h=\operatorname{Re}f\) on
+  the underlying real space.  Let \(H\) be its real-linear extension and put
+  \[
+    F(x)=H(x)-iH(ix).
+  \]
+  Then \(F\) is complex linear and extends \(f\).  If \(\lambda\) is a
+  complex scalar of modulus one chosen so that
+  \(\lambda F(x)=|F(x)|\), then
+  \[
+    |F(x)|=\operatorname{Re}F(\lambda x)
+      =H(\lambda x)\leq\|f\|\|x\|.
+  \]
+  Hence \(\|F\|=\|f\|\).
+\end{proof}
+
+\begin{corollary}[Norming functionals]\label{cor:AppendixNormingFunctional}
+  For every nonzero \(x\in X\) there is \(f\in X^*\) such that
+  \(\|f\|=1\) and \(f(x)=\|x\|\).  Consequently
+  \[
+    \|x\|=\sup_{\|f\|\leq1}|f(x)|,
+  \]
+  and the weak topology on \(X\) is Hausdorff.
+\end{corollary}
+
+\begin{proof}
+  Define \(f_0(\lambda x)=\lambda\|x\|\) on the one-dimensional space
+  spanned by \(x\), and apply Theorem~\ref{thm:AppendixHahnBanach}.
+\end{proof}
+
+\begin{corollary}[Separation and distance]\label{cor:AppendixSeparation}
+  If \(M\) is a closed linear subspace of a normed space \(X\) and
+  \(x\notin M\), then there exists \(f\in X^*\) such that
+  \[
+    f|_M=0,\qquad \|f\|=1,
+    \qquad f(x)=\operatorname{dist}(x,M).
+  \]
+  In particular,
+  \[
+    \operatorname{dist}(x,M)
+      =\sup\{|f(x)|:f\in X^*,\ \|f\|\leq1,\ f|_M=0\}.
+  \]
+\end{corollary}
+
+\begin{proof}
+  On \(M+\mathbb Kx\), set
+  \(g(m+\lambda x)=\lambda\operatorname{dist}(x,M)\).  The inequality
+  \(|g(m+\lambda x)|\leq\|m+\lambda x\|\) follows directly from the
+  definition of the distance.  Extend \(g\) by Hahn--Banach.  The displayed
+  supremum follows because every functional occurring on the right is at
+  most the distance on the left.
+\end{proof}
+
+\section{Baire category and its consequences}
+
+\begin{theorem}[Baire category theorem]\label{thm:AppendixBaire}
+  A nonempty complete metric space is not the union of countably many closed
+  subsets with empty interior.
+\end{theorem}
+
+\begin{proof}
+  Suppose \(X=\bigcup_{n\geq1}F_n\), where every \(F_n\) is closed with
+  empty interior.  Choose a closed ball \(B_1\) of radius less than \(1\)
+  whose interior misses \(F_1\).  Inductively choose a closed ball
+  \(B_{n+1}\) of radius less than \(2^{-n}\), contained in the interior of
+  \(B_n\), whose interior misses \(F_{n+1}\).  The centres form a Cauchy
+  sequence.  Its limit belongs to every \(B_n\), and hence to none of the
+  \(F_n\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Uniform boundedness principle]\label{thm:AppendixUniformBoundedness}
+  Let \(X\) be a Banach space, \(Y\) a normed space and
+  \(\mathcal T\subseteq\mathcal B(X,Y)\).  If
+  \(\sup_{T\in\mathcal T}\|Tx\|<\infty\) for every \(x\in X\), then
+  \(\sup_{T\in\mathcal T}\|T\|<\infty\).
+\end{theorem}
+
+\begin{proof}
+  Put
+  \[
+    E_n=\{x\in X:\sup_{T\in\mathcal T}\|Tx\|\leq n\}.
+  \]
+  The sets \(E_n\) are closed and cover \(X\).  By
+  Theorem~\ref{thm:AppendixBaire}, some \(E_n\) contains a ball
+  \(B(x_0,r)\).  If \(\|x\|\leq1\), then both
+  \(x_0\) and \(x_0+rx\) belong to \(E_n\), and therefore
+  \[
+    r\|Tx\|\leq\|T(x_0+rx)\|+\|Tx_0\|\leq2n
+  \]
+  for every \(T\in\mathcal T\).  Thus \(\|T\|\leq2n/r\) uniformly.
+\end{proof}
+
+\begin{theorem}[Open mapping theorem]\label{thm:AppendixOpenMapping}
+  A surjective bounded linear map between Banach spaces is open.
+\end{theorem}
+
+\begin{proof}
+  Let \(T:X\to Y\) be surjective and let \(B_X\) be the open unit ball.
+  Since \(Y=\bigcup_{n\geq1}nT(\overline B_X)\), Baire's theorem gives a
+  ball contained in the closure of one of these sets.  Taking differences
+  and rescaling, there is \(\delta>0\) such that
+  \[
+    B_Y(0,\delta)\subseteq\overline{T(B_X)}.
+  \]
+  We claim that \(B_Y(0,\delta/2)\subseteq T(B_X)\).  Given
+  \(y\) in the former ball, choose successively \(x_n\in X\) so that
+  \[
+    \|x_n\|<2^{-n},\qquad
+    \left\|y-T\sum_{k=1}^n x_k\right\|<\delta 2^{-n-1}.
+  \]
+  This is possible by applying the closure inclusion after rescaling to the
+  current remainder.  The series \(\sum x_n\) converges to an element \(x\)
+  with \(\|x\|<1\), and continuity gives \(Tx=y\).  Hence the image of the
+  unit ball contains a neighbourhood of zero, which is exactly openness.
+\end{proof}
+
+\begin{corollary}[Bounded inverse theorem]\label{cor:AppendixBoundedInverse}
+  A bijective bounded linear map between Banach spaces has bounded inverse.
+\end{corollary}
+
+\begin{proof}
+  The inverse of an open bijection is continuous.
+\end{proof}
+
+\begin{theorem}[Closed graph theorem]\label{thm:AppendixClosedGraph}
+  Let \(X\) and \(Y\) be Banach spaces.  A linear map \(T:X\to Y\) is
+  bounded if and only if its graph is closed in \(X\oplus Y\).
+\end{theorem}
+
+\begin{proof}
+  Only the converse needs proof.  If the graph \(G(T)\) is closed, it is a
+  Banach space.  The projection \(\pi_X:G(T)\to X\) is a bounded linear
+  bijection, so \(\pi_X^{-1}\) is bounded by
+  Corollary~\ref{cor:AppendixBoundedInverse}.  Since
+  \(T=\pi_Y\pi_X^{-1}\), the map \(T\) is bounded.
+\end{proof}
+
+\section{Two Riesz representation theorems}
+
+The name ``Riesz representation theorem'' is used for two different results.
+The first identifies the dual of a Hilbert space; the second identifies the
+dual of a space of continuous functions with regular measures.
+
+\begin{theorem}[Riesz representation for Hilbert spaces]\label{thm:AppendixRieszHilbert}
+  Let \(H\) be a complex Hilbert space whose inner product is linear in the
+  first variable.  For every \(f\in H^*\) there is a unique \(y\in H\) such
+  that
+  \[
+    f(x)=\langle x,y\rangle\qquad(x\in H),
+  \]
+  and \(\|f\|=\|y\|\).
+\end{theorem}
+
+\begin{proof}
+  If \(f=0\), take \(y=0\).  Otherwise \(M=\ker f\) is a proper closed
+  subspace.  Choose \(z\in M^\perp\setminus\{0\}\).  Since
+  \(x-f(x)f(z)^{-1}z\in M\), orthogonality gives
+  \[
+    \langle x,z\rangle
+      =f(x)f(z)^{-1}\|z\|^2.
+  \]
+  Hence the required vector is
+  \(y=\overline{f(z)}\,z/\|z\|^2\).  Uniqueness follows because a vector
+  orthogonal to every vector is zero.  Finally Cauchy--Schwarz gives
+  \(\|f\|\leq\|y\|\), while evaluation at \(y/\|y\|\) gives equality.
+\end{proof}
+
+We recall the measure-theoretic lemma underlying the second theorem.  A
+finite Borel measure on a compact Hausdorff space is \emph{regular} if its
+value on a Borel set is the supremum of its values on compact subsets and
+the infimum of its values on open supersets.
+
+\begin{lemma}[Positive representation lemma]\label{lem:AppendixPositiveRiesz}
+  Let \(X\) be compact Hausdorff and let \(L:C(X)\to\mathbb R\) be positive.
+  There is a unique finite regular Borel measure \(\mu\) such that
+  \[
+    L(f)=\int_X f\,d\mu\qquad(f\in C(X)).
+  \]
+  Moreover \(\mu(X)=L(1)=\|L\|\).
+\end{lemma}
+
+\begin{proof}
+  For an open set \(U\subseteq X\), define
+  \[
+    \mu(U)=\sup\{L(f):f\in C(X),\ 0\leq f\leq1,
+      \operatorname{supp}(f)\subseteq U\}.
+  \]
+  Urysohn's lemma shows that this content is monotone and finitely additive
+  on open sets with disjoint compact cores.  Define the outer content of an
+  arbitrary set by
+  \[
+    \mu^*(E)=\inf\{\mu(U):E\subseteq U,\ U\text{ open}\}.
+  \]
+  The usual Caratheodory argument, using compactness to replace open covers
+  of compact sets by finite subcovers, shows that every Borel set is
+  \(\mu^*\)-measurable and that the restriction \(\mu\) is a finite regular
+  Borel measure.  We record the step that identifies the integral.  If
+  \(0\leq f\leq1\), uniform continuity of the scalar range permits upper and
+  lower step-function bounds obtained from the open level sets of \(f\).
+  The definition of \(\mu(U)\), together with Urysohn functions supported in
+  those level sets, yields
+  \[
+    L(f)=\int_X f\,d\mu.
+  \]
+  Scaling and taking positive and negative parts gives the identity for all
+  real-valued \(f\).
+
+  If \(\nu\) is another regular measure with the same integrals, Urysohn's
+  lemma and inner and outer regularity show first that \(\mu(U)=\nu(U)\) for
+  every open \(U\), and hence that the measures agree on all Borel sets.
+  Finally positivity gives \(|L(f)|\leq L(1)\|f\|_\infty\), while evaluation
+  at \(1\) gives \(\|L\|=L(1)=\mu(X)\).  Full details of the outer-measure
+  construction may be found in \cite[Chapters~4 and~7]{Folland1999}.
+\end{proof}
+
+\begin{theorem}[Riesz--Markov--Kakutani]\label{thm:AppendixRieszMarkov}
+  Let \(X\) be a compact Hausdorff space.  For every \(L\in C(X)^*\) there
+  is a unique finite regular complex Borel measure \(\mu\) such that
+  \[
+    L(f)=\int_X f\,d\mu\qquad(f\in C(X)).
+  \]
+  The correspondence is isometric: \(\|L\|=|\mu|(X)\).  Positive
+  functionals correspond exactly to positive measures.
+\end{theorem}
+
+\begin{proof}
+  First let \(L\) be real on real-valued functions.  For \(f\geq0\), set
+  \[
+    L^+(f)=\sup\{L(g):0\leq g\leq f\},
+    \qquad L^-=L^+-L.
+  \]
+  The lattice operations in \(C(X)\) show that \(L^+\) is additive and
+  positively homogeneous on the positive cone; it therefore extends
+  uniquely to a positive linear functional on \(C(X,\mathbb R)\), and so
+  does \(L^-\).  Thus \(L=L^+-L^-\).  By
+  Lemma~\ref{lem:AppendixPositiveRiesz}, these functionals are integration
+  against finite positive regular measures \(\mu^+\) and \(\mu^-\).
+
+  For a complex functional, define
+  \(L^*(f)=\overline{L(\overline f)}\) and write
+  \[
+    L=\frac{L+L^*}{2}+i\frac{L-L^*}{2i}.
+  \]
+  Both summands are real on real-valued functions, so the preceding argument
+  produces a complex regular measure \(\mu\).  Uniqueness follows from the
+  positive lemma applied to the real and imaginary parts.  Finally the polar
+  decomposition \(d\mu=h\,d|\mu|\), with \(|h|=1\) almost everywhere,
+  gives \(|L(f)|\leq\|f\|_\infty|\mu|(X)\).  Conversely, continuous
+  functions approximating \(\overline h\) in \(L^1(|\mu|)\) show that
+  \(\|L\|\geq|\mu|(X)\).  Hence equality holds.
+\end{proof}
+
+For a locally compact Hausdorff space, the same proof with \(C_0(X)\) in
+place of \(C(X)\) gives regular complex Borel measures finite on compact
+sets, with finite total variation.  This is the form used for commutative
+nonunital \(C^*\)-algebras.
+
+\section{Compact operators}
+
+Let \(H\) and \(K\) be Hilbert spaces.  An operator \(T\in\mathcal B(H,K)\)
+is \emph{compact} if \(T(H_1)\) has compact closure, where \(H_1\) is the
+closed unit ball.  We write \(\mathcal K(H,K)\) for the compact operators and
+\(\mathcal K(H)=\mathcal K(H,H)\).
+
+\begin{proposition}\label{prop:AppendixCompactBasic}
+  The compact operators form a norm-closed linear subspace of
+  \(\mathcal B(H,K)\).  If compositions make sense, then
+  \(ST\) and \(TR\) are compact whenever \(T\) is compact and \(R,S\) are
+  bounded.  Moreover \(T\) is compact if and only if \(T^*\) is compact.
+\end{proposition}
+
+\begin{proof}
+  Total boundedness of the image of the unit ball proves closure under sums
+  and bounded compositions.  If \(T_n\to T\) in norm and each \(T_n\) is
+  compact, then a finite \(\varepsilon/3\)-net for \(T_n(H_1)\), with
+  \(\|T-T_n\|<\varepsilon/3\), is an \(\varepsilon\)-net for \(T(H_1)\);
+  hence \(T\) is compact.
+
+  To treat adjoints, first observe that every compact operator is a norm
+  limit of finite-rank operators.  Indeed, choose a finite
+  \(\varepsilon\)-net \(y_1,\ldots,y_m\) for \(T(H_1)\), and let \(P\) be
+  the orthogonal projection onto their span.  Then
+  \(\|T-PT\|\leq\varepsilon\), and \(PT\) has finite rank.  Taking adjoints
+  and using \(\|S^*\|=\|S\|\) shows that \(T^*\) is a norm limit of
+  finite-rank operators and hence compact.  The converse follows by applying
+  the same argument to \(T^*\).
+\end{proof}
+
+\begin{proposition}\label{prop:AppendixCompactWeakNorm}
+  A bounded operator \(T:H\to K\) is compact if and only if every weakly
+  convergent sequence \(x_n\to x\) in \(H\) satisfies
+  \(\|Tx_n-Tx\|\to0\).
+\end{proposition}
+
+\begin{proof}
+  A weakly convergent sequence is norm bounded by
+  Theorem~\ref{thm:AppendixUniformBoundedness}, applied to the evaluation
+  maps on \(H^*\).  If \(T\) is compact, every subsequence of \((Tx_n)\) has
+  a norm-convergent further subsequence.  Its limit must be \(Tx\), because
+  bounded operators are weak-to-weak continuous.  Therefore the entire
+  sequence converges in norm to \(Tx\).
+
+  Conversely, every bounded sequence in a Hilbert space has a weakly
+  convergent subsequence: after restricting to the separable closed span of
+  the sequence, use a diagonal argument on an orthonormal basis.  The
+  hypothesis then gives a norm-convergent image subsequence.  Thus the image
+  under \(T\) of every bounded sequence is relatively sequentially compact,
+  which in a metric space is equivalent to relative compactness.
+\end{proof}
+
+\begin{proposition}[Strong convergence on compact sets]\label{prop:AppendixStrongCompact}
+  Suppose \((T_i)\) is a uniformly bounded net in \(\mathcal B(H,K)\) and
+  \(T_i\to T\) strongly.  If \(C\in\mathcal K(G,H)\), then
+  \[
+    \|(T_i-T)C\|\longrightarrow0.
+  \]
+  If in addition \(T_i^*\to T^*\) strongly and
+  \(D\in\mathcal K(K,G)\), then
+  \[
+    \|D(T_i-T)\|\longrightarrow0.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Strong convergence is uniform on compact subsets when the operators are
+  uniformly bounded: cover the compact set \(\overline{C(G_1)}\) by finitely
+  many small balls and use convergence at their centres.  This proves the
+  first assertion.  Apply it to \((T_i-T)^*D^*\) and take adjoints to obtain
+  the second.
+\end{proof}
+
+\begin{theorem}[Spectral theorem for compact self-adjoint operators]
+  \label{thm:AppendixCompactSpectral}
+  Let \(T\in\mathcal K(H)\) be self-adjoint.  Then there are mutually
+  orthogonal finite-dimensional eigenspaces \(E_n\), with corresponding
+  nonzero real eigenvalues \(\lambda_n\), such that
+  \(|\lambda_n|\to0\) if the list is infinite and
+  \[
+    H=\ker T\oplus\overline{\bigoplus_n E_n},
+    \qquad
+    Tx=\sum_n\lambda_n P_{E_n}x.
+  \]
+\end{theorem}
+
+\begin{proof}
+  For self-adjoint \(T\), the polarization identity gives
+  \(\|T\|=\sup_{\|x\|=1}|\langle Tx,x\rangle|\).  Choose unit vectors
+  \(x_n\) on which the latter expression tends to \(\|T\|\).  After changing
+  the sign of \(T\) and passing to a subsequence, assume
+  \(\langle Tx_n,x_n\rangle\to\|T\|\).  Since
+  \[
+    \|(T-\|T\|)x_n\|^2
+      \leq2\|T\|\bigl(\|T\|-\langle Tx_n,x_n\rangle\bigr),
+  \]
+  and compactness supplies a norm-convergent subsequence of \((Tx_n)\), one
+  obtains a unit eigenvector with eigenvalue \(\|T\|\).  The orthogonal
+  complement of its eigenspace is invariant under \(T\).  Repeating the
+  argument on successive complements produces mutually orthogonal
+  eigenspaces.
+
+  A nonzero eigenspace must be finite-dimensional, since its unit ball is
+  carried by \(T\) onto a nonzero scalar multiple of itself.  Distinct
+  eigenvalues of modulus bounded below cannot occur infinitely often,
+  because the images of corresponding orthonormal eigenvectors would have
+  no convergent subsequence.  Hence \(|\lambda_n|\to0\).  On the orthogonal
+  complement of all the nonzero eigenspaces, the preceding norm-attainment
+  argument forces the restriction of \(T\) to have norm zero.  The asserted
+  decomposition and series formula follow.
+\end{proof}
+
+\section{Operator topologies}
+
+For a Hilbert space \(H\), the principal topologies on \(\mathcal B(H)\) are
+the norm, strong-operator and weak-operator topologies.  A net \((T_i)\)
+converges to \(T\) in the strong-operator topology if
+\(\|(T_i-T)x\|\to0\) for every \(x\in H\), and in the weak-operator topology
+if
+\[
+  \langle T_i x,y\rangle\longrightarrow\langle Tx,y\rangle
+  \qquad(x,y\in H).
+\]
+Thus norm convergence implies strong convergence, which implies weak
+convergence.  Neither converse holds in infinite dimension.
+
+\begin{proposition}\label{prop:AppendixOperatorTopologies}
+  A strongly or weakly convergent sequence in \(\mathcal B(H)\) is uniformly
+  bounded in norm.  On a norm-bounded subset of
+  \(\mathcal B(H)\), strong
+  convergence is determined by convergence on any dense subset of \(H\).
+  Multiplication is jointly continuous in norm, separately continuous in
+  the weak-operator topology, and jointly continuous on bounded sets in the
+  strong-operator topology.  The adjoint operation is weak-operator
+  continuous, but need not be strong-operator continuous.
+\end{proposition}
+
+\begin{proof}
+  Weak convergence implies that, for every \(x\), the sequence
+  \(\{T_i x\}\) is weakly bounded and hence norm bounded by uniform
+  boundedness applied first in \(H\).  Applying uniform boundedness again to
+  the sequence of operators gives a uniform norm bound.  Strong convergence
+  gives pointwise norm boundedness directly.  If \(D\subseteq H\) is dense
+  and the operators are bounded by \(M\), approximation of \(x\) by an
+  element of \(D\) gives the dense-set assertion.
+
+  The statements about multiplication follow from
+  \[
+    T_iS_i-TS=T_i(S_i-S)+(T_i-T)S
+  \]
+  and uniform boundedness.  Separate weak continuity follows by moving the
+  fixed factor across the inner product.  Finally
+  \(\langle T_i^*x,y\rangle=\langle x,T_i y\rangle\), proving weak
+  continuity of adjoints.  For the unilateral shift, \((S^*)^n\to0\)
+  strongly while \(S^n\) does not converge strongly to zero, which proves the last
+  warning.
+\end{proof}
+
+The weak-operator topology on \(\mathcal B(H)\) is not the Banach-space weak
+topology \(\sigma(\mathcal B(H),\mathcal B(H)^*)\); it is generally weaker.
+Likewise, weak-star topology always depends on a specified predual.  These
+distinctions are essential when compactness of state spaces or multiplier
+algebras is invoked.
+
 \begin{thebibliography}{99}
+
+\bibitem{Conway1990}
+  J. B. Conway,
+  \textit{A Course in Functional Analysis},
+  second edition,
+  Graduate Texts in Mathematics, vol.~96,
+  Springer-Verlag,
+  New York,
+  1990,
+  \url{https://doi.org/10.1007/978-1-4757-4383-8}.
+
+\bibitem{Folland1999}
+  G. B. Folland,
+  \textit{Real Analysis: Modern Techniques and Their Applications},
+  second edition,
+  Pure and Applied Mathematics,
+  John Wiley \& Sons,
+  New York,
+  1999,
+  \url{https://www.wiley.com/en-us/Real+Analysis%3A+Modern+Techniques+and+Their+Applications%2C+2nd+Edition-p-9780471317166}.
 
 \bibitem{MGJ90}
   G. J. Murphy,
