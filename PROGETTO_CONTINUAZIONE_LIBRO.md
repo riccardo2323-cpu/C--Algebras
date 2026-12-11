@@ -99,17 +99,46 @@ Costruire A_theta^infinity come algebra degli elementi lisci dell'azione del tor
 
 Non assumere l'equivalenza delle diverse descrizioni dell'algebra liscia: dimostrarla.
 
+**Stato:** completato. Il capitolo dimostra l'equivalenza fra vettori lisci e
+coefficienti di Fourier di Schwartz, la completezza della topologia di
+Fréchet, le regole per le derivazioni canoniche, l'invarianza spettrale e la
+stabilità per il calcolo funzionale olomorfo. La fonte principale è
+Ha--Lee--Ponge, adattata alla normalizzazione delle derivazioni già usata nel
+libro.
+
 ### 37. Fourier Analysis and Distributions
 
 Sviluppare traccia, spazi di Fourier, dualità e distribuzioni. Precisare le nozioni di convergenza e le operazioni ammissibili. Riutilizzare i risultati di Fourier già provati senza duplicarli, completandoli quando serve la struttura differenziabile.
+
+**Stato:** completato. Il capitolo costruisce il duale forte
+\((A_\theta^\infty)'_b\), lo identifica con le successioni di Fourier a
+crescita polinomiale, dimostra la ricostruzione forte, estende bimodulo,
+involuzione, derivazioni e traslazioni, e introduce moltiplicatori e
+regolarizzazione del calore. Esempi brevi confrontano sistematicamente il
+toro noncommutativo con \(C^\infty(\mathbb T^2)\).
 
 ### 38. Sobolev Spaces and Analytic Estimates
 
 Definire gli spazi di Sobolev e dimostrare le immersioni e le stime di moltiplicazione necessarie. Stabilire risultati di compattezza e criteri di regolarità, controllando la dipendenza delle costanti dal parametro quando rilevante.
 
+**Stato:** completato. Il capitolo costruisce la scala hilbertiana
+\(H^s_\theta\), dimostra Plancherel, densità, dualità e le proprietà dei
+potenziali di Bessel, quindi stabilisce la disuguaglianza di Poincaré, le
+immersioni di Sobolev, la compattezza di Rellich, il teorema di algebra per
+\(s>1\) e le stime quantitative del semigruppo del calore. La fonte principale
+è Xiong--Xu--Yin, specializzata al caso \(p=2\) per evitare di introdurre qui
+l'intera teoria degli spazi \(L_p\) noncommutativi.
+
 ### 39. Differential Calculi
 
 Introdurre forme universali, calcoli associati alle derivazioni e complessi differenziali. Precisare le relazioni fra le costruzioni e le proprietà che dipendono dalla scelta del calcolo.
+
+**Stato:** completato. Il capitolo distingue il calcolo universale dal
+quoziente bidimensionale selezionato dalle derivazioni canoniche, calcola
+integralmente la coomologia di de Rham del toro noncommutativo, introduce
+integrazione e formula di Stokes, dimostra le identità di Cartan e conclude
+con la decomposizione di Hodge liscia. Le fonti principali sono
+Dubois--Violette e Connes.
 
 ### 40. Smooth Projective Modules
 
@@ -239,7 +268,7 @@ Per l'algebra liscia, Sobolev, calcolo pseudodifferenziale, coomologia ciclica e
 
 1. Considerare la Parte IV completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
 2. Costruire una mappa delle dipendenze per la Parte V e una lista esplicita dei prerequisiti.
-3. Scegliere le fonti e i risultati d'arrivo del **capitolo 36, apertura della Parte V**.
+3. Scegliere le fonti e i risultati d'arrivo del **capitolo 40, Smooth Projective Modules**.
 4. Per ogni capitolo, scegliere risultati d'arrivo e fonti prima della stesura.
 5. Scrivere e verificare un blocco coerente alla volta, senza introdurre riferimenti circolari.
 6. Alternare sviluppo dei fondamenti e studio di problemi precisi; non attendere una scoperta per proseguire i capitoli di base.

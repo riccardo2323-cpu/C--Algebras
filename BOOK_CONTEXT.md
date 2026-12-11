@@ -23,11 +23,13 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Parts I--IV are written through Chapter 35. Appendix A supplies the functional-
-analytic background used throughout the book: weak and weak-star topologies,
-Tychonoff and Banach--Alaoglu, Hahn--Banach, the Baire-category consequences,
+Parts I--IV are complete through Chapter 35, and Part V is complete through
+Chapter 39, **Differential Calculi**. Appendix A supplies the functional-
+analytic background used throughout the book: locally convex and Frechet
+spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
+Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 366 pages.
+topologies. The current PDF has 404 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -176,8 +178,28 @@ rotation algebra itself and retains its topological direction.
 
 Part IV is complete. Its final barrier result concerns the explicit majorant
 proved in the book; it is not asserted to be a lower bound for all bridges or
-for the propinquity itself. The next planned block is Part V, beginning with
-the smooth noncommutative torus in Chapter 36.
+for the propinquity itself.
+
+### Part V: Analysis and Differential Calculus on the Noncommutative Torus
+
+36. **The smooth noncommutative torus**: smooth vectors for the gauge action,
+    canonical derivations, the Frechet *-algebra topology, rapidly decreasing
+    Fourier series, spectral invariance, and holomorphic functional calculus.
+37. **Fourier analysis and distributions**: the strong dual of the smooth
+    algebra, polynomial-growth Fourier coefficients, strong Fourier
+    reconstruction, bimodule operations, distributional derivations,
+    multipliers, and heat regularization, with explicit comparisons to the
+    commutative torus.
+38. **Sobolev spaces and analytic estimates**: the Hilbertian Sobolev scale,
+    Plancherel and duality, derivatives and Poincare's inequality, Sobolev and
+    Rellich embeddings, the Banach-algebra estimate above the dimensional
+    threshold, and quantitative heat smoothing.
+39. **Differential calculi**: the universal differential envelope, the
+    canonical two-dimensional calculus, de Rham cohomology, integration and
+    Stokes' formula, Cartan identities, and the smooth Hodge decomposition.
+
+Chapters 36--39 are complete. Chapter 40 will develop smooth projective
+modules.
 
 ## Principal sources already used
 
@@ -204,6 +226,11 @@ The bibliography and `Biblio/` include or support work from:
 - Lawton for the matrix-bundle model of rational rotation algebras.
 - Xiong--Xu--Yin for Fourier analysis and canonical derivations on quantum
   tori;
+- Ha--Lee--Ponge for the smooth noncommutative torus, its Schwartz Fourier
+  description, spectral invariance, and the analytic foundations for the
+  later pseudodifferential calculus;
+- Connes and Dubois--Violette for differential calculi, derivations,
+  connections and curvature;
 - Drucker--de Wolf for a concise published account of the classical Jackson
   kernel construction.
 - Arveson and Davidson for completely positive extensions, Glimm

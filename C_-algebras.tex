@@ -20390,6 +20390,2336 @@ Part~IV has now made every parameter in the fuzzy-torus bridge effective,
 proved a universal rate along continued-fraction convergents, and separated
 the limitation of that construction from the intrinsic optimality problem.
 
+\part{Analysis and Differential Calculus on the Noncommutative Torus}
+
+\chapter{The Smooth Noncommutative Torus}\label{chap:SmoothNoncommutativeTorus}
+
+The \(C^*\)-algebra \(A_\theta\) remembers the topology and operator norm of
+the noncommutative torus, but it does not by itself distinguish
+differentiable elements.  The canonical gauge action supplies the missing
+notion of smoothness.  In this chapter we construct the dense
+Fréchet *-algebra \(A_\theta^\infty\), identify it with rapidly decreasing
+Fourier series, and prove that it is stable under holomorphic functional
+calculus.  These results form the analytic foundation for distributions,
+Sobolev spaces and differential and pseudodifferential operators in the
+following chapters.
+
+The presentation is based on Section~2.2 and Appendix~A of
+Ha--Lee--Ponge~\cite{HaLeePonge2019I}.  Their calligraphic notation for the
+smooth algebra is replaced by \(A_\theta^\infty\), and their derivations are
+multiplied by \(i\) so as to agree with the normalization already used in
+Chapter~30.
+
+\section{Smooth vectors for the gauge action}
+
+Recall from Proposition~\ref{prop:gaugeAction} the strongly continuous gauge
+action
+\[
+  \gamma:\mathbb T^2\longrightarrow\operatorname{Aut}(A_\theta),
+  \qquad
+  \gamma_{z,w}(U)=zU,\quad
+  \gamma_{z,w}(V)=wV.
+\]
+It is convenient to lift it to the periodic action
+\[
+  \alpha:\mathbb R^2\longrightarrow\operatorname{Aut}(A_\theta),
+  \qquad
+  \alpha_x=\gamma_{e^{ix_1},e^{ix_2}}.
+\]
+Thus, if \(k=(k_1,k_2)\in\mathbb Z^2\) and
+\[
+  W^k=U^{k_1}V^{k_2},
+\]
+then
+\begin{equation}\label{eq:SmoothGaugeMonomial}
+  \alpha_x(W^k)=e^{ix\cdot k}W^k.
+\end{equation}
+
+\begin{definition}\label{def:SmoothRotationAlgebra}
+  For \(N\in\mathbb N_0\), let
+  \[
+    A_\theta^{(N)}
+      =
+      \{a\in A_\theta:x\mapsto\alpha_x(a)
+        \text{ is of class }C^N\}.
+  \]
+  The \textnormal{smooth noncommutative torus} is
+  \[
+    A_\theta^\infty
+      =
+      \bigcap_{N\geq0}A_\theta^{(N)}
+      =
+      \{a\in A_\theta:x\mapsto\alpha_x(a)
+        \text{ is smooth}\}.
+  \]
+\end{definition}
+
+Recall that \(\mathcal A_\theta\) denotes the dense unital *-subalgebra of
+\(A_\theta\) consisting of Fourier polynomials.  Every such polynomial belongs
+to \(A_\theta^\infty\) by \eqref{eq:SmoothGaugeMonomial}.  Consequently,
+\[
+  \mathcal A_\theta
+  =
+  \operatorname{span}\{W^k:k\in\mathbb Z^2\}
+  \subseteq A_\theta^\infty\subseteq A_\theta,
+\]
+and \(A_\theta^\infty\) is norm dense in \(A_\theta\).
+
+\begin{definition}\label{def:CanonicalSmoothDerivations}
+  For \(j=1,2\), define
+  \[
+    \delta_j(a)
+      =
+      \left.\frac{\partial}{\partial x_j}\alpha_x(a)\right|_{x=0},
+      \qquad a\in A_\theta^{(1)}.
+  \]
+  If \(\beta=(\beta_1,\beta_2)\in\mathbb N_0^2\), put
+  \[
+    |\beta|=\beta_1+\beta_2,
+    \qquad
+    \delta^\beta=\delta_1^{\beta_1}\delta_2^{\beta_2}.
+  \]
+\end{definition}
+
+Our normalization gives
+\begin{equation}\label{eq:CanonicalDerivationsGenerators}
+  \delta_1(U)=iU,\quad \delta_1(V)=0,
+  \qquad
+  \delta_2(U)=0,\quad \delta_2(V)=iV,
+\end{equation}
+and, more generally,
+\begin{equation}\label{eq:CanonicalDerivationsMonomials}
+  \delta^\beta(W^k)
+    =(ik_1)^{\beta_1}(ik_2)^{\beta_2}W^k.
+\end{equation}
+
+\begin{proposition}\label{prop:SmoothDerivationRules}
+  For \(a,b\in A_\theta^\infty\), \(x\in\mathbb R^2\) and
+  \(\beta\in\mathbb N_0^2\), the following assertions hold.
+  \begin{enumerate}
+    \item The derivations commute and satisfy
+      \[
+        \delta_j(ab)=\delta_j(a)b+a\delta_j(b),
+        \qquad
+        \delta_j(a^*)=\delta_j(a)^*.
+      \]
+    \item We have
+      \[
+        \delta^\beta(\alpha_x(a))
+          =\alpha_x(\delta^\beta(a)).
+      \]
+    \item The multi-index Leibniz formula is
+      \[
+        \delta^\beta(ab)
+          =
+          \sum_{\eta\leq\beta}
+          \binom{\beta}{\eta}
+          \delta^\eta(a)\delta^{\beta-\eta}(b).
+      \]
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  The action law implies
+  \(\alpha_{x+te_j}=\alpha_x\alpha_{te_j}\).  Differentiating at
+  \(t=0\) gives the second assertion for first derivatives, and iteration
+  gives it for every multi-index.  Since every \(\alpha_x\) is a
+  *-automorphism, differentiating
+  \[
+    \alpha_x(ab)=\alpha_x(a)\alpha_x(b),
+    \qquad
+    \alpha_x(a^*)=\alpha_x(a)^*
+  \]
+  gives the derivation and involution identities.  Equality of mixed
+  derivatives gives commutativity of \(\delta_1\) and \(\delta_2\).
+  Iterating the ordinary Leibniz rule proves the multi-index formula.
+\end{proof}
+
+\begin{proposition}[Integration by parts]\label{prop:SmoothTraceIntegrationByParts}
+  Let \(\tau\) be the canonical trace of
+  Theorem~\ref{thm:canonicalTraceRotationAlgebra}.  Then
+  \[
+    \tau(\delta_j(a))=0,
+    \qquad
+    \tau(\delta_j(a)b)=-\tau(a\delta_j(b))
+  \]
+  for all \(a,b\in A_\theta^\infty\) and \(j=1,2\).
+\end{proposition}
+
+\begin{proof}
+  The trace is invariant under the gauge action.  Indeed, this is immediate
+  on Fourier polynomials from its values on the monomials, and then follows
+  on \(A_\theta\) by continuity.  Therefore
+  \[
+    \tau(\delta_j(a))
+      =
+      \left.\frac{d}{dt}\tau(\alpha_{te_j}(a))\right|_{t=0}
+      =0.
+  \]
+  Applying this identity to \(ab\) and using the Leibniz rule gives the
+  second formula.
+\end{proof}
+
+\section{The Fréchet *-algebra structure}
+
+We use the terminology and the metrization criterion for Fréchet spaces
+established in Section~\ref{sec:FrechetSpaces}.
+
+For \(N\in\mathbb N_0\), equip \(A_\theta^{(N)}\) with the norm
+\begin{equation}\label{eq:SmoothFiniteNorm}
+  p_N(a)
+    =
+    \max_{|\beta|\leq N}\|\delta^\beta(a)\|.
+\end{equation}
+On \(A_\theta^\infty\), the increasing family
+\((p_N)_{N\geq0}\) defines a locally convex topology.
+
+\begin{lemma}\label{lem:FiniteSmoothBanachAlgebra}
+  For every \(N\in\mathbb N_0\), the space
+  \((A_\theta^{(N)},p_N)\) is a Banach *-algebra up to the harmless
+  equivalent rescaling of its norm.  More precisely,
+  \[
+    p_N(ab)\leq2^Np_N(a)p_N(b),
+    \qquad
+    p_N(a^*)=p_N(a).
+  \]
+\end{lemma}
+
+\begin{proof}
+  The estimates follow from
+  Proposition~\ref{prop:SmoothDerivationRules}, since
+  \[
+    \sum_{\eta\leq\beta}\binom{\beta}{\eta}=2^{|\beta|}.
+  \]
+  It remains to prove completeness.
+
+  We first note that each infinitesimal generator \(\delta_j\) is closed.
+  Suppose that \(a_\ell\to a\) and \(\delta_j(a_\ell)\to b\) in norm.
+  The fundamental theorem of calculus for the Banach-space-valued orbit
+  maps gives
+  \[
+    \alpha_{te_j}(a_\ell)-a_\ell
+      =
+      \int_0^t\alpha_{se_j}(\delta_j(a_\ell))\,ds.
+  \]
+  Passing to the limit yields
+  \[
+    \alpha_{te_j}(a)-a
+      =
+      \int_0^t\alpha_{se_j}(b)\,ds.
+  \]
+  Division by \(t\) and passage to \(t=0\) show that
+  \(a\in\operatorname{Dom}(\delta_j)\) and \(\delta_j(a)=b\).
+
+  Now let \((a_\ell)\) be Cauchy for \(p_N\).  For every
+  \(|\beta|\leq N\), the sequence \((\delta^\beta(a_\ell))\) converges in
+  \(A_\theta\).  Repeated application of closedness, beginning with
+  \(\beta=0\), shows that the norm limit \(a\) lies in
+  the domain of every iterated generator of order at most \(N\), and that
+  the corresponding limits are \(\delta^\beta(a)\).  Applying the integral
+  identity above successively in the two coordinate directions shows by
+  induction that the orbit map of \(a\) is \(C^N\).  Hence
+  \(a\in A_\theta^{(N)}\) and \(p_N(a_\ell-a)\to0\).
+  Thus \(A_\theta^{(N)}\) is complete.  Multiplying \(p_N\) by \(2^N\)
+  gives a submultiplicative equivalent norm.
+\end{proof}
+
+\begin{theorem}\label{thm:SmoothTorusFrechetAlgebra}
+  The algebra \(A_\theta^\infty\), equipped with the seminorms
+  \((p_N)_{N\geq0}\), is a complete unital Fréchet *-algebra.  The action
+  \[
+    \mathbb R^2\times A_\theta^\infty
+      \longrightarrow A_\theta^\infty,
+    \qquad
+    (x,a)\longmapsto\alpha_x(a),
+  \]
+  is continuous, and the orbit map of every
+  \(a\in A_\theta^\infty\) is smooth with values in
+  \(A_\theta^\infty\).
+\end{theorem}
+
+\begin{proof}
+  The seminorms are countable and separate points because
+  \(p_0(a)=\|a\|\).  The product and involution are continuous by
+  Lemma~\ref{lem:FiniteSmoothBanachAlgebra}.  A sequence that is Cauchy
+  for every \(p_N\) converges in every Banach space
+  \(A_\theta^{(N)}\); the norm limit is independent of \(N\), so it belongs
+  to their intersection and convergence holds in every seminorm.  This
+  proves completeness and hence the Fréchet property.
+
+  The action commutes with every \(\delta^\beta\) and is isometric in the
+  \(C^*\)-norm.  Consequently
+  \[
+    p_N(\alpha_x(a))=p_N(a).
+  \]
+  Joint continuity follows from this equality, the continuity of every
+  orbit map in each \(p_N\), and the triangle inequality.
+
+  Finally, for \(a\in A_\theta^\infty\),
+  \[
+    \frac{\alpha_{x+he_j}(a)-\alpha_x(a)}{h}
+       -\alpha_x(\delta_j(a))
+      \longrightarrow0
+  \]
+  in every \(p_N\): after applying \(\delta^\beta\), this is precisely the
+  norm difference quotient for the orbit of
+  \(\delta^\beta(a)\).  Thus the orbit map is differentiable as an
+  \(A_\theta^\infty\)-valued map, with derivative
+  \(\alpha_x(\delta_j(a))\).  Iteration proves smoothness.
+\end{proof}
+
+\section{Rapidly decreasing Fourier series}
+
+Let \(\mathcal S(\mathbb Z^2)\) denote the Schwartz space of rapidly
+decreasing scalar sequences.  Thus \(c=(c_k)_{k\in\mathbb Z^2}\) belongs to
+\(\mathcal S(\mathbb Z^2)\) when
+\[
+  q_N(c)
+    =
+    \sup_{k\in\mathbb Z^2}
+      (1+|k|_1)^N|c_k|
+    <\infty
+    \qquad(N\in\mathbb N_0),
+\]
+where \(|k|_1=|k_1|+|k_2|\).
+
+For \(a\in A_\theta\), define its \(k\)-th Fourier coefficient by
+\begin{equation}\label{eq:SmoothFourierCoefficient}
+  \widehat a(k)
+    =
+    \tau((W^k)^*a).
+\end{equation}
+The Fourier projection introduced in Chapter~5 satisfies
+\[
+  P_k(a)=\widehat a(k)W^k.
+\]
+
+We first record the uniqueness mechanism for arbitrary elements of
+\(A_\theta\).
+
+\begin{lemma}[Fejér approximation]\label{lem:SmoothFejerApproximation}
+  Every \(a\in A_\theta\) is the norm limit of finite linear combinations
+  of its Fourier components \(P_k(a)\).  In particular, if
+  \(\widehat a(k)=0\) for every \(k\in\mathbb Z^2\), then \(a=0\).
+\end{lemma}
+
+\begin{proof}
+  Let
+  \[
+    F_M(e^{it})
+      =
+      \sum_{|r|\leq M}
+        \left(1-\frac{|r|}{M+1}\right)e^{irt}
+  \]
+  be the Fejér kernel, normalized with respect to Haar probability measure
+  on \(\mathbb T\).  Define
+  \[
+    \sigma_M(a)
+      =
+      \int_{\mathbb T^2}
+        F_M(z)F_M(w)\gamma_{z,w}(a)\,d\mu(z,w).
+  \]
+  Orthogonality of characters gives
+  \[
+    \sigma_M(a)
+      =
+      \sum_{\substack{|k_1|\leq M\\|k_2|\leq M}}
+      \left(1-\frac{|k_1|}{M+1}\right)
+      \left(1-\frac{|k_2|}{M+1}\right)P_k(a).
+  \]
+  Hence \(\sigma_M(a)\) is a Fourier polynomial.
+
+  Given \(\varepsilon>0\), strong continuity of the gauge action provides
+  a neighbourhood \(O\) of \((1,1)\) such that
+  \(\|\gamma_{z,w}(a)-a\|<\varepsilon\) on \(O\).  Positivity and unit
+  integral of the Fejér kernels show that the contribution from \(O\) is
+  at most \(\varepsilon\).  On the complement, the integrand is bounded by
+  \(2\|a\|\), while the Fejér mass outside \(O\) tends to zero.  Therefore
+  \(\|\sigma_M(a)-a\|\to0\).  The final assertion follows immediately.
+\end{proof}
+
+\begin{theorem}[Fourier characterization]\label{thm:SmoothFourierCharacterization}
+  Let \(a\in A_\theta\).  The following conditions are equivalent.
+  \begin{enumerate}
+    \item \(a\in A_\theta^\infty\).
+    \item The sequence
+      \((\widehat a(k))_{k\in\mathbb Z^2}\) belongs to
+      \(\mathcal S(\mathbb Z^2)\).
+  \end{enumerate}
+  When these conditions hold, the Fourier series
+  \[
+    a=\sum_{k\in\mathbb Z^2}\widehat a(k)W^k
+  \]
+  converges to \(a\) in the Fréchet topology of
+  \(A_\theta^\infty\).  Moreover, the Fourier transform
+  \[
+    \mathcal F:A_\theta^\infty\longrightarrow\mathcal S(\mathbb Z^2),
+    \qquad
+    \mathcal F(a)=(\widehat a(k))_{k\in\mathbb Z^2},
+  \]
+  is a linear homeomorphism.
+\end{theorem}
+
+\begin{proof}
+  Suppose first that \(a\in A_\theta^\infty\).  By
+  Proposition~\ref{prop:SmoothTraceIntegrationByParts} and
+  \eqref{eq:CanonicalDerivationsMonomials},
+  \[
+    \widehat{\delta^\beta(a)}(k)
+      =
+      (ik_1)^{\beta_1}(ik_2)^{\beta_2}\widehat a(k).
+  \]
+  Since \(\tau\) has norm one,
+  \[
+    |k_1|^{\beta_1}|k_2|^{\beta_2}|\widehat a(k)|
+      \leq\|\delta^\beta(a)\|.
+  \]
+  Expanding
+  \((1+|k_1|+|k_2|)^N\) and applying these estimates gives
+  \begin{equation}\label{eq:SmoothFourierDecayEstimate}
+    q_N(\mathcal F(a))\leq3^Np_N(a).
+  \end{equation}
+  Thus the Fourier coefficients are rapidly decreasing.
+
+  Conversely, let \(c=(c_k)\in\mathcal S(\mathbb Z^2)\).  For every
+  multi-index \(\beta\),
+  \[
+    \sum_{k\in\mathbb Z^2}
+      |k_1|^{\beta_1}|k_2|^{\beta_2}|c_k|
+      <\infty.
+  \]
+  Hence the series
+  \[
+    \sum_k c_kW^k
+    \quad\text{and}\quad
+    \sum_k(ik_1)^{\beta_1}(ik_2)^{\beta_2}c_kW^k
+  \]
+  converge normally in \(A_\theta\).  The corresponding orbit series and
+  all of their derivatives converge uniformly.  It follows that
+  \[
+    \Phi(c)=\sum_kc_kW^k
+  \]
+  belongs to \(A_\theta^\infty\), with
+  \[
+    \delta^\beta(\Phi(c))
+      =
+      \sum_k(ik_1)^{\beta_1}(ik_2)^{\beta_2}c_kW^k.
+  \]
+  In particular,
+  \begin{equation}\label{eq:SmoothFourierSynthesisEstimate}
+    p_N(\Phi(c))
+      \leq Cq_{N+3}(c),
+  \end{equation}
+  where
+  \[
+    C
+      =
+      \sum_{k\in\mathbb Z^2}(1+|k|_1)^{-3}
+      <\infty
+  \]
+  may be used for every \(N\).
+
+  If \(c=\mathcal F(a)\) for \(a\in A_\theta^\infty\), then
+  \(\Phi(c)\) has the same Fourier coefficients as \(a\).
+  Lemma~\ref{lem:SmoothFejerApproximation} therefore gives
+  \(a=\Phi(c)\).  Thus \(\Phi\) and \(\mathcal F\) are mutually inverse.
+  The estimates \eqref{eq:SmoothFourierDecayEstimate} and
+  \eqref{eq:SmoothFourierSynthesisEstimate} prove their continuity.
+  Finally, the convergence of the Fourier series in every \(p_N\) follows
+  from the same normally convergent derivative series.
+\end{proof}
+
+\begin{proposition}[Twisted convolution]\label{prop:SmoothTwistedConvolution}
+  If \(a,b\in A_\theta^\infty\), then
+  \[
+    \widehat{ab}(r)
+      =
+      \sum_{k\in\mathbb Z^2}
+      \widehat a(k)\widehat b(r-k)
+      e^{2\pi i\theta k_2(r_1-k_1)}
+  \]
+  and
+  \[
+    \widehat{a^*}(r)
+      =
+      e^{2\pi i\theta r_1r_2}
+      \overline{\widehat a(-r)}.
+  \]
+  Both series operations preserve \(\mathcal S(\mathbb Z^2)\).
+\end{proposition}
+
+\begin{proof}
+  The commutation relation gives
+  \[
+    W^kW^\ell
+      =
+      e^{2\pi i\theta k_2\ell_1}W^{k+\ell},
+    \qquad
+    (W^k)^*
+      =
+      e^{2\pi i\theta k_1k_2}W^{-k}.
+  \]
+  Substitute the normally convergent Fourier series from
+  Theorem~\ref{thm:SmoothFourierCharacterization} and collect equal
+  monomials.  Absolute convergence justifies rearrangement.  Preservation
+  of rapid decay follows either directly from the usual weighted
+  convolution estimates or from the already proved continuity of product
+  and involution on \(A_\theta^\infty\).
+\end{proof}
+
+\begin{example}
+  The algebra \(A_\theta^\infty\) is strictly larger than the Fourier
+  polynomial algebra and strictly smaller than \(A_\theta\).  For example,
+  \[
+    \sum_{k\in\mathbb Z^2}e^{-\sqrt{k_1^2+k_2^2}}W^k
+  \]
+  is a non-polynomial smooth element.  On the other hand,
+  \[
+    \sum_{n=1}^\infty\frac1{n^2}U^n
+  \]
+  converges in \(A_\theta\), but its Fourier coefficients are not rapidly
+  decreasing, so it does not belong to \(A_\theta^\infty\).
+\end{example}
+
+\begin{remark}
+  When \(\theta=0\), the Fourier homeomorphism above is the classical
+  characterization of \(C^\infty(\mathbb T^2)\) by rapidly decreasing
+  Fourier coefficients.  Thus
+  \[
+    A_0^\infty\cong C^\infty(\mathbb T^2)
+  \]
+  as Fréchet *-algebras.
+\end{remark}
+
+\section{Spectral invariance and holomorphic functional calculus}
+
+The smooth algebra is not merely dense in its \(C^*\)-completion: inversion
+does not create nonsmooth elements.
+
+\begin{theorem}[Spectral invariance]\label{thm:SmoothSpectralInvariance}
+  If \(a\in A_\theta^\infty\) is invertible in \(A_\theta\), then
+  \(a^{-1}\in A_\theta^\infty\).  Equivalently,
+  \[
+    (A_\theta^\infty)^{-1}
+      =
+      A_\theta^{-1}\cap A_\theta^\infty.
+  \]
+  The invertible group of \(A_\theta^\infty\) is open and inversion is
+  continuous in the Fréchet topology.  Consequently, for every
+  \(a\in A_\theta^\infty\),
+  \[
+    \operatorname{spec}_{A_\theta^\infty}(a)
+      =
+      \operatorname{spec}_{A_\theta}(a).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Since automorphisms preserve inverses,
+  \[
+    \alpha_x(a^{-1})=\alpha_x(a)^{-1}.
+  \]
+  Inversion in a Banach algebra is smooth on the open group of invertible
+  elements.  This may also be seen directly from
+  \[
+    b^{-1}-a^{-1}=b^{-1}(a-b)a^{-1}.
+  \]
+  Applying the identity to \(b=\alpha_x(a)\) and differentiating gives
+  \[
+    \delta_j(a^{-1})
+      =
+      -a^{-1}\delta_j(a)a^{-1}.
+  \]
+  Repeated differentiation and the Leibniz rule show that every derivative
+  of \(a^{-1}\) exists and is a finite sum of products of \(a^{-1}\) and
+  derivatives of \(a\).  Hence \(a^{-1}\in A_\theta^\infty\).
+
+  Since the inclusion \(A_\theta^\infty\hookrightarrow A_\theta\) is
+  continuous, the invertible group is the inverse image of the open set
+  \(A_\theta^{-1}\), and is therefore open.  For each \(N\), the same
+  argument shows that \(A_\theta^{(N)}\) is inverse closed in
+  \(A_\theta\).  Inversion is continuous in the equivalent Banach-algebra
+  norm on \(A_\theta^{(N)}\), so it is continuous for every \(p_N\), and
+  hence in the Fréchet topology.  Equality of the two spectra is exactly
+  the equality of the corresponding invertibility conditions for
+  \(a-\lambda1\).
+\end{proof}
+
+\begin{corollary}[Holomorphic stability]\label{cor:SmoothHolomorphicStability}
+  The algebra \(A_\theta^\infty\) is stable under holomorphic functional
+  calculus in \(A_\theta\).  More precisely, if
+  \(a\in A_\theta^\infty\) and \(f\) is holomorphic on a neighbourhood of
+  \(\operatorname{spec}_{A_\theta}(a)\), then
+  \[
+    f(a)\in A_\theta^\infty.
+  \]
+\end{corollary}
+
+\begin{proof}
+  Choose a finite union \(\Gamma\) of positively oriented contours
+  surrounding the spectrum inside the domain of \(f\).  The holomorphic
+  functional calculus gives
+  \[
+    f(a)
+      =
+      \frac1{2\pi i}
+      \int_\Gamma f(z)(z-a)^{-1}\,dz.
+  \]
+  By Theorem~\ref{thm:SmoothSpectralInvariance}, every resolvent
+  \((z-a)^{-1}\) belongs to \(A_\theta^\infty\).  Continuity of inversion
+  shows that the resolvent is continuous, indeed holomorphic, with values
+  in this Fréchet algebra.  Completeness of
+  \(A_\theta^\infty\) therefore makes the contour integral an element of
+  \(A_\theta^\infty\), and it agrees with the integral computed in the
+  \(C^*\)-completion.
+\end{proof}
+
+\section{What has been established}
+
+We have obtained the chain of dense inclusions
+\[
+  \mathcal A_\theta
+    \subsetneq A_\theta^\infty
+    \subsetneq A_\theta
+\]
+and three equivalent ways of recognizing a smooth element:
+\[
+\begin{aligned}
+  a\in A_\theta^\infty
+  &\quad\Longleftrightarrow\quad
+  x\longmapsto\alpha_x(a)\text{ is smooth}\\
+  &\quad\Longleftrightarrow\quad
+  \delta^\beta(a)\text{ exists for every }\beta\\
+  &\quad\Longleftrightarrow\quad
+  (\widehat a(k))_{k\in\mathbb Z^2}\in\mathcal S(\mathbb Z^2).
+\end{aligned}
+\]
+The Fréchet topology is simultaneously the topology of all derivatives and
+the Schwartz topology of the Fourier coefficients.  Spectral invariance
+ensures that this differentiable refinement retains the functional
+calculus of \(A_\theta\).  The next chapter will enlarge the scale in the
+opposite direction by introducing the strong dual
+\((A_\theta^\infty)'\), whose elements play the role of distributions.
+
+\chapter{Fourier Analysis and Distributions}
+\label{chap:FourierDistributions}
+
+The smooth algebra provides the test objects for a distribution theory on
+the noncommutative torus.  The decisive point is that the Fourier
+homeomorphism of Theorem~\ref{thm:SmoothFourierCharacterization} survives
+duality: continuous linear functionals correspond exactly to sequences of
+polynomial growth.  Thus smooth elements and distributions occupy opposite
+sides of the same Fourier scale,
+\[
+  \mathcal S(\mathbb Z^2)
+    \longleftrightarrow A_\theta^\infty
+    \subset A_\theta
+    \subset (A_\theta^\infty)'_b
+    \longleftrightarrow \mathcal S'(\mathbb Z^2).
+\]
+
+The treatment follows Ha--Lee--Ponge~\cite[Section~2.3]{HaLeePonge2019I}
+and Xiong--Xu--Yin~\cite[Section~2.1]{XiongXuYin2018}.  We retain the
+normalization \(\delta_j(W^k)=ik_jW^k\) fixed in Chapter~36.  We also use the
+strong dual topology, rather than only pointwise convergence, so that
+Fourier truncation and regularization have precise topological meanings.
+
+\section{Why the strong dual topology?}
+
+We use the notions of bounded subset and strong dual introduced in
+Section~\ref{sec:FrechetSpaces}.
+
+\begin{definition}
+  A \textnormal{distribution on the noncommutative torus} is a continuous
+  linear functional on \(A_\theta^\infty\).  We write
+  \[
+    \mathcal D'_\theta
+      :=(A_\theta^\infty)'_b
+  \]
+  for the space of distributions equipped with its strong dual topology,
+  and use the bilinear pairing
+  \[
+    \langle T,a\rangle:=T(a),
+    \qquad
+    T\in\mathcal D'_\theta,\quad a\in A_\theta^\infty.
+  \]
+\end{definition}
+
+There are two natural ways to speak about convergence of distributions.  The
+weak dual topology tests one element of \(A_\theta^\infty\) at a time:
+\(T_n\to T\) means \(\langle T_n,a\rangle\to\langle T,a\rangle\) for each
+fixed \(a\).  The strong topology asks for uniform convergence on every
+bounded family of test elements.  Its defining seminorms are
+\[
+  p_B(T)=\sup_{a\in B}|\langle T,a\rangle|,
+  \qquad B\subset A_\theta^\infty\text{ bounded}.
+\]
+A bounded family is one on which every derivative seminorm \(p_N\) is
+uniformly bounded.  Thus strong convergence controls a distribution against
+families of test elements whose derivatives are controlled simultaneously.
+This is the topology needed below to make Fourier reconstruction uniform and
+not merely pointwise.
+
+\section{The canonical embedding and bimodule structure}
+
+In classical distribution theory a locally integrable function defines a
+functional by integration against a test function.  Here the canonical trace
+plays the role of integration.  It embeds every element of the
+\(C^*\)-algebra, not only every smooth element, into the distribution space.
+
+\begin{proposition}\label{prop:CanonicalDistributionEmbedding}
+  The map
+  \[
+    \iota:A_\theta\longrightarrow\mathcal D'_\theta,
+    \qquad
+    \langle\iota(u),a\rangle=\tau(ua),
+  \]
+  is linear, continuous and injective.  Its restriction to
+  \(A_\theta^\infty\) agrees with the natural realization of a smooth
+  element as a distribution.
+\end{proposition}
+
+\begin{proof}
+  If \(B\subset A_\theta^\infty\) is bounded, then
+  \[
+    \sup_{a\in B}|\langle\iota(u),a\rangle|
+      \leq
+      \|u\|\sup_{a\in B}\|a\|.
+  \]
+  The last supremum is finite because \(p_0(a)=\|a\|\).  This proves
+  continuity into the strong dual.
+
+  Suppose that \(\iota(u)=0\).  Choose \(a_n\in A_\theta^\infty\) with
+  \(a_n\to u^*\) in norm.  Then
+  \[
+    \tau(uu^*)=\lim_{n\to\infty}\tau(ua_n)=0.
+  \]
+  Faithfulness of the canonical trace gives \(u=0\).
+\end{proof}
+
+\begin{example}[The commutative embedding]
+  When \(\theta=0\), we have
+  \(A_0=C(\mathbb T^2)\), \(A_0^\infty=C^\infty(\mathbb T^2)\), and
+  \[
+    \langle\iota(u),a\rangle
+      =\int_{\mathbb T^2}u(t)a(t)\,d\mu(t).
+  \]
+  Thus \(\iota(u)\) is exactly the regular distribution associated with the
+  continuous function \(u\).  For arbitrary \(\theta\), the monomial
+  \(W^r\) has the equally simple distributional Fourier profile
+  \[
+    \widehat{\iota(W^r)}(k)=
+    \begin{cases}
+      1,&k=r,\\
+      0,&k\neq r.
+    \end{cases}
+  \]
+\end{example}
+
+The bilinear pairing is convenient because it makes multiplication agree
+with the algebraic one.  Complex conjugation is recovered through the
+following involution.
+
+\begin{proposition}\label{prop:DistributionBimodule}
+  For \(a,b\in A_\theta^\infty\) and \(T\in\mathcal D'_\theta\), define
+  \[
+    \langle aTb,x\rangle
+      :=\langle T,bxa\rangle,
+    \qquad
+    \langle T^*,x\rangle
+      :=\overline{\langle T,x^*\rangle}.
+  \]
+  These formulas make \(\mathcal D'_\theta\) an
+  \(A_\theta^\infty\)-bimodule with a continuous involution.  For fixed
+  \(a\) and \(b\), the map \(T\mapsto aTb\) is strongly continuous, and
+  \[
+    a\,\iota(u)\,b=\iota(aub),
+    \qquad
+    \iota(u)^*=\iota(u^*)
+  \]
+  whenever the displayed products are defined in \(A_\theta\).
+\end{proposition}
+
+\begin{proof}
+  The map \(x\mapsto bxa\) is continuous on the Fréchet algebra
+  \(A_\theta^\infty\) and sends bounded sets to bounded sets.  Transposition
+  therefore gives a continuous map on the strong dual.  The same argument,
+  together with continuity of the involution on \(A_\theta^\infty\), applies
+  to \(T\mapsto T^*\).  The bimodule identities are immediate.  Finally,
+  traciality gives
+  \[
+    \langle a\,\iota(u)\,b,x\rangle
+      =\tau(ubxa)=\tau(aubx),
+  \]
+  and the identity for the involution follows in the same way.
+\end{proof}
+
+\begin{example}[Multiplication in the commutative case]
+  For \(\theta=0\), commutativity turns the bimodule formula into
+  \[
+    \langle aTb,x\rangle=\langle T,abx\rangle.
+  \]
+  This is the usual product of the distribution \(T\) by the smooth function
+  \(ab\).  For \(\theta\neq0\), the two operations \(aT\) and \(Tb\) need
+  not agree; the order in \(\langle aTb,x\rangle=\langle T,bxa\rangle\) is
+  therefore essential.
+\end{example}
+
+\section{Fourier coefficients of distributions}
+
+We denote by \(\mathcal S'(\mathbb Z^2)\) the strong dual of
+\(\mathcal S(\mathbb Z^2)\).
+
+Continuity on a Fréchet space generated by an increasing sequence of
+seminorms is always detected at a finite level.  We isolate this elementary
+fact because it becomes the statement that a distribution has finite order.
+
+\begin{lemma}[Finite-order estimate]\label{lem:DistributionFiniteOrder}
+  For every \(T\in\mathcal D'_\theta\), there are
+  \(C>0\) and \(N\in\mathbb N_0\) such that
+  \begin{equation}\label{eq:DistributionFiniteOrderBound}
+    |\langle T,a\rangle|\leq Cp_N(a)
+    \qquad(a\in A_\theta^\infty).
+  \end{equation}
+  Conversely, every linear functional satisfying such an estimate is a
+  distribution.
+\end{lemma}
+
+\begin{proof}
+  Continuity at the origin provides a basic neighbourhood
+  \[
+    \{a:p_{N_1}(a)<\varepsilon,\ldots,p_{N_r}(a)<\varepsilon\}
+  \]
+  on which \(|\langle T,a\rangle|<1\).  Since the seminorms are increasing,
+  this neighbourhood contains \(\{a:p_N(a)<\varepsilon\}\), where
+  \(N=\max_jN_j\).  Rescaling gives
+  \eqref{eq:DistributionFiniteOrderBound}.  The converse follows directly
+  from continuity of \(p_N\).
+\end{proof}
+
+\begin{definition}
+  If \(T\in\mathcal D'_\theta\), its \(k\)-th Fourier coefficient is
+  \[
+    \widehat T(k)
+      :=\langle T,(W^k)^*\rangle,
+    \qquad k\in\mathbb Z^2.
+  \]
+\end{definition}
+
+This convention extends the one for elements of \(A_\theta\), because
+\[
+  \widehat{\iota(u)}(k)
+    =\tau(u(W^k)^*)
+    =\tau((W^k)^*u)
+    =\widehat u(k).
+\]
+
+\begin{theorem}[Fourier characterization of distributions]
+\label{thm:DistributionFourierCharacterization}
+  The Fourier transform
+  \[
+    \mathcal F':\mathcal D'_\theta\longrightarrow\mathcal S'(\mathbb Z^2),
+    \qquad
+    T\longmapsto(\widehat T(k))_{k\in\mathbb Z^2},
+  \]
+  is a linear homeomorphism of strong dual spaces.  Concretely, a scalar
+  sequence \(c=(c_k)_{k\in\mathbb Z^2}\) is the sequence of Fourier
+  coefficients of a distribution if and only if it has polynomial growth:
+  there are \(C>0\) and \(m\in\mathbb N_0\) such that
+  \[
+    |c_k|\leq C(1+|k|_1)^m
+    \qquad(k\in\mathbb Z^2).
+    \label{eq:DistributionPolynomialGrowth}
+  \]
+  The corresponding distribution is given by the absolutely convergent
+  formula
+  \[
+    \langle T_c,a\rangle
+      =\sum_{k\in\mathbb Z^2}c_k\tau(W^ka),
+    \qquad a\in A_\theta^\infty.
+    \label{eq:DistributionFourierPairing}
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let \(T\in\mathcal D'_\theta\), and choose \(C,N\) as in
+  Lemma~\ref{lem:DistributionFiniteOrder}.
+  Since
+  \[
+    p_N((W^k)^*)
+      \leq (1+|k|_1)^N,
+  \]
+  the coefficients of \(T\) satisfy
+  \eqref{eq:DistributionPolynomialGrowth}.
+
+  Conversely, suppose that \(c\) satisfies
+  \eqref{eq:DistributionPolynomialGrowth}.  From the twisted involution
+  formula in Proposition~\ref{prop:SmoothTwistedConvolution},
+  \[
+    |\tau(W^ka)|=|\widehat a(-k)|.
+  \]
+  Choose an integer \(L>m+2\).  Equations
+  \eqref{eq:SmoothFourierDecayEstimate} and
+  \eqref{eq:DistributionPolynomialGrowth} give
+  \[
+  \begin{aligned}
+    \sum_k|c_k\tau(W^ka)|
+      &\leq
+      Cq_L(\mathcal F(a))
+        \sum_k(1+|k|_1)^{m-L}\\
+      &\leq
+      C3^Lp_L(a)
+        \sum_k(1+|k|_1)^{m-L}<\infty.
+  \end{aligned}
+  \]
+  Thus \eqref{eq:DistributionFourierPairing} defines a continuous linear
+  functional.  Orthogonality of the Fourier monomials yields
+  \[
+    \langle T_c,(W^r)^*\rangle=c_r,
+  \]
+  so the prescribed sequence is recovered.
+
+  If two distributions have the same Fourier coefficients, their difference
+  vanishes on every Fourier polynomial.  Fourier polynomials are dense in
+  \(A_\theta^\infty\) by
+  Theorem~\ref{thm:SmoothFourierCharacterization}, so the two distributions
+  coincide.  We have therefore proved bijectivity.
+
+  Finally, Theorem~\ref{thm:SmoothFourierCharacterization} identifies
+  \(A_\theta^\infty\) homeomorphically with \(\mathcal S(\mathbb Z^2)\).
+  A linear homeomorphism and its inverse send bounded sets to bounded sets;
+  their transposes are consequently continuous for the strong dual
+  topologies.  Up to the harmless reflection and unit-modulus phase in
+  \(\tau(W^ka)\), this transpose is exactly \(\mathcal F'\).  Hence
+  \(\mathcal F'\) is a strong-dual homeomorphism.
+\end{proof}
+
+\section{Fourier reconstruction and singular examples}
+
+Polynomial growth identifies which sequences occur as coefficients.  A
+separate question is whether the resulting formal Fourier series actually
+converges.  For distributions, norm convergence is unavailable and weak
+convergence would be too little for later regularity arguments.  The strong
+dual topology gives exactly the useful statement: truncation is uniform on
+every bounded family of smooth test elements.
+
+\begin{theorem}[Strong Fourier reconstruction]
+\label{thm:StrongDistributionFourierReconstruction}
+  For \(T\in\mathcal D'_\theta\), set
+  \[
+    S_RT
+      :=\sum_{|k|_1\leq R}\widehat T(k)W^k,
+  \]
+  where every \(W^k\) is viewed as a distribution through
+  Proposition~\ref{prop:CanonicalDistributionEmbedding}.  Then
+  \[
+    S_RT\longrightarrow T
+    \qquad\text{in }\mathcal D'_\theta
+  \]
+  for the strong dual topology.  In particular,
+  \[
+    T=\sum_{k\in\mathbb Z^2}\widehat T(k)W^k
+  \]
+  as a strongly convergent distributional Fourier series.
+\end{theorem}
+
+\begin{proof}
+  Let \(|\widehat T(k)|\leq C(1+|k|_1)^m\), and let
+  \(B\subset A_\theta^\infty\) be bounded.  For every \(L\), boundedness and
+  continuity of the Fourier transform give
+  \[
+    C_{B,L}
+      :=\sup_{a\in B}q_L(\mathcal F(a))<\infty.
+  \]
+  If \(L>m+2\), then
+  \[
+  \begin{aligned}
+    \sup_{a\in B}|\langle T-S_RT,a\rangle|
+      &\leq
+      CC_{B,L}
+      \sum_{|k|_1>R}(1+|k|_1)^{m-L}
+      \longrightarrow0.
+  \end{aligned}
+  \]
+  This is precisely convergence for every seminorm defining the strong dual
+  topology.
+\end{proof}
+
+\begin{corollary}\label{cor:DenseDistributionChain}
+  There is a chain of continuous inclusions
+  \[
+    \mathcal A_\theta
+      \subset A_\theta^\infty
+      \subset A_\theta
+      \subset\mathcal D'_\theta,
+  \]
+  and \(\mathcal A_\theta\) is strongly dense in
+  \(\mathcal D'_\theta\).
+\end{corollary}
+
+\begin{proof}
+  Only density remains to be proved, and the approximants \(S_RT\) of
+  Theorem~\ref{thm:StrongDistributionFourierReconstruction} are Fourier
+  polynomials.
+\end{proof}
+
+The preceding density is much stronger than density of Fourier polynomials in
+the \(C^*\)-norm: it says that even singular distributions can be recovered
+uniformly on bounded sets of smooth test elements.  The simplest singular
+profiles already illustrate why \(\mathcal D'_\theta\) is genuinely larger
+than \(A_\theta\).
+
+\begin{example}[Point-mass analogues]\label{ex:DistributionPointMass}
+  For \(x\in\mathbb R^2\), the bounded sequence
+  \[
+    \widehat{\Delta_x}(k)=e^{-ik\cdot x}
+  \]
+  defines a distribution.  When \(\theta=0\), Fourier inversion gives
+  \(\langle\Delta_x,a\rangle=a(x)\), so \(\Delta_x\) is the Dirac mass at
+  \(x\).  For a genuinely noncommutative torus it remains a perfectly valid
+  distribution, but it is not an evaluation character.  Indeed, a character
+  taking nonzero values on \(U\) and \(V\) would turn
+  \(VU=e^{2\pi i\theta}UV\) into
+  \(1=e^{2\pi i\theta}\).
+
+  The coefficients of \(\Delta_x\) do not tend to zero.  Hence
+  \(\Delta_x\notin A_\theta\): indeed, norm approximation by Fourier
+  polynomials shows that the Fourier coefficients of every element of
+  \(A_\theta\) vanish at infinity.  Nevertheless, the Fourier truncations of
+  \(\Delta_x\) converge to it strongly as distributions.
+\end{example}
+
+\begin{example}[Derivatives of a point mass]
+  If \(\beta\in\mathbb N_0^2\), then
+  \[
+    \widehat{\delta^\beta\Delta_x}(k)
+      =(ik)^\beta e^{-ik\cdot x}.
+  \]
+  These coefficients grow like \((1+|k|_1)^{|\beta|}\), so the derivatives
+  of \(\Delta_x\) are distributions of progressively higher order.  When
+  \(\theta=0\), they are the usual distributional derivatives of a Dirac
+  mass, with the sign convention fixed by integration by parts.
+\end{example}
+
+\section{Differentiation and translation by duality}
+
+The minus sign in the next definition is not a convention chosen for the
+noncommutative setting: it is forced by the integration-by-parts identity of
+Proposition~\ref{prop:SmoothTraceIntegrationByParts}.  It ensures that the
+new derivative agrees with the old one whenever the distribution comes from
+a smooth element.
+
+\begin{definition}
+  For \(T\in\mathcal D'_\theta\), define
+  \[
+    \langle\delta_jT,a\rangle
+      :=-\langle T,\delta_j(a)\rangle,
+    \qquad
+    \langle\alpha_x(T),a\rangle
+      :=\langle T,\alpha_{-x}(a)\rangle.
+  \]
+\end{definition}
+
+\begin{proposition}\label{prop:DistributionDerivations}
+  The derivations \(\delta_1,\delta_2\) and the gauge action extend
+  continuously to \(\mathcal D'_\theta\).  Their Fourier coefficients are
+  \[
+    \widehat{\delta_jT}(k)=ik_j\widehat T(k),
+    \qquad
+    \widehat{\alpha_x(T)}(k)=e^{ik\cdot x}\widehat T(k).
+    \label{eq:DistributionDerivativeFourier}
+  \]
+  Moreover,
+  \[
+    \delta_j(aTb)
+      =\delta_j(a)Tb+a\delta_j(T)b+aT\delta_j(b)
+  \]
+  for \(a,b\in A_\theta^\infty\), and
+  \[
+    \widehat{T^*}(k)
+      =e^{2\pi i\theta k_1k_2}
+        \overline{\widehat T(-k)}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Each \(\delta_j\) is continuous on \(A_\theta^\infty\) and sends bounded
+  sets to bounded sets, so its transpose is strongly continuous.  The same
+  argument applies to every \(\alpha_x\).  Since
+  \[
+    \delta_j((W^k)^*)=-ik_j(W^k)^*,
+  \]
+  the first formula in \eqref{eq:DistributionDerivativeFourier} follows
+  immediately.  The second follows from
+  \(\alpha_{-x}((W^k)^*)=e^{ik\cdot x}(W^k)^*\).
+
+  The extended gauge action is strongly continuous in \(x\).  Indeed, if
+  \(|\widehat T(k)|\leq C(1+|k|_1)^m\) and
+  \(B\subset A_\theta^\infty\) is bounded, then for \(L>m+2\),
+  \[
+    \sup_{a\in B}
+      |\langle\alpha_x(T)-\alpha_y(T),a\rangle|
+      \leq
+      CC_{B,L}\sum_k
+      |e^{ik\cdot x}-e^{ik\cdot y}|(1+|k|_1)^{m-L}.
+  \]
+  Dominated convergence makes the right-hand side tend to zero as
+  \(x\to y\).
+
+  The distributional Leibniz rule is obtained by applying the ordinary
+  Leibniz rule to the test element \(bxa\) and then using the definition of
+  the bimodule action.  Finally,
+  \[
+  \begin{aligned}
+    \widehat{T^*}(k)
+      &=\overline{\langle T,W^k\rangle}\\
+      &=e^{2\pi i\theta k_1k_2}
+        \overline{\langle T,(W^{-k})^*\rangle},
+  \end{aligned}
+  \]
+  which is the claimed involution formula.
+\end{proof}
+
+\begin{example}[Classical translations]
+  When \(\theta=0\), write \(W^k(t)=e^{ik\cdot t}\).  Then
+  \[
+    \alpha_x(f)(t)=f(t+x),
+  \]
+  and the dual formula
+  \(\langle\alpha_x(T),f\rangle=\langle T,f(\,\cdot-x)\rangle\)
+  is the usual translation of a distribution.  Likewise,
+  \(\widehat{\delta_jT}(k)=ik_j\widehat T(k)\) is precisely the classical
+  Fourier rule for distributional differentiation.
+\end{example}
+
+\begin{remark}
+  Multiplication of a distribution by smooth elements is always defined,
+  but there is no product of two arbitrary distributions.  On the Fourier
+  side such a product would require a convolution of two polynomially
+  growing sequences, which need not converge.  No distribution product will
+  be used without an additional hypothesis guaranteeing its meaning.
+\end{remark}
+
+\section{Fourier multipliers}
+
+The sequence description turns many analytic constructions into diagonal
+operations.  Polynomial growth is precisely the condition ensuring that a
+diagonal multiplier preserves both rapidly decreasing and polynomially
+growing Fourier profiles.
+
+\begin{proposition}\label{prop:PolynomialFourierMultipliers}
+  Let \(\phi:\mathbb Z^2\to\mathbb C\) have polynomial growth.  There is a
+  unique continuous Fourier multiplier on both \(A_\theta^\infty\) and
+  \(\mathcal D'_\theta\), denoted by \(M_\phi\), such that
+  \[
+    \widehat{M_\phi T}(k)=\phi(k)\widehat T(k).
+  \]
+  If \(\phi\in\mathcal S(\mathbb Z^2)\), then \(M_\phi T\) is smooth for
+  every distribution \(T\).
+\end{proposition}
+
+\begin{proof}
+  Suppose \(|\phi(k)|\leq C(1+|k|_1)^r\).  Then
+  \[
+    q_N(\phi c)\leq Cq_{N+r}(c)
+  \]
+  for \(c\in\mathcal S(\mathbb Z^2)\), so multiplication by \(\phi\) is
+  continuous on the Schwartz space.  On the strong dual, coefficientwise
+  multiplication by \(\phi\) is the transpose of multiplication by the
+  corresponding reflected, unit-phase modification of \(\phi\), which has
+  the same polynomial-growth estimate.  It is therefore continuous, and
+  Theorem~\ref{thm:DistributionFourierCharacterization} transports both maps
+  to the noncommutative torus.  If \(\phi\) is rapidly decreasing and
+  \(\widehat T\) has polynomial growth, their pointwise product is rapidly
+  decreasing; Theorem~\ref{thm:SmoothFourierCharacterization} then gives
+  \(M_\phi T\in A_\theta^\infty\).
+\end{proof}
+
+\begin{example}[Derivatives and the Laplacian as multipliers]
+  The symbols
+  \[
+    \phi_j(k)=ik_j,
+    \qquad
+    \phi_\Delta(k)=|k|_2^2
+  \]
+  yield \(M_{\phi_j}=\delta_j\) and
+  \(M_{\phi_\Delta}=\Delta_\theta\).  At \(\theta=0\) these are the ordinary
+  partial derivatives and positive Laplacian on \(\mathbb T^2\).  The
+  noncommutative deformation changes multiplication of Fourier series, but
+  not these diagonal Fourier symbols.
+\end{example}
+
+\section{Heat regularization}
+
+Sharp Fourier truncation proves density, but it is not the most natural
+regularization for differential analysis.  A Gaussian cutoff suppresses high
+frequencies without a discontinuous boundary and forms a semigroup.  Put
+\[
+  \Delta_\theta:=-(\delta_1^2+\delta_2^2),
+\]
+initially as a Fourier multiplier; a systematic study of its operator domain
+and spectrum will be given later.
+
+\begin{theorem}[Heat regularization]\label{thm:DistributionHeatRegularization}
+  For \(t>0\) and \(T\in\mathcal D'_\theta\), define
+  \[
+    \widehat{H_tT}(k)
+      =e^{-t|k|_2^2}\widehat T(k).
+  \]
+  Then \(H_tT\in A_\theta^\infty\),
+  \[
+    H_tH_s=H_{t+s},
+    \qquad
+    \frac{d}{dt}H_tT=-\Delta_\theta H_tT,
+  \]
+  and
+  \[
+    H_tT\longrightarrow T
+    \qquad(t\downarrow0)
+  \]
+  in the strong dual topology.
+\end{theorem}
+
+\begin{proof}
+  A Gaussian times a polynomially growing sequence is rapidly decreasing,
+  so smoothness follows from
+  Proposition~\ref{prop:PolynomialFourierMultipliers}.  The semigroup and
+  differential identities hold coefficient by coefficient; all differentiated
+  series are rapidly decreasing when \(t>0\).
+
+  Let \(|\widehat T(k)|\leq C(1+|k|_1)^m\), and let
+  \(B\subset A_\theta^\infty\) be bounded.  Choose \(L>m+2\).  Uniformly for
+  \(a\in B\),
+  \[
+  \begin{aligned}
+    |\langle H_tT-T,a\rangle|
+      &\leq
+      CC_{B,L}\sum_k
+      |e^{-t|k|_2^2}-1|(1+|k|_1)^{m-L}.
+  \end{aligned}
+  \]
+  The summand tends pointwise to zero and is dominated by the summable
+  sequence \(2(1+|k|_1)^{m-L}\).  Dominated convergence proves convergence
+  for every strong-dual seminorm.
+\end{proof}
+
+\begin{example}[Smoothing a point mass]\label{ex:DistributionHeatPointMass}
+  For the distribution of Example~\ref{ex:DistributionPointMass},
+  \[
+    H_t\Delta_x
+      =\sum_{k\in\mathbb Z^2}
+        e^{-t|k|_2^2}e^{-ik\cdot x}W^k.
+  \]
+  For every \(t>0\) this series is smooth.  If \(\theta=0\), it is the
+  periodic heat kernel centred at \(x\); for \(\theta\neq0\), the same
+  Gaussian Fourier profile defines a smooth element of the noncommutative
+  torus.  In both cases it converges to \(\Delta_x\) as \(t\downarrow0\) in
+  the distribution topology.
+\end{example}
+
+\section{What has been established}
+
+Fourier analysis now identifies the two ends of the smooth scale:
+\[
+  A_\theta^\infty\simeq\mathcal S(\mathbb Z^2),
+  \qquad
+  \mathcal D'_\theta\simeq\mathcal S'(\mathbb Z^2).
+\]
+Smooth elements have rapidly decreasing coefficients; distributions have
+polynomially growing coefficients.  Fourier polynomials are strongly dense
+among distributions, differentiation becomes multiplication by \(ik_j\),
+and Gaussian multipliers regularize every distribution.  These facts provide
+the ambient space in which the Sobolev norms and regularity estimates of the
+next chapter will be formulated.
+
+\chapter{Sobolev Spaces and Analytic Estimates}
+\label{chap:SobolevSpaces}
+
+The distribution scale of Chapter~37 makes it possible to measure regularity
+by weighting Fourier coefficients.  We develop the Hilbertian Sobolev scale
+\(H^s_\theta\), which is the part of the general noncommutative Sobolev theory
+needed for the geometric and spectral applications of this book.  The more
+general spaces \(W_p^k\) require the theory of noncommutative \(L_p\)-spaces;
+we do not introduce that separate machinery here.
+
+The definitions and the main analytic pattern follow
+Xiong--Xu--Yin~\cite[Sections~2.2--2.3 and~6.2--6.3]{XiongXuYin2018}.  In the
+Hilbert case all the essential results admit direct Fourier proofs.  These
+proofs also make a useful fact visible: the constants below do not depend on
+the deformation parameter \(\theta\), because the twist changes only phases.
+
+\section{The tracial Hilbert space}
+
+\begin{definition}
+  On \(A_\theta\), set
+  \[
+    \langle a,b\rangle_2:=\tau(b^*a),
+    \qquad
+    \|a\|_2:=\tau(a^*a)^{1/2}.
+  \]
+  The Hilbert-space completion is denoted by \(L^2(A_\theta,\tau)\).
+\end{definition}
+
+Faithfulness of \(\tau\) makes \(\|\cdot\|_2\) a norm.  Since \(\tau\) is a
+state,
+\[
+  \|a\|_2\leq\|a\|,
+\]
+so the canonical map from \(A_\theta\) into its tracial Hilbert-space
+completion is continuous.
+
+\begin{theorem}[Plancherel theorem]\label{thm:SobolevPlancherel}
+  The Fourier monomials \((W^k)_{k\in\mathbb Z^2}\) form an orthonormal basis
+  of \(L^2(A_\theta,\tau)\).  The Fourier transform extends uniquely to a
+  unitary
+  \[
+    \mathcal F_2:L^2(A_\theta,\tau)\longrightarrow\ell^2(\mathbb Z^2),
+    \qquad
+    a\longmapsto(\widehat a(k))_{k\in\mathbb Z^2},
+  \]
+  and
+  \[
+    \|a\|_2^2=\sum_{k\in\mathbb Z^2}|\widehat a(k)|^2.
+    \label{eq:SobolevParseval}
+  \]
+\end{theorem}
+
+\begin{proof}
+  Orthogonality follows from
+  \[
+    \langle W^k,W^\ell\rangle_2
+      =\tau((W^\ell)^*W^k)
+      =\delta_{k,\ell}.
+  \]
+  For a Fourier polynomial, expansion in this orthonormal family gives
+  \eqref{eq:SobolevParseval}.  Hence the Fourier transform extends
+  isometrically to the completion.  Its range contains every finitely
+  supported sequence and is closed, so it is all of \(\ell^2(\mathbb Z^2)\).
+\end{proof}
+
+\begin{example}[The ordinary torus]
+  When \(\theta=0\), the trace is normalized integration over \(\mathbb T^2\),
+  and \(L^2(A_0,\tau)=L^2(\mathbb T^2)\).  Theorem~\ref{thm:SobolevPlancherel}
+  is then the classical Plancherel theorem for periodic Fourier series.
+  For \(\theta\neq0\), the same orthonormal basis survives even though the
+  multiplication of its members is twisted.
+\end{example}
+
+\section{The Sobolev Hilbert scale}
+
+\begin{definition}\label{def:SobolevScale}
+  For \(s\in\mathbb R\), define
+  \[
+    H^s_\theta
+      :=\left\{T\in\mathcal D'_\theta:
+        \sum_{k\in\mathbb Z^2}
+        (1+|k|_2^2)^s|\widehat T(k)|^2<\infty\right\},
+  \]
+  with inner product
+  \[
+    \langle S,T\rangle_{H^s}
+      :=\sum_k(1+|k|_2^2)^s
+        \widehat S(k)\overline{\widehat T(k)}
+  \]
+  and norm \(\|T\|_{H^s}=\langle T,T\rangle_{H^s}^{1/2}\).
+\end{definition}
+
+Every weighted square-summable sequence has polynomial growth, so
+Theorem~\ref{thm:DistributionFourierCharacterization} ensures that the
+definition indeed produces distributions.
+
+\begin{theorem}\label{thm:SobolevHilbertScale}
+  For every \(s\in\mathbb R\), the space \(H^s_\theta\) is a Hilbert space,
+  and Fourier polynomials are dense in it.  Moreover,
+  \[
+    H^0_\theta=L^2(A_\theta,\tau),
+    \qquad
+    A_\theta^\infty=\bigcap_{s\in\mathbb R}H^s_\theta,
+    \qquad
+    \mathcal D'_\theta=\bigcup_{s\in\mathbb R}H^s_\theta.
+    \label{eq:SobolevScaleEndpoints}
+  \]
+\end{theorem}
+
+\begin{proof}
+  The Fourier transform identifies \(H^s_\theta\) isometrically with the
+  weighted sequence space
+  \[
+    \ell^2_s(\mathbb Z^2)
+      =\left\{c:\sum_k(1+|k|_2^2)^s|c_k|^2<\infty\right\}.
+  \]
+  Completeness and density of finitely supported sequences give the first
+  assertions, while \(H^0_\theta=L^2(A_\theta,\tau)\) follows from
+  Theorem~\ref{thm:SobolevPlancherel}.
+
+  A rapidly decreasing sequence belongs to every \(\ell^2_s\).  Conversely,
+  if \(c\in\ell^2_s\) for all \(s\), then for every \(N\),
+  \[
+    (1+|k|_1)^N|c_k|
+      \leq C_N\|c\|_{\ell^2_N},
+  \]
+  so \(c\) is rapidly decreasing.  This proves the intersection identity by
+  Theorem~\ref{thm:SmoothFourierCharacterization}.
+
+  If \(T\) has Fourier growth of order \(m\), then
+  \(T\in H^s_\theta\) whenever \(s<-m-1\), because the relevant lattice sum
+  is convergent in dimension two.  Conversely, membership in any
+  \(H^s_\theta\) implies a pointwise polynomial bound on the Fourier
+  coefficients.  This proves the union identity.
+\end{proof}
+
+\begin{example}[A single frequency]
+  Every Fourier monomial belongs to every Sobolev space and satisfies
+  \[
+    \|W^m\|_{H^s}=(1+|m|_2^2)^{s/2}.
+  \]
+  Thus higher Sobolev indices penalize high frequencies, while negative
+  indices make them progressively cheaper.
+\end{example}
+
+\begin{proposition}[The Bessel-potential scale]
+\label{prop:SobolevBesselScale}
+  If \(t\geq s\), then \(H^t_\theta\) is continuously and densely included
+  in \(H^s_\theta\).  For \(r\in\mathbb R\), the Fourier multiplier
+  \[
+    J^r:=(1+\Delta_\theta)^{r/2},
+    \qquad
+    \widehat{J^rT}(k)=(1+|k|_2^2)^{r/2}\widehat T(k),
+  \]
+  is an isometric isomorphism
+  \[
+    J^r:H^s_\theta\longrightarrow H^{s-r}_\theta.
+  \]
+\end{proposition}
+
+\begin{proof}
+  The first assertion follows from
+  \((1+|k|_2^2)^s\leq(1+|k|_2^2)^t\) and density follows from Fourier
+  truncation.  The second is the identity
+  \[
+    \|J^rT\|_{H^{s-r}}^2
+      =\sum_k(1+|k|_2^2)^s|\widehat T(k)|^2.
+  \]
+\end{proof}
+
+\begin{example}[A radial Fourier profile]
+  Let \(T_\alpha\) be the distribution with
+  \[
+    \widehat{T_\alpha}(k)=(1+|k|_2^2)^{-\alpha/2}.
+  \]
+  Since a two-dimensional lattice sum
+  \(\sum_k(1+|k|_2^2)^{-q}\) converges exactly when \(q>1\),
+  \[
+    T_\alpha\in H^s_\theta
+      \quad\Longleftrightarrow\quad
+    \alpha>s+1.
+  \]
+  The threshold is independent of \(\theta\); only the reconstruction of the
+  Fourier profile inside the algebra remembers the twist.
+\end{example}
+
+\section{Duality, derivatives and Poincaré's inequality}
+
+\begin{theorem}[Sobolev duality]\label{thm:SobolevDuality}
+  The distribution pairing extends continuously to
+  \[
+    H^{-s}_\theta\times H^s_\theta\longrightarrow\mathbb C,
+  \]
+  and identifies \(H^{-s}_\theta\) isometrically with the continuous linear
+  dual of \(H^s_\theta\).
+\end{theorem}
+
+\begin{proof}
+  For Fourier polynomials, Equation~\eqref{eq:DistributionFourierPairing}
+  and the identity \(|\tau(W^ka)|=|\widehat a(-k)|\) give
+  \[
+  \begin{aligned}
+    |\langle T,a\rangle|
+      &\leq
+      \sum_k|\widehat T(k)|\,|\widehat a(-k)|\\
+      &\leq
+      \|T\|_{H^{-s}}\|a\|_{H^s}.
+  \end{aligned}
+  \]
+  Density extends the pairing.  Under Fourier transform, the map
+  \(a\mapsto(\tau(W^ka))_k\) is a reflection followed by multiplication by
+  unit-modulus phases, hence an isometry of every weighted \(\ell^2_s\).
+  The Riesz representation theorem for weighted \(\ell^2\) therefore shows
+  that every continuous linear functional arises uniquely from an element of
+  \(H^{-s}_\theta\), with equality of norms.
+\end{proof}
+
+\begin{proposition}\label{prop:SobolevDerivatives}
+  For every multi-index \(\beta\) and \(s\in\mathbb R\), the derivation
+  \(\delta^\beta\) extends to a contraction
+  \[
+    \delta^\beta:H^{s+|\beta|}_\theta\longrightarrow H^s_\theta.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Since
+  \[
+    |k_1|^{2\beta_1}|k_2|^{2\beta_2}
+      \leq(1+|k|_2^2)^{|\beta|},
+  \]
+  Equation~\eqref{eq:DistributionDerivativeFourier} yields
+  \[
+    \|\delta^\beta T\|_{H^s}^2
+      \leq\|T\|_{H^{s+|\beta|}}^2.
+  \]
+\end{proof}
+
+\begin{theorem}[Poincaré inequality]\label{thm:SobolevPoincare}
+  For \(s\in\mathbb R\) and \(a\in H^{s+1}_\theta\),
+  \[
+    \|a-\widehat a(0)1\|_{H^s}^2
+      \leq
+      \|\delta_1(a)\|_{H^s}^2
+      +\|\delta_2(a)\|_{H^s}^2.
+    \label{eq:SobolevPoincare}
+  \]
+  In particular, if \(a\in H^1_\theta\), then
+  \[
+    \|a-\tau(a)1\|_2
+      \leq
+      \bigl(\|\delta_1(a)\|_2^2+\|\delta_2(a)\|_2^2\bigr)^{1/2}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Removing the constant coefficient and using \(|k|_2^2\geq1\) for
+  \(k\neq0\), we obtain
+  \[
+  \begin{aligned}
+    \|a-\widehat a(0)1\|_{H^s}^2
+      &=\sum_{k\neq0}(1+|k|_2^2)^s|\widehat a(k)|^2\\
+      &\leq\sum_{k\neq0}(1+|k|_2^2)^s|k|_2^2
+        |\widehat a(k)|^2,
+  \end{aligned}
+  \]
+  and the last sum is the right-hand side of
+  \eqref{eq:SobolevPoincare}.
+\end{proof}
+
+\begin{example}[Sharpness on the first modes]
+  For \(a=U\) or \(a=V\), the constant coefficient vanishes and equality
+  holds in \eqref{eq:SobolevPoincare}.  When \(\theta=0\), the theorem is the
+  standard Poincaré inequality on the flat torus.  The proof is unchanged by
+  deformation because the Fourier eigenvalues of the derivations are
+  unchanged.
+\end{example}
+
+\begin{example}[Point masses in the Sobolev scale]
+  The distribution \(\Delta_x\) of
+  Example~\ref{ex:DistributionPointMass} satisfies
+  \[
+    \Delta_x\in H^{-s}_\theta
+      \quad\Longleftrightarrow\quad s>1.
+  \]
+  More generally,
+  \[
+    \delta^\beta\Delta_x\in H^{-s}_\theta
+      \quad\Longleftrightarrow\quad s>|\beta|+1.
+  \]
+  For \(\theta=0\), the first equivalence says exactly that point evaluation
+  is continuous on \(H^s(\mathbb T^2)\) when \(s>1\).
+\end{example}
+
+\section{Sobolev and Rellich embeddings}
+
+\begin{lemma}[The two-dimensional lattice sum]
+\label{lem:SobolevLatticeSum}
+  For \(q\in\mathbb R\),
+  \[
+    \sum_{k\in\mathbb Z^2}(1+|k|_2^2)^{-q}<\infty
+      \quad\Longleftrightarrow\quad q>1.
+  \]
+\end{lemma}
+
+\begin{proof}
+  The number of lattice points with \(n\leq|k|_2<n+1\) is comparable to
+  \(n+1\).  Grouping the sum into these annuli reduces convergence to that of
+  \(\sum_{n\geq1}n^{1-2q}\), which occurs exactly when \(q>1\).
+\end{proof}
+
+\begin{theorem}[Sobolev embedding]\label{thm:SobolevEmbedding}
+  Let \(r\in\mathbb N_0\) and \(s>r+1\).  Then
+  \[
+    H^s_\theta\hookrightarrow A_\theta^{(r)}
+  \]
+  continuously.  More precisely, there is a constant \(C_{r,s}\), independent
+  of \(\theta\), such that
+  \[
+    p_r(a)\leq C_{r,s}\|a\|_{H^s}.
+    \label{eq:SobolevEmbeddingEstimate}
+  \]
+  In particular, \(H^s_\theta\hookrightarrow A_\theta\) for \(s>1\).
+\end{theorem}
+
+\begin{proof}
+  For \(|\beta|\leq r\), Cauchy--Schwarz gives
+  \[
+  \begin{aligned}
+    \sum_k|k^\beta\widehat a(k)|
+      &\leq
+      \|a\|_{H^s}
+      \left(\sum_k
+        (1+|k|_2^2)^{|\beta|-s}\right)^{1/2}.
+  \end{aligned}
+  \]
+  The last sum is finite because \(s-|\beta|>1\).  Hence the Fourier series
+  of every \(\delta^\beta(a)\), \(|\beta|\leq r\), converges absolutely in
+  \(A_\theta\).  Taking its norm proves
+  \eqref{eq:SobolevEmbeddingEstimate} and places \(a\) in
+  \(A_\theta^{(r)}\).
+\end{proof}
+
+\begin{example}[Classical and noncommutative continuity]
+  For \(\theta=0\), the inclusion \(H^s_0\subset C(\mathbb T^2)\) for
+  \(s>1\) is the classical Sobolev embedding.  For \(\theta\neq0\), there are
+  no point values to control; the corresponding conclusion is convergence in
+  the \(C^*\)-norm of \(A_\theta\).  The same lattice sum produces both
+  statements.
+\end{example}
+
+\begin{theorem}[Rellich compactness]\label{thm:SobolevRellich}
+  If \(t>s\), the inclusion
+  \[
+    H^t_\theta\hookrightarrow H^s_\theta
+  \]
+  is compact.  If \(s>r+1\), then
+  \[
+    H^s_\theta\hookrightarrow A_\theta^{(r)}
+  \]
+  is compact as well.
+\end{theorem}
+
+\begin{proof}
+  Under Fourier transform, the first inclusion is the diagonal operator with
+  diagonal
+  \[
+    (1+|k|_2^2)^{(s-t)/2},
+  \]
+  which tends to zero as \(|k|_2\to\infty\).  Truncating the diagonal gives
+  finite-rank operators converging in operator norm, so the inclusion is
+  compact.
+
+  For the second inclusion, let \(P_R\) denote Fourier truncation to
+  \(|k|_1\leq R\).  The proof of
+  Theorem~\ref{thm:SobolevEmbedding} gives, uniformly on the unit ball of
+  \(H^s_\theta\),
+  \[
+    p_r(a-P_Ra)
+      \leq
+      \left(\sum_{|k|_1>R}(1+|k|_2^2)^{r-s}\right)^{1/2},
+  \]
+  and the right-hand side tends to zero.  Thus the inclusion is the norm
+  limit of the finite-rank maps \(P_R\).
+\end{proof}
+
+\section{Multiplication in Sobolev spaces}
+
+\begin{lemma}[Weighted convolution estimate]
+\label{lem:SobolevWeightedConvolution}
+  Let \(s>0\), and put \(w_s(k)=(1+|k|_2^2)^{s/2}\).  There is a constant
+  \(C_s\) such that
+  \[
+    w_s(r)\leq C_s\bigl(w_s(k)+w_s(r-k)\bigr)
+    \qquad(k,r\in\mathbb Z^2).
+  \]
+  Consequently, for Fourier polynomials \(a,b\),
+  \[
+  \begin{aligned}
+    w_s|\widehat{ab}|
+      \leq C_s\bigl((w_s|\widehat a|)*|\widehat b|
+      +|\widehat a|*(w_s|\widehat b|)\bigr).
+  \end{aligned}
+  \]
+\end{lemma}
+
+\begin{proof}
+  The triangle inequality gives
+  \[
+    (1+|r|_2^2)^{1/2}
+      \leq(1+|k|_2^2)^{1/2}
+        +(1+|r-k|_2^2)^{1/2}.
+  \]
+  Raising to the power \(s\) proves the first estimate.  The twisted
+  convolution formula of Proposition~\ref{prop:SmoothTwistedConvolution}
+  differs from ordinary convolution only by factors of modulus one.  Taking
+  absolute values and applying the weight estimate proves the second claim.
+\end{proof}
+
+\begin{theorem}[Sobolev algebra theorem]\label{thm:SobolevAlgebra}
+  If \(s>1\), multiplication extends uniquely to a continuous bilinear map
+  \[
+    H^s_\theta\times H^s_\theta\longrightarrow H^s_\theta.
+  \]
+  More precisely,
+  \[
+    \|ab\|_{H^s}
+      \leq C_s\|a\|_{H^s}\|b\|_{H^s}.
+    \label{eq:SobolevAlgebraEstimate}
+  \]
+  With its inherited involution and unit, \(H^s_\theta\) is therefore a
+  Banach *-algebra continuously contained in \(A_\theta\).
+\end{theorem}
+
+\begin{proof}
+  Lemma~\ref{lem:SobolevLatticeSum} and Cauchy--Schwarz imply
+  \[
+    \|\widehat a\|_{\ell^1}
+      \leq C_s\|a\|_{H^s}
+    \qquad(s>1).
+  \]
+  Apply Lemma~\ref{lem:SobolevWeightedConvolution} and Young's convolution
+  inequality \(\ell^2*\ell^1\subset\ell^2\) to obtain
+  \eqref{eq:SobolevAlgebraEstimate} for Fourier polynomials.  Density extends
+  the product to \(H^s_\theta\).  Since
+  Theorem~\ref{thm:SobolevEmbedding} embeds \(H^s_\theta\) continuously into
+  \(A_\theta\), the extended product agrees with the \(C^*\)-algebra product.
+
+  The involution formula of Proposition~\ref{prop:SmoothTwistedConvolution}
+  and symmetry of the weight show
+  \(\|a^*\|_{H^s}=\|a\|_{H^s}\).  Completeness was proved in
+  Theorem~\ref{thm:SobolevHilbertScale}.
+\end{proof}
+
+\begin{example}[Why the twist does not change the estimate]
+  At \(\theta=0\), Theorem~\ref{thm:SobolevAlgebra} is the familiar fact that
+  \(H^s(\mathbb T^2)\) is an algebra for \(s>1\).  For general \(\theta\), the
+  coefficient of \(W^r\) in a product acquires the phase
+  \(e^{2\pi i\theta k_2(r_1-k_1)}\).  Its modulus is one, so every convolution
+  estimate is identical to the commutative one.
+\end{example}
+
+\section{Heat estimates}
+
+The heat operators \(H_t\) of
+Theorem~\ref{thm:DistributionHeatRegularization} act diagonally on the entire
+Sobolev scale.
+
+\begin{theorem}\label{thm:SobolevHeatEstimates}
+  Let \(s\in\mathbb R\).
+  \begin{enumerate}
+    \item \(H_t\) is a contraction on \(H^s_\theta\), and
+      \(H_tT\to T\) in \(H^s_\theta\) as \(t\downarrow0\).
+    \item If \(r\leq s\) and \(0<t\leq1\), then
+      \[
+        \|H_tT\|_{H^s}
+          \leq C_{s-r}t^{-(s-r)/2}\|T\|_{H^r}.
+        \label{eq:SobolevHeatGain}
+      \]
+    \item For every \(m\in\mathbb N_0\),
+      \[
+        \|\Delta_\theta^mH_tT\|_{H^s}
+          \leq C_mt^{-m}\|T\|_{H^s}
+        \qquad(0<t\leq1).
+      \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  The multiplier \(e^{-t|k|_2^2}\) has modulus at most one, proving the
+  contraction estimate.  Strong continuity follows from dominated
+  convergence in the weighted \(\ell^2\)-sum.
+
+  Put \(q=s-r\geq0\).  The elementary bound
+  \[
+    \sup_{x\geq0}(1+x)^{q/2}e^{-tx}
+      \leq C_qt^{-q/2}
+    \qquad(0<t\leq1)
+  \]
+  applied coefficientwise proves \eqref{eq:SobolevHeatGain}.  Finally,
+  \(\Delta_\theta^mH_t\) has multiplier
+  \(|k|_2^{2m}e^{-t|k|_2^2}\), whose supremum is bounded by \(C_mt^{-m}\).
+\end{proof}
+
+\begin{example}[Heat smoothing of a Dirac profile]
+  Since \(\Delta_x\in H^{-s}_\theta\) for every \(s>1\),
+  Theorem~\ref{thm:SobolevHeatEstimates} quantifies the smoothing already seen
+  in Example~\ref{ex:DistributionHeatPointMass}.  For every target index
+  \(r\geq-s\) and every fixed \(s>1\),
+  \[
+    \|H_t\Delta_x\|_{H^r}
+      \leq C_{r+s}t^{-(r+s)/2}\|\Delta_x\|_{H^{-s}}.
+  \]
+  At \(\theta=0\), this is the usual Sobolev estimate for the periodic heat
+  kernel; the same bound holds on every noncommutative torus.
+\end{example}
+
+\section{What has been established}
+
+The Sobolev spaces form a Hilbert scale between smooth elements and
+distributions:
+\[
+  A_\theta^\infty
+    =\bigcap_sH^s_\theta
+    \subset H^t_\theta
+    \subset H^s_\theta
+    \subset\bigcup_rH^r_\theta
+    =\mathcal D'_\theta
+  \qquad(t>s).
+\]
+The scale is self-dual, derivatives lower the index by their order, and
+positive regularity gives continuous and compact embeddings.  Above the
+dimension-dependent threshold \(s>1\), Sobolev elements multiply inside the
+same space.  Heat flow gains arbitrary regularity with an explicit cost in
+time.  These estimates supply the analytic control needed for differential
+forms, connections and elliptic operators in the following chapters.
+
+\chapter{Differential Calculi}
+\label{chap:DifferentialCalculi}
+
+On an ordinary manifold, differential forms may be described entirely in
+terms of the algebra of smooth functions, its derivations and the exterior
+product.  For a noncommutative algebra these ingredients no longer determine
+a unique calculus.  We therefore begin with the universal construction and
+then pass to the two-dimensional calculus selected by the canonical
+derivations of the noncommutative torus.
+
+The general framework follows Dubois--Violette~\cite[Sections~3--4]
+{DuboisViolette1995}.  The calculus associated with a smooth Lie-group action
+and its application to the rotation algebra go back to
+Connes~\cite{Connes1980Differential}.  We retain the normalization of the
+derivations fixed in Chapter~36.
+
+\section{Differential graded *-algebras}
+
+\begin{definition}
+  A \textnormal{differential graded algebra} is a graded algebra
+  \(\Omega=\bigoplus_{p\geq0}\Omega^p\) equipped with a linear map
+  \(d:\Omega^p\to\Omega^{p+1}\) such that
+  \[
+    d^2=0,
+    \qquad
+    d(\omega\eta)=d\omega\,\eta+(-1)^p\omega\,d\eta
+    \quad(\omega\in\Omega^p).
+  \]
+  It is a \textnormal{differential graded *-algebra} if it also carries an
+  antilinear, degree-preserving involution satisfying
+  \[
+    (\omega\eta)^*=(-1)^{pq}\eta^*\omega^*,
+    \qquad
+    (d\omega)^*=d(\omega^*)
+    \quad(\omega\in\Omega^p,\ \eta\in\Omega^q).
+  \]
+  A \textnormal{differential calculus over a unital *-algebra \(A\)} is a
+  differential graded *-algebra with \(\Omega^0=A\).
+\end{definition}
+
+The graded sign in the involution makes real one-forms behave as in the
+classical exterior algebra.  In particular, if
+\(\varepsilon_1^*=\varepsilon_1\) and
+\(\varepsilon_2^*=\varepsilon_2\), then
+\((\varepsilon_1\varepsilon_2)^*=\varepsilon_1\varepsilon_2\).
+
+\begin{remark}
+  A differential calculus is additional structure: there may be many
+  inequivalent calculi over the same algebra.  The universal calculus below
+  dominates all of them, but it is usually much larger than the calculus
+  suggested by geometry.  This distinction remains present even when the
+  algebra is commutative.
+\end{remark}
+
+\section{The universal differential envelope}
+
+Let \(A\) be a unital complex algebra and let
+\(\mu:A\otimes A\to A\) be multiplication.
+
+\begin{definition}\label{def:UniversalOneForms}
+  The bimodule of \textnormal{universal one-forms} is
+  \[
+    \Omega_u^1(A):=\ker\mu.
+  \]
+  The universal derivation \(d_u:A\to\Omega_u^1(A)\) is
+  \[
+    d_u a=1\otimes a-a\otimes1.
+  \]
+\end{definition}
+
+The bimodule operations are inherited from \(A\otimes A\): multiplication
+on the left acts on the first tensor factor and multiplication on the right
+acts on the second.
+
+\begin{theorem}[Universal property of one-forms]
+\label{thm:UniversalOneForms}
+  Let \(M\) be an \(A\)-bimodule and let \(D:A\to M\) be a derivation.
+  There is a unique bimodule homomorphism
+  \[
+    j_D:\Omega_u^1(A)\longrightarrow M
+  \]
+  such that \(D=j_D\circ d_u\).  Explicitly,
+  \[
+    j_D\left(\sum_i a_i\otimes b_i\right)
+      =\sum_i a_iD(b_i).
+  \]
+\end{theorem}
+
+\begin{proof}
+  The formula is left \(A\)-linear.  If
+  \(x=\sum_i a_i\otimes b_i\in\ker\mu\), then
+  \(\sum_i a_ib_i=0\), and hence
+  \[
+  \begin{aligned}
+    j_D(xc)
+      &=\sum_i a_iD(b_ic)\\
+      &=\sum_i a_iD(b_i)c+\left(\sum_i a_ib_i\right)D(c)
+       =j_D(x)c.
+  \end{aligned}
+  \]
+  Thus \(j_D\) is a bimodule homomorphism, and
+  \(j_D(d_ua)=D(a)\).
+
+  Every universal one-form can be written as a finite sum of elements
+  \(a\,d_ub\), because
+  \[
+    \sum_i a_i\otimes b_i
+      =\sum_i a_i(1\otimes b_i-b_i\otimes1)
+      =\sum_i a_i\,d_ub_i
+  \]
+  whenever \(\sum_i a_ib_i=0\).  Therefore the factorization is unique.
+\end{proof}
+
+\begin{definition}
+  The \textnormal{universal differential envelope} of \(A\) is the tensor
+  algebra over \(A\)
+  \[
+    \Omega_u^0(A)=A,
+    \qquad
+    \Omega_u^p(A)
+      =\underbrace{\Omega_u^1(A)\otimes_A\cdots\otimes_A
+        \Omega_u^1(A)}_{p\text{ factors}}
+      \quad(p\geq1).
+  \]
+  Its differential is determined by
+  \[
+    d_u(a_0\,d_ua_1\cdots d_ua_p)
+      =d_ua_0\,d_ua_1\cdots d_ua_p.
+  \]
+\end{definition}
+
+\begin{theorem}[Universal differential calculus]
+\label{thm:UniversalDifferentialCalculus}
+  The pair \((\Omega_u(A),d_u)\) is a differential graded algebra.  If
+  \((\Omega,d)\) is another differential graded algebra with
+  \(\Omega^0=A\), there is a unique morphism of differential graded
+  algebras
+  \[
+    \pi_u:\Omega_u(A)\longrightarrow\Omega
+  \]
+  whose restriction to \(A\) is the identity.  It is given by
+  \[
+    \pi_u(a_0\,d_ua_1\cdots d_ua_p)
+      =a_0\,da_1\cdots da_p.
+  \]
+  If \(A\) and \(\Omega\) carry compatible involutions, then \(\pi_u\) is
+  a *-morphism.
+\end{theorem}
+
+\begin{proof}
+  The defining formula, together with the balancing relations in the tensor
+  products over \(A\), gives the graded Leibniz rule; applying it twice gives
+  \(d_u^2=0\).  Any morphism fixing \(A\) and commuting with the differential
+  must send \(d_ua\) to \(da\), so the displayed formula is forced.  The
+  universal property of the tensor algebra shows that it is well defined and
+  multiplicative.
+
+  When \(A\) is a *-algebra, the prescriptions
+  \((d_ua)^*=d_u(a^*)\) and graded reversal define the unique compatible
+  involution on \(\Omega_u(A)\).  The formula for \(\pi_u\) then shows that
+  it preserves the involution.
+\end{proof}
+
+\begin{corollary}\label{cor:CalculusAsUniversalQuotient}
+  If a differential calculus \((\Omega,d)\) is generated as a graded algebra
+  by \(A\) and \(dA\), then
+  \[
+    \Omega\simeq\Omega_u(A)/J
+  \]
+  for the graded differential *-ideal \(J=\ker\pi_u\).
+\end{corollary}
+
+\begin{example}[Why universal forms are too large]
+  Let \(A=\mathbb C[x]\).  In the ordinary de Rham calculus,
+  \(x\,dx=(dx)x\).  In the universal calculus their difference is
+  \[
+    x\,d_ux-(d_ux)x
+      =2x\otimes x-x^2\otimes1-1\otimes x^2,
+  \]
+  which is nonzero in \(A\otimes A\).  Thus commutativity of \(A\) does not
+  force functions to commute with universal one-forms.  The classical de
+  Rham calculus is a proper quotient of the universal one.
+\end{example}
+
+\section{The canonical calculus on the noncommutative torus}
+
+Let \(\mathfrak t=\mathbb R^2\), and let
+\(\varepsilon_1,\varepsilon_2\) denote the standard basis of the complexified
+dual \(\mathfrak t^*_{\mathbb C}\).  We regard the \(\varepsilon_j\) as
+central formal one-forms.
+
+\begin{definition}\label{def:CanonicalTorusCalculus}
+  For \(0\leq p\leq2\), put
+  \[
+    \Omega_\theta^p
+      :=A_\theta^\infty\otimes
+        \Lambda^p\mathfrak t^*_{\mathbb C},
+    \qquad
+    \Omega_\theta^p=0\quad(p>2).
+  \]
+  Multiplication combines multiplication in \(A_\theta^\infty\) with the
+  exterior product.  Define
+  \begin{equation}\label{eq:CanonicalTorusDifferential}
+    d(a\otimes\eta)
+      =\delta_1(a)\otimes\varepsilon_1\wedge\eta
+       +\delta_2(a)\otimes\varepsilon_2\wedge\eta.
+  \end{equation}
+  The involution is determined by the involution of
+  \(A_\theta^\infty\), by \(\varepsilon_j^*=\varepsilon_j\), and by graded
+  reversal.
+\end{definition}
+
+Thus a one-form is written uniquely as
+\(a_1\varepsilon_1+a_2\varepsilon_2\), and
+\begin{equation}\label{eq:CanonicalTorusDifferentialCoordinates}
+\begin{aligned}
+  da
+    &=\delta_1(a)\varepsilon_1+\delta_2(a)\varepsilon_2,\\
+  d(a_1\varepsilon_1+a_2\varepsilon_2)
+    &=(\delta_1(a_2)-\delta_2(a_1))
+      \varepsilon_1\wedge\varepsilon_2.
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{prop:CanonicalTorusCalculus}
+  The triple \((\Omega_\theta,d,*)\) is a differential graded *-algebra.
+  It is generated by \(A_\theta^\infty\) and the elements \(da\), and hence
+  is a quotient of \(\Omega_u(A_\theta^\infty)\).
+\end{proposition}
+
+\begin{proof}
+  The graded Leibniz rule follows from the Leibniz rules for
+  \(\delta_1\) and \(\delta_2\).  Since the canonical derivations commute,
+  \[
+    d^2a
+      =(\delta_2\delta_1(a)-\delta_1\delta_2(a))
+        \varepsilon_1\wedge\varepsilon_2=0.
+  \]
+  This implies \(d^2=0\) on all forms.  Compatibility with the involution
+  follows because the \(\delta_j\) are *-derivations.
+
+  The formulas \(dU=iU\varepsilon_1\) and
+  \(dV=iV\varepsilon_2\) give
+  \[
+    \varepsilon_1=-iU^*dU,
+    \qquad
+    \varepsilon_2=-iV^*dV.
+  \]
+  Hence every one-form, and therefore every two-form, belongs to the graded
+  algebra generated by \(A_\theta^\infty\) and \(dA_\theta^\infty\).
+  Corollary~\ref{cor:CalculusAsUniversalQuotient} applies.
+\end{proof}
+
+The quotient morphism is explicitly
+\[
+  \pi_\theta(a_0\,d_ua_1\cdots d_ua_p)
+    =a_0\,da_1\cdots da_p.
+\]
+Its kernel contains precisely the extra universal relations that are
+invisible to the two canonical derivations; in particular, all forms of
+degree greater than two vanish in the quotient.
+
+\begin{example}[Fourier monomials]
+  For \(k=(k_1,k_2)\in\mathbb Z^2\),
+  \[
+    dW^k=iW^k(k_1\varepsilon_1+k_2\varepsilon_2).
+  \]
+  Thus the exterior derivative is diagonal in the Fourier basis.  Although
+  the products of the \(W^k\) contain the twisting phase, the formula for
+  their differentials is identical to the commutative one.
+\end{example}
+
+\begin{example}[The ordinary torus]
+  When \(\theta=0\), the algebra is \(C^\infty(\mathbb T^2)\), the tangent
+  bundle of \(\mathbb T^2\) is trivial, and
+  \[
+    \Omega_0^p
+      =C^\infty(\mathbb T^2)\otimes\Lambda^p\mathbb C^2
+  \]
+  is exactly the ordinary complex de Rham calculus.  The construction for
+  \(\theta\neq0\) preserves this finite-dimensional exterior direction while
+  deforming the coefficient algebra.
+\end{example}
+
+\section{The de Rham cohomology}
+
+The cohomology of the complex
+\[
+  0\longrightarrow\Omega_\theta^0
+   \xrightarrow{d}\Omega_\theta^1
+   \xrightarrow{d}\Omega_\theta^2
+   \longrightarrow0
+\]
+is denoted by \(H_{\mathrm{dR}}^\bullet(A_\theta^\infty)\).
+
+\begin{theorem}[De Rham cohomology of the noncommutative torus]
+\label{thm:TorusDeRhamCohomology}
+  The constant forms induce an isomorphism of graded algebras
+  \[
+    H_{\mathrm{dR}}^\bullet(A_\theta^\infty)
+      \simeq\Lambda^\bullet\mathbb C^2.
+  \]
+  In particular,
+  \[
+    H_{\mathrm{dR}}^0(A_\theta^\infty)\simeq\mathbb C,
+    \qquad
+    H_{\mathrm{dR}}^1(A_\theta^\infty)\simeq\mathbb C^2,
+    \qquad
+    H_{\mathrm{dR}}^2(A_\theta^\infty)\simeq\mathbb C.
+  \]
+\end{theorem}
+
+\begin{proof}
+  If \(da=0\), then
+  \(k_1\widehat a(k)=k_2\widehat a(k)=0\) for every \(k\).  Hence only the
+  coefficient at \(k=0\) can be nonzero, and the closed zero-forms are the
+  scalars.
+
+  Let \(\omega=a_1\varepsilon_1+a_2\varepsilon_2\) be closed.  For every
+  nonzero \(k\), closedness says
+  \[
+    k_1\widehat a_2(k)-k_2\widehat a_1(k)=0.
+  \]
+  Define \(b\in A_\theta^\infty\) by \(\widehat b(0)=0\) and
+  \[
+    \widehat b(k)
+      =-i\frac{k_1\widehat a_1(k)+k_2\widehat a_2(k)}{|k|_2^2}
+      \qquad(k\neq0).
+  \]
+  Division by \(|k|_2^2\) preserves rapid decrease.  The closedness relation
+  gives
+  \[
+    \omega-db
+      =\widehat a_1(0)\varepsilon_1
+       +\widehat a_2(0)\varepsilon_2.
+  \]
+  No nonzero constant one-form is exact, because every derivative has zero
+  constant Fourier coefficient.  This proves the assertion in degree one.
+
+  Finally, every two-form is closed.  A form
+  \(f\varepsilon_1\wedge\varepsilon_2\) is exact only if
+  \(\tau(f)=0\).  Conversely, if \(\widehat f(0)=0\), define
+  \[
+  \begin{aligned}
+    \widehat a_1(k)&=i\frac{k_2}{|k|_2^2}\widehat f(k),\\
+    \widehat a_2(k)&=-i\frac{k_1}{|k|_2^2}\widehat f(k)
+      \qquad(k\neq0),
+  \end{aligned}
+  \]
+  with zero constant coefficients.  Then
+  \(d(a_1\varepsilon_1+a_2\varepsilon_2)
+    =f\varepsilon_1\wedge\varepsilon_2\).
+  Thus the class of \(\varepsilon_1\wedge\varepsilon_2\) spans degree two.
+  The products of the displayed constant representatives are precisely those
+  of the exterior algebra.
+\end{proof}
+
+\begin{example}[A nonzero Fourier mode]
+  If \(k\neq0\), then
+  \[
+    iW^k(k_1\varepsilon_1+k_2\varepsilon_2)=dW^k
+  \]
+  is closed and exact.  The theorem says that all nonzero Fourier modes can
+  be removed in the same way: cohomology sees only the zero mode.
+\end{example}
+
+\section{Integration and Stokes' formula}
+
+\begin{definition}
+  Define integration of two-forms by
+  \[
+    \int_\theta a\,\varepsilon_1\wedge\varepsilon_2:=\tau(a).
+  \]
+\end{definition}
+
+\begin{theorem}\label{thm:TorusStokes}
+  The functional \(\int_\theta\) is a closed graded trace.  Thus, whenever
+  \(\omega\in\Omega_\theta^p\), \(\eta\in\Omega_\theta^q\) and
+  \(p+q=2\),
+  \[
+    \int_\theta\omega\eta
+      =(-1)^{pq}\int_\theta\eta\omega,
+  \]
+  and for every \(\xi\in\Omega_\theta^1\),
+  \[
+    \int_\theta d\xi=0.
+  \]
+\end{theorem}
+
+\begin{proof}
+  The graded trace identity follows from the trace property of \(\tau\) and
+  graded commutativity of the exterior factors.  If
+  \(\xi=a_1\varepsilon_1+a_2\varepsilon_2\), then
+  \[
+    \int_\theta d\xi
+      =\tau(\delta_1(a_2))-\tau(\delta_2(a_1))=0
+  \]
+  by invariance of the canonical trace under the gauge action.
+\end{proof}
+
+\begin{remark}
+  The map induced by \(\int_\theta\) on
+  \(H_{\mathrm{dR}}^2(A_\theta^\infty)\) is the isomorphism with
+  \(\mathbb C\) in Theorem~\ref{thm:TorusDeRhamCohomology}.  It is the
+  noncommutative counterpart of integration against the normalized area form
+  on \(\mathbb T^2\).
+\end{remark}
+
+\section{Contractions and Cartan's formula}
+
+For \(j=1,2\), define the contraction \(\iota_j\) as the graded derivation of
+degree \(-1\) determined by
+\[
+  \iota_j(a)=0,
+  \qquad
+  \iota_j(\varepsilon_\ell)=\delta_{j\ell}.
+\]
+Let \(\mathcal L_j\) act on forms by applying \(\delta_j\) to their
+coefficients.
+
+\begin{proposition}[Cartan identities]\label{prop:TorusCartanIdentities}
+  On \(\Omega_\theta\),
+  \[
+  \begin{gathered}
+    \iota_j\iota_\ell+\iota_\ell\iota_j=0,
+    \qquad
+    \mathcal L_j\mathcal L_\ell=\mathcal L_\ell\mathcal L_j,\\
+    \mathcal L_j=d\iota_j+\iota_jd,
+    \qquad
+    [\mathcal L_j,d]=[\mathcal L_j,\iota_\ell]=0.
+  \end{gathered}
+  \]
+\end{proposition}
+
+\begin{proof}
+  Each identity may be checked on the generators
+  \(A_\theta^\infty,\varepsilon_1,\varepsilon_2\).  On a coefficient
+  \(a\), Cartan's formula reads
+  \[
+    \iota_j(da)=\delta_j(a)=\mathcal L_j(a),
+  \]
+  while both sides vanish on each constant \(\varepsilon_\ell\).  The
+  remaining identities follow from the anticommutation of contractions and
+  the commutation of \(\delta_1\) and \(\delta_2\), and then extend by the
+  graded Leibniz rules.
+\end{proof}
+
+\section{The Hodge decomposition}
+
+Give \(\Omega_\theta^p\) the inner product for which the standard exterior
+basis is orthonormal and the coefficient inner product is
+\(\langle a,b\rangle_2=\tau(b^*a)\).
+
+\begin{proposition}\label{prop:TorusCodifferential}
+  The formal adjoint \(d^\dagger\) of \(d\) is given by
+  \[
+  \begin{aligned}
+    d^\dagger(a_1\varepsilon_1+a_2\varepsilon_2)
+      &=-\delta_1(a_1)-\delta_2(a_2),\\
+    d^\dagger(b\,\varepsilon_1\wedge\varepsilon_2)
+      &=\delta_2(b)\varepsilon_1-\delta_1(b)\varepsilon_2.
+  \end{aligned}
+  \]
+  The Hodge Laplacian
+  \(\Delta_{\mathrm H}=dd^\dagger+d^\dagger d\) acts coefficientwise as
+  \[
+    \Delta_{\mathrm H}=-(\delta_1^2+\delta_2^2)=\Delta_\theta.
+  \]
+\end{proposition}
+
+\begin{proof}
+  The integration-by-parts identity of
+  Proposition~\ref{prop:SmoothTraceIntegrationByParts} gives the two formulas
+  for \(d^\dagger\).  Substitution and commutativity of the canonical
+  derivations show that the mixed derivatives cancel, leaving
+  \(-\delta_1^2-\delta_2^2\) on every coefficient.
+\end{proof}
+
+\begin{theorem}[Hodge decomposition]\label{thm:TorusHodgeDecomposition}
+  Let
+  \(\mathcal H_\theta^p=\ker\Delta_{\mathrm H}\cap\Omega_\theta^p\).
+  Then
+  \[
+    \Omega_\theta^p
+      =\mathcal H_\theta^p
+       \mathbin{\widehat\oplus}d\Omega_\theta^{p-1}
+       \mathbin{\widehat\oplus}d^\dagger\Omega_\theta^{p+1},
+  \]
+  an orthogonal direct sum in the smooth Fréchet topology.  Moreover,
+  \[
+    \mathcal H_\theta^p
+      =1\otimes\Lambda^p\mathbb C^2,
+  \]
+  and every de Rham cohomology class has a unique harmonic representative.
+\end{theorem}
+
+\begin{proof}
+  Let \(P\) retain only the zero Fourier coefficient of every component, and
+  define the Green operator \(G\) by
+  \[
+    \widehat{G\omega}(0)=0,
+    \qquad
+    \widehat{G\omega}(k)=|k|_2^{-2}\widehat\omega(k)
+      \quad(k\neq0).
+  \]
+  It is continuous on smooth forms because division by \(|k|_2^2\) preserves
+  rapid decrease.  Proposition~\ref{prop:TorusCodifferential} gives
+  \[
+    1-P=\Delta_{\mathrm H}G
+      =dd^\dagger G+d^\dagger dG.
+  \]
+  The operators \(d\) and \(d^\dagger\) commute with \(G\), since all three
+  are Fourier multipliers on each exterior component.
+  Hence every form \(\omega\) has the asserted decomposition
+  \[
+    \omega=P\omega+d(d^\dagger G\omega)+d^\dagger(dG\omega).
+  \]
+  The three summands are mutually orthogonal by formal adjointness, and the
+  kernel of \(\Delta_{\mathrm H}\) consists exactly of the zero Fourier
+  modes.  If \(d\omega=0\), then \(dG\omega=Gd\omega=0\), so the coexact
+  summand vanishes; consequently the class of \(\omega\) is represented
+  uniquely by \(P\omega\).
+\end{proof}
+
+\begin{example}[Classical and deformed harmonic forms]
+  For every \(\theta\), the harmonic representatives are
+  \[
+    1,
+    \qquad
+    \varepsilon_1,\ \varepsilon_2,
+    \qquad
+    \varepsilon_1\wedge\varepsilon_2.
+  \]
+  They are exactly the standard harmonic forms on the flat torus when
+  \(\theta=0\).  Deformation changes multiplication of coefficients but not
+  the Fourier spectrum of the Hodge Laplacian or the resulting cohomology.
+\end{example}
+
+\section{What has been established}
+
+The universal envelope records every algebraic derivation, whereas the
+canonical quotient \(\Omega_\theta\) selects the two commuting derivations
+coming from the gauge action.  This quotient recovers ordinary forms at
+\(\theta=0\), has the same de Rham cohomology as the classical two-torus,
+admits a closed graded trace and satisfies the Cartan identities.  Its Hodge
+Laplacian is the positive Laplacian already studied in Chapters~37--38.
+Thus the algebraic calculus, the Fourier analysis and the Sobolev scale now
+fit into a single framework.  The next chapter will use this calculus to
+study smooth projective modules; connections and curvature will then be
+introduced on those modules.
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -20404,6 +22734,81 @@ representation theorem follows Folland~\cite[Chapters~4 and~7]{Folland1999}.
 Throughout the appendix, scalar fields are either \(\mathbb R\) or
 \(\mathbb C\), and all linear functionals and operators between normed spaces
 are understood to be continuous unless explicitly stated otherwise.
+
+\section{Locally convex and Fréchet spaces}\label{sec:FrechetSpaces}
+
+\begin{definition}
+  A \textnormal{seminorm} on a vector space \(E\) is a map
+  \(q:E\to[0,\infty)\) such that
+  \[
+    q(\lambda x)=|\lambda|q(x),
+    \qquad
+    q(x+y)\leq q(x)+q(y).
+  \]
+  A family \((q_j)_{j\in J}\) of seminorms is \textnormal{separating} if
+  \(q_j(x)=0\) for every \(j\) implies \(x=0\).  It generates the locally
+  convex topology whose basic neighbourhoods of zero are the finite
+  intersections of sets
+  \[
+    \{x\in E:q_j(x)<\varepsilon\},
+    \qquad \varepsilon>0.
+  \]
+\end{definition}
+
+\begin{lemma}[Metrization criterion]\label{lem:FrechetMetrizationCriterion}
+  Let \((q_n)_{n\geq0}\) be an increasing separating sequence of seminorms on
+  a vector space \(E\).  The locally convex topology that it generates is
+  Hausdorff and is induced by the translation-invariant metric
+  \[
+    d(x,y)
+      =
+      \sum_{n=0}^{\infty}2^{-n-1}
+      \frac{q_n(x-y)}{1+q_n(x-y)}.
+  \]
+  A sequence is Cauchy for this metric if and only if it is Cauchy for every
+  \(q_n\).  Consequently, this metric is complete if and only if every
+  sequence that is Cauchy for all the seminorms converges with respect to
+  every seminorm.
+\end{lemma}
+
+\begin{proof}
+  The summands are bounded by \(2^{-n-1}\), so the series converges.  The
+  separating property gives \(d(x,y)=0\) only when \(x=y\), and the triangle
+  inequality follows from that of the seminorms and the subadditivity of
+  \(t\mapsto t/(1+t)\) on \([0,\infty)\).
+
+  If \(q_n(x_j-x)\to0\) for every \(n\), split the series defining
+  \(d(x_j,x)\) into a finite initial part and a uniformly small tail to obtain
+  metric convergence.  Conversely, since the seminorms are increasing, a
+  sufficiently small value of \(d(x,y)\) forces any prescribed
+  \(q_n(x-y)\) to be small.  The same argument applied to differences proves
+  the assertion about Cauchy sequences and hence the completeness criterion.
+\end{proof}
+
+\begin{definition}
+  A \textnormal{Fréchet space} is a complete metrizable Hausdorff locally
+  convex topological vector space.  A \textnormal{Fréchet algebra} is a
+  Fréchet space equipped with an algebra structure whose multiplication is
+  jointly continuous.  If it is a *-algebra and the involution is continuous,
+  it is called a \textnormal{Fréchet *-algebra}.
+\end{definition}
+
+\begin{definition}\label{def:StrongDualTopology}
+  Let \(E\) be a locally convex space.  A subset \(B\subset E\) is
+  \textnormal{bounded} if every neighbourhood of zero absorbs \(B\).  If the
+  topology of \(E\) is generated by seminorms \((q_j)_{j\in J}\), this is
+  equivalent to
+  \[
+    \sup_{x\in B}q_j(x)<\infty
+    \qquad(j\in J).
+  \]
+  The \textnormal{strong dual} \(E'_b\) is the continuous dual \(E'\)
+  equipped with the locally convex topology generated by the seminorms
+  \[
+    p_B(\ell)=\sup_{x\in B}|\ell(x)|,
+  \]
+  where \(B\) ranges over the bounded subsets of \(E\).
+\end{definition}
 
 \section{Weak and weak-star topologies}
 
@@ -21271,6 +23676,29 @@ algebras is invoked.
   Quantum Information \& Computation
   \textbf{11}, nos.~3--4 (2011), 215--225,
   \url{https://arxiv.org/abs/1008.1599}.
+
+\bibitem{Connes1980Differential}
+  A. Connes,
+  \textit{C*-algebras and differential geometry},
+  English translation of
+  \textit{C*-alg\`ebres et g\'eom\'etrie diff\'erentielle},
+  Comptes Rendus de l'Acad\'emie des Sciences de Paris,
+  S\'erie A--B \textbf{290} (1980), A599--A604,
+  \url{https://arxiv.org/abs/hep-th/0101093}.
+
+\bibitem{DuboisViolette1995}
+  M. Dubois-Violette,
+  \textit{Some aspects of noncommutative differential geometry},
+  L.P.T.H.E.-Orsay preprint 95/78 (1995),
+  \url{https://arxiv.org/abs/q-alg/9511027}.
+
+\bibitem{HaLeePonge2019I}
+  H. Ha, G. Lee and R. Ponge,
+  \textit{Pseudodifferential calculus on noncommutative tori, I:
+  Oscillating integrals},
+  International Journal of Mathematics
+  \textbf{30}, no.~8 (2019), article 1950033, 74 pages,
+  \url{https://doi.org/10.1142/S0129167X19500332}.
 
 \bibitem{XiongXuYin2018}
   X. Xiong, Q. Xu and Z. Yin,

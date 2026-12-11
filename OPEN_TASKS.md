@@ -1,12 +1,33 @@
 # Current status and next work
 
-Last updated: 10 December 2026.
+Last updated: 11 December 2026.
 
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
+- Part V is complete through Chapter 39. Chapter 36, **The Smooth Noncommutative Torus**,
+  proves the equivalence between smooth vectors and Schwartz Fourier
+  coefficients, constructs the Frechet *-algebra topology, develops the
+  canonical derivations, and proves spectral invariance and holomorphic
+  functional-calculus stability. Its principal source is Ha--Lee--Ponge.
+- Chapter 37, **Fourier Analysis and Distributions**, constructs the strong
+  distribution dual, proves its polynomial-growth Fourier characterization
+  and strong reconstruction theorem, extends the bimodule operations and
+  derivations, and develops Fourier-multiplier and heat regularization. It
+  includes commutative comparisons and explicit singular examples.
+- Chapter 38, **Sobolev Spaces and Analytic Estimates**, constructs the
+  Hilbertian Sobolev scale, proves Plancherel, duality and density, establishes
+  Poincare, Sobolev and Rellich estimates, proves the Sobolev algebra theorem
+  for `s>1`, and quantifies heat regularization. Its principal source is
+  Xiong--Xu--Yin, specialized to the self-contained `p=2` setting.
+- Chapter 39, **Differential Calculi**, constructs the universal differential
+  envelope and its canonical two-dimensional quotient on the torus, computes
+  the de Rham cohomology, proves Stokes' formula and the Cartan identities,
+  and establishes the smooth Hodge decomposition. Its principal sources are
+  Dubois--Violette and Connes.
 - Appendix A now contains the functional-analytic background used in the
-  main text, with proofs and references to Conway and Folland.
+  main text, including locally convex and Frechet spaces, with proofs and
+  references to Conway and Folland.
 - Part IV contains metric convergence, quantitative Fourier smoothing,
   Fourier-energy estimates,
   improved `O(R/M)` pivot costs, arithmetic defect bounds, the full dilation
@@ -29,7 +50,7 @@ Last updated: 10 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 366 PDF pages.
+- Current length: 404 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -37,13 +58,12 @@ Last updated: 10 December 2026.
 
 ## Immediate next decision
 
-Part V begins with Chapter 36, **The Smooth Noncommutative Torus**. Before
-drafting it, prepare a dependency map and a source list for the equivalence
-between smooth vectors and rapidly decreasing Fourier coefficients, the
-Frechet topology, the canonical derivations, and holomorphic functional
-calculus. The later ordering of differential operators and pseudodifferential
-calculus must avoid using elliptic regularity before the parametrix machinery
-on which it depends.
+The next unit is Chapter 40, **Smooth Projective Modules**. It should identify
+smooth representatives of projective-module classes, explain passage between
+continuous and smooth projections, and establish the module-theoretic
+framework needed for connections. The later ordering of differential
+operators and pseudodifferential calculus must still avoid using elliptic
+regularity before the parametrix machinery on which it depends.
 
 ## Longer-term targets
 
