@@ -23,13 +23,14 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Parts I--IV are complete through Chapter 35, and Part V is complete through
-Chapter 39, **Differential Calculi**. Appendix A supplies the functional-
+Parts I--IV are complete through Chapter 35, Part V is complete through
+Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI has begun
+with Chapter 46, **Étale Groupoids and Their C*-Algebras**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 404 pages.
+topologies. The current PDF has 456 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -197,9 +198,52 @@ for the propinquity itself.
 39. **Differential calculi**: the universal differential envelope, the
     canonical two-dimensional calculus, de Rham cohomology, integration and
     Stokes' formula, Cartan identities, and the smooth Hodge decomposition.
+40. **Smooth projective modules**: finitely generated projective modules and
+    projection models, matrix holomorphic stability, existence and uniqueness
+    of smooth representatives, Hermitian completion, trace dimension, and the
+    smooth Powers--Rieffel module.
+41. **Connections and curvature**: connections for the canonical calculus,
+    the Grassmann connection, Hermitian compatibility, gauge transformations,
+    curvature and its covariance, and the first Chern number.  For the
+    canonical ordered coordinates on `K_0(A_\theta)`, the chapter proves
+    `(\tau_*,c_1)(m,n)=(m+n\theta,-n)`.
+42. **Cyclic cocycles and the Chern character**: continuous Hochschild and
+    cyclic cochains, differential cycles, the canonical even and odd
+    cocycles of the smooth torus, and their Chern--Connes pairings.  The four
+    pairings recover the complete coordinates of both `K_0(A_\theta)` and
+    `K_1(A_\theta)`.
+43. **Differential operators and principal symbols**: the normalization
+    `D_j=-i\delta_j`, matrix differential operators, uniqueness of their
+    polynomial expansions, composition and formal-adjoint formulas, Sobolev
+    mapping properties, distributional extensions, and elliptic principal
+    symbols, with Laplacian, Cauchy--Riemann and flat Dirac examples.
+44. **Pseudodifferential symbols and quantization**: standard and classical
+    symbol classes, cut-off and asymptotic summation theorems, oscillating
+    integrals, quantization and its Fourier formula, smoothing operators,
+    and the exact and asymptotic formulas for composition and formal
+    adjoints.
+45. **Elliptic parametrices and regularity**: order-zero boundedness and the
+    full Sobolev mapping theorem, compactness for negative-order operators,
+    smooth inversion of principal symbols, recursive construction and
+    uniqueness of classical parametrices modulo smoothing operators,
+    elliptic regularity, a priori estimates and Fredholmness on the Sobolev
+    scale.
 
-Chapters 36--39 are complete. Chapter 40 will develop smooth projective
-modules.
+Chapters 36--45 are complete.  Their elliptic and cyclic machinery will be
+used later in Part VI for spectral geometry and index theory; the first two
+chapters of Part VI instead establish the groupoid and foliation viewpoint.
+
+### Part VI: Foliations, Groupoids and Spectral Geometry
+
+46. **Étale groupoids and their C*-algebras**: groupoid identities, topological
+    and étale groupoids, open bisections, convolution, full and reduced
+    completions, transformation-groupoid crossed products, linking groupoids,
+    and the groupoid-equivalence theorem for strong Morita equivalence.
+
+Chapter 46 is complete.  The next chapter should construct the Kronecker
+foliation, reduce it to a complete transversal, identify the resulting return
+groupoid with the irrational-rotation transformation groupoid, and apply
+Chapter 46 to obtain the Morita equivalence with the noncommutative torus.
 
 ## Principal sources already used
 
@@ -231,6 +275,8 @@ The bibliography and `Biblio/` include or support work from:
   later pseudodifferential calculus;
 - Connes and Dubois--Violette for differential calculi, derivations,
   connections and curvature;
+- Khalkhali for Hochschild and cyclic cohomology and the Chern--Connes
+  pairings;
 - Drucker--de Wolf for a concise published account of the classical Jackson
   kernel construction.
 - Arveson and Davidson for completely positive extensions, Glimm

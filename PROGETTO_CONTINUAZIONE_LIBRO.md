@@ -165,6 +165,13 @@ La numerazione definitiva dipenderà dall'articolazione della Parte V. La Parte 
 - **Groupoids and Groupoid \(C^*\)-Algebras**: groupoidi localmente compatti, sistemi di Haar, algebra di convoluzione, completamenti pieni e ridotti, groupoidi di trasformazione ed equivalenza di groupoidi.
 - **The Kronecker Foliation and its Noncommutative Leaf Space**: foglie, olonomia, trasversali complete, riduzione al groupoide della rotazione e dimostrazione della Morita equivalence fra l'algebra della foliazione e \(A_\theta\).
 
+**Stato:** la Parte V è completata con il capitolo 45. La Parte VI è aperta
+dal capitolo 46, **Étale Groupoids and Their C*-Algebras**, che costruisce
+groupoidi étale, algebra di convoluzione, completamenti pieno e ridotto,
+groupoidi di trasformazione ed equivalenza di groupoidi. La fonte principale
+è Aidan Sims. Il prossimo capitolo vincolante è quello sulla foliazione di
+Kronecker e sul suo spazio delle foglie noncommutativo.
+
 Seguono i blocchi di geometria spettrale:
 
 - Costruzione delle triple spettrali e degli operatori di Dirac sul toro.

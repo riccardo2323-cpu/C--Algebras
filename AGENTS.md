@@ -35,9 +35,8 @@ and timestamped backups must remain untracked.
 - Never silently rewrite unrelated sections.
 - Preserve the user's changes and all commented roadmaps unless the user
   explicitly asks to remove them.
-- Do not delete local backups.
-- Before a broad or mathematically risky edit, save a timestamped copy named
-  like `C_-algebras.before-<task>-YYYY-MM-DD.tex`. Backups are ignored by Git.
+- Do not create timestamped source backups: Git is the version-history and
+  recovery mechanism for the project.
 - Use `apply_patch` for textual edits.
 
 ## Mathematical standard

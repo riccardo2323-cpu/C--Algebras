@@ -1,11 +1,12 @@
 # Current status and next work
 
-Last updated: 11 December 2026.
+Last updated: 14 December 2026.
 
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 39. Chapter 36, **The Smooth Noncommutative Torus**,
+- Part V is complete through Chapter 45. Part VI has begun with Chapter 46.
+  Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
   canonical derivations, and proves spectral invariance and holomorphic
@@ -25,6 +26,50 @@ Last updated: 11 December 2026.
   the de Rham cohomology, proves Stokes' formula and the Cartan identities,
   and establishes the smooth Hodge decomposition. Its principal sources are
   Dubois--Violette and Connes.
+- Chapter 40, **Smooth Projective Modules**, develops finitely generated
+  projective modules as projection modules, proves matrix and corner
+  holomorphic stability, and gives a complete proof that extension of scalars
+  induces a bijection between smooth and continuous projective-module
+  classes. It also constructs Hermitian completions, identifies the smooth
+  `K_0`-group, and obtains smooth Powers--Rieffel modules with prescribed
+  trace dimension. Its principal sources are Connes, Blackadar and Rieffel.
+- Chapter 41, **Connections and Curvature**, defines connections for the
+  canonical calculus, constructs the Grassmann connection on every smooth
+  projective module, treats Hermitian compatibility and gauge covariance,
+  computes curvature, and proves Chern--Weil independence.  With the book's
+  orientation and derivation normalization it identifies the two canonical
+  coordinates by `(\tau_*,c_1)(m,n)=(m+n\theta,-n)`.  Its principal sources
+  are Connes, Dubois--Violette and Rieffel.
+- Chapter 42, **Cyclic Cocycles and the Chern Character**, develops the
+  continuous Hochschild and cyclic complexes needed for the torus, constructs
+  the two odd fundamental cocycles and the even fundamental two-cocycle, and
+  proves their pairings with `K_0` and `K_1`.  Together with the trace, these
+  pairings recover all four integral coordinates of the two K-groups.  Its
+  principal sources are Connes and Khalkhali.
+- Chapter 43, **Differential Operators and Principal Symbols**, fixes the
+  self-adjoint Fourier normalization `D_j=-i\delta_j`, develops scalar and
+  matrix differential operators, proves uniqueness, continuity, composition
+  and formal-adjoint formulas, establishes their Sobolev and distributional
+  mapping properties, and introduces ellipticity through the homogeneous
+  principal symbol. Its principal source is Ha--Lee--Ponge.
+- Chapter 44, **Pseudodifferential Symbols and Quantization**, constructs the
+  standard and classical symbol classes, proves cut-off approximation and
+  asymptotic summation, gives a self-contained regularization of oscillating
+  integrals, defines quantization, identifies smoothing operators, and proves
+  the exact and asymptotic composition and formal-adjoint formulas. Its
+  principal sources are Parts I and II of Ha--Lee--Ponge; Part II has been
+  added to `Biblio/` and to the bibliography.
+- Chapter 45, **Elliptic Parametrices and Regularity**, proves order-zero
+  boundedness and the full Sobolev mapping theorem, derives compactness for
+  negative order, constructs the classical parametrix recursively from the
+  inverse principal symbol, proves uniqueness modulo smoothing operators,
+  and obtains elliptic regularity, a priori estimates and Fredholmness. Its
+  principal source is Part II of Ha--Lee--Ponge.
+- Chapter 46, **Étale Groupoids and Their C*-Algebras**, opens Part VI. It
+  develops étale groupoids and bisections, the convolution algebra, full and
+  reduced completions, transformation groupoids as crossed products, linking
+  groupoids, and the equivalence theorem giving strong Morita equivalence.
+  Its principal source is Aidan Sims, with precise result locators throughout.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -50,7 +95,7 @@ Last updated: 11 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 404 PDF pages.
+- Current length: 456 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -58,12 +103,11 @@ Last updated: 11 December 2026.
 
 ## Immediate next decision
 
-The next unit is Chapter 40, **Smooth Projective Modules**. It should identify
-smooth representatives of projective-module classes, explain passage between
-continuous and smooth projections, and establish the module-theoretic
-framework needed for connections. The later ordering of differential
-operators and pseudodifferential calculus must still avoid using elliptic
-regularity before the parametrix machinery on which it depends.
+The next chapter should treat the Kronecker foliation and its noncommutative
+leaf space. It should construct the holonomy/return groupoid on a complete
+transversal, identify it with the irrational-rotation transformation
+groupoid, and prove the resulting Morita equivalence with `A_theta` using
+Chapter 46. Spectral geometry and index theory follow later in Part VI.
 
 ## Longer-term targets
 
