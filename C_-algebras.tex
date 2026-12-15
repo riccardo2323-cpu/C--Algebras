@@ -26790,6 +26790,432 @@ The next chapter equips this noncommutative space with spectral data.  The
 derivations and Sobolev theory of Part~V will reappear as a Dirac operator,
 compact resolvent and a metric on states.
 
+\chapter{The Canonical Spectral Triple}
+\label{chap:CanonicalSpectralTriple}
+
+The preceding chapter interpreted \(A_\theta\) as the algebra of functions
+on a noncommutative leaf space.  An algebra alone, however, does not yet
+specify lengths, first derivatives or dimension.  A spectral triple packages
+these data in an unbounded operator.  For the noncommutative torus that
+operator is already present: it is the flat Dirac prototype of Chapter~43.
+
+We now close the analytic questions deliberately left open there.  The
+derivations are realized as self-adjoint operators in the tracial
+representation, the exact domain of the Dirac operator is identified, and
+bounded commutators and compact resolvent are proved directly from Fourier
+series.  We then compute the spectrum, its growth and the resulting spectral
+dimension.  The presentation follows the canonical construction recalled in
+Neira Jim\'enez~\cite[Section~5]{NeiraJimenez2024}, with the normalization
+\(D_j=-i\delta_j\) fixed in Part~V.
+
+\section{Spectral triples}
+
+\begin{definition}[Spectral triple]\label{def:SpectralTriple}
+  A \textnormal{compact spectral triple} \((\mathcal B,\mathcal H,D)\)
+  consists of
+  \begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item a unital involutive algebra \(\mathcal B\) faithfully represented
+      by bounded operators \(\pi(a)\) on a Hilbert space \(\mathcal H\);
+    \item a densely defined self-adjoint operator
+      \(D:\operatorname{Dom}(D)\to\mathcal H\);
+    \item invariance
+      \(\pi(a)\operatorname{Dom}(D)\subseteq\operatorname{Dom}(D)\) and a
+      bounded extension of \([D,\pi(a)]\) for every \(a\in\mathcal B\);
+    \item compactness of \((1+D^2)^{-1/2}\).
+  \end{enumerate}
+  It is \textnormal{even} if there is a self-adjoint unitary
+  \(\Gamma\in\mathcal B(\mathcal H)\) such that
+  \[
+    \Gamma\pi(a)=\pi(a)\Gamma,
+    \qquad
+    \Gamma D=-D\Gamma.
+  \]
+\end{definition}
+
+For a self-adjoint operator, compactness of \((1+D^2)^{-1/2}\) is
+equivalent to compactness of one, and hence every, resolvent
+\((D-z)^{-1}\), \(z\notin\mathbb R\).  Indeed,
+\[
+  (D-i)^{-1}=(D+i)(1+D^2)^{-1},
+\]
+and the bounded functional-calculus factors in either direction show the
+equivalence.  We use the positive compactness condition because its Fourier
+eigenvalues are immediate.
+
+\begin{example}[A closed spin manifold]
+  If \(M\) is a closed Riemannian spin manifold, then
+  \[
+    \bigl(C^\infty(M),L^2(M,S),\not D\bigr)
+  \]
+  is the motivating spectral triple.  Functions act by multiplication,
+  \([\not D,f]\) is Clifford multiplication by \(df\), and ellipticity on a
+  compact manifold gives compact resolvent.  The construction below retains
+  precisely this pattern, although the algebra of functions is no longer
+  commutative.
+\end{example}
+
+\section{The tracial representation and its generators}
+
+Put
+\[
+  \mathcal H_0=L^2(A_\theta,\tau),
+\]
+the tracial Hilbert space of Chapter~38.  Left multiplication gives a
+representation
+\[
+  \lambda:A_\theta\longrightarrow\mathcal B(\mathcal H_0),
+  \qquad
+  \lambda(a)\xi=a\xi.
+\]
+
+\begin{proposition}\label{prop:TracialLeftRepresentation}
+  The representation \(\lambda\) is faithful and nondegenerate, and
+  \(\|\lambda(a)\|=\|a\|\) for every \(a\in A_\theta\).
+\end{proposition}
+
+\begin{proof}
+  For \(a,\xi\in A_\theta\), positivity gives
+  \[
+    \|a\xi\|_2^2
+      =\tau(\xi^*a^*a\xi)
+      \leq\|a\|^2\tau(\xi^*\xi)
+      =\|a\|^2\|\xi\|_2^2.
+  \]
+  Thus left multiplication extends boundedly to \(\mathcal H_0\).  If
+  \(\lambda(a)=0\), then \(a=\lambda(a)1=0\), so \(\lambda\) is faithful.
+  A faithful representation of a \(C^*\)-algebra is isometric, and
+  \(\lambda(1)=I\) proves nondegeneracy.
+\end{proof}
+
+On the Fourier-polynomial core \(\mathcal A_\theta\), let
+\[
+  D_j=-i\delta_j,
+  \qquad
+  D_jW^k=k_jW^k,
+  \qquad j=1,2.
+\]
+
+\begin{proposition}\label{prop:CanonicalGeneratorsSelfAdjoint}
+  Each \(D_j\) is essentially self-adjoint on \(\mathcal A_\theta\).  Its
+  self-adjoint closure, denoted by the same symbol, has domain
+  \[
+    \operatorname{Dom}(D_j)
+      =\left\{\xi\in\mathcal H_0:
+        \sum_{k\in\mathbb Z^2}k_j^2|\widehat\xi(k)|^2<\infty\right\}.
+  \]
+  The two closures strongly commute, and
+  \[
+    \Delta_\theta=D_1^2+D_2^2
+  \]
+  is the nonnegative self-adjoint Fourier multiplier with eigenvalue
+  \(|k|_2^2\) on \(W^k\).
+\end{proposition}
+
+\begin{proof}
+  Under the Plancherel unitary of
+  Theorem~\ref{thm:SobolevPlancherel}, \(D_j\) becomes multiplication by the
+  real-valued function \(k\mapsto k_j\) on \(\ell^2(\mathbb Z^2)\).  Such a
+  multiplication operator is self-adjoint on the displayed maximal domain.
+  Finitely supported sequences form a core, proving essential
+  self-adjointness on \(\mathcal A_\theta\).  The spectral projections of the
+  two operators are diagonal in the same Fourier basis, hence commute.  The
+  last assertion follows by adding their squared eigenvalues.
+\end{proof}
+
+\section{The flat Dirac operator}
+
+Let
+\[
+  \gamma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+  \qquad
+  \gamma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},
+  \qquad
+  \Gamma=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+The Pauli matrices satisfy
+\[
+  \gamma_j^*=\gamma_j,
+  \qquad
+  \gamma_j\gamma_\ell+\gamma_\ell\gamma_j=2\delta_{j\ell}I_2,
+  \qquad
+  \Gamma\gamma_j=-\gamma_j\Gamma.
+\]
+Set
+\[
+  \mathcal H=\mathcal H_0\otimes\mathbb C^2,
+  \qquad
+  \pi(a)=\lambda(a)\otimes I_2,
+\]
+and initially define on \(\mathcal A_\theta\otimes\mathbb C^2\)
+\begin{equation}\label{eq:CanonicalSpectralDirac}
+  \mathcal D
+    =\gamma_1D_1+\gamma_2D_2
+    =\begin{pmatrix}
+       0&D_1-iD_2\\
+       D_1+iD_2&0
+     \end{pmatrix}.
+\end{equation}
+
+\begin{theorem}\label{thm:CanonicalDiracSelfAdjoint}
+  The operator \(\mathcal D\) is essentially self-adjoint on
+  \(\mathcal A_\theta\otimes\mathbb C^2\).  Its closure has domain
+  \[
+    \operatorname{Dom}(\mathcal D)
+      =H^1_\theta\otimes\mathbb C^2,
+  \]
+  and
+  \begin{equation}\label{eq:CanonicalDiracSquare}
+    \mathcal D^2=\Delta_\theta\otimes I_2.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Fourier transformation identifies \(\mathcal H\) with
+  \(\ell^2(\mathbb Z^2;\mathbb C^2)\).  On the fibre indexed by \(k\), the
+  operator is the self-adjoint matrix
+  \[
+    c(k)=k_1\gamma_1+k_2\gamma_2.
+  \]
+  The Clifford relations give \(c(k)^2=|k|_2^2I_2\).  Therefore the direct
+  sum of these matrices is self-adjoint on the maximal domain
+  \[
+    \left\{\xi:
+      \sum_{k\in\mathbb Z^2}|k|_2^2\|\widehat\xi(k)\|_{\mathbb C^2}^2
+      <\infty\right\}
+      =H^1_\theta\otimes\mathbb C^2.
+  \]
+  Finite Fourier support is a core, so the initial operator is essentially
+  self-adjoint.  Squaring each fibre proves
+  \eqref{eq:CanonicalDiracSquare}.
+\end{proof}
+
+The graph norm of \(\mathcal D\) is exactly the spinorial Sobolev norm:
+\begin{equation}\label{eq:DiracGraphSobolevNorm}
+  \|\xi\|_{\mathcal H}^2+\|\mathcal D\xi\|_{\mathcal H}^2
+    =\|\xi\|_{H^1_\theta\otimes\mathbb C^2}^2.
+\end{equation}
+Thus the abstract operator domain is not an additional regularity space; it
+is the first Sobolev space already constructed in Chapter~38.
+
+\section{Bounded commutators}
+
+\begin{proposition}\label{prop:CanonicalDiracCommutator}
+  For \(a\in A_\theta^\infty\), the operator \(\pi(a)\) preserves
+  \(\operatorname{Dom}(\mathcal D)\), and
+  \begin{equation}\label{eq:CanonicalDiracCommutator}
+    [\mathcal D,\pi(a)]
+      =\gamma_1\lambda(D_1a)+\gamma_2\lambda(D_2a)
+  \end{equation}
+  on the Fourier-polynomial core.  The right-hand side is bounded on
+  \(\mathcal H\), so it is the unique bounded extension of the commutator.
+\end{proposition}
+
+\begin{proof}
+  The Leibniz rule gives, for \(\xi\in\mathcal A_\theta\),
+  \[
+    D_j(a\xi)=(D_ja)\xi+aD_j\xi.
+  \]
+  Multiplication by \(a\) and by each \(D_ja\) is bounded on
+  \(\mathcal H_0\).  Consequently
+  \[
+    \|a\xi\|_2+\sum_{j=1}^2\|D_j(a\xi)\|_2
+      \leq C_a\left(\|\xi\|_2+
+        \sum_{j=1}^2\|D_j\xi\|_2\right).
+  \]
+  Density of Fourier polynomials in \(H^1_\theta\) extends left
+  multiplication to a bounded operator for the graph norm, proving domain
+  invariance.  Subtracting \(aD_j\xi\) in the Leibniz identity and summing
+  with the Pauli matrices proves \eqref{eq:CanonicalDiracCommutator}.
+\end{proof}
+
+\begin{example}[The canonical generators]
+  Equations~\eqref{eq:CanonicalDerivationsGenerators} give
+  \[
+    [\mathcal D,\pi(U)]=\gamma_1\pi(U),
+    \qquad
+    [\mathcal D,\pi(V)]=\gamma_2\pi(V).
+  \]
+  Both commutators have norm one.  More generally,
+  \[
+    [\mathcal D,\pi(W^k)]
+      =(k_1\gamma_1+k_2\gamma_2)\pi(W^k),
+    \qquad
+    \|[\mathcal D,\pi(W^k)]\|=|k|_2.
+  \]
+  Thus the Dirac operator measures the Euclidean length of a Fourier
+  frequency exactly as on the ordinary flat torus.
+\end{example}
+
+\section{Compact resolvent and the spectral triple theorem}
+
+\begin{proposition}\label{prop:CanonicalDiracCompactResolvent}
+  The operator \((1+\mathcal D^2)^{-1/2}\) is compact on \(\mathcal H\).
+\end{proposition}
+
+\begin{proof}
+  On each of the two spinor copies of \(W^k\), the operator has eigenvalue
+  \[
+    (1+|k|_2^2)^{-1/2}.
+  \]
+  Let \(P_N\) be the finite-rank projection onto the spinor Fourier modes
+  with \(|k|_2\leq N\).  Then
+  \[
+    \left\|(1-P_N)(1+\mathcal D^2)^{-1/2}\right\|
+      \leq(1+N^2)^{-1/2}\longrightarrow0.
+  \]
+  Hence the operator is a norm limit of finite-rank operators.
+\end{proof}
+
+\begin{theorem}[Canonical spectral triple]
+\label{thm:CanonicalNoncommutativeTorusSpectralTriple}
+  The data
+  \[
+    \bigl(A_\theta^\infty,
+      L^2(A_\theta,\tau)\otimes\mathbb C^2,
+      \mathcal D\bigr)
+  \]
+  form an even compact spectral triple.  Its grading is \(\Gamma\), acting
+  on the spinor factor.
+\end{theorem}
+
+\begin{proof}
+  Proposition~\ref{prop:TracialLeftRepresentation} gives a faithful bounded
+  representation.  Self-adjointness and the domain are provided by
+  Theorem~\ref{thm:CanonicalDiracSelfAdjoint}, bounded commutators and domain
+  invariance by Proposition~\ref{prop:CanonicalDiracCommutator}, and compact
+  resolvent by Proposition~\ref{prop:CanonicalDiracCompactResolvent}.
+  Finally, \(\Gamma\) commutes with \(\pi(A_\theta^\infty)\), while the
+  Pauli relations give \(\Gamma\mathcal D=-\mathcal D\Gamma\).
+\end{proof}
+
+\begin{example}[The commutative torus]
+  For \(\theta=0\), the Fourier identification turns \(\mathcal H\) into
+  \(L^2(\mathbb T^2,\mathbb C^2)\), left multiplication becomes ordinary
+  multiplication by functions, and \(\mathcal D\) is the flat spin Dirac
+  operator for the torus with \(2\pi\)-periodic coordinates.  For general
+  \(\theta\), the Hilbert-space Fourier decomposition and the Dirac
+  eigenvalues are unchanged; what changes is the twisted multiplication
+  representing the algebra.  This is the basic isospectral nature of the
+  deformation.
+\end{example}
+
+\section{Spectrum, Weyl growth and spectral dimension}
+
+For \(k\neq0\), the matrix \(c(k)\) has eigenvalues \(\pm|k|_2\).  At
+\(k=0\) it vanishes on the two-dimensional constant-spinor space.  Hence
+\begin{equation}\label{eq:CanonicalDiracSpectrum}
+  \ker\mathcal D=\mathbb C^2,
+  \qquad
+  \operatorname{Spec}(\mathcal D)
+    =\{0\}\cup\{\pm|k|_2:k\in\mathbb Z^2\setminus\{0\}\},
+\end{equation}
+with multiplicities determined by representations as sums of two squares.
+
+\begin{theorem}[Weyl growth]\label{thm:CanonicalDiracWeylGrowth}
+  Let
+  \[
+    N_{|\mathcal D|}(\Lambda)
+      =\operatorname{Tr}
+        \bigl(1_{[0,\Lambda]}(|\mathcal D|)\bigr).
+  \]
+  Then
+  \[
+    N_{|\mathcal D|}(\Lambda)
+      =2\pi\Lambda^2+O(\Lambda)
+      \qquad(\Lambda\to\infty).
+  \]
+  In particular, the leading spectral growth is independent of \(\theta\).
+\end{theorem}
+
+\begin{proof}
+  Each lattice frequency contributes two spinor eigenvectors, so
+  \[
+    N_{|\mathcal D|}(\Lambda)
+      =2\#\{k\in\mathbb Z^2:|k|_2\leq\Lambda\}.
+  \]
+  Attach to every lattice point the unit square centred at it.  These squares
+  have disjoint interiors.  Their union for \(|k|_2\leq\Lambda\) is contained
+  in the disk of radius \(\Lambda+\sqrt2/2\), while it contains the disk of
+  radius \(\max\{\Lambda-\sqrt2/2,0\}\).  Comparing areas gives
+  \[
+    \#\{k:|k|_2\leq\Lambda\}
+      =\pi\Lambda^2+O(\Lambda).
+  \]
+  Multiplication by the spinor factor \(2\) proves the formula.
+\end{proof}
+
+\begin{proposition}[Spectral dimension]\label{prop:CanonicalSpectralDimension}
+  For \(s>0\),
+  \[
+    \operatorname{Tr}\bigl((1+\mathcal D^2)^{-s/2}\bigr)
+      =2\sum_{k\in\mathbb Z^2}(1+|k|_2^2)^{-s/2}.
+  \]
+  This operator is trace class if and only if \(s>2\).  Thus the canonical
+  spectral triple has spectral dimension \(2\).
+\end{proposition}
+
+\begin{proof}
+  The trace formula follows from
+  \eqref{eq:CanonicalDiracSquare} and the Fourier basis.  Grouping lattice
+  points into the annuli \(m\leq|k|_2<m+1\), the number in the \(m\)-th
+  annulus is bounded above by \(C(m+1)\).  Hence the series converges for
+  \(s>2\) by comparison with \(\sum m^{1-s}\).
+
+  Conversely, for \(m\geq1\) consider the mutually disjoint sets
+  \[
+    E_m=\{(k_1,k_2)\in\mathbb Z^2:
+      2^m\leq k_1<2^{m+1},\ 0\leq k_2<2^m\}.
+  \]
+  Each \(E_m\) has \(2^{2m}\) points and every one of them satisfies
+  \(|k|_2\leq\sqrt5\,2^m\).  Hence the contribution of \(E_m\) is bounded
+  below by \(c_s2^{m(2-s)}\).  For \(s=2\) this is a fixed positive number,
+  and for \(s<2\) it even tends to infinity.  Summing over the disjoint sets
+  proves divergence for \(s\leq2\).
+\end{proof}
+
+\section{The first spectral seminorm}
+
+The spectral triple defines
+\begin{equation}\label{eq:CanonicalSpectralSeminorm}
+  L_{\mathcal D}(a)=\|[\mathcal D,\pi(a)]\|,
+  \qquad a\in A_\theta^\infty.
+\end{equation}
+It is a *-seminorm satisfying the Leibniz inequality
+\[
+  L_{\mathcal D}(ab)
+    \leq L_{\mathcal D}(a)\|b\|
+       +\|a\|L_{\mathcal D}(b).
+\]
+Both statements follow directly from the commutator identities.  Moreover,
+its kernel consists exactly of the scalars.
+
+\begin{proposition}\label{prop:CanonicalSpectralSeminormKernel}
+  For \(a\in A_\theta^\infty\), \(L_{\mathcal D}(a)=0\) if and only if
+  \(a\in\mathbb C1\).
+\end{proposition}
+
+\begin{proof}
+  In matrix form, equation~\eqref{eq:CanonicalDiracCommutator} has off-diagonal
+  entries
+  \[
+    \lambda(D_1a-iD_2a),
+    \qquad
+    \lambda(D_1a+iD_2a).
+  \]
+  Faithfulness of \(\lambda\) shows that a zero commutator forces
+  \(D_1a=D_2a=0\).  Formula
+  \eqref{eq:CanonicalDerivationsMonomials} then shows that every nonconstant
+  Fourier coefficient of \(a\) vanishes.  Hence \(a=\tau(a)1\).  The
+  converse is immediate.
+\end{proof}
+
+We do not yet identify \(L_{\mathcal D}\) with any of the action Lip-norms
+used in Part~IV.  Such an identification requires a comparison of norms, not
+merely agreement on the generators.  The next chapter will study the metric
+on states defined by \(L_{\mathcal D}\), compare it with the classical flat
+metric and with the compact-group construction, and state exactly which
+topology it induces.
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -27797,6 +28223,12 @@ algebras is invoked.
   lecture notes, version of 20 November 2019,
   arXiv:1710.10897,
   \url{https://arxiv.org/abs/1710.10897}.
+
+\bibitem{NeiraJimenez2024}
+  C. Neira Jim\'enez,
+  \textit{Pseudodifferential operators on noncommutative tori: a survey},
+  La Matematica \textbf{3} (2024), 1218--1252,
+  \url{https://doi.org/10.1007/s44007-024-00122-0}.
 
 \bibitem{Zygmund2002}
   A. Zygmund,

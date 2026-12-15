@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 47.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 48.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -77,6 +77,12 @@ Last updated: 15 December 2026.
   `C^*(T^2,F_theta) ~_M A_theta` by an explicit specialization of Rieffel's
   transformation-group equivalence theorem. It also includes the rational
   contrast and a geometric return-map diagram.
+- Chapter 48, **The Canonical Spectral Triple**, constructs the faithful
+  tracial representation, proves self-adjointness of the infinitesimal
+  generators and the flat Dirac operator, and establishes bounded
+  commutators, compact resolvent, the exact spectrum, Weyl growth, spectral
+  dimension two and the scalar kernel of the spectral seminorm. Its principal
+  source is Neira Jimenez, with the analytic details proved from Part V.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -102,7 +108,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 464 PDF pages.
+- Current length: 470 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -110,12 +116,10 @@ Last updated: 15 December 2026.
 
 ## Immediate next decision
 
-The next chapter should construct the canonical spectral triple of the smooth
-noncommutative torus. It should specify the Hilbert-space representation,
-spinor grading and Dirac operator, prove bounded commutators and compact
-resolvent from the Fourier/Sobolev theory of Part V, and separate the
-spectral-triple axioms proved here from later metric, summability and index
-results.
+The next chapter should develop Connes' spectral distance for the canonical
+spectral triple. It should compare the commutator seminorm with the action
+Lip-norms of Part IV, identify the induced weak-star topology on the state
+space, and make the commutative flat-torus comparison explicit.
 
 ## Longer-term targets
 

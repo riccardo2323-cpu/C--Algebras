@@ -25,13 +25,12 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 47, **The Kronecker Foliation and Its Noncommutative Leaf
-Space**. Appendix A supplies the functional-
+through Chapter 48, **The Canonical Spectral Triple**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 464 pages.
+topologies. The current PDF has 470 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -248,10 +247,14 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     Rieffel's transformation-group theorem proving
     `C^*(T^2,F_theta) ~_M A_theta`.
 
-Chapters 46--47 are complete.  The next chapter should begin spectral
-geometry by constructing the canonical spectral triple of the smooth
-noncommutative torus, with domains and compact-resolvent arguments tied
-explicitly to the Sobolev and elliptic machinery of Part V.
+48. **The canonical spectral triple**: the faithful tracial representation,
+    self-adjoint infinitesimal generators, spinor grading and flat Dirac
+    operator, bounded commutators and compact resolvent, exact spectrum and
+    Weyl growth, spectral dimension two, and the first spectral seminorm.
+
+Chapters 46--48 are complete. The next chapter should develop Connes'
+spectral distance and compare the seminorm defined by the canonical Dirac
+operator with the action Lip-norms used in Part IV.
 
 ## Principal sources already used
 
@@ -293,7 +296,9 @@ The bibliography and `Biblio/` include or support work from:
   perturbations of noncommutative tori.
 - Aidan Sims for étale groupoid C*-algebras and groupoid equivalence;
 - Rieffel's transformation-group equivalence theorem for the Kronecker
-  foliation algebra and its complete-transversal model.
+  foliation algebra and its complete-transversal model;
+- Carolina Neira Jimenez for pseudodifferential operators and the canonical
+  spectral triple on the noncommutative torus.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.

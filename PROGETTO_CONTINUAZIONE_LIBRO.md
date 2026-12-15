@@ -1,6 +1,6 @@
 # Progetto di continuazione del libro
 
-Aggiornamento: 10 dicembre 2026.
+Aggiornamento: 15 dicembre 2026.
 
 ## Scopo e autorità del documento
 
@@ -86,6 +86,12 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 | V | Analysis and Differential Calculus on the Noncommutative Torus | Costruire gli strumenti analitici e differenziali |
 | VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
 | VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
+
+La Parte VI è ora completa fino al capitolo 48, che costruisce la tripla
+spettrale canonica del toro noncommutativo e ne dimostra autoaggiuntezza,
+commutatori limitati, risolvente compatta, spettro, crescita di Weyl e
+dimensione spettrale. Il passo successivo è la distanza spettrale di Connes e
+il suo confronto con le Lip-norme della Parte IV.
 
 Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
 
