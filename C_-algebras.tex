@@ -27988,6 +27988,404 @@ coarse spectral invariants through heat traces and spectral zeta functions,
 where residues encode the same noncommutative volume and prepare the local
 index theory.
 
+\chapter{Heat Traces, Spectral Zeta Functions and Residues}
+\label{chap:HeatZetaResidues}
+
+The heat operator is not a physical addition to the theory.  It is the
+functional-calculus operator that solves the abstract heat equation.  If
+\(\Delta=\mathcal D^2\), then
+\[
+  \frac{d}{dt}\xi_t=-\Delta\xi_t,
+  \qquad \xi_0=\xi,
+  \qquad
+  \xi_t=e^{-t\Delta}\xi.
+\]
+The exponential suppresses an eigenvector of eigenvalue \(\lambda\) by the
+factor \(e^{-t\lambda}\), just as the classical heat flow suppresses high
+Fourier frequencies.  This explains the terminology and, more importantly,
+makes \(e^{-t\mathcal D^2}\) a rapidly decaying probe of the complete Dirac
+spectrum.
+
+Heat regularization itself was developed in Chapters~37 and~38.  Here the
+new object is its trace.  We compute it exactly by Poisson summation, use its
+short-time behaviour to continue the spectral zeta function meromorphically,
+and prove that its residue recovers the Dixmier integral of Chapter~50.  The
+general relation between heat asymptotics, zeta functions and
+noncommutative integration is part of the spectral-geometric framework of
+Connes~\cite[Chapter~IV, Sections~2 and~4]{Connes1994}; on the flat
+noncommutative torus every step below reduces to an explicit lattice
+calculation.
+
+\section{The heat equation and its trace}
+
+Let \(H_t=e^{-t\Delta_\theta}\) on
+\(\mathcal H_0=L^2(A_\theta,\tau)\).  Since
+\(\mathcal D^2=\Delta_\theta\otimes I_2\),
+\begin{equation}\label{eq:SpinHeatOperator}
+  e^{-t\mathcal D^2}=H_t\otimes I_2.
+\end{equation}
+Theorem~\ref{thm:DistributionHeatRegularization} gives, on Fourier modes,
+\begin{equation}\label{eq:HeatOnFourierModes}
+  H_t(W^k)=e^{-t|k|_2^2}W^k,
+  \qquad k\in\mathbb Z^2.
+\end{equation}
+
+\begin{proposition}\label{prop:AbstractHeatEquation}
+  For every \(\xi\in\operatorname{Dom}(\Delta_\theta)\), the curve
+  \(t\mapsto H_t\xi\) is differentiable for \(t\geq0\) and is the unique
+  strong solution of
+  \[
+    \frac{d}{dt}\xi_t=-\Delta_\theta\xi_t,
+    \qquad \xi_0=\xi.
+  \]
+  For arbitrary \(\xi\in\mathcal H_0\), the same formula gives the unique
+  continuous mild solution, and \(H_t\xi\in H^s_\theta\) for every
+  \(s\geq0\) and \(t>0\).
+\end{proposition}
+
+\begin{proof}
+  Write \(\xi=\sum_k\widehat\xi(k)W^k\).  If
+  \(\xi\in\operatorname{Dom}(\Delta_\theta)\), then
+  \(\sum_k|k|_2^4|\widehat\xi(k)|^2<\infty\).  Differentiating
+  \eqref{eq:HeatOnFourierModes} in \(\ell^2(\mathbb Z^2)\) gives
+  \[
+    \frac{d}{dt}H_t\xi
+      =-\sum_k|k|_2^2e^{-t|k|_2^2}\widehat\xi(k)W^k
+      =-\Delta_\theta H_t\xi.
+  \]
+  Strong continuity at \(t=0\) follows by dominated convergence.  If two
+  strong solutions have the same initial value, each Fourier coefficient
+  solves the scalar equation
+  \(u_k'(t)=-|k|_2^2u_k(t)\), which proves uniqueness.  Approximation by
+  the spectral projections of \(\Delta_\theta\) gives the mild statement.
+  The smoothing assertion is precisely
+  Theorem~\ref{thm:SobolevHeatEstimates}.
+\end{proof}
+
+\begin{example}[A single frequency]
+  If the initial datum is \(W^{(m,n)}\), then
+  \[
+    H_t(W^{(m,n)})=e^{-t(m^2+n^2)}W^{(m,n)}.
+  \]
+  Constants remain fixed, whereas a mode of Euclidean frequency \(R\) is
+  reduced by \(e^{-tR^2}\).  This is the same diffusion law as on the
+  ordinary flat torus; only multiplication of the Fourier modes is twisted.
+\end{example}
+
+\begin{proposition}\label{prop:CanonicalHeatTraceSeries}
+  For every \(t>0\), the operator \(e^{-t\mathcal D^2}\) is trace class and
+  \begin{equation}\label{eq:CanonicalHeatTraceSeries}
+    \operatorname{Tr}(e^{-t\mathcal D^2})
+      =2\sum_{k\in\mathbb Z^2}e^{-t|k|_2^2}.
+  \end{equation}
+  More generally, for every \(a\in A_\theta\),
+  \begin{equation}\label{eq:LocalizedHeatTraceExact}
+    \operatorname{Tr}\bigl(\pi(a)e^{-t\mathcal D^2}\bigr)
+      =2\tau(a)\sum_{k\in\mathbb Z^2}e^{-t|k|_2^2}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  In the orthonormal basis \(W^k\otimes e_j\), the heat operator is diagonal
+  with eigenvalue \(e^{-t|k|_2^2}\).  The Gaussian lattice series converges,
+  proving both trace class and \eqref{eq:CanonicalHeatTraceSeries}.  Since a
+  bounded operator times a trace-class operator is trace class, the localized
+  trace is defined.  Traciality of \(\tau\) gives
+  \[
+    \langle W^k,\lambda(a)W^k\rangle
+      =\tau((W^k)^*aW^k)=\tau(a).
+  \]
+  Summing these diagonal matrix coefficients and the two spin components
+  proves \eqref{eq:LocalizedHeatTraceExact}.
+\end{proof}
+
+Thus the deformation parameter \(\theta\) does not enter the heat trace.
+This is stronger than equality of the leading Weyl coefficient: the entire
+heat trace is unchanged by the deformation.
+
+\section{Poisson summation and the short-time expansion}
+
+We use the Fourier-transform convention
+\[
+  \widehat f(\xi)=\int_{\mathbb R^2}f(x)e^{-2\pi i x\cdot\xi}\,dx.
+\]
+
+\begin{lemma}[Poisson summation]\label{lem:PoissonSummationGaussian}
+  If \(f\) is a Schwartz function on \(\mathbb R^2\), then
+  \[
+    \sum_{k\in\mathbb Z^2}f(k)
+      =\sum_{m\in\mathbb Z^2}\widehat f(m).
+  \]
+  Consequently, for every \(t>0\),
+  \begin{equation}\label{eq:GaussianPoissonIdentity}
+    \sum_{k\in\mathbb Z^2}e^{-t|k|_2^2}
+      =\frac{\pi}{t}
+        \sum_{m\in\mathbb Z^2}e^{-\pi^2|m|_2^2/t}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The periodization
+  \(F(x)=\sum_{k\in\mathbb Z^2}f(x+k)\) converges with all derivatives and
+  defines a smooth function on \(\mathbb R^2/\mathbb Z^2\).  Its \(m\)-th
+  Fourier coefficient is
+  \[
+    \int_{[0,1]^2}F(x)e^{-2\pi i m\cdot x}\,dx
+      =\int_{\mathbb R^2}f(x)e^{-2\pi i m\cdot x}\,dx
+      =\widehat f(m).
+  \]
+  Absolute convergence of the Fourier series therefore gives
+  \(F(0)=\sum_m\widehat f(m)\), which is the first assertion.  For
+  \(f_t(x)=e^{-t|x|_2^2}\), the product of the two one-dimensional Gaussian
+  integrals gives
+  \[
+    \widehat f_t(\xi)=\frac{\pi}{t}e^{-\pi^2|\xi|_2^2/t}.
+  \]
+  Substitution proves \eqref{eq:GaussianPoissonIdentity}.
+\end{proof}
+
+\begin{theorem}[Heat-trace asymptotics]
+  \label{thm:CanonicalHeatTraceAsymptotic}
+  As \(t\downarrow0\),
+  \begin{align}
+    \operatorname{Tr}(e^{-t\mathcal D^2})
+      &=\frac{2\pi}{t}
+        +O\!\left(t^{-1}e^{-\pi^2/t}\right),
+        \label{eq:CanonicalHeatTraceAsymptotic}\\
+    \operatorname{Tr}\bigl(\pi(a)e^{-t\mathcal D^2}\bigr)
+      &=\frac{2\pi}{t}\tau(a)
+        +O_a\!\left(t^{-1}e^{-\pi^2/t}\right)
+        \label{eq:LocalizedHeatTraceAsymptotic}
+  \end{align}
+  for every \(a\in A_\theta\).  As \(t\to\infty\),
+  \[
+    \operatorname{Tr}(e^{-t\mathcal D^2})\longrightarrow2,
+  \]
+  the dimension of \(\ker\mathcal D\).
+\end{theorem}
+
+\begin{proof}
+  Separating the term \(m=0\) in
+  \eqref{eq:GaussianPoissonIdentity} gives
+  \[
+    \sum_ke^{-t|k|_2^2}
+      =\frac{\pi}{t}
+       \left(1+\sum_{m\neq0}e^{-\pi^2|m|_2^2/t}\right).
+  \]
+  For \(0<t\leq1\), the last sum is bounded by
+  \[
+    e^{-\pi^2/t}
+      \sum_{m\neq0}e^{-\pi^2(|m|_2^2-1)},
+  \]
+  and the remaining series converges.  Equations
+  \eqref{eq:CanonicalHeatTraceSeries} and
+  \eqref{eq:LocalizedHeatTraceExact} now prove the two short-time formulas.
+  For large \(t\), dominated convergence in
+  \eqref{eq:CanonicalHeatTraceSeries} leaves only the frequency \(k=0\),
+  with spin multiplicity two.
+\end{proof}
+
+Unlike a general curved heat expansion, the flat formula has no further
+algebraic powers of \(t\): after the leading term, the error is
+exponentially small.  Curvature-dependent coefficients will appear only
+after the flat Dirac operator is perturbed.
+
+\section{The spectral zeta function}
+
+Let \(P_0\) be the projection onto \(\ker\mathcal D\).  As in
+Chapter~50, negative powers of \(|\mathcal D|\) are understood to vanish on
+the kernel.
+
+\begin{definition}\label{def:CanonicalSpectralZeta}
+  For \(\operatorname{Re}s>2\), define
+  \begin{align*}
+    \zeta_{\mathcal D}(s)
+      &=\operatorname{Tr}\bigl((1-P_0)|\mathcal D|^{-s}\bigr),\\
+    \zeta_a(s)
+      &=\operatorname{Tr}\bigl(\pi(a)(1-P_0)|\mathcal D|^{-s}\bigr),
+      \qquad a\in A_\theta.
+  \end{align*}
+\end{definition}
+
+\begin{proposition}\label{prop:CanonicalZetaLatticeSeries}
+  In the half-plane \(\operatorname{Re}s>2\),
+  \begin{equation}\label{eq:CanonicalZetaLatticeSeries}
+    \zeta_{\mathcal D}(s)
+      =2\sum_{k\in\mathbb Z^2\setminus\{0\}}|k|_2^{-s},
+    \qquad
+    \zeta_a(s)=\tau(a)\zeta_{\mathcal D}(s).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The first identity follows from the spectrum in
+  \eqref{eq:CanonicalDiracSpectrum}.  Absolute convergence for
+  \(\operatorname{Re}s>2\) was proved in
+  Proposition~\ref{prop:CanonicalSpectralDimension}.  The diagonal matrix
+  coefficient of \(\pi(a)\) at every Fourier frequency is \(\tau(a)\), as
+  in the proof of Proposition~\ref{prop:CanonicalHeatTraceSeries}; deleting
+  the zero frequency proves the second identity.
+\end{proof}
+
+The series in \eqref{eq:CanonicalZetaLatticeSeries} is twice the Epstein
+zeta function of the square lattice.  Its continuation follows directly
+from the heat trace, so no separate theory of Epstein zeta functions is
+needed.
+
+\begin{lemma}[Mellin formula]\label{lem:CanonicalZetaMellin}
+  For \(\operatorname{Re}s>2\),
+  \begin{equation}\label{eq:CanonicalZetaMellin}
+    \Gamma(s/2)\zeta_{\mathcal D}(s)
+      =\int_0^\infty t^{s/2-1}
+        \left(\operatorname{Tr}(e^{-t\mathcal D^2})-2\right)dt.
+  \end{equation}
+  More generally, the right-hand side for \(\zeta_a\) is obtained by
+  replacing the expression in parentheses by
+  \(\operatorname{Tr}(\pi(a)e^{-t\mathcal D^2})-2\tau(a)\).
+\end{lemma}
+
+\begin{proof}
+  For \(\lambda>0\) and \(\operatorname{Re}s>0\), the substitution
+  \(u=t\lambda^2\) gives
+  \[
+    \int_0^\infty t^{s/2-1}e^{-t\lambda^2}\,dt
+      =\Gamma(s/2)\lambda^{-s}.
+  \]
+  Apply this identity to every nonzero Dirac eigenvalue.  Absolute
+  convergence for \(\operatorname{Re}s>2\) permits interchange of the sum
+  and integral.  Subtracting \(2\) removes the two zero modes.  The localized
+  identity follows in exactly the same way, or directly from
+  \eqref{eq:LocalizedHeatTraceExact}.
+\end{proof}
+
+\begin{theorem}[Meromorphic continuation and residue]
+  \label{thm:CanonicalZetaContinuation}
+  The function \(\zeta_{\mathcal D}\) extends meromorphically to the whole
+  complex plane.  Its only pole is a simple pole at \(s=2\), and
+  \begin{equation}\label{eq:CanonicalZetaResidue}
+    \operatorname*{Res}_{s=2}\zeta_{\mathcal D}(s)=4\pi.
+  \end{equation}
+  It is regular at \(s=0\), where
+  \begin{equation}\label{eq:CanonicalZetaAtZero}
+    \zeta_{\mathcal D}(0)=-2.
+  \end{equation}
+  For every \(a\in A_\theta\),
+  \begin{equation}\label{eq:LocalizedZetaResidue}
+    \operatorname*{Res}_{s=2}\zeta_a(s)=4\pi\tau(a).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Split the integral in \eqref{eq:CanonicalZetaMellin} at \(t=1\).  By
+  Theorem~\ref{thm:CanonicalHeatTraceAsymptotic}, on \((0,1]\) we may write
+  \[
+    \operatorname{Tr}(e^{-t\mathcal D^2})-2
+      =\frac{2\pi}{t}-2+R(t),
+    \qquad
+    R(t)=O(t^{-1}e^{-\pi^2/t}).
+  \]
+  Therefore
+  \begin{equation}\label{eq:ZetaMeromorphicDecomposition}
+    \Gamma(s/2)\zeta_{\mathcal D}(s)
+      =\frac{4\pi}{s-2}-\frac4s+E(s),
+  \end{equation}
+  where
+  \[
+    E(s)=\int_0^1t^{s/2-1}R(t)\,dt
+       +\int_1^\infty t^{s/2-1}
+          \left(\operatorname{Tr}(e^{-t\mathcal D^2})-2\right)dt
+  \]
+  is entire.  The first integral is entire because of exponential decay at
+  zero; the second is entire because the nonzero heat modes decay
+  exponentially at infinity, uniformly on compact sets of \(s\).
+
+  Since \(1/\Gamma(s/2)\) is entire, with simple zeros at the nonpositive
+  even integers, equation \eqref{eq:ZetaMeromorphicDecomposition} gives a
+  meromorphic continuation whose only pole is at \(s=2\).  Since
+  \(\Gamma(1)=1\), its residue there is \(4\pi\).  Near zero,
+  \(1/\Gamma(s/2)=s/2+O(s^2)\); multiplying the term \(-4/s\) proves
+  \eqref{eq:CanonicalZetaAtZero}.  Finally,
+  Proposition~\ref{prop:CanonicalZetaLatticeSeries} gives
+  \(\zeta_a=\tau(a)\zeta_{\mathcal D}\) first on a half-plane and hence on
+  the meromorphic continuations, proving
+  \eqref{eq:LocalizedZetaResidue}.
+\end{proof}
+
+\begin{example}[Fourier modes]
+  For \(k\in\mathbb Z^2\),
+  \[
+    \zeta_{W^k}(s)
+      =\begin{cases}
+         \zeta_{\mathcal D}(s),&k=0,\\
+         0,&k\neq0.
+       \end{cases}
+  \]
+  Thus the localized zeta function, like the Dixmier integral, retains only
+  the constant Fourier coefficient.
+\end{example}
+
+\section{Residues and noncommutative volume}
+
+We can now compare the three spectral measurements of volume.
+
+\begin{theorem}[Heat, zeta and Dixmier volume]
+  \label{thm:HeatZetaDixmierVolume}
+  For every \(a\in A_\theta\) and every scale-invariant generalized limit
+  \(\omega\),
+  \begin{align}
+    \lim_{t\downarrow0}
+      t\operatorname{Tr}\bigl(\pi(a)e^{-t\mathcal D^2}\bigr)
+      &=2\pi\tau(a),\label{eq:HeatVolumeIdentity}\\
+    \frac12\operatorname*{Res}_{s=2}\zeta_a(s)
+      &=2\pi\tau(a),\label{eq:ZetaVolumeIdentity}\\
+    \operatorname{Tr}_\omega
+      \bigl(\pi(a)|\mathcal D|^{-2}(1-P_0)\bigr)
+      &=2\pi\tau(a).\label{eq:DixmierVolumeIdentityRepeated}
+  \end{align}
+  Hence the short-time heat coefficient, half the critical zeta residue and
+  the Dixmier trace are equal.
+\end{theorem}
+
+\begin{proof}
+  Equation \eqref{eq:HeatVolumeIdentity} is
+  Theorem~\ref{thm:CanonicalHeatTraceAsymptotic}, equation
+  \eqref{eq:ZetaVolumeIdentity} is
+  Theorem~\ref{thm:CanonicalZetaContinuation}, and
+  \eqref{eq:DixmierVolumeIdentityRepeated} is
+  Theorem~\ref{thm:CanonicalNoncommutativeIntegral}.  Their constants agree
+  exactly, proving the assertion.
+\end{proof}
+
+The factor \(1/2\) in \eqref{eq:ZetaVolumeIdentity} is the reciprocal of
+the spectral dimension.  It is forced by the change of variables in the
+Mellin transform: the pole is expressed in the exponent \(s\) of
+\(|\mathcal D|^{-s}\), whereas the heat operator contains
+\(\mathcal D^2\).
+
+\begin{example}[The ordinary flat torus]
+  If \(\theta=0\) and \(f\in C(\mathbb T^2)\), then
+  \(\tau(f)=(4\pi^2)^{-1}\int_{\mathbb T^2}f(x)\,dx\).  Thus
+  \[
+    \operatorname*{Res}_{s=2}\zeta_f(s)
+      =\frac1\pi\int_{\mathbb T^2}f(x)\,dx,
+  \]
+  and consequently
+  \[
+    \int_{\mathbb T^2}f(x)\,dx
+      =\pi\operatorname*{Res}_{s=2}\zeta_f(s)
+      =2\pi\operatorname{Tr}_\omega
+        \bigl(\pi(f)|\mathcal D|^{-2}(1-P_0)\bigr).
+  \]
+  The noncommutative formulas therefore reproduce the classical volume with
+  the normalization already fixed in Chapter~50.
+\end{example}
+
+The heat trace has now converted the discrete Dirac spectrum into analytic
+functions whose singularities recover dimension and volume.  The next step
+is to insert algebra elements and commutators more systematically.  This
+leads from the single residue computed here to the local expressions that
+represent the index pairing.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

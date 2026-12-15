@@ -264,10 +264,17 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     `Tr_omega(|D|^{-2})=2 pi`, and the formula
     `Tr_omega(pi(a)|D|^{-2})=2 pi tau(a)`.
 
-Chapters 46--50 are complete. The next chapter should develop heat traces
-and spectral zeta functions, identify their leading coefficients and
-residues, and connect them with the noncommutative integral before moving to
-local index theory.
+51. **Heat traces, spectral zeta functions and residues**: the abstract heat
+    equation, the exact localized heat trace, Poisson summation and its
+    short-time asymptotic, the Mellin representation and meromorphic
+    continuation of the canonical spectral zeta function, the residue
+    `Res_{s=2} zeta_a(s)=4 pi tau(a)`, and the equality of heat, zeta and
+    Dixmier notions of noncommutative volume.
+
+Chapters 46--51 are complete. The next chapter should pass from volume
+residues to index pairings and their local representatives, using the
+canonical even spectral triple and the cyclic cocycles already constructed
+in Chapter 42.
 
 ## Principal sources already used
 

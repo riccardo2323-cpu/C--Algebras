@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 50.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 51.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -96,6 +96,14 @@ Last updated: 15 December 2026.
   `Tr_omega(|D|^{-2})=2 pi` from the Weyl law, and recovers the canonical
   trace through `Tr_omega(pi(a)|D|^{-2})=2 pi tau(a)`. Its principal source
   is Connes, with a direct gauge-invariance proof specialized to the torus.
+- Chapter 51, **Heat Traces, Spectral Zeta Functions and Residues**, proves
+  the heat equation from the Fourier functional calculus, computes the exact
+  localized heat trace, proves Poisson summation and the exponentially sharp
+  short-time expansion, continues the spectral zeta function by its Mellin
+  transform, and obtains `Res_{s=2} zeta_a(s)=4 pi tau(a)`.  Its final theorem
+  identifies the heat coefficient, half the zeta residue and the Dixmier
+  trace as the same noncommutative volume.  The principal source is Connes,
+  with all flat-torus calculations proved directly.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -121,7 +129,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 482 PDF pages.
+- Current length: 488 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -129,10 +137,10 @@ Last updated: 15 December 2026.
 
 ## Immediate next decision
 
-The next chapter should develop heat traces and spectral zeta functions for
-the canonical Dirac operator, prove the relevant asymptotics and residue
-formulas, and connect them explicitly with the Dixmier integral before the
-book proceeds to local index theory.
+The next chapter should develop the index pairing of the canonical even
+spectral triple and connect its Fredholm formulation with the cyclic
+two-cocycle already constructed in Chapter 42.  The exact scope should be
+fixed against Connes before introducing any general local-index machinery.
 
 ## Longer-term targets
 

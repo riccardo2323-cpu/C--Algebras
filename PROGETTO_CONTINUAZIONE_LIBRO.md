@@ -87,14 +87,17 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 | VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
 | VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
 
-La Parte VI è ora completa fino al capitolo 50. Il capitolo 48 costruisce la
+La Parte VI è ora completa fino al capitolo 51. Il capitolo 48 costruisce la
 tripla spettrale canonica del toro noncommutativo; il capitolo 49 confronta la
 seminorma del commutatore con la Lip-norma della Parte IV, dimostra che la
 distanza spettrale metrizza la topologia debole-* e recupera la distanza
 geodetica piatta nel caso commutativo. Il capitolo 50 costruisce la traccia
 di Dixmier e recupera la traccia canonica come integrale noncommutativo. Il
-passo successivo è lo studio di tracce del calore, funzioni zeta e residui
-spettrali, in preparazione alla teoria locale dell'indice.
+capitolo 51 calcola la traccia del calore, continua meromorficamente la
+funzione zeta spettrale e identifica residuo zeta, coefficiente del calore e
+traccia di Dixmier. Il passo successivo è l'accoppiamento d'indice della
+tripla spettrale e la sua espressione locale tramite i cocicli ciclici già
+costruiti.
 
 Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
 
