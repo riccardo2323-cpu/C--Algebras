@@ -85,7 +85,7 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 | IV, conclusione | Metric and Quantitative Approximation | Chiudere con il capitolo 35 e distinguere risultati, limiti del metodo e problemi |
 | V | Analysis and Differential Calculus on the Noncommutative Torus | Costruire gli strumenti analitici e differenziali |
 | VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
-| VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
+| VII | Spectral and Differential Approximation of Quantum Tori | Approssimare calcolo discreto, Dirac, spettro e calore, separando risultati noti e frontiera quantitativa |
 
 La Parte VI è ora completa fino al capitolo 55. Il capitolo 48 costruisce la
 tripla spettrale canonica del toro noncommutativo; il capitolo 49 confronta la
@@ -111,7 +111,10 @@ Con questo capitolo la Parte VI ha una conclusione naturale. Il prossimo
 blocco operativo è l'apertura della Parte VII, dopo aver fissato con
 precisione la nozione di convergenza e il primo teorema d'arrivo.
 
-Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
+La Parte VII è ora progettata come un blocco di 10–11 capitoli, non come una
+coda breve della Parte VI. La previsione editoriale è di circa 90–130 pagine,
+da verificare durante la stesura. La lunghezza deve provenire dalle
+dimostrazioni e non da materiale riempitivo.
 
 ## 5. Parte V — Analisi e calcolo differenziale
 
@@ -221,22 +224,157 @@ Seguono i blocchi di geometria spettrale:
 
 Non concentrare coomologia ciclica, caratteri di Chern e indice in un unico capitolo schematico soltanto per contenere la lunghezza.
 
-## 7. Parte VII — Approssimazione della geometria
+## 7. Parte VII — Spectral and Differential Approximation of Quantum Tori
 
-L'obiettivo è comprendere quali strutture geometriche vengono effettivamente conservate dai modelli finiti.
+### 7.1 Obiettivo e distinzione dalla Parte IV
 
-Possibili blocchi:
+La domanda guida è in quale senso i tori fuzzy approssimino non soltanto
+l'algebra e la metrica di `A_theta`, ma anche il suo calcolo differenziale,
+l'operatore di Dirac, lo spettro e il semigruppo del calore. La Parte IV ha
+trattato la convergenza di `(A,L)` come spazio metrico quantistico. La Parte
+VII deve trattare i dati più ricchi `(A,H,D,rho)`.
 
-- Calcoli differenziali e operatori sui fuzzy tori.
-- Nozioni appropriate di convergenza per operatori e dati spettrali.
-- Propinquità spettrale e convergenza delle triple.
-- Moduli metrici, connessioni e propinquità modulare.
-- Approssimazioni quantitative ed eventuali effetti dell'aritmetica.
-- Esempi e confronto fra costruzioni, con limiti espliciti dei risultati.
+Il teorema centrale non è un risultato originale del progetto. Nel 2026
+Latrémolière ha dimostrato che i tori fuzzy muniti del calcolo discreto
+naturale bilaterale convergono, nella spectral propinquity opportunamente
+estesa alle twisted metric spectral triples, a un'amplificazione della tripla
+spettrale piatta standard del toro quantistico; contemporaneamente i twist
+convergono all'identità. Il lavoro del 2021 dimostrava già una convergenza di
+triple fuzzy, ma non realizzava in questa forma il calcolo discreto naturale
+e la tripla piatta standard.
 
-Non confondere convergenza delle algebre come spazi metrici quantistici, convergenza di triple spettrali e convergenza di moduli con connessione. Ogni passaggio richiede la propria definizione e i propri teoremi.
+La Parte deve quindi avere due archi:
 
-Non assumere che una derivazione del toro abbia un analogo finito che soddisfa esattamente tutte le medesime identità. Verificare le costruzioni discrete e le eventuali modifiche del calcolo richieste dalle fonti.
+1. costruire e dimostrare integralmente, nel caso bidimensionale e con la
+   notazione del libro, il teorema noto del 2026;
+2. svilupparne conseguenze spettrali ed esplorare estensioni quantitative,
+   distinguendo senza ambiguità risultati noti, nuove dimostrazioni e
+   tentativi di ricerca.
+
+I moduli di Heisenberg e la propinquità modulare non vengono inseriti in
+questa Parte. Costituiscono un secondo arco autonomo e potranno formare una
+Parte successiva; qui indebolirebbero l'unità della narrazione spettrale.
+
+### 7.2 Sequenza dei capitoli
+
+#### 56. The Obstruction to Finite Differential Calculus
+
+Dimostrare il fallimento della regola di Leibniz ordinaria per le differenze
+finite naturali e la formula twisted
+
+`nabla_j(ab)=nabla_j(a)b+alpha_j(a)nabla_j(b)`.
+
+Spiegare inoltre perché il fatto che tutte le derivazioni di un'algebra di
+matrici siano interne non risolve il problema: il calcolo discreto naturale è
+non locale e non è implementato da un ordinario commutatore con il Dirac
+desiderato. Inserire esempi espliciti sulle matrici clock e shift.
+
+#### 57. Fourier Calculus on Fuzzy Tori
+
+Costruire la base di Fourier finita, le differenze forward e backward, i
+moltiplicatori discreti e i loro aggiunti. Dimostrare la convergenza sui
+polinomi di Fourier. Per una finestra `|m|<=R`, provare una stima del tipo
+
+`|(q/(2 pi))(exp(2 pi i m/q)-1)-i m| <= C m^2/q`,
+
+da cui un errore differenziale `O(R^2/q)`.
+
+#### 58. Twisted Spectral Triples
+
+Introdurre soltanto il quadro specializzato necessario: twisted commutators,
+domini, involuzione, chiusura e seminorma associata. Mostrare che il caso con
+twist identità recupera le triple metriche ordinarie. Non anticipare qui
+l'intera teoria della spectral propinquity.
+
+#### 59. The Fuzzy Dirac Operator
+
+Costruire il Dirac finito dalle differenze forward e backward e dagli
+operatori di creazione e annichilazione della CAR algebra. Dimostrare
+autoaggiuntezza, formula per il quadrato, spettro sulle modalità di Fourier,
+formula del twisted commutator e convergenza puntuale del simbolo discreto.
+La duplicazione dello spazio degli spinori deve essere motivata dalla
+necessità di rendere autoaggiunto il calcolo bilaterale.
+
+#### 60. Metric Twisted Spectral Triples
+
+Costruire la Lip-norma come massimo del twisted commutator e del termine che
+controlla lo scostamento del twist dall'identità. Dimostrare nucleo scalare,
+proprietà quasi-Leibniz, semicontinuità e metrizzazione della topologia
+debole-*. Ricavare una stima quantitativa uniforme per `rho_q-id`.
+
+#### 61. Spectral Propinquity
+
+Introdurre D-norm, corrispondenze metriche, tunnel e confronto delle azioni
+unitarie generate dai Dirac. La teoria astratta generale può essere assunta
+dal teorema metrico pubblicato da Latrémolière, ma tutte le verifiche e le
+costruzioni specifiche del toro fuzzy devono essere dimostrate nel libro.
+
+#### 62. Convergence of the Discrete Calculus
+
+Sviluppare smoothing con supporto di Fourier finito, confronto delle
+seminorme, controllo delle graph norms, rappresentazioni comuni e confronto
+delle dinamiche `exp(i t D_q)`. Riutilizzare esplicitamente i ponti e le
+stime della Parte IV senza duplicarne le dimostrazioni.
+
+#### 63. The Spectral Approximation Theorem
+
+Dimostrare la specializzazione bidimensionale del teorema principale del
+2026 lungo i convergenti `p_n/q_n`:
+
+`Lambda_spec((M_(q_n),H_n,D_n,rho_n), Amp(A_theta,H_theta,D_theta,id)) -> 0`.
+
+Precisare il cociclo, l'identificazione con `M_(q_n)(C)`, l'amplificazione e
+la convergenza dei twist. Questo è un risultato noto e va attribuito.
+
+#### 64. Convergence of Spectra and Functional Calculi
+
+Derivare la convergenza locale degli spettri con molteplicità, dei calcoli
+funzionali continui limitati, delle dinamiche `exp(i t D_n)` e dei semigruppi
+`exp(-t D_n^2)`. Dimostrare una versione specializzata dei risultati generali
+di stabilità spettrale, evitando di ricostruire senza necessità tutta la
+teoria delle corrispondenze astratte.
+
+#### 65. Zeta Functions and Heat Traces of Fuzzy Tori
+
+Confrontare direttamente spettro discreto e spettro continuo, separando
+modalità basse e alte. Studiare convergenza delle tracce del calore e delle
+funzioni zeta nella regione di convergenza assoluta. Barrett--Druce--Glaser
+dimostrano una convergenza zeta per un diverso modello fuzzy: il loro
+argomento è una guida, non una dimostrazione automatica per il Dirac twisted
+scelto qui. Verificare l'esatta relazione fra i modelli prima di formulare il
+risultato.
+
+#### 66. Diophantine Rates and the Double-Scaling Problem
+
+Combinare la stima di finestra `O(R^2/q_n)` con
+
+`|theta-p_n/q_n| < 1/(q_n q_(n+1))`.
+
+Primo obiettivo provato: stime quantitative su finestre spettrali fissate.
+Obiettivo di ricerca successivo: ottimizzare `R=R(q_n)` e ottenere un tasso
+globale per risolventi, proiezioni spettrali o spectral propinquity. Studiare
+infine il doppio limite `q->infinity`, `t->0` per le tracce del calore e la
+possibile approssimazione delle quantità conformi e modulari dei capitoli
+54--55. Non enunciare convergenza di curvatura finché non è dimostrata.
+
+### 7.3 Stato bibliografico al 15 dicembre 2026
+
+| Risultato | Stato |
+|---|---|
+| Convergenza metrica dei tori fuzzy | Nota e già dimostrata nella Parte IV |
+| Convergenza di opportune triple spettrali fuzzy | Nota, Latrémolière 2021 |
+| Convergenza del calcolo discreto naturale alla tripla piatta standard | Nota, Latrémolière 2026 |
+| Convergenza di spettro, molteplicità e calcolo funzionale dalla spectral propinquity | Nota, Latrémolière 2024 |
+| Convergenza zeta per alcuni modelli di toro fuzzy | Nota, Barrett--Druce--Glaser 2019 |
+| Convergenza zeta per l'esatto Dirac twisted naturale adottato qui | Non individuata esplicitamente; da verificare e dimostrare |
+| Tasso globale esplicito in `q_n,q_(n+1)` per la twisted spectral propinquity | Non individuato |
+| Tassi diofantei per autovalori, calore e calcolo funzionale | Non individuati in questa forma |
+| Convergenza fuzzy della curvatura modulare conformemente deformata | Non individuata; frontiera candidata |
+| Doppio limite `q->infinity`, `t->0` per i coefficienti locali del calore | Non individuato per questo modello |
+
+«Non individuato» non significa certificato come nuovo. Prima di ogni
+dichiarazione di originalità occorrono un enunciato definitivo, una prova e
+una ricerca bibliografica ulteriore, anche sotto formulazioni equivalenti.
 
 ## 8. Programma di ricerca
 
@@ -294,18 +432,40 @@ Una prova ottenuta durante il lavoro non dimostra da sola la novità bibliografi
 
 Questi riferimenti sono punti di partenza già emersi nella discussione. Prima di usarli per scrivere dimostrazioni, leggere i testi integrali e verificare gli enunciati pertinenti.
 
-- Frédéric Latrémolière, *Convergence of Spectral Triples on Fuzzy Tori to Spectral Triples on Quantum Tori*: https://arxiv.org/abs/2102.03729.
-- Frédéric Latrémolière, *Heisenberg Modules over Quantum 2-tori are Metrized Quantum Vector Bundles*: https://arxiv.org/abs/1703.07073.
-- Frédéric Latrémolière, *Convergence of Heisenberg Modules over Quantum 2-tori for the Modular Gromov-Hausdorff Propinquity*: https://arxiv.org/abs/1803.06601.
+- Frédéric Latrémolière, *How to Approximate the Flat Spectral Triple of a
+  Quantum Torus by Fuzzy Tori: A Twisted Tale*, arXiv:2607.01681v4 (2026).
+  Fonte principale per i capitoli 56--63.
+- Frédéric Latrémolière, *Convergence of Spectral Triples on Fuzzy Tori to
+  Spectral Triples on Quantum Tori*, Comm. Math. Phys. (2021),
+  arXiv:2102.03729. Precedente storico e strumento richiamato dal lavoro del
+  2026.
+- Frédéric Latrémolière, *The Gromov--Hausdorff Propinquity for Metric
+  Spectral Triples*, Adv. Math. 404 (2022), Paper 108393,
+  arXiv:1811.10843. Fondamento del capitolo 61.
+- Frédéric Latrémolière, *Continuity of the Spectrum of Dirac Operators of
+  Spectral Triples for the Spectral Propinquity*, Math. Ann. 389 (2024),
+  765--817, arXiv:2112.11000. Fonte principale per il capitolo 64.
+- John W. Barrett and James Gaunt, *Finite Spectral Triples for the Fuzzy
+  Torus*, arXiv:1908.06796. Fonte per modelli finiti, strutture di spin e
+  spettro esplicito.
+- John W. Barrett, Paul Druce and Lisa Glaser, *Spectral Estimators for Finite
+  Non-Commutative Geometries*, J. Phys. A 52 (2019), 275203,
+  arXiv:1902.03590. Fonte comparativa per zeta e stime spettrali nel capitolo
+  65.
 
-Per l'algebra liscia, Sobolev, calcolo pseudodifferenziale, coomologia ciclica e indice serve ancora costruire una bibliografia ragionata di fonti primarie e monografie autorevoli, verificando prima quanto è già presente in Biblio/.
+I sei PDF sono presenti in `Biblio/`. I lavori sui moduli di Heisenberg e la
+propinquità modulare restano fonti per una Parte successiva, non per l'arco
+centrale della Parte VII.
 
 ## 11. Ordine operativo
 
 1. Considerare la Parte IV completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
-2. Costruire una mappa delle dipendenze per la Parte V e una lista esplicita dei prerequisiti.
-3. Scegliere le fonti e i risultati d'arrivo del **capitolo 40, Smooth Projective Modules**.
-4. Per ogni capitolo, scegliere risultati d'arrivo e fonti prima della stesura.
+2. Leggere integralmente il PDF del 2026 e fissare la sua notazione nel caso
+   `d=2` compatibilmente con i capitoli 26, 36, 48 e 49.
+3. Scrivere il capitolo 56 senza anticipare definizioni di twisted spectral
+   triple che appartengono al capitolo 58.
+4. Per ogni capitolo 56--66, scegliere risultati d'arrivo e locatori precisi
+   nelle fonti prima della stesura.
 5. Scrivere e verificare un blocco coerente alla volta, senza introdurre riferimenti circolari.
 6. Alternare sviluppo dei fondamenti e studio di problemi precisi; non attendere una scoperta per proseguire i capitoli di base.
 7. Dopo modifiche al TeX: compilare fino a stabilizzare riferimenti e indice, controllare il log e ispezionare le pagine modificate.

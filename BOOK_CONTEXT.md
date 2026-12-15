@@ -38,6 +38,17 @@ analysis with effective height estimates, a proved universal rate, and a
 careful separation between limitations of the present majorant and intrinsic
 optimality questions.
 
+The architecture of Part VII has now been fixed. It will be a substantial
+block, provisionally Chapters 56--66, devoted to differential and spectral
+approximation of the quantum torus. Its established central theorem is
+Latrémolière's 2026 convergence of the natural two-sided discrete calculus on
+fuzzy tori to an amplification of the standard flat spectral triple, in the
+spectral propinquity for twisted metric spectral triples. The final chapters
+will separate known spectral consequences from candidate extensions involving
+zeta functions, heat traces, explicit Diophantine rates and conformal or
+curvature approximation. No claim of originality is to be made before the
+corresponding theorem and literature search are complete.
+
 ### Part I: Foundations of C*-Algebras and Dynamics
 
 1. **Basics of C*-algebras**: spectrum, commutative algebras, positivity,
@@ -303,6 +314,41 @@ extension of the preceding flat spectral geometry and give Part VI a natural
 endpoint. The next major block is Part VII on approximation of
 noncommutative geometry.
 
+### Part VII: Spectral and Differential Approximation of Quantum Tori
+
+The approved provisional sequence is:
+
+56. **The obstruction to finite differential calculus**: failure of the
+    ordinary Leibniz rule for natural finite differences and the need for a
+    twist.
+57. **Fourier calculus on fuzzy tori**: forward and backward differences,
+    finite Fourier multipliers and low-frequency estimates.
+58. **Twisted spectral triples**: the specialized framework required for the
+    natural discrete calculus.
+59. **The fuzzy Dirac operator**: CAR spinors, self-adjointness, the square of
+    the operator and its twisted commutators.
+60. **Metric twisted spectral triples**: Lip-norms, quasi-Leibniz estimates
+    and quantitative convergence of the twists to the identity.
+61. **Spectral propinquity**: only the general machinery needed for the
+    concrete fuzzy-torus tunnels.
+62. **Convergence of the discrete calculus**: smoothing, finite Fourier
+    windows, representations, graph norms and unitary dynamics.
+63. **The spectral approximation theorem**: the full two-dimensional
+    specialization of Latrémolière's 2026 convergence theorem.
+64. **Convergence of spectra and functional calculi**: eigenvalues with
+    multiplicity, bounded continuous functional calculus, wave and heat
+    dynamics.
+65. **Zeta functions and heat traces of fuzzy tori**: a direct comparison of
+    the selected twisted Dirac operators with the continuum triple.
+66. **Diophantine rates and the double-scaling problem**: proved Fourier-window
+    estimates, a carefully labelled attempt at global spectral rates, and the
+    frontier involving heat coefficients and conformal curvature.
+
+The distinction from Part IV is essential: Part IV approximates the compact
+quantum metric spaces `(A,L)`, whereas Part VII approximates the richer data
+`(A,H,D,rho)`. Heisenberg modules and modular propinquity are deliberately
+deferred to a later part rather than mixed into this spectral narrative.
+
 ## Principal sources already used
 
 The bibliography and `Biblio/` include or support work from:
@@ -325,6 +371,12 @@ The bibliography and `Biblio/` include or support work from:
 - Rieffel for compact quantum metric spaces and Lip-norms from compact-group
   actions;
 - Latremoliere for the quantum propinquity and convergence of fuzzy tori.
+- Latremoliere for the spectral propinquity, convergence and spectral
+  stability of metric spectral triples, and the 2026 twisted construction
+  approximating the standard flat triple by the natural discrete calculus on
+  fuzzy tori;
+- Barrett--Gaunt and Barrett--Druce--Glaser for explicit finite spectral
+  triples, spectra, zeta functions and spectral estimators on fuzzy tori;
 - Lawton for the matrix-bundle model of rational rotation algebras.
 - Xiong--Xu--Yin for Fourier analysis and canonical derivations on quantum
   tori;

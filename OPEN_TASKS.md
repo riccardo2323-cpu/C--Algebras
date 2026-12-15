@@ -167,12 +167,38 @@ Last updated: 15 December 2026.
 
 ## Immediate next block
 
-Part VI can now be closed after Chapter 55. Before drafting Part VII, fix its
-precise first target and dependency chain. The current project proposes
-approximation of differential, spectral and modular structures, but the
-first chapter must select one notion of convergence and one sourced theorem
-rather than combining propinquity for algebras, spectral triples and modules
-without distinction.
+Part VI is closed after Chapter 55. The next block is Part VII,
+**Spectral and Differential Approximation of Quantum Tori**, provisionally
+Chapters 56--66. Its precise target and dependency chain are fixed in
+`PROGETTO_CONTINUAZIONE_LIBRO.md`.
+
+The established destination is the convergence, in the twisted spectral
+propinquity, of fuzzy tori equipped with their natural two-sided discrete
+calculus to an amplification of the standard flat spectral triple on the
+quantum torus. The source is Latrémolière's 2026 paper. This theorem is known
+and must be attributed; it is not a candidate original result.
+
+The first writing task is Chapter 56, which must prove the finite-difference
+twisted Leibniz rule and explain why the ordinary commutator construction
+cannot implement the natural discrete calculus. Before drafting it, read the
+local 2026 PDF in full and fix the two-dimensional notation so that it agrees
+with Chapters 26, 36, 48 and 49.
+
+The Part VII source packet now present in `Biblio/` contains:
+
+- Latrémolière's 2026 natural twisted-calculus approximation;
+- Latrémolière's 2021 convergence theorem for the earlier fuzzy spectral
+  triples;
+- the 2022 spectral-propinquity paper;
+- the 2024 spectral-stability paper;
+- Barrett--Gaunt on finite spectral triples for the fuzzy torus;
+- Barrett--Druce--Glaser on spectral estimators and zeta convergence.
+
+Chapters 65--66 must keep three statuses distinct: results already proved for
+other finite Dirac models, extensions proved in the book for the selected
+twisted model, and research targets not yet established. In particular, no
+explicit global spectral-propinquity rate or fuzzy convergence of modular
+scalar curvature has yet been certified by the present literature search.
 
 ## Longer-term targets
 
@@ -184,6 +210,10 @@ without distinction.
 - Identify statements that are open, folklore, or insufficiently explored.
 - Reserve claims of originality for results that are genuinely supported; do
   not present a speculative observation as an original theorem.
+- First derive the explicit low-frequency estimate of order `R^2/q` for the
+  finite-difference symbol and combine it with
+  `|theta-p_n/q_n|<1/(q_n q_(n+1))`. Only after the complete tunnel estimates
+  close may this be promoted to a quantitative spectral-propinquity theorem.
 
 ## Instructions for a fresh chat
 
