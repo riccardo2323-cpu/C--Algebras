@@ -27216,6 +27216,365 @@ on states defined by \(L_{\mathcal D}\), compare it with the classical flat
 metric and with the compact-group construction, and state exactly which
 topology it induces.
 
+\chapter{Connes' Spectral Distance}
+\label{chap:ConnesSpectralDistance}
+
+The operator \(\mathcal D\) constructed in the preceding chapter measures
+first derivatives through commutators.  Connes' distance formula reverses
+this observation: instead of measuring the length of a path, it tests how
+much a function with derivative at most one can separate two states.  On a
+Riemannian spin manifold this recovers the geodesic distance
+\cite[Chapter~VI, Section~1]{Connes1994}.  The same formula remains meaningful
+when the algebra has no underlying set of points.
+
+For the noncommutative torus there is a second metric construction already
+available.  Chapter~24 used the gauge action and the geodesic length on
+\(\mathbb T^2\) to define the Lip-norm \(L_\theta\).  The purpose of this
+chapter is to compare these two constructions rather than merely observe
+that they agree on \(U\) and \(V\).  The comparison proves that the canonical
+spectral triple is a spectral metric space: its distance is finite on the
+whole state space and induces exactly the weak-* topology.
+
+\section{The distance associated with a spectral triple}
+
+\begin{definition}[Spectral distance]\label{def:ConnesSpectralDistance}
+  Let \((\mathcal B,\mathcal H,D)\) be a compact spectral triple and let
+  \(A\) be the norm closure of \(\mathcal B\).  Its \textnormal{spectral
+  distance} on \(S(A)\) is the extended metric
+  \begin{equation}\label{eq:ConnesSpectralDistance}
+    d_D(\varphi,\psi)
+      =\sup\bigl\{|\varphi(a)-\psi(a)|:
+        a=a^*\in\mathcal B,\ \|[D,a]\|\leq1\bigr\}.
+  \end{equation}
+  The triple is a \textnormal{spectral metric space} if this distance is
+  finite and induces the weak-* topology on \(S(A)\).
+\end{definition}
+
+The word ``extended'' is necessary in general: compact resolvent and bounded
+commutators alone do not force the supremum in
+\eqref{eq:ConnesSpectralDistance} to be finite.  Nor do they force distinct
+states to have positive distance unless the commutator seminorm has scalar
+kernel.  For the canonical torus triple the latter fact is
+Proposition~\ref{prop:CanonicalSpectralSeminormKernel}; finiteness and the
+correct topology will follow from comparison with Chapter~24.
+
+For the rest of the chapter write
+\[
+  d_{\mathcal D}=d_D
+\]
+for the distance of the canonical spectral triple and put
+\[
+  d_\theta=\operatorname{mk}_{L_\theta}
+\]
+for the Monge--Kantorovich metric of
+\eqref{eq:RotationLipNorm}.
+
+\section{The infinitesimal form of the action Lip-norm}
+
+The length function in Chapter~24 is the quotient of the Euclidean norm on
+\(\mathbb R^2\).  On smooth elements its global difference quotient can
+therefore be recovered from the two infinitesimal generators.
+
+\begin{proposition}\label{prop:InfinitesimalActionLipNorm}
+  For every \(a\in A_\theta^\infty\),
+  \begin{equation}\label{eq:InfinitesimalActionLipNorm}
+    L_\theta(a)
+      =\sup_{v\in\mathbb R^2,\ |v|_2=1}
+        \|v_1\delta_1(a)+v_2\delta_2(a)\|.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Denote the right-hand side by \(M(a)\).  For a unit vector \(v\), the
+  curve
+  \[
+    g_v(t)=(e^{itv_1},e^{itv_2})
+  \]
+  has \(\ell(g_v(t))=|t|\) for sufficiently small \(t\), and smoothness
+  gives norm convergence
+  \[
+    \frac{\gamma_{g_v(t)}(a)-a}{t}
+      \longrightarrow v_1\delta_1(a)+v_2\delta_2(a).
+  \]
+  Hence \(M(a)\leq L_\theta(a)\).
+
+  Conversely, let \(g=(e^{is},e^{it})\), where \((s,t)\) is chosen with
+  \(\sqrt{s^2+t^2}=\ell(g)\).  Along the minimizing one-parameter path,
+  \[
+    \frac{d}{dr}\gamma_{e^{irs},e^{irt}}(a)
+      =\gamma_{e^{irs},e^{irt}}
+        \bigl(s\delta_1(a)+t\delta_2(a)\bigr).
+  \]
+  The action is isometric, so integration from \(0\) to \(1\) yields
+  \[
+    \|\gamma_g(a)-a\|
+      \leq\sqrt{s^2+t^2}\,M(a)=\ell(g)M(a).
+  \]
+  Taking the supremum over \(g\neq(1,1)\) proves the reverse inequality.
+\end{proof}
+
+\begin{example}[Fourier monomials]
+  Formula~\eqref{eq:InfinitesimalActionLipNorm} immediately gives
+  \[
+    L_\theta(W^k)=|k|_2,
+  \]
+  recovering Proposition~\ref{prop:RotationMonomialLipNorm}.  Thus both the
+  action construction and the Dirac commutator assign exactly the Euclidean
+  frequency \(|k|_2\) to \(W^k\).
+\end{example}
+
+\section{Comparison of the two seminorms}
+
+Agreement on individual Fourier monomials does not imply equality on their
+sums.  The obstruction is genuinely noncommutative: the two derivatives of
+a self-adjoint element need not commute.
+
+\begin{theorem}\label{thm:SpectralActionLipComparison}
+  For every \(a=a^*\in A_\theta^\infty\),
+  \begin{equation}\label{eq:SpectralActionLipComparison}
+    L_\theta(a)\leq L_{\mathcal D}(a)\leq2L_\theta(a).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Put \(x=\delta_1(a)\) and \(y=\delta_2(a)\).  Both are self-adjoint.
+  Since \(D_j=-i\delta_j\), the bounded commutator differs by the scalar
+  \(-i\) from
+  \[
+    \gamma_1\lambda(x)+\gamma_2\lambda(y)
+      =\begin{pmatrix}
+         0&\lambda(x-iy)\\
+         \lambda(x+iy)&0
+       \end{pmatrix}.
+  \]
+  Faithfulness of \(\lambda\) therefore gives
+  \begin{equation}\label{eq:SpectralSeminormNumericalRadius}
+    L_{\mathcal D}(a)=\|x+iy\|.
+  \end{equation}
+  On the other hand, Proposition~\ref{prop:InfinitesimalActionLipNorm}
+  gives
+  \[
+    L_\theta(a)
+      =\sup_{\phi\in\mathbb R}
+        \|\cos\phi\,x+\sin\phi\,y\|
+      =\sup_{\phi\in\mathbb R}
+        \|\operatorname{Re}(e^{-i\phi}(x+iy))\|.
+  \]
+  This is the numerical radius of \(x+iy\).  Each real part has norm at
+  most \(\|x+iy\|\), proving the first inequality.  Conversely, the choices
+  \(\phi=0\) and \(\phi=\pi/2\) show that
+  \(\|x\|,\|y\|\leq L_\theta(a)\).  Hence
+  \[
+    \|x+iy\|\leq\|x\|+\|y\|\leq2L_\theta(a),
+  \]
+  which proves the second inequality.
+\end{proof}
+
+\begin{remark}
+  The factor \(2\) is not inserted merely for convenience: the proof uses
+  the general inequality between the norm and numerical radius of an
+  element of a \(C^*\)-algebra.  In the commutative case \(x\) and \(y\)
+  are scalar-valued functions pointwise, and the two seminorms are exactly
+  equal; see Theorem~\ref{thm:ClassicalConnesDistance} below.
+\end{remark}
+
+\section{The canonical triple is metric}
+
+\begin{theorem}\label{thm:CanonicalTripleIsMetric}
+  The canonical spectral triple
+  \[
+    \bigl(A_\theta^\infty,
+      L^2(A_\theta,\tau)\otimes\mathbb C^2,\mathcal D\bigr)
+  \]
+  is a spectral metric space.  More precisely, for all
+  \(\varphi,\psi\in S(A_\theta)\),
+  \begin{equation}\label{eq:SpectralMetricComparison}
+    \frac12d_\theta(\varphi,\psi)
+      \leq d_{\mathcal D}(\varphi,\psi)
+      \leq d_\theta(\varphi,\psi).
+  \end{equation}
+  Consequently \(d_{\mathcal D}\) is finite and induces the weak-* topology
+  on \(S(A_\theta)\).
+\end{theorem}
+
+\begin{proof}
+  The finite domain \((A_\theta^\infty)_{sa}\) is norm dense in
+  \((A_\theta)_{sa}\), and
+  Proposition~\ref{prop:CanonicalSpectralSeminormKernel} identifies the
+  kernel with \(\mathbb R1\).  Fix the canonical trace \(\tau\).  By the
+  first inequality in \eqref{eq:SpectralActionLipComparison},
+  \[
+    \{a\in(A_\theta^\infty)_{sa}:
+       L_{\mathcal D}(a)\leq1,\ \tau(a)=0\}
+    \subseteq
+    \{a\in(A_\theta)_{sa}:L_\theta(a)\leq1,\ \tau(a)=0\}.
+  \]
+  The set on the right is totally bounded because \(L_\theta\) is a
+  Lip-norm by Theorem~\ref{thm:RotationAlgebraQuantumMetric}.  Hence the set
+  on the left is totally bounded.  Rieffel's criterion,
+  Theorem~\ref{thm:RieffelTotalBoundedness}, proves that
+  \(L_{\mathcal D}\) is a Lip-norm on its dense domain.
+
+  We may compute \(d_\theta\) using smooth elements only.  Indeed, if
+  \(a=a^*\in A_\theta\) and \(L_\theta(a)<\infty\), convolution with a
+  nonnegative smooth approximate identity \(\phi_n\) on \(\mathbb T^2\)
+  gives
+  \[
+    a_n=\int_{\mathbb T^2}\phi_n(g)\gamma_g(a)\,dg
+      \in(A_\theta^\infty)_{sa},
+  \]
+  with \(a_n\to a\) in norm.  Since the gauge action is abelian and
+  isometric,
+  \[
+    L_\theta(a_n)
+      \leq\int_{\mathbb T^2}\phi_n(g)L_\theta(\gamma_g(a))\,dg
+      =L_\theta(a).
+  \]
+  Thus restricting the supremum defining \(d_\theta\) to smooth elements
+  does not change it.
+
+  The inclusion of unit balls coming from
+  \(L_\theta\leq L_{\mathcal D}\) gives
+  \(d_{\mathcal D}\leq d_\theta\).  If \(L_\theta(a)\leq1/2\), then the
+  other comparison gives \(L_{\mathcal D}(a)\leq1\); taking suprema gives
+  \(d_{\mathcal D}\geq d_\theta/2\).  Finally,
+  \(d_\theta\) induces the weak-* topology by Chapter~24, and the two-sided
+  metric comparison transfers the same topology to \(d_{\mathcal D}\).
+\end{proof}
+
+Thus compactness of the resolvent and compactness of the metric state space
+are separate statements.  The former was proved from the Fourier spectrum
+in Chapter~48; the latter uses the total boundedness of a centered
+commutator ball.  For this triple both hold, but neither one is a formal
+consequence of the other.
+
+\section{Two concrete metric estimates}
+
+Although the state space is not a classical set of points, the distance can
+be estimated directly from the gauge action and from Fourier coefficients.
+
+\begin{proposition}[Translation estimate]
+  \label{prop:SpectralTranslationEstimate}
+  For \(g\in\mathbb T^2\) and \(\varphi\in S(A_\theta)\), define
+  \[
+    g\cdot\varphi=\varphi\circ\gamma_{g^{-1}}.
+  \]
+  Then
+  \[
+    d_{\mathcal D}(g\cdot\varphi,\varphi)\leq\ell(g).
+  \]
+  Hence every gauge orbit in the state space is a \(1\)-Lipschitz image of
+  the flat torus.
+\end{proposition}
+
+\begin{proof}
+  If \(a=a^*\in A_\theta^\infty\), then
+  \[
+    |(g\cdot\varphi)(a)-\varphi(a)|
+      \leq\|\gamma_{g^{-1}}(a)-a\|
+      \leq\ell(g)L_\theta(a)
+      \leq\ell(g)L_{\mathcal D}(a).
+  \]
+  Take the supremum over the spectral unit ball.
+\end{proof}
+
+\begin{proposition}[Fourier lower bounds]
+  \label{prop:SpectralFourierLowerBound}
+  For \(\varphi,\psi\in S(A_\theta)\) and every
+  \(k\in\mathbb Z^2\setminus\{0\}\),
+  \[
+    d_{\mathcal D}(\varphi,\psi)
+      \geq
+      \frac{|\varphi(W^k)-\psi(W^k)|}{|k|_2}.
+  \]
+  In particular,
+  \[
+    d_{\mathcal D}(\varphi,\psi)
+      \geq\max\bigl\{|\varphi(U)-\psi(U)|,
+                       |\varphi(V)-\psi(V)|\bigr\}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Choose \(\eta\in\mathbb T\) so that
+  \[
+    \operatorname{Re}\bigl(\eta(\varphi(W^k)-\psi(W^k))\bigr)
+      =|\varphi(W^k)-\psi(W^k)|.
+  \]
+  The self-adjoint element
+  \[
+    a=|k|_2^{-1}\operatorname{Re}(\eta W^k)
+  \]
+  satisfies \(L_{\mathcal D}(a)\leq1\), because
+  \(L_{\mathcal D}(W^k)=|k|_2\) and the seminorm is invariant under the
+  involution.  Substitution in
+  \eqref{eq:ConnesSpectralDistance} proves the assertion.
+\end{proof}
+
+The two estimates point in opposite directions.  The translation estimate
+uses the geometry of the action to construct short motions of states; the
+Fourier estimate uses observables to certify that two states cannot be too
+close.
+
+\section{Recovery of the flat torus}
+
+For \(\theta=0\), identify \(A_0\) with \(C(\mathbb T^2)\), where the two
+angular coordinates have period \(2\pi\), and let \(d_{\mathrm{flat}}\) be
+the corresponding flat geodesic distance.
+
+\begin{theorem}[Connes' distance formula for the flat torus]
+  \label{thm:ClassicalConnesDistance}
+  For every real-valued \(f\in C^\infty(\mathbb T^2)\),
+  \begin{equation}\label{eq:ClassicalDiracLipschitz}
+    L_{\mathcal D}(f)
+      =\sup_{x\in\mathbb T^2}|\nabla f(x)|_2
+      =\operatorname{Lip}_{d_{\mathrm{flat}}}(f).
+  \end{equation}
+  Consequently, for probability measures \(\mu,\nu\) on \(\mathbb T^2\),
+  \[
+    d_{\mathcal D}(\mu,\nu)
+      =\sup_{\operatorname{Lip}_{d_{\mathrm{flat}}}(f)\leq1}
+         \left|\int f\,d\mu-\int f\,d\nu\right|,
+  \]
+  the \(1\)-Wasserstein distance.  In particular, for point evaluations,
+  \[
+    d_{\mathcal D}(\delta_x,\delta_y)=d_{\mathrm{flat}}(x,y).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Ordinary multiplication is commutative, so the matrix representing the
+  commutator has pointwise eigenvalues
+  \(\pm|\nabla f(x)|_2\).  Its operator norm is therefore the first
+  quantity in \eqref{eq:ClassicalDiracLipschitz}.  The fundamental theorem
+  of calculus along minimizing geodesics gives
+  \(\operatorname{Lip}(f)\leq\sup|\nabla f|\), while directional
+  derivatives give the reverse inequality.
+
+  It remains only to compare the smooth test functions in
+  Definition~\ref{def:ConnesSpectralDistance} with all Lipschitz functions.
+  If \(f\) is \(1\)-Lipschitz, convolution with a nonnegative smooth
+  approximate identity on \(\mathbb T^2\) gives smooth functions
+  \(f_n\to f\) uniformly.  Since translations are isometries, convolution
+  does not increase the Lipschitz constant.  Thus the two suprema agree.
+  The displayed formula is the Kantorovich dual formula already used in
+  Chapter~24.  Taking \(\mu=\delta_x\) and \(\nu=\delta_y\) gives the final
+  identity; equivalently, test with smooth approximations to
+  \(z\mapsto d_{\mathrm{flat}}(z,x)\).
+\end{proof}
+
+Theorem~\ref{thm:ClassicalConnesDistance} makes the deformation picture
+precise.  The same Dirac spectrum is retained when \(\theta\) is turned on,
+but ordinary functions and points are replaced by noncommuting observables
+and states.  The distance formula itself does not change.
+
+The next step is measure rather than distance.  Spectral dimension two says
+that \(|\mathcal D|^{-2}\) lies at the logarithmic boundary of trace class.
+The following chapter will introduce the weak trace needed at that boundary
+and show how the canonical trace \(\tau\) is recovered as a noncommutative
+integral.
+
+\clearpage\thispagestyle{empty}
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -28181,6 +28540,14 @@ algebras is invoked.
   Comptes Rendus de l'Acad\'emie des Sciences de Paris,
   S\'erie A--B \textbf{290} (1980), A599--A604,
   \url{https://arxiv.org/abs/hep-th/0101093}.
+
+\bibitem{Connes1994}
+  A. Connes,
+  \textit{Noncommutative Geometry},
+  Academic Press,
+  San Diego, CA,
+  1994,
+  \url{https://alainconnes.org/wp-content/uploads/book94bigpdf.pdf}.
 
 \bibitem{DuboisViolette1995}
   M. Dubois-Violette,

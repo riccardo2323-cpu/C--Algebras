@@ -87,11 +87,12 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 | VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
 | VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
 
-La Parte VI è ora completa fino al capitolo 48, che costruisce la tripla
-spettrale canonica del toro noncommutativo e ne dimostra autoaggiuntezza,
-commutatori limitati, risolvente compatta, spettro, crescita di Weyl e
-dimensione spettrale. Il passo successivo è la distanza spettrale di Connes e
-il suo confronto con le Lip-norme della Parte IV.
+La Parte VI è ora completa fino al capitolo 49. Il capitolo 48 costruisce la
+tripla spettrale canonica del toro noncommutativo; il capitolo 49 confronta la
+seminorma del commutatore con la Lip-norma della Parte IV, dimostra che la
+distanza spettrale metrizza la topologia debole-* e recupera la distanza
+geodetica piatta nel caso commutativo. Il passo successivo è l'integrale non
+commutativo tramite ideali deboli e traccia di Dixmier.
 
 Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
 

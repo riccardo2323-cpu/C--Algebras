@@ -25,12 +25,12 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 48, **The Canonical Spectral Triple**. Appendix A supplies the functional-
+through Chapter 49, **Connes' Spectral Distance**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 470 pages.
+topologies. The current PDF has 476 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -252,9 +252,15 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     operator, bounded commutators and compact resolvent, exact spectrum and
     Weyl growth, spectral dimension two, and the first spectral seminorm.
 
-Chapters 46--48 are complete. The next chapter should develop Connes'
-spectral distance and compare the seminorm defined by the canonical Dirac
-operator with the action Lip-norms used in Part IV.
+49. **Connes' spectral distance**: the infinitesimal form of the action
+    Lip-norm, the two-sided comparison
+    `L_theta <= L_D <= 2L_theta`, the resulting weak-star metric on the
+    state space, translation and Fourier estimates, and exact recovery of
+    the flat geodesic and Wasserstein distances in the commutative case.
+
+Chapters 46--49 are complete. The next chapter should introduce weak trace
+ideals and the Dixmier trace, then recover the canonical trace as the
+noncommutative integral associated with the Dirac operator.
 
 ## Principal sources already used
 
@@ -298,7 +304,9 @@ The bibliography and `Biblio/` include or support work from:
 - Rieffel's transformation-group equivalence theorem for the Kronecker
   foliation algebra and its complete-transversal model;
 - Carolina Neira Jimenez for pseudodifferential operators and the canonical
-  spectral triple on the noncommutative torus.
+  spectral triple on the noncommutative torus;
+- Connes for the spectral distance formula and the metric interpretation of
+  the Dirac commutator.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.

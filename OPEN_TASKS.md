@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 48.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 49.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -83,6 +83,13 @@ Last updated: 15 December 2026.
   commutators, compact resolvent, the exact spectrum, Weyl growth, spectral
   dimension two and the scalar kernel of the spectral seminorm. Its principal
   source is Neira Jimenez, with the analytic details proved from Part V.
+- Chapter 49, **Connes' Spectral Distance**, proves the infinitesimal formula
+  for the action Lip-norm and the comparison
+  `L_theta <= L_D <= 2L_theta`. It follows that the canonical triple is a
+  spectral metric space and that its distance is bi-Lipschitz equivalent to
+  the Part IV state-space metric. The chapter also gives translation and
+  Fourier estimates and recovers the flat geodesic and Wasserstein metrics
+  at `theta=0`. Its principal sources are Connes and Rieffel.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -108,7 +115,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 470 PDF pages.
+- Current length: 476 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -116,10 +123,10 @@ Last updated: 15 December 2026.
 
 ## Immediate next decision
 
-The next chapter should develop Connes' spectral distance for the canonical
-spectral triple. It should compare the commutator seminorm with the action
-Lip-norms of Part IV, identify the induced weak-star topology on the state
-space, and make the commutative flat-torus comparison explicit.
+The next chapter should introduce the weak trace ideal at spectral dimension
+two, define the Dixmier trace with the needed independence statements, and
+prove the noncommutative integral formula recovering the canonical trace
+from `|D|^{-2}`.
 
 ## Longer-term targets
 
