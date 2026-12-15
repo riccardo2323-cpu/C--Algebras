@@ -1,11 +1,11 @@
 # Current status and next work
 
-Last updated: 14 December 2026.
+Last updated: 15 December 2026.
 
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI has begun with Chapter 46.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 47.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -70,6 +70,13 @@ Last updated: 14 December 2026.
   reduced completions, transformation groupoids as crossed products, linking
   groupoids, and the equivalence theorem giving strong Morita equivalence.
   Its principal source is Aidan Sims, with precise result locators throughout.
+- Chapter 47, **The Kronecker Foliation and Its Noncommutative Leaf Space**,
+  proves density of the irrational leaves and indiscreteness of the ordinary
+  leaf space, constructs the complete transversal and the irrational-rotation
+  return groupoid, defines the flow foliation algebra, and proves
+  `C^*(T^2,F_theta) ~_M A_theta` by an explicit specialization of Rieffel's
+  transformation-group equivalence theorem. It also includes the rational
+  contrast and a geometric return-map diagram.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -95,7 +102,7 @@ Last updated: 14 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 456 PDF pages.
+- Current length: 464 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -103,11 +110,12 @@ Last updated: 14 December 2026.
 
 ## Immediate next decision
 
-The next chapter should treat the Kronecker foliation and its noncommutative
-leaf space. It should construct the holonomy/return groupoid on a complete
-transversal, identify it with the irrational-rotation transformation
-groupoid, and prove the resulting Morita equivalence with `A_theta` using
-Chapter 46. Spectral geometry and index theory follow later in Part VI.
+The next chapter should construct the canonical spectral triple of the smooth
+noncommutative torus. It should specify the Hilbert-space representation,
+spinor grading and Dirac operator, prove bounded commutators and compact
+resolvent from the Fourier/Sobolev theory of Part V, and separate the
+spectral-triple axioms proved here from later metric, summability and index
+results.
 
 ## Longer-term targets
 

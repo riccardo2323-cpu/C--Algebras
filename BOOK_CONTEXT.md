@@ -24,13 +24,14 @@ must not become a collection of speculative claims.
 ## Current state
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
-Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI has begun
-with Chapter 46, **Étale Groupoids and Their C*-Algebras**. Appendix A supplies the functional-
+Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
+through Chapter 47, **The Kronecker Foliation and Its Noncommutative Leaf
+Space**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 456 pages.
+topologies. The current PDF has 464 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -240,10 +241,17 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     completions, transformation-groupoid crossed products, linking groupoids,
     and the groupoid-equivalence theorem for strong Morita equivalence.
 
-Chapter 46 is complete.  The next chapter should construct the Kronecker
-foliation, reduce it to a complete transversal, identify the resulting return
-groupoid with the irrational-rotation transformation groupoid, and apply
-Chapter 46 to obtain the Morita equivalence with the noncommutative torus.
+47. **The Kronecker foliation and its noncommutative leaf space**: the linear
+    flow and its dense leaves, the indiscrete ordinary leaf space, the
+    rational-slope contrast, the complete transversal and its return
+    groupoid, the flow foliation algebra, and an explicit application of
+    Rieffel's transformation-group theorem proving
+    `C^*(T^2,F_theta) ~_M A_theta`.
+
+Chapters 46--47 are complete.  The next chapter should begin spectral
+geometry by constructing the canonical spectral triple of the smooth
+noncommutative torus, with domains and compact-resolvent arguments tied
+explicitly to the Sobolev and elliptic machinery of Part V.
 
 ## Principal sources already used
 
@@ -283,6 +291,9 @@ The bibliography and `Biblio/` include or support work from:
   approximation, and Voiculescu absorption;
 - Gerhold--Pandey--Shalit--Solel for dilation distance and quantitative
   perturbations of noncommutative tori.
+- Aidan Sims for étale groupoid C*-algebras and groupoid equivalence;
+- Rieffel's transformation-group equivalence theorem for the Kronecker
+  foliation algebra and its complete-transversal model.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.
