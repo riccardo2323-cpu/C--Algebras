@@ -28739,25 +28739,67 @@ Chapter~41.
   where \(Q_j\) is a matrix differential operator of order at most \(j\)
   with smooth coefficients.
 
-  Duhamel's formula, factored into two Hilbert--Schmidt heat operators,
-  together with the Sobolev heat estimates of
-  Theorem~\ref{thm:SobolevHeatEstimates}, gives
+  Put \(A=\Delta_\theta\otimes I_n\), \(E(t)=e^{-tA}\), and
+  \(Q=Q_1+Q_0\).  The Sobolev mapping theorem gives
+  \(Q:H^1\to H^0\) bounded, and the Fourier formula for \(E(t)\) gives,
+  for \(0<t\leq1\),
+  \[
+    \|QE(t)\|\leq C t^{-1/2},\qquad
+    \|E(t)\|_1\leq C t^{-1}.
+  \]
+  Here and below constants may depend on the fixed smooth projection.
+  We give the trace-norm argument, including the summability of the
+  iterated integrals.  For \(r_j\geq0\) and \(\sum_{j=0}^m r_j=t\), put
+  \[
+    T_m(r)=E(r_0)QE(r_1)\cdots QE(r_m).
+  \]
+  Choose \(j\) with \(r_j\geq t/(m+1)\), and split \(E(r_j)\) into
+  two equal heat factors.  One factor is estimated in trace norm; the
+  other is retained beside the preceding \(Q\), if \(j>0\).  The ideal
+  inequality \(\|RST\|_1\leq\|R\|\|S\|_1\|T\|\) then yields
+  \[
+    \|T_m(r)\|_1
+      \leq C^{m+1}\frac{m+1}{t}
+                    \prod_{\nu=1}^m r_\nu^{-1/2}.
+  \]
+  The simplex integral (obtained by successive beta integrals) is
+  \[
+    \int_{\substack{r_1,\ldots,r_m>0\\r_1+\cdots+r_m<t}}
+          \prod_{\nu=1}^m r_\nu^{-1/2}\,dr_1\cdots dr_m
+      =\frac{\Gamma(1/2)^m}{\Gamma(1+m/2)}t^{m/2}.
+  \]
+  Consequently the \(m\)-th term of the Duhamel series has trace norm at
+  most
+  \[
+    \frac{C^{m+1}(m+1)\Gamma(1/2)^m}
+         {\Gamma(1+m/2)}\,t^{m/2-1}.
+  \]
+  The series of these bounds converges for each bounded positive \(t\);
+  its sum over \(m\geq1\) is \(O(t^{-1/2})\) as \(t\downarrow0\).
+
+  For clarity, this series indeed represents the heat operator of
+  \(\widetilde L=A+Q\).  The estimate
+  \(\|Qu\|\leq C\|u\|_{H^1}\leq
+  \varepsilon\|Au\|+C_\varepsilon\|u\|\) makes \(Q\) relatively
+  \(A\)-bounded with relative bound zero.  The direct-sum connection
+  Laplacian is nonnegative and self-adjoint on \(H^2\): this also follows
+  from its closed quadratic form and elliptic regularity.
+  Duhamel's identity, first on the smooth core and then by density, is
+  \[
+    e^{-t\widetilde L}
+      =E(t)-\int_0^t e^{-(t-s)\widetilde L}QE(s)\,ds.
+  \]
+  Iteration gives the terms \((-1)^m\int T_m(r)\,dr\).
+  The remaining operator-norm integral tends to zero, since
+  \(\|e^{-r\widetilde L}\|\leq1\) and its bound is
+  \(C^m\Gamma(1/2)^m t^{m/2}/\Gamma(1+m/2)\).
+  The trace-norm convergent sum above is therefore the same operator.
+  We have proved
   \begin{equation}\label{eq:HeatFirstOrderPerturbationEstimate}
     \left\|e^{-t\widetilde L}
        -e^{-t(\Delta_\theta\otimes I_n)}\right\|_1
-      =O(t^{-1/2})
-      \qquad(t\downarrow0).
+      =O(t^{-1/2})\qquad(t\downarrow0).
   \end{equation}
-  For completeness, the first Duhamel term contains one derivative and is
-  bounded by
-  \[
-    C\int_0^t(t-s)^{-1/2}s^{-1/2}\,ds\,t^{-1/2}
-      =O(t^{-1/2});
-  \]
-  every further term gains an additional time integral, while a zero-order
-  insertion is smaller.  The Volterra series converges for small \(t\), and
-  the semigroup law covers the remaining compact interval.  This proves
-  \eqref{eq:HeatFirstOrderPerturbationEstimate}.
 
   Since \(B=pBp\), its trace on \(E_p\) may be computed on the full free
   module.  The estimate above shows that multiplication by \(tB\) makes the
@@ -28899,7 +28941,7 @@ spectral residue developed in Chapters~50--51.  For
   \]
   Since \(D_j=-i\delta_j\), the right-hand side is
   \[
-    -2i\bigl(delta_1(a_1)\delta_2(a_2)
+    -2i\bigl(\delta_1(a_1)\delta_2(a_2)
              -\delta_2(a_1)\delta_1(a_2)\bigr).
   \]
   On one spinor copy, the critical Dixmier formula of Chapter~50 is
@@ -29333,8 +29375,11 @@ but it is convenient to retain the full notation.
   coefficients depending smoothly on \(s\) in the Fr\'echet topology.  Its
   principal symbol is
   \(e^{sh}q_\omega(\xi)\), uniformly elliptic for \(s\in[0,1]\).  The
-  parameter-dependent inverse-symbol recursion of Chapter~45 therefore
-  constructs the resolvent parametrix uniformly in \(s\), with termwise
+  parameter-dependent extension of the inverse-symbol recursion is needed
+  here. Chapter~45 proves only the parameter-free construction; the
+  heat-calculus input used here is taken from
+  \cite[Sections~3 and~6]{ConnesMoscovici2014}.
+  That extension constructs the resolvent parametrix uniformly in \(s\), with termwise
   \(s\)-derivatives of the same symbol orders.  The contour representation
   of the heat operator and integration of its homogeneous symbol terms give
   \eqref{eq:ConformalHeatCoefficientConvention}.  Remainders of sufficiently
@@ -29825,7 +29870,14 @@ All apparent singularities are assigned their removable values.
   combine the radial integrals into one- and two-variable functions.  Using
   Lemma~\ref{lem:ModularExpansionalFormula} to replace
   \(k^{-1}D_j(k)\) and \(k^{-1}D_iD_j(k)\) by expressions in
-  \(D_j(\ell)\) and \(D_iD_j(\ell)\), their scalar coefficients reduce to
+  \(D_j(\ell)\) and \(D_iD_j(\ell)\), their scalar coefficients are
+  identified by the computation in
+  \cite[Sections~3.1 and~6]{ConnesMoscovici2014}.
+  We use that computation as an external input here: the preceding
+  recursion specifies the procedure but is not a term-by-term derivation
+  of these coefficients.  Replacing \(h\) by \(2\ell\) in the source's
+  formula multiplies its linear expression by two and its quadratic
+  expression by four, giving the normalization used here. The functions are
   \begin{align*}
     \mathsf K_0(s)
       &=\frac{2e^{s/2}\bigl(2+e^s(-2+s)+s\bigr)}
@@ -30224,13 +30276,22 @@ theorem used in the main text.
 \end{theorem}
 
 \begin{proof}
-  Suppose \(X=\bigcup_{n\geq1}F_n\), where every \(F_n\) is closed with
-  empty interior.  Choose a closed ball \(B_1\) of radius less than \(1\)
-  whose interior misses \(F_1\).  Inductively choose a closed ball
-  \(B_{n+1}\) of radius less than \(2^{-n}\), contained in the interior of
-  \(B_n\), whose interior misses \(F_{n+1}\).  The centres form a Cauchy
-  sequence.  Its limit belongs to every \(B_n\), and hence to none of the
-  \(F_n\), a contradiction.
+  Suppose \(X=\bigcup_{n\geq1}F_n\), where each \(F_n\) is closed with
+  empty interior.  Since \(X\setminus F_1\) is nonempty and open, choose
+  \(x_1\in X\) and \(0<r_1<1/2\) such that
+  \(B_1=\overline B(x_1,r_1)\subseteq X\setminus F_1\).
+  Inductively the nonempty open set
+  \(B(x_n,r_n)\setminus F_{n+1}\) contains a closed ball
+  \(B_{n+1}=\overline B(x_{n+1},r_{n+1})\), with
+  \(0<r_{n+1}<2^{-n-1}\).  Thus
+  \[
+    B_{n+1}\subseteq B(x_n,r_n)\setminus F_{n+1},
+    \qquad B_n\cap F_n=\varnothing.
+  \]
+  For \(m\geq n\), the centre \(x_m\) lies in \(B_n\).  Since \(r_n\to0\),
+  the centres form a Cauchy sequence and have a limit \(x\) by completeness.
+  Each \(B_n\) is closed, so \(x\in B_n\) and \(x\notin F_n\) for every
+  \(n\), contradicting the assumed union.
 \end{proof}
 
 \begin{theorem}[Uniform boundedness principle]\label{thm:AppendixUniformBoundedness}
@@ -31041,5 +31102,6 @@ algebras is invoked.
 
 \end{thebibliography}
 \end{document}
+
 
 
