@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 53.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 54.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -119,6 +119,13 @@ Last updated: 15 December 2026.
   The sign is checked against the grading and orientation conventions fixed
   in Chapters 41 and 48.  The principal sources are Connes 1980 and Connes
   1994, with the flat two-dimensional heat proof written out in full.
+- Chapter 54, **Conformal Deformations and the Gauss--Bonnet Theorem**,
+  introduces an arbitrary translation-invariant complex modulus, conformal
+  weights and their modular automorphism groups, transports the perturbed
+  Laplacian to `k Delta_omega k`, and proves by variation of heat
+  coefficients that `zeta_{L_{omega,h}}(0)=-1` and
+  `A_2(1,L_{omega,h})=0`. Its principal sources are Connes--Tretkoff,
+  Fathizadeh--Khalkhali and Connes--Moscovici.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -144,19 +151,22 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 498 PDF pages.
+- Current length: 505 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
 - The current build log contains no `Overfull` or `Underfull` box warnings.
 
-## Immediate next decision
+## Immediate next block
 
-Chapter 53 gives a natural endpoint to the flat spectral-geometric arc of
-Part VI.  The next decision is whether to close Part VI here and open Part
-VII, or first add a chapter on conformal perturbations and scalar curvature.
-The latter option requires selecting and checking additional primary sources
-before drafting.
+Write Chapter 55 on local modular scalar curvature. Its essential tasks are
+to prove the rearrangement lemma, derive the one- and two-variable modular
+functions in the localized heat coefficient, identify the resulting
+curvature density, and recover the integrated Gauss--Bonnet identity from
+Chapter 54. The principal sources have already been selected:
+Connes--Moscovici, Fathizadeh--Khalkhali and Lesch. Do not hide the
+rearrangement argument behind a citation or silently change the modular
+normalization fixed in Chapter 54.
 
 ## Longer-term targets
 

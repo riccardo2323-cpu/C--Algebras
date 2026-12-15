@@ -28993,6 +28993,461 @@ right side is cyclic-cohomological.  Their equality is the index theorem for
 the canonical noncommutative two-torus with the orientation and chirality
 conventions of this book.
 
+\chapter{Conformal Deformations and the Gauss--Bonnet Theorem}
+\label{chap:ConformalGaussBonnet}
+
+The preceding chapters treated the canonical flat metric.  We now keep the
+algebra \(A_\theta\) fixed and vary both the translation-invariant complex
+structure and the volume form.  In the commutative case this replaces a flat
+metric \(g_0\) by a conformally equivalent metric \(e^{-h}g_0\).  In the
+noncommutative case the same positive element \(e^{-h}\) no longer commutes
+with the algebra.  The resulting volume functional is therefore not a trace,
+and its modular automorphism group becomes part of the geometry.
+
+The construction and the Gauss--Bonnet theorem follow Connes--Tretkoff
+\cite[Sections~2--3]{ConnesTretkoff2011}, its extension to an arbitrary
+translation-invariant complex structure by Fathizadeh--Khalkhali
+\cite[Sections~2 and~5]{FathizadehKhalkhali2012GB}, and the variational proof
+of Connes--Moscovici \cite[Sections~1--2]{ConnesMoscovici2014}.  We use
+\(\omega\in\mathbb H\) for the complex modulus because \(\tau\) already
+denotes the canonical trace throughout this book.
+
+\section{Translation-invariant complex structures}
+
+Fix
+\[
+  \omega=\omega_1+i\omega_2\in\mathbb C,
+  \qquad \omega_2>0.
+\]
+On the smooth algebra put
+\begin{equation}\label{eq:ConformalDolbeaultOperators}
+  \partial_\omega=D_1+\overline\omega D_2,
+  \qquad
+  \partial_\omega^*=D_1+\omega D_2,
+\end{equation}
+where \(D_j=-i\delta_j\) is the self-adjoint Fourier normalization fixed in
+Chapter~43.  The associated flat Laplacian is
+\begin{equation}\label{eq:GeneralFlatLaplacian}
+  \Delta_\omega
+    =\partial_\omega^*\partial_\omega
+    =D_1^2+2\omega_1D_1D_2+|\omega|^2D_2^2.
+\end{equation}
+For \(\omega=i\) this is the canonical operator \(\Delta_\theta\).
+
+\begin{proposition}\label{prop:GeneralFlatLaplacian}
+  The operator \(\Delta_\omega\) is essentially self-adjoint and nonnegative
+  on \(\mathcal A_\theta\).  Its closure has compact resolvent and
+  \begin{equation}\label{eq:GeneralFlatLaplacianSpectrum}
+    \Delta_\omega W^{(m,n)}=|m+\omega n|^2W^{(m,n)}.
+  \end{equation}
+  Its kernel is \(\mathbb C1\), and its principal symbol is the positive
+  quadratic form
+  \[
+    q_\omega(\xi)
+      =\xi_1^2+2\omega_1\xi_1\xi_2+|\omega|^2\xi_2^2.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Under the Plancherel unitary, \(D_1\) and \(D_2\) are multiplication by
+  \(m\) and \(n\).  Thus \(\Delta_\omega\) is multiplication by the real
+  nonnegative function \(|m+\omega n|^2\), and finitely supported sequences
+  form a core.  Since \(\omega_2>0\), this function vanishes only at
+  \((m,n)=(0,0)\) and tends to infinity with \(|(m,n)|\).  The spectral
+  assertions follow.  Finally,
+  \[
+    q_\omega(\xi)
+      =(\xi_1+\omega_1\xi_2)^2+\omega_2^2\xi_2^2,
+  \]
+  so the symbol is positive away from the origin and hence elliptic.
+\end{proof}
+
+The complex modulus changes the shape of the fundamental parallelogram but
+not its topology.  The following flat computation will fix the value against
+which every conformal deformation is compared.
+
+\begin{proposition}\label{prop:GeneralFlatHeatAsymptotic}
+  As \(t\downarrow0\),
+  \begin{equation}\label{eq:GeneralFlatHeatAsymptotic}
+    \operatorname{Tr}(e^{-t\Delta_\omega})
+      =\frac{\pi}{\omega_2t}
+       +O_\omega\!\left(t^{-1}e^{-c_\omega/t}\right)
+  \end{equation}
+  for some \(c_\omega>0\).  Consequently, if negative powers vanish on the
+  kernel, then
+  \begin{equation}\label{eq:GeneralFlatZetaAtZero}
+    \zeta_{\Delta_\omega}(0)=-1.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Equation~\eqref{eq:GeneralFlatLaplacianSpectrum} gives
+  \[
+    \operatorname{Tr}(e^{-t\Delta_\omega})
+      =\sum_{(m,n)\in\mathbb Z^2}e^{-t|m+\omega n|^2}.
+  \]
+  Apply Poisson summation to the Gaussian with quadratic-form matrix
+  \[
+    G_\omega=
+      \begin{pmatrix}1&\omega_1\\ \omega_1&|\omega|^2\end{pmatrix},
+    \qquad \det G_\omega=\omega_2^2.
+  \]
+  Its Fourier transform contributes the factor
+  \(\pi/(t\sqrt{\det G_\omega})=\pi/(\omega_2t)\).  Separating the zero
+  vector in the dual lattice gives \eqref{eq:GeneralFlatHeatAsymptotic}; the
+  remaining positive dual quadratic form has a strictly positive minimum on
+  \(\mathbb Z^2\setminus\{0\}\).
+
+  The Mellin argument of Chapter~51 says that the value at zero is the
+  constant heat coefficient minus the dimension of the kernel.  The
+  expansion above has zero constant coefficient, while
+  \(\dim\ker\Delta_\omega=1\).  Hence
+  \(\zeta_{\Delta_\omega}(0)=-1\).
+\end{proof}
+
+\section{Conformal weights and modular data}
+
+Let \(h=h^*\in A_\theta^\infty\) and put
+\begin{equation}\label{eq:ConformalWeylFactor}
+  k=e^{h/2},
+  \qquad e^{-h}=k^{-2}.
+\end{equation}
+Smooth holomorphic functional calculus from Chapter~36 gives
+\(k^{\pm1}\in A_\theta^\infty\).
+
+\begin{definition}\label{def:ConformalWeight}
+  The \textnormal{conformal weight} with dilaton \(h\) is
+  \begin{equation}\label{eq:ConformalWeight}
+    \varphi_h(a)=\tau(ae^{-h})=\tau(ak^{-2}),
+    \qquad a\in A_\theta.
+  \end{equation}
+  Its normalized conformal state is
+  \[
+    \varphi_h^{\mathrm n}(a)
+      =\frac{\varphi_h(a)}{\varphi_h(1)}.
+  \]
+  We write \(\mathcal H_h\) for the completion of \(A_\theta\) in the
+  inner product
+  \[
+    \langle a,b\rangle_h=\varphi_h(b^*a).
+  \]
+\end{definition}
+
+The word ``weight'' here does not mean that the functional may be infinite:
+on the unital algebra \(A_\theta\), the functional \(\varphi_h\) is bounded
+and finite.  The terminology emphasizes that it is not normalized and, more
+importantly, is generally not tracial.
+
+\begin{proposition}[KMS and modular identities]
+  \label{prop:ConformalKMSModular}
+  Define
+  \begin{equation}\label{eq:ConformalModularGroup}
+    \sigma_t^h(a)=e^{ith}ae^{-ith},
+    \qquad t\in\mathbb R.
+  \end{equation}
+  Then \((\sigma_t^h)_{t\in\mathbb R}\) is a strongly continuous group of
+  inner automorphisms preserving \(A_\theta^\infty\), and
+  \begin{equation}\label{eq:ConformalKMSIdentity}
+    \varphi_h(ab)=\varphi_h\bigl(b\sigma_i^h(a)\bigr)
+    \qquad(a,b\in A_\theta^\infty).
+  \end{equation}
+  On the smooth core the corresponding modular operator is
+  \begin{equation}\label{eq:ConformalModularOperator}
+    \boldsymbol\Delta_h(a)=e^{-h}ae^h=k^{-2}ak^2,
+  \end{equation}
+  and
+  \begin{equation}\label{eq:ConformalModularGenerator}
+    \nabla_h:=\log\boldsymbol\Delta_h=-\operatorname{ad}_h.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Smooth functional calculus and continuity of multiplication show that the
+  automorphisms preserve the smooth algebra and depend strongly continuously
+  on \(t\).  Since \(\sigma_i^h(a)=e^{-h}ae^h\), traciality of \(\tau\)
+  gives
+  \[
+    \varphi_h\bigl(b\sigma_i^h(a)\bigr)
+      =\tau(be^{-h}a)=\tau(abe^{-h})=\varphi_h(ab).
+  \]
+  Moreover \(\sigma_t^h=\boldsymbol\Delta_h^{-it}\).  Taking the logarithm
+  of the commuting left and right multiplication operators gives
+  \[
+    \log\boldsymbol\Delta_h
+      =-L_h+R_h,
+  \]
+  which acts on \(a\) as \(-ha+ah=-[h,a]\).
+\end{proof}
+
+\begin{lemma}\label{lem:ConformalHilbertUnitary}
+  Right multiplication by \(k\) extends to a unitary
+  \[
+    W_h:\mathcal H_0\longrightarrow\mathcal H_h,
+    \qquad W_h(a)=ak.
+  \]
+\end{lemma}
+
+\begin{proof}
+  For \(a,b\in A_\theta\),
+  \[
+    \langle ak,bk\rangle_h
+      =\tau\bigl((bk)^*(ak)k^{-2}\bigr)
+      =\tau(kb^*ak^{-1})
+      =\tau(b^*a).
+  \]
+  Thus \(W_h\) is an isometry.  Its range is dense because it contains
+  \(A_\theta k=A_\theta\), and hence it is unitary.
+\end{proof}
+
+\begin{example}[A genuinely nontracial volume form]
+  Take \(h=\lambda(U+U^*)\) with \(\lambda\in\mathbb R\setminus\{0\}\).
+  Since \(U\) does not commute with \(V\) when \(\theta\) is irrational,
+  \([h,V]\neq0\).  Therefore \(\boldsymbol\Delta_h(V)\neq V\) and
+  \(\varphi_h\) is not a trace.  This is the first point at which a
+  conformal change on the noncommutative torus differs structurally from
+  multiplication by a scalar density on the ordinary torus.
+\end{example}
+
+\section{The conformally perturbed Laplacian}
+
+Regard the algebraic operator \(\partial_\omega\) of
+\eqref{eq:ConformalDolbeaultOperators} as a densely defined operator
+\[
+  \partial_{\omega,h}:A_\theta^\infty\subset\mathcal H_h
+     \longrightarrow\mathcal H_0.
+\]
+Let
+\[
+  \Delta_{\omega,h}'
+    =\partial_{\omega,h}^*\partial_{\omega,h}
+\]
+be its positive Laplacian in \(\mathcal H_h\).
+
+\begin{theorem}[Conformal transport of the Laplacian]
+  \label{thm:ConformalLaplacianTransport}
+  The operator \(\Delta_{\omega,h}'\) is anti-unitarily equivalent to
+  \begin{equation}\label{eq:ConformalTransportedLaplacian}
+    L_{\omega,h}=k\Delta_\omega k
+  \end{equation}
+  on \(\mathcal H_0\), where the two occurrences of \(k\) mean left
+  multiplication.  In particular, \(L_{\omega,h}\) is positive,
+  self-adjoint with compact resolvent, and
+  \[
+    \ker L_{\omega,h}=\mathbb Ck^{-1}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:ConformalHilbertUnitary}, transport from
+  \(\mathcal H_h\) to \(\mathcal H_0\) by \(W_h\).  On the smooth core,
+  \[
+    \partial_{\omega,h}W_h(a)=\partial_\omega(ak)
+      =(\partial_\omega R_k)(a),
+  \]
+  where \(R_k\) is right multiplication.  Hence
+  \(\Delta_{\omega,h}'\) is unitarily equivalent to
+  \[
+    (\partial_\omega R_k)^*(\partial_\omega R_k)
+      =R_k\Delta_\omega R_k.
+  \]
+  Let \(J:\mathcal H_0\to\mathcal H_0\) be the anti-unitary extension of
+  \(Ja=a^*\).  Since \(JD_jJ=-D_j\), the quadratic operator
+  \(\Delta_\omega\) commutes with \(J\), while \(JR_kJ=L_k\).
+  Conjugating by \(J\) gives \(L_k\Delta_\omega L_k\), which is
+  \eqref{eq:ConformalTransportedLaplacian}.
+
+  The closed quadratic form
+  \[
+    Q_h(\xi)=\|\Delta_\omega^{1/2}k\xi\|_2^2
+  \]
+  defines the positive self-adjoint realization.  Multiplication by
+  \(k^{\pm1}\) is bounded and preserves every Sobolev space, so its form
+  domain is \(H^1_\theta\).  Compactness of
+  \(H^1_\theta\hookrightarrow\mathcal H_0\) gives compact resolvent.
+  Finally, \(Q_h(\xi)=0\) exactly when \(k\xi\in\ker\Delta_\omega=\mathbb C1\),
+  which proves the kernel formula.
+\end{proof}
+
+\begin{proposition}\label{prop:ConformalSpectralTriple}
+  On \(\mathcal H_h\oplus\mathcal H_0\), the operator
+  \[
+    \mathcal D_{\omega,h}
+      =\begin{pmatrix}
+         0&\partial_{\omega,h}^*\\
+         \partial_{\omega,h}&0
+       \end{pmatrix}
+  \]
+  together with the diagonal left action of \(A_\theta^\infty\) is an even
+  spectral triple.  Its spectral dimension is two.
+\end{proposition}
+
+\begin{proof}
+  For \(a\in A_\theta^\infty\), the Leibniz rule gives
+  \([\partial_{\omega,h},a]=L_{\partial_\omega(a)}\), which is bounded.
+  The same holds for the adjoint corner.  Self-adjointness follows from the
+  standard closed-operator matrix construction.  Theorem
+  \ref{thm:ConformalLaplacianTransport} and the corresponding statement for
+  the other corner give compact resolvent.  Finally the principal symbol is
+  obtained from the flat symbol by multiplication with the invertible
+  order-zero factor \(k\); the Weyl exponent is therefore unchanged.  The
+  spectral dimension is the same as in Proposition
+  \ref{prop:CanonicalSpectralDimension}, namely two.
+\end{proof}
+
+\begin{example}[Constant conformal rescaling]
+  If \(h=c1\), then \(\boldsymbol\Delta_h=I\),
+  \(L_{\omega,h}=e^c\Delta_\omega\), and
+  \[
+    \zeta_{L_{\omega,h}}(z)=e^{-cz}\zeta_{\Delta_\omega}(z).
+  \]
+  Thus the value at zero is unchanged.  The next section proves that the
+  same conclusion survives for an arbitrary noncentral dilaton.
+\end{example}
+
+\section{Heat coefficients under conformal variation}
+
+For a positive elliptic differential operator \(L\) of order two on
+\(A_\theta^\infty\), write its localized heat expansion as
+\begin{equation}\label{eq:ConformalHeatCoefficientConvention}
+  \operatorname{Tr}(ae^{-tL})
+    \sim_{t\downarrow0}
+      \sum_{j\geq0}A_j(a,L)t^{(j-2)/2},
+  \qquad a\in A_\theta^\infty.
+\end{equation}
+Only even indices occur for the differential Laplacians considered here,
+but it is convenient to retain the full notation.
+
+\begin{proposition}\label{prop:ConformalHeatExpansion}
+  The operators
+  \[
+    L_s=e^{sh/2}\Delta_\omega e^{sh/2},
+    \qquad 0\leq s\leq1,
+  \]
+  admit expansions \eqref{eq:ConformalHeatCoefficientConvention}, locally
+  uniformly in \(s\), and the coefficients may be differentiated with
+  respect to \(s\).
+\end{proposition}
+
+\begin{proof}
+  The full symbol of \(L_s\) is a polynomial of degree two in \(\xi\), with
+  coefficients depending smoothly on \(s\) in the Fr\'echet topology.  Its
+  principal symbol is
+  \(e^{sh}q_\omega(\xi)\), uniformly elliptic for \(s\in[0,1]\).  The
+  parameter-dependent inverse-symbol recursion of Chapter~45 therefore
+  constructs the resolvent parametrix uniformly in \(s\), with termwise
+  \(s\)-derivatives of the same symbol orders.  The contour representation
+  of the heat operator and integration of its homogeneous symbol terms give
+  \eqref{eq:ConformalHeatCoefficientConvention}.  Remainders of sufficiently
+  negative order are trace class uniformly with their \(s\)-derivatives, so
+  differentiation under the trace and termwise differentiation of the
+  asymptotic expansion are valid.
+\end{proof}
+
+\begin{lemma}[Conformal variation of heat coefficients]
+  \label{lem:ConformalVariationHeatCoefficients}
+  For every \(j\geq0\),
+  \begin{equation}\label{eq:ConformalVariationHeatCoefficients}
+    \frac{d}{ds}A_j(1,L_s)
+      =\frac{j-2}{2}A_j(h,L_s).
+  \end{equation}
+  In particular, \(A_2(1,L_s)\) is independent of \(s\).
+\end{lemma}
+
+\begin{proof}
+  Since \(h\) commutes with \(e^{sh/2}\),
+  \[
+    \dot L_s=\frac12(hL_s+L_sh).
+  \]
+  Duhamel's formula and cyclicity of the ordinary operator trace give
+  \begin{align*}
+    \frac{d}{ds}\operatorname{Tr}(e^{-tL_s})
+      &=-t\operatorname{Tr}(\dot L_se^{-tL_s})\\
+      &=-t\operatorname{Tr}(hL_se^{-tL_s})
+       =t\frac{d}{dt}\operatorname{Tr}(he^{-tL_s}).
+  \end{align*}
+  Insert the two heat expansions and differentiate term by term using
+  Proposition~\ref{prop:ConformalHeatExpansion}.  Comparison of the
+  coefficient of \(t^{(j-2)/2}\) gives
+  \eqref{eq:ConformalVariationHeatCoefficients}.
+\end{proof}
+
+\begin{lemma}\label{lem:ZetaValueConstantHeatCoefficient}
+  Let \(L\) be any operator occurring in Proposition
+  \ref{prop:ConformalHeatExpansion}, and let \(P_L\) be the projection onto
+  its kernel.  Then its zeta function is regular at zero and
+  \begin{equation}\label{eq:ZetaValueConstantHeatCoefficient}
+    \zeta_L(0)=A_2(1,L)-\dim\ker L.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  For \(\operatorname{Re}z>1\),
+  \[
+    \Gamma(z)\zeta_L(z)
+      =\int_0^\infty t^{z-1}
+        \bigl(\operatorname{Tr}(e^{-tL})-\dim\ker L\bigr)\,dt.
+  \]
+  Split the integral at \(1\).  The large-time part is entire after division
+  by \(\Gamma(z)\).  Subtracting finitely many terms of the small-time
+  expansion continues the other part meromorphically.  At \(z=0\), the zero
+  of \(1/\Gamma(z)\) kills every regular contribution, while the integral of
+  the constant term contributes \(A_2(1,L)\) and subtraction of the kernel
+  contributes \(-\dim\ker L\).  This is
+  \eqref{eq:ZetaValueConstantHeatCoefficient}.
+\end{proof}
+
+\section{The Gauss--Bonnet theorem}
+
+\begin{theorem}[Connes--Tretkoff--Fathizadeh--Khalkhali]
+  \label{thm:ConformalGaussBonnet}
+  Let \(\theta\) be irrational, let \(\omega\in\mathbb H\), and let
+  \(h=h^*\in A_\theta^\infty\).  For the conformally perturbed Laplacian
+  \(L_{\omega,h}=e^{h/2}\Delta_\omega e^{h/2}\),
+  \begin{equation}\label{eq:ConformalGaussBonnet}
+    \zeta_{L_{\omega,h}}(0)=-1.
+  \end{equation}
+  Equivalently, its integrated constant heat coefficient vanishes:
+  \begin{equation}\label{eq:IntegratedConformalCurvatureZero}
+    A_2(1,L_{\omega,h})=0.
+  \end{equation}
+  Both values are independent of the complex modulus and of the Weyl factor.
+\end{theorem}
+
+\begin{proof}
+  Lemma~\ref{lem:ConformalVariationHeatCoefficients} gives
+  \[
+    A_2(1,L_{\omega,h})=A_2(1,\Delta_\omega).
+  \]
+  Proposition~\ref{prop:GeneralFlatHeatAsymptotic} shows that the right-hand
+  side is zero.  Theorem~\ref{thm:ConformalLaplacianTransport} gives
+  \(\dim\ker L_{\omega,h}=1\).  Formula
+  \eqref{eq:ZetaValueConstantHeatCoefficient} now yields
+  \(\zeta_{L_{\omega,h}}(0)=-1\).  Since the flat heat expansion has the same
+  zero constant coefficient for every \(\omega\in\mathbb H\), neither
+  expression depends on the modulus.
+\end{proof}
+
+\begin{example}[The commutative torus]
+  When \(\theta=0\), the weight \(\varphi_h\) is integration against the
+  volume form of \(g_h=e^{-h}g_\omega\), and
+  \(A_2(1,L_{\omega,h})\) is a fixed universal multiple of
+  \(\int_{\mathbb T^2}R_{g_h}\,d\operatorname{vol}_{g_h}\).  Equation
+  \eqref{eq:IntegratedConformalCurvatureZero} becomes
+  \[
+    \int_{\mathbb T^2}R_{g_h}\,d\operatorname{vol}_{g_h}=0,
+  \]
+  the classical Gauss--Bonnet theorem because
+  \(\chi(\mathbb T^2)=0\).
+\end{example}
+
+The theorem is global: it says that the total curvature is zero.  It does
+not say that the local coefficient \(A_2(a,L_{\omega,h})\) vanishes for every
+\(a\).  For a nonconstant dilaton this localized functional is nontrivial,
+and in the noncommutative case it depends on the modular operator
+\(\boldsymbol\Delta_h\) through one- and two-variable functions.  The next
+chapter develops the rearrangement mechanism that produces those functions
+and computes the resulting scalar-curvature density.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -30015,6 +30470,45 @@ algebras is invoked.
   \textit{Pseudodifferential operators on noncommutative tori: a survey},
   La Matematica \textbf{3} (2024), 1218--1252,
   \url{https://doi.org/10.1007/s44007-024-00122-0}.
+
+\bibitem{ConnesTretkoff2011}
+  A. Connes and P. Tretkoff,
+  \textit{The Gauss--Bonnet theorem for the noncommutative two torus},
+  in \textit{Noncommutative Geometry, Arithmetic, and Related Topics},
+  Johns Hopkins University Press,
+  Baltimore, MD,
+  2011, 141--158,
+  \url{https://arxiv.org/abs/0910.0188}.
+
+\bibitem{FathizadehKhalkhali2012GB}
+  F. Fathizadeh and M. Khalkhali,
+  \textit{The Gauss--Bonnet theorem for noncommutative two tori with a
+  general conformal structure},
+  Journal of Noncommutative Geometry
+  \textbf{6}, no.~3 (2012), 457--480,
+  \url{https://doi.org/10.4171/JNCG/97}.
+
+\bibitem{FathizadehKhalkhali2013Scalar}
+  F. Fathizadeh and M. Khalkhali,
+  \textit{Scalar curvature for the noncommutative two torus},
+  Journal of Noncommutative Geometry
+  \textbf{7}, no.~4 (2013), 1145--1183,
+  \url{https://doi.org/10.4171/JNCG/145}.
+
+\bibitem{ConnesMoscovici2014}
+  A. Connes and H. Moscovici,
+  \textit{Modular curvature for noncommutative two-tori},
+  Journal of the American Mathematical Society
+  \textbf{27}, no.~3 (2014), 639--684,
+  \url{https://doi.org/10.1090/S0894-0347-2014-00793-1}.
+
+\bibitem{Lesch2017DividedDifferences}
+  M. Lesch,
+  \textit{Divided differences in noncommutative geometry: Rearrangement
+  Lemma, functional calculus and expansional formula},
+  Journal of Noncommutative Geometry
+  \textbf{11}, no.~1 (2017), 193--223,
+  \url{https://doi.org/10.4171/JNCG/11-1-6}.
 
 \bibitem{Zygmund2002}
   A. Zygmund,

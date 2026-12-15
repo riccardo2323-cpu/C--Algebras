@@ -25,12 +25,12 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 50, **Dixmier Traces and the Noncommutative Integral**. Appendix A supplies the functional-
+through Chapter 54, **Conformal Deformations and the Gauss--Bonnet Theorem**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 482 pages.
+topologies. The current PDF has 505 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -284,10 +284,17 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     cocycle is identified with `-Phi`, and the Powers--Rieffel generator has
     index `1`.
 
-Chapters 46--53 are complete. Chapter 53 is a natural endpoint for the
-flat spectral geometry developed in Part VI. The next structural decision is
-whether to close Part VI here or add a conformal-deformation chapter before
-opening Part VII.
+54. **Conformal deformations and the Gauss--Bonnet theorem**: arbitrary
+    translation-invariant complex modulus, nontracial conformal weights and
+    their modular data, conformal transport of the Laplacian, heat
+    coefficients under Weyl variation, and a complete variational proof that
+    the integrated scalar-curvature coefficient vanishes. The resulting
+    zeta value is `zeta_{L_{omega,h}}(0)=-1` for every smooth dilaton.
+
+Chapters 46--54 are complete. Chapter 54 begins the curved, modular extension
+of the flat spectral geometry. The next chapter will compute the localized
+scalar-curvature density and develop the rearrangement mechanism needed for
+the modular functional calculus.
 
 ## Principal sources already used
 
@@ -327,6 +334,10 @@ The bibliography and `Biblio/` include or support work from:
   approximation, and Voiculescu absorption;
 - Gerhold--Pandey--Shalit--Solel for dilation distance and quantitative
   perturbations of noncommutative tori.
+- Connes--Tretkoff and Fathizadeh--Khalkhali for conformal perturbations and
+  Gauss--Bonnet on the noncommutative two-torus;
+- Connes--Moscovici and Lesch for modular curvature and rearrangement
+  operators based on divided differences.
 - Aidan Sims for étale groupoid C*-algebras and groupoid equivalence;
 - Rieffel's transformation-group equivalence theorem for the Kronecker
   foliation algebra and its complete-transversal model;
