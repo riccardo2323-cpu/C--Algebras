@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 49.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 50.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -90,6 +90,12 @@ Last updated: 15 December 2026.
   the Part IV state-space metric. The chapter also gives translation and
   Fourier estimates and recovers the flat geodesic and Wasserstein metrics
   at `theta=0`. Its principal sources are Connes and Rieffel.
+- Chapter 50, **Dixmier Traces and the Noncommutative Integral**, constructs
+  the weak trace ideal and scale-invariant generalized limits, proves the
+  properties of the Dixmier trace needed in the book, computes
+  `Tr_omega(|D|^{-2})=2 pi` from the Weyl law, and recovers the canonical
+  trace through `Tr_omega(pi(a)|D|^{-2})=2 pi tau(a)`. Its principal source
+  is Connes, with a direct gauge-invariance proof specialized to the torus.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -115,7 +121,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 476 PDF pages.
+- Current length: 482 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -123,10 +129,10 @@ Last updated: 15 December 2026.
 
 ## Immediate next decision
 
-The next chapter should introduce the weak trace ideal at spectral dimension
-two, define the Dixmier trace with the needed independence statements, and
-prove the noncommutative integral formula recovering the canonical trace
-from `|D|^{-2}`.
+The next chapter should develop heat traces and spectral zeta functions for
+the canonical Dirac operator, prove the relevant asymptotics and residue
+formulas, and connect them explicitly with the Dixmier integral before the
+book proceeds to local index theory.
 
 ## Longer-term targets
 

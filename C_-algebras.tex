@@ -27574,6 +27574,420 @@ The following chapter will introduce the weak trace needed at that boundary
 and show how the canonical trace \(\tau\) is recovered as a noncommutative
 integral.
 
+\chapter{Dixmier Traces and the Noncommutative Integral}
+\label{chap:DixmierTraceIntegral}
+
+The ordinary trace detects summable eigenvalues.  At spectral dimension two,
+however, the eigenvalues of \(|\mathcal D|^{-2}\) behave like \(1/n\): their
+sum diverges, but only logarithmically.  The Dixmier trace extracts the
+coefficient of this logarithmic divergence.  It is therefore the correct
+replacement for integration at the critical spectral order.
+
+We develop the construction needed here rather than treating it as a black
+box.  After defining the weak trace ideal and a scale-invariant generalized
+limit, we prove additivity, cyclicity and the criterion that makes the value
+independent of the generalized limit.  We then use the Weyl law of
+Chapter~48 to compute the critical trace and recover the canonical trace on
+\(A_\theta\).  The operator-ideal construction follows
+Connes~\cite[Chapter~IV, Section~2]{Connes1994}; the final Fourier and gauge
+arguments are specialized to the canonical torus triple.
+
+\section{Singular values and the weak trace ideal}
+
+Let \(\mathcal K(\mathcal H)\) be the compact operators on a separable
+Hilbert space.  For \(T\in\mathcal K(\mathcal H)\), write
+\[
+  \mu_0(T)\geq\mu_1(T)\geq\cdots\longrightarrow0
+\]
+for the eigenvalues of \(|T|=(T^*T)^{1/2}\), repeated with multiplicity, and
+put
+\[
+  \sigma_N(T)=\sum_{n=0}^{N-1}\mu_n(T),
+  \qquad N\geq1.
+\]
+
+\begin{proposition}[Singular-value inequalities]
+  \label{prop:SingularValueInequalities}
+  If \(S,T\) are compact and \(A,B\) are bounded, then
+  \begin{align*}
+    \mu_{n+m}(S+T)&\leq\mu_n(S)+\mu_m(T),\\
+    \mu_n(ATB)&\leq\|A\|\,\|B\|\mu_n(T),\\
+    \sigma_N(S+T)&\leq\sigma_N(S)+\sigma_N(T).
+  \end{align*}
+  If \(S,T\geq0\), then also
+  \begin{equation}\label{eq:KyFanReverseDoubled}
+    \sigma_N(S)+\sigma_N(T)\leq\sigma_{2N}(S+T).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The approximation-number formula
+  \[
+    \mu_n(T)=\inf\{\|T-F\|:\operatorname{rank}F\leq n\}
+  \]
+  gives the first two inequalities by adding, or multiplying, finite-rank
+  approximants.  The third is the triangle inequality for the Ky Fan norm
+  \(\sigma_N\), obtained from the variational characterization by
+  compressions to \(N\)-dimensional subspaces.
+
+  For the last assertion choose \(N\)-dimensional spectral subspaces
+  \(E_S,E_T\) for the largest eigenvalues of \(S,T\), and let \(E\) contain
+  their linear span, enlarged if necessary to dimension \(2N\).  Positivity
+  gives
+  \[
+    \operatorname{Tr}(SE)\geq\operatorname{Tr}(SE_S)=\sigma_N(S),
+    \qquad
+    \operatorname{Tr}(TE)\geq\sigma_N(T).
+  \]
+  The variational formula for \(\sigma_{2N}(S+T)\) now gives
+  \eqref{eq:KyFanReverseDoubled}.
+\end{proof}
+
+\begin{definition}[Weak trace ideal]
+  The ideal \(\mathcal L^{1,\infty}(\mathcal H)\) consists of the compact
+  operators \(T\) for which
+  \[
+    \|T\|_{1,\infty}
+      =\sup_{N\geq2}\frac{\sigma_N(T)}{\log N}<\infty.
+  \]
+\end{definition}
+
+Proposition~\ref{prop:SingularValueInequalities} shows immediately that this
+is a two-sided ideal in \(\mathcal B(\mathcal H)\).  Trace-class operators
+belong to \(\mathcal L^{1,\infty}\), but the inclusion is strict.
+
+\begin{example}[The critical sequence]
+  On \(\ell^2(\mathbb N)\), let
+  \[
+    Te_n=\frac{c}{n+1}e_n,
+    \qquad c>0.
+  \]
+  Then
+  \[
+    \sigma_N(T)=c\log N+O(1).
+  \]
+  Thus \(T\in\mathcal L^{1,\infty}\setminus\mathcal L^1\).  The Dixmier
+  trace will assign the finite value \(c\) to this logarithmically divergent
+  operator.
+\end{example}
+
+\section{Scale-invariant generalized limits}
+
+An ordinary limit cannot be applied to every bounded sequence.  We need an
+extension that ignores finite initial pieces and is compatible with changes
+of scale.
+
+\begin{definition}
+  A \textnormal{scale-invariant generalized limit} is a positive linear
+  functional \(\omega:\ell^\infty(\mathbb N)\to\mathbb C\) such that
+  \(\omega(1)=1\),
+  \[
+    \omega(x)=\lim_{n\to\infty}x_n
+  \]
+  whenever the ordinary limit exists, and
+  \[
+    \omega(x_1,x_1,x_2,x_2,x_3,x_3,\ldots)=\omega(x_1,x_2,x_3,\ldots).
+  \]
+\end{definition}
+
+\begin{proposition}\label{prop:ScaleInvariantGeneralizedLimitExists}
+  Scale-invariant generalized limits exist.
+\end{proposition}
+
+\begin{proof}
+  By Hahn--Banach, equivalently by taking a state on
+  \(C_b(\mathbb R_+^*)/C_0(\mathbb R_+^*)\), there is a positive norm-one
+  functional \(L\) on \(C_b(\mathbb R_+^*)\) that vanishes on functions
+  tending to zero at infinity.  Associate with \(x=(x_n)\) the bounded step
+  function \(f_x(t)=x_n\) for \(n-1<t\leq n\), and form its multiplicative Ces\`aro
+  mean
+  \[
+    M(f)(R)=\frac1{\log R}\int_1^R f(t)\,\frac{dt}{t},
+    \qquad R>1.
+  \]
+  Define \(\omega(x)=L(M(f_x))\), modifying the mean harmlessly on a compact
+  initial interval.  Positivity and normalization are immediate, and if
+  \(x_n\to\ell\), then \(M(f_x)(R)\to\ell\).
+
+  Replacing \(f(t)\) by \(f(t/2)\) changes the numerator of \(M(f)(R)\)
+  only by integrals over intervals of multiplicative length at most
+  \(\log2\).  Hence
+  \[
+    M(f(\,\cdot/2))(R)-M(f)(R)\longrightarrow0.
+  \]
+  The step function associated with
+  \((x_1,x_1,x_2,x_2,\ldots)\) is \(f_x(\,\cdot/2)\), apart from an irrelevant
+  initial interval.  Since \(L\) annihilates functions vanishing at
+  infinity, \(\omega\) is scale invariant.
+\end{proof}
+
+\section{The Dixmier trace}
+
+\begin{definition}[Dixmier trace]\label{def:DixmierTrace}
+  Let \(\omega\) be a scale-invariant generalized limit.  For
+  \(T\geq0\) in \(\mathcal L^{1,\infty}(\mathcal H)\), define
+  \begin{equation}\label{eq:DixmierTraceDefinition}
+    \operatorname{Tr}_\omega(T)
+      =\omega\left(
+        \left(\frac{\sigma_N(T)}{\log N}\right)_{N\geq2}
+        \right).
+  \end{equation}
+\end{definition}
+
+\begin{theorem}[Dixmier]
+  \label{thm:DixmierTraceProperties}
+  Definition~\ref{def:DixmierTrace} extends uniquely to a positive linear
+  functional on \(\mathcal L^{1,\infty}(\mathcal H)\).  It is unitarily
+  invariant and satisfies
+  \[
+    \operatorname{Tr}_\omega(ST)
+      =\operatorname{Tr}_\omega(TS)
+    \qquad
+    \bigl(S\in\mathcal B(\mathcal H),\
+           T\in\mathcal L^{1,\infty}(\mathcal H)\bigr).
+  \]
+  It vanishes on \(\mathcal L^1(\mathcal H)\), and hence on finite-rank
+  operators.
+\end{theorem}
+
+\begin{proof}
+  Let \(S,T\geq0\) and set
+  \[
+    a_N=\frac{\sigma_N(S)}{\log N},\quad
+    b_N=\frac{\sigma_N(T)}{\log N},\quad
+    c_N=\frac{\sigma_N(S+T)}{\log N}.
+  \]
+  Proposition~\ref{prop:SingularValueInequalities} gives
+  \[
+    c_N\leq a_N+b_N
+      \leq\frac{\log(2N)}{\log N}c_{2N}.
+  \]
+  To compare the last two sequences, note that
+  \(\sigma_N(S+T)=O(\log N)\) and, by monotonicity of the singular values,
+  \(\mu_N(S+T)\leq\sigma_N(S+T)/N\).  It follows directly that
+  \[
+    |c_{N+1}-c_N|
+      \leq\frac{\mu_N(S+T)}{\log(N+1)}
+       +\sigma_N(S+T)
+        \frac{\log(1+1/N)}{\log N\log(N+1)}
+      \longrightarrow0.
+  \]
+  If \(d_N=c_{2N}\), the duplicated sequence
+  \((d_1,d_1,d_2,d_2,\ldots)\) differs from \((c_N)\) by a sequence tending
+  to zero.  Scale invariance and agreement with ordinary limits therefore
+  give \(\omega((c_{2N}))=\omega((c_N))\).
+
+  Apply \(\omega\) to the displayed inequalities.  Since
+  \(\log(2N)/\log N\to1\), the two inequalities force
+  \[
+    \operatorname{Tr}_\omega(S+T)
+      =\operatorname{Tr}_\omega(S)+\operatorname{Tr}_\omega(T).
+  \]
+  Homogeneity is immediate, so the positive functional extends uniquely by
+  the positive and negative parts, and then complex linearly, to the whole
+  ideal.
+
+  Singular values are unchanged by unitary conjugation, proving unitary
+  invariance.  Every bounded operator is a linear combination of unitaries.
+  If \(U\) is unitary and \(T\) lies in the ideal, apply invariance to
+  \(TU\):
+  \[
+    \operatorname{Tr}_\omega(UT)
+      =\operatorname{Tr}_\omega\bigl(U(TU)U^*\bigr)
+      =\operatorname{Tr}_\omega(TU).
+  \]
+  Linearity gives cyclicity for every bounded \(S\).
+
+  Finally, if \(T\) is trace class, then
+  \(\sigma_N(T)\leq\|T\|_1\), so
+  \(\sigma_N(T)/\log N\to0\).  Thus
+  \(\operatorname{Tr}_\omega(T)=0\).
+\end{proof}
+
+\begin{definition}
+  A positive operator \(T\in\mathcal L^{1,\infty}\) is
+  \textnormal{Dixmier measurable} if
+  \(\operatorname{Tr}_\omega(T)\) has the same value for every
+  scale-invariant generalized limit \(\omega\).
+\end{definition}
+
+\begin{proposition}[Measurability criterion]
+  \label{prop:DixmierMeasurabilityCriterion}
+  If \(T\geq0\) and
+  \[
+    \lim_{N\to\infty}\frac{\sigma_N(T)}{\log N}=L,
+  \]
+  then \(T\) is Dixmier measurable and
+  \(\operatorname{Tr}_\omega(T)=L\) for every \(\omega\).
+\end{proposition}
+
+\begin{proof}
+  Every generalized limit agrees with the ordinary limit whenever the
+  latter exists.
+\end{proof}
+
+\section{The critical power of the canonical Dirac operator}
+
+Let \(P_0\) be the projection onto \(\ker\mathcal D\), and use the standard
+convention
+\begin{equation}\label{eq:CriticalDiracPower}
+  T_{\mathcal D}=|\mathcal D|^{-2}(1-P_0),
+\end{equation}
+so that the inverse is zero on the kernel.
+
+\begin{theorem}\label{thm:CriticalDiracDixmierTrace}
+  The operator \(T_{\mathcal D}\) belongs to
+  \(\mathcal L^{1,\infty}(\mathcal H)\), is Dixmier measurable, and
+  \begin{equation}\label{eq:CriticalDiracTraceValue}
+    \operatorname{Tr}_\omega(T_{\mathcal D})=2\pi.
+  \end{equation}
+  The same conclusions and the same value hold for
+  \((1+\mathcal D^2)^{-1}\).
+\end{theorem}
+
+\begin{proof}
+  Let \((\mu_n)\) be the singular values of \(T_{\mathcal D}\).  For
+  \(s>0\), the distribution function of these singular values is
+  \[
+    \#\{n:\mu_n\geq s\}
+      =N_{|\mathcal D|}(s^{-1/2})-2.
+  \]
+  The subtraction removes the two-dimensional kernel.  By
+  Theorem~\ref{thm:CanonicalDiracWeylGrowth}, as \(s\downarrow0\),
+  \[
+    \#\{n:\mu_n\geq s\}
+      =\frac{2\pi}{s}+O(s^{-1/2}).
+  \]
+  Inverting this monotone asymptotic gives
+  \begin{equation}\label{eq:CriticalDiracSingularAsymptotic}
+    \mu_n\sim\frac{2\pi}{n}.
+  \end{equation}
+  Indeed, the inequalities
+  \((2\pi-\varepsilon)/s\leq\#\{\mu_n\geq s\}
+  \leq(2\pi+\varepsilon)/s\) for small \(s\) squeeze
+  \(n\mu_n\) between \(2\pi-\varepsilon\) and
+  \(2\pi+\varepsilon\).
+
+  Since \(\sum_{n<N}n^{-1}=\log N+O(1)\),
+  \eqref{eq:CriticalDiracSingularAsymptotic} implies
+  \[
+    \sigma_N(T_{\mathcal D})=2\pi\log N+o(\log N).
+  \]
+  The definition of \(\mathcal L^{1,\infty}\) and
+  Proposition~\ref{prop:DixmierMeasurabilityCriterion} now give
+  \eqref{eq:CriticalDiracTraceValue}.
+
+  On a nonzero Fourier mode \(W^k\), the eigenvalue difference between
+  \(T_{\mathcal D}\) and \((1+\mathcal D^2)^{-1}\) has absolute value
+  \[
+    \frac1{|k|_2^2(1+|k|_2^2)}.
+  \]
+  These values are summable over \(\mathbb Z^2\setminus\{0\}\), including
+  the spin multiplicity, and the difference on the kernel is finite rank.
+  Thus the two operators differ by a trace-class operator.  Theorem~
+  \ref{thm:DixmierTraceProperties} proves the last assertion.
+\end{proof}
+
+\section{Recovery of the canonical trace}
+
+The preceding theorem determines the total noncommutative volume.  Gauge
+invariance determines the integral of every element.
+
+\begin{theorem}[Noncommutative integral formula]
+  \label{thm:CanonicalNoncommutativeIntegral}
+  For every \(a\in A_\theta\) and every scale-invariant generalized limit
+  \(\omega\),
+  \begin{equation}\label{eq:CanonicalNoncommutativeIntegral}
+    \operatorname{Tr}_\omega
+      \bigl(\pi(a)T_{\mathcal D}\bigr)
+      =2\pi\tau(a).
+  \end{equation}
+  The left-hand side is therefore independent of \(\omega\).  Equivalently,
+  the normalized noncommutative integral
+  \[
+    \int_{\mathcal D}a
+      =\frac1{2\pi}\operatorname{Tr}_\omega
+        \bigl(\pi(a)T_{\mathcal D}\bigr)
+  \]
+  is exactly the canonical trace \(\tau(a)\).
+\end{theorem}
+
+\begin{proof}
+  The ideal property shows that \(\pi(a)T_{\mathcal D}\) belongs to
+  \(\mathcal L^{1,\infty}\).  Define
+  \[
+    \Phi(a)=\operatorname{Tr}_\omega
+      \bigl(\pi(a)T_{\mathcal D}\bigr).
+  \]
+  This functional is positive.  Indeed, if \(a\geq0\) and
+  \(S=\pi(a)^{1/2}\), then cyclicity gives
+  \[
+    \Phi(a)=\operatorname{Tr}_\omega(S^2T_{\mathcal D})
+      =\operatorname{Tr}_\omega(ST_{\mathcal D}S)\geq0.
+  \]
+  Hence \(\Phi\) is bounded on the unital \(C^*\)-algebra \(A_\theta\).
+
+  The gauge action is implemented on \(\mathcal H\) by the unitaries
+  \[
+    G_{z,w}(W^k\otimes\xi)
+      =z^{k_1}w^{k_2}W^k\otimes\xi.
+  \]
+  They commute with \(|\mathcal D|\) and satisfy
+  \[
+    G_{z,w}\pi(a)G_{z,w}^*=\pi(\gamma_{z,w}(a)).
+  \]
+  Unitary invariance of the Dixmier trace therefore gives
+  \(\Phi(\gamma_{z,w}(a))=\Phi(a)\).  Averaging over the gauge action and
+  using continuity,
+  \[
+    \Phi(a)
+      =\Phi\left(\int_{\mathbb T^2}\gamma_g(a)\,dg\right)
+      =\Phi(\tau(a)1)
+      =\tau(a)\Phi(1).
+  \]
+  Theorem~\ref{thm:CriticalDiracDixmierTrace} gives
+  \(\Phi(1)=2\pi\), proving \eqref{eq:CanonicalNoncommutativeIntegral}.
+\end{proof}
+
+The same formula holds with \((1+\mathcal D^2)^{-1}\) in place of
+\(T_{\mathcal D}\), because their difference remains trace class after
+multiplication by \(\pi(a)\).
+
+\begin{example}[Fourier modes]
+  The noncommutative integral is diagonal on the Fourier basis:
+  \[
+    \int_{\mathcal D}W^k
+      =\begin{cases}
+         1,&k=0,\\
+         0,&k\neq0.
+       \end{cases}
+  \]
+  Thus the Dixmier trace discards every oscillating mode and retains the
+  constant Fourier coefficient, exactly as ordinary integration does.
+\end{example}
+
+\begin{example}[Classical volume]
+  At \(\theta=0\), with angular coordinates of period \(2\pi\),
+  \[
+    \tau(f)=\frac1{4\pi^2}\int_{\mathbb T^2}f(x)\,dx.
+  \]
+  Hence Theorem~\ref{thm:CanonicalNoncommutativeIntegral} becomes
+  \[
+    \int_{\mathbb T^2}f(x)\,dx
+      =2\pi\operatorname{Tr}_\omega
+        \bigl(\pi(f)T_{\mathcal D}\bigr),
+  \]
+  which is Connes' volume formula in dimension two.  The constant is fixed
+  by the spin multiplicity and by the choice of \(2\pi\)-periodic
+  coordinates.
+\end{example}
+
+Chapters~48--50 have now recovered dimension, distance and integration from
+the single operator \(\mathcal D\).  The next chapter will refine these
+coarse spectral invariants through heat traces and spectral zeta functions,
+where residues encode the same noncommutative volume and prepare the local
+index theory.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
