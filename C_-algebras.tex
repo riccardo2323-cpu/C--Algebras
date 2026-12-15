@@ -28386,6 +28386,613 @@ is to insert algebra elements and commutators more systematically.  This
 leads from the single residue computed here to the local expressions that
 represent the index pairing.
 
+\chapter{Fredholm Modules and the Analytic Index Pairing}
+\label{chap:FredholmModulesIndexPairing}
+
+The preceding chapters extracted metric and measure-theoretic information
+from \(\mathcal D\).  The same operator also represents a homology class: its
+phase is an abstract elliptic operator, and compressing that phase by a
+projection produces a Fredholm operator.  Its integer index is the analytic
+pairing between the \(K\)-theory class of the projection and the
+\(K\)-homology class of the spectral triple.
+
+We construct this pairing directly and prove all the properties needed on
+the noncommutative torus.  The general Fredholm-module formalism and its
+pairing with \(K\)-theory are due to Atiyah, Kasparov and Connes; our
+presentation follows Connes~\cite[Chapter~IV, Section~0]{Connes1994}, while
+the compactness and summability arguments are carried out explicitly in the
+Fourier basis fixed earlier in the book.
+
+\section{Even Fredholm modules}
+
+\begin{definition}\label{def:EvenFredholmModule}
+  An \textnormal{even Fredholm module} over a unital \(C^*\)-algebra \(A\)
+  consists of a graded Hilbert space
+  \(\mathcal H=\mathcal H^+\oplus\mathcal H^-\), a unital representation
+  \(\pi:A\to\mathcal B(\mathcal H)\) commuting with the grading \(\Gamma\),
+  and an operator \(F\in\mathcal B(\mathcal H)\) such that
+  \[
+    F=F^*,\qquad F^2=1,qquad F\Gamma=-\Gamma F,
+    \qquad [F,\pi(a)]\in\mathcal K(\mathcal H)
+  \]
+  for every \(a\in A\).
+\end{definition}
+
+With respect to the grading, every such \(F\) has the form
+\begin{equation}\label{eq:FredholmModuleChiralForm}
+  F=\begin{pmatrix}0&F^-\\F^+&0\end{pmatrix},
+  \qquad
+  F^-=(F^+)^*,
+  \qquad
+  F^-F^+=F^+F^-=1.
+\end{equation}
+The commutator condition says that \(F^+\) intertwines the two
+representations modulo compact operators.  This is the operator-theoretic
+form of ellipticity.
+
+\begin{remark}
+  One often allows \(F^2-1\) and \(F-F^*\) merely to be compact.  A compact
+  perturbation and a finite-dimensional enlargement then give the normalized
+  form used in Definition~\ref{def:EvenFredholmModule}.  For the canonical
+  Dirac operator the normalization can be written explicitly, so no general
+  reduction is needed.
+\end{remark}
+
+\section{The phase of the canonical Dirac operator}
+
+Recall that \(\mathcal H^+=\mathcal H_0\otimes\mathbb Ce_+\) and
+\(\mathcal H^-=\mathcal H_0\otimes\mathbb Ce_-\), where
+\(\Gamma e_+=e_+\) and \(\Gamma e_-=-e_-\).  Define a unitary
+\(F^+:\mathcal H^+\to\mathcal H^-\) on the Fourier basis by
+\begin{equation}\label{eq:CanonicalDiracPhasePlus}
+  F^+W^k=
+  \begin{cases}
+    \dfrac{k_1+ik_2}{|k|_2}W^k,&k\neq0,\\[2mm]
+    W^0,&k=0,
+  \end{cases}
+  \qquad F^-=(F^+)^*.
+\end{equation}
+Set \(F\) equal to the matrix in
+\eqref{eq:FredholmModuleChiralForm}.  Away from the kernel this is
+\(\mathcal D|\mathcal D|^{-1}\); the value at \(k=0\) is the
+finite-dimensional correction that exchanges the two constant spinors.
+
+\begin{theorem}\label{thm:CanonicalDiracFredholmModule}
+  The triple \((\mathcal H,F,\Gamma)\), with the representation \(\pi\) of
+  Chapter~48, is an even Fredholm module over \(A_\theta\).  On the smooth
+  algebra \(A_\theta^\infty\), it satisfies
+  \begin{equation}\label{eq:CanonicalPhaseSummability}
+    [F,\pi(a)]\in\mathcal L^q(\mathcal H)
+    \qquad\text{for every }q>2.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Formula \eqref{eq:CanonicalDiracPhasePlus} makes \(F\) a self-adjoint odd
+  unitary.  It remains to study its commutators.  Put
+  \[
+    f(k)=
+    \begin{cases}
+      (k_1+ik_2)/|k|_2,&k\neq0,\\
+      1,&k=0.
+    \end{cases}
+  \]
+  Left multiplication by \(W^\ell\) sends \(W^k\) to a scalar of modulus one
+  times \(W^{k+\ell}\).  Consequently
+  \([F^+,\lambda(W^\ell)]\) is a weighted shift whose weights have absolute
+  value
+  \[
+    |f(k+\ell)-f(k)|.
+  \]
+  The map \(x\mapsto(x_1+ix_2)/|x|_2\) has derivative of size
+  \(O(|x|_2^{-1})\).  After treating finitely many indices separately, the
+  mean-value theorem gives
+  \begin{equation}\label{eq:PhaseDifferenceEstimate}
+    |f(k+\ell)-f(k)|
+      \leq\frac{C_\ell}{1+|k|_2}.
+  \end{equation}
+  Hence the weights tend to zero, proving compactness.  Moreover,
+  \(\sum_k(1+|k|_2)^{-q}<\infty\) exactly when \(q>2\), so the same estimate
+  gives membership in \(\mathcal L^q\).
+
+  If \(a=\sum_\ell a_\ell W^\ell\) is smooth, its coefficients are Schwartz.
+  The constants in \eqref{eq:PhaseDifferenceEstimate} may be chosen to grow
+  at most polynomially in \(|\ell|\).  Therefore the series of commutators
+  converges in every \(\mathcal L^q\)-norm with \(q>2\), which proves
+  \eqref{eq:CanonicalPhaseSummability}.  Finally, Fourier polynomials are
+  norm dense in \(A_\theta\), and
+  \[
+    \|[F,\pi(a-b)]\|\leq2\|a-b\|.
+  \]
+  Thus compactness extends from polynomials to every \(a\in A_\theta\).
+\end{proof}
+
+The threshold \(q>2\) is another expression of spectral dimension two.  At
+the endpoint the commutator generally belongs only to a weak Schatten ideal;
+the ordinary Schatten estimate is deliberately stated with a strict
+inequality.
+
+\section{Compression by a projection}
+
+For \(p\in M_n(A_\theta)\), let \(p^\pm\) denote its represented action on
+\(\mathcal H^\pm\otimes\mathbb C^n\), and put
+\[
+  F_n^+=F^+\otimes I_n,
+  \qquad
+  F_n^-=F^-\otimes I_n.
+\]
+
+\begin{theorem}[Analytic index pairing]
+  \label{thm:CanonicalAnalyticIndexPairing}
+  For every projection \(p\in M_n(A_\theta)\), the compression
+  \begin{equation}\label{eq:CompressedPhaseOperator}
+    T_p=p^-F_n^+p^+:
+      p^+(\mathcal H^+\otimes\mathbb C^n)
+        \longrightarrow
+      p^-(\mathcal H^-\otimes\mathbb C^n)
+  \end{equation}
+  is Fredholm.  The formula
+  \begin{equation}\label{eq:CanonicalAnalyticIndexMap}
+    \operatorname{Ind}_{\mathcal D}([p]_0)=\Index(T_p)
+  \end{equation}
+  induces a group homomorphism
+  \[
+    \operatorname{Ind}_{\mathcal D}:K_0(A_\theta)\longrightarrow\mathbb Z.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Consider \(S_p=p^+F_n^-p^-\) in the opposite direction.  On the range of
+  \(p^+\),
+  \begin{align*}
+    S_pT_p-p^+
+      &=p^+F_n^-p^-F_n^+p^+-p^+\\
+      &=p^+F_n^-[p^-,F_n^+]p^+,
+  \end{align*}
+  which is compact.  Similarly,
+  \(T_pS_p-p^-\) is compact.  Atkinson's theorem from Chapter~10 proves
+  that \(T_p\) is Fredholm.
+
+  Block sums of projections give direct sums of the compressed operators,
+  so the index is additive.  If \(p\) and \(q\) are Murray--von Neumann
+  equivalent through a partial isometry \(v\), then the represented maps
+  induced by \(v\) identify their ranges, and the two compressed operators
+  are intertwined modulo the compact operator produced by \([F_n,v]\).
+  Their indices are equal.  Stabilization adds a compression by the zero
+  projection and changes nothing.
+
+  Finally, a norm-continuous path of projections may be divided into pieces
+  whose endpoints are unitarily conjugate by unitaries close to the identity.
+  The corresponding compressed Fredholm operators, transported to fixed
+  Hilbert spaces, form a norm-continuous path.  Local constancy of the
+  Fredholm index, proved in Chapter~10, gives homotopy invariance.  Thus the
+  additive map on projection classes descends to their Grothendieck group.
+\end{proof}
+
+\begin{example}[The free module]
+  For the identity projection, \(T_1=F^+\), which is unitary by construction.
+  Therefore
+  \begin{equation}\label{eq:AnalyticIndexUnitZero}
+    \operatorname{Ind}_{\mathcal D}([1]_0)=0.
+  \end{equation}
+  The analytic pairing detects twisting, not rank.
+\end{example}
+
+\begin{proposition}\label{prop:SmoothRepresentativeIndex}
+  Every class in \(K_0(A_\theta)\) is represented, after stabilization and
+  subtraction, by smooth projections.  If \(p\in M_n(A_\theta^\infty)\),
+  then \(\operatorname{Ind}_{\mathcal D}([p]_0)\) is also the index of the
+  chiral projective Dirac operator
+  \begin{equation}\label{eq:ProjectiveChiralDiracPreview}
+    \mathcal D_p^+
+      =p(D_1+iD_2)p:
+      p(H^1_\theta\otimes\mathbb C^n)
+        \longrightarrow p(\mathcal H_0\otimes\mathbb C^n).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Smooth holomorphic stability and the resulting identification of
+  \(K_0(A_\theta^\infty)\) with \(K_0(A_\theta)\) were proved in
+  Chapters~36 and~40.  For a smooth projection, the projective operator in
+  \eqref{eq:ProjectiveChiralDiracPreview} is elliptic on the projective
+  module.  Its bounded transform and the compression \(pF_n^+p\) have the
+  same order-zero principal symbol; their difference has order \(-1\) and is
+  compact by Corollary~\ref{cor:PsiDOCompactSobolevMapping}.  Compact perturbation
+  invariance of the index proves the second assertion.
+\end{proof}
+
+The last proposition moves the pairing back from the bounded phase to the
+differential operator.  This is essential: the phase makes Fredholmness and
+\(K\)-theoretic invariance transparent, while the differential operator has
+a square whose heat trace can be computed locally.
+
+\section{Orientation and the problem left open}
+
+The index map has now been constructed without using the Chern number.  We
+know from \eqref{eq:AnalyticIndexUnitZero} that it vanishes on the free
+generator, but its value on the Powers--Rieffel generator has not yet been
+computed.  That calculation is precisely the index theorem.
+
+The choice of chirality matters.  Our convention is fixed by
+\(\Gamma=\operatorname{diag}(1,-1)\) and by taking
+\(\mathcal D^+:\mathcal H^+\to\mathcal H^-\).  Replacing \(\Gamma\) by
+\(-\Gamma\), or pairing with \(F^-\) instead, reverses the index.  The next
+chapter will keep the convention already present in Chapter~48 and determine
+the resulting sign rather than choosing it retroactively.
+
+\chapter{The Local Index Formula on the Noncommutative Torus}
+\label{chap:LocalIndexFormulaTorus}
+
+We now prove that the analytic index of Chapter~52 is the topological charge
+constructed in Chapters~41 and~42, with the sign dictated by our chirality.
+The proof is the two-dimensional flat case of the noncommutative index
+theorem.  It uses the projective Dirac operator, the McKean--Singer
+supertrace and the leading heat coefficient.  In this form the argument is
+both local and completely adapted to the analytic machinery already
+developed in the book.
+
+The general relation between Fredholm modules, cyclic cohomology and index
+pairings is developed in Connes~\cite[Chapter~IV, Sections~1--2]{Connes1994};
+the differential-geometric index theorem for flows and its application to
+the rotation algebra originate in
+Connes~\cite[Theorems~9--10]{Connes1980Differential}.  We prove below the
+specialized formula needed for \(A_\theta\).
+
+\section{The Dirac operator with projective coefficients}
+
+Let \(p\in M_n(A_\theta^\infty)\) be a projection and set
+\[
+  E_p=p(\mathcal H_0\otimes\mathbb C^n).
+\]
+On the smooth projective module define the Grassmann covariant derivatives
+\begin{equation}\label{eq:ProjectiveCovariantDerivatives}
+  \nabla_j=pD_jp,
+  \qquad j=1,2,
+\end{equation}
+where \(D_j=-i\delta_j\).  Their curvature is
+
+\begin{lemma}\label{lem:ProjectiveCovariantCurvature}
+\begin{equation}\label{eq:ProjectiveDCommutatorCurvature}
+  [\nabla_1,\nabla_2]
+    =-C_p,
+  \qquad
+  C_p=p[\delta_1(p),\delta_2(p)]p.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+  Using \(p^2=p\) and
+  \(p\delta_j(p)p=0\), expand the commutator of \(pD_1p\) and \(pD_2p\).
+  The second-order terms cancel because \(D_1D_2=D_2D_1\), and the remaining
+  zero-order term is
+  \[
+    p[D_1(p),D_2(p)]p
+      =(-i)^2p[\delta_1(p),\delta_2(p)]p=-C_p.
+  \]
+\end{proof}
+
+On \(E_p\otimes\mathbb C^2\), define
+\begin{equation}\label{eq:ProjectiveDiracOperator}
+  \mathcal D_p=\gamma_1\nabla_1+\gamma_2\nabla_2
+    =\begin{pmatrix}
+       0&\nabla_1-i\nabla_2\\
+       \nabla_1+i\nabla_2&0
+     \end{pmatrix}.
+\end{equation}
+Its positive chiral part is the operator
+\(\mathcal D_p^+\) of
+\eqref{eq:ProjectiveChiralDiracPreview}.
+
+\begin{proposition}[Projective Lichnerowicz formula]
+  \label{prop:ProjectiveLichnerowiczFormula}
+  Let
+  \(L_p=\nabla_1^2+\nabla_2^2\).  Then
+  \begin{equation}\label{eq:ProjectiveLichnerowiczFormula}
+    \mathcal D_p^2=L_p-i\Gamma C_p.
+  \end{equation}
+  Equivalently,
+  \begin{equation}\label{eq:ProjectiveChiralSquares}
+    \mathcal D_p^-\mathcal D_p^+=L_p-iC_p,
+    \qquad
+    \mathcal D_p^+\mathcal D_p^-=L_p+iC_p.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The Clifford relations give
+  \[
+    \mathcal D_p^2
+      =\nabla_1^2+\nabla_2^2
+       +\gamma_1\gamma_2[\nabla_1,\nabla_2].
+  \]
+  Since \(\gamma_1\gamma_2=i\Gamma\), equation
+  \eqref{eq:ProjectiveDCommutatorCurvature} yields
+  \eqref{eq:ProjectiveLichnerowiczFormula}.  Restriction to the two
+  eigenspaces of \(\Gamma\) gives
+  \eqref{eq:ProjectiveChiralSquares}.
+\end{proof}
+
+\section{The leading heat coefficient on a projective module}
+
+Write \(\operatorname{Tr}_{\tau,n}=\tau\otimes\operatorname{Tr}_n\), as in
+Chapter~41.
+
+\begin{lemma}\label{lem:ProjectiveHeatLeadingCoefficient}
+  If \(B\in pM_n(A_\theta^\infty)p\), then
+  \begin{equation}\label{eq:ProjectiveHeatLeadingCoefficient}
+    \lim_{t\downarrow0}
+      t\operatorname{Tr}_{E_p}(Be^{-tL_p})
+      =\pi\operatorname{Tr}_{\tau,n}(B).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Give the complementary module \((1-p)\mathcal H_0^n\) its Grassmann
+  connection and form the direct-sum connection Laplacian
+  \(\widetilde L\) on \(\mathcal H_0^n\).  It commutes with \(p\), restricts
+  to \(L_p\), and has scalar principal symbol \(|\xi|_2^2I_n\).  Expanding
+  the two Grassmann connections shows that
+  \[
+    \widetilde L=(\Delta_\theta\otimes I_n)+Q_1+Q_0,
+  \]
+  where \(Q_j\) is a matrix differential operator of order at most \(j\)
+  with smooth coefficients.
+
+  Duhamel's formula, factored into two Hilbert--Schmidt heat operators,
+  together with the Sobolev heat estimates of
+  Theorem~\ref{thm:SobolevHeatEstimates}, gives
+  \begin{equation}\label{eq:HeatFirstOrderPerturbationEstimate}
+    \left\|e^{-t\widetilde L}
+       -e^{-t(\Delta_\theta\otimes I_n)}\right\|_1
+      =O(t^{-1/2})
+      \qquad(t\downarrow0).
+  \end{equation}
+  For completeness, the first Duhamel term contains one derivative and is
+  bounded by
+  \[
+    C\int_0^t(t-s)^{-1/2}s^{-1/2}\,ds\,t^{-1/2}
+      =O(t^{-1/2});
+  \]
+  every further term gains an additional time integral, while a zero-order
+  insertion is smaller.  The Volterra series converges for small \(t\), and
+  the semigroup law covers the remaining compact interval.  This proves
+  \eqref{eq:HeatFirstOrderPerturbationEstimate}.
+
+  Since \(B=pBp\), its trace on \(E_p\) may be computed on the full free
+  module.  The estimate above shows that multiplication by \(tB\) makes the
+  difference of the two heat traces tend to zero.  On the free module the
+  Fourier calculation of Proposition~\ref{prop:CanonicalHeatTraceSeries}
+  gives
+  \[
+    \operatorname{Tr}\bigl(Be^{-t(\Delta_\theta\otimes I_n)}\bigr)
+      =\operatorname{Tr}_{\tau,n}(B)
+        \sum_{k\in\mathbb Z^2}e^{-t|k|_2^2}.
+  \]
+  Formula \eqref{eq:GaussianPoissonIdentity} implies that \(t\) times the
+  last lattice sum tends to \(\pi\), proving
+  \eqref{eq:ProjectiveHeatLeadingCoefficient}.
+\end{proof}
+
+The lemma is the projective analogue of the localized heat formula in
+Chapter~51.  Only the scalar principal symbol contributes to the leading
+coefficient; connection terms enter one order later.
+
+\section{McKean--Singer and the local formula}
+
+\begin{lemma}[McKean--Singer cancellation]
+  \label{lem:McKeanSingerProjective}
+  For every \(t>0\),
+  \begin{equation}\label{eq:McKeanSingerProjective}
+    \Index(\mathcal D_p^+)
+      =\operatorname{Tr}(e^{-t\mathcal D_p^-\mathcal D_p^+})
+       -\operatorname{Tr}(e^{-t\mathcal D_p^+\mathcal D_p^-}).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  If \(\lambda>0\), the map \(\mathcal D_p^+\) identifies the
+  \(\lambda\)-eigenspace of
+  \(\mathcal D_p^-\mathcal D_p^+\) with that of
+  \(\mathcal D_p^+\mathcal D_p^-\); its inverse there is
+  \(\lambda^{-1}\mathcal D_p^-\).  Thus all positive-eigenvalue
+  contributions to the two heat traces cancel.  The remaining difference is
+  \[
+    \dim\ker\mathcal D_p^+-\dim\ker\mathcal D_p^-
+      =\Index(\mathcal D_p^+).
+  \]
+\end{proof}
+
+\begin{theorem}[Local index formula]
+  \label{thm:LocalIndexFormulaNoncommutativeTorus}
+  For every smooth projection \(p\in M_n(A_\theta^\infty)\),
+  \begin{equation}\label{eq:LocalIndexFormulaNoncommutativeTorus}
+    \operatorname{Ind}_{\mathcal D}([p]_0)
+      =2\pi i\,
+        \operatorname{Tr}_{\tau,n}
+          \bigl(p[\delta_1(p),\delta_2(p)]\bigr)
+      =-c_1(p).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  By Proposition~\ref{prop:SmoothRepresentativeIndex}, the analytic pairing
+  is \(\Index(\mathcal D_p^+)\).  Equations
+  \eqref{eq:ProjectiveChiralSquares} and
+  \eqref{eq:McKeanSingerProjective} give
+  \[
+    \Index(\mathcal D_p^+)
+      =\operatorname{Tr}(e^{-t(L_p-iC_p)})
+       -\operatorname{Tr}(e^{-t(L_p+iC_p)}).
+  \]
+  Duhamel's formula for the bounded zero-order perturbations \(\pm iC_p\)
+  yields
+  \begin{align*}
+    \operatorname{Tr}(e^{-t(L_p-iC_p)})
+      &=\operatorname{Tr}(e^{-tL_p})
+        +it\operatorname{Tr}(C_pe^{-tL_p})+o(1),\\
+    \operatorname{Tr}(e^{-t(L_p+iC_p)})
+      &=\operatorname{Tr}(e^{-tL_p})
+        -it\operatorname{Tr}(C_pe^{-tL_p})+o(1).
+  \end{align*}
+  Indeed, the second Duhamel remainder is bounded by a constant times
+  \(t^2\operatorname{Tr}(e^{-ctL_p})=O(t)\).  Subtracting and applying
+  Lemma~\ref{lem:ProjectiveHeatLeadingCoefficient} gives
+  \[
+    \Index(\mathcal D_p^+)
+      =2\pi i\operatorname{Tr}_{\tau,n}(C_p).
+  \]
+  Since \(pC_p=C_p\) and the matrix trace is cyclic,
+  \[
+    \operatorname{Tr}_{\tau,n}(C_p)
+      =\operatorname{Tr}_{\tau,n}
+         \bigl(p[\delta_1(p),\delta_2(p)]\bigr).
+  \]
+  Comparing with \eqref{eq:ProjectionChernNumber} proves the last equality
+  and completes the proof.
+\end{proof}
+
+The sign is not an inconsistency.  Chapter~41 fixed the orientation
+\(\varepsilon_1\wedge\varepsilon_2\), while Chapter~48 fixed
+\(\Gamma=\operatorname{diag}(1,-1)\) and the positive chiral operator
+\(D_1+iD_2\).  With these simultaneous choices the analytic pairing is
+\(-c_1\).  Pairing with \(\mathcal D_p^-\), or reversing the grading, gives
+\(+c_1\).
+
+\section{The residue cocycle}
+
+The same local formula can be written entirely in terms of the critical
+spectral residue developed in Chapters~50--51.  For
+\(a_0,a_1,a_2\in A_\theta^\infty\), define
+\begin{equation}\label{eq:CanonicalResidueIndexCocycle}
+  \chi_{\mathcal D}(a_0,a_1,a_2)
+    =-\operatorname{Tr}_\omega\!\left(
+       \Gamma\pi(a_0)[\mathcal D,\pi(a_1)]
+       [\mathcal D,\pi(a_2)]
+       |\mathcal D|^{-2}(1-P_0)
+      \right).
+\end{equation}
+
+\begin{proposition}\label{prop:ResidueCocycleEqualsFundamental}
+  The expression \eqref{eq:CanonicalResidueIndexCocycle} is independent of
+  \(\omega\) and
+  \begin{equation}\label{eq:ResidueCocycleEqualsFundamental}
+    \chi_{\mathcal D}=-\Phi,
+  \end{equation}
+  where \(\Phi\) is the fundamental cyclic two-cocycle of
+  \eqref{eq:TorusFundamentalCocycle}.  Consequently,
+  \begin{equation}\label{eq:IndexAsResidueCocyclePairing}
+    \operatorname{Ind}_{\mathcal D}([p]_0)
+      =\chi_{\mathcal D}^{(n)}(p,p,p)
+      =-\langle\Phi,[p]_0\rangle.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Put \(x_j=D_j(a_1)\) and \(y_j=D_j(a_2)\).  Taking the ordinary trace on
+  the two-dimensional spinor factor gives
+  \[
+    \operatorname{Tr}_{\mathbb C^2}
+      \bigl(\Gamma(\gamma_1x_1+\gamma_2x_2)
+        (\gamma_1y_1+\gamma_2y_2)\bigr)
+      =2i(x_1y_2-x_2y_1).
+  \]
+  Since \(D_j=-i\delta_j\), the right-hand side is
+  \[
+    -2i\bigl(delta_1(a_1)\delta_2(a_2)
+             -\delta_2(a_1)\delta_1(a_2)\bigr).
+  \]
+  On one spinor copy, the critical Dixmier formula of Chapter~50 is
+  \[
+    \operatorname{Tr}_\omega
+      \bigl(\lambda(b)\Delta_\theta^{-1}(1-P_{\ker\Delta})\bigr)
+      =\pi\tau(b),
+  \]
+  exactly half the value on the doubled spinor space.  Substitution into
+  \eqref{eq:CanonicalResidueIndexCocycle} gives
+  \[
+    \chi_{\mathcal D}(a_0,a_1,a_2)
+      =2\pi i\,\tau\!\left(
+        a_0(\delta_1(a_1)\delta_2(a_2)
+             -\delta_2(a_1)\delta_1(a_2))\right)
+      =-\Phi(a_0,a_1,a_2).
+  \]
+  This also proves independence of \(\omega\).  Evaluation on a projection
+  and Theorem~\ref{thm:LocalIndexFormulaNoncommutativeTorus} yield
+  \eqref{eq:IndexAsResidueCocyclePairing}.
+\end{proof}
+
+Thus the local cocycle is not an additional invariant: it is exactly the
+negative of the fundamental cocycle already constructed differentially in
+Chapter~42.  The residue calculation explains why that cocycle is the Chern
+character of the canonical analytic \(K\)-homology class.
+
+\section{Evaluation on the two generators}
+
+\begin{theorem}[Index coordinates]
+  \label{thm:CanonicalIndexCoordinates}
+  Under the coordinates
+  \[
+    (m,n)\longmapsto m[1]_0+n[p_\theta]_0
+      \quad\text{in }K_0(A_\theta),
+  \]
+  the analytic index pairing is
+  \begin{equation}\label{eq:CanonicalIndexCoordinates}
+    \operatorname{Ind}_{\mathcal D}(m,n)=n.
+  \end{equation}
+  In particular,
+  \begin{equation}\label{eq:PowersRieffelAnalyticIndex}
+    \operatorname{Ind}_{\mathcal D}([p_\theta]_0)=1.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Theorem~\ref{thm:ChernCoordinatesRotationAlgebra} gives
+  \(c_1(m,n)=-n\).  Applying
+  Theorem~\ref{thm:LocalIndexFormulaNoncommutativeTorus} proves
+  \eqref{eq:CanonicalIndexCoordinates}; the Powers--Rieffel class has
+  coordinates \((0,1)\).
+\end{proof}
+
+\begin{example}[General Powers--Rieffel modules]
+  Let \(\beta=|p-q\theta|\in(0,1)\) and let \(e\) be the smooth
+  Powers--Rieffel projection of trace \(\beta\) considered in
+  Corollary~\ref{cor:ChernNumberPowersRieffelModules}.  Then
+  \[
+    \operatorname{Ind}_{\mathcal D}([e]_0)
+      =\begin{cases}
+         -q,&p-q\theta>0,\\
+         q,&p-q\theta<0.
+       \end{cases}
+  \]
+  The irrational Murray--von Neumann dimension \(\beta\) and the integral
+  Fredholm index therefore record complementary coordinates of the same
+  projective module.
+\end{example}
+
+\begin{example}[The commutative comparison]
+  When \(\theta=0\), a smooth projection represents a vector bundle over the
+  ordinary two-torus.  The operator \(\mathcal D_p^+\) is the flat chiral
+  Dirac operator coupled to its Grassmann connection, and
+  \eqref{eq:LocalIndexFormulaNoncommutativeTorus} is the two-dimensional
+  Atiyah--Singer formula.  The noncommutative deformation changes the
+  multiplication and the available projections, but not the local shape of
+  the index density.
+\end{example}
+
+We have now reached the promised synthesis:
+\[
+  \boxed{
+  \operatorname{Index}(pF^+p)
+    =\operatorname{Index}(\mathcal D_p^+)
+    =-c_1(p)
+    =-\langle\Phi,[p]\rangle.}
+\]
+The left side is analytic, the middle expression is differential, and the
+right side is cyclic-cohomological.  Their equality is the index theorem for
+the canonical noncommutative two-torus with the orientation and chirality
+conventions of this book.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

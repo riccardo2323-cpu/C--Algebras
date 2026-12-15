@@ -271,10 +271,23 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     `Res_{s=2} zeta_a(s)=4 pi tau(a)`, and the equality of heat, zeta and
     Dixmier notions of noncommutative volume.
 
-Chapters 46--51 are complete. The next chapter should pass from volume
-residues to index pairings and their local representatives, using the
-canonical even spectral triple and the cyclic cocycles already constructed
-in Chapter 42.
+52. **Fredholm modules and the analytic index pairing**: even Fredholm
+    modules, the normalized phase of the canonical Dirac operator, explicit
+    compactness and `L^q` summability for `q>2`, compression by projections,
+    and the analytic homomorphism `Ind_D:K_0(A_theta)->Z`.
+
+53. **The local index formula on the noncommutative torus**: projective
+    Grassmann--Dirac operators, the projective Lichnerowicz identity, the
+    leading projective heat coefficient, McKean--Singer cancellation, and
+    the fully normalized formula
+    `Ind_D([p])=2 pi i tau(p[delta_1(p),delta_2(p)])=-c_1(p)`.  The residue
+    cocycle is identified with `-Phi`, and the Powers--Rieffel generator has
+    index `1`.
+
+Chapters 46--53 are complete. Chapter 53 is a natural endpoint for the
+flat spectral geometry developed in Part VI. The next structural decision is
+whether to close Part VI here or add a conformal-deformation chapter before
+opening Part VII.
 
 ## Principal sources already used
 

@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 51.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 53.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -104,6 +104,21 @@ Last updated: 15 December 2026.
   identifies the heat coefficient, half the zeta residue and the Dixmier
   trace as the same noncommutative volume.  The principal source is Connes,
   with all flat-torus calculations proved directly.
+- Chapter 52, **Fredholm Modules and the Analytic Index Pairing**, constructs
+  the normalized phase of the canonical Dirac operator, proves compactness
+  and `L^q` summability of its commutators for every `q>2`, and constructs the
+  Fredholm homomorphism `Ind_D:K_0(A_theta)->Z` by compression with
+  projections.  It also identifies the bounded compression with the smooth
+  projective chiral Dirac operator.
+- Chapter 53, **The Local Index Formula on the Noncommutative Torus**, proves
+  the projective Lichnerowicz formula, the leading projective heat
+  coefficient and McKean--Singer cancellation, and derives
+  `Ind_D([p])=2 pi i tau(p[delta_1(p),delta_2(p)])=-c_1(p)`.  It identifies
+  the residue cocycle with `-Phi`, obtains the coordinate formula
+  `Ind_D(m,n)=n`, and computes index `1` on the Powers--Rieffel generator.
+  The sign is checked against the grading and orientation conventions fixed
+  in Chapters 41 and 48.  The principal sources are Connes 1980 and Connes
+  1994, with the flat two-dimensional heat proof written out in full.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -129,7 +144,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 488 PDF pages.
+- Current length: 498 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -137,10 +152,11 @@ Last updated: 15 December 2026.
 
 ## Immediate next decision
 
-The next chapter should develop the index pairing of the canonical even
-spectral triple and connect its Fredholm formulation with the cyclic
-two-cocycle already constructed in Chapter 42.  The exact scope should be
-fixed against Connes before introducing any general local-index machinery.
+Chapter 53 gives a natural endpoint to the flat spectral-geometric arc of
+Part VI.  The next decision is whether to close Part VI here and open Part
+VII, or first add a chapter on conformal perturbations and scalar curvature.
+The latter option requires selecting and checking additional primary sources
+before drafting.
 
 ## Longer-term targets
 
