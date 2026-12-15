@@ -5,7 +5,7 @@ Last updated: 15 December 2026.
 ## Completed
 
 - Parts I--IV are present in `C_-algebras.tex` through Chapter 35.
-- Part V is complete through Chapter 45. Part VI is complete through Chapter 54.
+- Part V is complete through Chapter 45. Part VI is complete through Chapter 55.
   Chapter 36, **The Smooth Noncommutative Torus**,
   proves the equivalence between smooth vectors and Schwartz Fourier
   coefficients, constructs the Frechet *-algebra topology, develops the
@@ -126,6 +126,14 @@ Last updated: 15 December 2026.
   coefficients that `zeta_{L_{omega,h}}(0)=-1` and
   `A_2(1,L_{omega,h})=0`. Its principal sources are Connes--Tretkoff,
   Fathizadeh--Khalkhali and Connes--Moscovici.
+- Chapter 55, **Local Modular Scalar Curvature**, proves the expansional and
+  rearrangement lemmas, computes the complete resolvent-symbol terms through
+  order `-4`, and derives the local density
+  `R_{omega,h}` from the explicit modular functions `K_0` and `H_0`. It
+  recovers Gauss--Bonnet locally, treats the commutative limit and concrete
+  dilatons, and proves that the first genuinely noncommutative correction at
+  the flat metric is cubic. Its principal sources are
+  Fathizadeh--Khalkhali, Connes--Moscovici and Lesch.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -151,7 +159,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 505 PDF pages.
+- Current length: 513 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -159,14 +167,12 @@ Last updated: 15 December 2026.
 
 ## Immediate next block
 
-Write Chapter 55 on local modular scalar curvature. Its essential tasks are
-to prove the rearrangement lemma, derive the one- and two-variable modular
-functions in the localized heat coefficient, identify the resulting
-curvature density, and recover the integrated Gauss--Bonnet identity from
-Chapter 54. The principal sources have already been selected:
-Connes--Moscovici, Fathizadeh--Khalkhali and Lesch. Do not hide the
-rearrangement argument behind a citation or silently change the modular
-normalization fixed in Chapter 54.
+Part VI can now be closed after Chapter 55. Before drafting Part VII, fix its
+precise first target and dependency chain. The current project proposes
+approximation of differential, spectral and modular structures, but the
+first chapter must select one notion of convergence and one sourced theorem
+rather than combining propinquity for algebras, spectral triples and modules
+without distinction.
 
 ## Longer-term targets
 

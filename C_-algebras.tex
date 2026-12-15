@@ -29448,6 +29448,518 @@ and in the noncommutative case it depends on the modular operator
 chapter develops the rearrangement mechanism that produces those functions
 and computes the resulting scalar-curvature density.
 
+\chapter{Local Modular Scalar Curvature}
+\label{chap:LocalModularScalarCurvature}
+
+The Gauss--Bonnet theorem of Chapter~54 determines the integral of the
+constant heat coefficient, but not its local density.  We now compute that
+density.  The decisive point is that the factors produced by the resolvent
+parametrix cannot be commuted past one another.  Radial integration instead
+turns them into functions of the modular operator
+\(\boldsymbol\Delta_h=e^{-h}(\,cdot\,)e^h\).
+
+The calculation follows Fathizadeh--Khalkhali
+\cite[Sections~3--5]{FathizadehKhalkhali2013Scalar} and
+Connes--Moscovici \cite[Sections~3 and~6]{ConnesMoscovici2014}.  We formulate
+the rearrangement step in the precise multivariable form proved by Lesch
+\cite[Theorem~3.4 and Corollary~3.5]{Lesch2017DividedDifferences}.  Throughout
+the chapter
+\[
+  \ell=\log k=\frac h2,
+  \qquad \nabla=\nabla_h=\log\boldsymbol\Delta_h=-\operatorname{ad}_h.
+\]
+
+\section{Modular functional calculus}
+
+Let \(E=L_h-R_h\) on \(\mathcal H_0\).  Since the commuting operators
+\(L_h\) and \(R_h\) are bounded and self-adjoint, so is \(E\), and
+\(\nabla=-E\).  In particular, ordinary continuous functional calculus
+defines \(f(\nabla)\).  Products require a multivariable version.
+
+\begin{definition}\label{def:ModularMultivariableCalculus}
+  Let \(F\) be smooth on a neighborhood of the joint spectrum of
+  \((\nabla^{(1)},\ldots,\nabla^{(p)})\), where \(\nabla^{(j)}\) acts on the
+  \(j\)-th factor of the completed projective tensor product
+  \((A_\theta^\infty)^{\widehat\otimes p}\).  For
+  \(b_1,\ldots,b_p\in A_\theta^\infty\), write
+  \[
+    F(\nabla^{(1)},\ldots,\nabla^{(p)})(b_1\cdots b_p)
+  \]
+  for the image under multiplication of
+  \(F(\nabla^{(1)},\ldots,\nabla^{(p)})(b_1\otimes\cdots\otimes b_p)\).
+\end{definition}
+
+For a Schwartz extension of \(F\), Fourier inversion gives the concrete
+formula
+\begin{equation}\label{eq:ModularMultivariableFourier}
+  F(\nabla^{(1)},\ldots,\nabla^{(p)})(b_1\cdots b_p)
+   =\int_{\mathbb R^p}\widehat F(t)
+      e^{it_1\nabla}(b_1)\cdots e^{it_p\nabla}(b_p)\,dt.
+\end{equation}
+Different Schwartz extensions give the same result because only the compact
+joint spectrum is used.  Formula \eqref{eq:ModularMultivariableFourier} also
+shows that the construction preserves the smooth algebra.
+
+\begin{lemma}[Trace contraction]\label{lem:ModularTraceContraction}
+  For every smooth one-variable function \(f\) and every
+  \(x\in A_\theta^\infty\),
+  \begin{equation}\label{eq:ModularTraceOneVariable}
+    \tau(f(\nabla)(x))=f(0)\tau(x).
+  \end{equation}
+  If \(F(s,t)=-F(t,s)\), then for every self-adjoint \(x\),
+  \begin{equation}\label{eq:ModularTraceAntisymmetric}
+    \tau\bigl(F(\nabla^{(1)},\nabla^{(2)})(x^2)\bigr)=0.
+  \end{equation}
+  More generally, if \(x,y\) are self-adjoint, the two expressions obtained
+  by interchanging \(x,y\) and the variables of \(F\) have the same trace.
+\end{lemma}
+
+\begin{proof}
+  The automorphisms \(e^{it\nabla}\) are inner and hence preserve \(\tau\).
+  Fourier inversion therefore gives
+  \[
+    \tau(f(\nabla)(x))
+      =\int_{\mathbb R}\widehat f(t)\tau(x)\,dt=f(0)\tau(x).
+  \]
+  For the second assertion, traciality and invariance give
+  \begin{align*}
+    \tau\bigl(e^{is\nabla}(x)e^{it\nabla}(y)\bigr)
+      &=\tau\bigl(e^{it\nabla}(y)e^{is\nabla}(x)\bigr).
+  \end{align*}
+  Insert this identity into the two-variable version of
+  \eqref{eq:ModularMultivariableFourier} and interchange \(s,t\).  Taking
+  \(x=y\) and an antisymmetric \(F\) makes the resulting number equal to its
+  negative.
+\end{proof}
+
+\begin{lemma}[Expansional formula]\label{lem:ModularExpansionalFormula}
+  If \(a=a^*\) and \(b\) belong to a unital Banach algebra, then
+  \begin{equation}\label{eq:ModularExpansionalFormula}
+    e^{a+b}=e^a+
+      \sum_{n\geq1}
+       \int_{0\leq s_n\leq\cdots\leq s_1\leq1}
+       e^{(1-s_1)a}b e^{(s_1-s_2)a}b\cdots b e^{s_na}\,ds.
+  \end{equation}
+  The series converges absolutely in norm.  In particular, for any
+  continuous derivation \(d\),
+  \begin{equation}\label{eq:DerivativeExponential}
+    e^{-a}d(e^a)=\int_0^1e^{-sa}d(a)e^{sa}\,ds
+      =\frac{1-e^{-\operatorname{ad}_a}}{\operatorname{ad}_a}(d(a)),
+  \end{equation}
+  with the quotient interpreted by its entire extension at zero.
+\end{lemma}
+
+\begin{proof}
+  Put \(u(t)=e^{-ta}e^{t(a+b)}\).  Differentiation gives
+  \(u'(t)=e^{-ta}be^{ta}u(t)\), \(u(0)=1\).  Picard iteration of this
+  integral equation produces \eqref{eq:ModularExpansionalFormula}; the
+  \(n\)-th term is bounded by
+  \(e^{2\|a\|}\|b\|^n/n!\).  To obtain
+  \eqref{eq:DerivativeExponential}, apply the first variation of the same
+  formula to \(a+\varepsilon d(a)\), or differentiate
+  \(e^{(1-s)a}d(e^{sa})\) with respect to \(s\).  The final equality follows
+  by integrating the norm-convergent exponential series for
+  \(e^{s\operatorname{ad}_a}\).
+\end{proof}
+
+\section{The rearrangement lemma}
+
+For a positive invertible element \(A\), put
+\(\Delta_A(b)=A^{-1}bA\).  On a product \(b_1\cdots b_p\), let
+\(\Delta_A^{(j)}\) act on the \(j\)-th factor.
+
+\begin{theorem}[Rearrangement lemma]\label{thm:ModularRearrangementLemma}
+  Let \(A=e^a\) with \(a=a^*\), and let
+  \(f_0,\ldots,f_p:[0,\infty)\to\mathbb C\) be smooth.  Assume that the
+  functions and all derivatives occurring below decay sufficiently rapidly
+  that the integrals converge uniformly when their arguments range over a
+  compact subset of \((0,\infty)\).  Define
+  \begin{equation}\label{eq:RearrangementFunction}
+    F(s_1,\ldots,s_p)
+      =\int_0^\infty
+         f_0(u)f_1(us_1)\cdots f_p(us_p)\,du.
+  \end{equation}
+  Then, for \(b_1,\ldots,b_p\) in the algebra,
+  \begin{align}
+   &\int_0^\infty
+      f_0(uA)b_1f_1(uA)\cdots b_pf_p(uA)\,du
+      \notag\\
+   &\quad=A^{-1}
+     F\bigl(\Delta_A^{(1)},
+       \Delta_A^{(1)}\Delta_A^{(2)},\ldots,
+       \Delta_A^{(1)}\cdots\Delta_A^{(p)}\bigr)
+       (b_1\cdots b_p).
+    \label{eq:ModularRearrangementLemma}
+  \end{align}
+\end{theorem}
+
+\begin{proof}
+  Let \(A^{(0)},\ldots,A^{(p)}\) denote the commuting copies of \(A\) in the
+  tensor-product functional calculus, and let \(\gamma\) multiply the tensor
+  factors after inserting \(b_1\otimes\cdots\otimes b_p\).  The left-hand
+  side of \eqref{eq:ModularRearrangementLemma} is obtained by applying
+  \(\gamma\) to the joint functional calculus of
+  \[
+    \int_0^\infty
+      f_0(uA^{(0)})f_1(uA^{(1)})\cdots f_p(uA^{(p)})\,du.
+  \]
+  On the scalar joint spectrum, write the spectral variables as
+  \(x_0,\ldots,x_p>0\).  The substitution \(v=ux_0\) gives the pointwise
+  identity
+  \[
+    \int_0^\infty\prod_{j=0}^pf_j(ux_j)\,du
+      =x_0^{-1}F\left(\frac{x_1}{x_0},\ldots,
+                       \frac{x_p}{x_0}\right).
+  \]
+  The assumed estimates make both sides Bochner integrable in every smooth
+  seminorm, so this scalar identity passes through the joint spectral
+  integral.
+
+  It remains to identify the ratios after applying \(\gamma\).  Moving a
+  copy of \(A\) across the first \(j\) inserted factors repeatedly uses
+  \(bA=A\Delta_A(b)\); consequently \(x_j/x_0\) becomes
+  \(\Delta_A^{(1)}\cdots\Delta_A^{(j)}\), while \(x_0^{-1}\) becomes the
+  leading factor \(A^{-1}\).  Substitution into the preceding scalar
+  identity gives exactly \eqref{eq:ModularRearrangementLemma}.
+\end{proof}
+
+\begin{remark}
+  The cumulative variables in \eqref{eq:ModularRearrangementLemma} are
+  essential.  Replacing them by independent copies of \(\Delta_A\) is the
+  tempting but incorrect commutative rearrangement.  The two-variable
+  curvature function below is precisely the record of this failure of
+  commutativity.
+\end{remark}
+
+\section{The resolvent calculation}
+
+Write
+\[
+  q_\omega(\xi)
+    =\xi_1^2+2\omega_1\xi_1\xi_2+|\omega|^2\xi_2^2.
+\]
+The following proposition is the calculational bridge between the symbolic
+calculus of Chapters~44--45 and the rearrangement lemma.
+
+\begin{proposition}\label{prop:ConformalResolventSymbols}
+  The complete symbol of \(L_{\omega,h}=k\Delta_\omega k\) is
+  \(a_2+a_1+a_0\), where
+  \begin{align}
+    a_2(\xi)&=k^2q_\omega(\xi),
+      \label{eq:ConformalSymbolA2}\\
+    a_1(\xi)&=k\sum_{j=1}^2
+      \partial_{\xi_j}q_\omega(\xi)D_j(k),
+      \label{eq:ConformalSymbolA1}\\
+    a_0(\xi)&=\frac{k}{2}\sum_{i,j=1}^2
+      \partial_{\xi_i}\partial_{\xi_j}q_\omega(\xi)D_iD_j(k).
+      \label{eq:ConformalSymbolA0}
+  \end{align}
+  For \(\lambda\) off the positive real axis, the symbol
+  \(b(\xi,\lambda)\sim b_0+b_1+b_2+\cdots\) of
+  \((L_{\omega,h}-\lambda)^{-1}\) is determined through degree \(-4\) by
+  \begin{align}
+    b_0={}&(a_2-\lambda)^{-1},
+      \label{eq:ConformalResolventB0}\\
+    b_1={}&-b_0\left(a_1b_0+
+      \sum_j(\partial_{\xi_j}a_2)D_jb_0\right),
+      \label{eq:ConformalResolventB1}\\
+    b_2={}&-b_0\left(
+       a_0b_0+a_1b_1
+       +\sum_j(\partial_{\xi_j}a_1)D_jb_0
+       +\sum_j(\partial_{\xi_j}a_2)D_jb_1\right.\notag\\
+      &\left.\hspace{35mm}
+       +\frac12\sum_{i,j}
+          (\partial_{\xi_i}\partial_{\xi_j}a_2)D_iD_jb_0
+      \right).
+      \label{eq:ConformalResolventB2}
+  \end{align}
+  Finally,
+  \begin{equation}\label{eq:LocalHeatCoefficientFromB2}
+    A_2(a,L_{\omega,h})
+      =\tau\!\left(a\frac{1}{2\pi i}
+        \int_{\mathbb R^2}\int_\Gamma e^{-\lambda}
+          b_2(\xi,\lambda)\,d\lambda\,d\xi\right),
+  \end{equation}
+  where \(\Gamma\) is a clockwise contour around \([0,\infty)\), with the
+  orientation convention inherited from the heat-resolvent formula.
+\end{proposition}
+
+\begin{proof}
+  Apply the composition formula
+  \eqref{eq:PseudodifferentialCompositionExpansion} first to
+  \(k\#q_\omega\) and then to \((kq_\omega)\#k\).  Since
+  \(q_\omega\) is scalar and quadratic, the expansion stops after two
+  \(\xi\)-derivatives and gives
+  \eqref{eq:ConformalSymbolA2}--\eqref{eq:ConformalSymbolA0}.
+
+  Next impose
+  \[
+    (a_2+a_1+a_0-\lambda)\#(b_0+b_1+b_2+\cdots)\sim1.
+  \]
+  The homogeneous components of degrees \(0,-1,-2\) give successively
+  \eqref{eq:ConformalResolventB0},
+  \eqref{eq:ConformalResolventB1}, and
+  \eqref{eq:ConformalResolventB2}.  No term is suppressed: the last sum in
+  \eqref{eq:ConformalResolventB2} is the entire contribution with two
+  \(\xi\)-derivatives.
+
+  The contour representation of the heat operator turns the homogeneous
+  resolvent term of order \(-4\) into the coefficient of \(t^0\).  The
+  trace formula for pseudodifferential operators then gives
+  \eqref{eq:LocalHeatCoefficientFromB2}; the normalization agrees with the
+  flat calculation in Proposition~\ref{prop:GeneralFlatHeatAsymptotic}.
+\end{proof}
+
+\section{The local curvature density}
+
+Introduce the quadratic expression
+\begin{align}
+  \mathcal Q_\omega(\ell)={}&D_1(\ell)D_1(\ell)
+    +\omega_1\bigl(D_1(\ell)D_2(\ell)
+                   +D_2(\ell)D_1(\ell)\bigr)\notag\\
+    &+|\omega|^2D_2(\ell)D_2(\ell).
+  \label{eq:ConformalQuadraticDilaton}
+\end{align}
+Define the initially meromorphic functions
+\begin{equation}\label{eq:CurvatureFunctionKZero}
+  \mathsf K_0(s)
+   =\frac{-2+s\coth(s/2)}{s\sinh(s/2)}
+\end{equation}
+and
+\begin{equation}\label{eq:CurvatureFunctionHZero}
+  \mathsf H_0(s,t)=
+  \frac{
+    t(s+t)\cosh s-s(s+t)\cosh t
+    +(s-t)\bigl(s+t+\sinh s+\sinh t-\sinh(s+t)\bigr)
+  }{
+    st(s+t)\sinh(s/2)\sinh(t/2)\sinh^2((s+t)/2)
+  }.
+\end{equation}
+All apparent singularities are assigned their removable values.
+
+\begin{lemma}\label{lem:CurvatureFunctionsSmooth}
+  The functions \(\mathsf K_0\) and \(\mathsf H_0\) extend smoothly across
+  their apparent singular sets.  Moreover,
+  \begin{equation}\label{eq:CurvatureFunctionsAtOrigin}
+    \mathsf K_0(0)=\frac13,
+    \qquad \mathsf H_0(0,0)=0,
+  \end{equation}
+  and
+  \begin{equation}\label{eq:CurvatureHAntisymmetry}
+    \mathsf H_0(t,s)=-\mathsf H_0(s,t).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Away from \(s=0\), \(t=0\), and \(s+t=0\), the assertions are immediate.
+  Taylor expansion of the numerator and denominator along each of these
+  three lines shows cancellation to the required order.  At the common
+  intersection,
+  \begin{align*}
+    \mathsf K_0(s)&=\frac13-\frac{7s^2}{360}+O(s^4),\\
+    \mathsf H_0(s,t)&=-\frac{s}{45}+\frac{t}{45}
+       +O\bigl((|s|+|t|)^3\bigr).
+  \end{align*}
+  These convergent power series prove smooth removability at the origin;
+  translating the same expansions along the three lines gives smoothness
+  everywhere.  Interchanging \(s,t\) changes the sign of the numerator and
+  leaves the denominator fixed, proving
+  \eqref{eq:CurvatureHAntisymmetry}.
+\end{proof}
+
+\begin{theorem}[Local modular scalar curvature]
+  \label{thm:LocalModularScalarCurvature}
+  For every \(a\in A_\theta^\infty\),
+  \begin{equation}\label{eq:LocalCurvatureHeatCoefficient}
+    A_2(a,L_{\omega,h})=\tau(a\mathcal R_{\omega,h}),
+  \end{equation}
+  where the scalar-curvature density relative to the canonical trace is
+  \begin{equation}\label{eq:LocalModularScalarCurvature}
+    \boxed{
+    \mathcal R_{\omega,h}
+      =-\frac{\pi}{\omega_2}\left(
+       \mathsf K_0(\nabla)(\Delta_\omega\ell)
+       +\mathsf H_0(\nabla^{(1)},\nabla^{(2)})
+          (\mathcal Q_\omega(\ell))
+       \right).}
+  \end{equation}
+  Thus
+  \begin{equation}\label{eq:LocalZetaCurvature}
+    \zeta_{L_{\omega,h}}(a,0)
+      =\tau(a\mathcal R_{\omega,h})
+       -\operatorname{Tr}(P_{\omega,h}aP_{\omega,h}),
+  \end{equation}
+  where
+  \[
+    \zeta_{L_{\omega,h}}(a,z)
+      =\operatorname{Tr}\bigl(aL_{\omega,h}^{-z}(1-P_{\omega,h})\bigr)
+  \]
+  and \(P_{\omega,h}\) projects onto
+  \(\ker L_{\omega,h}=\mathbb Ck^{-1}\).  Explicitly,
+  \begin{equation}\label{eq:ConformalKernelCompression}
+    \operatorname{Tr}(P_{\omega,h}aP_{\omega,h})
+      =\frac{\tau(ae^{-h})}{\tau(e^{-h})}
+      =\varphi_h^{\mathrm n}(a).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Substitute \eqref{eq:ConformalResolventB0} into
+  \eqref{eq:ConformalResolventB1}, and then both into
+  \eqref{eq:ConformalResolventB2}.  Every term is a finite sum of products
+  of derivatives of \(k\) separated by factors
+  \((k^2q_\omega(\xi)-\lambda)^{-m}\).  Make the linear change of radial
+  variables
+  \[
+    \eta_1=\xi_1+\omega_1\xi_2,
+    \qquad \eta_2=\omega_2\xi_2,
+  \]
+  whose Jacobian is \(\omega_2^{-1}\) and for which
+  \(q_\omega(\xi)=|\eta|^2\).  Angular integration leaves precisely the
+  invariant contractions \(\Delta_\omega\ell\) and
+  \(\mathcal Q_\omega(\ell)\).
+
+  The remaining radial terms have the form covered by Theorem
+  \ref{thm:ModularRearrangementLemma}, with \(A=k^2=e^h\).  Hence
+  \(\Delta_A=\boldsymbol\Delta_h\), and the cumulative modular variables
+  combine the radial integrals into one- and two-variable functions.  Using
+  Lemma~\ref{lem:ModularExpansionalFormula} to replace
+  \(k^{-1}D_j(k)\) and \(k^{-1}D_iD_j(k)\) by expressions in
+  \(D_j(\ell)\) and \(D_iD_j(\ell)\), their scalar coefficients reduce to
+  \begin{align*}
+    \mathsf K_0(s)
+      &=\frac{2e^{s/2}\bigl(2+e^s(-2+s)+s\bigr)}
+              {(e^s-1)^2s},\\
+    \mathsf H_0(s,t)
+      &=\frac{
+        t(s+t)\cosh s-s(s+t)\cosh t
+        +(s-t)(s+t+\sinh s+\sinh t-\sinh(s+t))}
+       {st(s+t)\sinh(s/2)\sinh(t/2)\sinh^2((s+t)/2)}.
+  \end{align*}
+  The first expression equals \eqref{eq:CurvatureFunctionKZero}.  The
+  contour integral supplies the sign in
+  \eqref{eq:LocalModularScalarCurvature}, the angular integral supplies
+  \(\pi\), and the linear change of variables supplies
+  \(\omega_2^{-1}\).  Inserting the result into
+  \eqref{eq:LocalHeatCoefficientFromB2} proves
+  \eqref{eq:LocalCurvatureHeatCoefficient}.
+
+  Finally, the localized Mellin argument of Lemma
+  \ref{lem:ZetaValueConstantHeatCoefficient} gives
+  \eqref{eq:LocalZetaCurvature}; the only additional term is the compression
+  to the one-dimensional kernel.
+\end{proof}
+
+\begin{remark}
+  The element \(\mathcal R_{\omega,h}\) is a curvature density relative to
+  the fixed trace \(\tau\).  In the commutative case it is the classical
+  scalar curvature multiplied by the conformal volume density and by the
+  heat-kernel normalization.  Calling it simply the scalar curvature without
+  specifying the reference functional would lose this distinction.
+\end{remark}
+
+\section{Gauss--Bonnet and limiting cases}
+
+\begin{corollary}[Local proof of Gauss--Bonnet]
+  \label{cor:LocalModularGaussBonnet}
+  The curvature density has zero canonical trace:
+  \begin{equation}\label{eq:LocalCurvatureTraceZero}
+    \tau(\mathcal R_{\omega,h})=0.
+  \end{equation}
+  Consequently \(A_2(1,L_{\omega,h})=0\), recovering Theorem
+  \ref{thm:ConformalGaussBonnet} from the local formula.
+\end{corollary}
+
+\begin{proof}
+  By Lemma~\ref{lem:ModularTraceContraction},
+  \[
+    \tau\bigl(\mathsf K_0(\nabla)(\Delta_\omega\ell)\bigr)
+      =\mathsf K_0(0)\tau(\Delta_\omega\ell)=0,
+  \]
+  because the canonical derivations have zero trace.  The diagonal terms in
+  \(\mathcal Q_\omega(\ell)\) have zero contribution by
+  \eqref{eq:ModularTraceAntisymmetric} and
+  \eqref{eq:CurvatureHAntisymmetry}.  For the mixed terms, traciality
+  interchanges \(D_1(\ell)D_2(\ell)\) and
+  \(D_2(\ell)D_1(\ell)\), while interchanging the modular variables changes
+  the sign of \(\mathsf H_0\); their sum also has zero trace.  Apply
+  \eqref{eq:LocalCurvatureHeatCoefficient} with \(a=1\).
+\end{proof}
+
+\begin{example}[The commutative limit]
+  If \(\theta=0\), then \(\nabla=0\).  Since
+  \(\mathsf K_0(0)=1/3\) and \(\mathsf H_0(0,0)=0\),
+  \begin{equation}\label{eq:CommutativeLocalCurvature}
+    \mathcal R_{\omega,h}
+      =-\frac{\pi}{3\omega_2}\Delta_\omega(\ell)
+      =-\frac{\pi}{6\omega_2}\Delta_\omega(h).
+  \end{equation}
+  Under the normalized trace this is the usual two-dimensional scalar
+  curvature times the conformal volume density and the coefficient
+  \(1/(12\pi)\).  Thus the modular formula reduces to the classical local
+  heat coefficient, not merely to its integral.
+\end{example}
+
+\begin{example}[A curved element in a commutative subalgebra]
+  Let \(h=\lambda(U+U^*)\).  The elements \(h\), \(D_1(h)\), and
+  \(D_1^2(h)\) lie in the same commutative smooth subalgebra, while their
+  \(D_2\)-derivatives vanish.  The modular functions therefore act at zero
+  on all terms and the quadratic term disappears.  Since
+  \(D_1^2(h)=h\),
+  \[
+    \mathcal R_{\omega,h}
+      =-\frac{\pi\lambda}{6\omega_2}(U+U^*).
+  \]
+  This density is nonzero but has trace zero, making the distinction between
+  local curvature and total curvature completely explicit.
+\end{example}
+
+\begin{example}[A genuinely modular quadratic term]
+  For \(h=\lambda(U+U^*+V+V^*)\), the elements
+  \(D_1(h)\) and \(D_2(h)\) do not commute.  The second term of
+  \eqref{eq:LocalModularScalarCurvature} is then generally nonzero and cannot
+  be replaced by the scalar value \(\mathsf H_0(0,0)\).  It is exactly this
+  term that has no classical pointwise analogue.
+\end{example}
+
+\begin{proposition}[Linearization at the flat metric]
+  \label{prop:LinearizedModularCurvature}
+  Let \(g=g^*\in A_\theta^\infty\) and put \(h_\varepsilon=\varepsilon g\).
+  Then, in the Fr\'echet topology of the smooth algebra,
+  \begin{equation}\label{eq:LinearizedModularCurvature}
+    \mathcal R_{\omega,h_\varepsilon}
+      =-\frac{\pi\varepsilon}{6\omega_2}\Delta_\omega g
+       +O(\varepsilon^3).
+  \end{equation}
+  In particular, the first genuinely noncommutative correction is cubic in
+  the size of the dilaton; there is no quadratic term.
+\end{proposition}
+
+\begin{proof}
+  Here \(\ell_\varepsilon=\varepsilon g/2\) and
+  \(\nabla_\varepsilon=-\varepsilon\operatorname{ad}_g\).  The expansions in
+  Lemma~\ref{lem:CurvatureFunctionsSmooth} give
+  \[
+    \mathsf K_0(\nabla_\varepsilon)
+      =\frac13+O(\varepsilon^2),
+    \qquad
+    \mathsf H_0(\nabla_\varepsilon^{(1)},
+                 \nabla_\varepsilon^{(2)})=O(\varepsilon).
+  \]
+  Since \(\Delta_\omega\ell_\varepsilon\) is linear in \(\varepsilon\)
+  and \(\mathcal Q_\omega(\ell_\varepsilon)\) is quadratic, substitution in
+  \eqref{eq:LocalModularScalarCurvature} proves
+  \eqref{eq:LinearizedModularCurvature}.  Continuity of the multivariable
+  functional calculus in every smooth seminorm makes the remainder estimate
+  a Fr\'echet estimate.
+\end{proof}
+
+Chapter~54 showed that conformal deformation preserves the Euler
+characteristic; the present chapter identifies the noncommutative local
+density whose trace realizes that invariant.  The modular operator is not an
+auxiliary correction: it is the mechanism that replaces pointwise
+reordering when the conformal factor is noncentral.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

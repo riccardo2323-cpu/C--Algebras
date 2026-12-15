@@ -87,7 +87,7 @@ Il capitolo 35 è completo senza pretendere di risolvere i problemi di ricerca. 
 | VI | Foliations, Groupoids and Spectral Geometry | Interpretare lo spazio delle foglie e collegare geometria, analisi e topologia |
 | VII | Approximation of Noncommutative Geometry | Studiare approssimazioni differenziali, spettrali e modulari |
 
-La Parte VI è ora completa fino al capitolo 54. Il capitolo 48 costruisce la
+La Parte VI è ora completa fino al capitolo 55. Il capitolo 48 costruisce la
 tripla spettrale canonica del toro noncommutativo; il capitolo 49 confronta la
 seminorma del commutatore con la Lip-norma della Parte IV, dimostra che la
 distanza spettrale metrizza la topologia debole-* e recupera la distanza
@@ -103,9 +103,13 @@ Powers--Rieffel. Il capitolo 54 apre l'estensione curva e modulare: introduce
 il modulo complesso generale, i pesi conformi e i dati modulari, trasporta il
 Laplaciano perturbato nella rappresentazione tracciale e dimostra il teorema
 di Gauss--Bonnet mediante la variazione dei coefficienti del calore. Il
-prossimo blocco è il calcolo locale della densità di curvatura scalare, con
-una dimostrazione esplicita del lemma di riordinamento e delle funzioni
-modulari che compaiono nel coefficiente localizzato.
+capitolo 55 sviluppa il calcolo funzionale modulare multivariabile, dimostra
+il lemma di riordinamento, calcola la densità locale di curvatura scalare e
+recupera localmente Gauss--Bonnet. Dimostra inoltre che, presso la metrica
+piatta, la prima correzione genuinamente noncommutativa è di ordine cubico.
+Con questo capitolo la Parte VI ha una conclusione naturale. Il prossimo
+blocco operativo è l'apertura della Parte VII, dopo aver fissato con
+precisione la nozione di convergenza e il primo teorema d'arrivo.
 
 Una prima previsione è di 6–8 capitoli per la Parte V, 9–11 per la Parte VI e 4–6 per la Parte VII. Sono dimensioni orientative, da rivedere dopo la mappa delle dipendenze.
 

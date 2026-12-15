@@ -25,12 +25,12 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 54, **Conformal Deformations and the Gauss--Bonnet Theorem**. Appendix A supplies the functional-
+through Chapter 55, **Local Modular Scalar Curvature**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 505 pages.
+topologies. The current PDF has 513 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -291,10 +291,17 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     the integrated scalar-curvature coefficient vanishes. The resulting
     zeta value is `zeta_{L_{omega,h}}(0)=-1` for every smooth dilaton.
 
-Chapters 46--54 are complete. Chapter 54 begins the curved, modular extension
-of the flat spectral geometry. The next chapter will compute the localized
-scalar-curvature density and develop the rearrangement mechanism needed for
-the modular functional calculus.
+55. **Local modular scalar curvature**: multivariable modular functional
+    calculus, the expansional and rearrangement lemmas, the complete
+    resolvent-symbol recursion, the explicit one- and two-variable curvature
+    functions, the localized scalar-curvature density, a local proof of
+    Gauss--Bonnet, and the cubic order of the first genuinely
+    noncommutative correction near the flat metric.
+
+Chapters 46--55 are complete. Chapters 54--55 supply the curved, modular
+extension of the preceding flat spectral geometry and give Part VI a natural
+endpoint. The next major block is Part VII on approximation of
+noncommutative geometry.
 
 ## Principal sources already used
 
