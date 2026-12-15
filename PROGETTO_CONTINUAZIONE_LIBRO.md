@@ -269,6 +269,15 @@ matrici siano interne non risolve il problema: il calcolo discreto naturale è
 non locale e non è implementato da un ordinario commutatore con il Dirac
 desiderato. Inserire esempi espliciti sulle matrici clock e shift.
 
+**Stato:** completato. Il capitolo costruisce le differenze forward e backward
+sui tori fuzzy, ne calcola i simboli di Fourier, le regole twisted, i difetti
+di Leibniz e gli aggiunti. Dimostra integralmente l'internità delle derivazioni
+di una matrice, l'impossibilità di rappresentare le differenze naturali con
+commutatori ordinari e l'inesistenza di azioni ergodiche non banali del toro
+connesso su C*-algebre finito-dimensionali. Include esempi clock--shift e il
+confronto con il calcolo commutativo su un toro discreto. Fonte principale:
+Latrémolière 2026, Sections 1--2.2.
+
 #### 57. Fourier Calculus on Fuzzy Tori
 
 Costruire la base di Fourier finita, le differenze forward e backward, i

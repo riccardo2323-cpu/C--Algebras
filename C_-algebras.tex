@@ -30012,6 +30012,483 @@ density whose trace realizes that invariant.  The modular operator is not an
 auxiliary correction: it is the mechanism that replaces pointwise
 reordering when the conformal factor is noncentral.
 
+\part{Spectral and Differential Approximation of Quantum Tori}
+
+\chapter{The Obstruction to Finite Differential Calculus}
+\label{chap:FiniteDifferentialObstruction}
+
+Part~IV proved that fuzzy tori approximate irrational rotation algebras as
+compact quantum metric spaces.  That result controls algebras, states and
+distances, but it does not yet approximate the canonical derivations or the
+flat Dirac operator of Chapters~36 and~48.  The natural attempt is to replace
+the infinitesimal generators of the gauge action by finite differences on the
+finite dual group.  This produces the correct Fourier multipliers in the
+limit, but it also creates a structural obstruction: finite differences are
+nonlocal and do not satisfy the ordinary Leibniz rule.
+
+This chapter isolates that obstruction before introducing any twisted
+spectral triple.  The construction and its interpretation follow
+Latr\'emoli\`ere~\cite[Sections~1--2.2]{Latremoliere2026TwistedFuzzy}; all
+formulas are specialized to the two-dimensional fuzzy tori of Chapter~26 and
+to the normalization
+\(\delta_j(W^k)=ik_jW^k\) fixed in Chapter~36.
+
+\section{From infinitesimal to discrete translations}
+
+Recall that the smooth irrational rotation algebra carries the commuting
+derivations
+\[
+  \delta_1(U)=iU,\qquad \delta_1(V)=0,
+  \qquad
+  \delta_2(U)=0,\qquad \delta_2(V)=iV.
+\]
+They are infinitesimal generators of a continuous action and therefore obey
+the ordinary Leibniz rule.  On the Fourier monomials
+\(W^k=U^{k_1}V^{k_2}\),
+\begin{equation}\label{eq:ContinuumFourierDerivationsVII}
+  \delta_j(W^k)=ik_jW^k.
+\end{equation}
+
+Fix relatively prime integers \(p,q\), with \(q\geq2\), and write
+\[
+  F_{p,q}=\mathcal F_{p,q}=M_q(\mathbb C),
+  \qquad
+  X=D_{p,q},\quad Y=C_q,
+  \qquad
+  \zeta_q=e^{2\pi i/q}.
+\]
+Thus \(YX=e^{2\pi ip/q}XY\) and \(X^q=Y^q=1\).  The finite gauge action
+of \eqref{eq:FuzzyGaugeAction} contains the two coordinate translations
+\begin{equation}\label{eq:FiniteCoordinateTranslations}
+  \alpha_{q,1}=\beta^{p,q}_{\zeta_q,1},
+  \qquad
+  \alpha_{q,2}=\beta^{p,q}_{1,\zeta_q}.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:FiniteTranslationMonomials}
+  \alpha_{q,j}(X^mY^n)
+    =\zeta_q^{m_j}X^mY^n,
+  \qquad
+  (m_1,m_2)=(m,n).
+\end{equation}
+The dependence on \(p\) is contained in the product of the Fourier
+monomials, whereas the coordinate eigenvalues of the dual action depend only
+on \(q\).
+
+Put \(h_q=2\pi/q\).  The forward and backward differences in the
+\(j\)-th direction are
+\begin{equation}\label{eq:ForwardBackwardFuzzyDifferences}
+  \nabla^+_{q,j}
+    =\frac{\alpha_{q,j}-\operatorname{id}}{h_q},
+  \qquad
+  \nabla^-_{q,j}
+    =\frac{\operatorname{id}-\alpha_{q,j}^{-1}}{h_q}.
+\end{equation}
+They are bounded linear maps on \(F_{p,q}\), and
+\begin{equation}\label{eq:BackwardForwardTranslationRelation}
+  \nabla^-_{q,j}=\alpha_{q,j}^{-1}\nabla^+_{q,j}.
+\end{equation}
+
+\begin{proposition}[Fourier symbols of the differences]
+  \label{prop:FuzzyDifferenceFourierSymbols}
+  For \(0\leq m,n<q\),
+  \begin{align}
+    \nabla^+_{q,j}(X^mY^n)
+      &=\frac{\zeta_q^{m_j}-1}{h_q}X^mY^n,
+      \label{eq:ForwardDifferenceSymbol}\\
+    \nabla^-_{q,j}(X^mY^n)
+      &=\frac{1-\zeta_q^{-m_j}}{h_q}X^mY^n.
+      \label{eq:BackwardDifferenceSymbol}
+  \end{align}
+  For every fixed \(k\in\mathbb Z^2\), the corresponding scalar Fourier
+  symbols satisfy
+  \[
+    \frac{\zeta_q^{k_j}-1}{h_q}
+      \longrightarrow ik_j,
+    \qquad
+    \frac{1-\zeta_q^{-k_j}}{h_q}
+      \longrightarrow ik_j.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Apply \eqref{eq:FiniteTranslationMonomials} in
+  \eqref{eq:ForwardBackwardFuzzyDifferences}.  The limiting assertion is the
+  elementary pair of limits
+  \[
+    \lim_{q\to\infty}
+      \frac{e^{2\pi ik_j/q}-1}{2\pi/q}=ik_j,
+    \qquad
+    \lim_{q\to\infty}
+      \frac{1-e^{-2\pi ik_j/q}}{2\pi/q}=ik_j.
+  \]
+\end{proof}
+
+\begin{example}[The two directions on the clock and shift matrices]
+  \label{ex:ClockShiftFiniteDifferences}
+  The coordinate differences act by
+  \[
+  \begin{array}{c|cc}
+       &X&Y\\ \hline
+    \nabla^+_{q,1}
+       &h_q^{-1}(\zeta_q-1)X&0\\
+    \nabla^+_{q,2}
+       &0&h_q^{-1}(\zeta_q-1)Y.
+  \end{array}
+  \]
+  Thus the first coordinate sees the clock generator and not the shift
+  generator, while the second coordinate has the opposite behaviour.  For
+  \(q=5\), the nonzero scalar is
+  \[
+    \frac{5}{2\pi}(e^{2\pi i/5}-1)
+      \approx-0.5499+0.7568i,
+  \]
+  whereas its limiting value is \(i\).  The real part is a finite-mesh
+  error; the next chapter quantifies its decay on Fourier windows.
+\end{example}
+
+\section{The exact failure of the Leibniz rule}
+
+\begin{proposition}[Twisted product rules]
+  \label{prop:FuzzyTwistedProductRules}
+  For \(a,b\in F_{p,q}\) and \(j=1,2\),
+  \begin{align}
+    \nabla^+_{q,j}(ab)
+      &=a\nabla^+_{q,j}(b)
+        +\nabla^+_{q,j}(a)\alpha_{q,j}(b),
+      \label{eq:ForwardTwistedLeibniz}\\
+    \nabla^-_{q,j}(ab)
+      &=a\nabla^-_{q,j}(b)
+        +\nabla^-_{q,j}(a)\alpha_{q,j}^{-1}(b).
+      \label{eq:BackwardTwistedLeibniz}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  Since \(\alpha_{q,j}\) is an automorphism,
+  \begin{align*}
+    \alpha_{q,j}(ab)-ab
+      &=a\bigl(\alpha_{q,j}(b)-b\bigr)
+        +\bigl(\alpha_{q,j}(a)-a\bigr)\alpha_{q,j}(b),\\
+    ab-\alpha_{q,j}^{-1}(ab)
+      &=a\bigl(b-\alpha_{q,j}^{-1}(b)\bigr)
+        +\bigl(a-\alpha_{q,j}^{-1}(a)\bigr)
+           \alpha_{q,j}^{-1}(b).
+  \end{align*}
+  Division by \(h_q\) gives the two identities.
+\end{proof}
+
+The formulas are exact, not asymptotic.  Subtracting the ordinary Leibniz
+expression reveals the error explicitly.
+
+\begin{corollary}[Leibniz defects]
+  \label{cor:FuzzyOrdinaryLeibnizDefect}
+  For \(a,b\in F_{p,q}\),
+  \begin{align}
+    &\nabla^+_{q,j}(ab)-a\nabla^+_{q,j}(b)
+       -\nabla^+_{q,j}(a)b
+       =h_q\nabla^+_{q,j}(a)\nabla^+_{q,j}(b),
+       \label{eq:ForwardLeibnizDefect}\\
+    &\nabla^-_{q,j}(ab)-a\nabla^-_{q,j}(b)
+       -\nabla^-_{q,j}(a)b
+       =-h_q\nabla^-_{q,j}(a)\nabla^-_{q,j}(b).
+       \label{eq:BackwardLeibnizDefect}
+  \end{align}
+  Consequently, on any family for which both difference quotients remain
+  uniformly bounded, the ordinary Leibniz defect is \(O(q^{-1})\).
+\end{corollary}
+
+\begin{proof}
+  The identities
+  \[
+    \alpha_{q,j}(b)-b=h_q\nabla^+_{q,j}(b),
+    \qquad
+    \alpha_{q,j}^{-1}(b)-b=-h_q\nabla^-_{q,j}(b)
+  \]
+  transform \eqref{eq:ForwardTwistedLeibniz} and
+  \eqref{eq:BackwardTwistedLeibniz} into the displayed formulas.  The norm
+  estimate follows because \(h_q=2\pi/q\).
+\end{proof}
+
+\begin{example}[A nonzero defect]
+  Take \(a=b=X\) and \(j=1\).  Equation
+  \eqref{eq:ForwardLeibnizDefect} gives
+  \[
+    \nabla^+_{q,1}(X^2)
+      -X\nabla^+_{q,1}(X)
+      -\nabla^+_{q,1}(X)X
+      =\frac{(\zeta_q-1)^2}{h_q}X^2.
+  \]
+  This is nonzero for every \(q\geq2\).  Thus the failure is already
+  visible inside the commutative subalgebra \(C^*(X)\); it is not caused by
+  the relation between \(X\) and \(Y\).
+\end{example}
+
+\section{Adjoints and the need for two orientations}
+
+Let \(\tau_q=q^{-1}\operatorname{Tr}\) be the normalized trace on
+\(F_{p,q}\), and equip it with the Hilbert--Schmidt inner product
+\[
+  \langle a,b\rangle_{2,q}=\tau_q(a^*b).
+\]
+The invariance of \(\tau_q\) under the finite gauge action implies that
+each \(\alpha_{q,j}\) is unitary on \(L^2(F_{p,q},\tau_q)\).
+
+\begin{proposition}\label{prop:FuzzyDifferenceAdjoints}
+  On \(L^2(F_{p,q},\tau_q)\),
+  \begin{equation}\label{eq:FuzzyDifferenceAdjoints}
+    (\nabla^+_{q,j})^*=-\nabla^-_{q,j},
+    \qquad
+    (\nabla^-_{q,j})^*=-\nabla^+_{q,j}.
+  \end{equation}
+  Hence the centred difference
+  \[
+    \nabla^0_{q,j}
+      =\frac12(\nabla^+_{q,j}+\nabla^-_{q,j})
+      =\frac{\alpha_{q,j}-\alpha_{q,j}^{-1}}{2h_q}
+  \]
+  is skew-adjoint.
+\end{proposition}
+
+\begin{proof}
+  Since \(\alpha_{q,j}^*=\alpha_{q,j}^{-1}\),
+  \[
+    (\nabla^+_{q,j})^*
+      =\frac{\alpha_{q,j}^{-1}-\operatorname{id}}{h_q}
+      =-\nabla^-_{q,j}.
+  \]
+  Taking adjoints again gives the second formula, and their average is
+  skew-adjoint.
+\end{proof}
+
+The centred difference has the expected formal symmetry, but retaining only
+its average discards the separate forward and backward symbols.  The
+self-adjoint finite Dirac operator constructed later will instead keep both
+orientations and place them in different spinorial components.  Formula
+\eqref{eq:FuzzyDifferenceAdjoints} is the algebraic reason for that doubling.
+
+\section{Why inner derivations do not repair the calculus}
+
+At first sight matrix algebras appear to offer a shortcut: every derivation
+of \(M_q(\mathbb C)\) is a commutator.  The following proof records exactly
+what that statement gives.
+
+\begin{theorem}[Derivations of a full matrix algebra]
+  \label{thm:MatrixDerivationsInnerVII}
+  If \(d:M_q(\mathbb C)\to M_q(\mathbb C)\) is a derivation, then there is
+  an \(H\in M_q(\mathbb C)\) such that
+  \[
+    d(a)=[H,a]
+  \]
+  for every \(a\in M_q(\mathbb C)\).  If \(d\) is a *-derivation, \(H\)
+  may be chosen skew-adjoint.
+\end{theorem}
+
+\begin{proof}
+  Let \((e_{rs})\) be the standard matrix units and put
+  \[
+    H=\sum_{r=1}^q d(e_{r1})e_{1r}.
+  \]
+  For fixed \(k,l\), direct multiplication gives
+  \[
+    He_{kl}=d(e_{k1})e_{1l}.
+  \]
+  On the other hand, applying \(d\) to
+  \(e_{kl}e_{r1}=\delta_{lr}e_{k1}\), multiplying on the right by
+  \(e_{1r}\), and summing over \(r\), yields
+  \[
+    e_{kl}H=d(e_{k1})e_{1l}-d(e_{kl}).
+  \]
+  Thus \([H,e_{kl}]=d(e_{kl})\), and the matrix units span the algebra.
+
+  Suppose now that \(d(a^*)=d(a)^*\).  From
+  \(d=[H,\,\cdot\,]\) one obtains
+  \([H+H^*,a]=0\) for every \(a\).  Hence \(H+H^*\) is scalar.  Subtracting
+  half of that scalar from \(H\) does not change the commutator and makes
+  the implementer skew-adjoint.
+\end{proof}
+
+The theorem classifies maps which already satisfy the ordinary Leibniz
+rule.  It does not turn the natural finite differences into derivations.
+
+\begin{proposition}\label{prop:FuzzyDifferencesNotDerivations}
+  For each \(j=1,2\), neither \(\nabla^+_{q,j}\) nor
+  \(\nabla^-_{q,j}\) is a derivation of \(F_{p,q}\).  In particular, no
+  matrix \(H\) satisfies
+  \[
+    \nabla^+_{q,j}(a)=[H,a]
+    \quad\text{for all }a\in F_{p,q},
+  \]
+  and the analogous assertion holds for \(\nabla^-_{q,j}\).
+\end{proposition}
+
+\begin{proof}
+  For \(j=1\), Example~\ref{ex:ClockShiftFiniteDifferences} and
+  \eqref{eq:ForwardLeibnizDefect} give a nonzero ordinary Leibniz defect at
+  \((a,b)=(X,X)\).  For \(j=2\), use \((a,b)=(Y,Y)\).  The backward case is
+  identical.  Every commutator map \([H,\,\cdot\,]\) is a derivation, so it
+  cannot equal any of these differences.
+\end{proof}
+
+More generally, if \(D\) is an operator and \(\pi\) a representation, then
+whenever the expressions are defined,
+\begin{equation}\label{eq:OrdinaryCommutatorLeibniz}
+  [D,\pi(ab)]
+    =[D,\pi(a)]\pi(b)+\pi(a)[D,\pi(b)].
+\end{equation}
+Thus an ordinary spectral commutator necessarily encodes an ordinary
+derivation.  Replacing the differences by arbitrary inner derivations would
+restore \eqref{eq:OrdinaryCommutatorLeibniz}, but it would replace the
+translation calculus whose Fourier symbols converge to
+\eqref{eq:ContinuumFourierDerivationsVII}.  It therefore solves a different
+problem.
+
+\section{The finite-dimensional symmetry obstruction}
+
+The appearance of a finite translation group is not merely a convenient
+choice.  It is forced by a rigidity property of connected compact abelian
+groups, emphasized in the introduction of
+\cite{Latremoliere2026TwistedFuzzy}.
+
+\begin{theorem}[No finite-dimensional ergodic torus action]
+  \label{thm:NoFiniteDimensionalErgodicTorusAction}
+  Let \(B\) be a finite-dimensional unital \(C^*\)-algebra and let
+  \(\rho:\mathbb T^d\to\operatorname{Aut}(B)\) be a continuous action.  If
+  the action is ergodic, then \(B=\mathbb C\).
+\end{theorem}
+
+\begin{proof}
+  The action permutes the finitely many minimal central projections of
+  \(B\).  Since \(\mathbb T^d\) is connected, every such orbit is a point.
+  Hence \(Z(B)\subseteq B^\rho\).  Ergodicity gives
+  \(B^\rho=\mathbb C1\), so \(Z(B)=\mathbb C1\) and therefore
+  \(B\cong M_r(\mathbb C)\) for some \(r\).
+
+  The finite-dimensional representation of the compact abelian group
+  \(\mathbb T^d\) on \(M_r(\mathbb C)\) decomposes into character spaces.
+  Let \(0\neq a\) belong to the space associated with a character \(\chi\):
+  \[
+    \rho_z(a)=\chi(z)a.
+  \]
+  Then \(a^*a\) is fixed, hence \(a^*a=c1\) for some \(c>0\).  Thus \(a\)
+  is invertible.  Every automorphism of \(M_r(\mathbb C)\) is inner and
+  consequently preserves the determinant.  It follows that
+  \[
+    \det(a)=\det(\rho_z(a))
+      =\chi(z)^r\det(a),
+  \]
+  so \(\chi(z)^r=1\) for every \(z\).  The image of the connected group
+  \(\mathbb T^d\) under \(\chi\) is connected, while the group of
+  \(r\)-th roots of unity is finite.  Hence \(\chi=1\).
+
+  All character spaces are therefore fixed spaces.  Since they span
+  \(M_r(\mathbb C)\), the entire algebra is fixed.  Ergodicity now forces
+  \(M_r(\mathbb C)=\mathbb C\), so \(r=1\).
+\end{proof}
+
+\begin{corollary}\label{cor:FuzzySymmetryMustBeDiscrete}
+  The ergodic gauge symmetry of a nontrivial fuzzy torus cannot be an action
+  of the connected group \(\mathbb T^2\).  It must be replaced by a
+  disconnected finite subgroup, such as \(\mathbb U_q^2\), whose characters
+  may have finite order.
+\end{corollary}
+
+This sharply contrasts fuzzy tori with matrix approximations of homogeneous
+spaces for suitable nonabelian compact groups.  In the toral case, passing
+from continuous infinitesimal motion to finite translation is unavoidable;
+the corresponding loss of the ordinary Leibniz rule is the algebraic shadow
+of that passage.
+
+\section{The same obstruction in the commutative model}
+
+It is important to separate discreteness from noncommutativity.  Let
+\(E_q=C(\mathbb Z_q^2)\), write \(e_j\) for the two standard generators,
+and define translation by
+\[
+  (T_{q,j}f)(x)=f(x+e_j).
+\]
+The forward difference
+\[
+  (\Delta^+_{q,j}f)(x)
+    =\frac{f(x+e_j)-f(x)}{h_q}
+\]
+satisfies
+\begin{equation}\label{eq:CommutativeDiscreteTwistedRule}
+  \Delta^+_{q,j}(fg)
+    =f\Delta^+_{q,j}(g)
+      +\Delta^+_{q,j}(f)T_{q,j}(g),
+\end{equation}
+not the ordinary Leibniz rule.  Indeed, evaluating the right-hand side at
+\(x\) gives
+\[
+  \frac{f(x)g(x+e_j)-f(x)g(x)
+    +f(x+e_j)g(x+e_j)-f(x)g(x+e_j)}{h_q},
+\]
+which is exactly \(\Delta^+_{q,j}(fg)(x)\).
+
+\begin{example}[A discrete circle]
+  On \(C(\mathbb Z_q)\), let \(u(r)=e^{2\pi ir/q}\).  Then
+  \[
+    \Delta_q^+u
+      =\frac{e^{2\pi i/q}-1}{h_q}u,
+  \]
+  precisely the same symbol as in
+  Proposition~\ref{prop:FuzzyDifferenceFourierSymbols}.  Moreover,
+  \[
+    \Delta_q^+(u^2)-2u\Delta_q^+u
+      =h_q(\Delta_q^+u)^2\neq0.
+  \]
+  The fuzzy calculation is therefore a twisted-group-algebra version of the
+  elementary finite-difference calculus on a discrete circle.
+\end{example}
+
+Noncommutativity changes the order of the factors and later affects the
+operator representation, but the basic Leibniz obstruction is already
+present in the commutative finite model.
+
+\section{The obstruction theorem}
+
+The conclusions of the chapter can be collected in one statement.
+
+\begin{theorem}[Finite differential obstruction]
+  \label{thm:FiniteDifferentialObstruction}
+  Let \(F_{p,q}=M_q(\mathbb C)\) be a nontrivial fuzzy torus with its
+  canonical finite gauge action.  Its coordinate finite differences have
+  the following properties.
+  \begin{enumerate}
+    \item Their Fourier symbols converge on every fixed mode to those of the
+      canonical smooth derivations \(\delta_1,\delta_2\).
+    \item They satisfy the twisted product rules
+      \eqref{eq:ForwardTwistedLeibniz}--\eqref{eq:BackwardTwistedLeibniz},
+      with the exact ordinary Leibniz defects
+      \eqref{eq:ForwardLeibnizDefect}--\eqref{eq:BackwardLeibnizDefect}.
+    \item Forward and backward differences are negative adjoints of one
+      another on the tracial Hilbert space.
+    \item They cannot be represented by ordinary inner derivations or by
+      ordinary spectral commutators.
+    \item Their discrete symmetry cannot be replaced by an ergodic action
+      of the connected torus on the same finite-dimensional algebra.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  The five assertions are respectively
+  Proposition~\ref{prop:FuzzyDifferenceFourierSymbols},
+  Proposition~\ref{prop:FuzzyTwistedProductRules} and
+  Corollary~\ref{cor:FuzzyOrdinaryLeibnizDefect},
+  Proposition~\ref{prop:FuzzyDifferenceAdjoints},
+  Proposition~\ref{prop:FuzzyDifferencesNotDerivations} together with
+  \eqref{eq:OrdinaryCommutatorLeibniz}, and
+  Theorem~\ref{thm:NoFiniteDimensionalErgodicTorusAction}.
+\end{proof}
+
+The obstruction does not say that differential approximation is impossible.
+It says that the ordinary spectral-triple commutator is too rigid to retain
+the natural discrete translation calculus.  The next chapter develops that
+calculus quantitatively on Fourier windows.  The subsequent construction
+will then modify the commutator framework, while preserving the two-sided
+finite differences identified here.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -30971,6 +31448,13 @@ algebras is invoked.
   M\"unster Journal of Mathematics
   \textbf{8}, no.~1 (2015), 57--98,
   \url{https://doi.org/10.17879/65219678202}.
+
+\bibitem{Latremoliere2026TwistedFuzzy}
+  F. Latr\'emoli\`ere,
+  \textit{How to approximate the flat spectral triple of a quantum torus by
+  fuzzy tori: a twisted tale},
+  arXiv:2607.01681v4 [math.OA] (2026),
+  \url{https://arxiv.org/abs/2607.01681}.
 
 \bibitem{DruckerDeWolf2011}
   A. Drucker and R. de Wolf,

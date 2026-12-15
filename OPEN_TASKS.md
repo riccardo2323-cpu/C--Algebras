@@ -134,6 +134,15 @@ Last updated: 15 December 2026.
   dilatons, and proves that the first genuinely noncommutative correction at
   the flat metric is cubic. Its principal sources are
   Fathizadeh--Khalkhali, Connes--Moscovici and Lesch.
+- Chapter 56, **The Obstruction to Finite Differential Calculus**, opens
+  Part VII. It constructs the canonical forward and backward differences on
+  fuzzy tori, proves the twisted Leibniz identities and their exact ordinary
+  defects, computes adjoints, proves innerness of matrix derivations, and
+  explains why neither inner derivations nor ordinary spectral commutators
+  implement the natural discrete calculus. It also proves the obstruction to
+  nontrivial finite-dimensional ergodic actions of a connected torus and
+  includes the commutative discrete-circle comparison. Its principal source
+  is Latremoliere's 2026 twisted-calculus paper.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -159,7 +168,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 513 PDF pages.
+- Current length: 523 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -167,9 +176,9 @@ Last updated: 15 December 2026.
 
 ## Immediate next block
 
-Part VI is closed after Chapter 55. The next block is Part VII,
-**Spectral and Differential Approximation of Quantum Tori**, provisionally
-Chapters 56--66. Its precise target and dependency chain are fixed in
+Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
+open and Chapter 56 is complete. Its precise target and dependency chain
+through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
 The established destination is the convergence, in the twisted spectral
@@ -178,11 +187,10 @@ calculus to an amplification of the standard flat spectral triple on the
 quantum torus. The source is Latrémolière's 2026 paper. This theorem is known
 and must be attributed; it is not a candidate original result.
 
-The first writing task is Chapter 56, which must prove the finite-difference
-twisted Leibniz rule and explain why the ordinary commutator construction
-cannot implement the natural discrete calculus. Before drafting it, read the
-local 2026 PDF in full and fix the two-dimensional notation so that it agrees
-with Chapters 26, 36, 48 and 49.
+The next writing task is Chapter 57, **Fourier Calculus on Fuzzy Tori**. It
+must build the finite Fourier calculus systematically and prove the explicit
+low-frequency estimates needed later, without anticipating the definition of
+a twisted spectral triple reserved for Chapter 58.
 
 The Part VII source packet now present in `Biblio/` contains:
 

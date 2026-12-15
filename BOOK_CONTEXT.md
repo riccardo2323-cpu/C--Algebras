@@ -25,12 +25,13 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 55, **Local Modular Scalar Curvature**. Appendix A supplies the functional-
+through Chapter 55, **Local Modular Scalar Curvature**. Part VII has opened
+with Chapter 56, **The Obstruction to Finite Differential Calculus**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 513 pages.
+topologies. The current PDF has 523 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -48,6 +49,15 @@ will separate known spectral consequences from candidate extensions involving
 zeta functions, heat traces, explicit Diophantine rates and conformal or
 curvature approximation. No claim of originality is to be made before the
 corresponding theorem and literature search are complete.
+
+Chapter 56 constructs the natural forward and backward differences on the
+clock--shift fuzzy tori, proves their exact twisted product rules and
+ordinary Leibniz defects, computes their tracial adjoints, and gives a full
+proof that all derivations of a matrix algebra are inner. It then proves that
+the finite differences cannot be ordinary spectral commutators and that a
+connected torus has no nontrivial ergodic action on a finite-dimensional
+C*-algebra. A commutative finite-difference example separates the obstruction
+caused by discretization from the additional effects of noncommutativity.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 
