@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 57, **Fourier Calculus on Fuzzy Tori**. Appendix A supplies the functional-
+through Chapter 58, **Twisted Spectral Triples**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 529 pages.
+topologies. The current PDF has 537 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -65,6 +65,14 @@ positive fuzzy Laplacian, and establishes low-frequency convergence in both
 tracial L2 and C*-norms. It keeps the differential mesh error separate from
 the continued-fraction cocycle error and records the Nyquist obstruction to
 global uniform approximation.
+
+Chapter 58 introduces the linearly twisted spectral triples required by the
+natural fuzzy calculus. It develops their twisted differential and maximal
+domain, proves closedness and lower semicontinuity for bounded linear twists,
+identifies the exact multiplicativity defect in the product formula, treats
+involution and unitary equivalence carefully, and recovers ordinary spectral
+triples when the twist is the identity. The stronger metric conditions and
+the spectral propinquity remain deliberately deferred.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

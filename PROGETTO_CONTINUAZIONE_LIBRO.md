@@ -305,6 +305,15 @@ domini, involuzione, chiusura e seminorma associata. Mostrare che il caso con
 twist identità recupera le triple metriche ordinarie. Non anticipare qui
 l'intera teoria della spectral propinquity.
 
+**Stato:** completato. Il capitolo introduce la definizione generalizzata con
+twist lineare, costruisce il differenziale e il dominio massimale, dimostra
+chiusura e semicontinuità inferiore per twist limitati, isola esattamente il
+difetto di moltiplicatività nella formula di prodotto e tratta separatamente
+involuzione ed equivalenza unitaria. Il caso identità recupera le triple
+spettrali ordinarie; le condizioni metriche sono rinviate al Capitolo 60.
+Fonte principale: Latrémolière 2026, Definition 1.1, Section 4.1 e
+Definition 4.13.
+
 #### 59. The Fuzzy Dirac Operator
 
 Costruire il Dirac finito dalle differenze forward e backward e dagli

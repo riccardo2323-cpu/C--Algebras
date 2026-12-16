@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 529 PDF pages.
+- Current length: 537 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--57 are complete. Its precise target and dependency chain
+open and Chapters 56--58 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -193,11 +193,17 @@ calculus to an amplification of the standard flat spectral triple on the
 quantum torus. The source is Latrémolière's 2026 paper. This theorem is known
 and must be attributed; it is not a candidate original result.
 
-The next writing task is Chapter 58, **Twisted Spectral Triples**. It should
-introduce only the specialized framework required by the natural discrete
-calculus: twisted commutators, involution and domain conditions, the associated
-seminorm, and recovery of the ordinary metric-spectral-triple case when the
-twist is the identity. The spectral propinquity itself remains deferred.
+Chapter 58, **Twisted Spectral Triples**, now supplies the specialized
+framework required by the natural discrete calculus: generalized linear
+twists, maximal twisted-commutator domains, closedness and lower
+semicontinuity, the corrected product identity, involution conditions and
+unitary equivalence. The spectral propinquity itself remains deferred.
+
+The next writing task is Chapter 59, **The Fuzzy Dirac Operator**. It should
+construct the self-adjoint finite Dirac operator from the forward and backward
+differences and the CAR creation and annihilation operators, compute its
+square and Fourier spectrum, and prove that its twisted commutator is exactly
+the natural two-sided finite gradient.
 
 The Part VII source packet now present in `Biblio/` contains:
 

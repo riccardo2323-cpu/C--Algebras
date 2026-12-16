@@ -30868,6 +30868,450 @@ discrete symbols controlling differentiation.  The next chapter assembles
 the two oriented differences into a self-adjoint operator and explains why
 the correct commutators must be twisted.
 
+\chapter{Twisted Spectral Triples}
+\label{chap:TwistedSpectralTriples}
+
+Chapter~48 encoded the differential structure of the smooth quantum torus by
+ordinary commutators with a self-adjoint Dirac operator.  Chapter~56 showed
+that this mechanism is too rigid for natural finite differences: every
+ordinary commutator satisfies the ordinary Leibniz rule, whereas the discrete
+calculus satisfies a translated product rule.  We now enlarge the
+commutator formalism just enough to accommodate that discrepancy.
+
+The notion used here is the linearly twisted spectral triple introduced by
+Latr\'emoli\`ere~\cite[Definition~1.1 and Section~4.1]
+{Latremoliere2026TwistedFuzzy}.  It is strictly broader than the classical
+automorphically twisted triples: the twist need not be multiplicative, need
+not preserve the involution, and need not take values in the represented
+algebra.  These apparent losses are deliberate.  This chapter isolates their
+analytic consequences before the fuzzy Dirac operator and its particular
+twist are constructed in Chapter~59.
+
+\section{The generalized definition}
+
+Throughout the chapter, \(A\) is a unital \(C^*\)-algebra represented
+faithfully and nondegenerately as a concrete subalgebra of
+\(\mathcal B(\mathcal H)\).
+
+\begin{definition}[Linearly twisted spectral triple]
+  \label{def:LinearlyTwistedSpectralTriple}
+  A \textnormal{linearly twisted spectral triple}
+  \[
+    (A,\mathcal H,D,\rho)
+  \]
+  consists of the following data.
+  \begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item \(D\) is a densely defined self-adjoint operator on
+      \(\mathcal H\) with compact resolvent.
+    \item \(A_D\) is a norm-dense linear subspace of \(A\).
+    \item \(\rho:A_D\to\mathcal B(\mathcal H)\) is linear.
+    \item For every \(a\in A_D\),
+      \[
+        a\operatorname{Dom}(D)\subseteq\operatorname{Dom}(D)
+      \]
+      and the operator
+      \begin{equation}\label{eq:GeneralizedTwistedCommutator}
+        [D,a]_\rho
+          :=Da-\rho(a)D
+          \quad\text{on }\operatorname{Dom}(D)
+      \end{equation}
+      extends to a bounded operator on \(\mathcal H\).
+  \end{enumerate}
+  The bounded extension is denoted by the same symbol.
+\end{definition}
+
+The definition imposes no multiplicative condition on \(\rho\), and \(A_D\)
+is not required to be an algebra or to be invariant under the involution.
+Thus \(\rho\) is a correction to the representation in the commutator
+formula, not necessarily an automorphism of the underlying quantum space.
+
+\begin{example}[The untwisted case]\label{ex:IdentityTwistedTriple}
+  If \((\mathcal B,\mathcal H,D)\) is a spectral triple in the sense of
+  Definition~\ref{def:SpectralTriple}, take \(A_D=\mathcal B\) and
+  \(\rho(a)=a\).  Then
+  \[
+    [D,a]_\rho=Da-aD=[D,a].
+  \]
+  Hence every ordinary spectral triple is a linearly twisted spectral triple
+  with identity twist.
+\end{example}
+
+\begin{example}[Finite-dimensional flexibility]
+  Suppose that \(A\subseteq\mathcal B(\mathcal H)\) and \(\mathcal H\) are
+  finite-dimensional.  For any self-adjoint \(D\) and any linear map
+  \(\rho:A\to\mathcal B(\mathcal H)\), the quadruple
+  \((A,\mathcal H,D,\rho)\) is a linearly twisted spectral triple: all domains
+  are the whole Hilbert space, all operators are bounded, and every resolvent
+  is compact.  Thus Definition~\ref{def:LinearlyTwistedSpectralTriple} alone
+  does not encode a useful metric.  The metric conditions imposed in
+  Chapter~60 are substantive, even for matrix algebras.
+\end{example}
+
+\section{The twisted differential and its domain}
+
+For a fixed quadruple, write
+\begin{equation}\label{eq:TwistedDifferential}
+  \partial_\rho(a)=[D,a]_\rho,
+  \qquad a\in A_D.
+\end{equation}
+It is a linear map from \(A_D\) to \(\mathcal B(\mathcal H)\).  Its natural
+seminorm is
+\begin{equation}\label{eq:RawTwistedCommutatorSeminorm}
+  L_{D,\rho}^{\,0}(a)=\|\partial_\rho(a)\|.
+\end{equation}
+
+\begin{proposition}\label{prop:RawTwistedSeminorm}
+  The map \(L_{D,\rho}^{\,0}\) is a seminorm on \(A_D\).  If
+  \(1\in A_D\) and \(\rho(1)=1\), then
+  \[
+    L_{D,\rho}^{\,0}(\lambda1)=0
+  \]
+  for every \(\lambda\in\mathbb C\).
+\end{proposition}
+
+\begin{proof}
+  Linearity of \(\rho\) makes \(\partial_\rho\) linear, so the operator norm
+  gives absolute homogeneity and subadditivity.  If \(\rho(1)=1\), then
+  \([D,1]_\rho=D-D=0\).
+\end{proof}
+
+The condition \(\rho(1)=1\) is not part of the bare twisted-triple
+definition, but it is indispensable when the seminorm is to behave like a
+Lipschitz seminorm.  It will therefore reappear among the metric conditions
+in Chapter~60.
+
+For bounded twists defined on all of \(A\), there is a canonical maximal
+domain.
+
+\begin{definition}\label{def:MaximalTwistedLipschitzDomain}
+  Let \(\rho:A\to\mathcal B(\mathcal H)\) be bounded and linear.  Define
+  \[
+    \operatorname{Lip}(D,\rho)
+      =\left\{a\in A:
+        \begin{array}{l}
+          a\operatorname{Dom}(D)\subseteq\operatorname{Dom}(D),\\
+          Da-\rho(a)D\text{ extends boundedly to }\mathcal H
+        \end{array}\right\}.
+  \]
+\end{definition}
+
+\begin{lemma}[Weak characterization]\label{lem:TwistedDomainWeakCharacterization}
+  Let \(a\in A\), let \(T\in\mathcal B(\mathcal H)\), and suppose
+  \(\rho:A\to\mathcal B(\mathcal H)\) is bounded.  Then
+  \(a\in\operatorname{Lip}(D,\rho)\) and
+  \(\partial_\rho(a)=T\) if and only if, for all
+  \(\xi,\eta\in\operatorname{Dom}(D)\),
+  \begin{equation}\label{eq:TwistedWeakCharacterization}
+    \langle D\eta,a\xi\rangle
+      -\langle\eta,\rho(a)D\xi\rangle
+      =\langle\eta,T\xi\rangle.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  If the twisted commutator is \(T\), then
+  \(Da\xi=\rho(a)D\xi+T\xi\); self-adjointness of \(D\) gives
+  \eqref{eq:TwistedWeakCharacterization}.
+
+  Conversely, fix \(\xi\in\operatorname{Dom}(D)\) and put
+  \(y=\rho(a)D\xi+T\xi\).  Equation
+  \eqref{eq:TwistedWeakCharacterization} says
+  \[
+    \langle D\eta,a\xi\rangle=\langle\eta,y\rangle
+    \qquad(\eta\in\operatorname{Dom}(D)).
+  \]
+  By the definition of the adjoint, \(a\xi\in\operatorname{Dom}(D^*)\) and
+  \(D^*a\xi=y\).  Since \(D=D^*\), the required domain invariance and
+  commutator identity follow.
+\end{proof}
+
+\section{Closedness and lower semicontinuity}
+
+The preceding weak formula makes the analytic closure property transparent.
+
+\begin{theorem}[Closed twisted differential]
+  \label{thm:ClosedTwistedDifferential}
+  Let \(\rho:A\to\mathcal B(\mathcal H)\) be bounded and linear.  Suppose
+  \(a_\lambda\in\operatorname{Lip}(D,\rho)\),
+  \[
+    a_\lambda\longrightarrow a\quad\text{in norm},
+    \qquad
+    \partial_\rho(a_\lambda)\longrightarrow T
+      \quad\text{in the weak operator topology}.
+  \]
+  Then \(a\in\operatorname{Lip}(D,\rho)\) and
+  \(\partial_\rho(a)=T\).  Consequently,
+  \[
+    \|a\|_{D,\rho}
+      :=\|a\|+\|\partial_\rho(a)\|
+  \]
+  makes \(\operatorname{Lip}(D,\rho)\) a Banach space, and
+  \(L_{D,\rho}^{\,0}\) is lower semicontinuous for the \(C^*\)-norm.
+\end{theorem}
+
+\begin{proof}
+  For \(\xi,\eta\in\operatorname{Dom}(D)\), boundedness of \(\rho\) and the
+  two convergences give
+  \begin{align*}
+    \langle\eta,T\xi\rangle
+      &=\lim_\lambda
+        \langle\eta,\partial_\rho(a_\lambda)\xi\rangle\\
+      &=\lim_\lambda\left(
+        \langle D\eta,a_\lambda\xi\rangle
+        -\langle\eta,\rho(a_\lambda)D\xi\rangle\right)\\
+      &=\langle D\eta,a\xi\rangle
+        -\langle\eta,\rho(a)D\xi\rangle.
+  \end{align*}
+  Lemma~\ref{lem:TwistedDomainWeakCharacterization} proves the first
+  assertion.
+
+  If \((a_n)\) is Cauchy for \(\|\cdot\|_{D,\rho}\), then
+  \(a_n\to a\) in \(A\) and
+  \(\partial_\rho(a_n)\to T\) in operator norm.  The first assertion gives
+  \(a\in\operatorname{Lip}(D,\rho)\) and \(\partial_\rho(a)=T\), proving
+  completeness.
+
+  Finally, suppose \(a_\lambda\to a\) in norm and
+  \(\liminf_\lambda L_{D,\rho}^{\,0}(a_\lambda)<\infty\).  Pass to a bounded
+  subnet realizing the lower limit and then to a weak-operator convergent
+  subnet.  The first assertion identifies its limit with
+  \(\partial_\rho(a)\), and weak lower semicontinuity of the operator norm
+  gives
+  \[
+    L_{D,\rho}^{\,0}(a)
+      \leq\liminf_\lambda L_{D,\rho}^{\,0}(a_\lambda).
+  \]
+\end{proof}
+
+Latr\'emoli\`ere's general metric theory also permits twists which are not
+bounded on all of \(A\).  In that setting boundedness of \(\rho\) in the proof
+is replaced by a closed-graph condition on sets with bounded twisted
+commutator~\cite[Definition~4.1 and Remark~4.2]
+{Latremoliere2026TwistedFuzzy}.  We defer that condition to Chapter~60, where
+it is needed for metric compactness.
+
+\section{Products and the multiplicativity defect}
+
+The difference between an automorphic twist and a merely linear twist appears
+exactly in the product formula.
+
+\begin{proposition}[Corrected product identity]
+  \label{prop:GeneralizedTwistedProductIdentity}
+  Let \(a,b,ab\in A_D\), and assume that all products below are defined on
+  \(\operatorname{Dom}(D)\).  Then
+  \begin{equation}\label{eq:GeneralizedTwistedProductIdentity}
+    \partial_\rho(ab)
+      =\partial_\rho(a)b+\rho(a)\partial_\rho(b)
+       +\bigl(\rho(a)\rho(b)-\rho(ab)\bigr)D
+  \end{equation}
+  on \(\operatorname{Dom}(D)\).
+\end{proposition}
+
+\begin{proof}
+  Expanding the right-hand side gives
+  \begin{align*}
+    &(Da-\rho(a)D)b
+      +\rho(a)(Db-\rho(b)D)
+      +(\rho(a)\rho(b)-\rho(ab))D\\
+    &\hspace{35mm}=Dab-\rho(ab)D
+      =\partial_\rho(ab).
+  \end{align*}
+\end{proof}
+
+\begin{corollary}[Automorphic twisted Leibniz rule]
+  \label{cor:AutomorphicTwistedLeibniz}
+  If \(A_D\) is an algebra and \(\rho:A_D\to A_D\) is an algebra
+  homomorphism, then
+  \begin{equation}\label{eq:AutomorphicTwistedLeibniz}
+    \partial_\rho(ab)
+      =\partial_\rho(a)b+\rho(a)\partial_\rho(b).
+  \end{equation}
+  Hence
+  \[
+    L_{D,\rho}^{\,0}(ab)
+      \leq L_{D,\rho}^{\,0}(a)\|b\|
+        +\|\rho(a)\|L_{D,\rho}^{\,0}(b).
+  \]
+  If \(\rho=\operatorname{id}\), this is the ordinary Leibniz rule.
+\end{corollary}
+
+\begin{proof}
+  Multiplicativity makes the last term of
+  \eqref{eq:GeneralizedTwistedProductIdentity} vanish.  The norm estimate is
+  immediate.
+\end{proof}
+
+For a general linear twist, the multiplicativity defect
+\[
+  \mathfrak m_\rho(a,b)=\rho(a)\rho(b)-\rho(ab)
+\]
+is multiplied by the unbounded operator \(D\).  Thus no Leibniz or
+quasi-Leibniz estimate follows from the bare definition.  This is not a
+technical omission: permitting the nonmultiplicative correction is what will
+allow the twisted commutator in Chapter~59 to equal the natural finite
+gradient exactly.
+
+\section{Involution and automorphic twists}
+
+The involution requires equal care.  On any common invariant core on which
+the following products are defined, the formal adjoint relation is
+\begin{equation}\label{eq:FormalTwistedAdjoint}
+  [D,a]_\rho^*
+    =a^*D-D\rho(a)^*.
+\end{equation}
+For a general linear twist, the right-hand side need not be another twisted
+commutator: \(\rho(a)^*\) need not lie in the range of \(\rho\), and
+\(A_D\) need not contain \(a^*\).
+
+The classical automorphic framework restores a precise adjoint identity.
+
+\begin{proposition}[Adjoints for an automorphic twist]
+  \label{prop:AutomorphicTwistedAdjoint}
+  Suppose \(A_D\) is a dense *-subalgebra, \(\sigma:A_D\to A_D\) is an
+  invertible algebra automorphism, and
+  \begin{equation}\label{eq:RegularTwistInvolution}
+    \sigma(a)^*=\sigma^{-1}(a^*)
+    \qquad(a\in A_D).
+  \end{equation}
+  If \((A,\mathcal H,D,\sigma)\) is a twisted spectral triple and the
+  relevant operators preserve \(\operatorname{Dom}(D)\), then
+  \begin{equation}\label{eq:AutomorphicTwistedAdjoint}
+    [D,a]_\sigma^*
+      =-[D,\sigma^{-1}(a^*)]_\sigma.
+  \end{equation}
+  Consequently,
+  \[
+    L_{D,\sigma}^{\,0}(a)
+      =L_{D,\sigma}^{\,0}\bigl(\sigma^{-1}(a^*)\bigr).
+  \]
+\end{proposition}
+
+\begin{proof}
+  On \(\operatorname{Dom}(D)\), self-adjointness of \(D\) and
+  \eqref{eq:RegularTwistInvolution} give
+  \begin{align*}
+    [D,a]_\sigma^*
+      &=a^*D-D\sigma(a)^*\\
+      &=a^*D-D\sigma^{-1}(a^*)\\
+      &=-\left(D\sigma^{-1}(a^*)-a^*D\right)\\
+      &=-[D,\sigma^{-1}(a^*)]_\sigma.
+  \end{align*}
+  Both sides extend boundedly, so the core identity extends to
+  \(\mathcal H\).  Taking norms proves the last assertion.
+\end{proof}
+
+\begin{remark}
+  Proposition~\ref{prop:AutomorphicTwistedAdjoint} describes the familiar
+  automorphic theory, but it must not be imposed on the fuzzy construction
+  in advance.  Latr\'emoli\`ere's twist is designed as a bounded linear
+  correction with values in \(\mathcal B(\mathcal H)\), not as an
+  automorphism of the fuzzy torus.
+\end{remark}
+
+When no involution relation is available, one may still isolate a symmetric
+domain:
+\[
+  A_D^\sharp=\{a\in A_D:a^*\in A_D\},
+  \qquad
+  L_{D,\rho}^\sharp(a)
+    =\max\{L_{D,\rho}^{\,0}(a),L_{D,\rho}^{\,0}(a^*)\}.
+\]
+This is a *-invariant seminorm on the *-invariant linear space
+\(A_D^\sharp\), but neither the space nor the seminorm is automatically
+Leibniz.
+
+\section{Unitary equivalence}
+
+Twisted spectral data should not depend on the Hilbert-space coordinates in
+which they are written.
+
+\begin{definition}\label{def:TwistedTripleUnitaryEquivalence}
+  Two linearly twisted spectral triples
+  \((A,\mathcal H,D,\rho)\) and
+  \((B,\mathcal K,E,\varrho)\) are \textnormal{unitarily equivalent} if there
+  are a unitary \(U:\mathcal H\to\mathcal K\) and a *-isomorphism
+  \(\Phi:A\to B\) such that
+  \[
+    U\operatorname{Dom}(D)=\operatorname{Dom}(E),
+    \qquad
+    E=UDU^*,
+    \qquad
+    \Phi(a)=UaU^*,
+  \]
+  and, for \(a\in A_D\),
+  \[
+    \Phi(a)\in B_E,
+    \qquad
+    \varrho(\Phi(a))=U\rho(a)U^*.
+  \]
+\end{definition}
+
+\begin{proposition}\label{prop:TwistedCommutatorUnitaryCovariance}
+  Under the preceding hypotheses,
+  \begin{equation}\label{eq:TwistedCommutatorUnitaryCovariance}
+    [E,\Phi(a)]_\varrho=U[D,a]_\rho U^*.
+  \end{equation}
+  In particular,
+  \[
+    L_{E,\varrho}^{\,0}(\Phi(a))=L_{D,\rho}^{\,0}(a).
+  \]
+\end{proposition}
+
+\begin{proof}
+  On \(\operatorname{Dom}(E)=U\operatorname{Dom}(D)\),
+  \begin{align*}
+    [E,\Phi(a)]_\varrho
+      &=(UDU^*)(UaU^*)-(U\rho(a)U^*)(UDU^*)\\
+      &=U(Da-\rho(a)D)U^*.
+  \end{align*}
+  The equality extends to the bounded commutators, and unitary invariance of
+  the operator norm gives the seminorm identity.
+\end{proof}
+
+This agrees with the equivalence relation used in the metric theory
+\cite[Definition~4.13]{Latremoliere2026TwistedFuzzy}.  The spectral
+propinquity itself will not be introduced until Chapter~61.
+
+\section{What the twist does and does not provide}
+
+\begin{theorem}[Structural twisted-triple principle]
+  \label{thm:StructuralTwistedTriplePrinciple}
+  Let \((A,\mathcal H,D,\rho)\) be a linearly twisted spectral triple.
+  Then the following statements hold.
+  \begin{enumerate}
+    \item The twisted commutator defines a linear differential
+      \(\partial_\rho:A_D\to\mathcal B(\mathcal H)\) and a seminorm
+      \(L_{D,\rho}^{\,0}\).
+    \item If \(\rho\) is bounded on \(A\), its maximal twisted-commutator
+      domain is complete for the graph norm and the seminorm is lower
+      semicontinuous.
+    \item Multiplicativity of the twist is exactly what removes the defect
+      term in \eqref{eq:GeneralizedTwistedProductIdentity}.
+    \item Compatibility with involution is additional structure, not a
+      consequence of the generalized definition.
+    \item The identity twist recovers ordinary spectral triples and their
+      ordinary commutator seminorms.
+    \item Twisted commutators and their seminorms are invariant under unitary
+      equivalence.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  These assertions are respectively
+  Proposition~\ref{prop:RawTwistedSeminorm},
+  Theorem~\ref{thm:ClosedTwistedDifferential},
+  Proposition~\ref{prop:GeneralizedTwistedProductIdentity},
+  equation~\eqref{eq:FormalTwistedAdjoint},
+  Example~\ref{ex:IdentityTwistedTriple}, and
+  Proposition~\ref{prop:TwistedCommutatorUnitaryCovariance}.
+\end{proof}
+
+The framework is now ready for the discrete torus.  The next chapter will
+construct a self-adjoint fuzzy Dirac operator by coupling the forward and
+backward differences to CAR creation and annihilation operators.  Its linear
+twist will then be chosen so that the twisted commutator is not merely close
+to the finite gradient: it is exactly the finite gradient.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
