@@ -31312,6 +31312,528 @@ backward differences to CAR creation and annihilation operators.  Its linear
 twist will then be chosen so that the twisted commutator is not merely close
 to the finite gradient: it is exactly the finite gradient.
 
+\chapter{The Fuzzy Dirac Operator}
+\label{chap:FuzzyDiracOperator}
+
+The preceding three chapters have isolated all the ingredients of the
+construction.  The finite translations give the natural two-sided
+differential calculus, their Fourier symbols converge to the continuous
+ones, and linearly twisted spectral triples provide the necessary operator
+framework.  We now assemble those ingredients into a self-adjoint Dirac
+operator.
+
+The construction is Latr\'emoli\`ere's
+\cite[Section~2.3]{Latremoliere2026TwistedFuzzy}, specialized to the
+two-dimensional clock-and-shift tori \(F_{p,q}\).  We include the full CAR
+calculation, determine the spectrum mode by mode, quantify its convergence
+to the amplified flat Dirac operator, and derive the twist directly from the
+failure of the ordinary commutator.  In particular, the twist is not guessed:
+it is the unique correction supplied by the invertible Dirac operator and the
+desired finite gradient.
+
+\section{CAR spinors and Clifford multiplication}
+
+Let
+\[
+  \mathcal S=\bigwedge\mathbb C^2
+    =\mathbb C\oplus\mathbb C^2\oplus\bigwedge^2\mathbb C^2
+\]
+with the inner product for which
+\(1,e_1,e_2,e_1\wedge e_2\) is an orthonormal basis.  Denote by
+\(c_j^*\) exterior multiplication by \(e_j\), and by \(c_j\) its adjoint.
+Thus \(c_j^*\) is creation and \(c_j\) is annihilation.  They satisfy the
+canonical anticommutation relations
+\begin{equation}\label{eq:FuzzyCARRelations}
+  c_jc_\ell+c_\ell c_j=0,
+  \qquad
+  c_jc_\ell^*+c_\ell^*c_j=\delta_{j\ell}1_{\mathcal S}.
+\end{equation}
+The resulting faithful representation of the CAR algebra
+\(\operatorname{CAR}_2\) is four-dimensional.  Put
+\begin{equation}\label{eq:FuzzyFockCliffordGenerators}
+  \widehat\gamma_j=c_j+c_j^*,
+  \qquad
+  \gamma_j=i(c_j-c_j^*).
+\end{equation}
+Both families consist of self-adjoint unitaries, and the four displayed
+operators anticommute pairwise whenever their indices and decorations differ.
+
+The following elementary calculation will determine the fuzzy spectrum.
+
+\begin{lemma}[CAR Clifford multiplication]
+  \label{lem:FuzzyCARCliffordMultiplication}
+  For \(z=(z_1,z_2)\in\mathbb C^2\), set
+  \[
+    C(z)=\sum_{j=1}^2(z_jc_j+\overline{z_j}c_j^*).
+  \]
+  Then \(C(z)\) is self-adjoint and
+  \begin{equation}\label{eq:FuzzyCARCliffordSquare}
+    C(z)^2=|z|_2^2 1_{\mathcal S}.
+  \end{equation}
+  If \(z\neq0\), its eigenvalues are
+  \(\pm|z|_2\), each with multiplicity two.
+\end{lemma}
+
+\begin{proof}
+  Self-adjointness is immediate.  Expanding the square and using
+  \eqref{eq:FuzzyCARRelations}, all terms involving two annihilators or two
+  creators vanish in pairs.  The mixed terms with distinct indices also
+  cancel, while the two terms with index \(j\) add to
+  \(|z_j|^2(c_jc_j^*+c_j^*c_j)=|z_j|^2\).  This proves
+  \eqref{eq:FuzzyCARCliffordSquare}.
+
+  For \(z\neq0\), the spectrum is contained in
+  \(\{-|z|_2,|z|_2\}\).  Moreover, every \(c_j\) and \(c_j^*\) changes exterior
+  parity, so \(C(z)\) is off-diagonal for
+  \(\mathcal S=\mathcal S^{\mathrm{ev}}\oplus\mathcal S^{\mathrm{odd}}\).
+  Its trace is therefore zero.  Since \(\dim\mathcal S=4\), the two
+  eigenvalues have equal multiplicity.
+\end{proof}
+
+The four-dimensional spinor space is larger than the irreducible
+two-dimensional complex spin representation in dimension two.  This is
+deliberate.  Keeping both \(c_j\) and \(c_j^*\) allows the forward difference
+and its adjoint to appear separately in one self-adjoint operator.  At the
+continuum limit the resulting representation is simply a direct sum of two
+copies of the ordinary flat spin representation
+\cite[Remark~2.16]{Latremoliere2026TwistedFuzzy}.
+
+\section{Spatial finite translations}
+
+Fix relatively prime \(p,q\), with \(q\geq2\), and retain the notation
+\[
+  F_{p,q}=M_q(\mathbb C),
+  \qquad h_q=\frac{2\pi}{q},
+  \qquad \zeta_q=e^{2\pi i/q}
+\]
+from Chapter~56.  Let
+\[
+  H_{p,q}^{\,0}=L^2(F_{p,q},\tau_q).
+\]
+The algebra acts faithfully on this Hilbert space by left multiplication;
+write \(L_a\xi=a\xi\).
+
+For \(j=1,2\), define the unitary translation implementer
+\begin{equation}\label{eq:FuzzyTranslationImplementers}
+  T_{q,j}\xi=\alpha_{q,j}(\xi)
+  \qquad(\xi\in H_{p,q}^{\,0}).
+\end{equation}
+Trace invariance makes \(T_{q,j}\) unitary, the two implementers commute, and
+\begin{equation}\label{eq:FuzzyTranslationCovariance}
+  T_{q,j}L_aT_{q,j}^*=L_{\alpha_{q,j}(a)}.
+\end{equation}
+On the Fourier basis of Chapter~57,
+\begin{equation}\label{eq:FuzzyTranslationFourierEigenvalues}
+  T_{q,j}W_{p,q}^k=\zeta_q^{k_j}W_{p,q}^k
+  \qquad(k\in I_q^2).
+\end{equation}
+
+Set
+\begin{equation}\label{eq:FuzzySpatialDifferences}
+  d_{q,j}=\frac{T_{q,j}-1}{h_q},
+  \qquad
+  d_{q,j}^*=\frac{T_{q,j}^*-1}{h_q}.
+\end{equation}
+These are commuting normal operators, and covariance gives the precise
+spatial form of the finite differences.
+
+\begin{proposition}[Spatial difference identities]
+  \label{prop:FuzzySpatialDifferenceIdentities}
+  For \(a\in F_{p,q}\) and \(j=1,2\),
+  \begin{align}
+    [d_{q,j},L_a]
+      &=L_{\nabla^+_{q,j}(a)}T_{q,j},
+      \label{eq:FuzzyForwardSpatialCommutator}\\
+    [d_{q,j}^*,L_a]
+      &=-L_{\nabla^-_{q,j}(a)}T_{q,j}^*.
+      \label{eq:FuzzyBackwardSpatialCommutator}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  Equation~\eqref{eq:FuzzyTranslationCovariance} implies
+  \(T_{q,j}L_a=L_{\alpha_{q,j}(a)}T_{q,j}\).  Therefore
+  \[
+    [d_{q,j},L_a]
+      =h_q^{-1}L_{\alpha_{q,j}(a)-a}T_{q,j}
+      =L_{\nabla^+_{q,j}(a)}T_{q,j}.
+  \]
+  Replacing \(T_{q,j}\) by its adjoint gives
+  \[
+    [d_{q,j}^*,L_a]
+      =h_q^{-1}L_{\alpha_{q,j}^{-1}(a)-a}T_{q,j}^*
+      =-L_{\nabla^-_{q,j}(a)}T_{q,j}^*.
+  \]
+\end{proof}
+
+The extra translations on the right are exactly the spatial shadow of the
+twisted Leibniz identities from Chapter~56.  They will be the terms removed
+by the twist.
+
+\section{The self-adjoint fuzzy Dirac operator}
+
+Define the fuzzy spinor Hilbert space
+\begin{equation}\label{eq:FuzzySpinorHilbertSpace}
+  \mathcal H_{p,q}=H_{p,q}^{\,0}\otimes\mathcal S
+\end{equation}
+and represent \(F_{p,q}\) on it by \(L_a\otimes1_{\mathcal S}\), abbreviated
+again to \(a\).  The unshifted fuzzy Dirac operator is
+\begin{equation}\label{eq:UnshiftedFuzzyDiracOperator}
+  D_{p,q}^{\,0}
+    =\sum_{j=1}^2
+      \bigl(d_{q,j}\otimes c_j+d_{q,j}^*\otimes c_j^*\bigr).
+\end{equation}
+
+\begin{theorem}[Square and self-adjointness]
+  \label{thm:FuzzyDiracSquare}
+  The operator \(D_{p,q}^{\,0}\) is self-adjoint and
+  \begin{equation}\label{eq:FuzzyDiracSquare}
+    (D_{p,q}^{\,0})^2
+      =\sum_{j=1}^2d_{q,j}^*d_{q,j}\otimes1_{\mathcal S}
+      =\Delta_q\otimes1_{\mathcal S}.
+  \end{equation}
+  Here \(\Delta_q\) is the positive fuzzy Laplacian of
+  \eqref{eq:PositiveFuzzyLaplacian}, transported to
+  \(L^2(F_{p,q},\tau_q)\).
+\end{theorem}
+
+\begin{proof}
+  Each summand \(d_{q,j}\otimes c_j+d_{q,j}^*\otimes c_j^*\) is
+  self-adjoint.  Since the \(d_{q,j}\) are commuting normal operators, all
+  their adjoints commute with one another as well.  Expanding the square,
+  the CAR relations cancel the terms with distinct spinor indices and the
+  pairs containing two creators or two annihilators.  For a fixed \(j\),
+  the remaining terms are
+  \[
+    d_{q,j}d_{q,j}^*\otimes c_jc_j^*
+      +d_{q,j}^*d_{q,j}\otimes c_j^*c_j
+    =d_{q,j}^*d_{q,j}\otimes1.
+  \]
+  Finally, \(d_{q,j}\) is the spatial implementation of
+  \(\nabla^+_{q,j}\), so the sum is \(\Delta_q\) on the Fourier basis.
+\end{proof}
+
+The theorem explains why both orientations were retained: a forward
+difference alone is not self-adjoint, whereas adjoining its backward adjoint
+produces the positive Laplacian after squaring.
+
+\begin{theorem}[Complete Fourier spectrum]
+  \label{thm:FuzzyDiracFourierSpectrum}
+  For \(k\in I_q^2\), put
+  \begin{equation}\label{eq:FuzzyDiracRadius}
+    r_q(k)
+      =\sqrt{\lambda_q(k)}
+      =\left(\sum_{j=1}^2
+        \left(\frac q\pi\sin\frac{\pi k_j}{q}\right)^2
+        \right)^{1/2}.
+  \end{equation}
+  The subspace
+  \(\mathbb CW_{p,q}^k\otimes\mathcal S\) is invariant under
+  \(D_{p,q}^{\,0}\).  If \(k\neq0\), the restriction has eigenvalues
+  \(\pm r_q(k)\), each with multiplicity two.  At \(k=0\) the restriction
+  vanishes.  Consequently,
+  \[
+    \ker D_{p,q}^{\,0}
+       =\mathbb C1\otimes\mathcal S
+  \]
+  and has dimension four.
+\end{theorem}
+
+\begin{proof}
+  By \eqref{eq:FuzzyTranslationFourierEigenvalues}, the symbol of
+  \(d_{q,j}\) on the \(k\)-th Fourier mode is \(s_q^+(k_j)\), while the
+  symbol of \(d_{q,j}^*\) is its complex conjugate.  Hence the restriction of
+  \(D_{p,q}^{\,0}\) to that mode is
+  \[
+    C\bigl(s_q^+(k_1),s_q^+(k_2)\bigr).
+  \]
+  Lemma~\ref{lem:FuzzyCARCliffordMultiplication} and
+  \eqref{eq:FuzzyDifferenceSymbolSize} give the asserted eigenvalues.  The
+  radius vanishes precisely when both centred representatives \(k_j\) vanish.
+\end{proof}
+
+\begin{example}[The first coordinate mode]
+  \label{ex:FuzzyDiracFirstMode}
+  On \(\mathbb CX\otimes\mathcal S\), corresponding to \(k=(1,0)\),
+  \[
+    D_{p,q}^{\,0}
+      =s_q^+(1)c_1+\overline{s_q^+(1)}c_1^*,
+    \qquad
+    r_q(1,0)=\frac q\pi\sin\frac\pi q.
+  \]
+  Thus the two nonzero eigenvalues tend to \(\pm1\), independently of the
+  numerator \(p\).  The same formula holds for the first character on an
+  ordinary finite circle.
+\end{example}
+
+\section{The invertible shift and the flat limit}
+
+Invertibility will allow us to solve explicitly for the twist.  Choose
+numbers
+\begin{equation}\label{eq:FuzzyDiracShiftConvention}
+  0<\varepsilon_q<\frac1\pi,
+  \qquad
+  \varepsilon_q\longrightarrow0,
+\end{equation}
+and define
+\begin{equation}\label{eq:ShiftedFuzzyDiracOperator}
+  D_{p,q}=D_{p,q}^{\,0}+\varepsilon_q1_{\mathcal H_{p,q}}.
+\end{equation}
+This is the two-dimensional form of
+\cite[Convention~2.15]{Latremoliere2026TwistedFuzzy}.
+
+\begin{proposition}[Invertibility and shifted spectrum]
+  \label{prop:FuzzyDiracInvertibility}
+  The operator \(D_{p,q}\) is invertible.  Its spectrum on the zero mode is
+  the single eigenvalue \(\varepsilon_q\), with multiplicity four; on every
+  nonzero mode \(k\) it consists of
+  \[
+    \varepsilon_q-r_q(k),
+    \qquad
+    \varepsilon_q+r_q(k),
+  \]
+  each with multiplicity two.
+\end{proposition}
+
+\begin{proof}
+  The spectral description follows from
+  Theorem~\ref{thm:FuzzyDiracFourierSpectrum}.  If \(k\neq0\), choose
+  \(j\) with \(k_j\neq0\).  Jordan's inequality gives
+  \[
+    r_q(k)\geq\frac q\pi
+       \left|\sin\frac{\pi k_j}{q}\right|
+      \geq\frac q\pi\sin\frac\pi q
+      \geq\frac2\pi.
+  \]
+  Since \(\varepsilon_q<1/\pi\), neither shifted eigenvalue vanishes.  The
+  zero-mode eigenvalue is positive by construction.
+\end{proof}
+
+The limiting operator on the Fock spinors is
+\begin{equation}\label{eq:AmplifiedFlatFockDirac}
+  D_{\mathrm{Fock}}W^k\otimes\xi
+    =W^k\otimes\left(\sum_{j=1}^2k_j\gamma_j\right)\xi.
+\end{equation}
+By \eqref{eq:FuzzyFockCliffordGenerators}, this is precisely the limit of
+\eqref{eq:UnshiftedFuzzyDiracOperator}, since
+\(s_q^+(k_j)\to ik_j\).  It is unitarily equivalent to two copies of the flat
+Dirac operator from Chapter~48.
+
+\begin{proposition}[Fixed-window Dirac convergence]
+  \label{prop:FuzzyDiracFixedWindowConvergence}
+  Identify the spinor fibre over a fixed Fourier mode \(k\in\mathbb Z^2\)
+  with \(\mathcal S\).  If \(q>2R\), then on every
+  \(k\in\mathcal Q_R\),
+  \begin{equation}\label{eq:FuzzyDiracFixedWindowBound}
+    \left\|D_{p,q}|_k-D_{\mathrm{Fock}}|_k\right\|
+      \leq\varepsilon_q+\frac{\sqrt2\pi R^2}{q}.
+  \end{equation}
+  In particular, the restricted matrices and their eigenvalues converge for
+  every fixed Fourier mode.
+\end{proposition}
+
+\begin{proof}
+  Lemma~\ref{lem:FuzzyCARCliffordMultiplication}, applied to the difference
+  of the two Clifford symbols, gives
+  \[
+    \left\|D_{p,q}^{\,0}|_k-D_{\mathrm{Fock}}|_k\right\|
+      =\left(\sum_{j=1}^2|s_q^+(k_j)-ik_j|^2\right)^{1/2}.
+  \]
+  Proposition~\ref{prop:FuzzyDifferenceSymbolEstimates} bounds each summand
+  by \(\pi R^2/q\).  Adding the scalar shift proves
+  \eqref{eq:FuzzyDiracFixedWindowBound}.
+\end{proof}
+
+This is pointwise spectral convergence, not yet convergence for the spectral
+propinquity.  The latter requires the metric structure and common ambient
+dynamics developed in Chapters~60--62.
+
+\section{Why the ordinary commutator is still wrong}
+
+Define the two-sided finite gradient, represented on \(\mathcal H_{p,q}\), by
+\begin{equation}\label{eq:FuzzyTwoSidedGradientOperator}
+  G_{p,q}(a)
+    =\sum_{j=1}^2\left(
+       L_{\nabla^+_{q,j}(a)}\otimes c_j
+       -L_{\nabla^-_{q,j}(a)}\otimes c_j^*
+      \right).
+\end{equation}
+The sign in the backward term is forced by adjunction and agrees with the
+continuum Clifford formula.
+
+\begin{proposition}[The parasitic translations]
+  \label{prop:FuzzyDiracOrdinaryCommutator}
+  For every \(a\in F_{p,q}\),
+  \begin{equation}\label{eq:FuzzyDiracOrdinaryCommutator}
+    [D_{p,q},a]
+      =\sum_{j=1}^2\left(
+       L_{\nabla^+_{q,j}(a)}T_{q,j}\otimes c_j
+       -L_{\nabla^-_{q,j}(a)}T_{q,j}^*\otimes c_j^*
+      \right).
+  \end{equation}
+  Hence the ordinary commutator equals the natural gradient only after all
+  \(T_{q,j}\) and \(T_{q,j}^*\) are replaced by the identity.
+\end{proposition}
+
+\begin{proof}
+  The scalar shift commutes with the representation of \(F_{p,q}\).  Apply
+  Proposition~\ref{prop:FuzzySpatialDifferenceIdentities} term by term in
+  \eqref{eq:UnshiftedFuzzyDiracOperator}.
+\end{proof}
+
+The spinor doubling has solved self-adjointness, but it cannot solve the
+Leibniz obstruction: the two coordinate directions carry different
+translation operators.  Even for a commutative finite torus, formula
+\eqref{eq:FuzzyDiracOrdinaryCommutator} is not
+\eqref{eq:FuzzyTwoSidedGradientOperator}.
+
+\section{The exact linear twist}
+
+The error in the ordinary commutator is the bounded linear operator
+\begin{equation}\label{eq:FuzzyDiracCommutatorError}
+  E_{p,q}(a)=\sum_{j=1}^2\left(
+    L_{\nabla^+_{q,j}(a)}(T_{q,j}-1)\otimes c_j
+    -L_{\nabla^-_{q,j}(a)}(T_{q,j}^*-1)\otimes c_j^*
+  \right).
+\end{equation}
+Thus
+\begin{equation}\label{eq:FuzzyDiracErrorIdentity}
+  [D_{p,q},a]-G_{p,q}(a)=E_{p,q}(a).
+\end{equation}
+Since \(D_{p,q}\) is invertible, define
+\begin{equation}\label{eq:FuzzyDiracTwist}
+  \rho_{p,q}(a)
+    =L_a\otimes1_{\mathcal S}+E_{p,q}(a)D_{p,q}^{-1}
+    \in\mathcal B(\mathcal H_{p,q}).
+\end{equation}
+This is the specialization of
+\cite[Equations~(2.15)--(2.16)]{Latremoliere2026TwistedFuzzy}.
+
+\begin{theorem}[Exact spatial implementation of the gradient]
+  \label{thm:FuzzyDiracExactTwistedGradient}
+  The map
+  \(\rho_{p,q}:F_{p,q}\to\mathcal B(\mathcal H_{p,q})\) is bounded and
+  linear, \(\rho_{p,q}(1)=1\), and
+  \begin{equation}\label{eq:FuzzyDiracExactTwistedGradient}
+    [D_{p,q},a]_{\rho_{p,q}}
+      =D_{p,q}a-\rho_{p,q}(a)D_{p,q}
+      =G_{p,q}(a)
+  \end{equation}
+  for every \(a\in F_{p,q}\).  Consequently,
+  \[
+    (F_{p,q},\mathcal H_{p,q},D_{p,q},\rho_{p,q})
+  \]
+  is a linearly twisted spectral triple.
+\end{theorem}
+
+\begin{proof}
+  Each difference and each left multiplication in
+  \eqref{eq:FuzzyDiracCommutatorError} depends linearly on \(a\).  Since all
+  spaces are finite-dimensional and \(D_{p,q}^{-1}\) is bounded,
+  \eqref{eq:FuzzyDiracTwist} defines a bounded linear map.  The differences
+  annihilate \(1\), so \(E_{p,q}(1)=0\) and \(\rho_{p,q}(1)=1\).
+
+  Multiplying \eqref{eq:FuzzyDiracTwist} on the right by \(D_{p,q}\) and
+  using \eqref{eq:FuzzyDiracErrorIdentity} gives
+  \[
+  \begin{aligned}
+    D_{p,q}a-\rho_{p,q}(a)D_{p,q}
+      &=[D_{p,q},a]-E_{p,q}(a)\\
+      &=G_{p,q}(a).
+  \end{aligned}
+  \]
+  Finally, \(D_{p,q}\) is self-adjoint with compact resolvent, trivially in
+  finite dimension, and the twisted commutators are bounded.  The definition
+  from Chapter~58 applies with domain all of \(F_{p,q}\).
+\end{proof}
+
+The correction is generally neither multiplicative nor \(F_{p,q}\)-valued.
+Those are not defects in the construction: Chapter~58 was formulated with a
+linear \(\mathcal B(\mathcal H_{p,q})\)-valued twist precisely because the
+finite calculus demands this freedom.
+
+We end with the estimate that will control the twist in the metric chapter.
+
+\begin{lemma}[Translation-resolvent estimate]
+  \label{lem:FuzzyTranslationResolventEstimate}
+  For \(j=1,2\),
+  \begin{align}
+    \left\|((T_{q,j}-1)\otimes c_j)D_{p,q}^{-1}\right\|
+      &\leq\frac{4\pi}{q},
+      \label{eq:FuzzyForwardTranslationResolventEstimate}\\
+    \left\|((T_{q,j}^*-1)\otimes c_j^*)D_{p,q}^{-1}\right\|
+      &\leq\frac{4\pi}{q}.
+      \label{eq:FuzzyBackwardTranslationResolventEstimate}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  Every Fourier-spinor subspace
+  \(\mathbb CW_{p,q}^k\otimes\mathcal S\) is invariant under all operators in
+  question.  If \(k\neq0\), then
+  Proposition~\ref{prop:FuzzyDiracInvertibility} and
+  \(\varepsilon_q<r_q(k)/2\) give
+  \[
+    \|D_{p,q}\eta\|
+      \geq(r_q(k)-\varepsilon_q)\|\eta\|
+      \geq\frac{r_q(k)}2\|\eta\|.
+  \]
+  Hence \(\|D_{p,q}^{-1}|_k\|\leq2/r_q(k)\).  On the same mode,
+  \[
+    |\zeta_q^{k_j}-1|
+      =2\left|\sin\frac{\pi k_j}{q}\right|
+      \leq\frac{2\pi}{q}r_q(k).
+  \]
+  Since \(\|c_j\|=\|c_j^*\|=1\), the product is at most \(4\pi/q\).
+  On the zero mode the translation differences vanish.  The estimate for
+  \(T_{q,j}^*\) is identical because its scalar symbol has the same modulus.
+  Taking the maximum over the mutually orthogonal Fourier modes proves both
+  inequalities.  This is the present two-dimensional form of
+  \cite[Lemma~2.18]{Latremoliere2026TwistedFuzzy}.
+\end{proof}
+
+\section{The fuzzy Dirac theorem}
+
+\begin{theorem}[Natural fuzzy Dirac triple]
+  \label{thm:NaturalFuzzyDiracTriple}
+  For every relatively prime \(p,q\), \(q\geq2\), the clock-and-shift torus
+  \(F_{p,q}\) admits a finite-dimensional linearly twisted spectral triple
+  \[
+    (F_{p,q},\mathcal H_{p,q},D_{p,q},\rho_{p,q})
+  \]
+  with the following properties.
+  \begin{enumerate}
+    \item \(D_{p,q}\) is self-adjoint and invertible.
+    \item Its unshifted square is the positive fuzzy Laplacian tensored with
+      the identity on the Fock spinors.
+    \item Its complete spectrum is determined by the radii \(r_q(k)\) in
+      \eqref{eq:FuzzyDiracRadius}.
+    \item On each fixed Fourier window it converges quantitatively to the
+      twofold Fock amplification of the flat Dirac operator.
+    \item Its twisted commutator is exactly the natural two-sided finite
+      gradient:
+      \[
+        [D_{p,q},a]_{\rho_{p,q}}=G_{p,q}(a).
+      \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  These assertions are Theorem~\ref{thm:FuzzyDiracSquare},
+  Theorem~\ref{thm:FuzzyDiracFourierSpectrum},
+  Proposition~\ref{prop:FuzzyDiracInvertibility},
+  Proposition~\ref{prop:FuzzyDiracFixedWindowConvergence}, and
+  Theorem~\ref{thm:FuzzyDiracExactTwistedGradient}.
+\end{proof}
+
+We now possess the correct differential operator, but not yet the complete
+metric object.  The next chapter will combine the norm of the exact twisted
+commutator with a quantitative penalty for
+\(\rho_{p,q}-\operatorname{id}\),
+prove that the resulting seminorm is a Lip-norm, and show that the twists
+approach the identity at the scale dictated by
+Lemma~\ref{lem:FuzzyTranslationResolventEstimate}.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

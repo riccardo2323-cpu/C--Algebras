@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 537 PDF pages.
+- Current length: 545 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--58 are complete. Its precise target and dependency chain
+open and Chapters 56--59 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -199,11 +199,17 @@ twists, maximal twisted-commutator domains, closedness and lower
 semicontinuity, the corrected product identity, involution conditions and
 unitary equivalence. The spectral propinquity itself remains deferred.
 
-The next writing task is Chapter 59, **The Fuzzy Dirac Operator**. It should
-construct the self-adjoint finite Dirac operator from the forward and backward
-differences and the CAR creation and annihilation operators, compute its
-square and Fourier spectrum, and prove that its twisted commutator is exactly
-the natural two-sided finite gradient.
+Chapter 59, **The Fuzzy Dirac Operator**, now constructs the self-adjoint
+finite Dirac operator from the forward and backward differences and the CAR
+creation and annihilation operators. It proves the square and complete
+Fourier-spectrum formulas, fixed-window convergence to the amplified flat
+Dirac operator, and the exact twisted-commutator realization of the natural
+two-sided gradient.
+
+The next writing task is Chapter 60, **Metric Twisted Spectral Triples**. It
+should combine the twisted-commutator norm with the twist-displacement term,
+prove the Lip-norm and quasi-Leibniz properties, and derive the quantitative
+convergence of the finite twists to the identity.
 
 The Part VII source packet now present in `Biblio/` contains:
 

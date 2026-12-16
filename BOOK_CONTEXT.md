@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 58, **Twisted Spectral Triples**. Appendix A supplies the functional-
+through Chapter 59, **The Fuzzy Dirac Operator**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 537 pages.
+topologies. The current PDF has 545 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -73,6 +73,14 @@ identifies the exact multiplicativity defect in the product formula, treats
 involution and unitary equivalence carefully, and recovers ordinary spectral
 triples when the twist is the identity. The stronger metric conditions and
 the spectral propinquity remain deliberately deferred.
+
+Chapter 59 constructs the self-adjoint fuzzy Dirac operator on the
+four-dimensional CAR Fock spinors. It proves the square formula, determines
+the complete Fourier spectrum and its multiplicities, introduces the
+invertible scalar shift, and proves quantitative fixed-window convergence to
+the twofold amplification of the flat Dirac operator. It then derives the
+bounded linear twist from the ordinary commutator defect and proves that the
+twisted commutator is exactly the natural two-sided finite gradient.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

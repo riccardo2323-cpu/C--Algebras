@@ -323,6 +323,16 @@ formula del twisted commutator e convergenza puntuale del simbolo discreto.
 La duplicazione dello spazio degli spinori deve essere motivata dalla
 necessità di rendere autoaggiunto il calcolo bilaterale.
 
+**Stato:** completato. Il capitolo costruisce gli spinori CAR e il Dirac fuzzy
+autoaggiunto, dimostra la formula del quadrato, calcola l'intero spettro di
+Fourier con le molteplicità e introduce lo shift invertibile. Dimostra inoltre
+la convergenza quantitativa su finestre fisse al Dirac piatto amplificato,
+isola le traslazioni parassite nel commutatore ordinario e costruisce il twist
+lineare per cui il commutatore twisted coincide esattamente con il gradiente
+bilaterale. Include infine la stima translation--resolvent che sarà usata nel
+Capitolo 60. Fonte principale: Latrémolière 2026, Section 2.3, in particolare
+Convention 2.15, Equations (2.15)--(2.16) e Lemma 2.18.
+
 #### 60. Metric Twisted Spectral Triples
 
 Costruire la Lip-norma come massimo del twisted commutator e del termine che
