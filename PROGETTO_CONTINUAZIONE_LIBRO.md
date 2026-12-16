@@ -399,13 +399,14 @@ Latrémolière 2024, Corollary 3.8, Theorems 4.7, 4.9, 5.2, 5.7 e 5.9.
 
 #### 65. Zeta Functions and Heat Traces of Fuzzy Tori
 
-Confrontare direttamente spettro discreto e spettro continuo, separando
-modalità basse e alte. Studiare convergenza delle tracce del calore e delle
-funzioni zeta nella regione di convergenza assoluta. Barrett--Druce--Glaser
-dimostrano una convergenza zeta per un diverso modello fuzzy: il loro
-argomento è una guida, non una dimostrazione automatica per il Dirac twisted
-scelto qui. Verificare l'esatta relazione fra i modelli prima di formulare il
-risultato.
+**Completato.** Dallo spettro di Fourier del Dirac twisted sono ricavate le
+formule esatte delle tracce del calore e delle zeta ridotte. Un maggiorante
+gaussiano uniforme prova la convergenza localmente uniforme delle tracce e
+dei momenti del calore per tempi positivi, nonché la convergenza delle zeta
+nel semipiano Re(s)>2. Il capitolo identifica il polo limite in s=2 e prova
+che i limiti q_n tendente a infinito e t tendente a zero non commutano per
+dimensione spettrale e varianza. Barrett--Druce--Glaser è usato soltanto per
+il confronto con gli stimatori spettrali di un diverso modello fuzzy.
 
 #### 66. Diophantine Rates and the Double-Scaling Problem
 

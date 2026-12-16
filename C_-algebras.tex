@@ -34476,6 +34476,424 @@ requires uniform summability estimates.  The next chapter will obtain them
 by returning to the explicit Fourier spectra, and will keep the fixed-time
 limit separate from the singular regime \(t\downarrow0\).
 
+\chapter{Zeta Functions and Heat Traces of Fuzzy Tori}
+\label{chap:FuzzyHeatZeta}
+
+Operational convergence of the heat operators was proved in Chapter~64, but
+the trace is sensitive to all eigenvalues simultaneously.  The explicit
+Fourier spectrum from Chapter~59 supplies the uniform summability which the
+spectral propinquity alone does not provide.  We use it here to prove
+convergence of heat traces, their differentiated moments, and reduced
+spectral zeta functions for the particular twisted Dirac operators selected
+in this book.
+
+Finite spectral estimators and zeta comparisons for other fuzzy-torus Dirac
+operators are studied in
+\cite{BarrettDruceGlaser2019}.  Their calculations motivate some of the
+scale-dependent quantities below, but they cannot be imported as proofs:
+their Clifford representation and finite Dirac operator differ from ours.
+
+Retain the notation of Chapter~64 and put
+\[
+  a_n=\varepsilon_{q_n},
+  \qquad
+  r_n(k)=r_{q_n}(k)
+    =\left(\sum_{j=1}^2
+       \left(\frac{q_n}{\pi}
+         \sin\frac{\pi k_j}{q_n}\right)^2\right)^{1/2}.
+\]
+Thus \(a_n\to0\), and \(0<a_n<1/\pi\).
+
+\section{Exact finite heat traces}
+
+\begin{proposition}[The fuzzy heat-trace formula]
+  \label{prop:FuzzyHeatTraceFormula}
+  For every \(t>0\),
+  \begin{equation}\label{eq:FuzzyHeatTraceFormula}
+  \begin{split}
+    H_n(t)
+      :=\operatorname{Tr}(e^{-tD_n^2})
+       ={}&4e^{-ta_n^2}\\
+       &+2\sum_{k\in I_{q_n}^2\setminus\{0\}}
+       \left(
+         e^{-t(r_n(k)-a_n)^2}
+          +e^{-t(r_n(k)+a_n)^2}
+       \right).
+  \end{split}
+  \end{equation}
+  At the limiting endpoint,
+  \begin{equation}\label{eq:AmplifiedFlatHeatTraceFormula}
+    H_\infty(t)
+      :=\operatorname{Tr}(e^{-tD_\infty^2})
+       =4\sum_{k\in\mathbb Z^2}e^{-t|k|^2}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Proposition~\ref{prop:FuzzyDiracInvertibility} gives the eigenvalue
+  \(a_n\) with multiplicity four on the zero Fourier mode.  On every
+  nonzero mode \(k\), the eigenvalues are
+  \(a_n-r_n(k)\) and \(a_n+r_n(k)\), each with multiplicity two.  Squaring
+  and summing their heat factors proves
+  \eqref{eq:FuzzyHeatTraceFormula}.
+
+  The limiting Fock spinor space has dimension four over each Fourier mode.
+  Since \(D_\infty^2\) is multiplication by \(|k|^2\) on that fibre,
+  \eqref{eq:AmplifiedFlatHeatTraceFormula} follows.  It is twice the
+  canonical spin heat trace of
+  \eqref{eq:CanonicalHeatTraceSeries}, as expected from the twofold
+  amplification.
+\end{proof}
+
+\begin{example}[The first two shells]
+  \label{ex:FuzzyHeatFirstShells}
+  The zero mode contributes \(4e^{-ta_n^2}\).  The four modes
+  \((\pm1,0)\), \((0,\pm1)\) contribute
+  \[
+    8e^{-t(r_n(1,0)-a_n)^2}
+      +8e^{-t(r_n(1,0)+a_n)^2},
+    \qquad
+    r_n(1,0)=\frac{q_n}{\pi}\sin\frac{\pi}{q_n}.
+  \]
+  Their limit is \(16e^{-t}\), which is precisely the contribution of the
+  two continuum eigenvalue clusters at \(1\) and \(-1\).
+\end{example}
+
+\section{A uniform Gaussian majorant}
+
+The estimates in the next lemma are the reason that fixed-time trace
+convergence is available for this model.
+
+\begin{lemma}[Uniform domination of the fuzzy spectrum]
+  \label{lem:FuzzySpectrumGaussianMajorant}
+  For \(k\in I_{q_n}^2\setminus\{0\}\),
+  \begin{equation}\label{eq:FuzzySpectrumTwoSidedBounds}
+    \frac{2}{\pi}|k|
+      \leq r_n(k)\leq|k|,
+    \qquad
+    r_n(k)-a_n\geq\frac12r_n(k)\geq\frac{|k|}{\pi}.
+  \end{equation}
+  Consequently, for every \(t_0>0\) and
+  \(m\in\mathbb N\cup\{0\}\), there is
+  \(C_{m,t_0}>0\), independent of \(n\), such that
+  \begin{equation}\label{eq:FuzzyGaussianMomentMajorant}
+  \begin{split}
+    &(r_n(k)\pm a_n)^{2m}
+       e^{-t(r_n(k)\pm a_n)^2}\\
+    &\hspace{35mm}\leq
+      C_{m,t_0}(1+|k|)^{2m}
+        e^{-t_0|k|^2/\pi^2}
+  \end{split}
+  \end{equation}
+  for all \(t\geq t_0\).
+\end{lemma}
+
+\begin{proof}
+  Since \(|k_j|\leq q_n/2\), Jordan's inequality and
+  \(|\sin x|\leq|x|\) give
+  \[
+    \frac{2}{\pi}|k_j|
+      \leq\frac{q_n}{\pi}
+        \left|\sin\frac{\pi k_j}{q_n}\right|
+      \leq|k_j|.
+  \]
+  Taking Euclidean norms proves the first pair of bounds.  If \(k\neq0\),
+  then \(r_n(k)\geq2/\pi\), whereas \(a_n<1/\pi\); hence
+  \(r_n(k)-a_n\geq r_n(k)/2\).  Also
+  \(r_n(k)+a_n\leq|k|+1\).  The polynomial factor is therefore bounded by
+  a fixed multiple of \((1+|k|)^{2m}\), while the exponential is bounded
+  by \(e^{-t_0|k|^2/\pi^2}\).  This proves
+  \eqref{eq:FuzzyGaussianMomentMajorant}.
+\end{proof}
+
+\begin{theorem}[Convergence of heat traces and heat moments]
+  \label{thm:FuzzyHeatTraceConvergence}
+  For \(m\in\mathbb N\cup\{0\}\), put
+  \[
+    M_n^{(m)}(t)
+      =\operatorname{Tr}(D_n^{2m}e^{-tD_n^2}),
+    \qquad
+    M_\infty^{(m)}(t)
+      =\operatorname{Tr}(D_\infty^{2m}e^{-tD_\infty^2}).
+  \]
+  Then
+  \begin{equation}\label{eq:FuzzyHeatMomentConvergence}
+    M_n^{(m)}(t)\longrightarrow M_\infty^{(m)}(t)
+  \end{equation}
+  locally uniformly for \(t\in(0,\infty)\).  In particular,
+  \begin{equation}\label{eq:FuzzyHeatTraceConvergence}
+    \operatorname{Tr}(e^{-tD_n^2})
+      \longrightarrow
+    \operatorname{Tr}(e^{-tD_\infty^2})
+    \qquad(t>0).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Extend the summands in \eqref{eq:FuzzyHeatTraceFormula} by zero from
+  \(I_{q_n}^2\) to \(\mathbb Z^2\).  For each fixed \(k\),
+  \[
+    r_n(k)\longrightarrow|k|,
+    \qquad a_n\longrightarrow0,
+  \]
+  by Proposition~\ref{prop:FuzzyDiracFixedWindowConvergence}.  The
+  zero-mode contribution converges to four when \(m=0\) and to zero when
+  \(m>0\).  For nonzero modes,
+  Lemma~\ref{lem:FuzzySpectrumGaussianMajorant} supplies a summable
+  majorant on every compact interval \([t_0,T]\subset(0,\infty)\).
+  Dominated convergence for series proves
+  \eqref{eq:FuzzyHeatMomentConvergence}, uniformly on that interval.
+\end{proof}
+
+\begin{remark}[Why the convergence is only locally uniform]
+  The convergence is not uniform on all of \([t_0,\infty)\).  For each
+  fixed \(n\), the shifted zero-mode contribution
+  \(4e^{-ta_n^2}\) tends to zero as \(t\to\infty\), whereas the limiting
+  zero modes contribute four for every \(t\).  Fixed \(t\), large \(t\),
+  and large \(n\) are therefore three genuinely different regimes.
+\end{remark}
+
+\section{Reduced zeta functions}
+
+Let \(P_{0,n}\) be the projection onto the four-dimensional Fourier
+zero-mode of \(D_n\), and let \(P_{0,\infty}\) be the projection onto
+\(\ker D_\infty\).  Removing these modes is essential: although \(D_n\) is
+invertible, its zero-mode eigenvalue \(a_n\) tends to zero.
+
+\begin{definition}[Reduced fuzzy zeta function]
+  \label{def:ReducedFuzzyZeta}
+  Define
+  \[
+    \zeta_n^\circ(s)
+      =\operatorname{Tr}
+        \bigl((1-P_{0,n})|D_n|^{-s}\bigr),
+    \qquad s\in\mathbb C,
+  \]
+  and, for \(\operatorname{Re}s>2\),
+  \[
+    \zeta_\infty^\circ(s)
+      =\operatorname{Tr}
+        \bigl((1-P_{0,\infty})|D_\infty|^{-s}\bigr).
+  \]
+\end{definition}
+
+Each \(\zeta_n^\circ\) is entire because it is a finite sum.  The limiting
+series initially exists only in its half-plane of absolute convergence.
+
+\begin{proposition}[Exact zeta series]
+  \label{prop:FuzzyZetaExactSeries}
+  One has
+  \begin{align}
+    \zeta_n^\circ(s)
+      &=2\sum_{k\in I_{q_n}^2\setminus\{0\}}
+        \left(
+          (r_n(k)-a_n)^{-s}
+           +(r_n(k)+a_n)^{-s}
+        \right),
+        \label{eq:FuzzyZetaExactSeries}\\
+    \zeta_\infty^\circ(s)
+      &=4\sum_{k\in\mathbb Z^2\setminus\{0\}}|k|^{-s}
+       =2\zeta_{\mathcal D}(s),
+        \label{eq:AmplifiedFlatZetaSeries}
+  \end{align}
+  where \(\zeta_{\mathcal D}\) is the canonical spin zeta function of
+  Definition~\ref{def:CanonicalSpectralZeta}.
+\end{proposition}
+
+\begin{proof}
+  Since \(r_n(k)>a_n\) for \(k\neq0\), the absolute values of the two
+  eigenvalues on the \(k\)-th mode are \(r_n(k)-a_n\) and
+  \(r_n(k)+a_n\), each with multiplicity two.  This proves
+  \eqref{eq:FuzzyZetaExactSeries}.  At infinity, \(|D_\infty|\) has
+  eigenvalue \(|k|\) with multiplicity four on each nonzero Fourier fibre.
+  The last equality in \eqref{eq:AmplifiedFlatZetaSeries} follows from
+  \eqref{eq:CanonicalZetaLatticeSeries}.
+\end{proof}
+
+\begin{theorem}[Convergence of the reduced zeta functions]
+  \label{thm:FuzzyZetaConvergence}
+  As \(n\to\infty\),
+  \begin{equation}\label{eq:FuzzyZetaConvergence}
+    \zeta_n^\circ(s)\longrightarrow\zeta_\infty^\circ(s)
+  \end{equation}
+  locally uniformly in the half-plane
+  \(\operatorname{Re}s>2\).
+\end{theorem}
+
+\begin{proof}
+  Fix a compact set
+  \(K\subseteq\{s\in\mathbb C:\operatorname{Re}s>2\}\), and put
+  \(\sigma_0=\min_{s\in K}\operatorname{Re}s>2\).  On every fixed finite
+  set of modes, convergence is uniform in \(s\in K\) because
+  \(r_n(k)\pm a_n\to|k|\).
+
+  For the tail, \eqref{eq:FuzzySpectrumTwoSidedBounds} gives
+  \[
+    r_n(k)-a_n\geq\frac{|k|}{\pi}.
+  \]
+  After separating the finitely many modes with \(|k|<\pi\), the two
+  summands in \eqref{eq:FuzzyZetaExactSeries} are bounded uniformly on
+  \(K\) by
+  \[
+    C_K|k|^{-\sigma_0}.
+  \]
+  The latter series over \(\mathbb Z^2\setminus\{0\}\) converges because
+  \(\sigma_0>2\).  The Weierstrass test and dominated convergence prove
+  local uniform convergence.
+\end{proof}
+
+\begin{corollary}[Mellin representation]
+  \label{cor:FuzzyZetaMellin}
+  For \(\operatorname{Re}s>0\),
+  \begin{equation}\label{eq:FuzzyZetaMellin}
+    \Gamma(s/2)\zeta_n^\circ(s)
+      =\int_0^\infty t^{s/2-1}
+        \left(H_n(t)-4e^{-ta_n^2}\right)\,dt.
+  \end{equation}
+  For \(\operatorname{Re}s>2\), the limiting formula is
+  \begin{equation}\label{eq:AmplifiedFlatZetaMellin}
+    \Gamma(s/2)\zeta_\infty^\circ(s)
+      =\int_0^\infty t^{s/2-1}
+        \left(H_\infty(t)-4\right)\,dt.
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  Apply
+  \[
+    \int_0^\infty t^{s/2-1}e^{-t\lambda^2}\,dt
+      =\Gamma(s/2)\lambda^{-s}
+  \]
+  to every nonzero-mode eigenvalue.  The finite formula permits termwise
+  integration for \(\operatorname{Re}s>0\).  At infinity, absolute
+  convergence requires \(\operatorname{Re}s>2\), exactly as in
+  Lemma~\ref{lem:CanonicalZetaMellin}.
+\end{proof}
+
+\begin{corollary}[The limiting pole and spectral dimension]
+  \label{cor:AmplifiedFlatZetaResidue}
+  The limiting zeta function extends meromorphically to the complex plane,
+  has a single simple pole at \(s=2\), and
+  \begin{equation}\label{eq:AmplifiedFlatZetaResidue}
+    \operatorname*{Res}_{s=2}\zeta_\infty^\circ(s)=8\pi.
+  \end{equation}
+  Thus the limiting spectral dimension is two.
+\end{corollary}
+
+\begin{proof}
+  Equation \eqref{eq:AmplifiedFlatZetaSeries} and
+  Theorem~\ref{thm:CanonicalZetaContinuation} show that the limiting
+  function is twice the canonical spin zeta function.  The residue is
+  therefore twice the value \(4\pi\) in
+  \eqref{eq:CanonicalZetaResidue}.
+\end{proof}
+
+\begin{remark}[An approximated pole is not a finite pole]
+  Every \(\zeta_n^\circ\) is entire, whereas
+  \(\zeta_\infty^\circ\) has a pole at \(s=2\).  Accordingly,
+  Theorem~\ref{thm:FuzzyZetaConvergence} holds only in the open half-plane
+  \(\operatorname{Re}s>2\); it cannot be extended locally uniformly across
+  the limiting pole.  The pole emerges from an increasing number of
+  eigenvalues, not from a pole of any individual finite model.
+\end{remark}
+
+\section{Scale-dependent dimension and the order of limits}
+
+Following the heat-kernel viewpoint of
+\cite[Section~II]{BarrettDruceGlaser2019}, define the scale-dependent
+spectral dimension and spectral variance by
+\begin{align}
+  d_n(t)
+    &=-2t\frac{d}{dt}\log H_n(t)
+      =2t\frac{M_n^{(1)}(t)}{H_n(t)},
+      \label{eq:FuzzyScaleSpectralDimension}\\
+  v_n(t)
+    &=2t^2\frac{d^2}{dt^2}\log H_n(t)\notag\\
+    &=2t^2\left(
+       \frac{M_n^{(2)}(t)}{H_n(t)}
+       -\left(\frac{M_n^{(1)}(t)}{H_n(t)}\right)^2
+      \right).
+      \label{eq:FuzzySpectralVariance}
+\end{align}
+Define \(d_\infty(t)\) and \(v_\infty(t)\) by the same formulas.
+
+\begin{theorem}[Recovery of dimension at fixed positive scale]
+  \label{thm:FuzzyScaleDimensionConvergence}
+  For every \(t>0\),
+  \begin{equation}\label{eq:FuzzyScaleDimensionConvergence}
+    d_n(t)\longrightarrow d_\infty(t),
+    \qquad
+    v_n(t)\longrightarrow v_\infty(t),
+  \end{equation}
+  locally uniformly on \((0,\infty)\).  Moreover,
+  \begin{equation}\label{eq:ContinuumScaleDimensionLimit}
+    \lim_{t\downarrow0}d_\infty(t)
+      =\lim_{t\downarrow0}v_\infty(t)=2.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Theorem~\ref{thm:FuzzyHeatTraceConvergence} gives locally uniform
+  convergence of \(M_n^{(m)}\) for \(m=0,1,2\).  The denominator
+  \(H_\infty(t)\) is strictly positive, so taking the displayed quotients
+  proves \eqref{eq:FuzzyScaleDimensionConvergence}.
+
+  By \eqref{eq:AmplifiedFlatHeatTraceFormula} and Gaussian Poisson summation
+  in \eqref{eq:GaussianPoissonIdentity},
+  \[
+    H_\infty(t)
+      =\frac{4\pi}{t}
+        \left(1+O(e^{-\pi^2/t})\right)
+    \qquad(t\downarrow0).
+  \]
+  Differentiating this exponentially accurate expansion gives
+  \[
+    -2t\frac{d}{dt}\log H_\infty(t)\longrightarrow2,
+    \qquad
+    2t^2\frac{d^2}{dt^2}\log H_\infty(t)\longrightarrow2.
+  \]
+\end{proof}
+
+\enlargethispage{4\baselineskip}
+\begin{theorem}[The finite and continuum limits do not commute]
+  \label{thm:FuzzySpectralDimensionNoncommutingLimits}
+  For every fixed \(n\),
+  \[
+    \lim_{t\downarrow0}d_n(t)
+      =\lim_{t\downarrow0}v_n(t)=0.
+  \]
+  Consequently,
+  \begin{align}
+    \lim_{t\downarrow0}\lim_{n\to\infty}d_n(t)&=2,
+      &
+    \lim_{n\to\infty}\lim_{t\downarrow0}d_n(t)&=0,
+      \label{eq:FuzzyDimensionNoncommutingLimits}\\
+    \lim_{t\downarrow0}\lim_{n\to\infty}v_n(t)&=2,
+      &
+    \lim_{n\to\infty}\lim_{t\downarrow0}v_n(t)&=0.
+      \label{eq:FuzzyVarianceNoncommutingLimits}
+  \end{align}
+\end{theorem}
+
+\begin{proof}
+  At fixed \(n\), the heat trace is a finite sum.  Hence
+  \(H_n(t)\to\dim\mathcal H_n=4q_n^2\), while
+  \(M_n^{(1)}(t)\) and \(M_n^{(2)}(t)\) remain bounded as
+  \(t\downarrow0\).  The explicit factors \(t\) and \(t^2\) in
+  \eqref{eq:FuzzyScaleSpectralDimension} and
+  \eqref{eq:FuzzySpectralVariance} force both limits to vanish.  The
+  opposite order of limits is
+  Theorem~\ref{thm:FuzzyScaleDimensionConvergence} followed by
+  \eqref{eq:ContinuumScaleDimensionLimit}.
+\end{proof}
+
+This failure of commutation is the first precise double-scaling phenomenon
+in the book.  A finite geometry looks zero-dimensional at energies above
+its ultraviolet cutoff, even though its large-\(q_n\) limit is
+two-dimensional at every fixed positive scale.  The next chapter will ask
+how rapidly \(t=t_n\) may tend to zero while \(q_n\to\infty\) and the
+two-dimensional regime remains visible.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -35447,6 +35865,13 @@ algebras is invoked.
   for the spectral propinquity},
   Mathematische Annalen \textbf{389} (2024), 765--817,
   \url{https://arxiv.org/abs/2112.11000}.
+
+\bibitem{BarrettDruceGlaser2019}
+  J. W. Barrett, P. Druce and L. Glaser,
+  \textit{Spectral estimators for finite non-commutative geometries},
+  Journal of Physics A: Mathematical and Theoretical
+  \textbf{52} (2019), 275203,
+  \url{https://doi.org/10.1088/1751-8121/ab1c1e}.
 
 \bibitem{Latremoliere2015Fuzzy}
   F. Latr\'emoli\`ere,

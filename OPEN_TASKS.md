@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 581 PDF pages.
+- Current length: 587 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--64 are complete. Its precise target and dependency chain
+open and Chapters 56--65 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -232,10 +232,15 @@ resolvents, bounded transforms and fixed-time heat operators; derives local
 Hausdorff convergence of the spectra; and proves preservation of the total
 multiplicity of isolated clusters by the explicit Fourier formulas.
 
-The next writing task is Chapter 65, **Zeta Functions and Heat Traces of
-Fuzzy Tori**. It must add the uniform summability estimates which are not
-contained in operational convergence, and must distinguish fixed positive
-time from the singular regime in which time tends to zero.
+Chapter 65, **Zeta Functions and Heat Traces of Fuzzy Tori**, is complete.
+It proves Gaussian domination, convergence of heat traces and heat moments,
+convergence of reduced zeta functions in Re(s)>2, emergence of the limiting
+pole, and the noncommutation of the finite and short-time limits.
+
+The next writing task is Chapter 66, **Diophantine Rates and the
+Double-Scaling Problem**. It should quantify the heat and zeta estimates,
+determine proved regimes for t=t_n tending to zero, and separate those
+results from the still-open problem of a global spectral-propinquity rate.
 
 The Part VII source packet now present in `Biblio/` contains:
 
