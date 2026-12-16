@@ -348,10 +348,18 @@ Theorem 2.25 e Proposition 4.6 del lavoro 2026 di Latrémolière.
 
 #### 61. Spectral Propinquity
 
-Introdurre D-norm, corrispondenze metriche, tunnel e confronto delle azioni
-unitarie generate dai Dirac. La teoria astratta generale può essere assunta
-dal teorema metrico pubblicato da Latrémolière, ma tutte le verifiche e le
-costruzioni specifiche del toro fuzzy devono essere dimostrate nel libro.
+**Completato.** Sono introdotte le relaxed metrical correspondences, la
+D-norm di grafo, le quantum isometries, i tunnel metrici, l'extent e le due
+separazioni che misurano dinamiche di Dirac e twist. Il capitolo costruisce
+la corrispondenza metrica associata a un metric twisted spectral triple,
+dimostrando compattezza e semicontinuità, definisce magnitude e twisted
+spectral propinquity, prova le proprietà metriche elementari e attribuisce
+con precisione il coincidence theorem. È inoltre dimostrata la dominazione
+della geometria quantistica di base e viene fornito un esempio che mostra
+perché essa non determina il Dirac. Fonti verificate: Latrémolière 2022 per la spectral
+propinquity originaria e Latrémolière 2026, Definitions 4.8, 4.15--4.25,
+Theorem 4.9, Proposition 4.27, Corollary 4.31 e Theorem 4.32 per la versione
+twisted.
 
 #### 62. Convergence of the Discrete Calculus
 

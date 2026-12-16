@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 551 PDF pages.
+- Current length: 559 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--60 are complete. Its precise target and dependency chain
+open and Chapters 56--61 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -192,12 +192,6 @@ propinquity, of fuzzy tori equipped with their natural two-sided discrete
 calculus to an amplification of the standard flat spectral triple on the
 quantum torus. The source is Latrémolière's 2026 paper. This theorem is known
 and must be attributed; it is not a candidate original result.
-
-Chapter 58, **Twisted Spectral Triples**, now supplies the specialized
-framework required by the natural discrete calculus: generalized linear
-twists, maximal twisted-commutator domains, closedness and lower
-semicontinuity, the corrected product identity, involution conditions and
-unitary equivalence. The spectral propinquity itself remains deferred.
 
 Chapter 59, **The Fuzzy Dirac Operator**, now constructs the self-adjoint
 finite Dirac operator from the forward and backward differences and the CAR
@@ -213,11 +207,20 @@ uniform estimate `||rho_(p,q)(a)-a|| <= 32 pi L_(p,q)(a)/q`, fixes
 twisted-commutator norm. It also computes the seminorm of every Fourier mode
 and its fixed-window convergence to Euclidean length.
 
-The next writing task is Chapter 61, **Spectral Propinquity**. It should
-introduce only the abstract metric-module and dynamical machinery required
-for the concrete fuzzy-torus tunnels, with exact references to
-Latrémolière's spectral-propinquity results. The torus-specific smoothing and
-comparison estimates remain for Chapter 62.
+Chapter 61, **Spectral Propinquity**, now supplies the abstract metric-module
+and dynamical machinery required for the concrete fuzzy-torus tunnels. It
+proves the graph-norm compactness and lower-semicontinuity steps, constructs
+the relaxed metrical correspondence of a metric twisted spectral triple,
+defines metrical tunnels and their magnitude, and develops the twisted
+spectral propinquity through the coincidence theorem. The deep separation
+result is cited precisely from Latremoliere; the elementary consequences are
+proved in the book.
+
+The next writing task is Chapter 62, **Convergence of the Discrete Calculus**.
+It should construct the torus-specific common representations and tunnel
+D-norms, use Fourier smoothing to compare their compact balls, and estimate
+the Dirac dynamics and twists. It must reuse the bridges and quantitative
+estimates of Part IV rather than rebuild them.
 
 The Part VII source packet now present in `Biblio/` contains:
 

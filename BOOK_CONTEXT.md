@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 60, **Metric Twisted Spectral Triples**. Appendix A supplies the functional-
+through Chapter 61, **Spectral Propinquity**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 551 pages.
+topologies. The current PDF has 559 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -91,6 +91,17 @@ from the CAR gradient, proves that the natural seminorm is a Lip-norm and an
 term, so the metric seminorm equals the natural gradient norm exactly. The
 chapter also computes `L_(p,q)(W^k)=r_q(k)` and proves the fixed-window
 `O(R^2/q)` convergence to Euclidean frequency length.
+
+Chapter 61 develops the abstract comparison machinery required for the
+convergence theorem. It turns every metric twisted spectral triple into a
+relaxed metrical correspondence by means of the graph norm, proves the
+compactness and lower-semicontinuity facts needed for this passage, and
+introduces quantum isometries, metrical tunnels, extent, dynamical and twist
+separation, magnitude, and the twisted spectral propinquity. It records the
+coincidence theorem with exact attribution to Latremoliere, proves the
+elementary metric properties and the domination of the underlying quantum
+metric geometry, and explains why the Dirac dynamics carry information not
+seen by the base Lip-norm.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 
