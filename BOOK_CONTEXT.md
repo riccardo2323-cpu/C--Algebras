@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 63, **The Spectral Approximation Theorem**. Appendix A supplies the functional-
+through Chapter 64, **Convergence of Spectra and Functional Calculi**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 575 pages.
+topologies. The current PDF has 581 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -117,6 +117,14 @@ fraction convergents, and records separately the four structures controlled
 by the spectral propinquity. It does not claim heat-trace, zeta-function, or
 individual-eigenvalue convergence without the additional stability arguments
 reserved for the following chapters.
+
+Chapter 64 derives the first concrete spectral consequences. It proves
+operational convergence of the bounded continuous functional calculi,
+including resolvents, bounded transforms and fixed-time heat operators;
+proves local Hausdorff convergence of the spectra; and uses the explicit
+Fourier formula to prove eventual preservation of the total multiplicity of
+every isolated spectral cluster. It explicitly distinguishes operator
+convergence of the heat semigroups from convergence of their traces.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

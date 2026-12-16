@@ -387,11 +387,15 @@ funzioni zeta.
 
 #### 64. Convergence of Spectra and Functional Calculi
 
-Derivare la convergenza locale degli spettri con molteplicità, dei calcoli
-funzionali continui limitati, delle dinamiche `exp(i t D_n)` e dei semigruppi
-`exp(-t D_n^2)`. Dimostrare una versione specializzata dei risultati generali
-di stabilità spettrale, evitando di ricostruire senza necessità tutta la
-teoria delle corrispondenze astratte.
+**Completato.** Il capitolo introduce la convergenza operazionale attraverso
+i tunnel già costruiti e dimostra direttamente la convergenza di f(D_n) per
+ogni funzione continua limitata, usando le dinamiche di Dirac, Fourier e il
+controllo delle code sulla palla di graph norm. Ne deduce convergenza dei
+risolventi, dei bounded transforms e degli operatori del calore a tempo
+fissato. Sono inoltre provate la convergenza spettrale locale in distanza di
+Hausdorff e la stabilità della molteplicità totale dei cluster isolati,
+quest'ultima mediante lo spettro di Fourier esplicito. Fonti verificate:
+Latrémolière 2024, Corollary 3.8, Theorems 4.7, 4.9, 5.2, 5.7 e 5.9.
 
 #### 65. Zeta Functions and Heat Traces of Fuzzy Tori
 

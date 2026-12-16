@@ -34036,6 +34036,446 @@ next chapter will derive exactly the spectral consequences justified by the
 spectral propinquity, keeping them distinct from the direct heat and zeta
 analysis which follows later.
 
+\chapter{Convergence of Spectra and Functional Calculi}
+\label{chap:SpectralFunctionalConvergence}
+
+The spectral approximation theorem controls the Dirac dynamics, but its most
+useful consequences are static: continuous functions of the Dirac operators
+and their spectra converge.  The passage is not formal, because the Hilbert
+spaces at the two endpoints have different dimensions and there is no
+preferred norm in which their operators can be subtracted.  We therefore
+compare matrix coefficients through the tunnels of Chapter~62.
+
+Throughout the chapter,
+\[
+  \mathbb S_n=\mathbb S_{p_n,q_n},
+  \qquad D_n=D_{p_n,q_n},
+  \qquad
+  \mathbb S_\infty=\mathbb S_\theta^{\mathrm F},
+  \qquad D_\infty=D_\theta^{\mathrm F},
+\]
+where \(p_n/q_n\) are the convergents of the irrational number \(\theta\).
+Choose numbers \(\varepsilon_n\downarrow0\) and spectral tunnels
+\(\tau_n\) from \(\mathbb S_n\) to \(\mathbb S_\infty\) such that
+\begin{equation}\label{eq:ChosenSpectralStabilityTunnels}
+  \mu(\tau_n;\varepsilon_n)\leq\varepsilon_n.
+\end{equation}
+Such a choice follows from
+Theorem~\ref{thm:FuzzySpectralConvergenceAlongConvergents}, after passing to
+a tail and relabelling if necessary.  We use the symmetrized form of the
+spectral propinquity from
+\cite[Corollary~3.8]{Latremoliere2024Spectrum}.  It is equivalent to the
+original distance and permits the tunnels to be chosen so that, in addition,
+\begin{equation}\label{eq:ReflectedDiracDynamicsSeparation}
+  \operatorname{sep}_{\tau_n}
+  \left(
+    (e^{-itD_n})_{0\leq t\leq\varepsilon_n^{-1}},
+    (e^{-itD_\infty})_{0\leq t\leq\varepsilon_n^{-1}}
+  \right)
+  \leq\varepsilon_n.
+\end{equation}
+
+\section{Operational convergence}
+
+The separation of Definition~\ref{def:SpectralTunnelSeparation} applies to
+arbitrary bounded operator families, not only to the Dirac dynamics.
+
+\begin{definition}[Operational convergence through spectral tunnels]
+  \label{def:OperationalConvergenceThroughTunnels}
+  Let \(T_n\in\mathcal B(\mathcal H_n)\) and
+  \(T_\infty\in\mathcal B(\mathcal H_\infty)\).  We say that
+  \(T_n\) converges \textnormal{operationally} to \(T_\infty\) through
+  \((\tau_n)\) if
+  \begin{equation}\label{eq:OperationalConvergenceThroughTunnels}
+    \operatorname{sep}_{\tau_n}
+      \bigl((T_n),(T_\infty)\bigr)\longrightarrow0,
+  \end{equation}
+  where each parenthesis denotes a family indexed by a singleton.
+\end{definition}
+
+This is the concrete form of the operational propinquity used in
+\cite[Section~2]{Latremoliere2024Spectrum}.  It is independent of an
+artificial identification of \(\mathcal H_n\) with
+\(\mathcal H_\infty\).
+
+\begin{proposition}[The twist may be forgotten for spectral stability]
+  \label{prop:ForgetTwistForSpectralStability}
+  The tunnels \(\tau_n\), after forgetting their twist-separation term,
+  satisfy the hypotheses used for the operational and spectral stability
+  theorems of \cite{Latremoliere2024Spectrum}.
+\end{proposition}
+
+\begin{proof}
+  Those hypotheses use the metrical tunnel, its quotient graph norms, its
+  extent, and the separation of the two unitary groups.  All these are part
+  of a twisted spectral tunnel.  Equation
+  \eqref{eq:ChosenSpectralStabilityTunnels} gives
+  \[
+    \chi(\tau_n)\leq\varepsilon_n
+  \]
+  and
+  \[
+    \operatorname{sep}_{\tau_n}
+      \left(
+       (e^{itD_n})_{0\leq t\leq\varepsilon_n^{-1}},
+       (e^{itD_\infty})_{0\leq t\leq\varepsilon_n^{-1}}
+      \right)
+      \leq\varepsilon_n.
+  \]
+  The additional twist term strengthens the tunnel but is not used in the
+  functional-calculus argument.  Thus the module and dynamical data are
+  precisely those of Hypothesis~4.2 in the cited paper.
+\end{proof}
+
+\begin{lemma}[Stability under uniform operator perturbations]
+  \label{lem:OperationalUniformPerturbations}
+  Suppose \(A_n,B_n\in\mathcal B(\mathcal H_n)\) and
+  \(A_\infty,B_\infty\in\mathcal B(\mathcal H_\infty)\).  Then
+  \begin{equation}\label{eq:OperationalUniformPerturbations}
+  \begin{split}
+    \operatorname{sep}_{\tau_n}\bigl((A_n),(A_\infty)\bigr)
+      \leq{}&
+      \operatorname{sep}_{\tau_n}\bigl((B_n),(B_\infty)\bigr)\\
+      &+\|A_n-B_n\|+\|A_\infty-B_\infty\|.
+  \end{split}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Every vector in the unit ball of a tunnel D-norm projects to a vector of
+  norm at most one at either endpoint.  Replacing \(B_n\) by \(A_n\)
+  therefore changes every matrix coefficient by at most
+  \(\|A_n-B_n\|\), and similarly at infinity.  Apply the triangle
+  inequality for the Hausdorff distance in
+  \eqref{eq:SpectralTunnelSeparation}.
+\end{proof}
+
+\section{Continuous functions of the Dirac operator}
+
+The next theorem is the specialized form of
+\cite[Theorems~4.7 and~4.9]{Latremoliere2024Spectrum}.  We include the
+functional-calculus argument because it explains exactly why comparison of
+the unitary dynamics is the correct input.
+
+\begin{theorem}[Convergence of the bounded continuous functional calculus]
+  \label{thm:FuzzyBoundedFunctionalCalculusConvergence}
+  For every \(f\in C_b(\mathbb R)\),
+  \begin{equation}\label{eq:FuzzyBoundedFunctionalCalculusConvergence}
+    f(D_n)\longrightarrow f(D_\infty)
+  \end{equation}
+  operationally through \((\tau_n)\).
+\end{theorem}
+
+\begin{proof}
+  We proceed in three steps.
+
+  First suppose that \(g\) is the inverse Fourier transform of a function
+  \(\widehat g\in C_c^\infty(\mathbb R)\).  The spectral theorem gives the
+  norm-convergent integral
+  \begin{equation}\label{eq:FourierFunctionalCalculusIntegral}
+    g(D_j)=\frac1{2\pi}
+      \int_{\mathbb R}\widehat g(t)e^{itD_j}\,dt,
+      \qquad j\in\mathbb N\cup\{\infty\}.
+  \end{equation}
+  If \(\operatorname{supp}\widehat g\subseteq[-T,T]\), then, for all
+  sufficiently large \(n\), the interval \([-T,T]\) is contained in the
+  two dynamical intervals controlled by
+  \eqref{eq:ChosenSpectralStabilityTunnels} and
+  \eqref{eq:ReflectedDiracDynamicsSeparation}.  Integrating these
+  matrix-coefficient estimates in
+  \eqref{eq:FourierFunctionalCalculusIntegral} gives
+  \[
+    \operatorname{sep}_{\tau_n}
+      \bigl((g(D_n)),(g(D_\infty))\bigr)
+      \leq\frac{\|\widehat g\|_1}{2\pi}\varepsilon_n,
+  \]
+  which tends to zero.
+
+  Second, inverse Fourier transforms of functions in
+  \(C_c^\infty(\mathbb R)\) are uniformly dense in \(C_0(\mathbb R)\).
+  If \(f\in C_0(\mathbb R)\), choose such a \(g\) with
+  \(\|f-g\|_\infty<\delta\).  The continuous functional calculus gives
+  \(\|f(D_j)-g(D_j)\|\leq\delta\) at every endpoint.  Lemma
+  \ref{lem:OperationalUniformPerturbations}, followed by
+  \(\delta\downarrow0\), proves the theorem for \(f\in C_0(\mathbb R)\).
+
+  Finally let \(f\in C_b(\mathbb R)\).  Choose
+  \(\chi_R\in C_c(\mathbb R)\), with \(0\leq\chi_R\leq1\),
+  \(\chi_R=1\) on \([-R,R]\).  If
+  \(\mathrm{DN}_{D_j}(\xi)\leq1\), the spectral theorem gives
+  \begin{equation}\label{eq:FunctionalCalculusGraphTail}
+  \begin{split}
+    \|(f-f\chi_R)(D_j)\xi\|
+      &\leq\|f\|_\infty
+        \|(1-\chi_R)(D_j)\xi\|\\
+      &\leq\frac{\|f\|_\infty}{R}\|D_j\xi\|
+      \leq\frac{\|f\|_\infty}{R}.
+  \end{split}
+  \end{equation}
+  Hence the matrix coefficients of \(f(D_j)\) and
+  \((f\chi_R)(D_j)\) differ uniformly on the graph-norm ball by at most
+  \(\|f\|_\infty/R\).  Since \(f\chi_R\in C_0(\mathbb R)\), the preceding
+  step applies.  First let \(n\to\infty\), and then \(R\to\infty\), to
+  obtain \eqref{eq:FuzzyBoundedFunctionalCalculusConvergence}.
+\end{proof}
+
+\begin{corollary}[Resolvents, bounded transforms and fixed-time heat]
+  \label{cor:FuzzyStandardFunctionalCalculi}
+  The following operational convergences hold:
+  \begin{align}
+    (D_n-z)^{-1}
+      &\longrightarrow(D_\infty-z)^{-1}
+      &&(z\in\mathbb C\setminus\mathbb R),
+      \label{eq:FuzzyResolventConvergence}\\
+    D_n(1+D_n^2)^{-1/2}
+      &\longrightarrow
+        D_\infty(1+D_\infty^2)^{-1/2},
+      \label{eq:FuzzyBoundedTransformConvergence}\\
+    e^{-tD_n^2}
+      &\longrightarrow e^{-tD_\infty^2}
+      &&(t>0).
+      \label{eq:FuzzyFixedTimeHeatOperatorConvergence}
+  \end{align}
+  Moreover, \(e^{itD_n}\to e^{itD_\infty}\) uniformly for \(t\) in each
+  fixed compact interval, in the tunnel-separation sense.
+\end{corollary}
+
+\begin{proof}
+  Apply Theorem~\ref{thm:FuzzyBoundedFunctionalCalculusConvergence} to
+  \[
+    x\longmapsto(x-z)^{-1},\qquad
+    x\longmapsto\frac{x}{\sqrt{1+x^2}},\qquad
+    x\longmapsto e^{-tx^2}.
+  \]
+  The last assertion is already contained in the dynamical term of
+  \eqref{eq:ChosenSpectralStabilityTunnels}, because every fixed compact
+  time interval is eventually contained in
+  \([-\varepsilon_n^{-1},\varepsilon_n^{-1}]\).
+\end{proof}
+
+\begin{example}[A soft spectral window]
+  \label{ex:SoftFuzzySpectralWindow}
+  Let \(I\) be a bounded interval and choose
+  \(f\in C_c(\mathbb R)\) with \(0\leq f\leq1\), equal to one on \(I\).
+  Then \(f(D_n)\to f(D_\infty)\) operationally.  Thus vectors whose spectral
+  content lies in \(I\) can be compared without applying the discontinuous
+  characteristic function of \(I\).  When the boundary of \(I\) is
+  separated from both spectra, this soft cutoff agrees with the genuine
+  spectral projection.
+\end{example}
+
+\section{Convergence of the spectra}
+
+All the Dirac operators in this chapter have compact resolvent.  Their
+spectra therefore consist of isolated eigenvalues of finite multiplicity,
+with no finite accumulation point.
+
+\begin{theorem}[Spectral stability]
+  \label{thm:FuzzyDiracSpectralStability}
+  One has
+  \begin{equation}\label{eq:FuzzyDiracSpectralStability}
+    \operatorname{Sp}(D_\infty)
+      =
+      \left\{
+        \lambda\in\mathbb R:
+        \begin{array}{c}
+        \text{there are }\lambda_n\in\operatorname{Sp}(D_n)\\
+        \text{with }\lambda_n\longrightarrow\lambda
+        \end{array}
+      \right\}.
+  \end{equation}
+  Equivalently:
+  \begin{enumerate}
+    \item every eigenvalue of \(D_\infty\) is the limit of eigenvalues of
+      \(D_n\);
+    \item if \(\lambda_{n_j}\in\operatorname{Sp}(D_{n_j})\) and
+      \(\lambda_{n_j}\to\lambda\in\mathbb R\), then
+      \(\lambda\in\operatorname{Sp}(D_\infty)\).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Let \(\lambda\in\operatorname{Sp}(D_\infty)\).  If the first assertion
+  failed, then, after passing to a subsequence, there would be a
+  \(\delta>0\) such that
+  \[
+    (\lambda-\delta,\lambda+\delta)
+      \cap\operatorname{Sp}(D_n)=\varnothing.
+  \]
+  Choose \(f\in C_c(\mathbb R)\) supported in this interval and satisfying
+  \(f(\lambda)=1\).  Then \(f(D_n)=0\), whereas \(f(D_\infty)\neq0\).
+  Choose a unit eigenvector \(\xi\) for \(\lambda\) and rescale it into the
+  graph-norm unit ball.  The matrix coefficient of \(f(D_\infty)\) on that
+  vector is nonzero, while all corresponding coefficients at the finite
+  endpoint vanish.  This contradicts
+  Theorem~\ref{thm:FuzzyBoundedFunctionalCalculusConvergence}.
+
+  Conversely, suppose
+  \(\lambda_{n_j}\in\operatorname{Sp}(D_{n_j})\),
+  \(\lambda_{n_j}\to\lambda\), but
+  \(\lambda\notin\operatorname{Sp}(D_\infty)\).  Since the latter spectrum
+  is closed, there is a bounded neighborhood \(I\) of \(\lambda\) disjoint
+  from it.  Choose \(f\in C_c(I)\) equal to one on a smaller neighborhood
+  containing every sufficiently late \(\lambda_{n_j}\).  Now
+  \(f(D_\infty)=0\) and \(f(D_{n_j})\neq0\), and the same graph-normalized
+  eigenvector argument gives the opposite contradiction.  This is the
+  proof of \cite[Theorem~5.2]{Latremoliere2024Spectrum} in the present
+  setting.
+\end{proof}
+
+\begin{corollary}[Local Hausdorff convergence]
+  \label{cor:FuzzyDiracLocalHausdorffSpectrum}
+  If \(R>0\) and
+  \(\{-R,R\}\cap\operatorname{Sp}(D_\infty)=\varnothing\), then
+  \begin{equation}\label{eq:FuzzyDiracLocalHausdorffSpectrum}
+    \operatorname{Haus}_{|\cdot|}
+    \left(
+      \operatorname{Sp}(D_n)\cap[-R,R],
+      \operatorname{Sp}(D_\infty)\cap[-R,R]
+    \right)
+      \longrightarrow0.
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  The limiting intersection is finite.  The first part of
+  Theorem~\ref{thm:FuzzyDiracSpectralStability} approximates each of its
+  points.  If the other Hausdorff inclusion failed, a bounded sequence of
+  finite eigenvalues staying a fixed positive distance from the limiting
+  spectrum would have a convergent subsequence.  The second part of the
+  theorem would put its limit in
+  \(\operatorname{Sp}(D_\infty)\), a contradiction.  The condition at
+  \(\pm R\) prevents eigenvalues from entering or leaving through the
+  boundary of the window.
+\end{proof}
+
+\section{Isolated clusters and multiplicity}
+
+Set
+\[
+  r(k)=\sqrt{k_1^2+k_2^2},
+  \qquad k=(k_1,k_2)\in\mathbb Z^2.
+\]
+The Fourier decomposition of Chapter~59 gives
+\begin{equation}\label{eq:ContinuumFockDiracSpectrum}
+  \operatorname{Sp}(D_\infty)
+    =\{0\}\cup
+      \{\pm r(k):k\in\mathbb Z^2\setminus\{0\}\}.
+\end{equation}
+The zero eigenvalue has multiplicity four.  For \(\lambda>0\),
+\begin{equation}\label{eq:ContinuumFockDiracMultiplicity}
+  \operatorname{mult}_{D_\infty}(\pm\lambda)
+    =2\,\#\{k\in\mathbb Z^2:r(k)=\lambda\}.
+\end{equation}
+
+An eigenvalue of multiplicity larger than one may split into several nearby
+finite eigenvalues.  The stable object is therefore the whole isolated
+cluster, rather than a prematurely chosen single branch.
+
+\begin{theorem}[Stability of isolated spectral clusters]
+  \label{thm:FuzzyDiracClusterMultiplicity}
+  Let \(\lambda\in\operatorname{Sp}(D_\infty)\), and choose an open bounded
+  interval \(I\) such that
+  \[
+    I\cap\operatorname{Sp}(D_\infty)=\{\lambda\},
+    \qquad
+    \partial I\cap\operatorname{Sp}(D_\infty)=\varnothing.
+  \]
+  Then, for all sufficiently large \(n\),
+  \begin{equation}\label{eq:FuzzyDiracClusterMultiplicity}
+    \operatorname{rank}\mathbf1_I(D_n)
+      =\operatorname{mult}_{D_\infty}(\lambda).
+  \end{equation}
+  Thus multiplicity is preserved after all finite eigenvalues converging to
+  the same limiting eigenvalue are counted together.
+\end{theorem}
+
+\begin{proof}
+  Choose \(R\) so large that \(I\subseteq(-R,R)\).  Jordan's inequality,
+  used in Proposition~\ref{prop:FuzzyDiracInvertibility}, gives
+  \[
+    r_{q_n}(k)\geq\frac2\pi\max\{|k_1|,|k_2|\}
+    \qquad(k\in I_{q_n}^2).
+  \]
+  Hence an eigenvalue
+  \(\varepsilon_{q_n}\pm r_{q_n}(k)\) can belong to \(I\) only when \(k\)
+  lies in one fixed finite subset of \(\mathbb Z^2\), independent of \(n\).
+  On that finite set,
+  Proposition~\ref{prop:FuzzyDiracFixedWindowConvergence} gives uniform
+  convergence
+  \[
+    \varepsilon_{q_n}\pm r_{q_n}(k)\longrightarrow\pm r(k).
+  \]
+  Since the boundary of \(I\) misses the limiting spectrum, membership in
+  \(I\) is eventually exactly the condition that the corresponding limiting
+  eigenvalue equal \(\lambda\).  Each nonzero Fourier mode contributes two
+  spinor eigenvectors to either sign, and the zero mode contributes four.
+  Equations \eqref{eq:ContinuumFockDiracSpectrum} and
+  \eqref{eq:ContinuumFockDiracMultiplicity} now give
+  \eqref{eq:FuzzyDiracClusterMultiplicity}.
+\end{proof}
+
+\begin{remark}[Abstract multiplicity theorem]
+  Without the explicit Fourier decomposition, spectral propinquity gives
+  lower semicontinuity of the multiplicity of an isolated eigenvalue; this
+  is \cite[Theorem~5.7]{Latremoliere2024Spectrum}.  Equality requires an
+  additional upper bound, as in
+  \cite[Theorem~5.9]{Latremoliere2024Spectrum}.  In our model the preceding
+  proof supplies that upper bound and also handles the possible splitting of
+  a degenerate eigenvalue.
+\end{remark}
+
+\begin{example}[The first nonzero cluster]
+  \label{ex:FirstFuzzyDiracClusterMultiplicity}
+  The equation \(r(k)=1\) has the four solutions
+  \[
+    (\pm1,0),\qquad(0,\pm1).
+  \]
+  Consequently, each of the continuum eigenvalues \(1\) and \(-1\) has
+  multiplicity \(8\).  For large \(n\), the positive cluster consists of
+  \[
+    \varepsilon_{q_n}
+      +\frac{q_n}{\pi}\sin\frac{\pi}{q_n},
+  \]
+  with total multiplicity \(8\); the negative cluster is obtained with the
+  minus sign before the radius and has the same total multiplicity.
+\end{example}
+
+\begin{example}[An arithmetically larger cluster]
+  \label{ex:SqrtFiveFuzzyDiracClusterMultiplicity}
+  The equation \(k_1^2+k_2^2=5\) has eight solutions, obtained from
+  \((1,2)\) by changing signs and interchanging coordinates.  Hence each of
+  the eigenvalues \(\pm\sqrt5\) of \(D_\infty\) has multiplicity \(16\).
+  Theorem~\ref{thm:FuzzyDiracClusterMultiplicity} says that the entire fuzzy
+  cluster near either sign has dimension \(16\), even if the finite
+  eigenvalues inside that cluster are written as separate branches.
+\end{example}
+
+\section{The boundary of the conclusion}
+
+The chapter has established three distinct consequences of spectral
+propinquity:
+\begin{enumerate}
+  \item operational convergence of \(f(D_n)\) for every
+    \(f\in C_b(\mathbb R)\);
+  \item convergence of the spectra on every compact window whose endpoints
+    avoid the limiting spectrum;
+  \item eventual preservation of the total multiplicity of every isolated
+    spectral cluster.
+\end{enumerate}
+In particular, \eqref{eq:FuzzyFixedTimeHeatOperatorConvergence} is an
+operator-convergence statement.  It does not by itself imply
+\[
+  \operatorname{Tr}(e^{-tD_n^2})
+    \longrightarrow
+  \operatorname{Tr}(e^{-tD_\infty^2}),
+\]
+because the trace is not continuous for the operator topology used here and
+the dimensions of the finite Hilbert spaces diverge.  Such a conclusion
+requires uniform summability estimates.  The next chapter will obtain them
+by returning to the explicit Fourier spectra, and will keep the fixed-time
+limit separate from the singular regime \(t\downarrow0\).
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -35000,6 +35440,13 @@ algebras is invoked.
   \textit{The Gromov--Hausdorff propinquity for metric spectral triples},
   Advances in Mathematics \textbf{404} (2022), Paper No.~108393, 46 pages,
   \url{https://doi.org/10.1016/j.aim.2022.108393}.
+
+\bibitem{Latremoliere2024Spectrum}
+  F. Latr\'emoli\`ere,
+  \textit{Continuity of the spectrum of Dirac operators of spectral triples
+  for the spectral propinquity},
+  Mathematische Annalen \textbf{389} (2024), 765--817,
+  \url{https://arxiv.org/abs/2112.11000}.
 
 \bibitem{Latremoliere2015Fuzzy}
   F. Latr\'emoli\`ere,

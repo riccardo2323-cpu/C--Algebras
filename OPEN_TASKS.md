@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 575 PDF pages.
+- Current length: 581 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--63 are complete. Its precise target and dependency chain
+open and Chapters 56--64 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -226,10 +226,16 @@ the two-dimensional Latrémolière theorem from the tunnel estimates and applies
 it to the convergents of theta, while explicitly separating the established
 spectral-propinquity conclusion from heat, zeta, and eigenvalue statements.
 
-The next writing task is Chapter 64, **Convergence of Spectra and Functional
-Calculi**. It should specialize the verified spectral-stability theorems to
-the triples constructed here and state exactly which consequences follow
-from spectral propinquity alone.
+Chapter 64, **Convergence of Spectra and Functional Calculi**, is complete.
+It proves convergence of the bounded continuous functional calculus,
+resolvents, bounded transforms and fixed-time heat operators; derives local
+Hausdorff convergence of the spectra; and proves preservation of the total
+multiplicity of isolated clusters by the explicit Fourier formulas.
+
+The next writing task is Chapter 65, **Zeta Functions and Heat Traces of
+Fuzzy Tori**. It must add the uniform summability estimates which are not
+contained in operational convergence, and must distinguish fixed positive
+time from the singular regime in which time tends to zero.
 
 The Part VII source packet now present in `Biblio/` contains:
 
