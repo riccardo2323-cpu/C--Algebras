@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 59, **The Fuzzy Dirac Operator**. Appendix A supplies the functional-
+through Chapter 60, **Metric Twisted Spectral Triples**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 545 pages.
+topologies. The current PDF has 551 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -81,6 +81,16 @@ invertible scalar shift, and proves quantitative fixed-window convergence to
 the twofold amplification of the flat Dirac operator. It then derives the
 bounded linear twist from the ordinary commutator defect and proves that the
 twisted commutator is exactly the natural two-sided finite gradient.
+
+Chapter 60 turns this algebraic construction into a metric one. It states
+the metric twisted-triple conditions, extracts all four finite differences
+from the CAR gradient, proves that the natural seminorm is a Lip-norm and an
+`(8,0)`-quasi-Leibniz seminorm, and obtains
+`||rho_(p,q)(a)-a|| <= 32 pi L_(p,q)(a)/q`. For
+`kappa_2=1/(32 pi)` the displacement penalty is dominated by the commutator
+term, so the metric seminorm equals the natural gradient norm exactly. The
+chapter also computes `L_(p,q)(W^k)=r_q(k)` and proves the fixed-window
+`O(R^2/q)` convergence to Euclidean frequency length.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

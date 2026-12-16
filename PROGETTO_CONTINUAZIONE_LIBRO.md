@@ -335,10 +335,16 @@ Convention 2.15, Equations (2.15)--(2.16) e Lemma 2.18.
 
 #### 60. Metric Twisted Spectral Triples
 
-Costruire la Lip-norma come massimo del twisted commutator e del termine che
-controlla lo scostamento del twist dall'identità. Dimostrare nucleo scalare,
-proprietà quasi-Leibniz, semicontinuità e metrizzazione della topologia
-debole-*. Ricavare una stima quantitativa uniforme per `rho_q-id`.
+**Completato.** La Lip-norma è costruita come massimo del twisted commutator
+e del termine che controlla lo scostamento del twist dall'identità. Sono
+dimostrati il nucleo scalare, la proprietà `(8,0)`-quasi-Leibniz e la
+metrizzazione della topologia debole-*. La stima uniforme
+`||rho_(p,q)(a)-a|| <= 32 pi L_(p,q)(a)/q` implica, per
+`kappa_2=1/(32 pi)`, che il massimo metrico coincide esattamente con il
+seminorm del gradiente. È inoltre provata la formula
+`L_(p,q)(W^k)=r_q(k)` e la sua convergenza quantitativa sulle finestre di
+Fourier. Fonti verificate: Definition 4.1, Theorem 2.12, Corollary 2.19,
+Theorem 2.25 e Proposition 4.6 del lavoro 2026 di Latrémolière.
 
 #### 61. Spectral Propinquity
 

@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 545 PDF pages.
+- Current length: 551 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--59 are complete. Its precise target and dependency chain
+open and Chapters 56--60 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -206,10 +206,18 @@ Fourier-spectrum formulas, fixed-window convergence to the amplified flat
 Dirac operator, and the exact twisted-commutator realization of the natural
 two-sided gradient.
 
-The next writing task is Chapter 60, **Metric Twisted Spectral Triples**. It
-should combine the twisted-commutator norm with the twist-displacement term,
-prove the Lip-norm and quasi-Leibniz properties, and derive the quantitative
-convergence of the finite twists to the identity.
+Chapter 60, **Metric Twisted Spectral Triples**, now proves that the natural
+fuzzy seminorm is a Lip-norm and is `(8,0)`-quasi-Leibniz. It derives the
+uniform estimate `||rho_(p,q)(a)-a|| <= 32 pi L_(p,q)(a)/q`, fixes
+`kappa_2=1/(32 pi)`, and proves that the metric maximum is exactly the
+twisted-commutator norm. It also computes the seminorm of every Fourier mode
+and its fixed-window convergence to Euclidean length.
+
+The next writing task is Chapter 61, **Spectral Propinquity**. It should
+introduce only the abstract metric-module and dynamical machinery required
+for the concrete fuzzy-torus tunnels, with exact references to
+Latrémolière's spectral-propinquity results. The torus-specific smoothing and
+comparison estimates remain for Chapter 62.
 
 The Part VII source packet now present in `Biblio/` contains:
 

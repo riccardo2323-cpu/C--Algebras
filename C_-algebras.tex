@@ -31834,6 +31834,361 @@ prove that the resulting seminorm is a Lip-norm, and show that the twists
 approach the identity at the scale dictated by
 Lemma~\ref{lem:FuzzyTranslationResolventEstimate}.
 
+\chapter{Metric Twisted Spectral Triples}
+\label{chap:MetricTwistedSpectralTriples}
+
+The fuzzy Dirac operator now recovers the finite gradient exactly, but this
+algebraic identity does not by itself produce a metric on the state space.
+Two further facts are needed: the commutator seminorm must be a Lip-norm, and
+the linear twist must remain quantitatively close to the represented
+algebra.  This chapter proves both assertions and packages them in the
+notion of a metric twisted spectral triple.
+
+The general definition and the constants in this chapter follow
+Latr\'emoli\`ere~\cite[Definition~4.1 and Proposition~4.6]
+{Latremoliere2026TwistedFuzzy}.  We give the complete argument in dimension
+two.  In particular, we derive the Lip-norm property directly from the
+Fourier calculus of Chapters~56--57 and prove that the metric seminorm is
+exactly the norm of the twisted commutator.
+
+\section{The metric condition}
+
+Let \((A,\mathcal H,D,\rho)\) be a linearly twisted spectral triple and put
+\[
+  L_{D,\rho}^{\,\kappa}(a)
+    =\max\bigl\{\|[D,a]_\rho\|,
+                  \kappa\|\rho(a)-a\|\bigr\},
+  \qquad 0<\kappa\leq1,
+\]
+where \(a\) denotes its representation on \(\mathcal H\).
+
+\begin{definition}[Metric twisted spectral triple]
+  \label{def:MetricTwistedSpectralTriple}
+  A linearly twisted spectral triple
+  \((A,\mathcal H,D,\rho)\) is \textnormal{\(\kappa\)-metric} if the
+  following conditions hold.
+  \begin{enumerate}
+    \item The restriction of \(L_{D,\rho}^{\,\kappa}\) to its dense
+      self-adjoint domain is a Lip-norm on \(A\).
+    \item If a net \((a_\lambda)\) converges in norm to \(a\), the operators
+      \(\rho(a_\lambda)\) converge in the weak operator topology to \(T\),
+      and
+      \(\sup_\lambda\|[D,a_\lambda]_\rho\|<\infty\), then \(a\) belongs
+      to the twisted-commutator domain and \(\rho(a)=T\).
+    \item \(\rho(1_A)=1_{\mathcal H}\).
+  \end{enumerate}
+\end{definition}
+
+The second condition is a closed-graph requirement suited to twists which
+need not be norm continuous.  In the finite-dimensional examples below it
+is automatic.
+
+\begin{proposition}[The continuous-twist reduction]
+  \label{prop:ContinuousTwistMetricReduction}
+  Suppose that \(\rho:A\to\mathcal B(\mathcal H)\) is bounded and linear.
+  If \(\rho(1_A)=1_{\mathcal H}\) and
+  \(L_{D,\rho}^{\,\kappa}\) is a Lip-norm, then the twisted spectral triple
+  is \(\kappa\)-metric.
+\end{proposition}
+
+\begin{proof}
+  Only the closed-graph condition remains.  If \(a_\lambda\to a\) in norm,
+  boundedness gives \(\rho(a_\lambda)\to\rho(a)\) in norm, hence in the weak
+  operator
+  topology.  Uniqueness of weak limits gives \(T=\rho(a)\).  The bounded
+  twisted-commutator hypothesis and the closedness result of
+  Theorem~\ref{thm:ClosedTwistedDifferential} place \(a\) in the maximal
+  twisted-commutator domain.
+\end{proof}
+
+The definition also records a useful elementary estimate.  Whenever
+\(L_{D,\rho}^{\,\kappa}(a)<\infty\),
+\begin{equation}\label{eq:MetricTwistNormControl}
+  \|\rho(a)\|
+    \leq\|a\|+\|\rho(a)-a\|
+    \leq\|a\|+\kappa^{-1}L_{D,\rho}^{\,\kappa}(a).
+\end{equation}
+
+\section{The natural fuzzy seminorm}
+
+For the triple of Chapter~59, define
+\begin{equation}\label{eq:NaturalFuzzyLipSeminorm}
+  L_{p,q}(a)
+    =\|[D_{p,q},a]_{\rho_{p,q}}\|
+    =\|G_{p,q}(a)\|,
+  \qquad a\in F_{p,q}.
+\end{equation}
+The second equality is
+Theorem~\ref{thm:FuzzyDiracExactTwistedGradient}.  The CAR relations allow
+each directional difference to be recovered from the single operator
+\(G_{p,q}(a)\).
+
+\begin{lemma}[Extraction of the four differences]
+  \label{lem:FuzzyGradientComponentExtraction}
+  For \(a\in F_{p,q}\) and \(j=1,2\),
+  \begin{align}
+    L_{\nabla^+_{q,j}(a)}\otimes1
+      &=(1\otimes c_j^*)G_{p,q}(a)
+        +G_{p,q}(a)(1\otimes c_j^*),
+      \label{eq:FuzzyForwardComponentExtraction}\\
+    L_{\nabla^-_{q,j}(a)}\otimes1
+      &=-\bigl((1\otimes c_j)G_{p,q}(a)
+        +G_{p,q}(a)(1\otimes c_j)\bigr).
+      \label{eq:FuzzyBackwardComponentExtraction}
+  \end{align}
+  Consequently,
+  \begin{equation}\label{eq:FuzzyGradientNormComparison}
+    \frac12\max_{\substack{j=1,2\\ \sigma\in\{+,-\}}}
+      \|\nabla^\sigma_{q,j}(a)\|
+      \leq L_{p,q}(a)
+      \leq
+      \sum_{j=1}^2\bigl(
+        \|\nabla^+_{q,j}(a)\|+\|\nabla^-_{q,j}(a)\|\bigr).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Left multiplications commute with all spinor operators.  Anticommuting
+  \(G_{p,q}(a)\) first with \(c_j^*\) and then with \(c_j\), and using
+  \eqref{eq:FuzzyCARRelations}, leaves respectively the forward component
+  and the negative of the backward component.  This proves
+  \eqref{eq:FuzzyForwardComponentExtraction}--
+  \eqref{eq:FuzzyBackwardComponentExtraction}.  Since
+  \(\|c_j\|=\|c_j^*\|=1\), each component has norm at most
+  \(2\|G_{p,q}(a)\|\).  The reverse estimate follows immediately from the
+  definition \eqref{eq:FuzzyTwoSidedGradientOperator} and the triangle
+  inequality.
+\end{proof}
+
+The estimate is deliberately stated without suppressing either orientation.
+Forward and backward differences have the same norm on a single Fourier
+mode, but not term by term on a general element.
+
+\section{Metric compactness and the quasi-Leibniz estimate}
+
+\begin{theorem}[The natural fuzzy Lip-norm]
+  \label{thm:NaturalFuzzyLipNorm}
+  The restriction of \(L_{p,q}\) to \((F_{p,q})_{sa}\) is a Lip-norm.
+  Moreover, for all \(a,b\in F_{p,q}\),
+  \begin{equation}\label{eq:FuzzyAsymmetricLeibnizEstimate}
+    L_{p,q}(ab)
+      \leq\|a\|L_{p,q}(b)+8\|b\|L_{p,q}(a).
+  \end{equation}
+  Hence, for self-adjoint \(a,b\),
+  \begin{equation}\label{eq:FuzzyJordanLieQuasiLeibniz}
+  \begin{split}
+    \max\left\{
+      L_{p,q}\!\left(\frac{ab+ba}{2}\right),
+      L_{p,q}\!\left(\frac{ab-ba}{2i}\right)
+    \right\}
+    \leq8\bigl(\|a\|L_{p,q}(b)+\|b\|L_{p,q}(a)\bigr).
+  \end{split}
+  \end{equation}
+  Thus \((F_{p,q},L_{p,q})\) is an \((8,0)\)-quasi-Leibniz compact
+  quantum metric space.
+\end{theorem}
+
+\begin{proof}
+  If \(L_{p,q}(a)=0\),
+  Lemma~\ref{lem:FuzzyGradientComponentExtraction} shows that all four
+  differences vanish.  Thus \(a\) is fixed by both finite translations.
+  The Fourier expansion of Chapter~57 then gives \(a\in\mathbb C1\).
+  Conversely, the differences annihilate the scalars.
+
+  On the real subspace
+  \[
+    \{a\in(F_{p,q})_{sa}:\tau_q(a)=0\},
+  \]
+  the seminorm \(L_{p,q}\) is therefore a norm.  Its closed unit ball is
+  norm bounded and compact because the space is finite-dimensional.
+  Rieffel's total-boundedness criterion,
+  Theorem~\ref{thm:RieffelTotalBoundedness}, proves that \(L_{p,q}\) is a
+  Lip-norm.
+
+  For the product estimate, use the two twisted Leibniz identities from
+  Proposition~\ref{prop:FuzzyTwistedProductRules}.  Inserting them into
+  \eqref{eq:FuzzyTwoSidedGradientOperator} separates
+  \(G_{p,q}(ab)\) into \(L_aG_{p,q}(b)\) and four remainder terms.  Since
+  the translations are isometric,
+  \[
+    L_{p,q}(ab)
+      \leq\|a\|L_{p,q}(b)
+       +\|b\|\sum_{j=1}^2
+        \bigl(\|\nabla^+_{q,j}(a)\|
+              +\|\nabla^-_{q,j}(a)\|\bigr).
+  \]
+  Each of the four component norms is at most \(2L_{p,q}(a)\) by
+  Lemma~\ref{lem:FuzzyGradientComponentExtraction}, proving
+  \eqref{eq:FuzzyAsymmetricLeibnizEstimate}.  Apply this estimate to both
+  \(ab\) and \(ba\), then use the triangle inequality.  The resulting
+  coefficient is \(9/2\), and the stated uniform constant \(8\) follows.
+\end{proof}
+
+The constant \(8=4d\) is the bidimensional specialization of
+\cite[Theorem~2.12]{Latremoliere2026TwistedFuzzy}.  It is uniform in
+\(p\) and \(q\), which is the feature needed for convergence; no claim of
+optimality is made.
+
+\section{The twist penalty disappears}
+
+We can now quantify the distance from the linear twist to the identity.
+This is the step that converts the natural fuzzy Lip-norm into the metric
+seminorm of Definition~\ref{def:MetricTwistedSpectralTriple}.
+
+\begin{proposition}[Uniform displacement of the twist]
+  \label{prop:FuzzyTwistDisplacement}
+  For every \(a\in F_{p,q}\),
+  \begin{equation}\label{eq:FuzzyTwistDisplacement}
+    \|\rho_{p,q}(a)-a\|
+      \leq\frac{32\pi}{q}L_{p,q}(a).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Equations~\eqref{eq:FuzzyDiracTwist} and
+  \eqref{eq:FuzzyDiracCommutatorError}, followed by
+  Lemma~\ref{lem:FuzzyTranslationResolventEstimate}, give
+  \[
+  \begin{aligned}
+    \|\rho_{p,q}(a)-a\|
+      &\leq\frac{4\pi}{q}
+       \sum_{j=1}^2\bigl(
+        \|\nabla^+_{q,j}(a)\|+\|\nabla^-_{q,j}(a)\|\bigr)\\
+      &\leq\frac{32\pi}{q}L_{p,q}(a),
+  \end{aligned}
+  \]
+  where the last inequality uses the four component estimates of
+  Lemma~\ref{lem:FuzzyGradientComponentExtraction}.
+\end{proof}
+
+Set
+\begin{equation}\label{eq:BidimensionalMetricKappa}
+  \kappa_2=\frac1{32\pi}.
+\end{equation}
+Then Proposition~\ref{prop:FuzzyTwistDisplacement} yields
+\begin{equation}\label{eq:FuzzyMetricMaximumCollapses}
+  \kappa_2\|\rho_{p,q}(a)-a\|
+    \leq\frac1qL_{p,q}(a)
+    \leq L_{p,q}(a).
+\end{equation}
+Consequently, the maximum in the metric definition collapses to the
+commutator norm itself.
+
+\begin{theorem}[The metric fuzzy Dirac triple]
+  \label{thm:MetricFuzzyDiracTriple}
+  For every relatively prime \(p,q\), \(q\geq2\), the linearly twisted
+  spectral triple
+  \[
+    (F_{p,q},\mathcal H_{p,q},D_{p,q},\rho_{p,q})
+  \]
+  is \(\kappa_2\)-metric.  Its metric seminorm is exactly
+  \begin{equation}\label{eq:MetricFuzzySeminormExactEquality}
+    L_{D_{p,q},\rho_{p,q}}^{\,\kappa_2}(a)
+      =L_{p,q}(a)
+      =\|G_{p,q}(a)\|.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Equation~\eqref{eq:FuzzyMetricMaximumCollapses} proves
+  \eqref{eq:MetricFuzzySeminormExactEquality}, and
+  Theorem~\ref{thm:NaturalFuzzyLipNorm} proves the Lip-norm condition.  The
+  twist is linear and continuous because \(F_{p,q}\) is finite-dimensional,
+  and it is unital by
+  Theorem~\ref{thm:FuzzyDiracExactTwistedGradient}.  The conclusion follows
+  from Proposition~\ref{prop:ContinuousTwistMetricReduction}.  This is the
+  two-dimensional case of
+  \cite[Proposition~4.6]{Latremoliere2026TwistedFuzzy}.
+\end{proof}
+
+\section{Coordinate functions and Fourier modes}
+
+The preceding theorem is not merely an existence statement.  Its seminorm
+can be computed exactly on every Fourier character.
+
+\begin{proposition}[Exact length of a Fourier mode]
+  \label{prop:FuzzyFourierModeLipNorm}
+  For \(k\in I_q^2\),
+  \begin{equation}\label{eq:FuzzyFourierModeLipNorm}
+    L_{p,q}(W_{p,q}^k)=r_q(k).
+  \end{equation}
+  If \(k\in\mathcal Q_R\) and \(q>2R\), then
+  \begin{equation}\label{eq:FuzzyFourierModeLipConvergence}
+    \bigl|L_{p,q}(W_{p,q}^k)-|k|_2\bigr|
+      \leq\frac{\sqrt2\pi R^2}{q}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  On a Fourier mode,
+  \(-s_q^-(k_j)=\overline{s_q^+(k_j)}\).  Therefore
+  \[
+    G_{p,q}(W_{p,q}^k)
+      =L_{W_{p,q}^k}\otimes
+       C\bigl(s_q^+(k_1),s_q^+(k_2)\bigr).
+  \]
+  Left multiplication by \(W_{p,q}^k\) is unitary, so
+  Lemma~\ref{lem:FuzzyCARCliffordMultiplication} gives
+  \(L_{p,q}(W_{p,q}^k)=r_q(k)\).  Finally,
+  Proposition~\ref{prop:FuzzyDifferenceSymbolEstimates} and the reverse
+  triangle inequality in \(\mathbb C^2\) give
+  \eqref{eq:FuzzyFourierModeLipConvergence}.
+\end{proof}
+
+\begin{example}[The two coordinate unitaries]
+  \label{ex:FuzzyCoordinateLipNorms}
+  Since \(X=W_{p,q}^{(1,0)}\) and \(Y=W_{p,q}^{(0,1)}\),
+  \[
+    L_{p,q}(X)=L_{p,q}(Y)
+      =\frac q\pi\sin\frac\pi q
+      \longrightarrow1.
+  \]
+  The corresponding functions \(z_1,z_2\) on the ordinary flat torus have
+  Lipschitz constant \(1\).  Thus the two canonical noncommutative
+  coordinates already display the classical metric normalization at finite
+  level.
+\end{example}
+
+For comparison, when \(\rho=\operatorname{id}\), the penalty term in
+Definition~\ref{def:MetricTwistedSpectralTriple} vanishes and
+\(L_{D,\rho}^{\,\kappa}(a)=\|[D,a]\|\) for every \(\kappa\).  The flat
+spectral triple of Chapter~48 is therefore the untwisted endpoint of the same
+formalism.  Proposition~\ref{prop:FuzzyFourierModeLipNorm} says more than
+pointwise spectral convergence: on every fixed character, the metric
+commutator length converges to the Euclidean length of its frequency.
+
+\section{The metric fuzzy theorem}
+
+\begin{theorem}[Metric structure of the fuzzy tori]
+  \label{thm:MetricStructureFuzzyTori}
+  The fuzzy Dirac construction has the following uniform metric properties.
+  \begin{enumerate}
+    \item \((F_{p,q},L_{p,q})\) is an \((8,0)\)-quasi-Leibniz compact
+      quantum metric space.
+    \item The natural seminorm is exactly the \(\kappa_2\)-metric twisted
+      commutator seminorm, with \(\kappa_2=1/(32\pi)\).
+    \item On the \(L_{p,q}\)-unit ball, the twist differs from the identity
+      by at most \(32\pi/q\).
+    \item The length of every fixed Fourier character converges to its flat
+      Euclidean frequency length at rate \(O(q^{-1})\).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  The four assertions are respectively
+  Theorem~\ref{thm:NaturalFuzzyLipNorm},
+  Theorem~\ref{thm:MetricFuzzyDiracTriple},
+  Proposition~\ref{prop:FuzzyTwistDisplacement}, and
+  Proposition~\ref{prop:FuzzyFourierModeLipNorm}.
+\end{proof}
+
+We have now constructed the complete finite metric objects and proved that
+their differential scales agree with the flat scale mode by mode.  The next
+step is genuinely global.  Spectral propinquity must place the finite and
+irrational triples in common metrical correspondences, control their module
+actions, and compare the Dirac dynamics simultaneously.  That convergence
+problem is the subject of the next two chapters.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
