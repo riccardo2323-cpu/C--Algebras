@@ -144,16 +144,16 @@ numerator `p_n`.
 
 Chapters 67--69 close the quantitative spectral problem at the level of a
 proved nonmatching bracket. Chapter 67 quantifies the gradient and graph-norm
-tunnels, using Jackson smoothing, a band-limited rational-fibre comparison,
-and the relative Dirac estimate. Chapter 68 combines the resulting
-`O(q_n^{-1/2})` metrical tunnel with weighted matrix-coefficient estimates to
+tunnels, using Jackson and heat smoothing, a quadratic Fourier lift from a
+rational fibre, a smooth pivot, and radial graph-norm comparison. Chapter 68
+combines the resulting `O(q_n^{-2/3})` metrical tunnel with weighted matrix-coefficient estimates to
 prove the global spectral upper bound. Chapter 69 constructs an optimized
 mode `m_n` of order `q_n^(2/5)` and a two-time dynamical obstruction, proving
 the intrinsic lower bound `cq_n^(-4/5)`. Thus
-`cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-1/2)` for the shift
+`cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-2/3)` for the shift
 `epsilon_q=q^(-2)`. Matching the two exponents remains open.
 The dynamical comparison in Chapter 68 is sharper than the global tunnel:
-it already reaches the scale `q_n^(-4/5)`. The surviving `q_n^(-1/2)`
+it already reaches the scale `q_n^(-4/5)`. The surviving `q_n^(-2/3)`
 upper exponent comes from the static algebraic and modular extent.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
@@ -451,10 +451,10 @@ The approved provisional sequence is:
 66. **Diophantine rates and the double-scaling problem**: quantitative
     Fourier-window and zeta rates, the complete heat double-scaling theorem
     with its critical crossover profile.
-67. **Effective graph-norm tunnels**: quantitative gradient tunnels,
-    band-limited fibre comparison and relative Dirac control.
+67. **Effective graph-norm tunnels**: heat-before-quotient comparison,
+    quadratic Fourier lifting, a smooth pivot and radial graph-norm control.
 68. **A global spectral upper bound**: weighted comparison of Dirac dynamics
-    and the bound `Lambda_spec=O(q_n^(-1/2))`.
+    and the bound `Lambda_spec=O(q_n^(-2/3))`.
 69. **A dynamical spectral lower bound**: the optimized-mode obstruction and
     the bound `Lambda_spec >= cq_n^(-4/5)`.
 

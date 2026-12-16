@@ -242,15 +242,16 @@ regimes determined by `t_nq_n^2`, the explicit critical crossover functions,
 and a quantitative reduced-zeta estimate.
 
 Chapter 67, **Effective Graph-Norm Tunnels**, is complete. It proves
-quantitative Jackson and second-difference estimates, corrects the affine
-fibre lift by a necessary second smoothing step, and obtains an effective
-gradient and graph-norm tunnel of extent `O(q_n^(-1/2))`.
+quantitative Jackson and heat-smoothing estimates, constructs a quadratic
+Fourier lift from a rational fibre, introduces a smooth pivot, and obtains an
+effective gradient and graph-norm tunnel of extent `O(q_n^(-2/3))`.
 
 Chapter 68, **A Global Spectral Upper Bound**, is complete. It uses both
 graph weights in the matrix coefficients of the Dirac dynamics and proves
-`Lambda_spec <= Cq_n^(-1/2)` for the shift `epsilon_q=q^(-2)`.
+`Lambda_spec <= Cq_n^(-2/3)` for the shift `epsilon_q=q^(-2)`.
 The refined radial--directional block decomposition shows that the dynamical
-separation alone is `O(q_n^(-4/5))`; the static tunnel remains the bottleneck.
+separation alone is `O(q_n^(-4/5))`; the quadratic static tunnel remains the
+bottleneck.
 
 Chapter 69, **A Dynamical Spectral Lower Bound**, is complete. It proves a
 weighted coefficient budget and two-time cancellation, chooses
@@ -287,7 +288,7 @@ its upper and lower exponents are not claimed to be optimal.
 - Reserve claims of originality for results that are genuinely supported; do
   not present a speculative observation as an original theorem.
 - Investigate whether the exponent gap between the proved lower bound
-  `q_n^(-4/5)` and upper bound `q_n^(-1/2)` can be closed without assuming a
+  `q_n^(-4/5)` and upper bound `q_n^(-2/3)` can be closed without assuming a
   false asymptotically contractive global `C^1` fibre section.
 - Keep the Hofstadter-butterfly direction parked for a later part: certified
   spectral gaps, effective local Lipschitz control, and K0/Chern gap labels.

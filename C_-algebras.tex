@@ -35249,11 +35249,12 @@ proof deliberately chose a Fourier window only after a tolerance had been
 fixed.  The next three chapters make those choices quantitative.
 
 There are two different mechanisms.  The algebraic and graph-norm parts of
-the tunnel balance a Jackson error \(R^{-1}\) against a mesh error \(R/q\),
-giving an upper bound of order \(q^{-1/2}\).  In the opposite direction, a
-single high-frequency matrix coefficient of the Dirac dynamics gives an
-intrinsic lower bound of order \(q^{-4/5}\).  No matching assertion will be
-made: the gap between these powers remains a genuine problem.
+the tunnel balance a smoothing error \(R^{-1}\) against a quadratic mesh
+error \(R^2/q^2\), giving an upper bound of order \(q^{-2/3}\).  In the
+opposite direction, a single high-frequency matrix coefficient of the Dirac
+dynamics gives an intrinsic lower bound of order \(q^{-4/5}\).  No matching
+assertion will be made: the gap between these powers remains a genuine
+problem.
 
 \chapter{Effective Graph-Norm Tunnels}
 \label{chap:EffectiveGraphNormTunnels}
@@ -35308,158 +35309,287 @@ support is contained in \([-2m,2m]^2\).
   \(q>4m\).  The continuous proof is identical.
 \end{proof}
 
-For later reference put \(h_q=2\pi/q\) and
-\begin{equation}\label{eq:DiscreteSecondDifferenceSeminorm}
-  H_q(a)=\sum_{j=1}^2
-  \left\|
-    \frac{\alpha_{q,j}(a)-2a+\alpha_{q,j}^{-1}(a)}{h_q^2}
-  \right\|.
+Put \(h_q=2\pi/q\), and let \(\delta_1,\delta_2\) denote the generators of
+the continuous gauge action on the rational rotation algebra.  On
+self-adjoint elements define the rational flat seminorm by
+\begin{equation}\label{eq:RationalFlatGradientSeminorm}
+  L_{p/q}^{\mathrm F}(b)
+    =\left\|K(b)\right\|,
+  \qquad
+  K(b)=\sum_{j=1}^2\delta_j(b)\otimes J_j,
+  \qquad J_j=c_j-c_j^*.
 \end{equation}
+This is the commutator seminorm of the Fock amplification of the flat Dirac
+operator.  We use its natural complex extension when no self-adjointness is
+assumed.
 
-\begin{lemma}[Second differences after smoothing]
-  \label{lem:SmoothedSecondDifferences}
-  There is \(C_2>0\) such that
-  \begin{equation}\label{eq:SmoothedSecondDifferenceBound}
-    H_q(\mathcal J_m(a))\leq C_2mL_{p,q}(a)
-  \end{equation}
-  whenever \(q>4m\).
+The direct fibre quotient has a first-order defect.  The defect becomes
+quadratic if the element is first smoothed by the gauge heat semigroup.  For
+\(s>0\), put
+\[
+  P_sb=\int_{\mathbb R^2}g_s(x)\alpha_x(b)\,dx,
+  \qquad
+  g_s(x)=\frac{1}{4\pi s^2}e^{-|x|^2/(4s^2)}.
+\]
+
+\begin{lemma}[Heat before the fibre quotient]
+  \label{lem:HeatBeforeFibreQuotient}
+  There is a universal constant \(C_H>0\) such that, for every
+  self-adjoint Fourier polynomial \(b\in A_{p/q}\),
+  \begin{align}
+    \|\rho_{p,q}(P_sb)-\rho_{p,q}(b)\|
+      &\leq C_HsL_{p/q}^{\mathrm F}(b),
+      \label{eq:HeatFibreNormError}\\
+    L_{p,q}(\rho_{p,q}(P_sb))
+      &\leq\left(1+C_H\frac{h_q^2}{s^2}\right)
+        L_{p/q}^{\mathrm F}(b).
+      \label{eq:HeatFibreGradientError}
+  \end{align}
+  The heat operator does not enlarge Fourier support.
 \end{lemma}
 
 \begin{proof}
-  The actions commute with the averaging map.  Move one discrete
-  difference from \(a\) to the Jackson kernel by discrete summation by
-  parts.  The resulting coefficient kernel has normalized \(\ell^1\)-norm
-  at most \(Cm\): this is the vector-valued Bernstein inequality obtained
-  from Lemma~\ref{lem:ScalarBernsteinInequality}, applied after a norming
-  functional.  The remaining first difference of \(a\) has norm at most
-  \(2L_{p,q}(a)\) by
-  Lemma~\ref{lem:FuzzyGradientComponentExtraction}.  Summing the two
-  coordinates proves \eqref{eq:SmoothedSecondDifferenceBound}.
+  Component extraction with the skew-adjoint unitaries \(J_j\) gives
+  \(\|\delta_jb\|\leq\|K(b)\|\).  Hence gauge displacement and the first
+  moment of \(g_s\) prove \eqref{eq:HeatFibreNormError}.
+
+  Write \(N_j=c_j^*c_j\).  Taylor's formula for the forward and backward
+  differences, together with
+  \([N_j,J_\ell]=-\delta_{j\ell}(c_j+c_j^*)\), gives
+  \begin{equation}\label{eq:HeatFibreGradientExpansion}
+    G_{p,q}(\rho_{p,q}(P_sb))
+      =(\rho_{p,q}\otimes\mathrm{id})
+       \left(K(P_sb)-\frac{h_q}{2}
+       \sum_j[N_j,\delta_jK(P_sb)]+E_{q,s}(b)\right),
+  \end{equation}
+  where
+  \[
+    \|E_{q,s}(b)\|
+      \leq C h_q^2\sum_j\|\delta_j^3P_sb\|.
+  \]
+  Integrating twice by parts in the Gaussian integral yields
+  \[
+    \|\delta_j^3P_sb\|
+      \leq\|\partial_j^2g_s\|_1\,\|\delta_jb\|
+      \leq Cs^{-2}L_{p/q}^{\mathrm F}(b).
+  \]
+
+  Set \(K_x=(\alpha_x\otimes\mathrm{id})K(b)\) and
+  \[
+    B_s(x)=\frac12\sum_j\partial_j\log g_s(x)N_j.
+  \]
+  One integration by parts transforms the two principal terms in
+  \eqref{eq:HeatFibreGradientExpansion} into
+  \[
+    \int g_s(x)\bigl(K_x+h_q[B_s(x),K_x]\bigr)\,dx.
+  \]
+  The exact factorization
+  \[
+    K+h[B,K]=(1+hB)K(1-hB)+h^2BKB
+  \]
+  removes the first-order term.  Moreover,
+  \[
+    \int g_sB_s=0,
+    \qquad
+    \left\|\int g_sB_s^2\right\|\leq Cs^{-2}.
+  \]
+  The operator-valued Cauchy--Schwarz inequality for integrals therefore
+  gives
+  \[
+  \begin{split}
+    &\left\|\int g_s(1+h_qB_s)K_x(1-h_qB_s)\,dx\right\|\\
+    &\quad\leq
+      \left\|\int g_s(1+h_qB_s)^2\right\|^{1/2}
+      \left\|\int g_s(1-h_qB_s)^2\right\|^{1/2}
+      \sup_x\|K_x\|\\
+    &\quad\leq
+      \left(1+C\frac{h_q^2}{s^2}\right)
+      L_{p/q}^{\mathrm F}(b).
+  \end{split}
+  \]
+  Here the inequality follows directly by testing against unit vectors
+  \(\xi,\eta\), estimating the integrand by
+  \(\sup_x\|K_x\|\,\|(1-h_qB_s)\xi\|\,
+  \|(1+h_qB_s)\eta\|\), and applying scalar Cauchy--Schwarz in \(x\).
+  A second application of the same inequality bounds
+  \(h_q^2\int g_sB_sK_xB_s\) by
+  \(Ch_q^2s^{-2}L_{p/q}^{\mathrm F}(b)\).  Combining these estimates with
+  the remainder proves \eqref{eq:HeatFibreGradientError}.  Since \(P_s\)
+  is a Fourier multiplier, it preserves support.
 \end{proof}
 
-The following elementary interpolation estimate is the quantitative form
-of the fibre-lifting step used in the gradient tunnel.  In the matrix-bundle
-model of the rational rotation algebra, divide every fundamental square
-along the diagonal from \((h_q,0)\) to \((0,h_q)\), interpolate affinely on
-the two triangles, and extend equivariantly.
+The reverse direction uses no inverse heat estimate.  It is furnished by
+the canonical Fourier section of a sufficiently small window.
 
-\begin{lemma}[Piecewise-affine gradient lift]
-  \label{lem:PiecewiseAffineGradientLift}
-  Let \(E_q(a)\) denote the equivariant piecewise-affine section with
-  vertex values
+\begin{lemma}[Quadratic Fourier lift from a rational fibre]
+  \label{lem:QuadraticFourierFibreLift}
+  Suppose \((p,q)=1\), \(S_R=-S_R\subseteq[-R,R]^2\), and
+  \(q\geq4\pi R\).  If
   \[
-    a,\quad\alpha_{q,1}(a),\quad\alpha_{q,2}(a),\quad
-    \alpha_{q,1}\alpha_{q,2}(a).
+    a=a^*=\sum_{k\in S_R}a_k u^{k_1}v^{k_2}\in F_{p,q},
   \]
-  Then
-  \begin{equation}\label{eq:PiecewiseAffineGradientLift}
-    L_{p/q}^{\mathrm F}(E_q(a))
-      \leq L_{p,q}(a)+h_qH_q(a).
+  then
+  \[
+    b=\sum_{k\in S_R}a_k U^{k_1}V^{k_2}\in A_{p/q}
+  \]
+  is self-adjoint, \(\rho_{p,q}(b)=a\), and
+  \begin{equation}\label{eq:QuadraticFourierFibreLift}
+    L_{p/q}^{\mathrm F}(b)
+      \leq\left(1+8\pi^2\frac{R^2}{q^2}\right)L_{p,q}(a).
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  Set
+  Since \(q>2R\), the displayed fibre monomials are distinct modulo \(q\)
+  and orthogonal for the normalized trace.  Thus the reduction map is
+  injective on their span.  The symmetry of \(S_R\) and
+  \(\rho_{p,q}(b^*-b)=a^*-a=0\) imply \(b=b^*\).
+
+  Put
   \[
     A_j=\frac{\alpha_{q,j}(a)-a}{h_q},
     \qquad
-    B_j=\frac{a-\alpha_{q,j}^{-1}(a)}{h_q},
-    \qquad J_j=c_j-c_j^*.
+    B_j=\frac{a-\alpha_{q,j}^{-1}(a)}{h_q}.
   \]
-  On the first triangle the continuous gradient is
-  \(K(A_1,A_2)=A_1\otimes J_1+A_2\otimes J_2\); on the second it is an
-  automorphic image of \(K(B_1,B_2)\).  Since
+  Since \(a\) is self-adjoint,
+  \begin{equation}\label{eq:CenteredFuzzyCARContraction}
+    \left\|\sum_j
+      \frac{\alpha_{q,j}(a)-\alpha_{q,j}^{-1}(a)}{2h_q}
+        \otimes J_j\right\|
+      =\left\|\frac{G_{p,q}(a)-G_{p,q}(a)^*}{2}\right\|
+      \leq L_{p,q}(a).
+  \end{equation}
+  Define
   \[
-    K(A_1,A_2)-G_{p,q}(a)
-      =\sum_j(B_j-A_j)\otimes c_j^*,
+    K_h(b)=\sum_j
+      \frac{\alpha_{h_qe_j}(b)-\alpha_{-h_qe_j}(b)}{2h_q}
+      \otimes J_j,
+    \qquad M=\|K_h(b)\|,
   \]
-  and similarly
+  and put \(N=\|K(b)\|=L_{p/q}^{\mathrm F}(b)\).
+
+  For \(z\in A_{p/q}\otimes M_4\), the family of translated fibres is
+  faithful and hence
+  \begin{equation}\label{eq:RationalTranslatedFibreNorm}
+    \|z\|=\sup_{x\in\mathbb T^2}
+      \|(\rho_{p,q}\otimes\mathrm{id})
+        (\alpha_x\otimes\mathrm{id})(z)\|.
+  \end{equation}
+  Indeed, gauge averaging is faithful; on the amplification its range is
+  \(1\otimes M_4\), where \(\rho_{p,q}\otimes\mathrm{id}\) is faithful.
+  At every point of the grid \(h_q\mathbb Z^2\), the fibre in
+  \eqref{eq:RationalTranslatedFibreNorm} is an inner translate of the
+  fibre at zero: if \(r\) satisfies \(pr\equiv1\pmod q\), the two elementary
+  grid translations are implemented by
+  \(\operatorname{Ad}(v^r)\) and \(\operatorname{Ad}(u^{-r})\), respectively.
+  Equation~\eqref{eq:CenteredFuzzyCARContraction} therefore bounds its norm
+  by \(L_{p,q}(a)\).
+
+  Let
   \[
-    K(B_1,B_2)-G_{p,q}(a)
-      =\sum_j(B_j-A_j)\otimes c_j,
+    F(x)=(\rho_{p,q}\otimes\mathrm{id})
+      (\alpha_x\otimes\mathrm{id})(K_h(b)).
   \]
-  both gradients have norm at most
-  \(L_{p,q}(a)+\sum_j\|A_j-B_j\|\).  Finally,
+  Then \(\sup_x\|F(x)\|=M\), and \(F\) has degree at most \(R\) in
+  each variable.  Choose a maximum point \(x_*\), a norming functional
+  \(\ell\), and a nearest grid point \(x_0\).  The first derivative of
+  \(\operatorname{Re}\ell(F)\) vanishes at \(x_*\).  The vector-valued
+  Bernstein inequality of Lemma~\ref{lem:OperatorValuedSampling}, applied
+  successively in the two variables, bounds every second partial derivative
+  by \(R^2M\).  Taylor's formula and
+  \(\sum_j|(x_0-x_*)_j|\leq h_q\) give, with
+  \(\eta=h_q^2R^2\),
+  \begin{equation}\label{eq:CenteredGradientSampling}
+    M\leq L_{p,q}(a)+\frac\eta2M,
+    \qquad
+    M\leq\frac{L_{p,q}(a)}{1-\eta/2}.
+  \end{equation}
+
+  Conjugating \(K(b)\) by \(1\otimes J_j\) and averaging isolates its
+  \(j\)-th summand, so \(\|\delta_jb\|\leq N\).  The symmetric integral
+  formula for the centred difference and Bernstein's inequality give
   \[
-    A_j-B_j=h_q
-      \frac{\alpha_{q,j}(a)-2a+\alpha_{q,j}^{-1}(a)}{h_q^2},
+    \left\|
+      \frac{\alpha_{h_qe_j}(b)-\alpha_{-h_qe_j}(b)}{2h_q}
+        -\delta_jb\right\|
+      \leq\frac{h_q^2}{6}\|\delta_j^3b\|
+      \leq\frac{h_q^2R^2}{6}N.
   \]
-  which proves the assertion.  Weak derivatives may be used on the
-  triangle boundaries, a null set for the essential supremum defining the
-  Lipschitz seminorm.
+  Summing the two components yields
+  \[
+    \|K_h(b)-K(b)\|\leq\frac\eta3N,
+    \qquad
+    N\leq\frac{M}{1-\eta/3}.
+  \]
+  The hypothesis gives \(\eta\leq1/4\), and hence
+  \[
+    N\leq
+      \frac{L_{p,q}(a)}{(1-\eta/2)(1-\eta/3)}
+      \leq(1+2\eta)L_{p,q}(a).
+  \]
+  Since \(2\eta=8\pi^2R^2/q^2\), this is
+  \eqref{eq:QuadraticFourierFibreLift}.
 \end{proof}
 
-The affine lift is not a trigonometric polynomial.  This matters: the
-represented parameter-transport estimate of Part~IV may only be applied
-after a Fourier cut-off.  We therefore record both directions of the
-band-limited comparison and include that extra smoothing explicitly.
+The window restriction is essential.  No asymptotic contractivity is
+claimed on the whole matrix algebra.  The Fourier section succeeds because
+both its sampling defect and its centred-difference defect are quadratic on
+\(R=o(q)\).
 
-\begin{lemma}[Band-limited fibre comparison]
-  \label{lem:BandLimitedGradientFibreComparison}
-  There is a constant \(C_F>0\) with the following properties whenever
-  \(q>4R\).
-  \begin{enumerate}[label=\textnormal{(\roman*)}]
-    \item If \(b\in A_{p/q}\) has Fourier support in \(S_R\), then
-      \begin{equation}\label{eq:BandLimitedGradientQuotient}
-        L_{p,q}(\rho_{p,q}(b))
-          \leq\left(1+C_F\frac Rq\right)L_{p/q}^{\mathrm F}(b).
-      \end{equation}
-    \item If \(a=a^*\in F_{p,q}\) has Fourier support in \(S_R\), then there
-      is a self-adjoint Fourier polynomial \(b\in A_{p/q}\), supported in
-      \(S_{2R}\), such that
-      \begin{align}
-        \|\rho_{p,q}(b)-a\|
-          &\leq \frac{C_F}{R}L_{p,q}(a),
-          \label{eq:BandLimitedGradientLiftNorm}\\
-        L_{p/q}^{\mathrm F}(b)
-          &\leq\left(1+C_F\frac Rq\right)L_{p,q}(a).
-          \label{eq:BandLimitedGradientLiftSeminorm}
-      \end{align}
-  \end{enumerate}
+The piecewise-linear pivot of Part~IV was designed for arbitrary Fourier
+polynomials and has a commutator cost proportional to its bandwidth.  At the
+present scale we use a smooth functional-calculus pivot instead.  Let
+\(X_je_k=k_je_k\) on \(\ell^2(\mathbb Z^2)\).  Fix once and for all
+\(\psi\in C_c^\infty(\mathbb R^2)\) with
+\[
+  0\leq\psi\leq1,
+  \qquad \psi=1\text{ on }[-1/4,1/4]^2,
+  \qquad \operatorname{supp}\psi\subset(-3/8,3/8)^2,
+\]
+and put
+\begin{equation}\label{eq:SmoothEffectivePivot}
+  \Omega_q=\psi(X_1/q,X_2/q).
+\end{equation}
+
+\begin{lemma}[Smooth-pivot commutator]
+  \label{lem:SmoothEffectivePivot}
+  There is \(C_\psi>0\), independent of \(p\) and \(q\), such that
+  \begin{equation}\label{eq:SmoothEffectivePivotCommutator}
+    \|[\Omega_q,\pi_t(b)]\|
+      \leq\frac{C_\psi}{q}L_t^{\mathrm F}(b)
+  \end{equation}
+  for \(t=\theta\) or \(t=p/q\) and every flat-gradient Lipschitz
+  element \(b\).  In the finite common representation the same estimate
+  holds on every Fourier window contained in the interior of the chosen
+  fundamental block.  Moreover, the one-level set of \(\Omega_q\) contains
+  the range of \(P_{2j}\) whenever \(j\leq q/16\).
 \end{lemma}
 
 \begin{proof}
-  For (i), write the forward and backward edge quotients as integrals of
-  the continuous derivatives.  If \(x\) is the chosen fibre point, then
+  Fourier inversion for \(\psi\) gives
   \[
-    \frac{\alpha_{h_qe_j}(b)-b}{h_q}(x)
-      =\frac1{h_q}\int_0^{h_q}
-        \alpha_{te_j}(\delta_jb)(x)\,dt,
+    \Omega_q=\int_{\mathbb R^2}\widehat\psi(y)e^{iy\cdot X/q}\,dy.
   \]
-  and there is an analogous formula for the backward quotient.  Replace
-  each integrand by \(\delta_jb(x)\).  Component extraction for the CAR
-  gradient bounds every \(\|\delta_jb\|\) by
-  \(L_{p/q}^{\mathrm F}(b)\), while the vector-valued Bernstein inequality
-  bounds \(\|\delta_\ell\delta_jb\|\) by
-  \(CRL_{p/q}^{\mathrm F}(b)\).  The total replacement error is therefore
-  at most \(Ch_qR L_{p/q}^{\mathrm F}(b)\).  At the common vertex the
-  forward and backward expressions both equal the continuous CAR gradient;
-  taking norms proves \eqref{eq:BandLimitedGradientQuotient}.
-
-  For (ii), start with the affine section \(E_q(a)\) of
-  Lemma~\ref{lem:PiecewiseAffineGradientLift}.  Since \(a\) is supported
-  in \(S_R\), discrete summation by parts and the same vector-valued
-  Bernstein estimate as in Lemma~\ref{lem:SmoothedSecondDifferences} give
-  \(H_q(a)\leq CRL_{p,q}(a)\).  Hence
-  \eqref{eq:PiecewiseAffineGradientLift} gives
+  Conjugation by \(e^{iy\cdot X/q}\) implements the gauge displacement
+  \(\alpha_{y/q}\) in the regular representation.  Component extraction
+  from \(K(b)\) and integration along the two coordinate orbits give
   \[
-    L_{p/q}^{\mathrm F}(E_q(a))
-      \leq\left(1+C\frac Rq\right)L_{p,q}(a).
+    \|\alpha_{y/q}(b)-b\|
+      \leq q^{-1}(|y_1|+|y_2|)L_t^{\mathrm F}(b).
   \]
-  Apply the continuous Jackson map of bandwidth \(2R\) to \(E_q(a)\).
-  It contracts the continuous gradient.  Its first-moment estimate and
-  the preceding inequality show that it changes every fibre value by at
-  most \(C R^{-1}L_{p,q}(a)\).  The resulting section is the required
-  polynomial \(b\).  Averaging commutes with the involution, so \(b\) is
-  self-adjoint whenever \(a\) is.
+  Therefore \eqref{eq:SmoothEffectivePivotCommutator} holds with
+  \[
+    C_\psi=\int_{\mathbb R^2}
+      (|y_1|+|y_2|)|\widehat\psi(y)|\,dy<\infty.
+  \]
+  The finite statement is the same computation before wrap-around; the
+  support condition ensures that the regular shifts agree with their
+  integer lifts.  Finally, \(|k|_\infty\leq2j\leq q/8\) places \(e_k\) in
+  the region where \(\psi(X/q)=1\).
 \end{proof}
 
-The restriction to a Fourier window in this lemma is essential.  It does
-not assert the false existence of fibre sections whose \(C^1\)-norms are
-asymptotically contractive on the whole matrix algebra.
-
-Combining the lemma with the preceding Jackson estimates and rescaling the
-centered part of each target gives the following effective version of
+Combining the two quadratic comparison lemmas with Jackson smoothing and
+the smooth pivot gives the following effective version of
 Proposition~\ref{prop:GradientTunnelData}.
 
 \begin{proposition}[Effective gradient tunnel]
@@ -35473,12 +35603,16 @@ Proposition~\ref{prop:GradientTunnelData}.
   \]
   for the gradient seminorms whose extent satisfies
   \begin{equation}\label{eq:EffectiveGradientTunnelExtent}
-    \chi(\tau_q^{\mathrm{alg}})\leq C_Aq^{-1/2}.
+    \chi(\tau_q^{\mathrm{alg}})\leq C_Aq^{-2/3}.
   \end{equation}
   Its common representation and compression may be chosen so that the
   compression is the identity on the Fourier window of radius
-  \(2R_q\), where \(R_q=4\lfloor q^{1/2}/64\rfloor\), and its commutator with represented
-  gradient-Lipschitz elements is at most \(C_Aq^{-1/2}\).
+  \(2R_q\), where
+  \begin{equation}\label{eq:EffectiveQuadraticWindow}
+    R_q=4\left\lfloor\frac{q^{2/3}}{64}\right\rfloor,
+  \end{equation}
+  and its commutator with the smoothed represented target sets is at most
+  \(C_Aq^{-2/3}\).
 \end{proposition}
 
 \begin{proof}
@@ -35486,13 +35620,21 @@ Proposition~\ref{prop:GradientTunnelData}.
   Proposition~\ref{prop:GradientTunnelData}.  Smooth both endpoint
   Lip-balls with \(\Psi_m\), where \(R=4m\).  Lemma
   \ref{lem:GradientJacksonEstimates} costs \(C/R\).
-  Lemma~\ref{lem:BandLimitedGradientFibreComparison} then gives targets in
-  both directions with seminorm loss \(1+CR/q\) and norm error \(C/R\).
-  Divide the centered part by \(1+CR/q\).  The uniform radius estimate,
+  In the continuous-to-fibre direction, transport the smoothed element to
+  \(A_{p/q}\), apply Lemma~\ref{lem:HeatBeforeFibreQuotient} with
+  \(s=R^{-1}\), and then take the fibre quotient.  In the reverse direction
+  use the exact Fourier section of
+  Lemma~\ref{lem:QuadraticFourierFibreLift}.  Both directions have norm
+  error \(C/R\) and seminorm loss
+  \[
+    1+C\frac{R^2}{q^2}.
+  \]
+  Divide the centered part by this factor.  The uniform radius estimate,
   proved as in Lemma~\ref{lem:UniformCenteredLipRadius} using
   \eqref{eq:GradientGaugeDisplacement}, shows that this rescaling costs at
-  most \(CR/q\) in norm.  Thus the two directed reach errors at the
-  rational step are bounded by \(C(R^{-1}+R/q)\).
+  most \(CR^2/q^2\) in norm.  Thus the two directed reach errors at the
+  rational step are bounded by
+  \(C(R^{-1}+R^2/q^2)\).
 
   The gauge-equivariant Gaussian maps of
   Theorem~\ref{thm:GaussianParameterTransport} are completely positive and
@@ -35501,73 +35643,77 @@ Proposition~\ref{prop:GradientTunnelData}.
   \(p/q\) to \(\theta\) without increasing their seminorms.  Proposition
   \ref{prop:GaussianRegularTransport} contributes
   \[
-    C\left|\theta-\frac pq\right|(N+M+2R).
+    C\left|\theta-\frac pq\right|(q+2R),
   \]
-  The remaining pivot and height estimates are unchanged from the proof of
-  Theorem~\ref{thm:MasterEffectiveBridgeBound}; they use only gauge
-  displacement, Fourier bandwidth and the uniform centered radius.  Thus
-  the extent is bounded by
+  because the support of \(\Omega_q\) has radius at most \(3q/4\) in the
+  \(\ell^1\)-metric.  Choose \(j=\lfloor q/16\rfloor\).  The one-level set
+  of \(\Omega_q\) contains \(P_{2j}\), so the state approximation of
+  Chapter~28 gives height at most \(H_J(j,q)=O(q^{-1})\).  Lemma
+  \ref{lem:SmoothEffectivePivot} gives pivot commutator \(O(q^{-1})\) on
+  the target sets.  Consequently the extent is bounded by
   \[
     C\left(
-      \frac1R+\frac Rq+\frac RM
-      +\left|\theta-\frac pq\right|(N+M+2R)+H_J(j,q)
+      \frac1R+\frac{R^2}{q^2}+\frac1q
+      +\left|\theta-\frac pq\right|(q+2R)+H_J(j,q)
     \right).
   \]
   Choose
   \[
-    R=4\left\lfloor\frac{q^{1/2}}{64}\right\rfloor,
-    \qquad M=R^2,\qquad j=\left\lfloor\frac q{16}\right\rfloor,
-    \qquad N=2j.
+    R=4\left\lfloor\frac{q^{2/3}}{64}\right\rfloor,
+    \qquad j=\left\lfloor\frac q{16}\right\rfloor.
   \]
-  The size conditions of
-  Theorem~\ref{thm:MasterEffectiveBridgeBound} hold for large \(q\),
-  \(H_J(j,q)=O(q^{-1})\), and
+  For large \(q\), one has \(q\geq4\pi R\), all Fourier windows lie inside
+  the flat part of the pivot, \(H_J(j,q)=O(q^{-1})\), and
   \(|\theta-p/q|\leq q^{-2}\).  Every displayed term is therefore
-  \(O(q^{-1/2})\).  The same pivot has a plateau containing the Jackson
-  window; the commutator estimate in
-  \eqref{eq:GradientTunnelCompressionCommutator} has the same bound.
+  \(O(q^{-2/3})\), proving the assertion.
 \end{proof}
 
 \section{Relative control of the Dirac operators}
 
-The absolute window estimate \eqref{eq:FuzzyDiracFixedWindowBound} is too
-coarse at a growing radius.  The graph norm supplies one power of the
-frequency and converts it into a relative estimate.
+The operator matrices have a first-order angular defect, but graph norms
+only see their radial symbols.  This removes that defect and leaves a
+quadratic relative error.
 
-\begin{lemma}[Relative Dirac estimate]
-  \label{lem:RelativeDiracEstimate}
+\begin{lemma}[Quadratic comparison of graph norms]
+  \label{lem:QuadraticGraphNormComparison}
   Let \(P_R\) denote the projection onto \(\mathcal Q_R\), with \(q>2R\).
   There is \(C_D>0\) such that
   \begin{align}
-    \|(D_\theta^{\mathrm F}\Theta_q-\Theta_qD_{p,q})P_R\xi\|
-      &\leq C_D\left(\frac Rq+q^{-2}\right)
+    \left|
+      \mathrm{DN}_{D_\theta^{\mathrm F}}(\Theta_qP_R\xi)
+       -\mathrm{DN}_{D_{p,q}}(P_R\xi)
+    \right|
+      &\leq C_D\left(\frac{R^2}{q^2}+q^{-2}\right)
         \mathrm{DN}_{D_{p,q}}(\xi),
-        \label{eq:RelativeDiracFiniteToFlat}\\
-    \|(D_{p,q}\Theta_q^*-\Theta_q^*D_\theta^{\mathrm F})P_R\eta\|
-      &\leq C_D\left(\frac Rq+q^{-2}\right)
+        \label{eq:QuadraticGraphFiniteToFlat}\\
+    \left|
+      \mathrm{DN}_{D_{p,q}}(\Theta_q^*P_R\eta)
+       -\mathrm{DN}_{D_\theta^{\mathrm F}}(P_R\eta)
+    \right|
+      &\leq C_D\left(\frac{R^2}{q^2}+q^{-2}\right)
         \mathrm{DN}_{D_\theta^{\mathrm F}}(\eta).
-        \label{eq:RelativeDiracFlatToFinite}
+        \label{eq:QuadraticGraphFlatToFinite}
   \end{align}
 \end{lemma}
 
 \begin{proof}
-  On the \(k\)-th block,
+  On the \(k\)-th nonzero block, the two unshifted Dirac matrices square
+  respectively to \(r_q(k)^2\) and \(|k|_2^2\).  Hence their contribution
+  to the norm depends only on these radial symbols, not on the direction of
+  the corresponding Clifford vector.  The elementary estimate
   \[
-    \|D_{p,q}^{\,0}(k)-D_\theta^{\mathrm F}(k)\|
-      \leq C\frac{|k|^2}{q}.
+    0\leq |k|_2-r_q(k)
+      \leq C\frac{|k|_2^3}{q^2}
+      \leq C\frac{R^2}{q^2}|k|_2
   \]
-  This follows from
-  \(|e^{ix}-1-ix|\leq x^2/2\) for \(|x|\leq\pi\) and the CAR norm
-  formula.  On nonzero centred modes,
-  \(r_q(k)\geq2|k|/\pi\) by
-  Lemma~\ref{lem:FuzzySpectrumGaussianMajorant}.  Hence
-  \[
-    \frac{|k|^2}{q}\|\xi_k\|
-      \leq C\frac Rq\|D_{p,q}^{\,0}\xi_k\|.
-  \]
-  Square and sum over the orthogonal blocks.  Replacing \(D_{p,q}^{\,0}\)
-  by \(D_{p,q}\) costs at most \(q^{-2}\|\xi\|\), proving the first
-  estimate.  The second is identical.
+  follows from \(0\leq x^2-\sin^2x\leq Cx^4\) and the definition of
+  \(r_q\).  Squaring and summing over the orthogonal Fourier blocks compares
+  \(\|D_{p,q}^{\,0}P_R\xi\|\) and
+  \(\|D_\theta^{\mathrm F}\Theta_qP_R\xi\|\) with relative error
+  \(CR^2/q^2\).  Finally,
+  \(\|D_{p,q}-D_{p,q}^{\,0}\|=q^{-2}\).  Adding the common Hilbert norm
+  proves the first inequality; the second follows by the same calculation
+  in the reverse direction.
 \end{proof}
 
 Take the Jackson polynomial used in
@@ -35586,17 +35732,18 @@ Put
 \[
   e_q=\frac{C_S}{R_q},
   \qquad
-  \delta_q=C_Aq^{-1/2},
+  \delta_q=C_Aq^{-2/3},
 \]
 where \(C_S\) is the constant in
 \eqref{eq:EffectiveSpinorSmoothing} and \(C_A\) dominates both the extent
 and the compression-commutator constants of
 Proposition~\ref{prop:EffectiveGradientTunnel}.  Put
 \begin{equation}\label{eq:EffectiveGraphTunnelScale}
-  \gamma_q=C_G\left(\frac1{R_q}+\frac{R_q}{q}+q^{-2}  \right),
+  \gamma_q=C_G\left(\frac1{R_q}+\frac{R_q^2}{q^2}+q^{-2}
+  \right),
 \end{equation}
 where \(C_G\) is chosen larger than the constant in
-Lemma~\ref{lem:RelativeDiracEstimate} and so that
+Lemma~\ref{lem:QuadraticGraphNormComparison} and so that
 \begin{equation}\label{eq:EffectiveGraphTunnelModularChoice}
   \gamma_q\geq2e_q+2\delta_q.
 \end{equation}
@@ -35618,18 +35765,18 @@ Define
   \(Q_q(z,w)=\gamma_q^{-1}|z-w|\), they form a metrical tunnel
   \(\Upsilon_q\) satisfying
   \begin{equation}\label{eq:EffectiveMetricalTunnelExtent}
-    \chi(\Upsilon_q)\leq C_Mq^{-1/2}.
+    \chi(\Upsilon_q)\leq C_Mq^{-2/3}.
   \end{equation}
 \end{proposition}
 
 \begin{proof}
   If \(\mathrm{DN}_{D_{p,q}}(\xi)\leq1\), smooth \(\xi\), identify the
   resulting window by \(\Theta_q\), and divide by
-  \(1+C_D(R_q/q+q^{-2})\).  Lemma
-  \ref{lem:RelativeDiracEstimate} gives a continuous vector of graph norm
-  at most one, while \eqref{eq:EffectiveSpinorSmoothing} shows that its
-  Hilbert distance from \(\Theta_q\xi\) is at most \(\gamma_q\).  This
-  proves one quotient property; the reverse direction is identical.
+  \(1+C_D(R_q^2/q^2+q^{-2})\).  Lemma
+  \ref{lem:QuadraticGraphNormComparison} gives a continuous vector of graph
+  norm at most one.  The smoothing error and the change caused by this
+  scalar division are bounded by \(\gamma_q\) in Hilbert norm.  This proves
+  one quotient property; the reverse direction is identical.
 
   Compactness and the inner-product estimate are proved exactly as in
   Proposition~\ref{prop:DiscreteCalculusQuotientGraphNorms} and
@@ -35645,7 +35792,7 @@ Define
   by \eqref{eq:EffectiveGraphTunnelModularChoice}.  Thus the link component
   has modular constant at most two, and hence at most the fixed constant
   \(G_2\) of \eqref{eq:SpectralTunnelConstantsTwo}.  Finally, the algebraic extent, the scalar
-  extent and \(\gamma_q\) are all \(O(q^{-1/2})\).
+  extent and \(\gamma_q\) are all \(O(q^{-2/3})\).
 \end{proof}
 
 \chapter{A Global Spectral Upper Bound}
@@ -35731,7 +35878,7 @@ graph weights and avoid that loss.
 In particular, with \(T=\varepsilon^{-1}\), the dynamical contribution is
 already \(O(\varepsilon)\) at the scale
 \(\varepsilon\asymp q^{-4/5}\).  This does not improve the global upper
-bound below, because the static tunnel still has extent \(O(q^{-1/2})\).
+bound below, because the static tunnel still has extent \(O(q^{-2/3})\).
 
 \begin{theorem}[Global spectral upper bound]
   \label{thm:GlobalSpectralUpperBound}
@@ -35741,12 +35888,12 @@ bound below, because the static tunnel still has extent \(O(q^{-1/2})\).
   \begin{equation}\label{eq:GlobalSpectralUpperBound}
     \Lambda_{\kappa_2}^{\mathrm{spec}}
     \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
-      \leq C_+q_n^{-1/2}.
+      \leq C_+q_n^{-2/3}.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Put \(\varepsilon=C_0q^{-1/2}\), with \(C_0\) larger than the constants
+  Put \(\varepsilon=C_0q^{-2/3}\), with \(C_0\) larger than the constants
   in Proposition~\ref{prop:EffectiveQuotientGraphNorms}.  Common lifts in
   the metrical tunnel differ in Hilbert norm by \(O(\varepsilon)\).
   Lemma~\ref{lem:WeightedDynamicalComparison}, applied to both vectors in
@@ -35758,9 +35905,9 @@ bound below, because the static tunnel still has extent \(O(q^{-1/2})\).
       \bigr)
       \leq C\varepsilon.
   \]
-  Indeed, for \(T=\varepsilon^{-1}=C_0^{-1}q^{1/2}\), the three terms in
+  Indeed, for \(T=\varepsilon^{-1}=C_0^{-1}q^{2/3}\), the three terms in
   \eqref{eq:WeightedDynamicalComparison} are respectively
-  \(O(q^{-1})\), \(O(q^{-3/2})\), and \(O(q^{-1})\), hence are all
+  \(O(q^{-1})\), \(O(q^{-4/3})\), and \(O(q^{-8/9})\), hence are all
   \(O(\varepsilon)\).
 
   The twist displacement is at most \(32\pi/q\) on the fuzzy Lip-unit
@@ -35769,7 +35916,7 @@ bound below, because the static tunnel still has extent \(O(q^{-1/2})\).
   and a fixed multiple of the metrical extent, hence by \(C\varepsilon\).
   Increasing \(C_0\) once more gives
   \[
-    \mu(\Upsilon_q;C_0q^{-1/2})\leq C_0q^{-1/2}.
+    \mu(\Upsilon_q;C_0q^{-2/3})\leq C_0q^{-2/3}.
   \]
   Definition~\ref{def:TwistedSpectralPropinquity} proves
   \eqref{eq:GlobalSpectralUpperBound}.
@@ -35944,7 +36091,7 @@ Then \(\mathrm{DN}_{D_{p,q}}(\xi_q)=1\), and
     \Lambda_{\kappa_2}^{\mathrm{spec}}
       \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
       \leq
-    Cq_n^{-1/2}
+    Cq_n^{-2/3}
   \end{equation}
   for all sufficiently large \(n\).
 \end{corollary}
@@ -35955,12 +36102,13 @@ Then \(\mathrm{DN}_{D_{p,q}}(\xi_q)=1\), and
 \end{proof}
 
 The exponents in \eqref{eq:ProvedSpectralPropinquityBracket} have different
-origins.  The upper exponent \(1/2\) is the optimum of the proved static
-majorant \(R^{-1}+R/q\); it is not asserted to be intrinsic.  The lower
+origins.  The upper exponent \(2/3\) is the optimum of the proved static
+majorant \(R^{-1}+R^2/q^2\); it is not asserted to be intrinsic.  The lower
 exponent \(4/5\) is the optimum of the single-mode dynamical obstruction
 \(\min\{m^{-2},m^3/q^2\}\).  Closing the gap would require a new tunnel,
-not the false assumption that the fibre quotient admits an asymptotically
-contractive \(C^1\)-section.  No such section is used above.
+or a stronger obstruction.  The quadratic Fourier section used above is
+asymptotically contractive only after restriction to a growing window
+\(R=o(q)\); no uniform assertion on the full matrix algebra is made.
 
 Likewise, no convergence of the conformally deformed modular curvature from
 Chapters~54--55 follows from these flat estimates.  That question belongs to

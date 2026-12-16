@@ -421,19 +421,17 @@ quadratico dello shift.
 #### 67. Effective Graph-Norm Tunnels
 
 **Completato.** Quantifica il tunnel qualitativo del Capitolo 62. Dimostra
-stime di Jackson per il gradiente, il controllo delle differenze seconde e
-un confronto di fibra limitato in banda. Il lift affine viene sottoposto a
-un secondo smoothing prima del trasporto del parametro: questo passaggio è
-necessario perché il lift affine non è un polinomio trigonometrico. Ne segue
-un tunnel metrico di extent `O(q_n^(-1/2))` e un confronto relativo degli
-operatori di Dirac sulle palle di graph norm.
+stime di Jackson e del calore per il gradiente, un lift Fourier quadratico
+da una fibra razionale e un pivot liscio. Il confronto radiale delle graph
+norms elimina il difetto direzionale di primo ordine. Ne segue un tunnel
+metrico di extent `O(q_n^(-2/3))`.
 
 #### 68. A Global Spectral Upper Bound
 
 **Completato.** Usa entrambi i pesi di graph norm nei coefficienti di
 matrice delle dinamiche di Dirac. Bilanciando l'errore di smoothing `R^(-1)`
-con l'errore di maglia `R/q_n`, prova
-`Lambda_spec <= Cq_n^(-1/2)` per lo shift `epsilon_q=q^(-2)`.
+con l'errore di maglia quadratico `R^2/q_n^2`, prova
+`Lambda_spec <= Cq_n^(-2/3)` per lo shift `epsilon_q=q^(-2)`.
 La decomposizione blocco per blocco in errore direzionale ed errore radiale
 porta la sola separazione dinamica alla scala `q_n^(-4/5)`; il collo di
 bottiglia dell'upper globale resta il tunnel statico e modulare.
@@ -446,7 +444,7 @@ due medie temporali centrate danno
 `Lambda_spec >= cq_n^(-4/5)`. Pertanto la Parte VII si chiude con il bracket
 provato
 
-`cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-1/2)`.
+`cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-2/3)`.
 
 Gli esponenti non coincidono e non sono dichiarati ottimali. Resta aperto il
 problema di chiudere il gap senza assumere l'esistenza, falsa in generale,
@@ -464,7 +462,7 @@ non è enunciata e viene rinviata a un successivo problema geometrico.
 | Convergenza di spettro, molteplicità e calcolo funzionale dalla spectral propinquity | Nota, Latrémolière 2024 |
 | Convergenza zeta per alcuni modelli di toro fuzzy | Nota, Barrett--Druce--Glaser 2019 |
 | Convergenza zeta per l'esatto Dirac twisted naturale adottato qui | Dimostrata nei Capitoli 65--66, incluso un tasso quantitativo |
-| Bracket globale per la twisted spectral propinquity | Dimostrato nei Capitoli 67--69: da `cq_n^(-4/5)` a `Cq_n^(-1/2)` |
+| Bracket globale per la twisted spectral propinquity | Dimostrato nei Capitoli 67--69: da `cq_n^(-4/5)` a `Cq_n^(-2/3)` |
 | Ottimalità del tasso globale | Non individuata; il gap fra gli esponenti resta aperto |
 | Tassi di finestra e doppia scala per autovalori e calore | Dimostrati nel Capitolo 66; la dipendenza fine da `q_(n+1)` resta confinata al cociclo |
 | Convergenza fuzzy della curvatura modulare conformemente deformata | Non individuata; frontiera candidata |
