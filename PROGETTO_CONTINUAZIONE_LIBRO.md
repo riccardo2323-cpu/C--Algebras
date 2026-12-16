@@ -363,20 +363,27 @@ twisted.
 
 #### 62. Convergence of the Discrete Calculus
 
-Sviluppare smoothing con supporto di Fourier finito, confronto delle
-seminorme, controllo delle graph norms, rappresentazioni comuni e confronto
-delle dinamiche `exp(i t D_q)`. Riutilizzare esplicitamente i ponti e le
-stime della Parte IV senza duplicarne le dimostrazioni.
+**Completato.** Il capitolo dimostra lo smoothing uniforme delle palle di
+graph norm mediante polinomi trigonometrici positivi, costruisce la finestra
+di Fourier comune, richiama con precisione il tunnel per le seminorme di
+gradiente e definisce la D-norm di tunnel. Sono provate la proprietà di
+quoziente, la stima dell'extent, la separazione delle dinamiche di Dirac e
+quella dei twist. La costruzione è la specializzazione a d=2 di Lemma 5.2,
+Theorem 3.6 e della dimostrazione di Theorem 5.3 di Latrémolière 2026.
 
 #### 63. The Spectral Approximation Theorem
 
-Dimostrare la specializzazione bidimensionale del teorema principale del
-2026 lungo i convergenti `p_n/q_n`:
+**Completato.** È dimostrata prima la forma locale del teorema principale del
+2026 per ogni successione ridotta con q_j tendente a infinito e
+p_j/q_j tendente a theta, quindi la specializzazione lungo i convergenti:
 
 `Lambda_spec((M_(q_n),H_n,D_n,rho_n), Amp(A_theta,H_theta,D_theta,id)) -> 0`.
 
-Precisare il cociclo, l'identificazione con `M_(q_n)(C)`, l'amplificazione e
-la convergenza dei twist. Questo è un risultato noto e va attribuito.
+Sono precisate l'amplificazione a spinori di Fock, la convergenza dei twist e
+le quattro strutture controllate: geometria metrica, palle di graph norm,
+dinamiche di Dirac e twist. Il testo attribuisce il risultato a Theorem 5.3
+di Latrémolière 2026 e non deduce ancora convergenza di autovalori, calore o
+funzioni zeta.
 
 #### 64. Convergence of Spectra and Functional Calculi
 

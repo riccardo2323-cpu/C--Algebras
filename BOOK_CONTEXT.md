@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 61, **Spectral Propinquity**. Appendix A supplies the functional-
+through Chapter 63, **The Spectral Approximation Theorem**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 559 pages.
+topologies. The current PDF has 575 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -102,6 +102,21 @@ coincidence theorem with exact attribution to Latremoliere, proves the
 elementary metric properties and the domination of the underlying quantum
 metric geometry, and explains why the Dirac dynamics carry information not
 seen by the base Lip-norm.
+
+Chapter 62 constructs the concrete tunnels for the natural discrete
+calculus. It proves uniform finite-Fourier smoothing of graph-norm balls,
+identifies the common spinor window, imports the gradient tunnel with its
+precise source, proves the quotient graph-norm property, and estimates both
+Dirac dynamics and twists. The resulting spectral-tunnel magnitude tends to
+zero with an explicit comparison constant.
+
+Chapter 63 packages these estimates into Latrémolière's two-dimensional
+spectral approximation theorem. It proves local convergence as
+q tends to infinity and p/q tends to theta, specializes it to the continued-
+fraction convergents, and records separately the four structures controlled
+by the spectral propinquity. It does not claim heat-trace, zeta-function, or
+individual-eigenvalue convergence without the additional stability arguments
+reserved for the following chapters.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

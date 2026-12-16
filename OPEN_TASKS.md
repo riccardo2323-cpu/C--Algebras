@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 559 PDF pages.
+- Current length: 575 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--61 are complete. Its precise target and dependency chain
+open and Chapters 56--63 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -216,11 +216,20 @@ spectral propinquity through the coincidence theorem. The deep separation
 result is cited precisely from Latremoliere; the elementary consequences are
 proved in the book.
 
-The next writing task is Chapter 62, **Convergence of the Discrete Calculus**.
-It should construct the torus-specific common representations and tunnel
-D-norms, use Fourier smoothing to compare their compact balls, and estimate
-the Dirac dynamics and twists. It must reuse the bridges and quantitative
-estimates of Part IV rather than rebuild them.
+Chapter 62, **Convergence of the Discrete Calculus**, is complete. It
+constructs the common finite Fourier windows, the gradient and graph-norm
+tunnels, proves the quotient D-norm property, and controls Dirac dynamics and
+twists with explicit constants.
+
+Chapter 63, **The Spectral Approximation Theorem**, is complete. It derives
+the two-dimensional Latrémolière theorem from the tunnel estimates and applies
+it to the convergents of theta, while explicitly separating the established
+spectral-propinquity conclusion from heat, zeta, and eigenvalue statements.
+
+The next writing task is Chapter 64, **Convergence of Spectra and Functional
+Calculi**. It should specialize the verified spectral-stability theorems to
+the triples constructed here and state exactly which consequences follow
+from spectral propinquity alone.
 
 The Part VII source packet now present in `Biblio/` contains:
 
