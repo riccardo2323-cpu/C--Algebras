@@ -410,16 +410,18 @@ il confronto con gli stimatori spettrali di un diverso modello fuzzy.
 
 #### 66. Diophantine Rates and the Double-Scaling Problem
 
-Combinare la stima di finestra `O(R^2/q_n)` con
+Capitolo completato. Separa la stima differenziale `O(R^2/q_n)` dalla stima
+del cociclo `O(R^2/(q_nq_(n+1)))` e prova che lo spettro non localizzato non
+vede il numeratore `p_n`. Dimostra integralmente i tre regimi del doppio
+limite determinati da `t_nq_n^2`: collasso ultravioletto a dimensione zero,
+profilo critico esplicito e recupero della dimensione due. Ottiene inoltre
+un tasso quantitativo per le zeta ridotte, con soglia a `Re(s)=4` e contributo
+quadratico dello shift.
 
-`|theta-p_n/q_n| < 1/(q_n q_(n+1))`.
-
-Primo obiettivo provato: stime quantitative su finestre spettrali fissate.
-Obiettivo di ricerca successivo: ottimizzare `R=R(q_n)` e ottenere un tasso
-globale per risolventi, proiezioni spettrali o spectral propinquity. Studiare
-infine il doppio limite `q->infinity`, `t->0` per le tracce del calore e la
-possibile approssimazione delle quantità conformi e modulari dei capitoli
-54--55. Non enunciare convergenza di curvatura finché non è dimostrata.
+Resta aperto l'obiettivo di ottenere un tasso globale esplicito per la
+twisted spectral propinquity in funzione di `q_n,q_(n+1)`. La convergenza
+fuzzy delle quantità conformi e modulari dei capitoli 54--55 non è enunciata
+e viene rinviata a un successivo problema geometrico.
 
 ### 7.3 Stato bibliografico al 15 dicembre 2026
 
@@ -430,11 +432,11 @@ possibile approssimazione delle quantità conformi e modulari dei capitoli
 | Convergenza del calcolo discreto naturale alla tripla piatta standard | Nota, Latrémolière 2026 |
 | Convergenza di spettro, molteplicità e calcolo funzionale dalla spectral propinquity | Nota, Latrémolière 2024 |
 | Convergenza zeta per alcuni modelli di toro fuzzy | Nota, Barrett--Druce--Glaser 2019 |
-| Convergenza zeta per l'esatto Dirac twisted naturale adottato qui | Non individuata esplicitamente; da verificare e dimostrare |
+| Convergenza zeta per l'esatto Dirac twisted naturale adottato qui | Dimostrata nei Capitoli 65--66, incluso un tasso quantitativo |
 | Tasso globale esplicito in `q_n,q_(n+1)` per la twisted spectral propinquity | Non individuato |
-| Tassi diofantei per autovalori, calore e calcolo funzionale | Non individuati in questa forma |
+| Tassi di finestra e doppia scala per autovalori e calore | Dimostrati nel Capitolo 66; la dipendenza fine da `q_(n+1)` resta confinata al cociclo |
 | Convergenza fuzzy della curvatura modulare conformemente deformata | Non individuata; frontiera candidata |
-| Doppio limite `q->infinity`, `t->0` per i coefficienti locali del calore | Non individuato per questo modello |
+| Doppio limite `q->infinity`, `t->0` per la traccia globale del calore | Dimostrato nei tre regimi nel Capitolo 66 |
 
 «Non individuato» non significa certificato come nuovo. Prima di ogni
 dichiarazione di originalità occorrono un enunciato definitivo, una prova e

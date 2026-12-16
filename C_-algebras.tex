@@ -34894,6 +34894,387 @@ two-dimensional at every fixed positive scale.  The next chapter will ask
 how rapidly \(t=t_n\) may tend to zero while \(q_n\to\infty\) and the
 two-dimensional regime remains visible.
 
+\chapter{Diophantine Rates and the Double-Scaling Problem}
+\label{chap:DiophantineDoubleScaling}
+
+The preceding chapters established spectral convergence at every fixed
+Fourier mode and heat convergence at every fixed positive time.  Neither
+statement controls a window which grows with the matrix size, and neither
+decides what happens when the heat time tends to zero while the ultraviolet
+cutoff tends to infinity.  We now quantify both questions.
+
+The scale separating continuum behaviour from finite-dimensional behaviour
+is \(q_n^{-2}\).  This is the familiar diffusive scale for discrete tori;
+heat-kernel and zeta asymptotics for their combinatorial Laplacians were
+developed systematically by Chinta--Jorgenson--Karlsson
+\cite{ChintaJorgensonKarlsson2010}.  Our proofs are direct because the
+twisted fuzzy Dirac operator has the explicit Fourier spectrum of
+Chapter~59.  The operator differs from the discrete Laplacians in that
+source, so their results are used as precedent rather than as substitutes
+for the arguments below.
+
+We retain all notation from Chapter~65.  In particular,
+\[
+  a_n=\varepsilon_{q_n},
+  \qquad
+  r_n(k)^2
+    =\frac{q_n^2}{\pi^2}
+      \sum_{j=1}^2\sin^2\frac{\pi k_j}{q_n},
+  \qquad k\in I_{q_n}^2,
+\]
+where \(0<a_n<1/\pi\) and \(a_n\to0\).
+
+\section{Two independent approximation errors}
+
+The continued-fraction convergents of \(\theta\) control the multiplication
+law more accurately than the finite mesh controls the differential symbol.
+It is important not to merge these two effects.
+
+\begin{proposition}[Differential and arithmetic window rates]
+  \label{prop:DoubleScalingWindowRates}
+  Let \(p_n/q_n\) be the continued-fraction convergents of
+  \(\theta\), and let \(R\geq1\) with \(q_n>2R\).  On the Fourier window
+  \(\mathcal Q_R\),
+  \begin{equation}\label{eq:DoubleScalingDiracWindowRate}
+    \sup_{k\in\mathcal Q_R}
+    \left\|D_{p_n,q_n}|_k-D_{\mathrm{Fock}}|_k\right\|
+      \leq a_n+\frac{\sqrt2\pi R^2}{q_n},
+  \end{equation}
+  whereas the cocycles satisfy
+  \begin{equation}\label{eq:DoubleScalingCocycleWindowRate}
+    \max_{k,\ell\in\mathcal Q_R}
+    |\sigma_\theta(k,\ell)-
+      \sigma_{p_n/q_n}(k,\ell)|
+      <\frac{2\pi R^2}{q_nq_{n+1}}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Equation~\eqref{eq:DoubleScalingDiracWindowRate} is
+  \eqref{eq:FuzzyDiracFixedWindowBound}.  The continued-fraction inequality
+  \(
+    |\theta-p_n/q_n|<1/(q_nq_{n+1})
+  \), together with
+  \(|e^{ix}-e^{iy}|\leq|x-y|\) and
+  \(|k_2\ell_1|\leq R^2\), gives
+  \eqref{eq:DoubleScalingCocycleWindowRate}; this is also
+  \eqref{eq:FuzzyDifferentialAndArithmeticErrors}.
+\end{proof}
+
+\begin{corollary}[Admissible growing windows]
+  \label{cor:DoubleScalingGrowingWindows}
+  If \(R_n\to\infty\), \(R_n^2/q_n\to0\), and \(a_n\to0\), then the
+  restricted Dirac operators converge uniformly on \(\mathcal Q_{R_n}\).
+  On the same windows the cocycle error tends to zero and is
+  \(O(R_n^2/(q_nq_{n+1}))\).
+\end{corollary}
+
+\begin{remark}[Spectral blindness to the numerator]
+  \label{rem:FuzzySpectrumArithmeticBlindness}
+  The function \(r_n(k)\), and therefore the unlocalized spectrum, heat
+  trace, reduced zeta function, scale-dependent dimension and spectral
+  variance, depends on \(q_n\) but not on \(p_n\).  Fine Diophantine data
+  such as \(q_{n+1}\) enters the algebraic product through
+  \eqref{eq:DoubleScalingCocycleWindowRate}, not the bare eigenvalue list.
+  Thus a rate containing \(q_{n+1}\) can arise only from a comparison which
+  retains the algebra, its representation, or its Lip-norm in addition to
+  the spectrum.
+\end{remark}
+
+\section{The critical heat profile}
+
+Set
+\begin{equation}\label{eq:CriticalDispersionFunction}
+  \psi(x)
+    =\frac1{\pi^2}
+      \left(\sin^2(\pi x_1)+\sin^2(\pi x_2)\right),
+  \qquad x\in Q=[-1/2,1/2]^2,
+\end{equation}
+and, for \(c\geq0\) and \(m=0,1,2\), put
+\begin{equation}\label{eq:CriticalHeatIntegrals}
+  A_m(c)=\int_Q\psi(x)^m e^{-c\psi(x)}\,dx.
+\end{equation}
+The function \(\psi\) is the rescaled dispersion relation:
+\[
+  q_n^{-2}r_n(k)^2=\psi(k/q_n).
+\]
+
+\begin{theorem}[The three double-scaling regimes]
+  \label{thm:FuzzyHeatDoubleScaling}
+  Let \(t_n>0\) satisfy \(t_n\to0\), and set
+  \(c_n=t_nq_n^2\).
+  \begin{enumerate}
+    \item If \(c_n\to0\), then
+      \begin{equation}\label{eq:FuzzyHeatSubcriticalDimension}
+        d_n(t_n)\longrightarrow0,
+        \qquad
+        v_n(t_n)\longrightarrow0.
+      \end{equation}
+    \item If \(c_n\to c\in(0,\infty)\), then, for
+      \(m=0,1,2\),
+      \begin{equation}\label{eq:FuzzyHeatCriticalMoments}
+        q_n^{-2m-2}M_n^{(m)}(t_n)
+          \longrightarrow4A_m(c).
+      \end{equation}
+      Consequently,
+      \begin{align}
+        d_n(t_n)&\longrightarrow
+          d_{\mathrm{crit}}(c)
+          :=2c\frac{A_1(c)}{A_0(c)},
+          \label{eq:CriticalSpectralDimension}\\
+        v_n(t_n)&\longrightarrow
+          v_{\mathrm{crit}}(c)
+          :=2c^2\left(
+             \frac{A_2(c)}{A_0(c)}
+             -\left(\frac{A_1(c)}{A_0(c)}\right)^2
+           \right).
+          \label{eq:CriticalSpectralVariance}
+      \end{align}
+    \item If \(c_n\to\infty\), then, for \(m=0,1,2\),
+      \begin{equation}\label{eq:FuzzyHeatSupercriticalMoments}
+        t_n^{m+1}M_n^{(m)}(t_n)
+          \longrightarrow4\pi m!.
+      \end{equation}
+      In particular,
+      \begin{equation}\label{eq:FuzzyHeatSupercriticalConclusions}
+        t_nH_n(t_n)\longrightarrow4\pi,
+        \qquad
+        d_n(t_n)\longrightarrow2,
+        \qquad
+        v_n(t_n)\longrightarrow2.
+      \end{equation}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Every eigenvalue \(\lambda\) of \(D_n\) satisfies
+  \(|\lambda|\leq Cq_n\) for a universal constant \(C\).  Interpreting
+  the normalized heat weights as a probability distribution gives
+  \[
+    0\leq d_n(t_n)\leq2C^2t_nq_n^2,
+    \qquad
+    0\leq v_n(t_n)\leq2C^4t_n^2q_n^4.
+  \]
+  This proves the first assertion.
+
+  Suppose next that \(c_n\to c\in(0,\infty)\).  The four eigenvalues over
+  a nonzero mode have absolute values \(r_n(k)-a_n\) and
+  \(r_n(k)+a_n\), each twice, while the zero mode contributes four copies
+  of \(a_n\).  Since \(a_n/q_n\to0\), the normalized summand in
+  \(q_n^{-2m-2}M_n^{(m)}(t_n)\) converges uniformly, as a function of
+  \(k/q_n\in Q\), to
+  \(4\psi(x)^m e^{-c\psi(x)}\).  The centred grids
+  \(q_n^{-1}I_{q_n}^2\) are Riemann grids for \(Q\), so their normalized
+  sums converge to the integral in
+  \eqref{eq:FuzzyHeatCriticalMoments}.  Substitution into
+  \eqref{eq:FuzzyScaleSpectralDimension} and
+  \eqref{eq:FuzzySpectralVariance} proves
+  \eqref{eq:CriticalSpectralDimension} and
+  \eqref{eq:CriticalSpectralVariance}.
+
+  Finally assume that \(c_n\to\infty\), and write
+  \(h_n=\sqrt{t_n}\) and \(L_n=q_nh_n=\sqrt{c_n}\).  On the rescaled
+  grid \(h_nI_{q_n}^2\),
+  \[
+    t_nr_n(k)^2
+      =\frac{L_n^2}{\pi^2}
+        \sum_{j=1}^2
+        \sin^2\left(\frac{\pi h_nk_j}{L_n}\right).
+  \]
+  Hence, locally uniformly for \(x=h_nk\in\mathbb R^2\),
+  \[
+    t_nr_n(k)^2\longrightarrow|x|^2,
+    \qquad
+    \sqrt{t_n}\,a_n\longrightarrow0.
+  \]
+  The lower bound in \eqref{eq:FuzzySpectrumTwoSidedBounds} supplies a
+  Gaussian majorant independent of \(n\).  More explicitly, outside the
+  zero mode, \(r_n(k)-a_n\geq|k|/\pi\), and the polynomial factors for
+  \(m=1,2\) are absorbed by a slightly weaker Gaussian.  Splitting the
+  rescaled sums into a fixed square and its complement therefore gives,
+  by Riemann-sum convergence on the square and a uniform Gaussian estimate
+  on the complement,
+  \[
+    t_n^{m+1}M_n^{(m)}(t_n)
+      \longrightarrow
+      4\int_{\mathbb R^2}|x|^{2m}e^{-|x|^2}\,dx.
+  \]
+  Polar coordinates give
+  \[
+    \int_{\mathbb R^2}|x|^{2m}e^{-|x|^2}\,dx=\pi m!,
+  \]
+  proving \eqref{eq:FuzzyHeatSupercriticalMoments}.  Taking the ratios in
+  the definitions of \(d_n\) and \(v_n\) yields
+  \eqref{eq:FuzzyHeatSupercriticalConclusions}.
+\end{proof}
+
+\begin{remark}[A complete interpolation]
+  The critical profile is not merely a boundary value between the two
+  extreme regimes.  It records the entire transition at the cutoff scale
+  \(t\asymp q_n^{-2}\).  This makes rigorous, for the present twisted
+  Dirac operator, the ultraviolet drop observed for other fuzzy-torus
+  spectra in \cite[Section~II]{BarrettDruceGlaser2019}.
+\end{remark}
+
+\begin{corollary}[Endpoints of the critical profile]
+  \label{cor:CriticalProfileEndpoints}
+  The functions in \eqref{eq:CriticalSpectralDimension} and
+  \eqref{eq:CriticalSpectralVariance} are smooth on \((0,\infty)\) and
+  satisfy
+  \begin{align}
+    \lim_{c\downarrow0}d_{\mathrm{crit}}(c)
+      &=\lim_{c\downarrow0}v_{\mathrm{crit}}(c)=0,
+      \label{eq:CriticalProfileZeroEndpoint}\\
+    \lim_{c\to\infty}d_{\mathrm{crit}}(c)
+      &=\lim_{c\to\infty}v_{\mathrm{crit}}(c)=2.
+      \label{eq:CriticalProfileInfiniteEndpoint}
+  \end{align}
+\end{corollary}
+
+\begin{proof}
+  Differentiation under the integral gives
+  \(A_m'(c)=-A_{m+1}(c)\), so smoothness is immediate.  Since \(\psi\) is
+  bounded on \(Q\), dominated convergence shows that all \(A_m(c)\) have
+  finite limits as \(c\downarrow0\), while \(A_0(0)=1\); the explicit
+  factors \(c\) and \(c^2\) prove
+  \eqref{eq:CriticalProfileZeroEndpoint}.
+
+  The only zero of \(\psi\) in \(Q\) is the origin and
+  \(\psi(x)=|x|^2+O(|x|^4)\) there.  The change of variables
+  \(y=\sqrt c\,x\), followed by dominated convergence after separating a
+  neighbourhood of the origin from its complement, gives
+  \[
+    A_m(c)=\pi m!\,c^{-m-1}(1+o(1)).
+  \]
+  Substitution into \eqref{eq:CriticalSpectralDimension} and
+  \eqref{eq:CriticalSpectralVariance} proves
+  \eqref{eq:CriticalProfileInfiniteEndpoint}.
+\end{proof}
+
+\section{Quantitative convergence of the reduced zeta functions}
+
+The proof of Theorem~\ref{thm:FuzzyZetaConvergence} was qualitative.  The
+same low-frequency expansion and tail decomposition give an explicit rate.
+The argument parallels the window-and-tail method used for another
+fuzzy-torus Dirac operator in
+\cite[Appendix~A]{BarrettDruceGlaser2019}, but the symmetric shift
+\(r_n(k)\pm a_n\) is specific to the present model.
+
+\begin{theorem}[A quantitative zeta estimate]
+  \label{thm:FuzzyZetaQuantitativeRate}
+  Let \(K\) be a compact subset of
+  \(\{s\in\mathbb C:\operatorname{Re}s>2\}\), and set
+  \(\sigma=\min_{s\in K}\operatorname{Re}s\).  There is a constant
+  \(C_K>0\) such that
+  \begin{equation}\label{eq:FuzzyZetaQuantitativeRate}
+    \sup_{s\in K}
+    |\zeta_n^\circ(s)-\zeta_\infty^\circ(s)|
+      \leq C_K\bigl(a_n^2+g_\sigma(q_n)\bigr),
+  \end{equation}
+  where
+  \begin{equation}\label{eq:FuzzyZetaRateFunction}
+    g_\sigma(q)=
+    \begin{cases}
+      q^{2-\sigma},&2<\sigma<4,\\
+      q^{-2}\log q,&\sigma=4,\\
+      q^{-2},&\sigma>4.
+    \end{cases}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  First remove the scalar shift.  For \(r\geq2/\pi\),
+  \(0<a_n/r<1/2\).  Taylor's formula applied to \(x\mapsto x^{-s}\),
+  uniformly for \(s\in K\), gives
+  \[
+    |(r-a_n)^{-s}+(r+a_n)^{-s}-2r^{-s}|
+      \leq C_Ka_n^2r^{-\sigma-2}.
+  \]
+  The linear terms cancel.  Summing and using
+  \(r_n(k)\geq2|k|/\pi\) shows that replacing
+  \(\zeta_n^\circ\) by
+  \(4\sum_{k\in I_{q_n}^2\setminus\{0\}}r_n(k)^{-s}\)
+  costs at most \(C_Ka_n^2\).
+
+  The elementary inequality \(|x-\sin x|\leq|x|^3/6\), applied in each
+  coordinate, implies
+  \begin{equation}\label{eq:FuzzyRadialSymbolSecondOrderError}
+    0\leq |k|-r_n(k)
+      \leq C\frac{|k|^3}{q_n^2}
+    \qquad(k\in I_{q_n}^2).
+  \end{equation}
+  Since both radii are bounded below by a fixed multiple of \(|k|\), the
+  mean-value formula for \(x^{-s}\) yields
+  \[
+    |r_n(k)^{-s}-|k|^{-s}|
+      \leq\frac{C_K}{q_n^2}|k|^{2-\sigma}.
+  \]
+  The lattice-point estimate
+  \[
+    \sum_{0<|k|\leq Cq}|k|^{2-\sigma}
+      \leq C_\sigma
+      \begin{cases}
+        q^{4-\sigma},&2<\sigma<4,\\
+        \log q,&\sigma=4,\\
+        1,&\sigma>4
+      \end{cases}
+  \]
+  gives the corresponding part of \(g_\sigma(q_n)\).  Finally,
+  \[
+    \sum_{k\in\mathbb Z^2\setminus I_{q_n}^2}|k|^{-\sigma}
+      \leq C_\sigma q_n^{2-\sigma}.
+  \]
+  This tail is bounded by the first line of
+  \eqref{eq:FuzzyZetaRateFunction} when \(\sigma<4\), and by
+  \(Cq_n^{-2}\) when \(\sigma\geq4\).  Combining the shift, symbol and
+  tail estimates proves \eqref{eq:FuzzyZetaQuantitativeRate}.
+\end{proof}
+
+\begin{remark}[Why the shift contributes quadratically]
+  Estimating \((r_n(k)-a_n)^{-s}\) and
+  \((r_n(k)+a_n)^{-s}\) separately would produce the weaker error
+  \(O(a_n)\).  The exact spectral symmetry cancels the first variation and
+  improves it to \(O(a_n^2)\).  No rate for \(a_n\to0\) was imposed in
+  Equation~\eqref{eq:FuzzyDiracShiftConvention}; the term must therefore
+  remain visible in \eqref{eq:FuzzyZetaQuantitativeRate}.
+\end{remark}
+
+\section{What remains global and open}
+
+The preceding results are spectral: they use only the explicit eigenvalues.
+They do not give a quantitative bound for the twisted spectral propinquity.
+Theorem~\ref{thm:FuzzySpectralConvergenceAlongConvergents} proves that
+\[
+  \Lambda_{\kappa_2}^{\mathrm{spec}}
+  \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
+    \longrightarrow0,
+\]
+but its compression kernels and common graph-norm windows are chosen after a
+tolerance has been fixed.  The present argument does not turn those choices
+into a function of \(q_n\) and \(q_{n+1}\).
+
+\begin{remark}[Open problem: a global Diophantine spectral rate]
+  \label{prob:GlobalDiophantineSpectralRate}
+  Determine an explicit function \(F(q_n,q_{n+1})\to0\) for which
+  \[
+    \Lambda_{\kappa_2}^{\mathrm{spec}}
+    \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
+      \leq F(q_n,q_{n+1}).
+  \]
+  In particular, determine whether the finer arithmetic scale
+  \((q_nq_{n+1})^{-1}\), visible in the cocycle error, survives the
+  simultaneous optimization of Fourier smoothing, graph-norm compression,
+  Dirac dynamics and twist separation.
+\end{remark}
+
+The distinction is now sharp.  The eigenvalue, heat and zeta estimates are
+proved quantitative consequences of the explicit fuzzy spectrum.  A global
+spectral-propinquity rate must also compare multiplication, states, modules
+and dynamics, and is not asserted here.  Likewise, no convergence of the
+conformally deformed modular curvature from Chapters~54--55 follows from the
+flat estimates of this part.  Those questions belong to a later geometric
+approximation problem.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -35872,6 +36253,14 @@ algebras is invoked.
   Journal of Physics A: Mathematical and Theoretical
   \textbf{52} (2019), 275203,
   \url{https://doi.org/10.1088/1751-8121/ab1c1e}.
+
+\bibitem{ChintaJorgensonKarlsson2010}
+  G. Chinta, J. Jorgenson and A. Karlsson,
+  \textit{Zeta functions, heat kernels, and spectral asymptotics on
+  degenerating families of discrete tori},
+  Nagoya Mathematical Journal
+  \textbf{198} (2010), 121--172,
+  \url{https://doi.org/10.1215/00277630-2009-008}.
 
 \bibitem{Latremoliere2015Fuzzy}
   F. Latr\'emoli\`ere,

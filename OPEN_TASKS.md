@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 587 PDF pages.
+- Current length: 593 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -182,10 +182,9 @@ Last updated: 16 December 2026.
 
 ## Immediate next block
 
-Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapters 56--65 are complete. Its precise target and dependency chain
-through the provisional Chapter 66 are fixed in
-`PROGETTO_CONTINUAZIONE_LIBRO.md`.
+Part VII, **Spectral and Differential Approximation of Quantum Tori**, is
+complete through Chapter 66. Its precise target and dependency chain are
+recorded in `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
 The established destination is the convergence, in the twisted spectral
 propinquity, of fuzzy tori equipped with their natural two-sided discrete
@@ -237,10 +236,11 @@ It proves Gaussian domination, convergence of heat traces and heat moments,
 convergence of reduced zeta functions in Re(s)>2, emergence of the limiting
 pole, and the noncommutation of the finite and short-time limits.
 
-The next writing task is Chapter 66, **Diophantine Rates and the
-Double-Scaling Problem**. It should quantify the heat and zeta estimates,
-determine proved regimes for t=t_n tending to zero, and separate those
-results from the still-open problem of a global spectral-propinquity rate.
+Chapter 66, **Diophantine Rates and the Double-Scaling Problem**, is complete.
+It proves the fixed and growing Fourier-window estimates, the three heat
+regimes determined by `t_nq_n^2`, the explicit critical crossover functions,
+and a quantitative reduced-zeta estimate. It keeps the explicit global
+spectral-propinquity rate as an open problem.
 
 The Part VII source packet now present in `Biblio/` contains:
 
