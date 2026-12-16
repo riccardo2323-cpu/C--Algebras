@@ -31885,6 +31885,21 @@ The second condition is a closed-graph requirement suited to twists which
 need not be norm continuous.  In the finite-dimensional examples below it
 is automatic.
 
+\begin{definition}[Domain-regular metric twisted triple]
+  \label{def:DomainRegularMetricTwistedTriple}
+  A metric twisted spectral triple is \textnormal{domain-regular} if
+  \begin{equation}\label{eq:DomainRegularTwistedDomain}
+    A_D=\operatorname{span}_{\mathbb C}(A_D\cap A_{sa}).
+  \end{equation}
+\end{definition}
+
+This mild symmetry condition is automatic when \(A_D\) is a dense
+\(*\)-subspace, in particular for the flat and fuzzy triples used below.  It is
+recorded explicitly because the Lip-norm sees the self-adjoint metric domain,
+whereas unitary equivalence in
+Definition~\ref{def:TwistedTripleUnitaryEquivalence} intertwines the twist on
+all of \(A_D\).
+
 \begin{proposition}[The continuous-twist reduction]
   \label{prop:ContinuousTwistMetricReduction}
   Suppose that \(\rho:A\to\mathcal B(\mathcal H)\) is bounded and linear.
@@ -32205,10 +32220,11 @@ The untwisted construction is due to
 Latr\'emoli\`ere~\cite{Latremoliere2022SpectralPropinquity}; its extension to
 metric twisted spectral triples is
 \cite[Section~4]{Latremoliere2026TwistedFuzzy}.  We develop only the part
-needed for the fuzzy tori.  The passage from a twisted triple to a metrical
-correspondence and all elementary properties of tunnels are proved here.
-The deep coincidence theorem---distance zero precisely for unitary
-equivalence---is invoked with its exact source.
+needed for the fuzzy tori.  In particular, rather than importing the general
+dual-modular theory, we prove the target-set reconstruction needed below
+directly for Hilbert-space correspondences.  This makes the coincidence
+theorem---distance zero precisely for unitary equivalence---a consequence of
+the results developed in this chapter.
 
 \section{Relaxed quantum metric correspondences}
 
@@ -32511,6 +32527,315 @@ is retained because it controls Hilbert-module inner products.
   unitary together with the induced *-isomorphism.  Its extent is zero.
 \end{example}
 
+\section{Target sets and reconstruction}
+
+A tunnel is a set-valued approximation to a morphism.  The relevant sets are
+obtained by lifting an endpoint element with controlled seminorm and then
+projecting the lift to the other endpoint.  The norm bound in the algebraic
+target set is needed because the left Lip-norm is allowed to be relaxed and
+therefore need not control products.
+
+Let
+\[
+  \tau=(\mathbb P,\Pi_1,\Pi_2),
+  \qquad
+  \Pi_j=(\Psi_j,\pi_j,\vartheta_j),
+\]
+be a metrical tunnel, where
+\(\mathbb P=(P,\mathrm{TN},\mathfrak D,T,\mathfrak E,Q)\), and put
+\(\chi=\chi(\tau)\).
+
+\begin{definition}[Target sets]
+  \label{def:SpectralTunnelTargetSets}
+  If \(a\in\operatorname{Dom}(L_1)\cap(A_1)_{sa}\) and
+  \(l\geq L_1(a)\), define
+  \begin{equation}\label{eq:AlgebraTargetSet}
+  \begin{split}
+    \mathfrak t_\tau(a\mid l)=\{\pi_2(d):\;&d\in\operatorname{Dom}(T)
+      \cap\mathfrak D_{sa},
+      \ \pi_1(d)=a,\ T(d)\leq l,\\
+      &\|d\|_{\mathfrak D}\leq\|a\|_{A_1}+l\chi\}.
+  \end{split}
+  \end{equation}
+  If \(\xi\in\operatorname{Dom}(\mathrm{DN}_1)\) and
+  \(l\geq\mathrm{DN}_1(\xi)\), define
+  \begin{equation}\label{eq:ModuleTargetSet}
+    \mathfrak t_\tau(\xi\mid l)
+      =\{\Psi_2(\omega):
+        \omega\in\operatorname{Dom}(\mathrm{TN}),\
+        \Psi_1(\omega)=\xi,\ \mathrm{TN}(\omega)\leq l\}.
+  \end{equation}
+  Target sets for the reverse tunnel are denoted by
+  \(\mathfrak t_{\tau^{-1}}\).
+\end{definition}
+
+The following estimates are the Hilbert-space specialization of the
+target-set estimates in
+\cite[Propositions~3.19--3.21 and~4.7]{Latremoliere2021DualModular}.
+They are included because they contain the compactness mechanism used in the
+coincidence theorem.
+
+\begin{lemma}[Target-set estimates]
+  \label{lem:SpectralTargetSetEstimates}
+  The target sets in
+  \eqref{eq:AlgebraTargetSet} and \eqref{eq:ModuleTargetSet} are nonempty and
+  compact.  Moreover:
+  \begin{enumerate}
+    \item if \(b\in\mathfrak t_\tau(a\mid l)\), then
+      \[
+        L_2(b)\leq l,
+        \qquad
+        \bigl|\|b\|-\|a\|\bigr|\leq l\chi,
+        \qquad
+        \operatorname{diam}\mathfrak t_\tau(a\mid l)\leq2l\chi.
+      \]
+      If \(a,a'\) have Lip-norm at most \(l\), while
+      \(b\in\mathfrak t_\tau(a\mid l)\) and
+      \(b'\in\mathfrak t_\tau(a'\mid l)\), then
+      \begin{equation}\label{eq:AlgebraTargetStability}
+        \|b-b'\|\leq\|a-a'\|+2l\chi.
+      \end{equation}
+    \item if \(\eta\in\mathfrak t_\tau(\xi\mid l)\), then
+      \(\mathrm{DN}_2(\eta)\leq l\).  More generally, if
+      \(\mathrm{DN}_1(\xi),\mathrm{DN}_1(\xi')\leq l\),
+      \(\eta\in\mathfrak t_\tau(\xi\mid l)\), and
+      \(\eta'\in\mathfrak t_\tau(\xi'\mid l)\), then
+      \begin{equation}\label{eq:ModuleTargetStability}
+        \|\eta-\eta'\|^2
+          \leq\|\xi-\xi'\|^2+4Hl^2\chi.
+      \end{equation}
+      In particular,
+      \[
+        \operatorname{diam}\mathfrak t_\tau(\xi\mid l)
+          \leq2l\sqrt{H\chi};
+      \]
+    \item target sets respect linear combinations: if
+      \(\eta\in\mathfrak t_\tau(\xi\mid l)\) and
+      \(\eta'\in\mathfrak t_\tau(\xi'\mid l)\), then, for \(z\in\mathbb C\),
+      \[
+        \eta+z\eta'
+          \in\mathfrak t_\tau(\xi+z\xi'\mid(1+|z|)l);
+      \]
+      the analogous assertion holds for real linear combinations of
+      algebraic target sets;
+    \item if \(b\in\mathfrak t_\tau(a\mid l)\) and
+      \(\eta\in\mathfrak t_\tau(\xi\mid m)\), then
+      \begin{equation}\label{eq:TargetSetModuleProduct}
+        b\eta\in
+        \mathfrak t_\tau
+        \left(a\xi\ \middle|\
+          G\max\{\|a\|+l\chi,l\}m\right);
+      \end{equation}
+    \item if \(\eta\in\mathfrak t_\tau(\xi\mid l)\) and
+      \(\zeta\in\mathfrak t_\tau(\upsilon\mid m)\), then
+      \begin{equation}\label{eq:TargetSetInnerProductEstimate}
+        \left|
+          \langle\eta,\zeta\rangle_{\mathcal H_2}
+          -\langle\xi,\upsilon\rangle_{\mathcal H_1}
+        \right|
+        \leq Hlm\chi.
+      \end{equation}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  We first record the elementary consequence of the extent estimate which
+  will be used repeatedly.  If
+  \(d\in\operatorname{Dom}(T)_{sa}\), then comparison of every state of
+  \(\mathfrak D\) with a state lifted from either endpoint gives
+  \begin{equation}\label{eq:ExtentElementEstimate}
+    \|d\|_{\mathfrak D}
+      \leq\|\pi_j(d)\|+T(d)\chi
+      \qquad(j=1,2).
+  \end{equation}
+  Indeed, if \(\varphi\in S(\mathfrak D)\), the definition of the extent
+  supplies \(\mu\in S(A_j)\) with
+  \(\operatorname{mk}_T(\varphi,\mu\circ\pi_j)\leq\chi\); hence
+  \(|\varphi(d)|\leq\|\pi_j(d)\|+T(d)\chi\), and taking the supremum proves
+  \eqref{eq:ExtentElementEstimate}.
+
+  The quotient properties of \(T\) and \(\mathrm{TN}\) now give lifts with
+  the prescribed seminorm bounds.  The bound on \(\|d\|_{\mathfrak D}\) in
+  \eqref{eq:AlgebraTargetSet} follows automatically from
+  \eqref{eq:ExtentElementEstimate}.  The infima are attained: a minimizing
+  sequence lies in a fixed multiple of the compact \(\mathrm{TN}\)-ball, or,
+  for the algebraic target set, in a norm-bounded Lip-norm ball.  Lower
+  semicontinuity and continuity of the quotient maps then give a minimizing
+  lift.  Thus both target sets are nonempty and compact.
+
+  Applying \eqref{eq:ExtentElementEstimate} to differences of two lifts and
+  then to their endpoint images proves item~1, including
+  \eqref{eq:AlgebraTargetStability}.  Applying the quotient
+  property gives \(L_2(b)\leq l\).  Real and imaginary parts give the same
+  conclusions for arbitrary elements.
+
+  For item~2, choose lifts \(\omega,\omega'\) of targets of \(\xi\) and
+  \(\xi'\).  Then
+  \(\Psi_1(\omega-\omega')=\xi-\xi'\) and
+  \(\mathrm{TN}(\omega-\omega')\leq2l\).  The inner-product estimate in the
+  middle correspondence and the right-hand analogue of
+  \eqref{eq:ExtentElementEstimate} give
+  \[
+    \|\Psi_2(\omega-\omega')\|^2
+      \leq\|\xi-\xi'\|^2+4Hl^2\chi.
+  \]
+  This is \eqref{eq:ModuleTargetStability}; setting \(\xi=\xi'\) gives the
+  asserted diameter bound.  The quotient property of the D-norm
+  gives \(\mathrm{DN}_2(\eta)\leq l\).
+
+  Item~3 follows by adding the corresponding lifts.  For item~4 choose lifts
+  \(d\) and \(\omega\).  The vector \(d\omega\) lifts \(a\xi\) to
+  \(b\eta\), while the modular Leibniz estimate gives
+  \[
+    \mathrm{TN}(d\omega)
+      \leq G\max\{\|d\|,T(d)\}\mathrm{TN}(\omega),
+  \]
+  which is \eqref{eq:TargetSetModuleProduct}.  Finally, apply
+  the definition of the extent in the right coefficient tunnel directly to
+  \(\langle\omega,\omega'\rangle_P\).  Its \(Q\)-seminorm is at most
+  \(Hlm\), and this proves
+  \eqref{eq:TargetSetInnerProductEstimate}.
+\end{proof}
+
+The next theorem is the Hilbert-space specialization of the reconstruction
+argument in
+\cite[Theorem~3.22]{Latremoliere2021DualModular} and
+\cite[Theorem~4.9]{Latremoliere2021DualModular}, together with the covariant
+reconstruction in
+\cite[Theorems~3.36 and~4.4]{Latremoliere2022SpectralPropinquity}.  The
+norm-controlled algebraic target sets and the relaxed left seminorm are the
+modifications used in
+\cite[Theorem~4.32]{Latremoliere2026TwistedFuzzy}.
+
+\begin{theorem}[Reconstruction from vanishing metrical tunnels]
+  \label{thm:VanishingMetricalTunnelReconstruction}
+  Let \(\tau_n\) be metrical tunnels from
+  \((\mathcal H_1,\mathrm{DN}_1,A_1,L_1,\mathbb C,0)\) to
+  \((\mathcal H_2,\mathrm{DN}_2,A_2,L_2,\mathbb C,0)\), and suppose that
+  \(\chi(\tau_n)\to0\).  After passage to a subsequence there are
+  \begin{enumerate}
+    \item a unitary \(U:\mathcal H_1\to\mathcal H_2\) satisfying
+      \[
+        U\operatorname{Dom}(\mathrm{DN}_1)
+          =\operatorname{Dom}(\mathrm{DN}_2),
+        \qquad
+        \mathrm{DN}_2(U\xi)=\mathrm{DN}_1(\xi);
+      \]
+    \item a complex-linear isometric bijection preserving the involution
+      \(\Phi:A_1\to A_2\) satisfying
+      \[
+        \Phi(\operatorname{Dom}(L_1))=\operatorname{Dom}(L_2),
+        \qquad L_2(\Phi(a))=L_1(a);
+      \]
+  \end{enumerate}
+  such that, for every admissible \(l\), every
+  \(a\in\operatorname{Dom}(L_1)\cap(A_1)_{sa}\), and every
+  \(\xi\in\operatorname{Dom}(\mathrm{DN}_1)\),
+  \begin{align}
+    \mathfrak t_{\tau_n}(a\mid l)&\longrightarrow\{\Phi(a)\},
+      \label{eq:AlgebraTargetConvergence}\\
+    \mathfrak t_{\tau_n}(\xi\mid l)&\longrightarrow\{U\xi\}
+      \label{eq:ModuleTargetConvergence}
+  \end{align}
+  in norm Hausdorff distance.  In addition,
+  \begin{equation}\label{eq:ReconstructedModuleAction}
+    \Phi(a)U\xi=U(a\xi)
+    \qquad(a\in A_1,\ \xi\in\mathcal H_1).
+  \end{equation}
+  Consequently, when the endpoint representations are faithful,
+  \(\Phi(a)=UaU^*\) and \(\Phi\) is a *-isomorphism.
+\end{theorem}
+
+\begin{proof}
+  We give the compactness argument explicitly.  The closed
+  \(\mathrm{DN}_j\)-balls are norm compact, hence their domains are
+  separable.  The norm-bounded, centered \(L_j\)-balls are also compact by
+  the compact quantum metric-space property; adjoining rational scalar
+  multiples of the unit shows that \(\operatorname{Dom}(L_j)\) is
+  separable.  In each bounded D-norm and centered Lip-norm ball choose a
+  countable norm-dense subset.  Taking their union and then the rational
+  complex linear span on the module side, and the rational real linear span
+  on the self-adjoint algebra side, gives countable dense subspaces on which
+  addition and rational scalar multiplication remain available.
+
+  Fix \(\xi\in\operatorname{Dom}(\mathrm{DN}_1)\) and
+  \(l\geq\mathrm{DN}_1(\xi)\).  The sets
+  \(\mathfrak t_{\tau_n}(\xi\mid l)\) are nonempty compact subsets of the
+  compact \(\mathrm{DN}_2\)-ball of radius \(l\).  The hyperspace of
+  nonempty compact subsets of a compact metric space is compact in the
+  Hausdorff metric.  Hence a subsequence converges.  By item~2 of
+  Lemma~\ref{lem:SpectralTargetSetEstimates}, the diameter of its limit is
+  zero, so the limit is a singleton.  The same argument applies to the
+  algebraic target sets, using item~1.  A diagonal extraction over the
+  chosen countable dense subsets and over rational levels strictly above
+  the relevant seminorms produces one subsequence on which all these
+  singleton limits exist.  Since target sets increase with the level while
+  their diameters tend to zero, the same limit is obtained at every
+  admissible level, including the endpoint level equal to the seminorm.
+
+  On these countable subspaces denote the limits by \(U_0\xi\) and
+  \(\Phi_{sa,0}(a)\).  Item~3 of
+  Lemma~\ref{lem:SpectralTargetSetEstimates} and uniqueness of singleton
+  limits prove rational complex linearity of \(U_0\) and rational real
+  linearity of \(\Phi_{sa,0}\).  Equation
+  \eqref{eq:TargetSetInnerProductEstimate} gives
+  \[
+    \langle U_0\xi,U_0\upsilon\rangle
+      =\langle\xi,\upsilon\rangle.
+  \]
+  Thus \(U_0\) extends uniquely to a complex-linear isometry
+  \(U:\mathcal H_1\to\mathcal H_2\).  Item~1 and
+  \eqref{eq:AlgebraTargetStability} similarly extend
+  \(\Phi_{sa,0}\) to a real-linear norm isometry
+  \(\Phi_{sa}:(A_1)_{sa}\to(A_2)_{sa}\).  Define
+  \[
+    \Phi(a)=\Phi_{sa}(\Re a)+i\Phi_{sa}(\Im a).
+  \]
+  This complexification is bounded, since
+  \(\|\Re a\|,\|\Im a\|\leq\|a\|\), and by construction
+  \(\Phi(a^*)=\Phi(a)^*\).  Lower semicontinuity gives
+  \[
+    \mathrm{DN}_2(U\xi)\leq\mathrm{DN}_1(\xi),
+    \qquad
+    L_2(\Phi(a))\leq L_1(a).
+  \]
+
+  Apply the same construction to the reversed tunnels, retaining a further
+  subsequence, and call the resulting maps \(V\) and \(\Psi\).  If
+  \(\eta_n\in\mathfrak t_{\tau_n}(\xi\mid l)\), then the same lift shows
+  \(\xi\in\mathfrak t_{\tau_n^{-1}}(\eta_n\mid l)\).  Passing to the two
+  singleton limits, using \eqref{eq:ModuleTargetStability} to replace the
+  varying \(\eta_n\) by its limit \(U\xi\), gives \(VU\xi=\xi\); reversing the roles gives
+  \(UV\eta=\eta\).  Thus \(U\) is unitary.  The identical round-trip
+  argument for algebraic target sets uses level \(2l\): if
+  \(b_n\in\mathfrak t_{\tau_n}(a\mid l)\), its defining lift also shows
+  \(a\in\mathfrak t_{\tau_n^{-1}}(b_n\mid2l)\) for all sufficiently large
+  \(n\).  Equation \eqref{eq:AlgebraTargetStability} then gives
+  \(\Psi\Phi=\operatorname{id}_{A_1}\) and
+  \(\Phi\Psi=\operatorname{id}_{A_2}\).  Applying the preceding
+  inequalities to the inverse maps proves equality of both D-norms and both
+  Lip-norms, as well as equality of their domains.  The stability estimates
+  \eqref{eq:AlgebraTargetStability} and
+  \eqref{eq:ModuleTargetStability}, together with finite norm nets in the
+  compact bounded Lip-norm and D-norm balls, extend
+  \eqref{eq:AlgebraTargetConvergence} and
+  \eqref{eq:ModuleTargetConvergence} from the diagonal sets to the full
+  domains.
+
+  Finally, first take self-adjoint \(a\), targets
+  \(b_n\to\Phi(a)\), and
+  \(\eta_n\to U\xi\).  Equation \eqref{eq:TargetSetModuleProduct} says that
+  \(b_n\eta_n\) belongs to a target set of \(a\xi\) with a fixed level.
+  Its singleton limit is therefore \(U(a\xi)\), whereas ordinary norm
+  convergence gives \(b_n\eta_n\to\Phi(a)U\xi\).  This proves
+  \eqref{eq:ReconstructedModuleAction} first for self-adjoint elements in
+  the two domains, then for their complex linear span, and finally, by
+  density and continuity, everywhere.  For faithful representations,
+  \eqref{eq:ReconstructedModuleAction} is exactly
+  \(\Phi(a)=UaU^*\); hence \(\Phi\) is multiplicative, isometric, and is a
+  *-isomorphism.
+\end{proof}
+
 \section{Separation of dynamics and twists}
 
 The extent compares the metric algebras and modules, but it does not yet see
@@ -32707,12 +33032,212 @@ The class of all relaxed
 \end{proof}
 
 The converse to the zero-distance assertion is the substantial part of the
-theory.
+theory.  We first show that the two separation terms supply exactly the two
+intertwining relations not contained in the metrical reconstruction.
+
+\begin{lemma}[Reconstruction of the Dirac dynamics]
+  \label{lem:VanishingDynamicalSeparation}
+  Let \(\varepsilon_n\to0\), and let \(\tau_n\) be tunnels such that
+  \(\mu(\tau_n;\varepsilon_n)\leq\varepsilon_n\).  Let \(U\) be obtained
+  from Theorem~\ref{thm:VanishingMetricalTunnelReconstruction}.  Then
+  \begin{equation}\label{eq:ReconstructedDiracDynamics}
+    Ue^{itD_1}=e^{itD_2}U
+    \qquad(t\in\mathbb R),
+  \end{equation}
+  and consequently
+  \[
+    U\operatorname{Dom}(D_1)=\operatorname{Dom}(D_2),
+    \qquad UD_1U^*=D_2.
+  \]
+\end{lemma}
+
+\begin{proof}
+  This is the matrix-coefficient reconstruction underlying
+  \cite[Theorem~4.4]{Latremoliere2022SpectralPropinquity}; we spell it out.
+  By homogeneity, fix
+  \(\xi,\zeta\in\operatorname{Dom}(D_1)\) with
+  \(\mathrm{DN}_1(\xi),\mathrm{DN}_1(\zeta)\leq1\).  Write
+  \(\Pi_{j,n}=(\Psi_{j,n},\pi_{j,n},\vartheta_{j,n})\), and choose
+  \(\omega_n\in\operatorname{Dom}(\mathrm{TN}_n)\) such that
+  \[
+    \mathrm{TN}_n(\omega_n)\leq1,
+    \qquad \Psi_{1,n}(\omega_n)=\xi,
+  \]
+  and put \(t_n=\Psi_{2,n}(\omega_n)\).  Then
+  \(t_n\to U\xi\) by \eqref{eq:ModuleTargetConvergence}.
+
+  Let \(r_n\) be the separation of the two Dirac dynamics on
+  \([0,\varepsilon_n^{-1}]\).  Thus \(r_n\leq\varepsilon_n\).  Applied to
+  the family of matrix coefficients determined by \(\omega_n\), the
+  Hausdorff condition supplies
+  \(\chi_n\in\operatorname{Dom}(\mathrm{TN}_n)\), with
+  \(\mathrm{TN}_n(\chi_n)\leq1\), such that, on writing
+  \(y_n=\Psi_{2,n}(\chi_n)\),
+  \begin{equation}\label{eq:DynamicsMatrixEstimate}
+  \begin{split}
+    \sup_{\substack{0\leq s\leq\varepsilon_n^{-1}\\
+                     \mathrm{TN}_n(\eta)\leq1}}
+    \big|&\langle e^{isD_1}\xi,\Psi_{1,n}(\eta)\rangle
+       -\langle e^{isD_2}y_n,\Psi_{2,n}(\eta)\rangle\big|
+       \leq r_n.
+  \end{split}
+  \end{equation}
+  Taking \(s=0\), first \(\eta=\chi_n\) and then
+  \(\eta=\omega_n\), and using
+  \eqref{eq:TargetSetInnerProductEstimate}, gives
+  \[
+    \|y_n-t_n\|^2
+      \leq2r_n+2H\chi(\tau_n).
+  \]
+  Hence \(y_n\to U\xi\).
+
+  Choose \(\vartheta_n\) with
+  \(\mathrm{TN}_n(\vartheta_n)\leq1\) and
+  \(\Psi_{1,n}(\vartheta_n)=\zeta\), and put
+  \(z_n=\Psi_{2,n}(\vartheta_n)\).  Then \(z_n\to U\zeta\).  Fix
+  \(t\geq0\).  For all sufficiently large \(n\),
+  \(t\leq\varepsilon_n^{-1}\), so inserting
+  \(s=t\) and \(\eta=\vartheta_n\) in
+  \eqref{eq:DynamicsMatrixEstimate} and passing to the limit yields
+  \[
+    \langle e^{itD_1}\xi,\zeta\rangle
+      =\langle e^{itD_2}U\xi,U\zeta\rangle.
+  \]
+  Rescaling proves the identity for arbitrary vectors in
+  \(\operatorname{Dom}(D_1)\).
+  Density of \(\operatorname{Dom}(D_1)\) and unitarity of \(U\) prove
+  \eqref{eq:ReconstructedDiracDynamics} for \(t\geq0\), and adjoints give it
+  for \(t<0\).
+
+  If \(\xi\in\operatorname{Dom}(D_1)\), Stone's characterization of the
+  generator yields
+  \[
+  \begin{aligned}
+    iD_2U\xi
+      &=\lim_{t\to0}\frac{e^{itD_2}U\xi-U\xi}{t}\\
+      &=U\lim_{t\to0}\frac{e^{itD_1}\xi-\xi}{t}
+       =iUD_1\xi.
+  \end{aligned}
+  \]
+  Applying the same argument to \(U^*\) proves equality of the domains and
+  the asserted conjugacy.
+\end{proof}
+
+\begin{lemma}[Reconstruction of the twist]
+  \label{lem:VanishingTwistSeparation}
+  Under the hypotheses of
+  Lemma~\ref{lem:VanishingDynamicalSeparation}, let \(U\) and \(\Phi\) be
+  obtained from Theorem~\ref{thm:VanishingMetricalTunnelReconstruction}.
+  Then
+  \begin{equation}\label{eq:ReconstructedTwist}
+    \rho_2(\Phi(a))=U\rho_1(a)U^*
+    \qquad(a\in\operatorname{Dom}(L_1)).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  We follow the final, genuinely twisted part of
+  \cite[Theorem~4.32]{Latremoliere2026TwistedFuzzy}.  By homogeneity, fix
+  \(a=a^*\in\operatorname{Dom}(L_1)\) with
+  \(\max\{\|a\|,L_1(a)\}\leq1\).  Choose
+  \[
+    b_n\in\mathfrak t_{\tau_n}(a\mid1).
+  \]
+  Then \(b_n\to\Phi(a)\), \(L_2(b_n)\leq1\), and, for all sufficiently
+  large \(n\), \(\|b_n\|\leq2\).
+
+  Write \(\Pi_{j,n}=(\Psi_{j,n},\pi_{j,n},\vartheta_{j,n})\), and put
+  \[
+  \begin{split}
+    s_n=\operatorname{sep}_{\tau_n}\bigl(&
+      (\rho_1(\pi_{1,n}(d))^*)_{d\in\mathcal B(\tau_n)},\\
+      &
+      (\rho_2(\pi_{2,n}(d))^*)_{d\in\mathcal B(\tau_n)}
+    \bigr).
+  \end{split}
+  \]
+  By the definition of magnitude,
+  \(s_n\leq GH\varepsilon_n\), and hence \(s_n\to0\).
+
+  Fix \(\xi,\psi\in\operatorname{Dom}(D_2)\) with
+  \(\mathrm{DN}_{D_2}(\xi),\mathrm{DN}_{D_2}(\psi)\leq1\).  Choose
+  \(\omega_n\in\operatorname{Dom}(\mathrm{TN}_n)\) such that
+  \[
+    \mathrm{TN}_n(\omega_n)\leq1,
+    \qquad \Psi_{1,n}(\omega_n)=U^*\psi,
+  \]
+  and put \(t_n=\Psi_{2,n}(\omega_n)\).  Target convergence gives
+  \(t_n\to\psi\).  The definition of \(s_n\) supplies
+  \(\chi_n\in\operatorname{Dom}(\mathrm{TN}_n)\), with
+  \(\mathrm{TN}_n(\chi_n)\leq1\), such that, on writing
+  \(y_n=\Psi_{2,n}(\chi_n)\),
+  \begin{equation}\label{eq:TwistSeparationMatrixEstimate}
+  \begin{split}
+    \sup_{\substack{d\in\mathcal B(\tau_n)\\
+                     \mathrm{TN}_n(\vartheta)\leq1}}
+    \big|&\langle
+      \rho_1(\pi_{1,n}(d))^*U^*\psi,
+      \Psi_{1,n}(\vartheta)\rangle\\
+      &-\langle
+      \rho_2(\pi_{2,n}(d))^*y_n,
+      \Psi_{2,n}(\vartheta)\rangle\big|
+      \leq s_n.
+  \end{split}
+  \end{equation}
+  Taking \(d=1\), first \(\vartheta=\chi_n\) and then
+  \(\vartheta=\omega_n\), and using
+  \eqref{eq:TargetSetInnerProductEstimate}, gives
+  \[
+    \|y_n-t_n\|^2\leq2s_n+2H\chi(\tau_n).
+  \]
+  Therefore \(y_n\to\psi\).
+
+  Similarly choose \(\vartheta_n\) with
+  \(\mathrm{TN}_n(\vartheta_n)\leq1\) and
+  \(\Psi_{1,n}(\vartheta_n)=U^*\xi\), and put
+  \(z_n=\Psi_{2,n}(\vartheta_n)\).  Then \(z_n\to\xi\).
+  By the definition of \(b_n\), choose \(d_n\) such that
+  \[
+    \pi_{1,n}(d_n)=a,
+    \quad \pi_{2,n}(d_n)=b_n,
+    \quad T_n(d_n)\leq1,
+    \quad \|d_n\|\leq\|a\|+\chi(\tau_n)\leq2.
+  \]
+  Hence \(d_n/2\in\mathcal B(\tau_n)\).  Insert
+  \(d_n/2\) and \(\vartheta_n\) into
+  \eqref{eq:TwistSeparationMatrixEstimate} and take complex conjugates.  We
+  obtain
+  \begin{equation}\label{eq:TwistWeakLimitEstimate}
+    \left|
+      \langle\rho_1(a)U^*\xi,U^*\psi\rangle
+      -\langle\rho_2(b_n)z_n,y_n\rangle
+    \right|
+    \leq2s_n.
+  \end{equation}
+  Moreover, the metric-twist estimate gives the uniform bound
+  \[
+    \|\rho_2(b_n)\|
+      \leq\|b_n\|+\kappa^{-1}L_2(b_n)
+      \leq2+\kappa^{-1}\leq G.
+  \]
+  Since \(y_n\to\psi\), \(z_n\to\xi\), and \(s_n\to0\), equation
+  \eqref{eq:TwistWeakLimitEstimate} proves
+  \[
+    \rho_2(b_n)\longrightarrow U\rho_1(a)U^*
+  \]
+  in the weak operator topology.  At the same time \(b_n\to\Phi(a)\) in
+  norm and the twisted commutators are uniformly bounded by
+  \(L_2(b_n)\leq1\).  The closed-graph condition in
+  Definition~\ref{def:MetricTwistedSpectralTriple} therefore identifies the
+  weak limit as \(\rho_2(\Phi(a))\), proving
+  \eqref{eq:ReconstructedTwist}.
+\end{proof}
 
 \begin{theorem}[Coincidence theorem]
   \label{thm:TwistedSpectralPropinquityCoincidence}
   Let \(0<\kappa\leq1\), let \(\mathcal C\) be a nonempty class of
-  \(\kappa\)-metric twisted spectral triples, and let \(\mathcal T\) be a
+  domain-regular \(\kappa\)-metric twisted spectral triples, and let
+  \(\mathcal T\) be a
   \(\mathcal C\)-appropriate class of tunnels.  Then
   \[
     \Lambda_{\mathcal T}^{\mathrm{spec}}(\mathbb S_1,\mathbb S_2)=0
@@ -32724,34 +33249,36 @@ theory.
 \begin{proof}
   One implication was proved in
   Proposition~\ref{prop:SpectralPropinquityElementaryProperties}.  The
-  converse is
-  \cite[Theorem~4.32]{Latremoliere2026TwistedFuzzy}.  We record its mechanism,
-  since it explains every term in the magnitude.
-
-  A sequence of tunnels with magnitude tending to zero first yields, through
-  the module target sets, a unitary
-  \(U:\mathcal H_1\to\mathcal H_2\) and an isometric self-adjoint linear
-  bijection \(\Phi:A_1\to A_2\).  The vanishing dynamical separation gives
+  converse is the content of the reconstruction just proved.  Indeed,
+  distance zero provides \(\varepsilon_n\to0\) and tunnels \(\tau_n\) with
+  \(\mu(\tau_n;\varepsilon_n)\leq\varepsilon_n\).  Since
+  \(\chi(\tau_n)\leq\varepsilon_n\),
+  Theorem~\ref{thm:VanishingMetricalTunnelReconstruction} yields a unitary
+  \(U\) and a *-isomorphism \(\Phi\) satisfying
+  \(\Phi(a)=UaU^*\) and
+  \(\Phi(\operatorname{Dom}(L_1))=\operatorname{Dom}(L_2)\).
+  Lemma~\ref{lem:VanishingDynamicalSeparation} gives
   \[
-    UD_1U^*=D_2
+    U\operatorname{Dom}(D_1)=\operatorname{Dom}(D_2),
+    \qquad UD_1U^*=D_2,
   \]
-  with equality of domains.  Compatibility of the module actions then gives
-  \(\Phi(a)=UaU^*\), so \(\Phi\) is a *-isomorphism rather than merely a
-  linear isometry.  Finally, the vanishing twist separation produces bounded
-  nets converging in the weak operator topology.  The closed-graph condition
-  in Definition~\ref{def:MetricTwistedSpectralTriple} identifies their limits
-  and yields
+  while Lemma~\ref{lem:VanishingTwistSeparation} gives
   \[
-    U\rho_1(a)U^*=\rho_2(\Phi(a)).
+    U\rho_1(a)U^*=\rho_2(\Phi(a))
+    \qquad(a\in\operatorname{Dom}(L_1)).
   \]
-  These are precisely the conditions of
-  Definition~\ref{def:TwistedTripleUnitaryEquivalence}.
+  Domain regularity and complex linearity extend this equality to every
+  \(a\in A_{1,D_1}\), and the equality of the metric domains gives
+  \(\Phi(A_{1,D_1})=A_{2,D_2}\).
+  These are exactly the conditions of
+  Definition~\ref{def:TwistedTripleUnitaryEquivalence}.  This completes the
+  proof of the converse and hence of the theorem.
 \end{proof}
 
 \begin{corollary}
   \label{cor:TwistedSpectralPropinquityMetric}
   The spectral propinquity is a metric on unitary-equivalence classes of
-  \(\kappa\)-metric twisted spectral triples.
+  domain-regular \(\kappa\)-metric twisted spectral triples.
 \end{corollary}
 
 \section{What the distance remembers}
@@ -33779,6 +34306,13 @@ algebras is invoked.
   Transactions of the American Mathematical Society
   \textbf{368}, no.~1 (2016), 365--411,
   \url{https://doi.org/10.1090/tran/6334}.
+
+\bibitem{Latremoliere2021DualModular}
+  F. Latr\'emoli\`ere,
+  \textit{The dual modular Gromov--Hausdorff propinquity and completeness},
+  Journal of Noncommutative Geometry
+  \textbf{15}, no.~1 (2021), 347--398,
+  \url{https://doi.org/10.4171/JNCG/414}.
 
 \bibitem{Latremoliere2022SpectralPropinquity}
   F. Latr\'emoli\`ere,
