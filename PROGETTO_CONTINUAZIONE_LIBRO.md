@@ -434,6 +434,9 @@ operatori di Dirac sulle palle di graph norm.
 matrice delle dinamiche di Dirac. Bilanciando l'errore di smoothing `R^(-1)`
 con l'errore di maglia `R/q_n`, prova
 `Lambda_spec <= Cq_n^(-1/2)` per lo shift `epsilon_q=q^(-2)`.
+La decomposizione blocco per blocco in errore direzionale ed errore radiale
+porta la sola separazione dinamica alla scala `q_n^(-4/5)`; il collo di
+bottiglia dell'upper globale resta il tunnel statico e modulare.
 
 #### 69. A Dynamical Spectral Lower Bound
 

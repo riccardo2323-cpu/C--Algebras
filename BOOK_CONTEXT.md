@@ -152,6 +152,9 @@ mode `m_n` of order `q_n^(2/5)` and a two-time dynamical obstruction, proving
 the intrinsic lower bound `cq_n^(-4/5)`. Thus
 `cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-1/2)` for the shift
 `epsilon_q=q^(-2)`. Matching the two exponents remains open.
+The dynamical comparison in Chapter 68 is sharper than the global tunnel:
+it already reaches the scale `q_n^(-4/5)`. The surviving `q_n^(-1/2)`
+upper exponent comes from the static algebraic and modular extent.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 

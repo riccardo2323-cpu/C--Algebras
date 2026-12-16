@@ -35404,7 +35404,7 @@ band-limited comparison and include that extra smoothing explicitly.
         L_{p,q}(\rho_{p,q}(b))
           \leq\left(1+C_F\frac Rq\right)L_{p/q}^{\mathrm F}(b).
       \end{equation}
-    \item If \(a\in F_{p,q}\) has Fourier support in \(S_R\), then there
+    \item If \(a=a^*\in F_{p,q}\) has Fourier support in \(S_R\), then there
       is a self-adjoint Fourier polynomial \(b\in A_{p/q}\), supported in
       \(S_{2R}\), such that
       \begin{align}
@@ -35583,12 +35583,24 @@ Lemmas \ref{lem:SpinorFourierSmoothing} and
       +\mathrm{DN}_{D_\theta^{\mathrm F}}(\eta)\bigr).
 \end{equation}
 Put
+\[
+  e_q=\frac{C_S}{R_q},
+  \qquad
+  \delta_q=C_Aq^{-1/2},
+\]
+where \(C_S\) is the constant in
+\eqref{eq:EffectiveSpinorSmoothing} and \(C_A\) dominates both the extent
+and the compression-commutator constants of
+Proposition~\ref{prop:EffectiveGradientTunnel}.  Put
 \begin{equation}\label{eq:EffectiveGraphTunnelScale}
   \gamma_q=C_G\left(\frac1{R_q}+\frac{R_q}{q}+q^{-2}  \right),
 \end{equation}
-where \(C_G\) is chosen larger than the constants in
-\eqref{eq:EffectiveSpinorSmoothing} and
-Lemma~\ref{lem:RelativeDiracEstimate}, and define
+where \(C_G\) is chosen larger than the constant in
+Lemma~\ref{lem:RelativeDiracEstimate} and so that
+\begin{equation}\label{eq:EffectiveGraphTunnelModularChoice}
+  \gamma_q\geq2e_q+2\delta_q.
+\end{equation}
+Define
 \begin{equation}\label{eq:EffectiveGraphTunnelDNorm}
   \mathrm{TN}_q(\xi,\eta)
    =\max\left\{
@@ -35623,9 +35635,16 @@ Lemma~\ref{lem:RelativeDiracEstimate}, and define
   Proposition~\ref{prop:DiscreteCalculusQuotientGraphNorms} and
   Theorem~\ref{thm:DiscreteCalculusMetricalTunnel}.  In the modular
   estimate, smooth the module vector, use the plateau of the effective
-  algebraic compression on the common window, and apply its
-  \(O(q^{-1/2})\) commutator estimate.  Division by \(\gamma_q\) leaves a
-  uniform modular constant.  Finally, the algebraic extent, the scalar
+  algebraic compression on the common window, and apply its commutator
+  estimate.  The action term contributes the usual leading constant one;
+  the two smoothing errors and the two algebraic or commutator errors add
+  at most
+  \[
+    \frac{2e_q+2\delta_q}{\gamma_q}\leq1
+  \]
+  by \eqref{eq:EffectiveGraphTunnelModularChoice}.  Thus the link component
+  has modular constant at most two, and hence at most the fixed constant
+  \(G_2\) of \eqref{eq:SpectralTunnelConstantsTwo}.  Finally, the algebraic extent, the scalar
   extent and \(\gamma_q\) are all \(O(q^{-1/2})\).
 \end{proof}
 
@@ -35641,8 +35660,8 @@ graph weights and avoid that loss.
 
 \begin{lemma}[Weighted dynamical comparison]
   \label{lem:WeightedDynamicalComparison}
-  There is \(C_U>0\) such that, for every \(0<\varepsilon<1\), every
-  \(0\leq t\leq\varepsilon^{-1}\), and graph-norm unit vectors
+  There is \(C_U>0\) such that, for every \(1\leq T\leq q^2\), every
+  \(0\leq t\leq T\), and graph-norm unit vectors
   \(\xi,\zeta\in\mathcal H_{p,q}\),
   \begin{equation}\label{eq:WeightedDynamicalComparison}
   \left|
@@ -35652,18 +35671,39 @@ graph weights and avoid that loss.
       \Theta_q\zeta
     \right\rangle
   \right|
-    \leq C_U\left(\frac1{q\varepsilon}
-      +\frac1{q^2\varepsilon}\right).
+    \leq C_U\left[
+      \frac1q+\frac T{q^2}
+      +\left(\frac T{q^2}\right)^{2/3}
+    \right].
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  The blockwise functional-calculus estimate gives
+  On a nonzero Fourier block write
+  \[
+    D_{p,q}^{\,0}(k)=r_q(k)H_q(k),
+    \qquad
+    D_\theta^{\mathrm F}(k)=|k|H(k),
+    \qquad H_q(k)^2=H(k)^2=1.
+  \]
+  The explicit forward symbols and Taylor's formula give, uniformly for
+  centered modes,
+  \[
+    \|H_q(k)-H(k)\|\leq C\frac{|k|}{q},
+    \qquad
+    |r_q(k)-|k||\leq C\frac{|k|^3}{q^2}.
+  \]
+  Since
+  \(e^{itrH}=\cos(tr)1+i\sin(tr)H\), the directional error does not grow
+  with time.  Including the scalar shift \(q^{-2}\) gives
   \[
     \|e^{itD_{p,q}(k)}-e^{itD_\theta^{\mathrm F}(k)}\|
-      \leq\min\left\{2,
-        t\left(q^{-2}+C\frac{|k|^2}{q}\right)\right\}.
+      \leq \frac t{q^2}+C\frac{|k|}{q}
+        +C\min\left\{2,\frac{t|k|^3}{q^2}\right\}.
   \]
+  The same estimate holds at the zero mode after omitting the last two
+  terms.
+
   By the two-sided spectral bounds,
   \[
     \sum_{k\in I_q^2}(1+|k|)^2\|\xi_k\|^2
@@ -35673,12 +35713,25 @@ graph weights and avoid that loss.
   matrix coefficient by
   \[
     C\sup_{k\in I_q^2}
-      \frac{\min\{2,t(q^{-2}+C|k|^2/q)\}}
+      \frac{tq^{-2}+C|k|/q
+        +C\min\{2,t|k|^3/q^2\}}
            {(1+|k|)^2}.
   \]
-  Since \(t\leq\varepsilon^{-1}\), this is at most the right-hand side of
-  \eqref{eq:WeightedDynamicalComparison}.
+  The first two terms are at most \(T/q^2\) and \(C/q\).  Put
+  \(a=T/q^2\leq1\).  Splitting the last supremum at
+  \(|k|=a^{-1/3}\) gives
+  \[
+    \sup_{r\geq0}
+      \frac{\min\{2,ar^3\}}{(1+r)^2}
+        \leq Ca^{2/3}.
+  \]
+  This proves \eqref{eq:WeightedDynamicalComparison}.
 \end{proof}
+
+In particular, with \(T=\varepsilon^{-1}\), the dynamical contribution is
+already \(O(\varepsilon)\) at the scale
+\(\varepsilon\asymp q^{-4/5}\).  This does not improve the global upper
+bound below, because the static tunnel still has extent \(O(q^{-1/2})\).
 
 \begin{theorem}[Global spectral upper bound]
   \label{thm:GlobalSpectralUpperBound}
@@ -35705,8 +35758,10 @@ graph weights and avoid that loss.
       \bigr)
       \leq C\varepsilon.
   \]
-  Indeed, \((q\varepsilon)^{-1}=C_0^{-1}q^{-1/2}\), while the shift term
-  is smaller.
+  Indeed, for \(T=\varepsilon^{-1}=C_0^{-1}q^{1/2}\), the three terms in
+  \eqref{eq:WeightedDynamicalComparison} are respectively
+  \(O(q^{-1})\), \(O(q^{-3/2})\), and \(O(q^{-1})\), hence are all
+  \(O(\varepsilon)\).
 
   The twist displacement is at most \(32\pi/q\) on the fuzzy Lip-unit
   ball by Proposition~\ref{prop:FuzzyTwistDisplacement}.  The target-set

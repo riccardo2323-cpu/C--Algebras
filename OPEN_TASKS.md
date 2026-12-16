@@ -249,6 +249,8 @@ gradient and graph-norm tunnel of extent `O(q_n^(-1/2))`.
 Chapter 68, **A Global Spectral Upper Bound**, is complete. It uses both
 graph weights in the matrix coefficients of the Dirac dynamics and proves
 `Lambda_spec <= Cq_n^(-1/2)` for the shift `epsilon_q=q^(-2)`.
+The refined radial--directional block decomposition shows that the dynamical
+separation alone is `O(q_n^(-4/5))`; the static tunnel remains the bottleneck.
 
 Chapter 69, **A Dynamical Spectral Lower Bound**, is complete. It proves a
 weighted coefficient budget and two-time cancellation, chooses
