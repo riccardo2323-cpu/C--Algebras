@@ -35239,41 +35239,677 @@ fuzzy-torus Dirac operator in
   remain visible in \eqref{eq:FuzzyZetaQuantitativeRate}.
 \end{remark}
 
-\section{What remains global and open}
+\section{From local rates to a global distance estimate}
 
-The preceding results are spectral: they use only the explicit eigenvalues.
-They do not give a quantitative bound for the twisted spectral propinquity.
-Theorem~\ref{thm:FuzzySpectralConvergenceAlongConvergents} proves that
-\[
-  \Lambda_{\kappa_2}^{\mathrm{spec}}
-  \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
-    \longrightarrow0,
-\]
-but its compression kernels and common graph-norm windows are chosen after a
-tolerance has been fixed.  The present argument does not turn those choices
-into a function of \(q_n\) and \(q_{n+1}\).
+The preceding results use the explicit eigenvalues and therefore do not yet
+bound the twisted spectral propinquity, which must compare multiplication,
+states, modules and dynamics simultaneously.  The qualitative tunnel of
+Chapter~62 contains enough information for an effective estimate, but its
+proof deliberately chose a Fourier window only after a tolerance had been
+fixed.  The next three chapters make those choices quantitative.
 
-\begin{remark}[Open problem: a global Diophantine spectral rate]
-  \label{prob:GlobalDiophantineSpectralRate}
-  Determine an explicit function \(F(q_n,q_{n+1})\to0\) for which
+There are two different mechanisms.  The algebraic and graph-norm parts of
+the tunnel balance a Jackson error \(R^{-1}\) against a mesh error \(R/q\),
+giving an upper bound of order \(q^{-1/2}\).  In the opposite direction, a
+single high-frequency matrix coefficient of the Dirac dynamics gives an
+intrinsic lower bound of order \(q^{-4/5}\).  No matching assertion will be
+made: the gap between these powers remains a genuine problem.
+
+\chapter{Effective Graph-Norm Tunnels}
+\label{chap:EffectiveGraphNormTunnels}
+
+For the remainder of Part~VII we make the quantitative choice
+\begin{equation}\label{eq:QuantitativeFuzzyShift}
+  \varepsilon_q=q^{-2}.
+\end{equation}
+It satisfies the convention of
+\eqref{eq:FuzzyDiracShiftConvention}.  All constants below are independent
+of \(p\), \(q\) and the continued-fraction index.
+
+\section{A quantitative algebraic tunnel}
+
+The action estimate proved in the source of the gradient tunnel gives, in
+dimension two,
+\begin{equation}\label{eq:GradientGaugeDisplacement}
+  \|\alpha_z(a)-a\|
+    \leq 4\operatorname{slen}(z)L_{p,q}(a),
+\end{equation}
+and the same estimate at the continuous endpoint.  It follows either from
+Lemma~3.4 of \cite{Latremoliere2026TwistedFuzzy}, or directly by telescoping
+the two coordinate actions and using
+Lemma~\ref{lem:FuzzyGradientComponentExtraction}.
+
+Let \(\Psi_m=J_m\otimes J_m\) be the Jackson kernel of Chapter~29, and
+write \(\mathcal J_m\) for the corresponding averaging map.  Its Fourier
+support is contained in \([-2m,2m]^2\).
+
+\begin{lemma}[Gradient Jackson estimates]
+  \label{lem:GradientJacksonEstimates}
+  There is a constant \(C_J>0\) such that, whenever \(q>4m\),
+  \begin{align}
+    L_{p,q}(\mathcal J_m(a))&\leq L_{p,q}(a),
+      \label{eq:GradientJacksonContraction}\\
+    \|a-\mathcal J_m(a)\|&\leq\frac{C_J}{m}L_{p,q}(a).
+      \label{eq:GradientJacksonApproximation}
+  \end{align}
+  The analogous estimates hold for \(L_\theta^{\mathrm F}\).
+\end{lemma}
+
+\begin{proof}
+  Gauge invariance of the CAR gradient gives
+  \(G_{p,q}(\alpha_z(a))=(\alpha_z\otimes\operatorname{id})(G_{p,q}(a))\).
+  Averaging against the positive normalized kernel therefore proves
+  \eqref{eq:GradientJacksonContraction}.  Equations
+  \eqref{eq:GradientGaugeDisplacement} and
+  \eqref{eq:JacksonMomentBound}, followed by Fubini's theorem, give
+  \eqref{eq:GradientJacksonApproximation}.  The discrete Jackson moment
+  differs from the continuous one by \(O(m/q^2)\), as in the proof of
+  Theorem~\ref{thm:JacksonSmoothing}; this term is bounded by \(C/m\) when
+  \(q>4m\).  The continuous proof is identical.
+\end{proof}
+
+For later reference put \(h_q=2\pi/q\) and
+\begin{equation}\label{eq:DiscreteSecondDifferenceSeminorm}
+  H_q(a)=\sum_{j=1}^2
+  \left\|
+    \frac{\alpha_{q,j}(a)-2a+\alpha_{q,j}^{-1}(a)}{h_q^2}
+  \right\|.
+\end{equation}
+
+\begin{lemma}[Second differences after smoothing]
+  \label{lem:SmoothedSecondDifferences}
+  There is \(C_2>0\) such that
+  \begin{equation}\label{eq:SmoothedSecondDifferenceBound}
+    H_q(\mathcal J_m(a))\leq C_2mL_{p,q}(a)
+  \end{equation}
+  whenever \(q>4m\).
+\end{lemma}
+
+\begin{proof}
+  The actions commute with the averaging map.  Move one discrete
+  difference from \(a\) to the Jackson kernel by discrete summation by
+  parts.  The resulting coefficient kernel has normalized \(\ell^1\)-norm
+  at most \(Cm\): this is the vector-valued Bernstein inequality obtained
+  from Lemma~\ref{lem:ScalarBernsteinInequality}, applied after a norming
+  functional.  The remaining first difference of \(a\) has norm at most
+  \(2L_{p,q}(a)\) by
+  Lemma~\ref{lem:FuzzyGradientComponentExtraction}.  Summing the two
+  coordinates proves \eqref{eq:SmoothedSecondDifferenceBound}.
+\end{proof}
+
+The following elementary interpolation estimate is the quantitative form
+of the fibre-lifting step used in the gradient tunnel.  In the matrix-bundle
+model of the rational rotation algebra, divide every fundamental square
+along the diagonal from \((h_q,0)\) to \((0,h_q)\), interpolate affinely on
+the two triangles, and extend equivariantly.
+
+\begin{lemma}[Piecewise-affine gradient lift]
+  \label{lem:PiecewiseAffineGradientLift}
+  Let \(E_q(a)\) denote the equivariant piecewise-affine section with
+  vertex values
   \[
+    a,\quad\alpha_{q,1}(a),\quad\alpha_{q,2}(a),\quad
+    \alpha_{q,1}\alpha_{q,2}(a).
+  \]
+  Then
+  \begin{equation}\label{eq:PiecewiseAffineGradientLift}
+    L_{p/q}^{\mathrm F}(E_q(a))
+      \leq L_{p,q}(a)+h_qH_q(a).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Set
+  \[
+    A_j=\frac{\alpha_{q,j}(a)-a}{h_q},
+    \qquad
+    B_j=\frac{a-\alpha_{q,j}^{-1}(a)}{h_q},
+    \qquad J_j=c_j-c_j^*.
+  \]
+  On the first triangle the continuous gradient is
+  \(K(A_1,A_2)=A_1\otimes J_1+A_2\otimes J_2\); on the second it is an
+  automorphic image of \(K(B_1,B_2)\).  Since
+  \[
+    K(A_1,A_2)-G_{p,q}(a)
+      =\sum_j(B_j-A_j)\otimes c_j^*,
+  \]
+  and similarly
+  \[
+    K(B_1,B_2)-G_{p,q}(a)
+      =\sum_j(B_j-A_j)\otimes c_j,
+  \]
+  both gradients have norm at most
+  \(L_{p,q}(a)+\sum_j\|A_j-B_j\|\).  Finally,
+  \[
+    A_j-B_j=h_q
+      \frac{\alpha_{q,j}(a)-2a+\alpha_{q,j}^{-1}(a)}{h_q^2},
+  \]
+  which proves the assertion.  Weak derivatives may be used on the
+  triangle boundaries, a null set for the essential supremum defining the
+  Lipschitz seminorm.
+\end{proof}
+
+The affine lift is not a trigonometric polynomial.  This matters: the
+represented parameter-transport estimate of Part~IV may only be applied
+after a Fourier cut-off.  We therefore record both directions of the
+band-limited comparison and include that extra smoothing explicitly.
+
+\begin{lemma}[Band-limited fibre comparison]
+  \label{lem:BandLimitedGradientFibreComparison}
+  There is a constant \(C_F>0\) with the following properties whenever
+  \(q>4R\).
+  \begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item If \(b\in A_{p/q}\) has Fourier support in \(S_R\), then
+      \begin{equation}\label{eq:BandLimitedGradientQuotient}
+        L_{p,q}(\rho_{p,q}(b))
+          \leq\left(1+C_F\frac Rq\right)L_{p/q}^{\mathrm F}(b).
+      \end{equation}
+    \item If \(a\in F_{p,q}\) has Fourier support in \(S_R\), then there
+      is a self-adjoint Fourier polynomial \(b\in A_{p/q}\), supported in
+      \(S_{2R}\), such that
+      \begin{align}
+        \|\rho_{p,q}(b)-a\|
+          &\leq \frac{C_F}{R}L_{p,q}(a),
+          \label{eq:BandLimitedGradientLiftNorm}\\
+        L_{p/q}^{\mathrm F}(b)
+          &\leq\left(1+C_F\frac Rq\right)L_{p,q}(a).
+          \label{eq:BandLimitedGradientLiftSeminorm}
+      \end{align}
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  For (i), write the forward and backward edge quotients as integrals of
+  the continuous derivatives.  If \(x\) is the chosen fibre point, then
+  \[
+    \frac{\alpha_{h_qe_j}(b)-b}{h_q}(x)
+      =\frac1{h_q}\int_0^{h_q}
+        \alpha_{te_j}(\delta_jb)(x)\,dt,
+  \]
+  and there is an analogous formula for the backward quotient.  Replace
+  each integrand by \(\delta_jb(x)\).  Component extraction for the CAR
+  gradient bounds every \(\|\delta_jb\|\) by
+  \(L_{p/q}^{\mathrm F}(b)\), while the vector-valued Bernstein inequality
+  bounds \(\|\delta_\ell\delta_jb\|\) by
+  \(CRL_{p/q}^{\mathrm F}(b)\).  The total replacement error is therefore
+  at most \(Ch_qR L_{p/q}^{\mathrm F}(b)\).  At the common vertex the
+  forward and backward expressions both equal the continuous CAR gradient;
+  taking norms proves \eqref{eq:BandLimitedGradientQuotient}.
+
+  For (ii), start with the affine section \(E_q(a)\) of
+  Lemma~\ref{lem:PiecewiseAffineGradientLift}.  Since \(a\) is supported
+  in \(S_R\), discrete summation by parts and the same vector-valued
+  Bernstein estimate as in Lemma~\ref{lem:SmoothedSecondDifferences} give
+  \(H_q(a)\leq CRL_{p,q}(a)\).  Hence
+  \eqref{eq:PiecewiseAffineGradientLift} gives
+  \[
+    L_{p/q}^{\mathrm F}(E_q(a))
+      \leq\left(1+C\frac Rq\right)L_{p,q}(a).
+  \]
+  Apply the continuous Jackson map of bandwidth \(2R\) to \(E_q(a)\).
+  It contracts the continuous gradient.  Its first-moment estimate and
+  the preceding inequality show that it changes every fibre value by at
+  most \(C R^{-1}L_{p,q}(a)\).  The resulting section is the required
+  polynomial \(b\).  Averaging commutes with the involution, so \(b\) is
+  self-adjoint whenever \(a\) is.
+\end{proof}
+
+The restriction to a Fourier window in this lemma is essential.  It does
+not assert the false existence of fibre sections whose \(C^1\)-norms are
+asymptotically contractive on the whole matrix algebra.
+
+Combining the lemma with the preceding Jackson estimates and rescaling the
+centered part of each target gives the following effective version of
+Proposition~\ref{prop:GradientTunnelData}.
+
+\begin{proposition}[Effective gradient tunnel]
+  \label{prop:EffectiveGradientTunnel}
+  Let \(p_n/q_n\) be the convergents of \(\theta\).  There is a universal
+  constant \(C_A>0\) such that, for every sufficiently large \(q=q_n\),
+  there is a quantum metric tunnel
+  \[
+    \tau_q^{\mathrm{alg}}
+      =(F_{p,q}\oplus A_\theta,T_q,j_{p,q},j_\theta)
+  \]
+  for the gradient seminorms whose extent satisfies
+  \begin{equation}\label{eq:EffectiveGradientTunnelExtent}
+    \chi(\tau_q^{\mathrm{alg}})\leq C_Aq^{-1/2}.
+  \end{equation}
+  Its common representation and compression may be chosen so that the
+  compression is the identity on the Fourier window of radius
+  \(2R_q\), where \(R_q=4\lfloor q^{1/2}/64\rfloor\), and its commutator with represented
+  gradient-Lipschitz elements is at most \(C_Aq^{-1/2}\).
+\end{proposition}
+
+\begin{proof}
+  We spell out the dependence which was qualitative in
+  Proposition~\ref{prop:GradientTunnelData}.  Smooth both endpoint
+  Lip-balls with \(\Psi_m\), where \(R=4m\).  Lemma
+  \ref{lem:GradientJacksonEstimates} costs \(C/R\).
+  Lemma~\ref{lem:BandLimitedGradientFibreComparison} then gives targets in
+  both directions with seminorm loss \(1+CR/q\) and norm error \(C/R\).
+  Divide the centered part by \(1+CR/q\).  The uniform radius estimate,
+  proved as in Lemma~\ref{lem:UniformCenteredLipRadius} using
+  \eqref{eq:GradientGaugeDisplacement}, shows that this rescaling costs at
+  most \(CR/q\) in norm.  Thus the two directed reach errors at the
+  rational step are bounded by \(C(R^{-1}+R/q)\).
+
+  The gauge-equivariant Gaussian maps of
+  Theorem~\ref{thm:GaussianParameterTransport} are completely positive and
+  intertwine both derivations.  Their matrix amplifications therefore
+  contract the CAR gradient, so they transport the preceding targets from
+  \(p/q\) to \(\theta\) without increasing their seminorms.  Proposition
+  \ref{prop:GaussianRegularTransport} contributes
+  \[
+    C\left|\theta-\frac pq\right|(N+M+2R).
+  \]
+  The remaining pivot and height estimates are unchanged from the proof of
+  Theorem~\ref{thm:MasterEffectiveBridgeBound}; they use only gauge
+  displacement, Fourier bandwidth and the uniform centered radius.  Thus
+  the extent is bounded by
+  \[
+    C\left(
+      \frac1R+\frac Rq+\frac RM
+      +\left|\theta-\frac pq\right|(N+M+2R)+H_J(j,q)
+    \right).
+  \]
+  Choose
+  \[
+    R=4\left\lfloor\frac{q^{1/2}}{64}\right\rfloor,
+    \qquad M=R^2,\qquad j=\left\lfloor\frac q{16}\right\rfloor,
+    \qquad N=2j.
+  \]
+  The size conditions of
+  Theorem~\ref{thm:MasterEffectiveBridgeBound} hold for large \(q\),
+  \(H_J(j,q)=O(q^{-1})\), and
+  \(|\theta-p/q|\leq q^{-2}\).  Every displayed term is therefore
+  \(O(q^{-1/2})\).  The same pivot has a plateau containing the Jackson
+  window; the commutator estimate in
+  \eqref{eq:GradientTunnelCompressionCommutator} has the same bound.
+\end{proof}
+
+\section{Relative control of the Dirac operators}
+
+The absolute window estimate \eqref{eq:FuzzyDiracFixedWindowBound} is too
+coarse at a growing radius.  The graph norm supplies one power of the
+frequency and converts it into a relative estimate.
+
+\begin{lemma}[Relative Dirac estimate]
+  \label{lem:RelativeDiracEstimate}
+  Let \(P_R\) denote the projection onto \(\mathcal Q_R\), with \(q>2R\).
+  There is \(C_D>0\) such that
+  \begin{align}
+    \|(D_\theta^{\mathrm F}\Theta_q-\Theta_qD_{p,q})P_R\xi\|
+      &\leq C_D\left(\frac Rq+q^{-2}\right)
+        \mathrm{DN}_{D_{p,q}}(\xi),
+        \label{eq:RelativeDiracFiniteToFlat}\\
+    \|(D_{p,q}\Theta_q^*-\Theta_q^*D_\theta^{\mathrm F})P_R\eta\|
+      &\leq C_D\left(\frac Rq+q^{-2}\right)
+        \mathrm{DN}_{D_\theta^{\mathrm F}}(\eta).
+        \label{eq:RelativeDiracFlatToFinite}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  On the \(k\)-th block,
+  \[
+    \|D_{p,q}^{\,0}(k)-D_\theta^{\mathrm F}(k)\|
+      \leq C\frac{|k|^2}{q}.
+  \]
+  This follows from
+  \(|e^{ix}-1-ix|\leq x^2/2\) for \(|x|\leq\pi\) and the CAR norm
+  formula.  On nonzero centred modes,
+  \(r_q(k)\geq2|k|/\pi\) by
+  Lemma~\ref{lem:FuzzySpectrumGaussianMajorant}.  Hence
+  \[
+    \frac{|k|^2}{q}\|\xi_k\|
+      \leq C\frac Rq\|D_{p,q}^{\,0}\xi_k\|.
+  \]
+  Square and sum over the orthogonal blocks.  Replacing \(D_{p,q}^{\,0}\)
+  by \(D_{p,q}\) costs at most \(q^{-2}\|\xi\|\), proving the first
+  estimate.  The second is identical.
+\end{proof}
+
+Take the Jackson polynomial used in
+Proposition~\ref{prop:EffectiveGradientTunnel}; denote the corresponding
+spinor smoothing operators by \(v_{p,q}^{f_q}\) and \(v_\theta^{f_q}\).
+Lemmas \ref{lem:SpinorFourierSmoothing} and
+\ref{lem:GradientJacksonEstimates} give
+\begin{equation}\label{eq:EffectiveSpinorSmoothing}
+  \|\xi-v_{p,q}^{f_q}\xi\|
+    +\|\eta-v_\theta^{f_q}\eta\|
+  \leq \frac C{R_q}
+    \bigl(\mathrm{DN}_{D_{p,q}}(\xi)
+      +\mathrm{DN}_{D_\theta^{\mathrm F}}(\eta)\bigr).
+\end{equation}
+Put
+\begin{equation}\label{eq:EffectiveGraphTunnelScale}
+  \gamma_q=C_G\left(\frac1{R_q}+\frac{R_q}{q}+q^{-2}  \right),
+\end{equation}
+where \(C_G\) is chosen larger than the constants in
+\eqref{eq:EffectiveSpinorSmoothing} and
+Lemma~\ref{lem:RelativeDiracEstimate}, and define
+\begin{equation}\label{eq:EffectiveGraphTunnelDNorm}
+  \mathrm{TN}_q(\xi,\eta)
+   =\max\left\{
+      \mathrm{DN}_{D_{p,q}}(\xi),
+      \mathrm{DN}_{D_\theta^{\mathrm F}}(\eta),
+      \gamma_q^{-1}\|\Theta_q\xi-\eta\|
+    \right\}.
+\end{equation}
+
+\begin{proposition}[Effective quotient graph norms]
+  \label{prop:EffectiveQuotientGraphNorms}
+  The coordinate projections for \(\mathrm{TN}_q\) have the quotient
+  graph norms.  Together with the algebraic tunnel of
+  Proposition~\ref{prop:EffectiveGradientTunnel} and the scalar tunnel
+  \(Q_q(z,w)=\gamma_q^{-1}|z-w|\), they form a metrical tunnel
+  \(\Upsilon_q\) satisfying
+  \begin{equation}\label{eq:EffectiveMetricalTunnelExtent}
+    \chi(\Upsilon_q)\leq C_Mq^{-1/2}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  If \(\mathrm{DN}_{D_{p,q}}(\xi)\leq1\), smooth \(\xi\), identify the
+  resulting window by \(\Theta_q\), and divide by
+  \(1+C_D(R_q/q+q^{-2})\).  Lemma
+  \ref{lem:RelativeDiracEstimate} gives a continuous vector of graph norm
+  at most one, while \eqref{eq:EffectiveSpinorSmoothing} shows that its
+  Hilbert distance from \(\Theta_q\xi\) is at most \(\gamma_q\).  This
+  proves one quotient property; the reverse direction is identical.
+
+  Compactness and the inner-product estimate are proved exactly as in
+  Proposition~\ref{prop:DiscreteCalculusQuotientGraphNorms} and
+  Theorem~\ref{thm:DiscreteCalculusMetricalTunnel}.  In the modular
+  estimate, smooth the module vector, use the plateau of the effective
+  algebraic compression on the common window, and apply its
+  \(O(q^{-1/2})\) commutator estimate.  Division by \(\gamma_q\) leaves a
+  uniform modular constant.  Finally, the algebraic extent, the scalar
+  extent and \(\gamma_q\) are all \(O(q^{-1/2})\).
+\end{proof}
+
+\chapter{A Global Spectral Upper Bound}
+\label{chap:GlobalSpectralUpperBound}
+
+The metrical tunnel of the preceding chapter already controls algebras,
+modules and twists.  The remaining point is to estimate the Dirac dynamics
+on a time interval whose length is the reciprocal of the desired error.
+Taking the operator norm of the blockwise Dirac error before using the graph
+norm loses one power of the frequency.  Matrix coefficients retain both
+graph weights and avoid that loss.
+
+\begin{lemma}[Weighted dynamical comparison]
+  \label{lem:WeightedDynamicalComparison}
+  There is \(C_U>0\) such that, for every \(0<\varepsilon<1\), every
+  \(0\leq t\leq\varepsilon^{-1}\), and graph-norm unit vectors
+  \(\xi,\zeta\in\mathcal H_{p,q}\),
+  \begin{equation}\label{eq:WeightedDynamicalComparison}
+  \left|
+    \left\langle
+      \bigl(\Theta_qe^{itD_{p,q}}
+       -e^{itD_\theta^{\mathrm F}}\Theta_q\bigr)\xi,
+      \Theta_q\zeta
+    \right\rangle
+  \right|
+    \leq C_U\left(\frac1{q\varepsilon}
+      +\frac1{q^2\varepsilon}\right).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The blockwise functional-calculus estimate gives
+  \[
+    \|e^{itD_{p,q}(k)}-e^{itD_\theta^{\mathrm F}(k)}\|
+      \leq\min\left\{2,
+        t\left(q^{-2}+C\frac{|k|^2}{q}\right)\right\}.
+  \]
+  By the two-sided spectral bounds,
+  \[
+    \sum_{k\in I_q^2}(1+|k|)^2\|\xi_k\|^2
+      \leq C\mathrm{DN}_{D_{p,q}}(\xi)^2,
+  \]
+  and similarly for \(\zeta\).  Cauchy--Schwarz therefore bounds the
+  matrix coefficient by
+  \[
+    C\sup_{k\in I_q^2}
+      \frac{\min\{2,t(q^{-2}+C|k|^2/q)\}}
+           {(1+|k|)^2}.
+  \]
+  Since \(t\leq\varepsilon^{-1}\), this is at most the right-hand side of
+  \eqref{eq:WeightedDynamicalComparison}.
+\end{proof}
+
+\begin{theorem}[Global spectral upper bound]
+  \label{thm:GlobalSpectralUpperBound}
+  Let \(p_n/q_n\) be the continued-fraction convergents of an irrational
+  \(\theta\), and use the shift \(\varepsilon_{q_n}=q_n^{-2}\).  There is
+  a constant \(C_+>0\) such that, for all sufficiently large \(n\),
+  \begin{equation}\label{eq:GlobalSpectralUpperBound}
     \Lambda_{\kappa_2}^{\mathrm{spec}}
     \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
-      \leq F(q_n,q_{n+1}).
-  \]
-  In particular, determine whether the finer arithmetic scale
-  \((q_nq_{n+1})^{-1}\), visible in the cocycle error, survives the
-  simultaneous optimization of Fourier smoothing, graph-norm compression,
-  Dirac dynamics and twist separation.
-\end{remark}
+      \leq C_+q_n^{-1/2}.
+  \end{equation}
+\end{theorem}
 
-The distinction is now sharp.  The eigenvalue, heat and zeta estimates are
-proved quantitative consequences of the explicit fuzzy spectrum.  A global
-spectral-propinquity rate must also compare multiplication, states, modules
-and dynamics, and is not asserted here.  Likewise, no convergence of the
-conformally deformed modular curvature from Chapters~54--55 follows from the
-flat estimates of this part.  Those questions belong to a later geometric
-approximation problem.
+\begin{proof}
+  Put \(\varepsilon=C_0q^{-1/2}\), with \(C_0\) larger than the constants
+  in Proposition~\ref{prop:EffectiveQuotientGraphNorms}.  Common lifts in
+  the metrical tunnel differ in Hilbert norm by \(O(\varepsilon)\).
+  Lemma~\ref{lem:WeightedDynamicalComparison}, applied to both vectors in
+  a matrix coefficient, gives
+  \[
+    \operatorname{sep}_{\Upsilon_q}
+      \bigl((e^{itD_{p,q}})_{0\leq t\leq\varepsilon^{-1}},
+            (e^{itD_\theta^{\mathrm F}})_{0\leq t\leq\varepsilon^{-1}}
+      \bigr)
+      \leq C\varepsilon.
+  \]
+  Indeed, \((q\varepsilon)^{-1}=C_0^{-1}q^{-1/2}\), while the shift term
+  is smaller.
+
+  The twist displacement is at most \(32\pi/q\) on the fuzzy Lip-unit
+  ball by Proposition~\ref{prop:FuzzyTwistDisplacement}.  The target-set
+  module estimate then bounds the twist separation by the sum of this term
+  and a fixed multiple of the metrical extent, hence by \(C\varepsilon\).
+  Increasing \(C_0\) once more gives
+  \[
+    \mu(\Upsilon_q;C_0q^{-1/2})\leq C_0q^{-1/2}.
+  \]
+  Definition~\ref{def:TwistedSpectralPropinquity} proves
+  \eqref{eq:GlobalSpectralUpperBound}.
+\end{proof}
+
+\chapter{A Dynamical Spectral Lower Bound}
+\label{chap:DynamicalSpectralLowerBound}
+
+The preceding upper estimate comes from one explicit tunnel.  We now obtain
+a lower bound valid for every spectral tunnel.  The obstruction is a fuzzy
+eigenvalue which lies very close to an integer continuum eigenvalue, but not
+so close that its phase remains invisible throughout the time interval in
+the definition of magnitude.
+
+\section{A continuum gap near an integer radius}
+
+The spectrum of the amplified flat Dirac operator is
+\(\{\pm|k|:k\in\mathbb Z^2\}\), with multiplicities.  If \(m\geq2\) is an
+integer and \(\mu\neq m\) is another spectral value, then
+\begin{equation}\label{eq:IntegerRadiusSpectralGap}
+  |\mu-m|\geq\frac1{4m}.
+\end{equation}
+Indeed, for \(\mu=\sqrt N\in[m/2,2m]\),
+\[
+  |\sqrt N-m|=\frac{|N-m^2|}{\sqrt N+m}\geq\frac1{3m},
+\]
+unless \(N=m^2\); outside this interval the estimate is immediate.
+
+\begin{lemma}[Weighted coefficient budget]
+  \label{lem:WeightedCoefficientBudget}
+  If \(\eta,\zeta\) belong to the graph-norm unit ball of
+  \(D_\theta^{\mathrm F}\), and
+  \[
+    g(t)=\langle e^{itD_\theta^{\mathrm F}}\eta,\zeta\rangle
+      =\sum_{\mu\in\operatorname{Sp}(D_\theta^{\mathrm F})}
+        c_\mu e^{it\mu},
+  \]
+  then
+  \begin{equation}\label{eq:WeightedCoefficientBudget}
+    \sum_\mu(1+|\mu|)^2|c_\mu|\leq1.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  If \(P_\mu\) is the spectral projection at \(\mu\), then
+  \(c_\mu=\langle P_\mu\eta,P_\mu\zeta\rangle\).  Cauchy--Schwarz gives
+  \[
+  \begin{split}
+    \sum_\mu(1+|\mu|)^2|c_\mu|
+      &\leq
+      \|(1+|D_\theta^{\mathrm F}|)\eta\|
+      \|(1+|D_\theta^{\mathrm F}|)\zeta\|\\
+      &\leq
+      \mathrm{DN}_{D_\theta^{\mathrm F}}(\eta)
+      \mathrm{DN}_{D_\theta^{\mathrm F}}(\zeta).
+  \end{split}
+  \]
+\end{proof}
+
+For \(T>0\), define the centred time average
+\begin{equation}\label{eq:CentredTimeAverage}
+  \mathcal A_T(h)=\frac1T\int_0^Te^{-imt}h(t)\,dt.
+\end{equation}
+
+\begin{lemma}[Two-time cancellation]
+  \label{lem:TwoTimeCancellation}
+  Suppose \(d\asymp m^{-2}\), and put
+  \(T_1=\pi/d\), \(T_2=2\pi/d\).  For every coefficient function \(g\)
+  satisfying \eqref{eq:WeightedCoefficientBudget},
+  \begin{equation}\label{eq:TwoTimeCancellation}
+    |\mathcal A_{T_1}(g)-\mathcal A_{T_2}(g)|\leq Cm^{-3}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The contribution of the eigenvalue \(m\) cancels between the two
+  averages.  For \(\mu\neq m\), each averaging kernel is bounded by
+  \(2/(T|\mu-m|)\).  On \(m/2\leq\mu\leq2m\), use
+  \eqref{eq:IntegerRadiusSpectralGap} and
+  \(\sum|c_\mu|\leq C/m^2\); this contributes at most \(C/(T_1m)\).
+  Outside that interval, \(|\mu-m|\geq cm\) and
+  \(\sum|c_\mu|\leq1\), giving the same bound.  Since
+  \(T_1\asymp m^2\), the result follows.
+\end{proof}
+
+\section{The optimized fuzzy mode}
+
+Choose a fixed \(\alpha>0\), sufficiently small, and put
+\begin{equation}\label{eq:LowerBoundOptimizedMode}
+  m_q=\left\lfloor\alpha q^{2/5}\right\rfloor.
+\end{equation}
+On the mode \((m_q,0)\), take the positive fuzzy eigenvalue
+\begin{equation}\label{eq:LowerBoundFuzzyEigenvalue}
+  \lambda_q=\frac q\pi\sin\frac{\pi m_q}{q}+q^{-2},
+  \qquad d_q=m_q-\lambda_q.
+\end{equation}
+Taylor's formula gives
+\begin{equation}\label{eq:LowerBoundDetuning}
+  d_q=\frac{\pi^2m_q^3}{6q^2}
+       +O\left(\frac{m_q^5}{q^4}\right)-q^{-2},
+  \qquad
+  d_q\asymp m_q^{-2}\asymp q^{-4/5}.
+\end{equation}
+
+Let \(v_q\) be a unit eigenvector for \(\lambda_q\), and set
+\begin{equation}\label{eq:LowerBoundGraphVector}
+  \xi_q=\frac{v_q}{1+\lambda_q}.
+\end{equation}
+Then \(\mathrm{DN}_{D_{p,q}}(\xi_q)=1\), and
+\begin{equation}\label{eq:LowerBoundFuzzyCoefficient}
+  \langle e^{itD_{p,q}}\xi_q,\xi_q\rangle
+    =A_qe^{it\lambda_q},
+  \qquad A_q=(1+\lambda_q)^{-2}\asymp m_q^{-2}.
+\end{equation}
+
+\begin{theorem}[Intrinsic dynamical lower bound]
+  \label{thm:IntrinsicDynamicalLowerBound}
+  There is \(c_->0\) such that, for all sufficiently large \(q\) and all
+  \(p\) relatively prime to \(q\),
+  \begin{equation}\label{eq:IntrinsicDynamicalLowerBound}
+    \Lambda_{\kappa_2}^{\mathrm{spec}}
+    \bigl(\mathbb S_{p,q},\mathbb S_\theta^{\mathrm F}\bigr)
+      \geq c_-q^{-4/5}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Let \(\tau\) be any spectral tunnel with
+  \(\mu(\tau;\varepsilon)\leq\varepsilon\).  By the quotient graph-norm
+  property, \(\xi_q\) has a common lift of middle D-norm at most one.
+  The Hausdorff condition in the dynamical separation supplies continuous
+  graph-norm unit vectors \(\eta,\zeta\) such that
+  \begin{equation}\label{eq:LowerBoundCoefficientMatching}
+    \left|
+      A_qe^{it\lambda_q}
+       -\langle e^{itD_\theta^{\mathrm F}}\eta,\zeta\rangle
+    \right|\leq\varepsilon
+  \end{equation}
+  for \(0\leq t\leq\varepsilon^{-1}\).  Here the second continuous vector
+  is the endpoint projection of the common test lift of \(\xi_q\); both
+  graph norms are at most one.
+
+  Suppose first that \(\varepsilon\leq c_0m_q^{-2}\), where \(c_0\) is
+  small enough that \(T_2=2\pi/d_q\leq\varepsilon^{-1}\).  Apply the two
+  averages of Lemma~\ref{lem:TwoTimeCancellation} to
+  \eqref{eq:LowerBoundCoefficientMatching}.  Since
+  \[
+    \left|
+      \mathcal A_{T_1}(A_qe^{it\lambda_q})
+       -\mathcal A_{T_2}(A_qe^{it\lambda_q})
+    \right|=\frac{2A_q}{\pi},
+  \]
+  we obtain
+  \[
+    \frac{2A_q}{\pi}\leq2\varepsilon+Cm_q^{-3}.
+  \]
+  Since \(A_q\geq c/m_q^2\), this implies
+  \(\varepsilon\geq c_1m_q^{-2}\) for large \(q\).  If the initial
+  assumption \(\varepsilon\leq c_0m_q^{-2}\) fails, the same conclusion
+  holds after decreasing \(c_1\).  Thus every admissible spectral tunnel
+  has parameter at least \(c_1m_q^{-2}\).  Taking the infimum and using
+  \eqref{eq:LowerBoundOptimizedMode} proves the theorem.
+\end{proof}
+
+\begin{corollary}[The proved quantitative bracket]
+  \label{cor:ProvedSpectralPropinquityBracket}
+  Along the convergents \(p_n/q_n\) of \(\theta\), with the shift
+  \(\varepsilon_{q_n}=q_n^{-2}\), there are constants \(c,C>0\) such that
+  \begin{equation}\label{eq:ProvedSpectralPropinquityBracket}
+    cq_n^{-4/5}
+      \leq
+    \Lambda_{\kappa_2}^{\mathrm{spec}}
+      \bigl(\mathbb S_{p_n,q_n},\mathbb S_\theta^{\mathrm F}\bigr)
+      \leq
+    Cq_n^{-1/2}
+  \end{equation}
+  for all sufficiently large \(n\).
+\end{corollary}
+
+\begin{proof}
+  Combine Theorems~\ref{thm:GlobalSpectralUpperBound} and
+  \ref{thm:IntrinsicDynamicalLowerBound}.
+\end{proof}
+
+The exponents in \eqref{eq:ProvedSpectralPropinquityBracket} have different
+origins.  The upper exponent \(1/2\) is the optimum of the proved static
+majorant \(R^{-1}+R/q\); it is not asserted to be intrinsic.  The lower
+exponent \(4/5\) is the optimum of the single-mode dynamical obstruction
+\(\min\{m^{-2},m^3/q^2\}\).  Closing the gap would require a new tunnel,
+not the false assumption that the fibre quotient admits an asymptotically
+contractive \(C^1\)-section.  No such section is used above.
+
+Likewise, no convergence of the conformally deformed modular curvature from
+Chapters~54--55 follows from these flat estimates.  That question belongs to
+a later geometric approximation problem.
 
 \clearpage\thispagestyle{empty}
 \appendix

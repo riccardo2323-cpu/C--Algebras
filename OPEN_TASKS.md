@@ -174,7 +174,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 593 PDF pages.
+- Current length: 605 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -183,7 +183,7 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is
-complete through Chapter 66. Its precise target and dependency chain are
+complete through Chapter 69. Its precise target and dependency chain are
 recorded in `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
 The established destination is the convergence, in the twisted spectral
@@ -239,8 +239,22 @@ pole, and the noncommutation of the finite and short-time limits.
 Chapter 66, **Diophantine Rates and the Double-Scaling Problem**, is complete.
 It proves the fixed and growing Fourier-window estimates, the three heat
 regimes determined by `t_nq_n^2`, the explicit critical crossover functions,
-and a quantitative reduced-zeta estimate. It keeps the explicit global
-spectral-propinquity rate as an open problem.
+and a quantitative reduced-zeta estimate.
+
+Chapter 67, **Effective Graph-Norm Tunnels**, is complete. It proves
+quantitative Jackson and second-difference estimates, corrects the affine
+fibre lift by a necessary second smoothing step, and obtains an effective
+gradient and graph-norm tunnel of extent `O(q_n^(-1/2))`.
+
+Chapter 68, **A Global Spectral Upper Bound**, is complete. It uses both
+graph weights in the matrix coefficients of the Dirac dynamics and proves
+`Lambda_spec <= Cq_n^(-1/2)` for the shift `epsilon_q=q^(-2)`.
+
+Chapter 69, **A Dynamical Spectral Lower Bound**, is complete. It proves a
+weighted coefficient budget and two-time cancellation, chooses
+`m_n` of order `q_n^(2/5)`, and obtains the tunnel-independent estimate
+`Lambda_spec >= cq_n^(-4/5)`. The two bounds do not match; closing the
+exponent gap remains open.
 
 The Part VII source packet now present in `Biblio/` contains:
 
@@ -252,11 +266,13 @@ The Part VII source packet now present in `Biblio/` contains:
 - Barrett--Gaunt on finite spectral triples for the fuzzy torus;
 - Barrett--Druce--Glaser on spectral estimators and zeta convergence.
 
-Chapters 65--66 must keep three statuses distinct: results already proved for
+Chapters 65--69 must keep three statuses distinct: results already proved for
 other finite Dirac models, extensions proved in the book for the selected
 twisted model, and research targets not yet established. In particular, no
-explicit global spectral-propinquity rate or fuzzy convergence of modular
-scalar curvature has yet been certified by the present literature search.
+fuzzy convergence of modular scalar curvature has yet been certified by the
+present literature search. The quantitative spectral bracket in Chapters
+67--69 is proved in the book rather than attributed to an existing theorem;
+its upper and lower exponents are not claimed to be optimal.
 
 ## Longer-term targets
 
@@ -268,10 +284,9 @@ scalar curvature has yet been certified by the present literature search.
 - Identify statements that are open, folklore, or insufficiently explored.
 - Reserve claims of originality for results that are genuinely supported; do
   not present a speculative observation as an original theorem.
-- First derive the explicit low-frequency estimate of order `R^2/q` for the
-  finite-difference symbol and combine it with
-  `|theta-p_n/q_n|<1/(q_n q_(n+1))`. Only after the complete tunnel estimates
-  close may this be promoted to a quantitative spectral-propinquity theorem.
+- Investigate whether the exponent gap between the proved lower bound
+  `q_n^(-4/5)` and upper bound `q_n^(-1/2)` can be closed without assuming a
+  false asymptotically contractive global `C^1` fibre section.
 - Keep the Hofstadter-butterfly direction parked for a later part: certified
   spectral gaps, effective local Lipschitz control, and K0/Chern gap labels.
   It must not interrupt the present spectral-approximation arc.

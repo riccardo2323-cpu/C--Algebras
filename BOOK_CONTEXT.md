@@ -26,12 +26,12 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 66, **Diophantine Rates and the Double-Scaling Problem**. Appendix A supplies the functional-
+through Chapter 69, **A Dynamical Spectral Lower Bound**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 593 pages.
+topologies. The current PDF has 605 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -39,8 +39,8 @@ analysis with effective height estimates, a proved universal rate, and a
 careful separation between limitations of the present majorant and intrinsic
 optimality questions.
 
-The architecture of Part VII has now been fixed. It will be a substantial
-block, provisionally Chapters 56--66, devoted to differential and spectral
+The architecture of Part VII is now a substantial block, Chapters 56--69,
+devoted to differential and spectral
 approximation of the quantum torus. Its established central theorem is
 Latrémolière's 2026 convergence of the natural two-sided discrete calculus on
 fuzzy tori to an amplification of the standard flat spectral triple, in the
@@ -134,14 +134,24 @@ of the limiting pole and spectral dimension. It also proves that the finite
 and continuum short-time limits do not commute for the scale-dependent
 spectral dimension and variance.
 
-Chapter 66 completes Part VII. It separates the `O(R^2/q_n)` differential
+Chapter 66 separates the `O(R^2/q_n)` differential
 window error from the `O(R^2/(q_nq_(n+1)))` cocycle error, proves the complete
 three-regime heat theorem governed by `t_nq_n^2`, derives the explicit
 critical crossover functions for spectral dimension and variance, and proves
 quantitative reduced-zeta convergence with the threshold at `Re(s)=4`. It
 also proves that the unlocalized spectral quantities are blind to the
-numerator `p_n`, and leaves an explicit global Diophantine rate for the
-twisted spectral propinquity as an open problem.
+numerator `p_n`.
+
+Chapters 67--69 close the quantitative spectral problem at the level of a
+proved nonmatching bracket. Chapter 67 quantifies the gradient and graph-norm
+tunnels, using Jackson smoothing, a band-limited rational-fibre comparison,
+and the relative Dirac estimate. Chapter 68 combines the resulting
+`O(q_n^{-1/2})` metrical tunnel with weighted matrix-coefficient estimates to
+prove the global spectral upper bound. Chapter 69 constructs an optimized
+mode `m_n` of order `q_n^(2/5)` and a two-time dynamical obstruction, proving
+the intrinsic lower bound `cq_n^(-4/5)`. Thus
+`cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-1/2)` for the shift
+`epsilon_q=q^(-2)`. Matching the two exponents remains open.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 
@@ -437,8 +447,13 @@ The approved provisional sequence is:
     the selected twisted Dirac operators with the continuum triple.
 66. **Diophantine rates and the double-scaling problem**: quantitative
     Fourier-window and zeta rates, the complete heat double-scaling theorem
-    with its critical crossover profile, and a carefully isolated open
-    problem concerning global spectral-propinquity rates.
+    with its critical crossover profile.
+67. **Effective graph-norm tunnels**: quantitative gradient tunnels,
+    band-limited fibre comparison and relative Dirac control.
+68. **A global spectral upper bound**: weighted comparison of Dirac dynamics
+    and the bound `Lambda_spec=O(q_n^(-1/2))`.
+69. **A dynamical spectral lower bound**: the optimized-mode obstruction and
+    the bound `Lambda_spec >= cq_n^(-4/5)`.
 
 The distinction from Part IV is essential: Part IV approximates the compact
 quantum metric spaces `(A,L)`, whereas Part VII approximates the richer data
