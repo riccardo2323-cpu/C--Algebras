@@ -30489,6 +30489,385 @@ calculus quantitatively on Fourier windows.  The subsequent construction
 will then modify the commutator framework, while preserving the two-sided
 finite differences identified here.
 
+\chapter{Fourier Calculus on Fuzzy Tori}
+\label{chap:FuzzyFourierCalculus}
+
+The preceding chapter identified the algebraic price of replacing continuous
+translations by finite ones.  We now show that this price is compatible with
+quantitative differential approximation.  On every fixed Fourier window, the
+forward and backward differences converge to the canonical derivations, and
+the associated positive Laplacian converges one order faster.  The argument is
+elementary because all the relevant operators are diagonal in Fourier
+coordinates.
+
+The construction follows the finite-difference calculus in
+Latr\'emoli\`ere~\cite[Section~2.2]{Latremoliere2026TwistedFuzzy}, specialized
+to the two-dimensional clock-and-shift model.  We also retain the arithmetic
+window estimates of Chapter~26.  No spectral triple is used yet: the purpose
+of this chapter is to establish the exact Fourier estimates needed for that
+construction.
+
+\section{Finite Fourier coordinates}
+
+For \(q\geq2\), choose the centred representatives
+\[
+  I_q=\left\{-\left\lfloor\frac q2\right\rfloor,
+       \ldots,\left\lceil\frac q2\right\rceil-1\right\}
+       \subset\mathbb Z
+\]
+of \(\mathbb Z/q\mathbb Z\).  For \(k=(k_1,k_2)\in I_q^2\), put
+\[
+  W_{p,q}^k=X^{k_1}Y^{k_2}\in F_{p,q}.
+\]
+Whenever an exponent leaves \(I_q\), it is reduced modulo \(q\) before being
+written in centred form.
+
+\begin{proposition}[Finite Fourier expansion]
+  \label{prop:FiniteFuzzyFourierExpansion}
+  The family \(\{W_{p,q}^k:k\in I_q^2\}\) is an orthonormal basis of
+  \(L^2(F_{p,q},\tau_q)\).  More precisely,
+  \begin{align}
+    W_{p,q}^kW_{p,q}^{\ell}
+      &=e^{2\pi ipk_2\ell_1/q}W_{p,q}^{k+\ell},
+      \label{eq:FuzzyFourierProduct}\\
+    (W_{p,q}^k)^*
+      &=e^{2\pi ipk_1k_2/q}W_{p,q}^{-k}.
+      \label{eq:FuzzyFourierInvolution}
+  \end{align}
+  Thus every \(a\in F_{p,q}\) has the unique expansion
+  \begin{equation}\label{eq:FiniteFuzzyFourierReconstruction}
+    a=\sum_{k\in I_q^2}\widehat a_q(k)W_{p,q}^k,
+    \qquad
+    \widehat a_q(k)=\tau_q\bigl((W_{p,q}^k)^*a\bigr),
+  \end{equation}
+  and
+  \begin{equation}\label{eq:FiniteFuzzyPlancherel}
+    \|a\|_{2,q}^2=\sum_{k\in I_q^2}|\widehat a_q(k)|^2.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The relation \(YX=e^{2\pi ip/q}XY\) gives
+  \eqref{eq:FuzzyFourierProduct}; taking adjoints gives
+  \eqref{eq:FuzzyFourierInvolution}.  Since \(p\) and \(q\) are relatively
+  prime, the normalized matrix trace of \(X^mY^n\) vanishes unless both
+  exponents are zero modulo \(q\).  Hence
+  \[
+    \tau_q\bigl((W_{p,q}^k)^*W_{p,q}^{\ell}\bigr)
+      =\delta_{k,\ell}.
+  \]
+  There are \(q^2=\dim M_q(\mathbb C)\) such monomials, so they form an
+  orthonormal basis.  The reconstruction and Plancherel formulas follow.
+\end{proof}
+
+The parameter \(p\) changes the phases in
+\eqref{eq:FuzzyFourierProduct}, but it does not change the Hilbert-space
+Fourier coordinates.  This separation between multiplication and Fourier
+analysis will persist throughout the chapter.
+
+\section{Finite Fourier multipliers and windows}
+
+Given a function \(\mu:I_q^2\to\mathbb C\), define the finite Fourier
+multiplier
+\begin{equation}\label{eq:FiniteFuzzyFourierMultiplier}
+  M_{\mu,q}(a)
+    =\sum_{k\in I_q^2}\mu(k)\widehat a_q(k)W_{p,q}^k.
+\end{equation}
+
+\begin{proposition}\label{prop:FiniteFuzzyMultiplierNorm}
+  On \(L^2(F_{p,q},\tau_q)\),
+  \[
+    \|M_{\mu,q}\|_{2\to2}=\max_{k\in I_q^2}|\mu(k)|,
+    \qquad
+    M_{\mu,q}^*=M_{\overline\mu,q}.
+  \]
+  Any two finite Fourier multipliers commute.
+\end{proposition}
+
+\begin{proof}
+  In the orthonormal basis of
+  Proposition~\ref{prop:FiniteFuzzyFourierExpansion}, the operator is the
+  diagonal matrix with diagonal entries \(\mu(k)\).  All three assertions are
+  immediate.
+\end{proof}
+
+For \(R\in\mathbb N\), let
+\[
+  \mathcal Q_R=\{k\in\mathbb Z^2:|k_1|,|k_2|\leq R\}.
+\]
+If \(q>2R\), then \(\mathcal Q_R\subseteq I_q^2\), and the sharp truncation
+\begin{equation}\label{eq:FuzzySharpFourierProjection}
+  P_{q,R}(a)=\sum_{k\in\mathcal Q_R}\widehat a_q(k)W_{p,q}^k
+\end{equation}
+is the orthogonal projection onto the low-frequency window.  It is important
+that this assertion concerns the \(L^2\)-norm: a sharp Fourier projection need
+not be contractive for the \(C^*\)-norm.
+
+\section{Quantitative difference symbols}
+
+The symbols from Proposition~\ref{prop:FuzzyDifferenceFourierSymbols} will be
+written
+\begin{equation}\label{eq:FuzzyDifferenceSymbolsNamed}
+  s_q^+(r)=\frac q{2\pi}\bigl(e^{2\pi ir/q}-1\bigr),
+  \qquad
+  s_q^-(r)=\frac q{2\pi}\bigl(1-e^{-2\pi ir/q}\bigr).
+\end{equation}
+Thus \(\nabla_{q,j}^{\pm}=M_{s_q^{\pm}(k_j),q}\).
+
+\begin{proposition}[Symbol estimates]
+  \label{prop:FuzzyDifferenceSymbolEstimates}
+  For every \(r\in I_q\),
+  \begin{align}
+    |s_q^{\pm}(r)-ir|
+      &\leq\frac{\pi r^2}{q},
+      \label{eq:FuzzyFirstDifferenceError}\\
+    |s_q^{\pm}(r)|
+      &=\frac q\pi\left|\sin\frac{\pi r}{q}\right|
+       \leq |r|.
+      \label{eq:FuzzyDifferenceSymbolSize}
+  \end{align}
+  Moreover, if \(|r|\leq q/2\), then
+  \begin{equation}\label{eq:FuzzyDifferenceSymbolLowerBound}
+    |s_q^{\pm}(r)|\geq\frac2\pi|r|.
+  \end{equation}
+  The centred symbol
+  \[
+    s_q^0(r)=\frac{s_q^+(r)+s_q^-(r)}2
+      =i\frac q{2\pi}\sin\frac{2\pi r}{q}
+  \]
+  satisfies the sharper local estimate
+  \begin{equation}\label{eq:FuzzyCentredDifferenceError}
+    |s_q^0(r)-ir|
+      \leq\frac{2\pi^2|r|^3}{3q^2}.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The elementary inequalities
+  \[
+    |e^{ix}-1-ix|\leq\frac{x^2}{2},
+    \qquad
+    |\sin x-x|\leq\frac{|x|^3}{6}
+  \]
+  give \eqref{eq:FuzzyFirstDifferenceError} and
+  \eqref{eq:FuzzyCentredDifferenceError} after setting \(x=2\pi r/q\).
+  The identity in \eqref{eq:FuzzyDifferenceSymbolSize} follows from
+  \(|e^{ix}-1|=2|\sin(x/2)|\), and the upper bound follows from
+  \(|\sin x|\leq|x|\).  Finally,
+  \(\sin x\geq2x/\pi\) for \(0\leq x\leq\pi/2\), which proves
+  \eqref{eq:FuzzyDifferenceSymbolLowerBound} by symmetry.
+\end{proof}
+
+The centred difference has a second-order local error, but it does not replace
+the oriented pair.  For even \(q\), its symbol vanishes at the Nyquist mode
+\(r=-q/2\), whereas both oriented symbols have modulus \(q/\pi\) there.
+This is the first quantitative indication that the two orientations contain
+more information than their average.
+
+\begin{example}[A single low mode]
+  On the clock generator \(X\),
+  \[
+    \|\nabla^+_{q,1}(X)-iX\|
+      =|s_q^+(1)-i|\leq\frac\pi q.
+  \]
+  The estimate is independent of \(p\).  Exactly the same calculation holds
+  for the ordinary character \(z\mapsto z\) on a cyclic discretization of the
+  commutative circle.
+\end{example}
+
+\section{The positive fuzzy Laplacian}
+
+The adjoint relations of Proposition~\ref{prop:FuzzyDifferenceAdjoints}
+suggest the nonnegative operator
+\begin{equation}\label{eq:PositiveFuzzyLaplacian}
+  \Delta_q
+    =\sum_{j=1}^2(\nabla^+_{q,j})^*\nabla^+_{q,j}
+    =-\sum_{j=1}^2\nabla^-_{q,j}\nabla^+_{q,j}.
+\end{equation}
+
+\begin{proposition}[Spectrum of the fuzzy Laplacian]
+  \label{prop:FuzzyLaplacianSpectrum}
+  Every Fourier monomial is an eigenvector of \(\Delta_q\), with
+  \begin{equation}\label{eq:FuzzyLaplacianEigenvalue}
+    \Delta_qW_{p,q}^k=\lambda_q(k)W_{p,q}^k,
+    \qquad
+    \lambda_q(k)=\sum_{j=1}^2
+       \left(\frac q\pi\sin\frac{\pi k_j}{q}\right)^2.
+  \end{equation}
+  For \(k\in I_q^2\),
+  \begin{equation}\label{eq:FuzzyLaplacianSymbolError}
+    0\leq |k|_2^2-\lambda_q(k)
+      \leq\frac{\pi^2}{3q^2}(k_1^4+k_2^4).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Equations~\eqref{eq:FuzzyDifferenceSymbolsNamed} and
+  \eqref{eq:PositiveFuzzyLaplacian} show that the \(j\)-th summand has symbol
+  \(|s_q^+(k_j)|^2\), which gives
+  \eqref{eq:FuzzyLaplacianEigenvalue}.  For \(|x|\leq\pi/2\),
+  \[
+    0\leq x^2-\sin^2x\leq\frac{x^4}{3}.
+  \]
+  Apply this with \(x=\pi k_j/q\), multiply by \(q^2/\pi^2\), and sum over
+  \(j=1,2\).
+\end{proof}
+
+The same scalar formula is the spectrum of the nearest-neighbour positive
+Laplacian on a commutative discrete two-dimensional torus.  The parameter
+\(p\) does not occur in it: noncommutativity changes the product of Fourier
+modes, but not the scalar dispersion relation.
+
+\section{Low-frequency differential convergence}
+
+Let \(W_\theta^k=U^{k_1}V^{k_2}\).  When \(q>2R\), coefficient transport
+defines a linear map
+\begin{equation}\label{eq:FuzzyCoefficientTransport}
+  \mathcal I_{p,q}^{(R)}:
+    \operatorname{span}\{W_\theta^k:k\in\mathcal Q_R\}
+      \longrightarrow F_{p,q},
+  \qquad
+  \sum_{k\in\mathcal Q_R}a_kW_\theta^k
+      \longmapsto
+  \sum_{k\in\mathcal Q_R}a_kW_{p,q}^k.
+\end{equation}
+It is an \(L^2\)-isometry, but in general it is not a *-homomorphism: the
+products on its two sides carry different cocycles.
+
+\begin{theorem}[Quantitative convergence on a Fourier window]
+  \label{thm:FuzzyDifferentialWindowConvergence}
+  Let \(a=\sum_{k\in\mathcal Q_R}a_kW_\theta^k\) and suppose \(q>2R\).
+  For \(j=1,2\),
+  \begin{align}
+    \left\|\nabla_{q,j}^{\pm}\mathcal I_{p,q}^{(R)}(a)
+       -\mathcal I_{p,q}^{(R)}(\delta_j a)\right\|_{2,q}
+      &\leq\frac{\pi R^2}{q}\|a\|_{2,\tau},
+      \label{eq:FuzzyDerivativeWindowL2}\\
+    \left\|\Delta_q\mathcal I_{p,q}^{(R)}(a)
+       -\mathcal I_{p,q}^{(R)}(\Delta_\theta a)\right\|_{2,q}
+      &\leq\frac{2\pi^2R^4}{3q^2}\|a\|_{2,\tau}.
+      \label{eq:FuzzyLaplacianWindowL2}
+  \end{align}
+  In the \(C^*\)-norm one also has
+  \begin{align}
+    \left\|\nabla_{q,j}^{\pm}\mathcal I_{p,q}^{(R)}(a)
+       -\mathcal I_{p,q}^{(R)}(\delta_j a)\right\|
+      &\leq\frac{\pi R^2}{q}\sum_{k\in\mathcal Q_R}|a_k|,
+      \label{eq:FuzzyDerivativeWindowCstar}\\
+    \left\|\Delta_q\mathcal I_{p,q}^{(R)}(a)
+       -\mathcal I_{p,q}^{(R)}(\Delta_\theta a)\right\|
+      &\leq\frac{2\pi^2R^4}{3q^2}
+        \sum_{k\in\mathcal Q_R}|a_k|.
+      \label{eq:FuzzyLaplacianWindowCstar}
+  \end{align}
+\end{theorem}
+
+\begin{proof}
+  The coefficient of \(W_{p,q}^k\) in the first difference is
+  \((s_q^\pm(k_j)-ik_j)a_k\).  Equation
+  \eqref{eq:FuzzyFirstDifferenceError} and Plancherel give
+  \eqref{eq:FuzzyDerivativeWindowL2}.  The Laplacian coefficient is
+  \((\lambda_q(k)-|k|_2^2)a_k\); by
+  \eqref{eq:FuzzyLaplacianSymbolError}, its multiplier has modulus at most
+  \(2\pi^2R^4/(3q^2)\).  This proves
+  \eqref{eq:FuzzyLaplacianWindowL2}.  For the \(C^*\)-norm estimates, use
+  \(\|W_{p,q}^k\|=1\) and the triangle inequality instead of Plancherel.
+\end{proof}
+
+\begin{corollary}\label{cor:FixedPolynomialFuzzyDifferentialConvergence}
+  Let \(a\) be a fixed Fourier polynomial in \(A_\theta^\infty\), and let
+  \((p_n,q_n)=1\) with \(q_n\to\infty\).  Once the support of \(a\) lies in
+  \(\mathcal Q_R\),
+  \[
+    \nabla_{q_n,j}^{\pm}\mathcal I_{p_n,q_n}^{(R)}(a)
+       -\mathcal I_{p_n,q_n}^{(R)}(\delta_j a)\longrightarrow0
+  \]
+  and
+  \[
+    \Delta_{q_n}\mathcal I_{p_n,q_n}^{(R)}(a)
+       -\mathcal I_{p_n,q_n}^{(R)}(\Delta_\theta a)\longrightarrow0
+  \]
+  in both the tracial \(L^2\)-norm and the matrix norm.
+\end{corollary}
+
+\begin{proof}
+  Fix \(R\) and apply
+  Theorem~\ref{thm:FuzzyDifferentialWindowConvergence}; its right-hand sides
+  tend to zero.
+\end{proof}
+
+If \(p_n/q_n\) is a continued-fraction convergent of \(\theta\), two distinct
+errors are now visible on the same window.  The differential mesh error is
+\(O(R^2/q_n)\), whereas the product cocycle error satisfies
+\begin{equation}\label{eq:FuzzyDifferentialAndArithmeticErrors}
+  \max_{k,\ell\in\mathcal Q_R}
+   |\sigma_\theta(k,\ell)-\sigma_{p_n/q_n}(k,\ell)|
+     <\frac{2\pi R^2}{q_nq_{n+1}}
+\end{equation}
+by the argument of \eqref{eq:ConvergentCocycleWindowBound}, now using
+\(|k_2\ell_1|\leq R^2\).  Continued fractions make the
+algebraic product unusually accurate; they do not remove the coarser
+finite-mesh error of the first differences.
+
+\begin{example}[Why the window must remain below Nyquist]
+  Suppose \(q\) is even and take \(r=-q/2\).  Then
+  \[
+    s_q^0(r)=0,
+    \qquad
+    |ir|=\frac q2,
+    \qquad
+    |s_q^\pm(r)|=\frac q\pi.
+  \]
+  Thus the centred difference completely misses this oscillation, and even
+  the oriented differences have an error proportional to \(q\).  Theorem
+  \ref{thm:FuzzyDifferentialWindowConvergence} is consequently a genuine
+  low-frequency statement: a Fourier window may grow with \(q\), but its error
+  tends to zero only under the corresponding restrictions
+  \(R^2/q\to0\) for first differences and \(R^2/q\to0\) for the displayed
+  Laplacian bound as well.
+\end{example}
+
+\section{The finite Fourier-calculus theorem}
+
+The results of the chapter may be summarized as follows.
+
+\begin{theorem}[Finite Fourier calculus]
+  \label{thm:FiniteFuzzyFourierCalculus}
+  On every fuzzy torus \(F_{p,q}\), the canonical coordinate differences and
+  positive Laplacian are commuting Fourier multipliers.  Their symbols have
+  the following properties.
+  \begin{enumerate}
+    \item Forward and backward symbols approximate \(ik_j\) with uniform
+      error at most \(\pi R^2/q\) on \(\mathcal Q_R\).
+    \item The positive Laplacian symbol approximates \(|k|_2^2\) with uniform
+      error at most \(2\pi^2R^4/(3q^2)\) on \(\mathcal Q_R\).
+    \item These symbol bounds yield both tracial \(L^2\)-convergence and
+      \(C^*\)-norm convergence for every fixed Fourier polynomial.
+    \item The estimates are independent of \(p\); the parameter \(p/q\)
+      enters through the multiplication law, whose error relative to
+      \(A_\theta\) is controlled separately by
+      \eqref{eq:FuzzyDifferentialAndArithmeticErrors}.
+    \item No uniform approximation of the continuum differential symbol is
+      possible across the entire finite frequency range.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  The multiplier description follows from
+  Proposition~\ref{prop:FuzzyDifferenceFourierSymbols} and
+  Proposition~\ref{prop:FuzzyLaplacianSpectrum}.  The first four assertions
+  are Proposition~\ref{prop:FuzzyDifferenceSymbolEstimates},
+  Theorem~\ref{thm:FuzzyDifferentialWindowConvergence}, and
+  \eqref{eq:FuzzyDifferentialAndArithmeticErrors}.  The Nyquist example proves
+  the final assertion.
+\end{proof}
+
+We have now separated the three ingredients of the approximation: the finite
+Fourier basis, the arithmetic cocycle controlling multiplication, and the
+discrete symbols controlling differentiation.  The next chapter assembles
+the two oriented differences into a self-adjoint operator and explains why
+the correct commutators must be twisted.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

@@ -288,6 +288,16 @@ polinomi di Fourier. Per una finestra `|m|<=R`, provare una stima del tipo
 
 da cui un errore differenziale `O(R^2/q)`.
 
+**Stato:** completato. Il capitolo costruisce la base di Fourier centrata e i
+moltiplicatori finiti, prova stime esplicite per i simboli forward, backward e
+centrato, diagonalizza il Laplaciano fuzzy positivo e dimostra la convergenza
+su finestre di Fourier sia in norma L2 tracciale sia in norma C*. Separa
+l'errore di maglia `O(R^2/q)` dall'errore aritmetico del cociclo
+`O(R^2/(q_n q_(n+1)))` e mostra con il modo di Nyquist perché non può esserci
+un'approssimazione uniforme su tutto lo spettro finito. Fonte principale:
+Latrémolière 2026, Section 2.2, con le stime aritmetiche già provate nella
+Parte IV.
+
 #### 58. Twisted Spectral Triples
 
 Introdurre soltanto il quadro specializzato necessario: twisted commutators,

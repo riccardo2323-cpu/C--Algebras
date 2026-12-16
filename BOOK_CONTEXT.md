@@ -25,13 +25,13 @@ must not become a collection of speculative claims.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
-through Chapter 55, **Local Modular Scalar Curvature**. Part VII has opened
-with Chapter 56, **The Obstruction to Finite Differential Calculus**. Appendix A supplies the functional-
+through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
+through Chapter 57, **Fourier Calculus on Fuzzy Tori**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 523 pages.
+topologies. The current PDF has 529 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -58,6 +58,13 @@ the finite differences cannot be ordinary spectral commutators and that a
 connected torus has no nontrivial ergodic action on a finite-dimensional
 C*-algebra. A commutative finite-difference example separates the obstruction
 caused by discretization from the additional effects of noncommutativity.
+
+Chapter 57 develops the finite Fourier basis and multiplier calculus, proves
+explicit forward, backward and centred symbol estimates, diagonalizes the
+positive fuzzy Laplacian, and establishes low-frequency convergence in both
+tracial L2 and C*-norms. It keeps the differential mesh error separate from
+the continued-fraction cocycle error and records the Nyquist obstruction to
+global uniform approximation.
 
 ### Part I: Foundations of C*-Algebras and Dynamics
 
@@ -331,8 +338,9 @@ The approved provisional sequence is:
 56. **The obstruction to finite differential calculus**: failure of the
     ordinary Leibniz rule for natural finite differences and the need for a
     twist.
-57. **Fourier calculus on fuzzy tori**: forward and backward differences,
-    finite Fourier multipliers and low-frequency estimates.
+57. **Fourier calculus on fuzzy tori**: completed; finite Fourier
+    multipliers, explicit symbol and Laplacian estimates, low-frequency
+    convergence, and the Nyquist obstruction.
 58. **Twisted spectral triples**: the specialized framework required for the
     natural discrete calculus.
 59. **The fuzzy Dirac operator**: CAR spinors, self-adjointness, the square of

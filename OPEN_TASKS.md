@@ -1,6 +1,6 @@
 # Current status and next work
 
-Last updated: 15 December 2026.
+Last updated: 16 December 2026.
 
 ## Completed
 
@@ -143,6 +143,12 @@ Last updated: 15 December 2026.
   nontrivial finite-dimensional ergodic actions of a connected torus and
   includes the commutative discrete-circle comparison. Its principal source
   is Latremoliere's 2026 twisted-calculus paper.
+- Chapter 57, **Fourier Calculus on Fuzzy Tori**, constructs the centred
+  finite Fourier basis and multiplier calculus, proves explicit estimates for
+  forward, backward and centred difference symbols, diagonalizes the positive
+  fuzzy Laplacian, and proves low-frequency convergence in tracial L2 and
+  C*-norms. It separates the `O(R^2/q)` mesh error from the continued-fraction
+  cocycle error and exhibits the Nyquist obstruction.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -168,7 +174,7 @@ Last updated: 15 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 523 PDF pages.
+- Current length: 529 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -177,7 +183,7 @@ Last updated: 15 December 2026.
 ## Immediate next block
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is now
-open and Chapter 56 is complete. Its precise target and dependency chain
+open and Chapters 56--57 are complete. Its precise target and dependency chain
 through the provisional Chapter 66 are fixed in
 `PROGETTO_CONTINUAZIONE_LIBRO.md`.
 
@@ -187,10 +193,11 @@ calculus to an amplification of the standard flat spectral triple on the
 quantum torus. The source is Latrémolière's 2026 paper. This theorem is known
 and must be attributed; it is not a candidate original result.
 
-The next writing task is Chapter 57, **Fourier Calculus on Fuzzy Tori**. It
-must build the finite Fourier calculus systematically and prove the explicit
-low-frequency estimates needed later, without anticipating the definition of
-a twisted spectral triple reserved for Chapter 58.
+The next writing task is Chapter 58, **Twisted Spectral Triples**. It should
+introduce only the specialized framework required by the natural discrete
+calculus: twisted commutators, involution and domain conditions, the associated
+seminorm, and recovery of the ordinary metric-spectral-triple case when the
+twist is the identity. The spectral propinquity itself remains deferred.
 
 The Part VII source packet now present in `Biblio/` contains:
 
@@ -222,6 +229,12 @@ scalar curvature has yet been certified by the present literature search.
   finite-difference symbol and combine it with
   `|theta-p_n/q_n|<1/(q_n q_(n+1))`. Only after the complete tunnel estimates
   close may this be promoted to a quantitative spectral-propinquity theorem.
+- Keep the Hofstadter-butterfly direction parked for a later part: certified
+  spectral gaps, effective local Lipschitz control, and K0/Chern gap labels.
+  It must not interrupt the present spectral-approximation arc.
+- Keep the possible arithmetic direction involving real multiplication,
+  integers and primes parked until a precise theorem and a source-based
+  dependency chain are identified.
 
 ## Instructions for a fresh chat
 
