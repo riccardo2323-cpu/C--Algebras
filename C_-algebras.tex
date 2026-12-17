@@ -17360,6 +17360,17 @@ Indeed, if \(\lambda_{\sigma_t}(h)e_y
   Q_te_y=e^{-2\pi it y_1y_2}e_{-y}
 \]
 satisfies \(Q_t\lambda_{\sigma_t}(h)Q_t^*=\pi_t(W_t^h)\).
+We shall keep both coordinate systems visible.  The metric bridges of
+Part~IV use \(\pi_t\), whereas the GNS Fourier identification in
+Chapters~62--67 uses the left-regular convention
+\begin{equation}\label{eq:LeftRegularConvention}
+  \lambda_t(W_t^h)e_x
+    =e^{2\pi it h_2x_1}e_{x+h}.
+\end{equation}
+Thus \(Q_t\lambda_t(\,cdot\,)Q_t^*=\pi_t(\,\cdot\,)\), but no change of
+coordinates will be left implicit when module vectors or compressions are
+compared: all such comparisons in Chapters~62--67 are made in the
+\(\lambda_t\)-coordinates of \eqref{eq:LeftRegularConvention}.
 For \(t=p/q\), the phase of \(Q_t\) is well defined modulo \(q\);
 the same conjugation is used in each finite block.  Choose centered
 representatives for these blocks.  Reflection and this diagonal gauge
@@ -33509,14 +33520,21 @@ define an isometry
 \end{equation}
 where the centered representatives \(I_q^2\subseteq\mathbb Z^2\) are used.
 Thus \(\Theta_q\mathcal H_{p,q}(S)=\mathcal H_\theta^{\mathrm F}(S)\).
-The faithful representation of \(F_{p,q}\) obtained by repeating the
-finite regular representation on the centered \(q\)-blocks of
-\(\ell^2(\mathbb Z^2)\) will be denoted by \(\pi_{p,q}\).  Tensoring with
-\(1_\mathcal S\), it satisfies
+On the basis \(W_\theta^k\leftrightarrow e_k\), let \(\lambda_\theta\) be
+the left-regular representation \eqref{eq:LeftRegularConvention}, and let
+\(\lambda_{p,q}\) be the representation obtained by repeating the finite
+left-regular representation on the centered \(q\)-blocks.  If \(L_a\)
+denotes left multiplication by \(a\) on \(\mathcal H_{p,q}\), then,
+after tensoring with \(1_\mathcal S\),
 \begin{equation}\label{eq:SpinorRepresentationIntertwining}
-  \pi_{p,q}(a)\Theta_q=\Theta_q a
+  \lambda_{p,q}(a)\Theta_q=\Theta_q L_a
   \qquad(a\in F_{p,q}).
 \end{equation}
+Indeed, both sides send the basis vector indexed by \(k\) to the same
+finite sum of vectors indexed by \(h+k\) modulo the centered \(q\)-block,
+with coefficient \(e^{2\pi i(p/q)h_2k_1}\).  Thus the identity is exact in
+the coordinates used by \(\Theta_q\); no conjugation by \(Q_{p/q}\) from
+Chapter~27 is implicit.
 
 \begin{proposition}[Norm convergence on a fixed spinor window]
   \label{prop:DiracWindowNormConvergence}
@@ -33565,8 +33583,8 @@ two-dimensional case of
     T_{p,q,\varepsilon}(a,b)=\max\Bigl\{&L_{p,q}(a),
       L_\theta^{\mathrm F}(b),\\
       &\frac1\varepsilon
-       \|\pi_{p,q}(a)R_\varepsilon
-             -R_\varepsilon\pi_\theta(b)\|\Bigr\}
+       \|\lambda_{p,q}(a)R_\varepsilon
+             -R_\varepsilon\lambda_\theta(b)\|\Bigr\}
   \end{split}
   \end{equation}
   on \(F_{p,q}\oplus A_\theta\), together with the coordinate
@@ -33574,7 +33592,7 @@ two-dimensional case of
   \(\tau_{p,q,\varepsilon}^{\mathrm{alg}}\) of extent at most
   \(\varepsilon\).  The data may be chosen so that
   \begin{align}
-    \|[R_\varepsilon,\pi_\theta(b)]v_\theta^f\|
+    \|[R_\varepsilon,\lambda_\theta(b)]v_\theta^f\|
       &\leq\varepsilon L_\theta^{\mathrm F}(b),
       \label{eq:GradientTunnelCompressionCommutator}\\
     R_\varepsilon v_\theta^f&=v_\theta^f
@@ -33586,7 +33604,14 @@ two-dimensional case of
 
 \begin{proof}
   Chapter~27 proves the common-representation, compression, height and reach
-  mechanism for fuzzy tori.  For the gradient seminorms, gauge invariance,
+  mechanism for fuzzy tori in the \(\pi_t\)-coordinates.  Conjugating every
+  representation and compression by the unitary \(Q_t^*\) from
+  \eqref{eq:LeftRegularConvention} gives the same bridge data in the
+  \(\lambda_t\)-coordinates.  The unitaries \(Q_t\) and the compression
+  \(R_\varepsilon\) are diagonal in the basis \((e_x)\), hence commute;
+  the two endpoints therefore retain one and the same compression.  No
+  norm, height or reach is changed.
+  For the gradient seminorms, gauge invariance,
   lower semicontinuity and finite-window continuity are respectively
   Lemma~2.22, Lemmas~3.4--3.5 and Theorem~3.6 of
   \cite{Latremoliere2026TwistedFuzzy}.  Applying the bridge-to-tunnel
@@ -33703,11 +33728,11 @@ product, and put
   split
   \[
   \begin{aligned}
-    \|\Theta_q(a\xi)-\pi_\theta(b)\eta\|
+    \|\Theta_q(L_a\xi)-\lambda_\theta(b)\eta\|
       \leq{}&\|a\|\,\|\Theta_q\xi-\eta\|
-        +\|(\pi_{p,q}(a)-\pi_\theta(b))
+        +\|(\lambda_{p,q}(a)-\lambda_\theta(b))
                (\eta-v_\theta^f\eta)\|\\
-       &+\|(\pi_{p,q}(a)-\pi_\theta(b))v_\theta^f\eta\|.
+       &+\|(\lambda_{p,q}(a)-\lambda_\theta(b))v_\theta^f\eta\|.
   \end{aligned}
   \]
   The first term is at most
@@ -33720,7 +33745,7 @@ product, and put
   \(3\varepsilon\) gives
   \[
     \frac1{3\varepsilon}
-      \|\Theta_q(a\xi)-\pi_\theta(b)\eta\|
+      \|\Theta_q(L_a\xi)-\lambda_\theta(b)\eta\|
       \leq G_2
       \max\{\|(a,b)\|,T_{p,q,\varepsilon}(a,b)\}
       \mathrm{TN}_{p,q,\varepsilon}(\xi,\eta).
@@ -35536,6 +35561,65 @@ claimed on the whole matrix algebra.  The Fourier section succeeds because
 both its sampling defect and its centred-difference defect are quadratic on
 \(R=o(q)\).
 
+We next rewrite the parameter-transport estimate in the same left-regular
+coordinates as \(\Theta_q\).  For every rotation parameter \(t\), the
+notation \(L_t^{\mathrm F}\) below means the CAR seminorm defined by the
+formula in \eqref{eq:RationalFlatGradientSeminorm}.
+
+\begin{proposition}[Left-regular Gaussian transport]
+  \label{prop:GaussianLeftRegularTransport}
+  Let \(a\in A_s\) be a Fourier polynomial supported on \(S_R\), and let
+  \(T\) be a diagonal finite-rank contraction on \(\ell^2(\mathbb Z^2)\)
+  whose support satisfies \(|x_1|\leq L\).  Then
+  \begin{equation}\label{eq:GaussianLeftRegularTransport}
+    \|\bigl(\lambda_s(a)-\lambda_t(\Phi_{s,t}(a))\bigr)T\|
+      \leq2\pi|s-t|(L+R)L_s^{\mathrm F}(a).
+  \end{equation}
+  If one endpoint is the quotient with denominator \(q\), the same formula
+  holds whenever
+  \begin{equation}\label{eq:LeftRegularNoWrapCondition}
+    \operatorname{supp}T+S_R\subset\operatorname{int}(I_q^2).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Assume first that \(s<t\), and set \(a_r=\Phi_{s,r}(a)\).  By
+  \eqref{eq:LeftRegularConvention},
+  \[
+    \lambda_r(W_r^h)e_x=e^{2\pi irh_2x_1}e_{x+h}.
+  \]
+  Differentiating the Gaussian coefficient and this phase gives
+  \[
+  \begin{split}
+    \frac d{dr}\bigl(\lambda_r(a_r)T\bigr)
+      =\biggl[&\lambda_r\!\left(
+        \frac\pi2(\delta_1^2+\delta_2^2)a_r
+          -i\pi\delta_1\delta_2a_r\right)\\
+        &+2\pi\lambda_r(\delta_2a_r)X_1\biggr]T.
+  \end{split}
+  \]
+  On the \(h\)-th mode the mixed term contributes \(\pi ih_1h_2\),
+  while the regular representation contributes \(2\pi ih_2x_1\); these
+  are exactly the derivatives of the two relevant phases.  Component
+  extraction from the CAR gradient and Bernstein's inequality give
+  \[
+    \|\delta_j a_r\|\leq L_r^{\mathrm F}(a_r),
+    \qquad
+    \|\delta_j^2a_r\|,\ \|\delta_1\delta_2a_r\|
+      \leq R L_r^{\mathrm F}(a_r).
+  \]
+  The Gaussian maps commute with the derivations and their matrix
+  amplifications are contractive, so
+  \(L_r^{\mathrm F}(a_r)\leq L_s^{\mathrm F}(a)\).  Since
+  \(\|X_1T\|\leq L\), integration proves
+  \eqref{eq:GaussianLeftRegularTransport}.  For \(t<s\), the sign of the
+  heat term reverses and the same norm estimate applies.  At a finite
+  endpoint, \eqref{eq:LeftRegularNoWrapCondition} ensures that every shift
+  \(x\mapsto x+h\) occurring after multiplication by \(T\) stays in the
+  chosen centered block.  Hence the finite and infinite left-regular
+  formulas agree on the entire range being estimated.
+\end{proof}
+
 The piecewise-linear pivot of Part~IV was designed for arbitrary Fourier
 polynomials and has a commutator cost proportional to its bandwidth.  At the
 present scale we use a smooth functional-calculus pivot instead.  Let
@@ -35555,14 +35639,22 @@ and put
   \label{lem:SmoothEffectivePivot}
   There is \(C_\psi>0\), independent of \(p\) and \(q\), such that
   \begin{equation}\label{eq:SmoothEffectivePivotCommutator}
-    \|[\Omega_q,\pi_t(b)]\|
+    \|[\Omega_q,\lambda_t(b)]\|
       \leq\frac{C_\psi}{q}L_t^{\mathrm F}(b)
   \end{equation}
   for \(t=\theta\) or \(t=p/q\) and every flat-gradient Lipschitz
-  element \(b\).  In the finite common representation the same estimate
-  holds on every Fourier window contained in the interior of the chosen
-  fundamental block.  Moreover, the one-level set of \(\Omega_q\) contains
-  the range of \(P_{2j}\) whenever \(j\leq q/16\).
+  element \(b\).  If \(b\) is supported on \(S_R\), the same estimate in
+  the finite common representation holds provided
+  \begin{equation}\label{eq:SmoothPivotNoWrapCondition}
+    \{x\in\mathbb Z^2:\Omega_qe_x\ne0\}+S_R
+      \subset\operatorname{int}(I_q^2).
+  \end{equation}
+  A sufficient scalar condition is
+  \begin{equation}\label{eq:SmoothPivotNoWrapScalar}
+    \frac{3q}{8}+R<\frac{q-1}{2}.
+  \end{equation}
+  Moreover, the one-level set of \(\Omega_q\) contains the range of
+  \(P_{2j}\) whenever \(j\leq q/16\).
 \end{lemma}
 
 \begin{proof}
@@ -35571,7 +35663,7 @@ and put
     \Omega_q=\int_{\mathbb R^2}\widehat\psi(y)e^{iy\cdot X/q}\,dy.
   \]
   Conjugation by \(e^{iy\cdot X/q}\) implements the gauge displacement
-  \(\alpha_{y/q}\) in the regular representation.  Component extraction
+  \(\alpha_{y/q}\) in the left-regular representation.  Component extraction
   from \(K(b)\) and integration along the two coordinate orbits give
   \[
     \|\alpha_{y/q}(b)-b\|
@@ -35582,10 +35674,13 @@ and put
     C_\psi=\int_{\mathbb R^2}
       (|y_1|+|y_2|)|\widehat\psi(y)|\,dy<\infty.
   \]
-  The finite statement is the same computation before wrap-around; the
-  support condition ensures that the regular shifts agree with their
-  integer lifts.  Finally, \(|k|_\infty\leq2j\leq q/8\) places \(e_k\) in
-  the region where \(\psi(X/q)=1\).
+  The support of \(\Omega_q\) is contained in
+  \(\{|x|_\infty<3q/8\}\).  Thus \eqref{eq:SmoothPivotNoWrapScalar}
+  implies \eqref{eq:SmoothPivotNoWrapCondition}; every shift occurring in
+  \(b\Omega_q\) remains strictly inside the centered block, so the finite
+  and infinite left-regular computations coincide.  Finally,
+  \(|k|_\infty\leq2j\leq q/8\) places \(e_k\) in the region where
+  \(\psi(X/q)=1\).
 \end{proof}
 
 Combining the two quadratic comparison lemmas with Jackson smoothing and
@@ -35604,6 +35699,11 @@ Proposition~\ref{prop:GradientTunnelData}.
   for the gradient seminorms whose extent satisfies
   \begin{equation}\label{eq:EffectiveGradientTunnelExtent}
     \chi(\tau_q^{\mathrm{alg}})\leq C_Aq^{-2/3}.
+  \end{equation}
+  Its bridge seminorm is formed in the left-regular coordinates from
+  \begin{equation}\label{eq:EffectiveLeftRegularBridgeTerm}
+    \|\lambda_{p,q}(a)\Omega_q
+       -\Omega_q\lambda_\theta(b)\|.
   \end{equation}
   Its common representation and compression may be chosen so that the
   compression is the identity on the Fourier window of radius
@@ -35640,8 +35740,11 @@ Proposition~\ref{prop:GradientTunnelData}.
   Theorem~\ref{thm:GaussianParameterTransport} are completely positive and
   intertwine both derivations.  Their matrix amplifications therefore
   contract the CAR gradient, so they transport the preceding targets from
-  \(p/q\) to \(\theta\) without increasing their seminorms.  Proposition
-  \ref{prop:GaussianRegularTransport} contributes
+  \(p/q\) to \(\theta\) without increasing their seminorms.  All module
+  representations are now in the \(\lambda_t\)-coordinates intertwined by
+  \(\Theta_q\).  Proposition
+  \ref{prop:GaussianLeftRegularTransport}, with \(T=\Omega_q\) and
+  \(L=3q/8\), contributes
   \[
     C\left|\theta-\frac pq\right|(q+2R),
   \]
@@ -35662,8 +35765,14 @@ Proposition~\ref{prop:GradientTunnelData}.
     R=4\left\lfloor\frac{q^{2/3}}{64}\right\rfloor,
     \qquad j=\left\lfloor\frac q{16}\right\rfloor.
   \]
-  For large \(q\), one has \(q\geq4\pi R\), all Fourier windows lie inside
-  the flat part of the pivot, \(H_J(j,q)=O(q^{-1})\), and
+  For large \(q\), one has \(q\geq4\pi R\) and, explicitly,
+  \[
+    \frac{3q}{8}+R<\frac{q-1}{2}.
+  \]
+  Hence \eqref{eq:SmoothPivotNoWrapCondition} and
+  \eqref{eq:LeftRegularNoWrapCondition} hold before any finite operator is
+  identified with its infinite left-regular lift.  All Fourier windows also
+  lie inside the flat part of the pivot, \(H_J(j,q)=O(q^{-1})\), and
   \(|\theta-p/q|\leq q^{-2}\).  Every displayed term is therefore
   \(O(q^{-2/3})\), proving the assertion.
 \end{proof}
@@ -35780,12 +35889,31 @@ Define
 
   Compactness and the inner-product estimate are proved exactly as in
   Proposition~\ref{prop:DiscreteCalculusQuotientGraphNorms} and
-  Theorem~\ref{thm:DiscreteCalculusMetricalTunnel}.  In the modular
-  estimate, smooth the module vector, use the plateau of the effective
-  algebraic compression on the common window, and apply its commutator
-  estimate.  The action term contributes the usual leading constant one;
-  the two smoothing errors and the two algebraic or commutator errors add
-  at most
+  Theorem~\ref{thm:DiscreteCalculusMetricalTunnel}.  We make the modular
+  estimate explicit.  All representations are the left-regular
+  \(\lambda_t\)'s, and
+  \eqref{eq:SpinorRepresentationIntertwining} gives, for a linked algebra
+  pair \((a,b)\),
+  \[
+  \begin{split}
+    \|\Theta_q(L_a\xi)-\lambda_\theta(b)\eta\|
+      \leq{}&\|a\|\,\|\Theta_q\xi-\eta\|\\
+      &+\|(\lambda_{p,q}(a)-\lambda_\theta(b))
+             (\eta-v_\theta^{f_q}\eta)\|\\
+      &+\|(\lambda_{p,q}(a)-\lambda_\theta(b))
+             v_\theta^{f_q}\eta\|.
+  \end{split}
+  \]
+  By \eqref{eq:SmoothPivotNoWrapCondition}, the finite representation in
+  the last line is exactly the integer left-regular lift on the relevant
+  window.  Since \(\Omega_qv_\theta^{f_q}=v_\theta^{f_q}\), insert
+  \(\Omega_q\) there.  The defining bridge term of the algebraic tunnel
+  bounds
+  \(\lambda_{p,q}(a)\Omega_q-\Omega_q\lambda_\theta(b)\), while
+  Lemma~\ref{lem:SmoothEffectivePivot} bounds the remaining commutator
+  \([\Omega_q,\lambda_\theta(b)]\).  The first line contributes the leading
+  constant one after division by \(\gamma_q\); the two smoothing errors and
+  the algebraic-link and commutator errors add at most
   \[
     \frac{2e_q+2\delta_q}{\gamma_q}\leq1
   \]
