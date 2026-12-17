@@ -36862,9 +36862,56 @@ right-module inner products are linear in the second.
   \eqref{eq:HeisenbergInnerProductAdjoint}.
 \end{proof}
 
-The remaining assertion, positivity, is substantially deeper than the
-coefficient calculation.  It is the point at which the two commuting
-lattices and Poisson summation enter.
+In this tracial setting positivity can also be checked directly.
+
+\begin{lemma}\label{lem:HeisenbergInnerProductPositive}
+  The form \(\langle\cdot,\cdot\rangle_\theta\) is positive definite.
+\end{lemma}
+
+\begin{proof}
+  For \(n=0\) the assertion is the usual positivity of a sum of squares.
+  Suppose \(n\neq0\), and put \(H=\langle\xi,\xi\rangle_\theta\).
+  The preceding lemma gives
+  \(H=H^*\) and, for \(a\in A_\theta^\infty\),
+  \[
+    \tau(a^*Ha)
+      =\tau(\langle\xi a,\xi a\rangle_\theta)
+      =\|\xi a\|_2^2\geq0.
+  \]
+  Thus left multiplication by \(H\) is positive on the dense subspace
+  \(A_\theta^\infty\) of the tracial GNS Hilbert space, and hence on its
+  completion.  Faithfulness of the tracial representation implies
+  \(H\geq0\) in \(A_\theta\).  Finally,
+  \(\tau(H)=\|\xi\|_2^2\), so \(H=0\) implies \(\xi=0\).
+\end{proof}
+
+To apply the completion theorem, we specify the lattice and its measures.
+For \(n\neq0\), put \(N=|n|\), \(h=(m+n\theta)/n\), and
+\[
+  M=\mathbb R\times\mathbb Z/N\mathbb Z.
+\]
+Identify \(\widehat M\) with the same product by the pairing
+\[
+  \chi_{\omega,\beta}(x,\alpha)
+    =e^{2\pi i(\omega x+\beta\alpha/n)}.
+\]
+Use Lebesgue measure and counting measure on \(M\), and Lebesgue measure
+and normalized counting measure on \(\widehat M\).  These are dual Haar
+measures.  In \(M\times\widehat M\), let
+\[
+  D=\mathbb Z d_V+\mathbb Z d_U,\qquad
+  d_V=((h,1),(0,0)),\quad d_U=((0,0),(1,-m)).
+\]
+The time--frequency operators at \(d_V,d_U\) are exactly \(R_V,R_U\).
+Their real translation and frequency coordinates show that \(D\) is
+discrete and cocompact.  Its operator algebra represents the opposite
+algebra of the right coefficient algebra, in accordance with
+\eqref{eq:HeisenbergRightAntirepresentation}.
+For a lattice monomial \(W\), our coefficient is
+\((R_{W^*}\eta,\xi)_2=(\eta,R_W\xi)_2\).
+This is the right coefficient form in Rieffel's construction, with counting
+measure on the lattice and normalized trace at the identity; in particular
+its identity coefficient is \((\eta,\xi)_2\).
 
 \begin{theorem}[Rieffel completion]\label{thm:StandardHeisenbergCompletion}
   The form \(\langle\cdot,\cdot\rangle_\theta\) is positive definite.
@@ -36880,23 +36927,18 @@ lattices and Poisson summation enter.
 
 \begin{proof}
   For \(n=0\) this is the standard free-module construction.  Suppose that
-  \(n\neq0\) and first assume that \((m,n)\) is primitive.  The operators in Definition~
-  \ref{def:StandardHeisenbergRightAction} form the restriction of the
-  Heisenberg projective representation to a lattice in the time--frequency
-  plane, with the finite cyclic factor recording its multiplicity.  Its
-  adjoint lattice gives the commuting action described in the next section.
-  Rieffel proves that the two coefficient-valued forms are positive
-  \cite[Proposition~2.13]{Rieffel1988}, that their norms are compatible with
+  \(n\neq0\).  Apply Rieffel's construction to \(M\) and \(D\) just
+  specified, with the opposite-algebra convention for the right action.
+  No primitivity assumption is needed for this lattice construction.
+  Positivity was proved above; it also follows from
+  \cite[Proposition~2.13]{Rieffel1988}.  Rieffel proves that the norms are compatible with
   the two algebra actions \cite[Proposition~2.14]{Rieffel1988}, and that the
   completion is an equivalence bimodule
   \cite[Theorem~2.15]{Rieffel1988}.  Since the coefficient algebras are
-  unital, a finite module frame makes the equivalence bimodule finitely
-  generated and projective on each side.  Fullness is part of the
-  imprimitivity conclusion.  If \(d=\gcd(|m|,|n|)>1\), the direct-sum
-  reduction of \cite[Section~1.1]{PolishchukSchwarz2003} identifies the
-  module with \(d\) copies of the primitive module indexed by
-  \((m/d,n/d)\).  A finite direct sum of full finitely generated projective
-  modules has the same properties, which proves the general case.
+  unital, the identity is a compact module endomorphism, so the module is
+  finitely generated projective.  Fullness is part of the imprimitivity
+  conclusion.  For primitive \((m,n)\), the next section identifies the
+  left coefficient algebra explicitly with another rotation algebra.
 \end{proof}
 
 \section{Dimension and the ordered \texorpdfstring{\(K_0\)}{K0}-class}
@@ -36926,9 +36968,12 @@ dimension is \(\operatorname{Tr}_E(I_E)\).
 \begin{proof}
   The trace of a Heisenberg equivalence module is the covolume of the
   lattice defining its right coefficient algebra
-  \cite[Theorem~3.4]{Rieffel1988}.  With Lebesgue measure on \(\mathbb R\)
-  and counting measure on the cyclic coordinate, the rectangular model
-  \eqref{eq:StandardHeisenbergSchwartzSpace} has covolume
+  \cite[Theorem~3.4]{Rieffel1988}.  With the dual Haar measures fixed above,
+  a fundamental domain for \(D\) is obtained by restricting the real
+  translation coordinate to an interval of length \(|h|\) and the real
+  frequency coordinate to \([0,1)\), leaving both finite coordinates
+  unrestricted.  The two finite factors have total measures \(N\) and \(1\),
+  respectively.  Thus the covolume is
   \[
     |n|\left|\frac{m+n\theta}{n}\right|
       =m+n\theta;
@@ -37016,7 +37061,7 @@ and put
 \end{proof}
 
 \begin{theorem}\label{thm:ExplicitHeisenbergMoritaEquivalence}
-  If \((m,n)\) is primitive and \(m+n\theta>0\), then
+  If \((m,n)\) is primitive, \(n\neq0\), and \(m+n\theta>0\), then
   \(E_\theta^{m,n}\), with the two actions above, is an
   \(A_{g\theta}\)--\(A_\theta\) imprimitivity bimodule.  In particular,
   \begin{equation}\label{eq:HeisenbergEndomorphismAlgebra}
@@ -37032,14 +37077,32 @@ and put
 
 \begin{proof}
   Proposition~\ref{prop:HeisenbergCommutingLeftAction} identifies the second
-  lattice action explicitly.  The two lattices are adjoint for the
-  Heisenberg commutator bicharacter.  Rieffel's equivalence theorem
+  lattice action explicitly.  Put \(r=m+n\theta\).
+  To check that this is the full adjoint
+  lattice, write a point as \(((y,\beta),(\eta,\gamma))\).
+  Commutation with \(d_U\) and \(d_V\), respectively, is equivalent to
+  \[
+    y-\frac{m\beta}{n}\in\mathbb Z,\qquad
+    \frac{r\eta+\gamma}{n}\in\mathbb Z.
+  \]
+  The first condition gives \(j=ny\in\mathbb Z\) and
+  \(j\equiv m\beta\pmod n\), hence \(aj\equiv\beta\pmod n\).
+  Thus its translation component is an integral multiple of
+  \((1/n,a)\).  The second gives \(k=r\eta\in\mathbb Z\) and
+  \(\gamma\equiv-k\pmod n\), so its frequency component is an integral
+  multiple of \((1/r,-1)\).  These are precisely the two left generators.
+  Rieffel's equivalence theorem
   \cite[Theorem~2.15]{Rieffel1988} therefore identifies the completion with
   an imprimitivity bimodule and the left algebra with the compact right-module
   endomorphisms.  The smooth endomorphism statement is the Schwartz-algebra
   form of the same construction, also written explicitly in
   \cite[Section~1.1]{PolishchukSchwarz2003}.
 \end{proof}
+
+For the remaining primitive case \(n=0\), positivity forces \(m=1\).
+Take \(g=\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)\);
+the free module \(A_\theta\), with left and right multiplication, is the
+identity imprimitivity bimodule.  No formula involving \(1/n\) is used.
 
 Changing the B\'ezout pair \((a,b)\) replaces \(g\theta\) by an integer
 translate and therefore does not change the rotation algebra.  Thus the
@@ -37176,16 +37239,22 @@ ordinary \(L^2\)-space.
 \end{proposition}
 
 \begin{proof}
+  For \(n=0\), apply the *-derivation rule to each term of
+  \(\langle\xi,\eta\rangle=\sum_k\xi_k^*\eta_k\).
+  Suppose henceforth that \(n\neq0\).
   On \(L^2(\mathbb R\times\mathbb Z/|n|\mathbb Z)\), both
-  \(\nabla_1^0\) and \(\nabla_2^0\) are skew-adjoint on the Schwartz
-  domain.  The Leibniz rule is equivalently
+  \(\nabla_1^0\) and \(\nabla_2^0\) are skew-symmetric on the Schwartz
+  domain: integration by parts proves this for the derivative, and
+  multiplication by a purely imaginary function proves it for the second
+  operator.  These identities on the core suffice below.
+  The Leibniz rule is equivalently
   \begin{equation}\label{eq:CanonicalConnectionCommutatorRightAction}
     [\nabla_j^0,R_a]=R_{\delta_j(a)}.
   \end{equation}
   Let \(X\) denote the right-hand side of
   \eqref{eq:CanonicalHeisenbergHermitian}.  Using the trace
   characterization \eqref{eq:HeisenbergInnerProductTraceCharacterization},
-  skew-adjointness and
+  skew-symmetry and
   \eqref{eq:CanonicalConnectionCommutatorRightAction}, we obtain
   \begin{align*}
     \tau(a^*X)
@@ -37275,7 +37344,8 @@ Let \(\omega\in\mathbb C\setminus\mathbb R\).  The complex derivation
   \delta_\omega=2\pi(\delta_1+\omega\delta_2)
 \]
 is the one used to define a translation-invariant complex structure on the
-torus.  The corresponding complex component of the canonical connection is
+torus.  For \(n\neq0\), the corresponding complex component of the canonical
+connection is
 \begin{equation}\label{eq:CanonicalHeisenbergHolomorphicConnection}
   \overline\nabla_{\omega,z}
     =2\pi(\nabla_1^0+\omega\nabla_2^0)+2\pi izI
@@ -37283,6 +37353,9 @@ torus.  The corresponding complex component of the canonical connection is
        +2\pi i\left(\omega\frac n{m+n\theta}x+z\right),
   \qquad z\in\mathbb C.
 \end{equation}
+For \(n=0\), the definition is instead
+\(\overline\nabla_{\omega,z}=\delta_\omega+2\pi izI\), componentwise on
+\((A_\theta^\infty)^m\).
 It satisfies
 \[
   \overline\nabla_{\omega,z}(\xi a)
@@ -37396,8 +37469,9 @@ standard Heisenberg modules.
 The framework is the right-module translation of Latr\'emoli\`ere's metrized
 quantum vector bundles
 \cite[Definition~1.5 and Theorem~6.11]{Latremoliere2020Heisenberg}.  Our proof
-of compactness uses the smooth finite projective realization already
-available in Chapter~40.  This gives a shorter argument in the present
+of compactness approximates a finite continuous module frame by Schwartz
+vectors and uses the resulting invertible frame operator.
+This gives a shorter argument in the present
 setting and keeps every convention compatible with Chapters~71--72.
 
 \section{The right-module metric axioms}
@@ -37677,23 +37751,44 @@ the operator norm of the canonical connection.
 
 The remaining condition is the genuinely global one.  The proof below uses
 the same compactness principle as Latr\'emoli\`ere's Theorem~6.11, but the
-finite projective model makes it transparent: a finite smooth frame converts
+finite projective model makes it transparent: finitely many Schwartz vectors convert
 module vectors into finitely many elements of compact \(L_\theta\)-balls.
 
-\begin{lemma}[Smooth finite frame]\label{lem:SmoothFiniteFrameHeisenberg}
+\begin{lemma}[An invertible frame operator with Schwartz vectors]
+\label{lem:SmoothFiniteFrameHeisenberg}
   The module \(E_\theta^{m,n}\) admits vectors
   \(e_1,\ldots,e_N\in\mathcal E_\theta^{m,n}\) such that
+  \[
+    F=\sum_{k=1}^N\Theta_{e_k,e_k},\qquad
+    \Theta_{u,v}(\xi)=u\langle v,\xi\rangle_\theta,
+    \qquad \|F-I\|<\tfrac12.
+  \]
+  In particular \(F\) is invertible and
   \begin{equation}\label{eq:SmoothFiniteFrameReconstruction}
-    \xi=\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta
+    \xi=F^{-1}\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta
     \qquad(\xi\in E_\theta^{m,n}).
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  By the smooth representative theorem of Chapter~40, the smooth module is a
-  projection module \(p(A_\theta^\infty)^N\).  The columns \(pe_k^{\,0}\) of
-  the projection form a Parseval frame.  Transporting them through the
-  Hermitian module isomorphism gives the required smooth frame.
+  The continuous Hilbert module is finitely generated projective by
+  Theorem~\ref{thm:StandardHeisenbergCompletion}.  A Hilbert-module
+  realization as \(pA_\theta^N\) supplies a finite Parseval frame
+  \(f_1,\ldots,f_N\): take the images of the columns of \(p\).
+  Thus \(\sum_k\Theta_{f_k,f_k}=I\).
+  Approximate each \(f_k\) in module norm by
+  \(e_k\in\mathcal E_\theta^{m,n}\), using density.  The estimate
+  \[
+    \|\Theta_{e_k,e_k}-\Theta_{f_k,f_k}\|
+      \leq\|e_k-f_k\|(\|e_k\|+\|f_k\|)
+  \]
+  follows by splitting the difference into two rank-one operators and using
+  \(\|\Theta_{u,v}\|\leq\|u\|\|v\|\).
+  Choose the finitely many approximations so that the sum of these bounds
+  is less than \(1/2\).  Then \(\|F-I\|<1/2\), and the Neumann series
+  gives an inverse in the algebra of adjointable endomorphisms.
+  The reconstruction formula follows.  No assertion that \(F^{-1}\)
+  preserves the Schwartz space is needed.
 \end{proof}
 
 \begin{theorem}[Compactness of the canonical \(D\)-ball]
@@ -37708,7 +37803,7 @@ module vectors into finitely many elements of compact \(L_\theta\)-balls.
 \end{theorem}
 
 \begin{proof}
-  Let \(e_1,\ldots,e_N\) be the frame from
+  Let \(e_1,\ldots,e_N\) and \(F\) be as in
   Lemma~\ref{lem:SmoothFiniteFrameHeisenberg}, and for
   \(\xi\in\mathbb B_D\) put
   \(a_k(\xi)=\langle e_k,\xi\rangle_\theta\).  Then
@@ -37731,8 +37826,9 @@ module vectors into finitely many elements of compact \(L_\theta\)-balls.
   Given a sequence \((\xi_j)\) in \(\mathbb B_D\), a finite diagonal
   argument supplies a subsequence for which every coefficient
   \(a_k(\xi_j)\) converges in \(A_\theta\).  The reconstruction formula
-  \eqref{eq:SmoothFiniteFrameReconstruction} then shows that \(\xi_j\)
-  converges in \(E_\theta^{m,n}\).  Thus \(\mathbb B_D\) is relatively
+  \eqref{eq:SmoothFiniteFrameReconstruction}, together with boundedness of
+  \(F^{-1}\), then shows that \(\xi_j\) converges in \(E_\theta^{m,n}\).
+  Thus \(\mathbb B_D\) is relatively
   compact.  It is closed because \(D_\theta^{m,n}\) is lower
   semicontinuous, and hence it is compact.
 \end{proof}
@@ -38933,6 +39029,7 @@ algebras is invoked.
 
 \end{thebibliography}
 \end{document}
+
 
 
 
