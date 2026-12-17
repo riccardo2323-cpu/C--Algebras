@@ -490,17 +490,18 @@ associata a una frame Parseval. La fonte principale è Jakobsen--Luef.
 
 #### 71. Standard Heisenberg Modules
 
-Costruire i moduli destri espliciti su
-`S(R x Z/nZ)`, verificare integralmente le azioni dei generatori, definire il
-prodotto hermitiano a valori in `A_theta`, provare completezza e proiettività,
-e identificare dimensione di traccia e classe `K_0`. Fonte espositiva
-principale: Polishchuk--Schwarz, sezione 1.1; controllo strutturale: Rieffel
-1988 e Connes 1980. La notazione delle fonti deve essere tradotta in
-`E_theta^{m,n}` per evitare lo scambio delle coordinate del libro.
+**Completato.** Costruisce i moduli destri espliciti
+`E_theta^{m,n}` su `S(R x Z/|n|Z)`, verifica le azioni dei generatori, definisce
+il prodotto hermitiano a valori in `A_theta`, prova completezza e proiettività
+tramite il teorema di equivalenza di Rieffel e identifica dimensione di
+traccia, classe `K_0` e coordinata di Chern. Per le coppie primitive costruisce
+anche il toro commutante e il bimodulo di imprimitività esplicito. Fonte
+espositiva principale: Polishchuk--Schwarz, sezione 1.1; controllo strutturale:
+Rieffel 1988. La notazione è stata tradotta in `E_theta^{m,n}` per rispettare
+le coordinate del libro.
 
 #### 72--76. Sviluppo previsto
 
-- bimoduli, algebra degli endomorfismi e Morita equivalence esplicita;
 - connessioni canoniche, curvatura costante e numero di Chern;
 - `D`-norm e struttura di metrized quantum vector bundle;
 - modular Gromov--Hausdorff propinquity nella sola misura necessaria;

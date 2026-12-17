@@ -26,13 +26,13 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII has begun
-with Chapter 70, **Weyl Operators and Gabor Frames**. Appendix A supplies the functional-
+through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
+through Chapter 71, **Standard Heisenberg Modules**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 621 pages.
+topologies. The current PDF has 627 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -472,12 +472,18 @@ deferred to a later part rather than mixed into this spectral narrative.
     `A_theta`, adjoint lattices, Gabor frames and the projection determined by
     a Parseval frame.
 
-Part VIII has begun. Its first objective is to replace the abstract smooth
-projective modules of Chapters 40--41 by explicit Schwartz models. The book
-keeps right-module conventions and the coordinates
-`(tau_*,c_1)(m,n)=(m+n theta,-n)`. The next chapter will construct the
-standard modules explicitly and reconcile the signs and index order with the
-sources. Later chapters will develop constant-curvature connections, metrized
+71. **Standard Heisenberg modules**: the explicit right modules
+    `E_theta^{m,n}` on Schwartz spaces, their `A_theta`-valued inner products,
+    Rieffel completion, trace dimension `m+n theta`, ordered `K_0`-class and
+    Chern coordinate, together with the commuting torus and the explicit
+    Morita equivalence for primitive pairs.
+
+Part VIII now replaces the abstract smooth projective modules of
+Chapters 40--41 by explicit Schwartz models while keeping right-module
+conventions and the coordinates
+`(tau_*,c_1)(m,n)=(m+n theta,-n)`. The next chapter will place canonical
+Hermitian connections on these modules and compute their constant curvature
+with the book's derivation normalization. Later chapters will develop metrized
 quantum vector bundles, modular propinquity and the sampling and
 periodization bridge to finite matrix modules.
 

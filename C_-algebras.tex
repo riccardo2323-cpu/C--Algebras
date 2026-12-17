@@ -36683,6 +36683,383 @@ the associated norm.  The adjoint lattice from
 Proposition~\ref{prop:AdjointRectangularLattice} then supplies the commuting
 endomorphism algebra.  This is the task of the next chapter.
 
+\chapter{Standard Heisenberg Modules}
+\label{chap:StandardHeisenbergModules}
+
+We now turn the time--frequency picture into explicit projective modules.
+The formulas are those of Polishchuk--Schwarz
+\cite[Section~1.1]{PolishchukSchwarz2003}, translated to the convention
+\[
+  VU=e^{2\pi i\theta}UV
+\]
+and to right modules.  Projectivity, positivity of the module inner product
+and the trace computation come from Rieffel's general Heisenberg equivalence
+theorem \cite[Theorem~2.15 and Theorem~3.4]{Rieffel1988}.  We write the
+parameters in the order dictated by the ordered \(K_0\)-coordinates of
+Chapter~13.
+
+\section{The underlying Schwartz modules}
+
+Fix \(\theta\in(0,1)\setminus\mathbb Q\).  Let \(m,n\in\mathbb Z\) and put
+\begin{equation}\label{eq:HeisenbergModuleDimensionParameter}
+  r_{m,n}=m+n\theta.
+\end{equation}
+We shall always assume \(r_{m,n}>0\).  When \(n\neq0\), set
+\begin{equation}\label{eq:StandardHeisenbergSchwartzSpace}
+  \mathcal E_\theta^{m,n}
+    =\mathcal S\bigl(\mathbb R\times\mathbb Z/|n|\mathbb Z\bigr).
+\end{equation}
+Thus an element \(\xi\) is a family
+\((\xi_\alpha)_{\alpha\in\mathbb Z/|n|\mathbb Z}\) of Schwartz functions.
+The expressions involving \(\alpha/n\) below are independent of the chosen
+integer representative of \(\alpha\).
+
+\begin{definition}\label{def:StandardHeisenbergRightAction}
+  For \(n\neq0\), define a right action of the generators of
+  \(A_\theta^\infty\) on \(\mathcal E_\theta^{m,n}\) by
+  \begin{align}
+    (\xi\mathbin{\cdot}V)(x,\alpha)
+      &=\xi\left(x-\frac{r_{m,n}}n,\alpha-1\right),
+      \label{eq:HeisenbergRightActionV}\\
+    (\xi\mathbin{\cdot}U)(x,\alpha)
+      &=\exp\!\left(2\pi i\left(x-\frac{m\alpha}{n}\right)\right)
+        \xi(x,\alpha).
+      \label{eq:HeisenbergRightActionU}
+  \end{align}
+  If \(n=0\), necessarily \(m>0\), and we put
+  \begin{equation}\label{eq:FreeStandardHeisenbergModule}
+    \mathcal E_\theta^{m,0}=(A_\theta^\infty)^m
+  \end{equation}
+  with its usual right action.
+\end{definition}
+
+\begin{proposition}\label{prop:StandardHeisenbergRightModule}
+  The operators in
+  \eqref{eq:HeisenbergRightActionV}--\eqref{eq:HeisenbergRightActionU}
+  preserve \(\mathcal E_\theta^{m,n}\) and satisfy
+  \begin{equation}\label{eq:HeisenbergRightRotationRelation}
+    (\xi\mathbin{\cdot}V)\mathbin{\cdot}U
+      =e^{2\pi i\theta}
+        (\xi\mathbin{\cdot}U)\mathbin{\cdot}V.
+  \end{equation}
+  They therefore extend uniquely to a jointly continuous right action of
+  the Fr\'echet *-algebra \(A_\theta^\infty\).
+\end{proposition}
+
+\begin{proof}
+  Translation, multiplication by a smooth function with bounded
+  derivatives, and permutation of the finite cyclic coordinate preserve the
+  Schwartz space.  Put \(r=r_{m,n}\).  Directly,
+  \begin{align*}
+    ((\xi\mathbin{\cdot}V)\mathbin{\cdot}U)(x,\alpha)
+      &=e^{2\pi i(x-m\alpha/n)}
+        \xi\left(x-\frac rn,\alpha-1\right),\\
+    ((\xi\mathbin{\cdot}U)\mathbin{\cdot}V)(x,\alpha)
+      &=e^{2\pi i(x-r/n-m(\alpha-1)/n)}
+        \xi\left(x-\frac rn,\alpha-1\right).
+  \end{align*}
+  The quotient of the two scalar factors is
+  \[
+    \exp\!\left(2\pi i\frac{r-m}{n}\right)
+      =e^{2\pi i\theta},
+  \]
+  which proves \eqref{eq:HeisenbergRightRotationRelation}.  The universal
+  property gives an action of the Fourier-polynomial algebra.  For every
+  Schwartz seminorm, the action of \(U^kV^l\) grows at most polynomially in
+  \(|k|+|l|\).  Rapid decrease of the Fourier coefficients of
+  \(A_\theta^\infty\) therefore gives convergence in every Schwartz
+  seminorm and proves joint continuity.
+\end{proof}
+
+\begin{example}[The two smallest modules]\label{ex:SmallHeisenbergModules}
+  The module \(\mathcal E_\theta^{1,0}\) is the free rank-one module.
+  For \((m,n)=(0,1)\), the space is \(\mathcal S(\mathbb R)\) and
+  \[
+    (\xi\mathbin{\cdot}V)(x)=\xi(x-\theta),
+    \qquad
+    (\xi\mathbin{\cdot}U)(x)=e^{2\pi ix}\xi(x).
+  \]
+  Translation and modulation fail to commute by precisely the phase of the
+  irrational torus.  The module will have trace dimension \(\theta\), so it
+  is the explicit Schwartz model of the nontrivial positive generator.
+  Similarly, \(\mathcal E_\theta^{1,-1}\) has dimension \(1-\theta\).
+\end{example}
+
+In the commutative limit \(\theta=0\), the number \(m+n\theta\) reduces to
+the ordinary rank \(m\), while the second integer retains the twisting.
+For irrational \(\theta\), rank and twisting are inseparable at the level of
+the trace: the dimension itself records the arithmetic parameter.
+
+\section{The \texorpdfstring{\(A_\theta\)}{A theta}-valued inner product}
+
+Let \((\cdot,\cdot)_2\) be the ordinary Hilbert-space inner product on
+\[
+  L^2\bigl(\mathbb R\times\mathbb Z/|n|\mathbb Z\bigr),
+\]
+linear in the first variable.  For \(a\in A_\theta^\infty\), denote by
+\(R_a\) the operator \(R_a\xi=\xi\mathbin{\cdot}a\).  Since this is a right
+action,
+\begin{equation}\label{eq:HeisenbergRightAntirepresentation}
+  R_{ab}=R_bR_a,
+  \qquad
+  R_{a^*}=R_a^*.
+\end{equation}
+
+\begin{definition}\label{def:HeisenbergModuleInnerProduct}
+  For \(n\neq0\) and \(\xi,\eta\in\mathcal E_\theta^{m,n}\), define
+  \(\langle\xi,\eta\rangle_\theta\in A_\theta^\infty\) by its Fourier
+  coefficients:
+  \begin{equation}\label{eq:HeisenbergModuleInnerProductCoefficients}
+    \tau\!\left((U^kV^l)^*
+      \langle\xi,\eta\rangle_\theta\right)
+      =\bigl(R_{(U^kV^l)^*}\eta,\xi\bigr)_2,
+      \qquad(k,l\in\mathbb Z).
+  \end{equation}
+  For \(n=0\), use the standard inner product on
+  \((A_\theta^\infty)^m\).
+\end{definition}
+
+The order of \(\xi\) and \(\eta\) in
+\eqref{eq:HeisenbergModuleInnerProductCoefficients} reflects the convention
+that Hilbert-space inner products are linear in the first variable whereas
+right-module inner products are linear in the second.
+
+\begin{lemma}\label{lem:HeisenbergInnerProductSchwartz}
+  The coefficients in
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients} are rapidly
+  decreasing in \((k,l)\).  Hence the displayed formula defines an element
+  of \(A_\theta^\infty\).  Moreover,
+  \begin{align}
+    \langle\xi,\eta a\rangle_\theta
+      &=\langle\xi,\eta\rangle_\theta a,
+      \label{eq:HeisenbergInnerProductRightLinear}\\
+    \langle\xi,\eta\rangle_\theta^*
+      &=\langle\eta,\xi\rangle_\theta
+      \label{eq:HeisenbergInnerProductAdjoint}
+  \end{align}
+  for \(a\in A_\theta^\infty\).
+\end{lemma}
+
+\begin{proof}
+  Each coefficient is a finite sum of short-time Fourier coefficients of
+  Schwartz functions, evaluated on a rectangular lattice.  Lemma~
+  \ref{lem:ShortTimeFourierSchwartz} therefore gives rapid decrease.
+
+  It is useful to rewrite
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients} as
+  \begin{equation}\label{eq:HeisenbergInnerProductTraceCharacterization}
+    \tau\bigl(a^*\langle\xi,\eta\rangle_\theta\bigr)
+      =\bigl(R_{a^*}\eta,\xi\bigr)_2,
+      \qquad a\in A_\theta^\infty.
+  \end{equation}
+  If \(b\in A_\theta^\infty\), traciality and
+  \eqref{eq:HeisenbergRightAntirepresentation} give
+  \begin{align*}
+    \tau\bigl(a^*\langle\xi,\eta\rangle_\theta b\bigr)
+      &=\tau\bigl(ba^*\langle\xi,\eta\rangle_\theta\bigr)\\
+      &=\bigl(R_{ba^*}\eta,\xi\bigr)_2
+       =\bigl(R_{a^*}R_b\eta,\xi\bigr)_2.
+  \end{align*}
+  This is the right-hand side of
+  \eqref{eq:HeisenbergInnerProductTraceCharacterization} for
+  \(\langle\xi,\eta b\rangle_\theta\), proving
+  \eqref{eq:HeisenbergInnerProductRightLinear}.  Taking complex conjugates
+  in the same characterization and using \(R_{a^*}=R_a^*\) proves
+  \eqref{eq:HeisenbergInnerProductAdjoint}.
+\end{proof}
+
+The remaining assertion, positivity, is substantially deeper than the
+coefficient calculation.  It is the point at which the two commuting
+lattices and Poisson summation enter.
+
+\begin{theorem}[Rieffel completion]\label{thm:StandardHeisenbergCompletion}
+  The form \(\langle\cdot,\cdot\rangle_\theta\) is positive definite.
+  Its norm
+  \[
+    \|\xi\|_{m,n}
+      =\|\langle\xi,\xi\rangle_\theta\|^{1/2}
+  \]
+  completes \(\mathcal E_\theta^{m,n}\) to a full finitely generated
+  projective right Hilbert \(A_\theta\)-module, denoted
+  \(E_\theta^{m,n}\).
+\end{theorem}
+
+\begin{proof}
+  For \(n=0\) this is the standard free-module construction.  Suppose that
+  \(n\neq0\) and first assume that \((m,n)\) is primitive.  The operators in Definition~
+  \ref{def:StandardHeisenbergRightAction} form the restriction of the
+  Heisenberg projective representation to a lattice in the time--frequency
+  plane, with the finite cyclic factor recording its multiplicity.  Its
+  adjoint lattice gives the commuting action described in the next section.
+  Rieffel proves that the two coefficient-valued forms are positive
+  \cite[Proposition~2.13]{Rieffel1988}, that their norms are compatible with
+  the two algebra actions \cite[Proposition~2.14]{Rieffel1988}, and that the
+  completion is an equivalence bimodule
+  \cite[Theorem~2.15]{Rieffel1988}.  Since the coefficient algebras are
+  unital, a finite module frame makes the equivalence bimodule finitely
+  generated and projective on each side.  Fullness is part of the
+  imprimitivity conclusion.  If \(d=\gcd(|m|,|n|)>1\), the direct-sum
+  reduction of \cite[Section~1.1]{PolishchukSchwarz2003} identifies the
+  module with \(d\) copies of the primitive module indexed by
+  \((m/d,n/d)\).  A finite direct sum of full finitely generated projective
+  modules has the same properties, which proves the general case.
+\end{proof}
+
+\section{Dimension and the ordered \texorpdfstring{\(K_0\)}{K0}-class}
+
+For a finitely generated projective right Hilbert module \(E\), let
+\(\operatorname{Tr}_E\) be the trace on its compact endomorphism algebra
+induced by the canonical trace \(\tau\), as in Chapter~40.  Its trace
+dimension is \(\operatorname{Tr}_E(I_E)\).
+
+\begin{theorem}\label{thm:HeisenbergModuleDimensionAndClass}
+  For every \((m,n)\in\mathbb Z^2\) with \(m+n\theta>0\),
+  \begin{equation}\label{eq:HeisenbergModuleTraceDimension}
+    \operatorname{Tr}_{E_\theta^{m,n}}(I)
+      =m+n\theta.
+  \end{equation}
+  Consequently,
+  \begin{equation}\label{eq:HeisenbergModuleK0Class}
+    [E_\theta^{m,n}]=(m,n)\in K_0(A_\theta),
+  \end{equation}
+  in the coordinates fixed in Chapter~13, and hence
+  \begin{equation}\label{eq:HeisenbergModuleTraceChernCoordinates}
+    (\tau_*,c_1)([E_\theta^{m,n}])
+      =(m+n\theta,-n).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  The trace of a Heisenberg equivalence module is the covolume of the
+  lattice defining its right coefficient algebra
+  \cite[Theorem~3.4]{Rieffel1988}.  With Lebesgue measure on \(\mathbb R\)
+  and counting measure on the cyclic coordinate, the rectangular model
+  \eqref{eq:StandardHeisenbergSchwartzSpace} has covolume
+  \[
+    |n|\left|\frac{m+n\theta}{n}\right|
+      =m+n\theta;
+  \]
+  compare \cite[Proposition~4.3]{Rieffel1988}.  This proves
+  \eqref{eq:HeisenbergModuleTraceDimension}; the free case is immediate.
+
+  Corollary~\ref{cor:orderedK0RotationCoordinates} identifies the trace map
+  on \(K_0(A_\theta)\) with
+  \((a,b)\mapsto a+b\theta\).  Irrationality makes this map injective, so
+  \eqref{eq:HeisenbergModuleTraceDimension} forces
+  \([E_\theta^{m,n}]=(m,n)\).  The final formula is then Theorem~
+  \ref{thm:ChernCoordinatesRotationAlgebra}.
+\end{proof}
+
+\begin{remark}[Primitive and multiple modules]
+  If \(d=\gcd(|m|,|n|)>1\), then
+  \[
+    E_\theta^{m,n}
+      \cong
+    \bigl(E_\theta^{m/d,n/d}\bigr)^{\oplus d}.
+  \]
+  This is the direct-sum reduction of
+  \cite[Section~1.1]{PolishchukSchwarz2003}.  Thus primitive pairs provide
+  the basic modules; the general standard module is a finite direct sum of
+  them.
+\end{remark}
+
+\section{The commuting torus and Morita equivalence}
+
+Assume now that \((m,n)\) is primitive and \(n\neq0\).  Choose integers
+\(a,b\) such that
+\begin{equation}\label{eq:HeisenbergBezoutMatrix}
+  g=\begin{pmatrix}a&b\\ n&m\end{pmatrix}\in SL_2(\mathbb Z),
+  \qquad am-bn=1,
+\end{equation}
+and put
+\begin{equation}\label{eq:HeisenbergMoritaParameter}
+  g\theta=\frac{a\theta+b}{n\theta+m}.
+\end{equation}
+
+\begin{proposition}\label{prop:HeisenbergCommutingLeftAction}
+  On \(\mathcal E_\theta^{m,n}\), define
+  \begin{align}
+    (V_{g\theta}\mathbin{\cdot}\xi)(x,\alpha)
+      &=\xi\left(x-\frac1n,\alpha-a\right),
+      \label{eq:HeisenbergLeftActionV}\\
+    (U_{g\theta}\mathbin{\cdot}\xi)(x,\alpha)
+      &=\exp\!\left(2\pi i
+          \left(\frac{x}{m+n\theta}-\frac\alpha n\right)\right)
+        \xi(x,\alpha).
+      \label{eq:HeisenbergLeftActionU}
+  \end{align}
+  These operators commute with the right \(A_\theta^\infty\)-action and
+  satisfy
+  \[
+    V_{g\theta}U_{g\theta}
+      =e^{2\pi i g\theta}U_{g\theta}V_{g\theta}.
+  \]
+  They therefore define a left action of \(A_{g\theta}^\infty\).
+\end{proposition}
+
+\begin{proof}
+  Put \(r=m+n\theta\).  Comparing the two orders of the left operators
+  gives the scalar
+  \[
+    \exp\!\left(2\pi i
+      \left(\frac an-\frac1{nr}\right)\right)
+      =\exp\!\left(2\pi i\frac{ar-1}{nr}\right).
+  \]
+  Since \(am-bn=1\), we have \(ar-1=n(a\theta+b)\), and the scalar is
+  \(e^{2\pi i g\theta}\).  It remains to compare the two actions.  The two
+  translation operators commute.  The two multiplication operators commute
+  as well.  For the mixed pairs, one comparison produces the quotient
+  \[
+    \exp\!\left(2\pi i\frac{am-1}{n}\right)
+      =e^{2\pi ib}=1,
+  \]
+  while the other gives identical exponents, because
+  \[
+    \frac{x-r/n}{r}-\frac{\alpha-1}{n}
+      =\frac xr-\frac\alpha n.
+  \]
+  Hence every left generator commutes with every right generator.
+\end{proof}
+
+\begin{theorem}\label{thm:ExplicitHeisenbergMoritaEquivalence}
+  If \((m,n)\) is primitive and \(m+n\theta>0\), then
+  \(E_\theta^{m,n}\), with the two actions above, is an
+  \(A_{g\theta}\)--\(A_\theta\) imprimitivity bimodule.  In particular,
+  \begin{equation}\label{eq:HeisenbergEndomorphismAlgebra}
+    \mathcal K_{A_\theta}(E_\theta^{m,n})
+      \cong A_{g\theta},
+    \qquad
+    \operatorname{End}_{A_\theta^\infty}
+      (\mathcal E_\theta^{m,n})
+      \cong A_{g\theta}^\infty.
+  \end{equation}
+  Hence \(A_\theta\) and \(A_{g\theta}\) are strongly Morita equivalent.
+\end{theorem}
+
+\begin{proof}
+  Proposition~\ref{prop:HeisenbergCommutingLeftAction} identifies the second
+  lattice action explicitly.  The two lattices are adjoint for the
+  Heisenberg commutator bicharacter.  Rieffel's equivalence theorem
+  \cite[Theorem~2.15]{Rieffel1988} therefore identifies the completion with
+  an imprimitivity bimodule and the left algebra with the compact right-module
+  endomorphisms.  The smooth endomorphism statement is the Schwartz-algebra
+  form of the same construction, also written explicitly in
+  \cite[Section~1.1]{PolishchukSchwarz2003}.
+\end{proof}
+
+Changing the B\'ezout pair \((a,b)\) replaces \(g\theta\) by an integer
+translate and therefore does not change the rotation algebra.  Thus the
+Morita partner depends only on the primitive pair \((m,n)\).  The special
+choice \((m,n)=(0,1)\) gives the familiar transformation
+\[
+  \theta\longmapsto-\frac1\theta
+\]
+after choosing
+\(g=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\).
+The abstract Morita equivalences of Chapter~14 have therefore acquired an
+explicit Schwartz model.  In the next chapter we shall put canonical
+connections on these modules and compute their constant curvature.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

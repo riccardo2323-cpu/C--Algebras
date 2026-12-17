@@ -156,6 +156,13 @@ Last updated: 16 December 2026.
   develops Gabor frames and proves that a Parseval Gabor frame determines a
   rapidly localized projection. Its principal source is Jakobsen--Luef, with
   the conventions prepared for the right modules of Polishchuk--Schwarz.
+- Chapter 71, **Standard Heisenberg Modules**, constructs the right
+  `A_theta^infinity`-modules `E_theta^{m,n}` explicitly on Schwartz spaces,
+  verifies the generator actions, defines their algebra-valued inner products
+  and completes them to full finitely generated projective modules. It proves
+  trace dimension `m+n theta`, class `(m,n)` and Chern coordinate `-n`, and
+  identifies the commuting torus and the explicit Morita equivalence for
+  primitive pairs. Its principal sources are Polishchuk--Schwarz and Rieffel.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -181,7 +188,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 621 PDF pages.
+- Current length: 627 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -189,14 +196,15 @@ Last updated: 16 December 2026.
 
 ## Immediate next block
 
-Part VIII, **Heisenberg Modules and Modular Geometry**, is now open through
-Chapter 70. The next chapter must construct the standard right
-`A_theta^infinity`-modules explicitly, preferably in the notation
-`E_theta^{m,n}` with trace dimension `m+n theta`, and prove compatibility
-with the book's convention `c_1=-n`. Polishchuk--Schwarz is the main
-expository source; Connes and Rieffel are the normalization and projectivity
-checks. The later metric chapters will use Latremoliere, translated from left
-to right modules, and the finite sampling chapters will use Jakobsen--Luef.
+Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
+through Chapter 71. Chapter 72 should construct the canonical Hermitian
+connections on `E_theta^{m,n}`, verify the Leibniz and compatibility rules in
+the book's right-module convention, compute the constant curvature and recover
+the already fixed Chern coordinate `c_1=-n`. The normalization must be checked
+simultaneously against Polishchuk--Schwarz, Connes and the derivations used in
+Chapter 41. The later metric chapters will use Latremoliere, translated from
+left to right modules, and the finite sampling chapters will use
+Jakobsen--Luef.
 
 The established Part VII block remains recorded below for dependency checks.
 
