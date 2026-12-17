@@ -27,12 +27,12 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 71, **Standard Heisenberg Modules**. Appendix A supplies the functional-
+through Chapter 72, **Canonical Connections and Constant Curvature**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 627 pages.
+topologies. The current PDF has 635 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -325,7 +325,7 @@ for the propinquity itself.
     the Grassmann connection, Hermitian compatibility, gauge transformations,
     curvature and its covariance, and the first Chern number.  For the
     canonical ordered coordinates on `K_0(A_\theta)`, the chapter proves
-    `(\tau_*,c_1)(m,n)=(m+n\theta,-n)`.
+    `(\tau_*,c_1)(m,n)=(m+n\theta,n)`.
 42. **Cyclic cocycles and the Chern character**: continuous Hochschild and
     cyclic cochains, differential cycles, the canonical even and odd
     cocycles of the smooth torus, and their Chern--Connes pairings.  The four
@@ -401,7 +401,7 @@ chapters of Part VI instead establish the groupoid and foliation viewpoint.
     the fully normalized formula
     `Ind_D([p])=2 pi i tau(p[delta_1(p),delta_2(p)])=-c_1(p)`.  The residue
     cocycle is identified with `-Phi`, and the Powers--Rieffel generator has
-    index `1`.
+    index `-1`.
 
 54. **Conformal deformations and the Gauss--Bonnet theorem**: arbitrary
     translation-invariant complex modulus, nontracial conformal weights and
@@ -478,12 +478,17 @@ deferred to a later part rather than mixed into this spectral narrative.
     Chern coordinate, together with the commuting torus and the explicit
     Morita equivalence for primitive pairs.
 
+72. **Canonical connections and constant curvature**: the canonical
+    Hermitian covariant derivatives on `E_theta^{m,n}`, their constant
+    curvature, the direct computation `c_1=n`, holomorphic combinations and
+    gauge periods, and the sharp curvature-energy minimum.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
-`(tau_*,c_1)(m,n)=(m+n theta,-n)`. The next chapter will place canonical
-Hermitian connections on these modules and compute their constant curvature
-with the book's derivation normalization. Later chapters will develop metrized
+`(tau_*,c_1)(m,n)=(m+n theta,n)`. Chapter 72 places canonical Hermitian
+connections on these modules and computes their constant curvature with the
+book's derivation normalization. Later chapters will develop metrized
 quantum vector bundles, modular propinquity and the sampling and
 periodization bridge to finite matrix modules.
 

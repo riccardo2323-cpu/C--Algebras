@@ -1,6 +1,6 @@
 # Current status and next work
 
-Last updated: 16 December 2026.
+Last updated: 17 December 2026.
 
 ## Completed
 
@@ -38,7 +38,7 @@ Last updated: 16 December 2026.
   projective module, treats Hermitian compatibility and gauge covariance,
   computes curvature, and proves Chern--Weil independence.  With the book's
   orientation and derivation normalization it identifies the two canonical
-  coordinates by `(\tau_*,c_1)(m,n)=(m+n\theta,-n)`.  Its principal sources
+  coordinates by `(\tau_*,c_1)(m,n)=(m+n\theta,n)`.  Its principal sources
   are Connes, Dubois--Violette and Rieffel.
 - Chapter 42, **Cyclic Cocycles and the Chern Character**, develops the
   continuous Hochschild and cyclic complexes needed for the torus, constructs
@@ -115,7 +115,7 @@ Last updated: 16 December 2026.
   coefficient and McKean--Singer cancellation, and derives
   `Ind_D([p])=2 pi i tau(p[delta_1(p),delta_2(p)])=-c_1(p)`.  It identifies
   the residue cocycle with `-Phi`, obtains the coordinate formula
-  `Ind_D(m,n)=n`, and computes index `1` on the Powers--Rieffel generator.
+  `Ind_D(m,n)=-n`, and computes index `-1` on the Powers--Rieffel generator.
   The sign is checked against the grading and orientation conventions fixed
   in Chapters 41 and 48.  The principal sources are Connes 1980 and Connes
   1994, with the flat two-dimensional heat proof written out in full.
@@ -160,9 +160,16 @@ Last updated: 16 December 2026.
   `A_theta^infinity`-modules `E_theta^{m,n}` explicitly on Schwartz spaces,
   verifies the generator actions, defines their algebra-valued inner products
   and completes them to full finitely generated projective modules. It proves
-  trace dimension `m+n theta`, class `(m,n)` and Chern coordinate `-n`, and
+  trace dimension `m+n theta`, class `(m,n)` and Chern coordinate `n`, and
   identifies the commuting torus and the explicit Morita equivalence for
   primitive pairs. Its principal sources are Polishchuk--Schwarz and Rieffel.
+- Chapter 72, **Canonical Connections and Constant Curvature**, constructs
+  the canonical Hermitian connection on every standard Heisenberg module,
+  verifies the right-module Leibniz and compatibility identities, computes
+  `F_12=in/(2 pi(m+n theta))` and hence `c_1=n`, describes the holomorphic and
+  gauge-periodic families, and proves the sharp curvature-energy minimum.
+  Its principal sources are Polishchuk--Schwarz and Connes, with all
+  normalization and sign computations written out in the book's conventions.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -188,7 +195,7 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 627 PDF pages.
+- Current length: 635 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -197,13 +204,10 @@ Last updated: 16 December 2026.
 ## Immediate next block
 
 Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
-through Chapter 71. Chapter 72 should construct the canonical Hermitian
-connections on `E_theta^{m,n}`, verify the Leibniz and compatibility rules in
-the book's right-module convention, compute the constant curvature and recover
-the already fixed Chern coordinate `c_1=-n`. The normalization must be checked
-simultaneously against Polishchuk--Schwarz, Connes and the derivations used in
-Chapter 41. The later metric chapters will use Latremoliere, translated from
-left to right modules, and the finite sampling chapters will use
+through Chapter 72. Chapter 73 should use the canonical connection to define
+the corresponding `D`-norm and prove that the resulting module is a metrized
+quantum vector bundle. The metric chapters will use Latremoliere, translated
+from left to right modules, and the finite sampling chapters will use
 Jakobsen--Luef.
 
 The established Part VII block remains recorded below for dependency checks.

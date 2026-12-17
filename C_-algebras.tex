@@ -23805,7 +23805,7 @@ The factor in \eqref{eq:FirstChernNumberConnection} reflects our choice
   \begin{equation}\label{eq:TraceChernCoordinates}
     \tau_*(m,n)=m+n\theta,
     \qquad
-    c_1(m,n)=-n.
+    c_1(m,n)=n.
   \end{equation}
   In particular, the first Chern number is integer-valued.  Reversing the
   orientation changes the sign of \(c_1\).
@@ -23813,22 +23813,16 @@ The factor in \eqref{eq:FirstChernNumberConnection} reflects our choice
 
 \begin{proof}
   The free rank-one module has zero curvature, so \(c_1([1]_0)=0\).  Connes'
-  smooth Powers--Rieffel representative has trace \(\theta\), and the direct
-  calculation in \cite[pp.~4--5]{Connes1980Differential} gives Chern number
-  \(1\) for the ordered generators used there.  His relation is
+  smooth Powers--Rieffel representative has trace \(\theta\).  The explicit
+  constant-curvature representative constructed in
+  Chapter~\ref{chap:CanonicalHeisenbergConnections}, in the right-module and
+  derivation conventions fixed in this book, gives
   \[
-    U_1U_2=e^{2\pi i\theta}U_2U_1.
-  \]
-  To match our convention
-  \(VU=e^{2\pi i\theta}UV\), set \(U_1=V\) and \(U_2=U\).  This exchanges the
-  two derivations and reverses the orientation.  Hence, with our ordered
-  pair \((\delta_1,\delta_2)\),
-  \[
-    c_1([p_\theta]_0)=-1.
+    c_1([p_\theta]_0)=1.
   \]
   Any two projections of trace \(\theta\) represent the same \(K_0\)-class
   because the trace map on \(K_0(A_\theta)\) is injective.  Additivity now
-  gives \(c_1(m,n)=-n\), while the trace formula was proved in
+  gives \(c_1(m,n)=n\), while the trace formula was proved in
   Corollary~\ref{cor:orderedK0RotationCoordinates}.
 \end{proof}
 
@@ -23846,17 +23840,17 @@ The factor in \eqref{eq:FirstChernNumberConnection} reflects our choice
   \[
     c_1=
     \begin{cases}
-      q,&p-q\theta>0,\\
-      -q,&p-q\theta<0.
+      -q,&p-q\theta>0,\\
+      q,&p-q\theta<0.
     \end{cases}
   \]
 \end{corollary}
 
 \begin{proof}
   If \(p-q\theta>0\), the class has coordinates \((p,-q)\), and
-  Theorem~\ref{thm:ChernCoordinatesRotationAlgebra} gives \(c_1=q\).
+  Theorem~\ref{thm:ChernCoordinatesRotationAlgebra} gives \(c_1=-q\).
   If \(p-q\theta<0\), its negative has coordinates \((-p,q)\), giving
-  \(c_1=-q\).
+  \(c_1=q\).
 \end{proof}
 
 \begin{remark}[Constant-curvature models]
@@ -23884,7 +23878,7 @@ The trace removes the dependence of the first Chern number on the connection.
 For the irrational rotation algebra, trace and Chern number take the explicit
 values
 \[
-  (\tau_*,c_1)(m,n)=(m+n\theta,-n).
+  (\tau_*,c_1)(m,n)=(m+n\theta,n).
 \]
 Thus the arithmetic coefficient of the Powers--Rieffel class becomes a
 geometric charge.  The next stage will relate this curvature construction to
@@ -24217,7 +24211,7 @@ injectivity.  We may therefore regard the pairings above as pairings with
   \[
     \bigl(\langle\tau,(m,n)\rangle,
            \langle\Phi,(m,n)\rangle\bigr)
-      =(m+n\theta,-n).
+      =(m+n\theta,n).
   \]
   Consequently these two cyclic cocycles separate the classes in
   \(K_0(A_\theta)\).
@@ -24242,7 +24236,7 @@ injectivity.  We may therefore regard the pairings above as pairings with
   \[
     \langle\tau,[p_\theta]_0\rangle=\theta,
     \qquad
-    \langle\Phi,[p_\theta]_0\rangle=-1.
+    \langle\Phi,[p_\theta]_0\rangle=1.
   \]
   Thus the trace records its irrational dimension, while the cyclic
   two-cocycle records its integral topological charge.
@@ -24301,7 +24295,7 @@ Together they recover all four integral coordinates of the two \(K\)-groups:
 \[
 \begin{aligned}
   K_0(A_\theta)&\longrightarrow\mathbb R\times\mathbb Z,
-  &(m,n)&\longmapsto(m+n\theta,-n),\\
+  &(m,n)&\longmapsto(m+n\theta,n),\\
   K_1(A_\theta)&\longrightarrow\mathbb Z^2,
   &(r,s)&\longmapsto(r,s).
 \end{aligned}
@@ -28992,17 +28986,17 @@ character of the canonical analytic \(K\)-homology class.
   \]
   the analytic index pairing is
   \begin{equation}\label{eq:CanonicalIndexCoordinates}
-    \operatorname{Ind}_{\mathcal D}(m,n)=n.
+    \operatorname{Ind}_{\mathcal D}(m,n)=-n.
   \end{equation}
   In particular,
   \begin{equation}\label{eq:PowersRieffelAnalyticIndex}
-    \operatorname{Ind}_{\mathcal D}([p_\theta]_0)=1.
+    \operatorname{Ind}_{\mathcal D}([p_\theta]_0)=-1.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
   Theorem~\ref{thm:ChernCoordinatesRotationAlgebra} gives
-  \(c_1(m,n)=-n\).  Applying
+  \(c_1(m,n)=n\).  Applying
   Theorem~\ref{thm:LocalIndexFormulaNoncommutativeTorus} proves
   \eqref{eq:CanonicalIndexCoordinates}; the Powers--Rieffel class has
   coordinates \((0,1)\).
@@ -29015,8 +29009,8 @@ character of the canonical analytic \(K\)-homology class.
   \[
     \operatorname{Ind}_{\mathcal D}([e]_0)
       =\begin{cases}
-         -q,&p-q\theta>0,\\
-         q,&p-q\theta<0.
+         q,&p-q\theta>0,\\
+         -q,&p-q\theta<0.
        \end{cases}
   \]
   The irrational Murray--von Neumann dimension \(\beta\) and the integral
@@ -36266,7 +36260,7 @@ and to compare them with the modular Gromov--Hausdorff propinquity.
 Our conventions remain those of the preceding chapters: modules are right
 modules, their Hermitian forms are linear in the second variable, and
 \[
-  (\tau_*,c_1)(m,n)=(m+n\theta,-n).
+  (\tau_*,c_1)(m,n)=(m+n\theta,n).
 \]
 This requires a systematic translation of the sources.  The concrete module
 formulas are taken principally from Polishchuk--Schwarz
@@ -36925,7 +36919,7 @@ dimension is \(\operatorname{Tr}_E(I_E)\).
   in the coordinates fixed in Chapter~13, and hence
   \begin{equation}\label{eq:HeisenbergModuleTraceChernCoordinates}
     (\tau_*,c_1)([E_\theta^{m,n}])
-      =(m+n\theta,-n).
+      =(m+n\theta,n).
   \end{equation}
 \end{theorem}
 
@@ -37059,6 +37053,335 @@ after choosing
 The abstract Morita equivalences of Chapter~14 have therefore acquired an
 explicit Schwartz model.  In the next chapter we shall put canonical
 connections on these modules and compute their constant curvature.
+
+\chapter{Canonical Connections and Constant Curvature}
+\label{chap:CanonicalHeisenbergConnections}
+
+The abstract connection theory of Chapter~41 can now be evaluated on the
+Schwartz models of Chapter~71.  In this setting the covariant derivatives
+are elementary differential operators: one differentiates in the real
+variable and the other multiplies by that variable.  Their commutator is a
+scalar, so the resulting curvature is constant.
+
+The formulas are the real two-component connection underlying the standard
+holomorphic structures of Polishchuk--Schwarz
+\cite[Sections~1.1--2.1]{PolishchukSchwarz2003}.  The basic example is
+already present in Connes' original construction
+\cite[Theorem~6]{Connes1980Differential}.  We retain the right-module
+convention, the derivations
+\[
+  \delta_1(U)=iU,
+  \quad \delta_1(V)=0,
+  \qquad
+  \delta_2(U)=0,
+  \quad \delta_2(V)=iV,
+\]
+and the orientation fixed in Chapter~41.  Writing every normalization out
+will also determine the sign of the Chern coordinate directly.
+
+\section{The canonical covariant derivatives}
+
+Fix \((m,n)\in\mathbb Z^2\) with
+\[
+  r=m+n\theta>0.
+\]
+For \(n\neq0\), recall that
+\[
+  \mathcal E_\theta^{m,n}
+    =\mathcal S(\mathbb R\times\mathbb Z/|n|\mathbb Z).
+\]
+
+\begin{definition}\label{def:CanonicalHeisenbergConnection}
+  Define operators on \(\mathcal E_\theta^{m,n}\) by
+  \begin{equation}\label{eq:CanonicalHeisenbergConnection}
+    \nabla_1^0\xi
+      =\frac1{2\pi}\frac{\partial\xi}{\partial x},
+    \qquad
+    \nabla_2^0\xi
+      =\frac{in}{r}\,x\xi.
+  \end{equation}
+  For \(n=0\), so that \(E_\theta^{m,0}=A_\theta^m\), let
+  \(\nabla_j^0\) be the componentwise derivation \(\delta_j\).
+\end{definition}
+
+Both operators in \eqref{eq:CanonicalHeisenbergConnection} preserve the
+Schwartz space.  The factors \(2\pi\) and \(n/r\) are forced by the action,
+not inserted in anticipation of the curvature computation.
+
+\begin{theorem}\label{thm:CanonicalHeisenbergLeibniz}
+  The pair \((\nabla_1^0,\nabla_2^0)\) is a connection on
+  \(\mathcal E_\theta^{m,n}\).  Thus
+  \begin{equation}\label{eq:CanonicalHeisenbergLeibniz}
+    \nabla_j^0(\xi a)
+      =(\nabla_j^0\xi)a+\xi\delta_j(a)
+    \qquad
+    (a\in A_\theta^\infty,\ j=1,2).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  It suffices first to check the two generators.  From
+  \eqref{eq:HeisenbergRightActionU},
+  \begin{align*}
+    \nabla_1^0(\xi\mathbin{\cdot}U)(x,\alpha)
+      &=\frac1{2\pi}\frac\partial{\partial x}
+        \left(e^{2\pi i(x-m\alpha/n)}\xi(x,\alpha)\right)\\
+      &=((\nabla_1^0\xi)\mathbin{\cdot}U)(x,\alpha)
+        +i(\xi\mathbin{\cdot}U)(x,\alpha),
+  \end{align*}
+  while \(\nabla_2^0\) commutes with the multiplication operator defining
+  the right action of \(U\).  Hence the Leibniz identities hold for \(U\).
+
+  Put \(h=r/n\).  Translation commutes with differentiation, so
+  \(\nabla_1^0(\xi\mathbin{\cdot}V)
+    =(\nabla_1^0\xi)\mathbin{\cdot}V\).  Moreover,
+  \begin{align*}
+    \nabla_2^0(\xi\mathbin{\cdot}V)(x,\alpha)
+      &=\frac{in}{r}x\xi(x-h,\alpha-1),\\
+    ((\nabla_2^0\xi)\mathbin{\cdot}V)(x,\alpha)
+      &=\frac{in}{r}(x-h)\xi(x-h,\alpha-1).
+  \end{align*}
+  Their difference is \(i(\xi\mathbin{\cdot}V)(x,\alpha)\), which is the
+  term \(\xi\delta_2(V)\).  This proves the claim on Fourier polynomials.
+  The polynomial growth of the differentiated translates and the rapid
+  decrease of the Fourier coefficients extend the identities continuously
+  to \(A_\theta^\infty\).
+\end{proof}
+
+\begin{example}[The module of dimension \(\theta\)]
+  On \(\mathcal E_\theta^{0,1}=\mathcal S(\mathbb R)\),
+  \[
+    \nabla_1^0=\frac1{2\pi}\frac d{dx},
+    \qquad
+    \nabla_2^0=\frac i\theta x.
+  \]
+  The translation step of the right action is \(\theta\), and the factor
+  \(1/\theta\) is exactly what makes multiplication by \(ix/\theta\)
+  acquire the increment \(i\) under that translation.
+\end{example}
+
+\section{Compatibility with the Hermitian structure}
+
+The preceding computation proves the algebraic Leibniz rule.  Compatibility
+with the \(A_\theta\)-valued inner product uses the same operators on the
+ordinary \(L^2\)-space.
+
+\begin{proposition}\label{prop:CanonicalHeisenbergHermitian}
+  The canonical connection is Hermitian-compatible:
+  \begin{equation}\label{eq:CanonicalHeisenbergHermitian}
+    \delta_j\langle\xi,\eta\rangle_\theta
+      =\langle\nabla_j^0\xi,\eta\rangle_\theta
+       +\langle\xi,\nabla_j^0\eta\rangle_\theta.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  On \(L^2(\mathbb R\times\mathbb Z/|n|\mathbb Z)\), both
+  \(\nabla_1^0\) and \(\nabla_2^0\) are skew-adjoint on the Schwartz
+  domain.  The Leibniz rule is equivalently
+  \begin{equation}\label{eq:CanonicalConnectionCommutatorRightAction}
+    [\nabla_j^0,R_a]=R_{\delta_j(a)}.
+  \end{equation}
+  Let \(X\) denote the right-hand side of
+  \eqref{eq:CanonicalHeisenbergHermitian}.  Using the trace
+  characterization \eqref{eq:HeisenbergInnerProductTraceCharacterization},
+  skew-adjointness and
+  \eqref{eq:CanonicalConnectionCommutatorRightAction}, we obtain
+  \begin{align*}
+    \tau(a^*X)
+      &=(R_{a^*}\eta,\nabla_j^0\xi)_2
+        +(R_{a^*}\nabla_j^0\eta,\xi)_2\\
+      &=-([\nabla_j^0,R_{a^*}]\eta,\xi)_2
+       =-(R_{\delta_j(a^*)}\eta,\xi)_2.
+  \end{align*}
+  On the other hand, invariance of \(\tau\) under the gauge action gives
+  \[
+    \tau\bigl(a^*\delta_j
+      (\langle\xi,\eta\rangle_\theta)\bigr)
+      =-\tau\bigl(\delta_j(a^*)
+        \langle\xi,\eta\rangle_\theta\bigr),
+  \]
+  which has the same value.  Since the functionals
+  \(b\mapsto\tau(a^*b)\), with \(a\) ranging over the Fourier polynomials,
+  separate \(A_\theta^\infty\), this proves
+  \eqref{eq:CanonicalHeisenbergHermitian}.
+\end{proof}
+
+\section{Constant curvature and the Chern coordinate}
+
+\begin{theorem}[Canonical constant curvature]
+\label{thm:CanonicalHeisenbergCurvature}
+  The canonical connection has scalar curvature
+  \begin{equation}\label{eq:CanonicalHeisenbergCurvature}
+    F_{12}^0=[\nabla_1^0,\nabla_2^0]
+      =\frac{in}{2\pi(m+n\theta)}I_{E_\theta^{m,n}}.
+  \end{equation}
+  Its first Chern number is
+  \begin{equation}\label{eq:CanonicalHeisenbergChernNumber}
+    c_1(E_\theta^{m,n},\nabla^0)=n.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Since \([d/dx,x]=I\), Definition~
+  \ref{def:CanonicalHeisenbergConnection} gives
+  \[
+    [\nabla_1^0,\nabla_2^0]
+      =\frac1{2\pi}\frac{in}{r}[d/dx,x]
+      =\frac{in}{2\pi r}I.
+  \]
+  The trace of the identity endomorphism is the module dimension
+  \(\operatorname{Tr}_{E_\theta^{m,n}}(I)=r\) by
+  Theorem~\ref{thm:HeisenbergModuleDimensionAndClass}.  Therefore the
+  definition of Chapter~41 yields
+  \[
+    c_1(E_\theta^{m,n},\nabla^0)
+      =-2\pi i\,
+        \operatorname{Tr}_{E_\theta^{m,n}}(F_{12}^0)
+      =-2\pi i\frac{in}{2\pi r}r
+      =n.
+  \]
+  The free case \(n=0\) is flat and satisfies the same formula.
+\end{proof}
+
+This calculation fixes the sign without appealing to a change of generators:
+with the right action of Chapter~71 and the ordered derivations
+\((\delta_1,\delta_2)\), the trace and Chern coordinates of a standard
+module are
+\[
+  (\tau_*,c_1)(E_\theta^{m,n})=(m+n\theta,n).
+\]
+It is the explicit realization of the Chern-coordinate theorem of
+Chapter~41.
+
+\begin{example}[The commutative comparison]
+  At \(\theta=0\), assume \(m>0\).  The module becomes the smooth section
+  module of a rank-\(m\), degree-\(n\) vector bundle over \(\mathbb T^2\).
+  Our derivations are normalized by a factor \(2\pi\); in the ordinary
+  coordinate normalization the curvature in
+  \eqref{eq:CanonicalHeisenbergCurvature} becomes
+  \[
+    (2\pi)^2F_{12}^0=\frac{2\pi in}{m}I.
+  \]
+  This is the classical central-curvature connection of a bundle of slope
+  \(n/m\).  Thus the irrational expression \(n/(m+n\theta)\) is the
+  deformation of the ordinary slope.
+\end{example}
+
+\section{Holomorphic combinations and gauge periods}
+
+Let \(\omega\in\mathbb C\setminus\mathbb R\).  The complex derivation
+\[
+  \delta_\omega=2\pi(\delta_1+\omega\delta_2)
+\]
+is the one used to define a translation-invariant complex structure on the
+torus.  The corresponding complex component of the canonical connection is
+\begin{equation}\label{eq:CanonicalHeisenbergHolomorphicConnection}
+  \overline\nabla_{\omega,z}
+    =2\pi(\nabla_1^0+\omega\nabla_2^0)+2\pi izI
+    =\frac d{dx}
+       +2\pi i\left(\omega\frac n{m+n\theta}x+z\right),
+  \qquad z\in\mathbb C.
+\end{equation}
+It satisfies
+\[
+  \overline\nabla_{\omega,z}(\xi a)
+    =\overline\nabla_{\omega,z}(\xi)a
+      +\xi\delta_\omega(a).
+\]
+This is precisely the standard holomorphic structure of
+\cite[Section~2.1]{PolishchukSchwarz2003}, after translating the order of
+the integer parameters.
+
+The real connection also admits a simple affine family.
+
+\begin{proposition}\label{prop:AffineCanonicalHeisenbergConnections}
+  For \(s,t\in\mathbb R\), put
+  \[
+    \nabla_1^{s,t}=\nabla_1^0+isI,
+    \qquad
+    \nabla_2^{s,t}=\nabla_2^0+itI.
+  \]
+  These are Hermitian connections with the same curvature as \(\nabla^0\).
+  If \((m,n)\) is primitive and \(n\neq0\), the left unitaries of
+  Proposition~\ref{prop:HeisenbergCommutingLeftAction} implement the gauge
+  identifications
+  \begin{equation}\label{eq:CanonicalConnectionGaugePeriods}
+    (s,t)\sim\left(s+\frac{k}{r},t+\frac{l}{r}\right),
+    \qquad k,l\in\mathbb Z.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Adding a scalar skew-adjoint endomorphism preserves both the Leibniz rule
+  and Hermitian compatibility.  Scalar additions commute, so they do not
+  change the curvature.  Let \(L_U,L_V\) denote the left actions of
+  \(U_{g\theta},V_{g\theta}\).  The explicit formulas of Chapter~71 give
+  \[
+    [\nabla_1^0,L_U]=\frac i rL_U,
+    \qquad
+    [\nabla_2^0,L_V]=\frac i rL_V,
+  \]
+  and the two crossed commutators vanish.  Since \(L_U\) and \(L_V\) are
+  unitary module endomorphisms, conjugation by their integral powers gives
+  \eqref{eq:CanonicalConnectionGaugePeriods}.
+\end{proof}
+
+Thus the elementary constant-curvature family is periodic in two real
+directions.  Its parameter torus is the noncommutative counterpart of the
+Jacobian that parametrizes constant-central-curvature connections on a
+classical bundle over \(\mathbb T^2\).
+
+\section{A sharp curvature-energy bound}
+
+Constant curvature has a variational characterization that in this
+two-dimensional setting follows from a single trace inequality.
+
+\begin{theorem}\label{thm:HeisenbergCurvatureEnergyMinimum}
+  Let \(\nabla\) be any Hermitian connection on \(E_\theta^{m,n}\), with
+  curvature \(F_{12}\), and define
+  \[
+    \mathcal Y(\nabla)
+      =-\operatorname{Tr}_{E_\theta^{m,n}}(F_{12}^2).
+  \]
+  Then
+  \begin{equation}\label{eq:HeisenbergCurvatureEnergyMinimum}
+    \mathcal Y(\nabla)
+      \geq\frac{n^2}{4\pi^2(m+n\theta)}.
+  \end{equation}
+  Equality holds if and only if
+  \[
+    F_{12}
+      =\frac{in}{2\pi(m+n\theta)}I.
+  \]
+  In particular, the canonical connection attains the minimum.
+\end{theorem}
+
+\begin{proof}
+  Hermitian compatibility makes \(F_{12}\) skew-adjoint, so write
+  \(F_{12}=iH\) with \(H=H^*\).  Chern--Weil independence and
+  Theorem~\ref{thm:CanonicalHeisenbergCurvature} imply
+  \[
+    \operatorname{Tr}_{E_\theta^{m,n}}(H)=\frac n{2\pi}.
+  \]
+  The Cauchy--Schwarz inequality for the faithful finite trace on
+  \(\mathcal K_{A_\theta}(E_\theta^{m,n})\) gives
+  \[
+    \operatorname{Tr}_E(H)^2
+      \leq\operatorname{Tr}_E(I)\operatorname{Tr}_E(H^2)
+      =(m+n\theta)\mathcal Y(\nabla).
+  \]
+  This proves \eqref{eq:HeisenbergCurvatureEnergyMinimum}.  Equality in
+  Cauchy--Schwarz holds precisely when \(H\) is a scalar multiple of the
+  identity.  Its trace fixes that scalar to
+  \(n/(2\pi(m+n\theta))\), proving the equality statement.
+\end{proof}
+
+The chapter has now connected all three descriptions of the standard
+module: its Murray--von Neumann dimension is \(m+n\theta\), its integral
+degree is \(n\), and the ratio of the two is the scalar curvature, up to the
+fixed factor \(i/(2\pi)\).  The next step is to turn the canonical connection
+into a compact module metric and hence into a metrized quantum vector bundle.
 
 \clearpage\thispagestyle{empty}
 \appendix

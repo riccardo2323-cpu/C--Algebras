@@ -478,7 +478,7 @@ La Parte VIII è iniziata. Il suo scopo è rendere espliciti e poi metrici i
 moduli proiettivi che nelle Parti II e V erano stati trattati astrattamente.
 Le convenzioni restano quelle del libro: moduli destri, prodotto hermitiano
 lineare nella seconda variabile e coordinate
-`(tau_*,c_1)(m,n)=(m+n theta,-n)`.
+`(tau_*,c_1)(m,n)=(m+n theta,n)`.
 
 #### 70. Weyl Operators and Gabor Frames
 
@@ -500,9 +500,18 @@ espositiva principale: Polishchuk--Schwarz, sezione 1.1; controllo strutturale:
 Rieffel 1988. La notazione è stata tradotta in `E_theta^{m,n}` per rispettare
 le coordinate del libro.
 
-#### 72--76. Sviluppo previsto
+#### 72. Canonical Connections and Constant Curvature
 
-- connessioni canoniche, curvatura costante e numero di Chern;
+**Completato.** Costruisce le derivate covarianti canoniche sui moduli
+`E_theta^{m,n}`, verifica direttamente Leibniz e compatibilita hermitiana,
+calcola la curvatura scalare costante e fissa senza ambiguita la convenzione
+`c_1(m,n)=n`. Introduce inoltre le combinazioni olomorfe, la periodicita di
+gauge della famiglia affine e dimostra il minimo esatto dell'energia di
+curvatura. Fonti principali: Polishchuk--Schwarz, sezioni 1.1--2.1, e
+Connes, Teorema 6.
+
+#### 73--76. Sviluppo previsto
+
 - `D`-norm e struttura di metrized quantum vector bundle;
 - modular Gromov--Hausdorff propinquity nella sola misura necessaria;
 - continuità dei moduli al variare di `theta`.
