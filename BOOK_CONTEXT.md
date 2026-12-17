@@ -26,12 +26,13 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 69, **A Dynamical Spectral Lower Bound**. Appendix A supplies the functional-
+through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII has begun
+with Chapter 70, **Weyl Operators and Gabor Frames**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 605 pages.
+topologies. The current PDF has 621 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -463,6 +464,23 @@ quantum metric spaces `(A,L)`, whereas Part VII approximates the richer data
 `(A,H,D,rho)`. Heisenberg modules and modular propinquity are deliberately
 deferred to a later part rather than mixed into this spectral narrative.
 
+### Part VIII: Heisenberg Modules and Modular Geometry
+
+70. **Weyl operators and Gabor frames**: the Schrodinger time-frequency
+    representation, Weyl commutation relations, Schwartz invariance,
+    short-time Fourier transforms, the faithful lattice representation of
+    `A_theta`, adjoint lattices, Gabor frames and the projection determined by
+    a Parseval frame.
+
+Part VIII has begun. Its first objective is to replace the abstract smooth
+projective modules of Chapters 40--41 by explicit Schwartz models. The book
+keeps right-module conventions and the coordinates
+`(tau_*,c_1)(m,n)=(m+n theta,-n)`. The next chapter will construct the
+standard modules explicitly and reconcile the signs and index order with the
+sources. Later chapters will develop constant-curvature connections, metrized
+quantum vector bundles, modular propinquity and the sampling and
+periodization bridge to finite matrix modules.
+
 ## Principal sources already used
 
 The bibliography and `Biblio/` include or support work from:
@@ -518,6 +536,12 @@ The bibliography and `Biblio/` include or support work from:
   spectral triple on the noncommutative torus;
 - Connes for the spectral distance formula and the metric interpretation of
   the Dirac commutator.
+- Polishchuk--Schwarz for concrete right Heisenberg modules over the
+  noncommutative two-torus;
+- Jakobsen--Luef for time-frequency shifts, Gabor frames, sampling and
+  periodization of Heisenberg-module generators;
+- Latremoliere for metrized Heisenberg modules, the modular propinquity and
+  continuity of these modules as the torus parameter varies.
 
 When possible, use the exact local source and cite its theorem, section, or
 page rather than citing a general book without a locator.

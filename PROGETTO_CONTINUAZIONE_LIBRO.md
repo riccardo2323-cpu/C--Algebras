@@ -472,7 +472,47 @@ non è enunciata e viene rinviata a un successivo problema geometrico.
 dichiarazione di originalità occorrono un enunciato definitivo, una prova e
 una ricerca bibliografica ulteriore, anche sotto formulazioni equivalenti.
 
-## 8. Programma di ricerca
+## 8. Parte VIII: Heisenberg Modules and Modular Geometry
+
+La Parte VIII è iniziata. Il suo scopo è rendere espliciti e poi metrici i
+moduli proiettivi che nelle Parti II e V erano stati trattati astrattamente.
+Le convenzioni restano quelle del libro: moduli destri, prodotto hermitiano
+lineare nella seconda variabile e coordinate
+`(tau_*,c_1)(m,n)=(m+n theta,-n)`.
+
+#### 70. Weyl Operators and Gabor Frames
+
+**Completato.** Costruisce traslazioni, modulazioni e rappresentazione
+proiettiva di Schrodinger, prova le relazioni di Weyl e l'invarianza dello
+spazio di Schwartz, realizza fedelmente `A_theta` per `theta` irrazionale,
+calcola il reticolo aggiunto e sviluppa le frame di Gabor fino alla proiezione
+associata a una frame Parseval. La fonte principale è Jakobsen--Luef.
+
+#### 71. Standard Heisenberg Modules
+
+Costruire i moduli destri espliciti su
+`S(R x Z/nZ)`, verificare integralmente le azioni dei generatori, definire il
+prodotto hermitiano a valori in `A_theta`, provare completezza e proiettività,
+e identificare dimensione di traccia e classe `K_0`. Fonte espositiva
+principale: Polishchuk--Schwarz, sezione 1.1; controllo strutturale: Rieffel
+1988 e Connes 1980. La notazione delle fonti deve essere tradotta in
+`E_theta^{m,n}` per evitare lo scambio delle coordinate del libro.
+
+#### 72--76. Sviluppo previsto
+
+- bimoduli, algebra degli endomorfismi e Morita equivalence esplicita;
+- connessioni canoniche, curvatura costante e numero di Chern;
+- `D`-norm e struttura di metrized quantum vector bundle;
+- modular Gromov--Hausdorff propinquity nella sola misura necessaria;
+- continuità dei moduli al variare di `theta`.
+
+Le fonti metriche principali sono i tre lavori di Latremoliere sulla
+propinquità modulare e sui moduli di Heisenberg. Essi usano moduli sinistri e
+devono essere tradotti sistematicamente nelle convenzioni destre del libro.
+Jakobsen--Luef sarà la fonte principale per il successivo ponte tramite
+campionamento e periodizzazione verso moduli su algebre matriciali finite.
+
+## 9. Programma di ricerca
 
 Queste sono domande per il progetto, non risultati acquisiti e non problemi certificati come nuovi.
 
@@ -500,7 +540,7 @@ Cercare situazioni in cui q_(n+1), i quozienti parziali o altre proprietà diofa
 
 Dopo aver costruito gli strumenti delle Parti V–VI, formulare problemi quantitativi per operatori, connessioni e moduli. Precisare prima la nozione di convergenza; non trasferire automaticamente i tassi della Parte IV a strutture più ricche.
 
-## 9. Come trattare possibili risultati originali
+## 10. Come trattare possibili risultati originali
 
 Mantenere distinti:
 
@@ -524,7 +564,7 @@ Per un candidato risultato nuovo:
 
 Una prova ottenuta durante il lavoro non dimostra da sola la novità bibliografica. Non promettere risultati originali per giustificare la struttura del libro.
 
-## 10. Fonti iniziali per la pianificazione
+## 11. Fonti iniziali per la pianificazione
 
 Questi riferimenti sono punti di partenza già emersi nella discussione. Prima di usarli per scrivere dimostrazioni, leggere i testi integrali e verificare gli enunciati pertinenti.
 
@@ -553,7 +593,7 @@ I sei PDF sono presenti in `Biblio/`. I lavori sui moduli di Heisenberg e la
 propinquità modulare restano fonti per una Parte successiva, non per l'arco
 centrale della Parte VII.
 
-## 11. Ordine operativo
+## 12. Ordine operativo
 
 1. Considerare la Parte IV completata e conservarne la distinzione fra risultati provati, barriera del maggiorante e problemi intrinseci aperti.
 2. Leggere integralmente il PDF del 2026 e fissare la sua notazione nel caso

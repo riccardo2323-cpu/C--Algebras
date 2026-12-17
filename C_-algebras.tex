@@ -36242,6 +36242,444 @@ Likewise, no convergence of the conformally deformed modular curvature from
 Chapters~54--55 follows from these flat estimates.  That question belongs to
 a later geometric approximation problem.
 
+\part{Heisenberg Modules and Modular Geometry}
+
+The preceding parts have treated projective modules in two complementary
+ways.  Part~V developed their abstract differential geometry through
+projections, connections and curvature, while Parts~IV and~VII constructed
+metric and spectral approximations of the underlying noncommutative tori.
+We now join these two directions.  Heisenberg modules provide explicit
+Schwartz models for the projective modules of the rotation algebra; their
+canonical connections have constant curvature, and their time--frequency
+realization makes both their metric geometry and their finite-dimensional
+approximations accessible.
+
+The construction will be organized in three layers.  We first pass from the
+Schr\"odinger representation of the Heisenberg group to lattice actions and
+Gabor frames.  We then construct the standard right
+\(A_\theta^\infty\)-modules, identify their trace dimensions and Chern
+numbers with the coordinates fixed in Chapters~40--42, and recover the
+Morita equivalences of Chapter~14 from explicit bimodules.  Finally, the
+canonical connections will be used to define metrized quantum vector bundles
+and to compare them with the modular Gromov--Hausdorff propinquity.
+
+Our conventions remain those of the preceding chapters: modules are right
+modules, their Hermitian forms are linear in the second variable, and
+\[
+  (\tau_*,c_1)(m,n)=(m+n\theta,-n).
+\]
+This requires a systematic translation of the sources.  The concrete module
+formulas are taken principally from Polishchuk--Schwarz
+\cite[Section~1.1]{PolishchukSchwarz2003}, checked against the general
+Heisenberg-module construction of Rieffel~\cite{Rieffel1988}.  The metric
+part will follow Latr\'emoli\`ere
+\cite{Latremoliere2020Heisenberg,Latremoliere2019Modular,
+Latremoliere2020HeisenbergConvergence}, translated from left to right
+modules.  Sampling and periodization will later connect the continuous
+modules to finite matrix models, following Jakobsen--Luef
+\cite{JakobsenLuef2019}.  These foundational results are known; any later
+quantitative strengthening will be stated separately from them.
+
+\chapter{Weyl Operators and Gabor Frames}
+\label{chap:WeylGaborFrames}
+
+The modules to be constructed in the next chapter are Schwartz spaces on
+which two lattices of time--frequency shifts act.  We therefore begin with
+the underlying analytic mechanism.  The presentation follows
+\cite[Sections~1--2]{JakobsenLuef2019}, specialized to the real line and
+rewritten so that the resulting generators satisfy the convention
+\(VU=e^{2\pi i\theta}UV\).  Unlike the Weyl operators on symmetric Fock
+space used in Chapter~32, the operators below act in the Schr\"odinger
+representation on \(L^2(\mathbb R)\).
+
+Throughout this chapter Hilbert-space inner products are linear in the first
+variable, as in Appendix~\ref{app:FunctionalAnalysis}.  This convention is
+distinct from the right-Hilbert-module convention, where the
+algebra-valued inner product is linear in the second variable.
+
+\section{The time--frequency plane}
+
+\begin{definition}\label{def:TranslationModulationOperators}
+  For \(x,\omega\in\mathbb R\), define the translation and modulation
+  operators on \(L^2(\mathbb R)\) by
+  \[
+    (T_xf)(t)=f(t-x),
+    \qquad
+    (M_\omega f)(t)=e^{2\pi i\omega t}f(t).
+  \]
+  The associated \textnormal{time--frequency shift} is
+  \begin{equation}\label{eq:TimeFrequencyShiftDefinition}
+    \pi(x,\omega)=M_\omega T_x.
+  \end{equation}
+\end{definition}
+
+Translation changes position and modulation changes frequency.  Their
+failure to commute is exactly the phase from which the noncommutative torus
+will emerge.
+
+\begin{proposition}[Weyl relations]\label{prop:SchrodingerWeylRelations}
+  The operators \(T_x\), \(M_\omega\) and \(\pi(x,\omega)\) are unitary and
+  satisfy
+  \begin{align}
+    T_x^*&=T_{-x},& M_\omega^*&=M_{-\omega},
+      \label{eq:TranslationModulationAdjoints}\\
+    M_\omega T_x&=e^{2\pi i\omega x}T_xM_\omega,
+      \label{eq:WeylTranslationModulation}\\
+    \pi(x,\omega)\pi(y,\eta)
+      &=e^{-2\pi i\eta x}\pi(x+y,\omega+\eta),
+      \label{eq:ProjectiveSchrodingerRepresentation}\\
+    \pi(x,\omega)\pi(y,\eta)
+      &=e^{2\pi i(\omega y-\eta x)}
+        \pi(y,\eta)\pi(x,\omega).
+      \label{eq:SymplecticWeylCommutator}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  Translation invariance of Lebesgue measure and
+  \(|e^{2\pi i\omega t}|=1\) show that \(T_x\) and \(M_\omega\) are
+  isometries.  Their displayed adjoints follow by a change of variables, so
+  they are unitary.  Directly,
+  \[
+    (M_\omega T_xf)(t)
+      =e^{2\pi i\omega t}f(t-x)
+      =e^{2\pi i\omega x}(T_xM_\omega f)(t),
+  \]
+  which proves \eqref{eq:WeylTranslationModulation}.  Since
+  \(T_xM_\eta=e^{-2\pi i\eta x}M_\eta T_x\), we obtain
+  \[
+    M_\omega T_xM_\eta T_y
+      =e^{-2\pi i\eta x}M_{\omega+\eta}T_{x+y},
+  \]
+  proving \eqref{eq:ProjectiveSchrodingerRepresentation}.  Comparing this
+  formula with the same product in the reverse order gives
+  \eqref{eq:SymplecticWeylCommutator}.
+\end{proof}
+
+Thus \(\pi\) is a projective, rather than ordinary, representation of the
+additive group \(\mathbb R^2\).  Its multiplier is determined by the
+alternating form
+\begin{equation}\label{eq:TimeFrequencySymplecticForm}
+  \sigma((x,\omega),(y,\eta))=\omega y-\eta x.
+\end{equation}
+Two time--frequency shifts commute precisely when this number is an integer.
+
+\begin{proposition}[Schwartz invariance]
+  \label{prop:TimeFrequencySchwartzInvariance}
+  Every \(\pi(x,\omega)\) maps \(\mathcal S(\mathbb R)\) continuously onto
+  itself.  The map
+  \[
+    \mathbb R^2\times\mathcal S(\mathbb R)longrightarrow
+      \mathcal S(\mathbb R),
+    \qquad ((x,\omega),f)\longmapsto\pi(x,\omega)f,
+  \]
+  is jointly continuous.
+\end{proposition}
+
+\begin{proof}
+  For integers \(r,s\geq0\), Leibniz' rule gives
+  \[
+    \frac{d^r}{dt^r}\bigl(M_\omega T_xf\bigr)(t)
+      =e^{2\pi i\omega t}
+       \sum_{j=0}^r\binom rj(2\pi i\omega)^{r-j}
+          f^{(j)}(t-x).
+  \]
+  Write \(t=(t-x)+x\) and expand \(t^s\).  Every Schwartz seminorm of
+  \(\pi(x,\omega)f\) is therefore bounded by a finite sum of Schwartz
+  seminorms of \(f\), multiplied by polynomials in \(|x|+|\omega|\).
+  This proves invariance and continuity.  Applying the same estimate to
+  differences of the parameters proves joint continuity.
+\end{proof}
+
+For \(f,g\in L^2(\mathbb R)\), the coefficient
+\begin{equation}\label{eq:ShortTimeFourierTransform}
+  V_gf(x,\omega)
+    =\langle f,\pi(x,\omega)g\rangle
+\end{equation}
+is the short-time Fourier transform of \(f\) with window \(g\).  It records
+simultaneously where \(f\) is concentrated in position and frequency.
+
+\begin{lemma}[Schwartz coefficients]
+  \label{lem:ShortTimeFourierSchwartz}
+  If \(f,g\in\mathcal S(\mathbb R)\), then
+  \(V_gf\in\mathcal S(\mathbb R^2)\).
+\end{lemma}
+
+\begin{proof}
+  With the present inner-product convention,
+  \[
+    V_gf(x,\omega)
+      =\int_{\mathbb R}
+         f(t)e^{-2\pi i\omega t}\overline{g(t-x)}\,dt.
+  \]
+  Derivatives in \(x\) differentiate \(g(t-x)\), while derivatives in
+  \(\omega\) insert powers of \(t\).  Powers of \(x\) may be written as
+  powers of \(t-(t-x)\).  Finally, powers of \(\omega\) are transferred by
+  integration by parts in \(t\).  Every polynomially weighted derivative of
+  \(V_gf\) is consequently bounded by a finite sum of products of Schwartz
+  seminorms of \(f\) and \(g\).
+\end{proof}
+
+\begin{example}[The Gaussian]
+  Let \(g(t)=e^{-\pi t^2}\).  Completing the square gives
+  \begin{equation}\label{eq:GaussianShortTimeFourierTransform}
+    V_gg(x,\omega)
+      =\frac1{\sqrt2}
+       e^{-\frac\pi2(x^2+\omega^2)}e^{-\pi ix\omega}.
+  \end{equation}
+  Its absolute value is a circular Gaussian on the time--frequency plane.
+  This is the simplest visible model for the localization that will later
+  make both the module inner products and their finite approximations
+  summable.
+\end{example}
+
+\section{Lattices and the rotation relation}
+
+Fix \(\theta\in(0,1)\setminus\mathbb Q\) and put
+\begin{equation}\label{eq:SchrodingerTorusGenerators}
+  \mathsf U_\theta=T_1,
+  \qquad
+  \mathsf V_\theta=M_\theta.
+\end{equation}
+
+\begin{proposition}[Schr\"odinger representation of the torus]
+  \label{prop:SchrodingerRepresentationTorus}
+  The pair \((\mathsf U_\theta,\mathsf V_\theta)\) satisfies
+  \[
+    \mathsf V_\theta\mathsf U_\theta
+      =e^{2\pi i\theta}
+       \mathsf U_\theta\mathsf V_\theta.
+  \]
+  Hence the universal property defines a representation
+  \[
+    \rho_\theta:A_\theta\longrightarrow B(L^2(\mathbb R)),
+    \qquad
+    \rho_\theta(U)=\mathsf U_\theta,quad
+    \rho_\theta(V)=\mathsf V_\theta.
+  \]
+  This representation is faithful, and \(\mathcal S(\mathbb R)\) is
+  invariant under \(\rho_\theta(A_\theta^\infty)\).
+\end{proposition}
+
+\begin{proof}
+  The relation is \eqref{eq:WeylTranslationModulation} with
+  \(x=1\) and \(\omega=\theta\).  The universal property of
+  \(A_\theta\) gives \(\rho_\theta\).  It is unital and therefore nonzero;
+  since \(A_\theta\) is simple by
+  Theorem~\ref{thm:IrrationalTorusSimple}, its kernel is zero.
+
+  Fourier polynomials preserve \(\mathcal S(\mathbb R)\) by
+  Proposition~\ref{prop:TimeFrequencySchwartzInvariance}.  If
+  \(a=\sum_{k,l}a_{k,l}U^kV^l\in A_\theta^\infty\), its coefficients are
+  rapidly decreasing by Chapter~36, whereas every Schwartz seminorm of
+  \(T_kM_{\theta l}f\) grows at most polynomially in \(|k|+|l|\).
+  The series therefore converges in \(\mathcal S(\mathbb R)\).
+\end{proof}
+
+For \(r=(k,l)\in\mathbb Z^2\), write
+\[
+  \mathsf W_\theta^r
+    =\mathsf U_\theta^k\mathsf V_\theta^l
+    =T_kM_{\theta l}.
+\]
+The product law is
+\begin{equation}\label{eq:SchrodingerTwistedLatticeProduct}
+  \mathsf W_\theta^{(k,l)}\mathsf W_\theta^{(m,n)}
+    =e^{2\pi i\theta lm}
+      \mathsf W_\theta^{(k+m,l+n)},
+\end{equation}
+exactly as for the Fourier monomials of \(A_\theta\).  The same structure
+can therefore be read either as a twisted group algebra of a lattice or as
+the universal algebra generated by two unitaries.
+
+\begin{definition}\label{def:AdjointTimeFrequencyLattice}
+  If \(\Lambda\subseteq\mathbb R^2\) is a lattice, its
+  \textnormal{adjoint lattice} is
+  \[
+    \Lambda^\circ
+      =\{z\in\mathbb R^2:
+          \pi(z)\pi(\lambda)=\pi(\lambda)\pi(z)
+          \text{ for every }\lambda\in\Lambda\}.
+  \]
+\end{definition}
+
+For the lattice underlying \eqref{eq:SchrodingerTorusGenerators},
+\[
+  \Lambda_\theta=\mathbb Z\times\theta\mathbb Z.
+\]
+
+\begin{proposition}\label{prop:AdjointRectangularLattice}
+  We have
+  \begin{equation}\label{eq:AdjointRectangularLattice}
+    \Lambda_\theta^\circ
+      =\theta^{-1}\mathbb Z\times\mathbb Z.
+  \end{equation}
+  Consequently, the time--frequency shifts from
+  \(\Lambda_\theta^\circ\) commute with those from \(\Lambda_\theta\).
+\end{proposition}
+
+\begin{proof}
+  By \eqref{eq:SymplecticWeylCommutator}, a point \((x,\omega)\) belongs to
+  \(\Lambda_\theta^\circ\) precisely when
+  \[
+    \omega k-\theta lx\in\mathbb Z
+    \qquad(k,l\in\mathbb Z).
+  \]
+  Taking successively \((k,l)=(1,0)\) and \((0,1)\) gives
+  \(\omega\in\mathbb Z\) and \(\theta x\in\mathbb Z\), which proves the
+  formula.  The last assertion is the definition of the adjoint lattice.
+\end{proof}
+
+The two commuting lattice actions are the seed of the Heisenberg
+bimodule.  One lattice will supply the coefficient algebra and the other its
+endomorphism algebra.  This is the source of the modular transformation
+\(\theta\mapsto-1/\theta\); the minus sign appears when the commuting action
+is written as a right action, or equivalently as an action of the opposite
+algebra.  The next chapter will make this convention explicit.
+
+\section{Gabor frames}
+
+\begin{definition}\label{def:GaborFrame}
+  Let \(\Lambda\subseteq\mathbb R^2\) be a lattice and
+  \(g\in L^2(\mathbb R)\).  The associated \textnormal{Gabor system} is
+  \[
+    \mathcal G(g,\Lambda)
+      =\{\pi(\lambda)g:\lambda\in\Lambda\}.
+  \]
+  It is a \textnormal{Gabor frame} if there are \(0<A\leq B<\infty\) such
+  that
+  \begin{equation}\label{eq:GaborFrameBounds}
+    A\|f\|_2^2
+      \leq\sum_{\lambda\in\Lambda}
+        |\langle f,\pi(\lambda)g\rangle|^2
+      \leq B\|f\|_2^2
+      \qquad(f\in L^2(\mathbb R)).
+  \end{equation}
+  The frame is \textnormal{Parseval} if \(A=B=1\).
+\end{definition}
+
+The analysis and synthesis operators are
+\begin{align*}
+  C_g:L^2(\mathbb R)&\longrightarrow\ell^2(\Lambda),&
+  C_gf&=(\langle f,\pi(\lambda)g\rangle)_{\lambda\in\Lambda},\\
+  C_g^*:\ell^2(\Lambda)&\longrightarrow L^2(\mathbb R),&
+  C_g^*c&=\sum_{\lambda\in\Lambda}c_\lambda\pi(\lambda)g.
+\end{align*}
+The upper frame bound makes both operators bounded.  Their product
+\begin{equation}\label{eq:GaborFrameOperator}
+  S_g=C_g^*C_g,
+  \qquad
+  S_gf=\sum_{\lambda\in\Lambda}
+          \langle f,\pi(\lambda)g\rangle\pi(\lambda)g,
+\end{equation}
+is the frame operator.
+
+\begin{proposition}[Canonical Parseval frame]
+  \label{prop:CanonicalParsevalGaborFrame}
+  If \(\mathcal G(g,\Lambda)\) is a frame with bounds \(A,B\), then
+  \[
+    AI\leq S_g\leq BI.
+  \]
+  In particular, \(S_g\) is positive and invertible.  It commutes with every
+  \(\pi(\lambda)\), \(\lambda\in\Lambda\), and
+  \[
+    g_0=S_g^{-1/2}g
+  \]
+  generates a Parseval Gabor frame.
+\end{proposition}
+
+\begin{proof}
+  Equation~\eqref{eq:GaborFrameBounds} says precisely that
+  \[
+    A\|f\|^2\leq\langle S_gf,f\rangle\leq B\|f\|^2.
+  \]
+  Hence \(AI\leq S_g\leq BI\), so functional calculus gives the bounded
+  inverse and its positive square root.
+
+  Fix \(\nu\in\Lambda\).  In the series
+  \eqref{eq:GaborFrameOperator}, use the projective product law
+  \eqref{eq:ProjectiveSchrodingerRepresentation} and reindex
+  \(\lambda\) by \(\lambda+\nu\).  The scalar phases appearing in the
+  coefficient and the frame vector are conjugate and cancel.  Thus
+  \(S_g\pi(\nu)=\pi(\nu)S_g\).  Functional calculus then shows that
+  \(S_g^{-1/2}\) commutes with the lattice action.  The frame operator of
+  \(g_0\) is consequently
+  \[
+    S_{g_0}=S_g^{-1/2}S_gS_g^{-1/2}=I,
+  \]
+  which is the Parseval identity.
+\end{proof}
+
+\begin{example}[A completely visible Gabor basis]
+  Put \(g=\mathbf1_{[0,1)}\) and \(\Lambda=\mathbb Z^2\).  For fixed
+  \(k\in\mathbb Z\), the functions
+  \[
+    \pi(k,l)g(t)=e^{2\pi ilt}\mathbf1_{[k,k+1)}(t),
+    \qquad l\in\mathbb Z,
+  \]
+  form the Fourier orthonormal basis of \(L^2([k,k+1))\).  Distinct values
+  of \(k\) have disjoint supports, so
+  \(\mathcal G(g,\mathbb Z^2)\) is an orthonormal basis of
+  \(L^2(\mathbb R)\).  The example is not smooth, but it displays the two
+  independent operations: translation tiles the line, while modulation
+  resolves each tile into Fourier modes.
+\end{example}
+
+\section{From frames to projections}
+
+The frame condition already contains the algebraic feature needed for a
+projective module.  For a Parseval frame the analysis operator is an
+isometry, and its range is therefore cut out by a projection.
+
+\begin{theorem}[The frame projection]
+  \label{thm:GaborFrameProjection}
+  Let \(\mathcal G(g,\Lambda)\) be a Parseval Gabor frame.  Then
+  \[
+    P_g=C_gC_g^*\in B(\ell^2(\Lambda))
+  \]
+  is the orthogonal projection onto \(C_g(L^2(\mathbb R))\), with matrix
+  coefficients
+  \begin{equation}\label{eq:GaborFrameProjectionEntries}
+    (P_g)_{\lambda,\mu}
+      =\langle\pi(\mu)g,\pi(\lambda)g\rangle.
+  \end{equation}
+  If moreover \(g\in\mathcal S(\mathbb R)\), these coefficients decrease
+  rapidly away from the diagonal, uniformly up to the projective phase.
+\end{theorem}
+
+\begin{proof}
+  Parseval's identity gives \(C_g^*C_g=I\).  Therefore
+  \[
+    P_g^2=C_g(C_g^*C_g)C_g^*=P_g,
+    \qquad
+    P_g^*=P_g,
+  \]
+  and its range is the range of \(C_g\).  Applying \(P_g\) to the standard
+  basis vector at \(\mu\) gives
+  \[
+    (P_ge_\mu)_\lambda
+      =\langle\pi(\mu)g,\pi(\lambda)g\rangle,
+  \]
+  which proves \eqref{eq:GaborFrameProjectionEntries}.
+
+  By the Weyl relations, the absolute value of this coefficient is
+  \[
+    |V_gg(\lambda-\mu)|.
+  \]
+  Lemma~\ref{lem:ShortTimeFourierSchwartz} shows that \(V_gg\) is Schwartz
+  on \(\mathbb R^2\).  Its restriction to the lattice therefore decreases
+  faster than every power of \(|\lambda-\mu|\).
+\end{proof}
+
+The theorem explains the bridge to projective modules.  A localized vector
+produces rapidly decreasing matrix coefficients, and the Parseval identity
+turns those coefficients into an idempotent.  The module construction is not
+yet complete: one must assemble these coefficients into an
+\(A_\theta\)-valued Hermitian form and complete \(\mathcal S(\mathbb R)\) in
+the associated norm.  The adjoint lattice from
+Proposition~\ref{prop:AdjointRectangularLattice} then supplies the commuting
+endomorphism algebra.  This is the task of the next chapter.
+
 \clearpage\thispagestyle{empty}
 \appendix
 
@@ -37052,6 +37490,21 @@ algebras is invoked.
   \textbf{40}, no.~2 (1988), 257--338,
   \url{https://doi.org/10.4153/CJM-1988-012-9}.
 
+\bibitem{PolishchukSchwarz2003}
+  A. Polishchuk and A. Schwarz,
+  \textit{Categories of holomorphic vector bundles on noncommutative
+  two-tori},
+  Communications in Mathematical Physics
+  \textbf{236}, no.~1 (2003), 135--159,
+  \url{https://doi.org/10.1007/s00220-003-0813-9}.
+
+\bibitem{JakobsenLuef2019}
+  M. S. Jakobsen and F. Luef,
+  \textit{Sampling and periodization of generators of Heisenberg modules},
+  International Journal of Mathematics \textbf{30}, no.~10 (2019),
+  Article No.~1950051,
+  \url{https://doi.org/10.1142/S0129167X19500514}.
+
 \bibitem{BrownGreenRieffel1977}
   L. G. Brown, P. Green and M. A. Rieffel,
   \textit{Stable isomorphism and strong Morita equivalence of \(C^*\)-algebras},
@@ -37200,6 +37653,26 @@ algebras is invoked.
   Journal of Noncommutative Geometry
   \textbf{15}, no.~1 (2021), 347--398,
   \url{https://doi.org/10.4171/JNCG/414}.
+
+\bibitem{Latremoliere2019Modular}
+  F. Latr\'emoli\`ere,
+  \textit{The modular Gromov--Hausdorff propinquity},
+  Dissertationes Mathematicae \textbf{544} (2019), 1--70,
+  \url{https://doi.org/10.4064/dm778-5-2019}.
+
+\bibitem{Latremoliere2020Heisenberg}
+  F. Latr\'emoli\`ere,
+  \textit{Heisenberg modules over quantum \(2\)-tori are metrized quantum
+  vector bundles},
+  Canadian Journal of Mathematics \textbf{72}, no.~4 (2020), 1044--1081,
+  \url{https://doi.org/10.4153/S0008414X19000166}.
+
+\bibitem{Latremoliere2020HeisenbergConvergence}
+  F. Latr\'emoli\`ere,
+  \textit{Convergence of Heisenberg modules over quantum \(2\)-tori for the
+  modular Gromov--Hausdorff propinquity},
+  Journal of Operator Theory \textbf{84}, no.~1 (2020), 211--237,
+  \url{https://doi.org/10.7900/jot.2019apr23.2263}.
 
 \bibitem{Latremoliere2022SpectralPropinquity}
   F. Latr\'emoli\`ere,

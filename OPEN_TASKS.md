@@ -149,6 +149,13 @@ Last updated: 16 December 2026.
   fuzzy Laplacian, and proves low-frequency convergence in tracial L2 and
   C*-norms. It separates the `O(R^2/q)` mesh error from the continued-fraction
   cocycle error and exhibits the Nyquist obstruction.
+- Chapter 70, **Weyl Operators and Gabor Frames**, opens Part VIII. It
+  constructs the Schrodinger time-frequency representation, proves the Weyl
+  relations and Schwartz invariance, realizes the irrational rotation
+  algebra faithfully on `L^2(R)`, computes the adjoint rectangular lattice,
+  develops Gabor frames and proves that a Parseval Gabor frame determines a
+  rapidly localized projection. Its principal source is Jakobsen--Luef, with
+  the conventions prepared for the right modules of Polishchuk--Schwarz.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -174,13 +181,24 @@ Last updated: 16 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 605 PDF pages.
+- Current length: 621 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
 - The current build log contains no `Overfull` or `Underfull` box warnings.
 
 ## Immediate next block
+
+Part VIII, **Heisenberg Modules and Modular Geometry**, is now open through
+Chapter 70. The next chapter must construct the standard right
+`A_theta^infinity`-modules explicitly, preferably in the notation
+`E_theta^{m,n}` with trace dimension `m+n theta`, and prove compatibility
+with the book's convention `c_1=-n`. Polishchuk--Schwarz is the main
+expository source; Connes and Rieffel are the normalization and projectivity
+checks. The later metric chapters will use Latremoliere, translated from left
+to right modules, and the finite sampling chapters will use Jakobsen--Luef.
+
+The established Part VII block remains recorded below for dependency checks.
 
 Part VII, **Spectral and Differential Approximation of Quantum Tori**, is
 complete through Chapter 69. Its precise target and dependency chain are
