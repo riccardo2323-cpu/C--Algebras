@@ -3365,10 +3365,10 @@ then \(\rho(\Phi)\geq0\) if and only if \(\Phi\) is positive definite.\label{Pet
 It is convenient to define \(\lambda(f)\) and \(\rho(f)\) also in some cases where \(f\) or \(jf\)
 does not belong to \(L^1(G)\). We say that a function \(f\) on \(G\) is \textit{left} (respectively,
 \textit{right}) \textit{bounded} if there is a bounded operator denoted by \(\lambda(f)\) (respectively,
-\(\rho(f)\))on \(L^2(G)\) such that \(\lambda(f)g = f \times g\) (respectively, \(\rho(f)g= g \times f\))for
+\(\rho(f)\)) on \(L^2(G)\) such that \(\lambda(f)g = f \times g\) (respectively, \(\rho(f)g= g \times f\)) for
 every \(g\) in \(C_C(G)\). Note that if \(f\) is left bounded and is right bounded, then
-\(\lambda(f)\) and \(\rho(\Phi)\) commute with every operator \(\rho(g)\) and \(\lambda(g)\), \(g \in C_C(G)\), re
-spectively.
+\(\lambda(f)\) and \(\rho(f)\) commute with every operator \(\rho(g)\) and \(\lambda(g)\), \(g \in C_C(G)\),
+respectively.
 \begin{lemma}\label{Petersen:724}
   If \(\Phi\in B_+(G)\cap C_C(G)\), then there is a right bounded element \(\xi\) in \(L^2(G)\)
   such that \(\Phi=\xi\times\tilde{\xi}\).
@@ -14215,7 +14215,7 @@ topology.  It is called the \textnormal{Sturmian subshift} of slope
 \section{Factor Frequencies and the Group
   \texorpdfstring{\(\mathbb Z+\mathbb Z\theta\)}{Z+Z theta}}
 
-For a block occupying coordinates \(0,ldots,n-1\), the discontinuity
+For a block occupying coordinates \(0,\ldots,n-1\), the discontinuity
 points of the coding are
 \[
   0,-\theta,-2\theta,\ldots,-n\theta
@@ -14362,7 +14362,7 @@ governed by
 
 \begin{lemma}\label{lemma:OstrowskiLowerDigitBound}
   For every \(m\geq1\), the largest integer representable using admissible
-  digits in the positions \(0,ldots,m-1\) is \(q_m-1\).
+  digits in the positions \(0,\ldots,m-1\) is \(q_m-1\).
 \end{lemma}
 \begin{proof}
   The assertion is clear for \(m=1\), since
@@ -17367,7 +17367,7 @@ Chapters~62--67 uses the left-regular convention
   \lambda_t(W_t^h)e_x
     =e^{2\pi it h_2x_1}e_{x+h}.
 \end{equation}
-Thus \(Q_t\lambda_t(\,cdot\,)Q_t^*=\pi_t(\,\cdot\,)\), but no change of
+Thus \(Q_t\lambda_t(\,\cdot\,)Q_t^*=\pi_t(\,\cdot\,)\), but no change of
 coordinates will be left implicit when module vectors or compressions are
 compared: all such comparisons in Chapters~62--67 are made in the
 \(\lambda_t\)-coordinates of \eqref{eq:LeftRegularConvention}.
@@ -24038,7 +24038,7 @@ produce cohomology classes without requiring an underlying space.
 The canonical trace is invariant under the two derivations:
 \[
   \tau(\delta_j(a))=0,
-  \qquad a\in\mathcal B,quad j=1,2.
+  \qquad a\in\mathcal B,\quad j=1,2.
 \]
 This is the Stokes formula proved in Theorem~\ref{thm:TorusStokes}.
 
@@ -28424,7 +28424,7 @@ Fourier basis fixed earlier in the book.
   \(\pi:A\to\mathcal B(\mathcal H)\) commuting with the grading \(\Gamma\),
   and an operator \(F\in\mathcal B(\mathcal H)\) such that
   \[
-    F=F^*,\qquad F^2=1,qquad F\Gamma=-\Gamma F,
+    F=F^*,\qquad F^2=1,\qquad F\Gamma=-\Gamma F,
     \qquad [F,\pi(a)]\in\mathcal K(\mathcal H)
   \]
   for every \(a\in A\).
@@ -29513,7 +29513,7 @@ constant heat coefficient, but not its local density.  We now compute that
 density.  The decisive point is that the factors produced by the resolvent
 parametrix cannot be commuted past one another.  Radial integration instead
 turns them into functions of the modular operator
-\(\boldsymbol\Delta_h=e^{-h}(\,cdot\,)e^h\).
+\(\boldsymbol\Delta_h=e^{-h}(\,\cdot\,)e^h\).
 
 The calculation follows Fathizadeh--Khalkhali
 \cite[Sections~3--5]{FathizadehKhalkhali2013Scalar} and
@@ -36255,7 +36255,7 @@ realization makes both their metric geometry and their finite-dimensional
 approximations accessible.
 
 The construction will be organized in three layers.  We first pass from the
-Schr\"odinger representation of the Heisenberg group to lattice actions and
+Schr\"odinger time--frequency representation to lattice actions and
 Gabor frames.  We then construct the standard right
 \(A_\theta^\infty\)-modules, identify their trace dimensions and Chern
 numbers with the coordinates fixed in Chapters~40--42, and recover the
@@ -36357,8 +36357,11 @@ will emerge.
 \end{proof}
 
 Thus \(\pi\) is a projective, rather than ordinary, representation of the
-additive group \(\mathbb R^2\).  Its multiplier is determined by the
-alternating form
+additive group \(\mathbb R^2\), with multiplier
+\[
+  c((x,\omega),(y,\eta))=e^{-2\pi i\eta x}.
+\]
+Its commutator bicharacter is determined by the alternating form
 \begin{equation}\label{eq:TimeFrequencySymplecticForm}
   \sigma((x,\omega),(y,\eta))=\omega y-\eta x.
 \end{equation}
@@ -36369,7 +36372,7 @@ Two time--frequency shifts commute precisely when this number is an integer.
   Every \(\pi(x,\omega)\) maps \(\mathcal S(\mathbb R)\) continuously onto
   itself.  The map
   \[
-    \mathbb R^2\times\mathcal S(\mathbb R)longrightarrow
+    \mathbb R^2\times\mathcal S(\mathbb R)\longrightarrow
       \mathcal S(\mathbb R),
     \qquad ((x,\omega),f)\longmapsto\pi(x,\omega)f,
   \]
@@ -36454,7 +36457,7 @@ Fix \(\theta\in(0,1)\setminus\mathbb Q\) and put
   \[
     \rho_\theta:A_\theta\longrightarrow B(L^2(\mathbb R)),
     \qquad
-    \rho_\theta(U)=\mathsf U_\theta,quad
+    \rho_\theta(U)=\mathsf U_\theta,\quad
     \rho_\theta(V)=\mathsf V_\theta.
   \]
   This representation is faithful, and \(\mathcal S(\mathbb R)\) is
