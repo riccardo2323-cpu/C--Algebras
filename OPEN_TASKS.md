@@ -170,6 +170,14 @@ Last updated: 17 December 2026.
   gauge-periodic families, and proves the sharp curvature-energy minimum.
   Its principal sources are Polishchuk--Schwarz and Connes, with all
   normalization and sign computations written out in the book's conventions.
+- Chapter 73, **Metrized Heisenberg Modules**, integrates the canonical
+  connection to a horizontal projective Weyl action, defines its global
+  `D`-norm, identifies that norm with the connection norm on the Schwartz
+  core, proves the module and inner-product Leibniz estimates, and proves
+  compactness of the `D`-unit ball by means of a smooth finite Parseval frame.
+  Consequently every standard module of positive trace dimension is a right
+  metrized quantum vector bundle. The principal source is Latremoliere,
+  translated consistently from left to right modules.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -195,7 +203,7 @@ Last updated: 17 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 635 PDF pages.
+- Current length: 641 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -204,10 +212,10 @@ Last updated: 17 December 2026.
 ## Immediate next block
 
 Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
-through Chapter 72. Chapter 73 should use the canonical connection to define
-the corresponding `D`-norm and prove that the resulting module is a metrized
-quantum vector bundle. The metric chapters will use Latremoliere, translated
-from left to right modules, and the finite sampling chapters will use
+through Chapter 73. Chapter 74 should introduce only the portion of the
+modular propinquity needed to compare the right metrized Heisenberg modules,
+with every tunnel convention translated explicitly from Latremoliere's left-
+module formulation. The later finite sampling chapters will use
 Jakobsen--Luef.
 
 The established Part VII block remains recorded below for dependency checks.

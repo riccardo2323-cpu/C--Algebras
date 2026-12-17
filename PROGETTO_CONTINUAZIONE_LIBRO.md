@@ -510,9 +510,20 @@ gauge della famiglia affine e dimostra il minimo esatto dell'energia di
 curvatura. Fonti principali: Polishchuk--Schwarz, sezioni 1.1--2.1, e
 Connes, Teorema 6.
 
-#### 73--76. Sviluppo previsto
+#### 73. Metrized Heisenberg Modules
 
-- `D`-norm e struttura di metrized quantum vector bundle;
+**Completato.** Integra la connessione canonica in un'azione di Weyl
+proiettiva orizzontale, definisce la `D`-norm globale e la identifica sul core
+di Schwartz con la norma della connessione. Dimostra le stime di Leibniz per
+l'azione destra e per il prodotto hermitiano. La compattezza della palla
+unitaria è provata tramite un frame liscio finito di Parseval e la compattezza
+delle palle di `L_theta`; ne segue che ogni `E_theta^{m,n}` di dimensione di
+traccia positiva è un metrized quantum vector bundle destro. Fonte principale:
+Latremoliere, Definizione 1.5 e Teorema 6.11, tradotti nelle convenzioni destre
+del libro.
+
+#### 74--76. Sviluppo previsto
+
 - modular Gromov--Hausdorff propinquity nella sola misura necessaria;
 - continuità dei moduli al variare di `theta`.
 

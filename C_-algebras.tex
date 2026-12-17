@@ -37383,6 +37383,389 @@ degree is \(n\), and the ratio of the two is the scalar curvature, up to the
 fixed factor \(i/(2\pi)\).  The next step is to turn the canonical connection
 into a compact module metric and hence into a metrized quantum vector bundle.
 
+\chapter{Metrized Heisenberg Modules}
+\label{chap:MetrizedHeisenbergModules}
+
+The connection of Chapter~72 measures infinitesimal variation of a section.
+Metric geometry requires a global norm with a compact unit ball.  For an
+ordinary Hermitian vector bundle over a compact Riemannian manifold, one
+takes the maximum of the uniform norm of a section and the operator norm of
+its covariant derivative.  We now carry out the same construction for the
+standard Heisenberg modules.
+
+The framework is the right-module translation of Latr\'emoli\`ere's metrized
+quantum vector bundles
+\cite[Definition~1.5 and Theorem~6.11]{Latremoliere2020Heisenberg}.  Our proof
+of compactness uses the smooth finite projective realization already
+available in Chapter~40.  This gives a shorter argument in the present
+setting and keeps every convention compatible with Chapters~71--72.
+
+\section{The right-module metric axioms}
+
+We first state the precise structure to be constructed.  Recall from
+Theorem~\ref{thm:RotationAlgebraQuantumMetric} that
+\((A_\theta,L_\theta)\) is a Leibniz compact quantum metric space.
+
+\begin{definition}\label{def:RightMetrizedQuantumVectorBundle}
+  Let \((A,L)\) be a Leibniz compact quantum metric space and let \(E\) be a
+  right Hilbert \(A\)-module.  A norm \(D\) on a dense complex subspace
+  \(\operatorname{Dom}(D)\subseteq E\) is a \textnormal{right module
+  \(D\)-norm} if:
+  \begin{enumerate}
+    \item \(\|\xi\|_E\leq D(\xi)\), and the set
+      \[
+        \{\xi\in\operatorname{Dom}(D):D(\xi)\leq1\}
+      \]
+      is compact for the Hilbert-module norm;
+    \item for \(a\in\operatorname{Dom}(L)\) and
+      \(\xi\in\operatorname{Dom}(D)\),
+      \begin{equation}\label{eq:RightDNormLeibniz}
+        D(\xi a)
+          \leq\bigl(\|a\|+L(a)\bigr)D(\xi);
+      \end{equation}
+    \item for \(\xi,\eta\in\operatorname{Dom}(D)\),
+      \begin{equation}\label{eq:RightDNormInnerLeibniz}
+      \begin{split}
+        \max\{&L(\operatorname{Re}\langle\xi,\eta\rangle),
+                 L(\operatorname{Im}\langle\xi,\eta\rangle)\}\\
+          &\leq2D(\xi)D(\eta).
+      \end{split}
+      \end{equation}
+  \end{enumerate}
+  The tuple \((E,\langle\cdot,\cdot\rangle,D,A,L)\) is then called a
+  \textnormal{right metrized quantum vector bundle}.
+\end{definition}
+
+Passing to the conjugate left module turns this definition into the usual
+one.  Thus the choice of right modules changes the notation, not the metric
+object.  The constants in
+\eqref{eq:RightDNormLeibniz}--\eqref{eq:RightDNormInnerLeibniz} are the
+Leibniz constants \((G,H)=(2,2)\) in the max-form convention of
+Definition~\ref{def:RelaxedMetricalCorrespondence}.
+
+\begin{example}[The commutative prototype]
+  If \(A=C(M)\) and \(E=\Gamma(V)\) for a Hermitian vector bundle over a
+  compact Riemannian manifold, a metric connection gives
+  \[
+    D(\xi)=\max\{\|\xi\|_\infty,\|\nabla\xi\|_\infty\}.
+  \]
+  The compactness axiom is precisely the Arzel\`a--Ascoli theorem for
+  uniformly bounded equi-Lipschitz sections.  The construction below is its
+  noncommutative counterpart.
+\end{example}
+
+\section{The horizontal Weyl action}
+
+Fix \((m,n)\in\mathbb Z^2\) and put \(r=m+n\theta>0\).  Suppose first that
+\(n\neq0\).  For \((s,t)\in\mathbb R^2\), define on
+\(\mathcal E_\theta^{m,n}\) the operator
+\begin{equation}\label{eq:HeisenbergHorizontalWeylAction}
+  (\sigma_{s,t}\xi)(x,\alpha)
+    =\exp\!\left(
+        i\frac{nt}{r}\left(x+\frac{s}{4\pi}\right)
+      \right)
+      \xi\!\left(x+\frac{s}{2\pi},\alpha\right).
+\end{equation}
+For \(n=0\), on \(E_\theta^{m,0}=A_\theta^m\), set
+\[
+  \sigma_{s,t}(a_1,\ldots,a_m)
+    =\bigl(\gamma_{e^{is},e^{it}}(a_1),\ldots,
+           \gamma_{e^{is},e^{it}}(a_m)\bigr).
+\]
+
+\begin{proposition}\label{prop:HeisenbergHorizontalWeylProperties}
+  The operators \(\sigma_{s,t}\) extend to surjective linear isometries of
+  \(E_\theta^{m,n}\), depend strongly continuously on \((s,t)\), and satisfy
+  \begin{align}
+    \sigma_{s,t}\sigma_{s',t'}
+      &=\exp\!\left(
+          \frac{in}{4\pi r}(t's-ts')
+        \right)\sigma_{s+s',t+t'},
+        \label{eq:HeisenbergHorizontalWeylRelation}\\
+    \sigma_{s,t}(\xi a)
+      &=(\sigma_{s,t}\xi)\,
+        \gamma_{e^{is},e^{it}}(a),
+        \label{eq:HeisenbergHorizontalCovariance}\\
+    \langle\sigma_{s,t}\xi,\sigma_{s,t}\eta\rangle_\theta
+      &=\gamma_{e^{is},e^{it}}
+        (\langle\xi,\eta\rangle_\theta).
+        \label{eq:HeisenbergHorizontalInnerProductCovariance}
+  \end{align}
+  Moreover, on the Schwartz core,
+  \begin{equation}\label{eq:HeisenbergHorizontalGenerator}
+    \left.\frac d{d\lambda}\right|_{\lambda=0}
+      \sigma_{\lambda s,\lambda t}\xi
+      =s\nabla_1^0\xi+t\nabla_2^0\xi.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Formula~\eqref{eq:HeisenbergHorizontalWeylRelation} follows by composing
+  the two translations and multiplication operators in
+  \eqref{eq:HeisenbergHorizontalWeylAction}.  Direct substitution into the
+  right actions of \(U\) and \(V\) from Chapter~71 gives
+  \eqref{eq:HeisenbergHorizontalCovariance}.
+
+  To prove \eqref{eq:HeisenbergHorizontalInnerProductCovariance}, use the
+  trace characterization
+  \eqref{eq:HeisenbergInnerProductTraceCharacterization}.  Covariance gives
+  \[
+    R_a\sigma_{s,t}
+      =\sigma_{s,t}R_{\gamma_{e^{-is},e^{-it}}(a)},
+  \]
+  while \(\sigma_{s,t}\) is unitary on the ordinary \(L^2\)-space.  Gauge
+  invariance of \(\tau\) then identifies all Fourier coefficients of the two
+  sides of
+  \eqref{eq:HeisenbergHorizontalInnerProductCovariance}.  Consequently
+  \(\sigma_{s,t}\) preserves the Hilbert-module norm and extends to the
+  completion.  Strong continuity holds first on Schwartz vectors by dominated
+  convergence of their rapidly decreasing coefficients, and then on the
+  completion by density and isometry.
+
+  Finally, differentiation of
+  \eqref{eq:HeisenbergHorizontalWeylAction} at the origin gives
+  \[
+    \frac{s}{2\pi}\frac{\partial\xi}{\partial x}
+      +\frac{int}{r}x\xi
+      =s\nabla_1^0\xi+t\nabla_2^0\xi.
+  \]
+  The free case is the corresponding componentwise computation for the gauge
+  action.
+\end{proof}
+
+The scalar in \eqref{eq:HeisenbergHorizontalWeylRelation} is the integrated
+form of the constant curvature computed in Chapter~72.  It disappears on
+each one-parameter subgroup \(\lambda\mapsto\sigma_{\lambda s,\lambda t}\),
+which is therefore an honest isometric group.
+
+\section{The connection norm}
+
+\begin{definition}\label{def:CanonicalHeisenbergDNorm}
+  For \(\xi\in E_\theta^{m,n}\), set
+  \begin{equation}\label{eq:CanonicalHeisenbergDNorm}
+    D_\theta^{m,n}(\xi)
+      =\max\left\{
+        \|\xi\|,
+        \sup_{(s,t)\neq(0,0)}
+          \frac{\|\sigma_{s,t}\xi-\xi\|}
+               {\sqrt{s^2+t^2}}
+      \right\},
+  \end{equation}
+  allowing the value \(+\infty\).  Its domain consists of the vectors for
+  which the displayed quantity is finite.
+\end{definition}
+
+The norm in \eqref{eq:CanonicalHeisenbergDNorm} is global: it compares a
+section with all its horizontal translates.  On smooth vectors it is exactly
+the operator norm of the canonical connection.
+
+\begin{theorem}\label{thm:CanonicalHeisenbergDNormConnectionFormula}
+  The domain of \(D_\theta^{m,n}\) is dense, and the norm is lower
+  semicontinuous.  For every
+  \(\xi\in\mathcal E_\theta^{m,n}\),
+  \begin{equation}\label{eq:CanonicalHeisenbergDNormInfinitesimal}
+    D_\theta^{m,n}(\xi)
+      =\max\left\{
+        \|\xi\|,
+        \sup_{s^2+t^2=1}
+          \|s\nabla_1^0\xi+t\nabla_2^0\xi\|
+      \right\}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Absolute homogeneity and the triangle inequality follow directly from
+  \eqref{eq:CanonicalHeisenbergDNorm}; since it dominates the module norm,
+  its finite domain carries a norm.
+  Lower semicontinuity follows because
+  \eqref{eq:CanonicalHeisenbergDNorm} is the supremum of continuous
+  functions of \(\xi\).
+
+  For \(\xi\in\mathcal E_\theta^{m,n}\), fix \(v=(s,t)\neq0\) and put
+  \(F(\lambda)=\sigma_{\lambda s,\lambda t}\xi\).  By
+  \eqref{eq:HeisenbergHorizontalGenerator},
+  \[
+    F'(\lambda)
+      =\sigma_{\lambda s,\lambda t}
+        (s\nabla_1^0+t\nabla_2^0)\xi.
+  \]
+  Since \(\sigma\) is isometric, the fundamental theorem of calculus gives
+  \[
+    \frac{\|\sigma_{s,t}\xi-\xi\|}{\sqrt{s^2+t^2}}
+      \leq
+      \frac{\|(s\nabla_1^0+t\nabla_2^0)\xi\|}
+           {\sqrt{s^2+t^2}}.
+  \]
+  Conversely, replace \((s,t)\) by \((\lambda s,\lambda t)\) and let
+  \(\lambda\to0\).  Taking the supremum proves
+  \eqref{eq:CanonicalHeisenbergDNormInfinitesimal}.  In particular, the
+  Schwartz core is contained in the domain, which is therefore dense.
+\end{proof}
+
+\begin{example}[The basic module]
+  On \(E_\theta^{0,1}\), formula
+  \eqref{eq:CanonicalHeisenbergDNormInfinitesimal} becomes
+  \[
+    D_\theta^{0,1}(\xi)
+      =\max\left\{
+        \|\xi\|,
+        \sup_{s^2+t^2=1}
+        \left\|
+          \frac{s}{2\pi}\xi'+\frac{it}{\theta}x\xi
+        \right\|
+      \right\}.
+  \]
+  Thus bounded \(D\)-norm simultaneously controls oscillation and escape in
+  the real variable.  This is the same confinement mechanism as the graph
+  norm of the harmonic oscillator.
+\end{example}
+
+\section{Leibniz estimates}
+
+\begin{proposition}\label{prop:CanonicalHeisenbergDNormLeibniz}
+  For \(a\in\operatorname{Dom}(L_\theta)\) and
+  \(\xi,\eta\in\operatorname{Dom}(D_\theta^{m,n})\),
+  \begin{align}
+    D_\theta^{m,n}(\xi a)
+      &\leq
+        \bigl(\|a\|+L_\theta(a)\bigr)
+        D_\theta^{m,n}(\xi),
+        \label{eq:CanonicalHeisenbergDNormModuleLeibniz}\\
+    L_\theta(\langle\xi,\eta\rangle_\theta)
+      &\leq
+        \|\xi\|D_\theta^{m,n}(\eta)
+          +D_\theta^{m,n}(\xi)\|\eta\|.
+        \label{eq:CanonicalHeisenbergDNormInnerProductLeibniz}
+  \end{align}
+  Here \(L_\theta\) in the second line denotes its natural complex
+  extension.  In particular,
+  \eqref{eq:RightDNormLeibniz} and
+  \eqref{eq:RightDNormInnerLeibniz} hold.
+\end{proposition}
+
+\begin{proof}
+  Let \(g=(e^{is},e^{it})\).  Since the geodesic length of \(g\) is at most
+  \(\sqrt{s^2+t^2}\), covariance gives
+  \begin{align*}
+    \|\sigma_{s,t}(\xi a)-\xi a\|
+      &\leq
+        \|\sigma_{s,t}\xi-\xi\|\,\|a\|
+        +\|\xi\|\,\|\gamma_g(a)-a\|\\
+      &\leq\sqrt{s^2+t^2}
+        \left(D_\theta^{m,n}(\xi)\|a\|
+          +\|\xi\|L_\theta(a)\right).
+  \end{align*}
+  Together with \(\|\xi a\|\leq\|\xi\|\|a\|\), this proves
+  \eqref{eq:CanonicalHeisenbergDNormModuleLeibniz}.
+
+  Choose \((s,t)\) of smallest Euclidean norm representing \(g\).  By
+  \eqref{eq:HeisenbergHorizontalInnerProductCovariance} and the
+  Hilbert-module Cauchy--Schwarz inequality,
+  \begin{align*}
+    &\|\gamma_g(\langle\xi,\eta\rangle)
+       -\langle\xi,\eta\rangle\|\\
+    &\quad\leq
+      \|\sigma_{s,t}\xi-\xi\|\,\|\eta\|
+        +\|\xi\|\,\|\sigma_{s,t}\eta-\eta\|.
+  \end{align*}
+  Division by the length and taking the supremum proves
+  \eqref{eq:CanonicalHeisenbergDNormInnerProductLeibniz}.  Real and imaginary
+  parts cannot increase the action seminorm, so the final assertion follows.
+\end{proof}
+
+\section{Compactness of the module metric ball}
+
+The remaining condition is the genuinely global one.  The proof below uses
+the same compactness principle as Latr\'emoli\`ere's Theorem~6.11, but the
+finite projective model makes it transparent: a finite smooth frame converts
+module vectors into finitely many elements of compact \(L_\theta\)-balls.
+
+\begin{lemma}[Smooth finite frame]\label{lem:SmoothFiniteFrameHeisenberg}
+  The module \(E_\theta^{m,n}\) admits vectors
+  \(e_1,\ldots,e_N\in\mathcal E_\theta^{m,n}\) such that
+  \begin{equation}\label{eq:SmoothFiniteFrameReconstruction}
+    \xi=\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta
+    \qquad(\xi\in E_\theta^{m,n}).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  By the smooth representative theorem of Chapter~40, the smooth module is a
+  projection module \(p(A_\theta^\infty)^N\).  The columns \(pe_k^{\,0}\) of
+  the projection form a Parseval frame.  Transporting them through the
+  Hermitian module isomorphism gives the required smooth frame.
+\end{proof}
+
+\begin{theorem}[Compactness of the canonical \(D\)-ball]
+\label{thm:CanonicalHeisenbergDNormCompactBall}
+  The set
+  \[
+    \mathbb B_D
+      =\{\xi\in E_\theta^{m,n}:
+          D_\theta^{m,n}(\xi)\leq1\}
+  \]
+  is compact in the Hilbert-module norm.
+\end{theorem}
+
+\begin{proof}
+  Let \(e_1,\ldots,e_N\) be the frame from
+  Lemma~\ref{lem:SmoothFiniteFrameHeisenberg}, and for
+  \(\xi\in\mathbb B_D\) put
+  \(a_k(\xi)=\langle e_k,\xi\rangle_\theta\).  Then
+  \[
+    \|a_k(\xi)\|\leq\|e_k\|.
+  \]
+  Applying
+  \eqref{eq:CanonicalHeisenbergDNormInnerProductLeibniz} to \(e_k\) and
+  \(\xi\) gives the uniform bound
+  \[
+    L_\theta(a_k(\xi))
+      \leq\|e_k\|+D_\theta^{m,n}(e_k).
+  \]
+  Therefore, for each \(k\), the set of all \(a_k(\xi)\) with
+  \(\xi\in\mathbb B_D\) lies in a norm-bounded \(L_\theta\)-ball.  Such a
+  ball is compact in \(A_\theta\): total boundedness is the compactness
+  criterion proved in Theorem~\ref{thm:TorusActionLipNorm}, and closedness
+  follows from lower semicontinuity of \(L_\theta\).
+
+  Given a sequence \((\xi_j)\) in \(\mathbb B_D\), a finite diagonal
+  argument supplies a subsequence for which every coefficient
+  \(a_k(\xi_j)\) converges in \(A_\theta\).  The reconstruction formula
+  \eqref{eq:SmoothFiniteFrameReconstruction} then shows that \(\xi_j\)
+  converges in \(E_\theta^{m,n}\).  Thus \(\mathbb B_D\) is relatively
+  compact.  It is closed because \(D_\theta^{m,n}\) is lower
+  semicontinuous, and hence it is compact.
+\end{proof}
+
+\begin{theorem}[Metrized Heisenberg modules]
+\label{thm:HeisenbergModulesAreMetrizedQuantumVectorBundles}
+  For every \((m,n)\in\mathbb Z^2\) with \(m+n\theta>0\),
+  \[
+    \left(
+      E_\theta^{m,n},\langle\cdot,\cdot\rangle_\theta,
+      D_\theta^{m,n},A_\theta,L_\theta
+    \right)
+  \]
+  is a right metrized quantum vector bundle.
+\end{theorem}
+
+\begin{proof}
+  Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula} gives a dense
+  domain, norm domination and lower semicontinuity.  Proposition~
+  \ref{prop:CanonicalHeisenbergDNormLeibniz} gives the two Leibniz
+  inequalities, and Theorem~
+  \ref{thm:CanonicalHeisenbergDNormCompactBall} gives compactness of the unit
+  ball.  These are exactly the axioms of Definition~
+  \ref{def:RightMetrizedQuantumVectorBundle}.
+\end{proof}
+
+The canonical connection has now produced an honest compact metric geometry
+on each projective module.  Dimension and Chern number distinguish its
+topological class; the \(D\)-norm controls its metric sections.  The next
+chapter will introduce the modular propinquity needed to compare two such
+metrized modules and will isolate the form of its tunnels appropriate for
+right Heisenberg modules.
+
 \clearpage\thispagestyle{empty}
 \appendix
 

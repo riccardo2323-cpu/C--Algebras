@@ -27,12 +27,12 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 72, **Canonical Connections and Constant Curvature**. Appendix A supplies the functional-
+through Chapter 73, **Metrized Heisenberg Modules**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 635 pages.
+topologies. The current PDF has 641 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -483,14 +483,23 @@ deferred to a later part rather than mixed into this spectral narrative.
     curvature, the direct computation `c_1=n`, holomorphic combinations and
     gauge periods, and the sharp curvature-energy minimum.
 
+73. **Metrized Heisenberg modules**: the horizontal projective Weyl action on
+    every standard right Heisenberg module, the associated connection
+    `D`-norm, its infinitesimal formula on the Schwartz core, the module and
+    inner-product Leibniz estimates, and compactness of the `D`-unit ball via
+    a smooth finite Parseval frame. Hence every standard module of positive
+    trace dimension is a right metrized quantum vector bundle.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
 `(tau_*,c_1)(m,n)=(m+n theta,n)`. Chapter 72 places canonical Hermitian
 connections on these modules and computes their constant curvature with the
-book's derivation normalization. Later chapters will develop metrized
-quantum vector bundles, modular propinquity and the sampling and
-periodization bridge to finite matrix modules.
+book's derivation normalization. Chapter 73 integrates those connections to
+a horizontal Weyl action and proves the full metrized-quantum-vector-bundle
+axioms in the book's right-module conventions. Later chapters will develop
+the modular propinquity and the sampling and periodization bridge to finite
+matrix modules.
 
 ## Principal sources already used
 
