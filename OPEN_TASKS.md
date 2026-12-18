@@ -205,6 +205,12 @@ Last updated: 18 December 2026.
   insufficient for connection convergence and identifies weighted
   `S_0^{(1)}` convergence and uniform bounds on the finite idempotent
   differences as the next two analytic targets.
+- Chapter 79, **Weighted Reconstruction and Uniform Connection Bounds**,
+  closes both targets. It replaces the nonsmooth linear lift by direct
+  Schwartz-kernel synthesis and proves weighted convergence by Poisson
+  summation. A weighted aliasing estimate then gives uniform bounds for the
+  finite idempotents and their forward/backward gauge differences, hence
+  uniform equivalence of the ambient and twisted Grassmann `D`-norms.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -239,15 +245,17 @@ Last updated: 18 December 2026.
 ## Immediate next block
 
 Part VIII, **Heisenberg Modules and Modular Geometry**, is in progress
-through Chapter 78. Chapters 74--75 prove continuity first of the `D`-norms
+through Chapter 79. Chapters 74--75 prove continuity first of the `D`-norms
 and then of the full right metrized Heisenberg modules for the modular
 propinquity. Chapters 76--77 solve the finite sampling and periodization
 problem at the level established by Jakobsen--Luef: exact finite
 idempotents and convergence of reconstructed generators. Chapter 78 gives
 the finite modules genuine metric geometry and isolates, without assuming,
 the strengthened weighted sampling estimate and the uniform control of
-finite projection differences needed next. The finite modular-propinquity
-theorem remains the intended conclusion of Part VIII.
+finite projection differences. Chapter 79 proves both estimates. The next
+block must construct the common modular bridge, its anchors, and the two
+directed modular reach estimates; the finite modular-propinquity theorem
+remains the intended conclusion of Part VIII.
 
 The established Part VII block remains recorded below for dependency checks.
 

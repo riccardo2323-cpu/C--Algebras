@@ -542,12 +542,43 @@ modulare quando `theta_j -> theta`. Fonte principale: Latremoliere, Lemmi
 4.2--4.3 e Teorema 4.1. La convergenza di Laguerre usata per controllare anche
 la `D`-norm è esplicitata nella topologia di Schwartz.
 
-#### 76 e successivi. Sviluppo previsto
+#### 76. Sampling and Periodization of Heisenberg Modules
 
-Jakobsen--Luef sarà la fonte principale per il ponte tramite campionamento e
-periodizzazione verso moduli su algebre matriciali finite. Prima di formulare
-una convergenza modulare fuzzy, occorre separare con precisione i loro
-teoremi noti di frame-preservation dall'eventuale nuovo confronto metrico.
+**Completato.** Specializza i teoremi esatti di Jakobsen--Luef alle
+convenzioni del libro, separa l'algebra ciclica finita dalla fibra fuzzy
+irriducibile e trasferisce frame Parseval e coppie duali a proiezioni e
+idempotenti finiti esatti.
+
+#### 77. Finite Generator Approximation of Heisenberg Modules
+
+**Completato.** Usa presentazioni razionali bilanciate, stabilità del duale e
+ricostruzione dei campioni per ottenere convergenza dei generatori in `S_0` e
+nella norma del modulo irrazionale fissato. Distingue esplicitamente questo
+risultato dalla convergenza nella propinquità modulare.
+
+#### 78. Finite-Difference Geometry on Sampled Heisenberg Modules
+
+**Completato.** Costruisce il calcolo di gauge ciclico, le `D`-norm finite e
+le connessioni di Grassmann twisted. Dimostra che la convergenza non pesata in
+`S_0` non controlla la connessione e isola due stime ancora necessarie:
+convergenza in `S_0^{(1)}` e controllo uniforme delle differenze delle
+proiezioni finite.
+
+#### 79. Weighted Reconstruction and Uniform Connection Bounds
+
+**Completato.** Sostituisce il lift lineare non liscio con una sintesi diretta
+mediante kernel di Schwartz e dimostra via formula di Poisson la convergenza
+pesata `S_0^{(1)}`. Una formula di aliasing per i coefficienti di Gabor dà il
+controllo uniforme degli idempotenti finiti e delle quattro differenze di
+gauge. Ne segue l'equivalenza uniforme tra le geometrie `D` ambienti e di
+Grassmann.
+
+#### Sviluppo immediato
+
+Costruire un unico bridge modulare tra i moduli ciclici finiti e il modulo di
+Heisenberg irrazionale, scegliere gli anchor dai lift lisci del capitolo 79 e
+verificare separatamente i due reach modulari. Solo dopo queste verifiche si
+potrà enunciare la convergenza finita nella propinquità modulare.
 
 ## 9. Programma di ricerca
 

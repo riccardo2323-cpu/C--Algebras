@@ -27,13 +27,13 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is in
-progress through Chapter 78, **Finite-Difference Geometry on Sampled
-Heisenberg Modules**. Appendix A supplies the functional-
+progress through Chapter 79, **Weighted Reconstruction and Uniform Connection
+Bounds**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 669 pages.
+topologies. The current PDF has 679 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -529,6 +529,14 @@ deferred to a later part rather than mixed into this spectral narrative.
     does not control the connection and identifies the weighted
     `S_0^{(1)}` topology that does.
 
+79. **Weighted reconstruction and uniform connection bounds**: a smooth
+    Schwartz-kernel reconstruction of the finite cyclic samples, convergence
+    in the weighted `S_0^{(1)}` topology and hence in the continuous
+    connection `D`-norm, a Poisson-summation aliasing formula for the finite
+    Gabor coefficients, and uniform bounds on the finite idempotents and all
+    four of their gauge differences. Consequently the ambient and twisted
+    Grassmann finite `D`-norms are uniformly equivalent.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
@@ -543,8 +551,9 @@ modules by sampling and periodization and prove generator-level convergence
 along the convergents of the irrational parameter.  They do not claim a
 finite-dimensional modular-propinquity theorem. Chapter 78 equips those
 finite modules with intrinsic difference `D`-norms and isolates the two
-remaining uniform estimates; Part VIII remains in progress toward the
-finite modular-convergence theorem.
+remaining uniform estimates. Chapter 79 proves both estimates by smooth
+Poisson reconstruction and weighted coefficient control. Part VIII remains
+in progress toward the final finite modular bridge and convergence theorem.
 
 ## Principal sources already used
 

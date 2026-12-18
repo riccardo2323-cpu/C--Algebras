@@ -37591,7 +37591,7 @@ The series is rapidly decreasing, so it belongs to
   \eqref{eq:HeisenbergModuleInnerProductCoefficients}.  Both that identity
   and \eqref{eq:StandardHeisenbergLeftInnerProductTrace} extend from the
   Schwartz module to its completion, because
-  \(\|\xi\|_2^2=\tau(\langle\xi,\xi\rangle_\theta)leq
+  \(\|\xi\|_2^2=\tau(\langle\xi,\xi\rangle_\theta)\leq
   \|\xi\|_{m,n}^2\).  The last equality follows from
   \eqref{eq:StandardHeisenbergFrameL2Mass}.  Finally,
   Lemma~\ref{lem:StandardHeisenbergLatticeCovolume} identifies \(r\) with
@@ -40119,6 +40119,372 @@ compactness argument: it is a strengthened sampling theorem in the weighted
 space \(S_0^{(1)}\), together with uniform control of
 \(K_{d_n}(e_n^{\mathrm{fin}})\).  Neither estimate is asserted in this
 chapter.
+
+\chapter[Weighted Reconstruction]{Weighted Reconstruction and Uniform Connection Bounds}
+\label{chap:WeightedFiniteHeisenbergReconstruction}
+
+The preceding chapter isolated two analytic estimates.  We now prove both
+of them.  The exact sampling and periodization statements remain those of
+Jakobsen--Luef \cite[Sections~3--6]{JakobsenLuef2019}; the additional work is
+to retain one derivative and one moment uniformly along the rational
+approximants.
+
+The piecewise-linear reconstruction of Chapter~77 cannot itself converge in
+the norm \(S_0^{(1)}\): its derivative is a step function and therefore need
+not belong to \(S_0(\mathbb R)\), whose elements are continuous.  We repair
+this without altering the finite vectors by synthesizing their samples with
+a Schwartz kernel at a scale larger than the mesh but still tending to zero.
+The second part of the chapter works directly with the finite Fourier
+coefficients and is independent of this choice of lift.
+
+\section{Smooth stability of the rational dual windows}
+
+Fix a Schwartz Parseval tuple
+\(\mathbf g=(g_1,\ldots,g_r)\in\mathcal S(\mathbb R)^r\) for
+\(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\).  Such tuples are
+available from the smooth finite frames of Chapter~73.  For
+\(\vartheta\) near \(\theta\), retain the dual tuple
+\(\mathbf h_\vartheta\) of
+\eqref{eq:NearbyRationalDualGenerator}.
+
+\begin{lemma}[Smooth parameter stability]
+  \label{lem:SmoothHeisenbergDualParameterStability}
+  As \(\vartheta\to\theta\), the rational dual tuples satisfy
+  \begin{equation}\label{eq:SmoothHeisenbergDualParameterStability}
+    \|\mathbf h_\vartheta-\mathbf g\|_{\mathcal S,s}
+      \longrightarrow0
+      \qquad(s\in\mathbb N),
+  \end{equation}
+  where \(\|\cdot\|_{\mathcal S,s}\) is any fixed defining sequence of
+  Schwartz seminorms.  In particular,
+  \begin{equation}\label{eq:WeightedDualParameterStability}
+    \|\mathbf h_\vartheta-\mathbf g\|_{S_0^{(1)}}
+      \longrightarrow0.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The entries of the adjoint-lattice frame operator
+  \(B_\vartheta(\mathbf g)\) are sampled short-time Fourier transforms of
+  pairs of Schwartz functions.  Lemma~\ref{lem:ShortTimeFourierSchwartz},
+  and dominated convergence give, for every \(s\),
+  \[
+    \|B_\vartheta(\mathbf g)-B_\theta(\mathbf g)\|_{s}
+       \longrightarrow0
+  \]
+  in the rapidly decreasing coefficient topology.  The constants are
+  uniform on a compact interval contained in \((0,1)\).  Since
+  \(B_\theta(\mathbf g)=I\), the operators are invertible for
+  \(\vartheta\) close to \(\theta\).
+
+  Matrix spectral invariance and continuity of inversion in the smooth
+  torus, proved in Theorem~\ref{thm:SmoothSpectralInvariance} and its matrix
+  version in Chapter~40, apply to these coefficient matrices.  The twisted
+  products vary continuously with \(\vartheta\), and the identity
+  \[
+    B_\vartheta^{-1}-I
+      =B_\vartheta^{-1}(I-B_\vartheta)
+  \]
+  together with the Leibniz estimates for every coefficient seminorm gives
+  \[
+    \|B_\vartheta(\mathbf g)^{-1}-I\|_s
+       \longrightarrow0.
+  \]
+  The action of a rapidly decreasing coefficient sequence on a Schwartz
+  tuple is jointly continuous, with the same statement after applying any
+  number of derivatives or polynomial weights.  Therefore
+  \(\mathbf h_\vartheta=\mathbf gB_\vartheta(\mathbf g)^{-1}\) satisfies
+  \eqref{eq:SmoothHeisenbergDualParameterStability}.
+
+  Differentiation and multiplication by \(x\) are continuous from
+  \(\mathcal S(\mathbb R)\) to \(S_0(\mathbb R)\).  Applying these three
+  continuous maps componentwise gives
+  \eqref{eq:WeightedDualParameterStability}.
+\end{proof}
+
+\section{A smooth lift of finite cyclic data}
+
+Choose \(\rho\in\mathcal S(\mathbb R)\) so that
+\(\widehat\rho\in C_c^\infty(\mathbb R)\) and
+\(\widehat\rho=1\) on a neighborhood of the origin.  In particular,
+\(\int_{\mathbb R}\rho=1\).  Put
+\[
+  \rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon).
+\]
+For a sequence \(c\in\ell^1(\gamma\mathbb Z)\), define the smoothed
+reconstruction
+\begin{equation}\label{eq:SmoothedSamplingReconstruction}
+  (\mathsf R_{\gamma,\varepsilon}c)(x)
+    =\gamma\sum_{k\in\mathbb Z}
+       c(\gamma k)\rho_\varepsilon(x-\gamma k).
+\end{equation}
+
+\begin{lemma}[Smooth weighted reconstruction]
+  \label{lem:WeightedSmoothSamplingReconstruction}
+  Let \((f_j)\) be bounded in \(\mathcal S(\mathbb R)\) and converge to
+  \(f\) in the Schwartz topology.  If
+  \(\gamma_j\downarrow0\), \(\varepsilon_j\downarrow0\), and
+  \(\gamma_j/\varepsilon_j\to0\), then
+  \begin{equation}\label{eq:WeightedSmoothSamplingReconstruction}
+    \|\mathsf R_{\gamma_j,\varepsilon_j}
+         (f_j|_{\gamma_j\mathbb Z})-f\|_{S_0^{(1)}}
+       \longrightarrow0.
+  \end{equation}
+  In fact, the convergence holds in \(\mathcal S(\mathbb R)\).
+\end{lemma}
+
+\begin{proof}
+  Poisson summation, valid absolutely for Schwartz functions, gives
+  \begin{equation}\label{eq:SmoothReconstructionPoissonFormula}
+    \widehat{\mathsf R_{\gamma,\varepsilon}
+       (f|_{\gamma\mathbb Z})}(\xi)
+      =\widehat\rho(\varepsilon\xi)
+         \sum_{m\in\mathbb Z}\widehat f(\xi+m/\gamma).
+  \end{equation}
+  The term with \(m=0\) converges to \(\widehat f\) in the Schwartz
+  topology.  Indeed, \(\widehat\rho(\varepsilon\xi)=1\) on an interval whose
+  radius tends to infinity, and the complementary Schwartz tails tend to
+  zero in every seminorm.
+
+  Let \(\operatorname{supp}\widehat\rho\subseteq[-R,R]\).  On the support of
+  \(\widehat\rho(\varepsilon_j\xi)\),
+  \(|\xi|\leq R/\varepsilon_j=o(\gamma_j^{-1})\).  Hence, for
+  \(m\neq0\),
+  \[
+    |\xi+m/\gamma_j|
+      \geq \frac{|m|}{2\gamma_j}
+  \]
+  once \(j\) is large.  Differentiating
+  \eqref{eq:SmoothReconstructionPoissonFormula} and using arbitrary Schwartz
+  decay therefore shows that the sum of all \(m\neq0\) terms tends to zero
+  in every Schwartz seminorm, uniformly for \((f_j)\) in a bounded Schwartz
+  set.  Fourier inversion proves convergence in \(\mathcal S\).
+  Since differentiation and multiplication by \(x\) are continuous from
+  \(\mathcal S\) to \(S_0\), this implies
+  \eqref{eq:WeightedSmoothSamplingReconstruction}.
+\end{proof}
+
+For the balanced data of Chapter~77, put
+\begin{equation}\label{eq:WeightedFiniteReconstructionScales}
+  \gamma_n=d_n^{-1/2},
+  \qquad
+  \varepsilon_n=\gamma_n^{1/2},
+\end{equation}
+and lift the centered finite sequences by
+\begin{equation}\label{eq:SmoothedFiniteGeneratorTuples}
+  \widetilde{\mathbf k}_n
+    =\mathsf R_{\gamma_n,\varepsilon_n}
+       \bigl(d_n^{1/4}\mathsf I_{\gamma_n,d_n}
+             \mathbf g_n^{\mathrm{fin}}\bigr),
+  \qquad
+  \widetilde{\boldsymbol\ell}_n
+    =\mathsf R_{\gamma_n,\varepsilon_n}
+       \bigl(d_n^{1/4}\mathsf I_{\gamma_n,d_n}
+             \mathbf h_n^{\mathrm{fin}}\bigr).
+\end{equation}
+
+\begin{theorem}[Weighted finite-generator approximation]
+  \label{thm:WeightedFiniteHeisenbergGeneratorApproximation}
+  Along the convergents \(\vartheta_n=p_n/q_n\),
+  \begin{equation}\label{eq:WeightedFiniteGeneratorConvergence}
+    \|\widetilde{\mathbf k}_n-\mathbf g\|_{S_0^{(1)}}
+      +
+    \|\widetilde{\boldsymbol\ell}_n-\mathbf g\|_{S_0^{(1)}}
+       \longrightarrow0.
+  \end{equation}
+  Consequently, in the fixed irrational Heisenberg module,
+  \begin{equation}\label{eq:WeightedFiniteGeneratorDNormConvergence}
+    D_\theta^{m,n}(\widetilde{\mathbf k}_n-\mathbf g)
+      +D_\theta^{m,n}
+         (\widetilde{\boldsymbol\ell}_n-\mathbf g)
+       \longrightarrow0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Since \(a_n=d_n^{1/2}=\gamma_n^{-1}\), the normalization in
+  \eqref{eq:NormalizedFiniteSample} cancels the factor \(d_n^{1/4}\).
+  Thus, on the centered block, the first sequence in
+  \eqref{eq:SmoothedFiniteGeneratorTuples} is
+  \[
+    \sum_{s\in\mathbb Z}\mathbf g\bigl(\gamma_n(k+sd_n)\bigr),
+  \]
+  and it is zero outside that block.  Its difference from the full sample
+  \(\mathbf g(\gamma_n k)\) consists of the omitted exterior samples and the
+  nonprincipal periodized copies.  The period is
+  \(\gamma_nd_n=\gamma_n^{-1}\to\infty\).  Rapid decay therefore makes this
+  difference smaller than every power of \(\gamma_n\) in each weighted
+  \(\ell^1\)-seminorm.  Derivatives of the synthesis kernel in
+  \eqref{eq:SmoothedSamplingReconstruction} cost only powers of
+  \(\varepsilon_n^{-1}=\gamma_n^{-1/2}\); consequently the finite and full
+  smooth reconstructions have the same Schwartz limit.
+
+  Lemma~\ref{lem:WeightedSmoothSamplingReconstruction} applies to the full
+  samples of \(\mathbf g\).  Lemma~
+  \ref{lem:SmoothHeisenbergDualParameterStability} places
+  \((\mathbf h_{\vartheta_n})\) in a bounded Schwartz set and makes it
+  converge to \(\mathbf g\) in the Schwartz topology, so the same argument
+  applies to the second tuple.  This proves
+  \eqref{eq:WeightedFiniteGeneratorConvergence}.  Proposition~
+  \ref{prop:WeightedSZeroControlsContinuousDNorm} then gives
+  \eqref{eq:WeightedFiniteGeneratorDNormConvergence}.
+\end{proof}
+
+\section{Weighted coefficient bounds and finite projections}
+
+For \(k\in\mathbb Z_N\), let \(|k|_N\) be the absolute value of its
+centered representative; define \(|l|_M\) similarly.  If
+\[
+  x=\sum_{k\in\mathbb Z_N,\,l\in\mathbb Z_M}
+       x_{k,l}U_d^kV_d^l,
+\]
+put
+\begin{equation}\label{eq:FiniteWeightedCoefficientNorm}
+  \|x\|_{1,1}^{(N,M)}
+    =\sum_{k,l}(1+|k|_N+|l|_M)\|x_{k,l}\|.
+\end{equation}
+The same notation is used entrywise for matrices.
+
+\begin{lemma}[Weighted aliasing bound]
+  \label{lem:FiniteHeisenbergWeightedAliasing}
+  Let \(\mathbf f,\mathbf h\) range over a bounded subset of
+  \(\mathcal S(\mathbb R)^r\), and let \(\vartheta\) range over a compact
+  subinterval of \((0,1)\).  The continuous coefficient matrices
+  \[
+    c_{ij}(k,l)
+       =(f_i,\pi(k,\vartheta l)h_j)_2
+  \]
+  satisfy
+  \begin{equation}\label{eq:ContinuousWeightedGaborCoefficientBound}
+    \sum_{k,l\in\mathbb Z}
+       (1+|k|+|l|)\|c(k,l)\|\leq C.
+  \end{equation}
+  Their sampled-periodized finite coefficient matrices satisfy
+  \begin{equation}\label{eq:FiniteWeightedGaborCoefficientBound}
+    \|\mathbf E_{\Lambda_d}
+       (\mathsf F_{a,d}\mathbf f,
+        \mathsf F_{a,d}\mathbf h)\|_{1,1}^{(N,M)}
+       \leq C.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The first assertion is the Schwartz-coefficient estimate of
+  Lemma~\ref{lem:ShortTimeFourierSchwartz}, uniformly on bounded Schwartz
+  sets and compact parameter intervals.
+
+  It is enough to consider one matrix entry.  Expand the finite inner product
+  using \eqref{eq:NormalizedFiniteSample}.  If \(r\) runs through
+  \(\mathbb Z_d\), reindex \(r+sd\) as \(n\in\mathbb Z\) and the difference
+  of the two periodization indices as \(u\in\mathbb Z\).  The normalization
+  \(a^{-1/2}\) on each vector then leaves
+  \[
+    \sum_{u\in\mathbb Z}\frac1a\sum_{n\in\mathbb Z}
+       F_{u;k,l}(n/a),
+  \]
+  up to a Weyl phase, where \(F_{u;k,l}\) is the product of \(f\), a
+  translate of \(\overline h\) by \(k-u(d/a)\), and the modulation of
+  frequency \(\vartheta l\).  Poisson summation on \(a^{-1}\mathbb Z\)
+  replaces the inner sum by \(\sum_v\widehat F_{u;k,l}(av)\).  Since
+  \[
+    d/a=N,
+    \qquad
+    a=\vartheta M,
+  \]
+  these Fourier integrals are precisely the continuous coefficients with
+  indices \((k+uN,l+vM)\), after changing the signs of \(u,v\) and absorbing
+  the cocycle factors.  Thus, for centered
+  \(k\in\mathbb Z_N\), \(l\in\mathbb Z_M\),
+  \begin{equation}\label{eq:FiniteGaborCoefficientAliasingFormula}
+    c^{\mathrm{fin}}(k,l)
+       =\sum_{u,v\in\mathbb Z}
+          \omega_{u,v;k,l}
+          c(k+uN,l+vM),
+    \qquad |\omega_{u,v;k,l}|=1.
+  \end{equation}
+  The phases are the Weyl cocycle phases; their values are irrelevant for
+  the estimate.  Formula~\eqref{eq:FiniteGaborCoefficientAliasingFormula}
+  is also the coefficient form of the exact intertwining identities
+  \eqref{eq:SamplingIntertwinesShifts}--
+  \eqref{eq:PeriodizationIntertwinesShifts}.
+
+  Since
+  \[
+    |k|_N\leq|k+uN|,
+    \qquad
+    |l|_M\leq|l+vM|,
+  \]
+  summing the triangle inequality for
+  \eqref{eq:FiniteGaborCoefficientAliasingFormula} proves
+  \eqref{eq:FiniteWeightedGaborCoefficientBound} from
+  \eqref{eq:ContinuousWeightedGaborCoefficientBound}.
+\end{proof}
+
+\begin{theorem}[Uniform finite connection bound]
+  \label{thm:UniformFiniteHeisenbergProjectionDifferences}
+  For the finite idempotents of
+  \eqref{eq:FiniteHeisenbergIdempotent}, there is a constant \(C>0\) such
+  that, for all sufficiently large \(n\),
+  \begin{equation}\label{eq:UniformFiniteHeisenbergProjectionDifferences}
+    \|e_n^{\mathrm{fin}}\|
+      +K_{d_n}(e_n^{\mathrm{fin}})\leq C.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Lemma~\ref{lem:SmoothHeisenbergDualParameterStability} places
+  \(\mathbf g\) and \(\mathbf h_{\vartheta_n}\) in one bounded Schwartz
+  set.  Lemma~\ref{lem:FiniteHeisenbergWeightedAliasing} therefore gives a
+  uniform bound for
+  \(\|e_n^{\mathrm{fin}}\|_{1,1}^{(N_n,M_n)}\), and the unweighted part
+  dominates the operator norm.
+
+  On a Fourier monomial, the two forward differences are the multipliers
+  \begin{align*}
+    \Delta_{d,1}^+(U_d^kV_d^l)
+      &=\frac{e^{2\pi ik/N}-1}{2\pi/N}U_d^kV_d^l,\\
+    \Delta_{d,2}^+(U_d^kV_d^l)
+      &=\frac{e^{2\pi il/M}-1}{2\pi/M}U_d^kV_d^l.
+  \end{align*}
+  For centered representatives,
+  \[
+    \left|\frac{e^{2\pi ik/N}-1}{2\pi/N}\right|
+       \leq|k|_N,
+    \qquad
+    \left|\frac{e^{2\pi il/M}-1}{2\pi/M}\right|
+       \leq|l|_M.
+  \]
+  The same estimates hold for the backward differences.  The
+  \(C^*\)-norm is bounded by the \(\ell^1\)-norm of the Fourier
+  coefficients, so all four differences of \(e_n^{\mathrm{fin}}\) are
+  bounded by the weighted coefficient norm.  This proves
+  \eqref{eq:UniformFiniteHeisenbergProjectionDifferences}.
+\end{proof}
+
+\begin{corollary}[Uniform equivalence of the finite geometries]
+  \label{cor:UniformFiniteHeisenbergDNormEquivalence}
+  There is \(C\geq1\) such that, for every sufficiently large \(n\) and
+  every \(\xi\in E_n^{\mathrm{fin}}\),
+  \begin{equation}\label{eq:UniformFiniteHeisenbergDNormEquivalence}
+    C^{-1}D_{d_n,e_n^{\mathrm{fin}}}(\xi)
+      \leq\widetilde D_{d_n,e_n^{\mathrm{fin}}}(\xi)
+      \leq C D_{d_n,e_n^{\mathrm{fin}}}(\xi).
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  Combine Theorem~
+  \ref{thm:UniformFiniteHeisenbergProjectionDifferences} with
+  \eqref{eq:FiniteAmbientCompressedDNormComparison}.
+\end{proof}
+
+The two analytic obstructions identified at the end of Chapter~78 are now
+removed.  The finite cyclic modules have uniformly comparable ambient and
+Grassmann geometries, while their distinguished generators admit smooth
+lifts converging in the continuous connection \(D\)-norm.  What has not yet
+been proved is convergence in modular propinquity: that conclusion requires
+one common bridge, anchors from the smoothed lifts, and two directed modular
+reach estimates.  These are the subject of the next chapter.
 
 \clearpage\thispagestyle{empty}
 \appendix
