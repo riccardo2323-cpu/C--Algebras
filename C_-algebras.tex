@@ -35681,6 +35681,86 @@ Combining the two quadratic comparison lemmas with Jackson smoothing and
 the smooth pivot gives the following effective version of
 Proposition~\ref{prop:GradientTunnelData}.
 
+\begin{lemma}[Bridge-to-tunnel construction at a prescribed scale]
+  \label{lem:EffectiveBridgeToTunnel}
+  Let \((A,L_A)\) and \((B,L_B)\) be compact quantum metric spaces and let
+  \(\gamma=(\mathfrak E,\pi_A,\pi_B,\omega)\) be a bridge between them.  Put
+  \[
+    \operatorname{bn}_\gamma(a,b)
+      =\|\pi_A(a)\omega-\omega\pi_B(b)\|_{\mathfrak E}.
+  \]
+  Assume that both directed reaches of \(\gamma\), computed on the
+  self-adjoint Lip-unit balls, and the height of \(\gamma\) are at most
+  \(\beta>0\).  Then
+  \begin{equation}\label{eq:EffectiveBridgeTunnelSeminorm}
+    T_\beta(a,b)=\max\left\{
+      L_A(a),L_B(b),\frac{1}{2\beta}
+        \operatorname{bn}_\gamma(a,b)
+    \right\}
+  \end{equation}
+  is a Lip-seminorm on \(A\oplus B\), its quotient seminorms are
+  \(L_A\) and \(L_B\), and the associated coordinate tunnel has extent
+  at most \(4\beta\).
+\end{lemma}
+
+\begin{proof}
+  We include the quotient argument because it is the point needed below.
+  The inequality
+  \(\inf_bT_\beta(a,b)\geq L_A(a)\) is immediate.  If
+  \(a=a^*\) and \(L_A(a)=1\), the directed-reach assumption supplies
+  \(b=b^*\) with \(L_B(b)\leq1\) and
+  \(\operatorname{bn}_\gamma(a,b)\leq\beta\), whence
+  \(T_\beta(a,b)\leq1\).  Homogeneity gives the same conclusion for
+  every \(a\) with nonzero seminorm; when \(L_A(a)=0\), use the matching
+  scalar at the other endpoint.  This is precisely the quotient identity
+  on the self-adjoint domain on which a Lip-norm is defined.  The argument
+  at the \(B\)-endpoint is symmetric.
+
+  The kernel of \(T_\beta\) is the diagonal scalar line: the first two
+  entries force \(a=r1_A\) and \(b=s1_B\), and the bridge entry forces
+  \(r=s\), since a pivot with nonempty one-level set is nonzero.
+  The identity
+  \[
+  \begin{split}
+   \pi_A(ac)\omega-\omega\pi_B(bd)
+    ={}&\pi_A(a)\bigl(\pi_A(c)\omega-\omega\pi_B(d)\bigr)\\
+      &+\bigl(\pi_A(a)\omega-\omega\pi_B(b)\bigr)\pi_B(d)
+  \end{split}
+  \]
+  gives the Leibniz estimate for the bridge entry, and hence the Jordan
+  and Lie Leibniz estimates for \(T_\beta\).
+  Lower semicontinuity is inherited from \(L_A,L_B\) and the norm-continuous
+  bridge term.  The quotient identities, together with total boundedness
+  of the two endpoint Lip-balls modulo scalars and the bridge bound on
+  their relative scalar parts, give total boundedness for the
+  \(T_\beta\)-unit ball modulo the diagonal scalars.  Rieffel's
+  total-boundedness criterion therefore makes \(T_\beta\) a Lip-norm.
+
+  It remains to record the extent constant.  Given
+  \(\varphi_A\in S(A)\), the height assumption supplies
+  \(\psi\in S_1(\omega)\) such that
+  \(\operatorname{mk}_{L_A}(\varphi_A,\psi\circ\pi_A)\leq\beta\).
+  Put \(\varphi_B=\psi\circ\pi_B\).  If \(T_\beta(a,b)\leq1\), the
+  one-level identities give
+  \[
+  \begin{split}
+   |\varphi_A(a)-\varphi_B(b)|
+    &\leq|\varphi_A(a)-\psi(\pi_A(a))|\\
+    &\quad+
+      |\psi(\pi_A(a)\omega-\omega\pi_B(b))|
+      \leq\beta+2\beta=3\beta.
+  \end{split}
+  \]
+  Thus every endpoint state is within \(3\beta\) of a state at the other
+  endpoint.  Every state of \(A\oplus B\) is a convex combination of an
+  \(A\)-state and a \(B\)-state; replacing the latter by the corresponding
+  \(A\)-state, and conversely, shows that its distance from either
+  coordinate state space is at most \(3\beta\), hence certainly at most
+  \(4\beta\).  This is the explicit-scale form of the
+  bridge-to-tunnel construction used in the proof of
+  \cite[Theorem~3.6]{Latremoliere2026TwistedFuzzy}.
+\end{proof}
+
 \begin{proposition}[Effective gradient tunnel]
   \label{prop:EffectiveGradientTunnel}
   Let \(p_n/q_n\) be the convergents of \(\theta\).  There is a universal
@@ -35698,6 +35778,24 @@ Proposition~\ref{prop:GradientTunnelData}.
   \begin{equation}\label{eq:EffectiveLeftRegularBridgeTerm}
     \|\lambda_{p,q}(a)\Omega_q
        -\Omega_q\lambda_\theta(b)\|.
+  \end{equation}
+  More precisely, with \(R_q\) as in
+  \eqref{eq:EffectiveQuadraticWindow}, \(j_q=\lfloor q/16\rfloor\), and
+  a fixed constant \(C_B\) dominating the estimates in the proof, put
+  \begin{equation}\label{eq:EffectiveAlgebraBridgeScale}
+  \begin{split}
+    \beta_q=C_B\Bigg(&\frac1{R_q}+\frac{R_q^2}{q^2}+\frac1q
+      +\left|\theta-\frac pq\right|(q+2R_q)
+      +H_J(j_q,q)\Bigg).
+  \end{split}
+  \end{equation}
+  Then one may take
+  \begin{equation}\label{eq:EffectiveAlgebraTunnelSeminorm}
+    T_q(a,b)=\max\left\{
+      L_{p,q}(a),L_\theta^{\mathrm F}(b),
+      \frac{\|\lambda_{p,q}(a)\Omega_q
+       -\Omega_q\lambda_\theta(b)\|}{2\beta_q}
+    \right\}.
   \end{equation}
   Its common representation and compression may be chosen so that the
   compression is the identity on the Fourier window of radius
@@ -35747,13 +35845,23 @@ Proposition~\ref{prop:GradientTunnelData}.
   of \(\Omega_q\) contains \(P_{2j}\), so the state approximation of
   Chapter~28 gives height at most \(H_J(j,q)=O(q^{-1})\).  Lemma
   \ref{lem:SmoothEffectivePivot} gives pivot commutator \(O(q^{-1})\) on
-  the target sets.  Consequently the extent is bounded by
+  the target sets.  Consequently both directed reaches and the height of
+  the bridge
   \[
-    C\left(
+    \bigl(\mathcal B(\ell^2(\mathbb Z^2)),
+      \lambda_{p,q},\lambda_\theta,\Omega_q\bigr)
+  \]
+  are bounded, after increasing the fixed constant \(C_B\) once, by
+  \[
+    \beta_q=C_B\left(
       \frac1R+\frac{R^2}{q^2}+\frac1q
       +\left|\theta-\frac pq\right|(q+2R)+H_J(j,q)
     \right).
   \]
+  Lemma~\ref{lem:EffectiveBridgeToTunnel} now shows that the explicit
+  seminorm \eqref{eq:EffectiveAlgebraTunnelSeminorm} has the endpoint
+  gradient seminorms as its quotient seminorms and extent at most
+  \(4\beta_q\).
   Choose
   \[
     R=4\left\lfloor\frac{q^{2/3}}{64}\right\rfloor,
@@ -35768,7 +35876,9 @@ Proposition~\ref{prop:GradientTunnelData}.
   identified with its infinite left-regular lift.  All Fourier windows also
   lie inside the flat part of the pivot, \(H_J(j,q)=O(q^{-1})\), and
   \(|\theta-p/q|\leq q^{-2}\).  Every displayed term is therefore
-  \(O(q^{-2/3})\), proving the assertion.
+  \(O(q^{-2/3})\).  Enlarging \(C_A\) so that
+  \(4\beta_q\leq C_Aq^{-2/3}\), and so that it also dominates the
+  pivot-commutator constant, proves every assertion of the proposition.
 \end{proof}
 
 \section{Relative control of the Dirac operators}
@@ -35836,6 +35946,8 @@ Put
   e_q=\frac{C_S}{R_q},
   \qquad
   \delta_q=C_Aq^{-2/3},
+  \qquad
+  \alpha_q=C_D\left(\frac{R_q^2}{q^2}+q^{-2}\right),
 \]
 where \(C_S\) is the constant in
 \eqref{eq:EffectiveSpinorSmoothing} and \(C_A\) dominates both the extent
@@ -35848,7 +35960,8 @@ Proposition~\ref{prop:EffectiveGradientTunnel}.  Put
 where \(C_G\) is chosen larger than the constant in
 Lemma~\ref{lem:QuadraticGraphNormComparison} and so that
 \begin{equation}\label{eq:EffectiveGraphTunnelModularChoice}
-  \gamma_q\geq2e_q+2\delta_q.
+  \gamma_q\geq
+    \max\{e_q+\alpha_q,\,2e_q+2\delta_q\}.
 \end{equation}
 Define
 \begin{equation}\label{eq:EffectiveGraphTunnelDNorm}
@@ -35873,21 +35986,35 @@ Define
 \end{proposition}
 
 \begin{proof}
-  If \(\mathrm{DN}_{D_{p,q}}(\xi)\leq1\), smooth \(\xi\), identify the
-  resulting window by \(\Theta_q\), and divide by
-  \(1+C_D(R_q^2/q^2+q^{-2})\).  Lemma
-  \ref{lem:QuadraticGraphNormComparison} gives a continuous vector of graph
-  norm at most one.  The smoothing error and the change caused by this
-  scalar division are bounded by \(\gamma_q\) in Hilbert norm.  This proves
-  one quotient property; the reverse direction is identical.
+  We first prove the quotient statement without suppressing the
+  rescaling.  Let \(\mathrm{DN}_{D_{p,q}}(\xi)\leq1\), set
+  \(v_q=v_{p,q}^{f_q}\), and put
+  \[
+    \eta=(1+\alpha_q)^{-1}\Theta_qv_q\xi.
+  \]
+  Fourier smoothing contracts the graph norm.  Hence
+  Lemma~\ref{lem:QuadraticGraphNormComparison} gives
+  \(\mathrm{DN}_{D_\theta^{\mathrm F}}(\eta)\leq1\), while
+  \[
+  \begin{split}
+    \|\Theta_q\xi-\eta\|
+      &\leq\|\xi-v_q\xi\|
+        +\frac{\alpha_q}{1+\alpha_q}\|v_q\xi\|\\
+      &\leq e_q+\alpha_q\leq\gamma_q.
+  \end{split}
+  \]
+  Thus \(\mathrm{TN}_q(\xi,\eta)\leq1\).  Starting from a continuous
+  graph-unit vector, using \(v_\theta^{f_q}\), \(\Theta_q^*\), and the
+  second inequality of
+  Lemma~\ref{lem:QuadraticGraphNormComparison} gives the converse lift.
+  Since \(\mathrm{TN}_q\) dominates both endpoint graph norms, homogeneity
+  proves the exact quotient identities.  Its unit ball is a closed subset
+  of the product of the two compact graph-norm balls and is compact.
 
-  Compactness and the inner-product estimate are proved exactly as in
-  Proposition~\ref{prop:DiscreteCalculusQuotientGraphNorms} and
-  Theorem~\ref{thm:DiscreteCalculusMetricalTunnel}.  We make the modular
-  estimate explicit.  All representations are the left-regular
-  \(\lambda_t\)'s, and
-  \eqref{eq:SpinorRepresentationIntertwining} gives, for a linked algebra
-  pair \((a,b)\),
+  We next verify the correspondence inequalities.  All representations
+  are the left-regular \(\lambda_t\)'s, and
+  \eqref{eq:SpinorRepresentationIntertwining} gives, for every
+  \(d=(a,b)\in\operatorname{Dom}(T_q)\),
   \[
   \begin{split}
     \|\Theta_q(L_a\xi)-\lambda_\theta(b)\eta\|
@@ -35901,20 +36028,45 @@ Define
   By \eqref{eq:SmoothPivotNoWrapCondition}, the finite representation in
   the last line is exactly the integer left-regular lift on the relevant
   window.  Since \(\Omega_qv_\theta^{f_q}=v_\theta^{f_q}\), insert
-  \(\Omega_q\) there.  The defining bridge term of the algebraic tunnel
-  bounds
-  \(\lambda_{p,q}(a)\Omega_q-\Omega_q\lambda_\theta(b)\), while
-  Lemma~\ref{lem:SmoothEffectivePivot} bounds the remaining commutator
-  \([\Omega_q,\lambda_\theta(b)]\).  The first line contributes the leading
-  constant one after division by \(\gamma_q\); the two smoothing errors and
-  the algebraic-link and commutator errors add at most
+  \(\Omega_q\) there.  By
+  \eqref{eq:EffectiveAlgebraTunnelSeminorm}, the bridge term has norm at
+  most \(2\beta_qT_q(d)\).  Lemma
+  \ref{lem:SmoothEffectivePivot} bounds the remaining commutator by
+  \(\delta_qL_\theta^{\mathrm F}(b)\).  Since
+  \(4\beta_q\leq\delta_q\), division by \(\gamma_q\) gives
   \[
-    \frac{2e_q+2\delta_q}{\gamma_q}\leq1
+  \begin{split}
+   &\gamma_q^{-1}
+    \|\Theta_q(L_a\xi)-\lambda_\theta(b)\eta\|\\
+   &\quad\leq
+    \left(\|a\|
+      +\frac{2e_q\|d\|+2\delta_qT_q(d)}{\gamma_q}\right)
+      \mathrm{TN}_q(\xi,\eta)\\
+   &\quad\leq
+      2\max\{\|d\|,T_q(d)\}\mathrm{TN}_q(\xi,\eta),
+  \end{split}
   \]
-  by \eqref{eq:EffectiveGraphTunnelModularChoice}.  Thus the link component
-  has modular constant at most two, and hence at most the fixed constant
-  \(G_2\) of \eqref{eq:SpectralTunnelConstantsTwo}.  Finally, the algebraic extent, the scalar
-  extent and \(\gamma_q\) are all \(O(q^{-2/3})\).
+  because \((2e_q+2\delta_q)/\gamma_q\leq1\) by
+  \eqref{eq:EffectiveGraphTunnelModularChoice}.  The two endpoint graph
+  components satisfy the required estimate with constant \(G_2\) by
+  Theorem~\ref{thm:TwistedTripleMetricalCorrespondence}.
+
+  For \(x=(\xi,\eta)\) and \(y=(\xi',\eta')\), the isometry of
+  \(\Theta_q\) gives
+  \[
+  \begin{split}
+   Q_q(\langle\xi,\xi'\rangle,\langle\eta,\eta'\rangle)
+    &\leq\gamma_q^{-1}\bigl(
+      \|\Theta_q\xi-\eta\|\,\|\xi'\|
+      +\|\eta\|\,\|\Theta_q\xi'-\eta'\|\bigr)\\
+    &\leq2\mathrm{TN}_q(x)\mathrm{TN}_q(y).
+  \end{split}
+  \]
+  This is the inner Leibniz estimate.  Thus the coordinate maps are
+  quantum isometries of metrical correspondences.  The scalar tunnel has
+  extent \(\gamma_q\), the algebraic tunnel has extent at most
+  \(\delta_q\), and both are \(O(q^{-2/3})\).  Their maximum proves
+  \eqref{eq:EffectiveMetricalTunnelExtent}.
 \end{proof}
 
 \chapter{A Global Spectral Upper Bound}
@@ -35997,6 +36149,78 @@ graph weights and avoid that loss.
   This proves \eqref{eq:WeightedDynamicalComparison}.
 \end{proof}
 
+\begin{lemma}[From coefficient control to tunnel separation]
+  \label{lem:EffectiveTunnelSeparations}
+  For \(1\leq T\leq q^2\), the metrical tunnel \(\Upsilon_q\) satisfies
+  \begin{equation}\label{eq:EffectiveDynamicalSeparation}
+  \begin{split}
+    \operatorname{sep}_{\Upsilon_q}
+      \bigl((e^{itD_{p,q}})_{0\leq t\leq T},
+            (e^{itD_\theta^{\mathrm F}})_{0\leq t\leq T}\bigr)
+    \leq{}&2\gamma_q\\
+      &+C_U\left[
+      \frac1q+\frac T{q^2}
+      +\left(\frac T{q^2}\right)^{2/3}\right].
+  \end{split}
+  \end{equation}
+  Moreover,
+  \begin{equation}\label{eq:EffectiveTwistSeparation}
+  \begin{split}
+   \operatorname{sep}_{\Upsilon_q}\bigl(
+    &(\rho_{p,q}(j_{p,q}(d))^*)_{d\in\mathcal B(\Upsilon_q)},\\
+    &(j_\theta(d)^*)_{d\in\mathcal B(\Upsilon_q)}
+    \bigr)
+    \leq \frac{32\pi}{q}+2G_2\chi(\Upsilon_q).
+  \end{split}
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Let \(x=(\xi,\eta)\) and \(y=(\zeta,\omega)\) belong to the
+  \(\mathrm{TN}_q\)-unit ball.  For \(0\leq t\leq T\), insert the two
+  vectors \(\Theta_q\xi\) and \(\Theta_q\zeta\) into the difference of the
+  endpoint matrix coefficients.  Unitarity, the two link inequalities in
+  \eqref{eq:EffectiveGraphTunnelDNorm}, and
+  Lemma~\ref{lem:WeightedDynamicalComparison} give
+  \[
+  \begin{split}
+   &\left|
+    \langle e^{itD_{p,q}}\xi,\zeta\rangle
+      -\langle e^{itD_\theta^{\mathrm F}}\eta,\omega\rangle
+    \right|\\
+   &\quad\leq
+    \left|\left\langle
+      (\Theta_qe^{itD_{p,q}}
+       -e^{itD_\theta^{\mathrm F}}\Theta_q)\xi,
+      \Theta_q\zeta\right\rangle\right|
+      +\|\Theta_q\xi-\eta\|+\|\Theta_q\zeta-\omega\|\\
+   &\quad\leq
+    C_U\left[\frac1q+\frac T{q^2}
+      +\left(\frac T{q^2}\right)^{2/3}\right]+2\gamma_q.
+  \end{split}
+  \]
+  For each common source lift \(x\), pair the family generated at the
+  finite endpoint with the family generated at the continuous endpoint by
+  that same \(x\).  The displayed estimate holds simultaneously for every
+  common test lift \(y\) and every \(t\in[0,T]\).  It therefore bounds one
+  directed Hausdorff distance in
+  Definition~\ref{def:SpectralTunnelSeparation}; interchanging the
+  endpoints bounds the other one by the same number.  This proves
+  \eqref{eq:EffectiveDynamicalSeparation}.
+
+  If \(d=(a,b)\in\mathcal B(\Upsilon_q)\), then
+  \(L_{p,q}(a)\leq1\), so
+  Proposition~\ref{prop:FuzzyTwistDisplacement} gives
+  \(\|\rho_{p,q}(a)-a\|\leq32\pi/q\).  Replacing the twist by the
+  represented element changes every matrix coefficient on graph-unit
+  vectors by at most this number.  The module target estimate
+  \eqref{eq:TargetSetModuleProduct}, in the two directions, bounds the
+  remaining separation between the actions of \(a\) and \(b\) by
+  \(2G_2\chi(\Upsilon_q)\).  Taking adjoints and complex conjugates does
+  not change the estimate, which proves
+  \eqref{eq:EffectiveTwistSeparation}.
+\end{proof}
+
 In particular, with \(T=\varepsilon^{-1}\), the dynamical contribution is
 already \(O(\varepsilon)\) at the scale
 \(\varepsilon\asymp q^{-4/5}\).  This does not improve the global upper
@@ -36015,32 +36239,41 @@ bound below, because the static tunnel still has extent \(O(q^{-2/3})\).
 \end{theorem}
 
 \begin{proof}
-  Put \(\varepsilon=C_0q^{-2/3}\), with \(C_0\) larger than the constants
-  in Proposition~\ref{prop:EffectiveQuotientGraphNorms}.  Common lifts in
-  the metrical tunnel differ in Hilbert norm by \(O(\varepsilon)\).
-  Lemma~\ref{lem:WeightedDynamicalComparison}, applied to both vectors in
-  a matrix coefficient, gives
+  Let \(r_q=C_0q^{-2/3}\).  Proposition
+  \ref{prop:EffectiveQuotientGraphNorms} gives
+  \(\chi(\Upsilon_q)\leq C_Mq^{-2/3}\).
+  Apply \eqref{eq:EffectiveDynamicalSeparation} with
+  \(T=r_q^{-1}=C_0^{-1}q^{2/3}\), which lies in \([1,q^2]\) for all large
+  \(q\).  Its three non-link terms are
   \[
-    \operatorname{sep}_{\Upsilon_q}
-      \bigl((e^{itD_{p,q}})_{0\leq t\leq\varepsilon^{-1}},
-            (e^{itD_\theta^{\mathrm F}})_{0\leq t\leq\varepsilon^{-1}}
-      \bigr)
-      \leq C\varepsilon.
+    q^{-1},\qquad C_0^{-1}q^{-4/3},\qquad
+    C_0^{-2/3}q^{-8/9}.
   \]
-  Indeed, for \(T=\varepsilon^{-1}=C_0^{-1}q^{2/3}\), the three terms in
-  \eqref{eq:WeightedDynamicalComparison} are respectively
-  \(O(q^{-1})\), \(O(q^{-4/3})\), and \(O(q^{-8/9})\), hence are all
-  \(O(\varepsilon)\).
+  For \(C_0\geq1\) they are \(o(q^{-2/3})\), uniformly in \(C_0\), while
+  \(\gamma_q\leq C_\gamma q^{-2/3}\).  Hence there is a constant \(C_D'\),
+  independent of \(q\) and \(C_0\geq1\), such that the dynamical separation on
+  \([0,r_q^{-1}]\) is at most \(C_D'q^{-2/3}\).
 
-  The twist displacement is at most \(32\pi/q\) on the fuzzy Lip-unit
-  ball by Proposition~\ref{prop:FuzzyTwistDisplacement}.  The target-set
-  module estimate then bounds the twist separation by the sum of this term
-  and a fixed multiple of the metrical extent, hence by \(C\varepsilon\).
-  Increasing \(C_0\) once more gives
+  Equation \eqref{eq:EffectiveTwistSeparation} similarly gives raw twist
+  separation at most
   \[
-    \mu(\Upsilon_q;C_0q^{-2/3})\leq C_0q^{-2/3}.
+    \frac{32\pi}{q}+2G_2C_Mq^{-2/3}
+      \leq C_Tq^{-2/3}.
   \]
-  Definition~\ref{def:TwistedSpectralPropinquity} proves
+  Choose the fixed \(C_0\) larger than
+  \[
+    C_M,\qquad C_D',\qquad \frac{C_T}{2G_2},
+  \]
+  where \(H=2\) in the magnitude normalization.  The three entries in
+  Definition~\ref{def:TwistedSpectralTunnelMagnitude} are then bounded by
+  \(r_q\), and therefore
+  \[
+    \mu(\Upsilon_q;r_q)\leq r_q.
+  \]
+  The tunnel \(\Upsilon_q\) belongs to the appropriate class
+  \(\mathcal T_{\kappa_2}\), so
+  Definition~\ref{def:TwistedSpectralPropinquity} yields
+  \(\Lambda_{\kappa_2}^{\mathrm{spec}}\leq r_q\), proving
   \eqref{eq:GlobalSpectralUpperBound}.
 \end{proof}
 
@@ -36168,18 +36401,24 @@ Then \(\mathrm{DN}_{D_{p,q}}(\xi_q)=1\), and
 \begin{proof}
   Let \(\tau\) be any spectral tunnel with
   \(\mu(\tau;\varepsilon)\leq\varepsilon\).  By the quotient graph-norm
-  property, \(\xi_q\) has a common lift of middle D-norm at most one.
-  The Hausdorff condition in the dynamical separation supplies continuous
-  graph-norm unit vectors \(\eta,\zeta\) such that
+  property and compactness of the middle D-unit ball, \(\xi_q\) has a
+  common lift \(x\) of middle D-norm at most one.  Let
+  \(\zeta=\Psi_\theta(x)\); then
+  \(\mathrm{DN}_{D_\theta^{\mathrm F}}(\zeta)\leq1\).
+  The finite family in the definition of separation generated by this
+  single source lift \(x\) lies within \(\varepsilon\) of a continuous
+  family generated by one common source lift \(y\), independent of time.
+  Put \(\eta=\Psi_\theta(y)\).  Evaluating the two families on the common
+  test lift \(x\) gives
   \begin{equation}\label{eq:LowerBoundCoefficientMatching}
     \left|
       A_qe^{it\lambda_q}
        -\langle e^{itD_\theta^{\mathrm F}}\eta,\zeta\rangle
     \right|\leq\varepsilon
   \end{equation}
-  for \(0\leq t\leq\varepsilon^{-1}\).  Here the second continuous vector
-  is the endpoint projection of the common test lift of \(\xi_q\); both
-  graph norms are at most one.
+  for \(0\leq t\leq\varepsilon^{-1}\).  Thus the same pair
+  \((\eta,\zeta)\) works throughout the whole time interval; no
+  time-dependent choice is made.
 
   Suppose first that \(\varepsilon\leq c_0m_q^{-2}\), where \(c_0\) is
   small enough that \(T_2=2\pi/d_q\leq\varepsilon^{-1}\).  Apply the two
@@ -36198,8 +36437,10 @@ Then \(\mathrm{DN}_{D_{p,q}}(\xi_q)=1\), and
   Since \(A_q\geq c/m_q^2\), this implies
   \(\varepsilon\geq c_1m_q^{-2}\) for large \(q\).  If the initial
   assumption \(\varepsilon\leq c_0m_q^{-2}\) fails, the same conclusion
-  holds after decreasing \(c_1\).  Thus every admissible spectral tunnel
-  has parameter at least \(c_1m_q^{-2}\).  Taking the infimum and using
+  holds after decreasing \(c_1\).  Thus every \(\varepsilon\) occurring in
+  the defining set of
+  \(\Lambda_{\kappa_2}^{\mathrm{spec}}\) is at least
+  \(c_1m_q^{-2}\).  Taking the infimum and using
   \eqref{eq:LowerBoundOptimizedMode} proves the theorem.
 \end{proof}
 

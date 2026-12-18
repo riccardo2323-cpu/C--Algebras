@@ -291,11 +291,17 @@ and a quantitative reduced-zeta estimate.
 Chapter 67, **Effective Graph-Norm Tunnels**, is complete. It proves
 quantitative Jackson and heat-smoothing estimates, constructs a quadratic
 Fourier lift from a rational fibre, introduces a smooth pivot, and obtains an
-effective gradient and graph-norm tunnel of extent `O(q_n^(-2/3))`.
+effective gradient and graph-norm tunnel of extent `O(q_n^(-2/3))`. The
+bridge scale and tunnel seminorm are explicit, the endpoint seminorms and
+graph norms are verified as quotient norms, and the module and inner-product
+inequalities are checked with fixed constants.
 
 Chapter 68, **A Global Spectral Upper Bound**, is complete. It uses both
 graph weights in the matrix coefficients of the Dirac dynamics and proves
 `Lambda_spec <= Cq_n^(-2/3)` for the shift `epsilon_q=q^(-2)`.
+The passage from coefficient estimates to tunnel separation is proved in
+both Hausdorff directions for arbitrary common lifts; the twist separation
+and magnitude normalization are also included explicitly.
 The refined radial--directional block decomposition shows that the dynamical
 separation alone is `O(q_n^(-4/5))`; the quadratic static tunnel remains the
 bottleneck.
@@ -303,7 +309,10 @@ bottleneck.
 Chapter 69, **A Dynamical Spectral Lower Bound**, is complete. It proves a
 weighted coefficient budget and two-time cancellation, chooses
 `m_n` of order `q_n^(2/5)`, and obtains the tunnel-independent estimate
-`Lambda_spec >= cq_n^(-4/5)`. The two bounds do not match; closing the
+`Lambda_spec >= cq_n^(-4/5)`. The proof now records the common source and
+test lifts required by the definition of separation and explains why the
+same continuous coefficient function is used on the entire time interval.
+The two bounds do not match; closing the
 exponent gap remains open.
 
 The Part VII source packet now present in `Biblio/` contains:

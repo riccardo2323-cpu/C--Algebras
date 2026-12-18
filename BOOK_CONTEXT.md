@@ -146,11 +146,17 @@ numerator `p_n`.
 Chapters 67--69 close the quantitative spectral problem at the level of a
 proved nonmatching bracket. Chapter 67 quantifies the gradient and graph-norm
 tunnels, using Jackson and heat smoothing, a quadratic Fourier lift from a
-rational fibre, a smooth pivot, and radial graph-norm comparison. Chapter 68
-combines the resulting `O(q_n^{-2/3})` metrical tunnel with weighted matrix-coefficient estimates to
-prove the global spectral upper bound. Chapter 69 constructs an optimized
+rational fibre, a smooth pivot, and radial graph-norm comparison. The
+algebraic tunnel seminorm, its bridge scale, both quotient graph norms, the
+module action estimate and the scalar tunnel are all written explicitly.
+Chapter 68 converts the weighted matrix-coefficient estimate into the two
+directed Hausdorff bounds in the definition of tunnel separation, for
+arbitrary common source and test lifts, and combines this with the resulting
+`O(q_n^{-2/3})` metrical tunnel to prove the global spectral upper bound.
+Chapter 69 constructs an optimized
 mode `m_n` of order `q_n^(2/5)` and a two-time dynamical obstruction, proving
-the intrinsic lower bound `cq_n^(-4/5)`. Thus
+the intrinsic lower bound `cq_n^(-4/5)` directly from the definition of
+magnitude, with one common continuous source lift on the full time interval. Thus
 `cq_n^(-4/5) <= Lambda_spec <= Cq_n^(-2/3)` for the shift
 `epsilon_q=q^(-2)`. Matching the two exponents remains open.
 The dynamical comparison in Chapter 68 is sharper than the global tunnel:
