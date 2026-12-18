@@ -37857,10 +37857,711 @@ module vectors into finitely many elements of compact \(L_\theta\)-balls.
 
 The canonical connection has now produced an honest compact metric geometry
 on each projective module.  Dimension and Chern number distinguish its
-topological class; the \(D\)-norm controls its metric sections.  The next
-chapter will introduce the modular propinquity needed to compare two such
-metrized modules and will isolate the form of its tunnels appropriate for
-right Heisenberg modules.
+topological class; the \(D\)-norm controls its metric sections.  The modular
+tunnel formalism is already available from Chapter~61.  Before using it, we
+must prove that the module norms and the \(D\)-norms vary continuously with
+the deformation parameter.
+
+\chapter{Continuous Families of Heisenberg Module Metrics}
+\label{chap:ContinuousHeisenbergModuleMetrics}
+
+Fix \((m,n)\in\mathbb Z^2\) and let
+\begin{equation}\label{eq:HeisenbergAdmissibleParameterInterval}
+  I_{m,n}=\{\vartheta\in\mathbb R:m+n\vartheta>0\}.
+\end{equation}
+For every \(\vartheta\in I_{m,n}\), Chapters~71--73 give a metrized right
+module
+\[
+  \Omega_\vartheta^{m,n}
+    =\left(E_\vartheta^{m,n},
+      \langle\cdot,\cdot\rangle_\vartheta,
+      D_\vartheta^{m,n},A_\vartheta,L_\vartheta\right).
+\]
+The purpose of this chapter is to show that the norms in this expression form
+a continuous family.  This is the right-module version of
+\cite[Theorem~3.1]{Latremoliere2020HeisenbergConvergence}.  The connection
+formula proved in Chapter~73 permits a shorter proof in the present
+coordinates.
+
+\section{A common Schwartz core}
+
+Suppose first that \(n\neq0\), and put \(N=|n|\).  All the modules in the
+family have the same underlying Schwartz space
+\begin{equation}\label{eq:CommonHeisenbergSchwartzCore}
+  \mathcal E^{m,n}
+    =\mathcal S(\mathbb R\times\mathbb Z/N\mathbb Z).
+\end{equation}
+Only its right action, its inner product and its norm depend on
+\(\vartheta\).  Write
+\begin{equation}\label{eq:VaryingHeisenbergScale}
+  r_\vartheta=m+n\vartheta,
+  \qquad
+  h_\vartheta=\frac{r_\vartheta}{n}
+    =\vartheta+\frac mn.
+\end{equation}
+Thus the right generator \(V_\vartheta\) translates the real variable by
+\(h_\vartheta\), while \(U_\vartheta\) is independent of \(\vartheta\) on
+the common core.
+
+For comparison with the notation of Latr\'emoli\`ere, one may take
+\begin{equation}\label{eq:HeisenbergParameterDictionary}
+  q=|n|,
+  \qquad p=-\operatorname{sgn}(n)m,
+  \qquad d=|n|,
+\end{equation}
+so that his Planck parameter \(\vartheta-p/q\) is exactly
+\(h_\vartheta\).  The coordinates of the horizontal Weyl action are related
+by the linear change
+\[
+  (s,t)=2\pi h_\vartheta(y,x).
+\]
+This explains the factor \(2\pi|\vartheta-p/q|\) in the source definition of
+the \(D\)-norm.
+
+When \(n=0\), necessarily \(m>0\), and a common core is obtained by viewing
+\((A_\vartheta^\infty)^m\) as
+\begin{equation}\label{eq:CommonFreeModuleSchwartzCore}
+  \mathcal E^{m,0}=\mathcal S(\mathbb Z^2)^m
+\end{equation}
+with the twisted product belonging to the parameter \(\vartheta\).
+
+\section{Continuous Schwartz coefficient fields}
+
+The following lemma is the continuous-field input needed below.
+
+\begin{lemma}[Continuity of module coefficients]
+\label{lem:ContinuousHeisenbergModuleCoefficients}
+  Let \(J\Subset I_{m,n}\) be a compact interval.  If
+  \(\vartheta\mapsto\xi_\vartheta\) and
+  \(\vartheta\mapsto\eta_\vartheta\) are continuous maps from \(J\) to
+  \(\mathcal E^{m,n}\) for its Schwartz topology, then the Fourier
+  coefficient sequence of
+  \[
+    \langle\xi_\vartheta,\eta_\vartheta\rangle_\vartheta
+  \]
+  depends continuously on \(\vartheta\) in
+  \(\mathcal S(\mathbb Z^2)\).  Consequently,
+  \begin{equation}\label{eq:ContinuousHeisenbergModuleNormField}
+    \vartheta\longmapsto
+      \|\xi_\vartheta\|_{E_\vartheta^{m,n}}
+  \end{equation}
+  is continuous on \(J\).
+\end{lemma}
+
+\begin{proof}
+  Assume first that \(n\neq0\).  By
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients}, every Fourier
+  coefficient is a finite sum of scalar products between
+  \(\xi_\vartheta\) and a translate and modulation of
+  \(\eta_\vartheta\).  The translation length is an integral multiple of
+  \(h_\vartheta\), which is continuous and stays away from zero on \(J\).
+  Translation and modulation act continuously on Schwartz space.  Repeated
+  integration by parts gives, for every \(M\), a constant \(C_{J,M}\) such
+  that
+  \[
+    \left|
+      \widehat{\langle\xi_\vartheta,
+        \eta_\vartheta\rangle_\vartheta}(k,l)
+    \right|
+      \leq C_{J,M}(1+|k|+|l|)^{-M}
+  \]
+  uniformly for \(\vartheta\in J\) and for \(\xi_\vartheta,
+  \eta_\vartheta\) in bounded subsets of the common Schwartz core.  The
+  same estimates applied to differences prove continuity in every Schwartz
+  seminorm.
+
+  For \(n=0\), the coefficients are finite sums of twisted convolutions of
+  rapidly decreasing sequences.  The multiplier
+  \(e^{2\pi i\vartheta k_2l_1}\) is continuous in \(\vartheta\), and the
+  same weighted summability argument proves the assertion.
+
+  It remains to pass from coefficients to \(C^*\)-norms.  Let
+  \(a_\vartheta\) be the coefficient field just obtained.  Its Fourier
+  tails are uniformly small in \(\ell^1(\mathbb Z^2)\), and hence uniformly
+  small in every \(A_\vartheta\)-norm.  Truncate to a fixed finite Fourier
+  set.  For a finite polynomial, continuity of its norm follows either from
+  the common Haagerup--R\o rdam representations and
+  \eqref{eq:RotationParameterHRBound}, or from the continuous-field theorem
+  used in Theorem~\ref{thm:FullRotationAlgebraContinuity}.  The uniform tail
+  estimate then gives
+  \[
+    \|a_\vartheta\|_{A_\vartheta}
+      \longrightarrow
+    \|a_{\vartheta_0}\|_{A_{\vartheta_0}}.
+  \]
+  Taking square roots for
+  \(a_\vartheta=\langle\xi_\vartheta,
+  \xi_\vartheta\rangle_\vartheta\) proves
+  \eqref{eq:ContinuousHeisenbergModuleNormField}.
+\end{proof}
+
+\begin{remark}
+  The use of Schwartz topology is essential only for uniform control of the
+  Fourier tails.  On a fixed finite-dimensional subspace of the common core,
+  ordinary coordinate convergence automatically implies Schwartz
+  convergence.
+\end{remark}
+
+\section{Continuity of the connection norm}
+
+For \(n\neq0\), the covariant derivatives at parameter \(\vartheta\) are
+\begin{equation}\label{eq:VaryingCanonicalHeisenbergConnection}
+  \nabla_{1,\vartheta}^0\xi
+    =\frac1{2\pi}\frac{\partial\xi}{\partial x},
+  \qquad
+  \nabla_{2,\vartheta}^0\xi
+    =\frac{in}{r_\vartheta}x\xi.
+\end{equation}
+They therefore depend continuously on \(\vartheta\) as operators from the
+common Schwartz core to itself.  In the free case they are the two canonical
+derivations, acting componentwise on the common Fourier core.
+
+\begin{theorem}[Continuity of the Heisenberg \(D\)-norms]
+\label{thm:ContinuousHeisenbergDNorms}
+  Let \(\vartheta_j,\vartheta\in I_{m,n}\) with
+  \(\vartheta_j\to\vartheta\).  If
+  \(\xi_j\to\xi\) in the common Schwartz core, then
+  \begin{equation}\label{eq:ContinuousHeisenbergDNormLimit}
+    D_{\vartheta_j}^{m,n}(\xi_j)
+      \longrightarrow
+    D_\vartheta^{m,n}(\xi).
+  \end{equation}
+  In particular, for fixed \(\xi\in\mathcal E^{m,n}\), the function
+  \(\vartheta\mapsto D_\vartheta^{m,n}(\xi)\) is continuous on
+  \(I_{m,n}\).
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:ContinuousHeisenbergModuleCoefficients}, the first term
+  in the formula
+  \[
+    D_\vartheta^{m,n}(\xi)
+      =\max\left\{
+        \|\xi\|_{E_\vartheta^{m,n}},
+        \max_{s^2+t^2=1}
+          \|s\nabla_{1,\vartheta}^0\xi
+             +t\nabla_{2,\vartheta}^0\xi\|_{E_\vartheta^{m,n}}
+      \right\}
+  \]
+  is continuous.  Equations
+  \eqref{eq:VaryingCanonicalHeisenbergConnection} and
+  Lemma~\ref{lem:ContinuousHeisenbergModuleCoefficients} show that
+  \[
+    (\vartheta,s,t)\longmapsto
+      \|s\nabla_{1,\vartheta}^0\xi_\vartheta
+         +t\nabla_{2,\vartheta}^0\xi_\vartheta\|_
+           {E_\vartheta^{m,n}}
+  \]
+  is continuous on a neighbourhood of
+  \(\vartheta\) times the unit circle.  Since the circle is compact, its
+  maximum is continuous in \(\vartheta\).  The connection formula of
+  Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula} now proves
+  \eqref{eq:ContinuousHeisenbergDNormLimit}.  The free case is identical,
+  with the canonical derivations in place of
+  \eqref{eq:VaryingCanonicalHeisenbergConnection}.
+\end{proof}
+
+The preceding proof is the infinitesimal form of the argument in
+\cite[Lemma~3.2 and Theorem~3.1]
+{Latremoliere2020HeisenbergConvergence}.  There the difference quotients of
+the Heisenberg action are extended continuously to the origin.  Here that
+extension was already identified with the canonical connection in
+Chapter~73.
+
+\begin{corollary}[Uniformity on finite-dimensional cores]
+\label{cor:UniformFiniteDimensionalHeisenbergDNorms}
+  Let \(V\subseteq\mathcal E^{m,n}\) be finite-dimensional and let
+  \(J\Subset I_{m,n}\).  Then
+  \[
+    (\vartheta,\xi)\longmapsto D_\vartheta^{m,n}(\xi)
+  \]
+  is continuous on \(J\times V\) and uniformly continuous on every bounded
+  subset.  In particular, for every \(\vartheta_0\in J\) and
+  \(\varepsilon>0\), after shrinking \(J\) about \(\vartheta_0\),
+  \begin{equation}\label{eq:UniformFiniteDimensionalDNormComparison}
+    (1-\varepsilon)D_{\vartheta_0}^{m,n}(\xi)
+      \leq D_\vartheta^{m,n}(\xi)
+      \leq(1+\varepsilon)D_{\vartheta_0}^{m,n}(\xi)
+  \end{equation}
+  for all \(\xi\in V\).
+\end{corollary}
+
+\begin{proof}
+  Choose a basis of \(V\).  Coordinate convergence in \(V\) is convergence
+  in the common Schwartz topology, so joint continuity follows from
+  Theorem~\ref{thm:ContinuousHeisenbergDNorms}.  Apply uniform continuity to
+  the compact unit sphere of \(D_{\vartheta_0}^{m,n}\); homogeneity gives
+  \eqref{eq:UniformFiniteDimensionalDNormComparison}.
+\end{proof}
+
+\begin{example}[A Gaussian section]
+  On the basic module \(E_\vartheta^{0,1}\), let
+  \(g(x)=e^{-\pi x^2}\).  For \(\vartheta>0\),
+  \[
+    \nabla_{1,\vartheta}^0g=-xg,
+    \qquad
+    \nabla_{2,\vartheta}^0g=\frac{i}{\vartheta}xg.
+  \]
+  Hence
+  \[
+    D_\vartheta^{0,1}(g)
+      =\max\left\{
+        \|g\|_{E_\vartheta^{0,1}},
+        \max_{s^2+t^2=1}
+          \|(-s+it/\vartheta)xg\|_{E_\vartheta^{0,1}}
+      \right\},
+  \]
+  and every term varies continuously with \(\vartheta\).  The example also
+  displays why the boundary \(\vartheta=0\) is excluded: the confining part
+  of the connection becomes singular there.
+\end{example}
+
+Pointwise continuity is not yet convergence of metrized modules.  We next
+construct finite sets which approximate the entire \(D\)-unit ball uniformly
+for nearby parameters and use them as anchors in modular bridges.
+
+\chapter{Modular Convergence of Heisenberg Modules}
+\label{chap:ModularConvergenceHeisenbergModules}
+
+This chapter proves that the family
+\(\Omega_\vartheta^{m,n}\) is continuous for the modular propinquity.  The
+result is \cite[Theorem~4.1]{Latremoliere2020HeisenbergConvergence}, now
+expressed in the right-module coordinates and the \((m,n)\)-labelling of this
+book.  We include the two analytic mechanisms on which the theorem depends:
+uniform finite-dimensional approximation of the \(D\)-balls and control of
+the inner products of finitely many anchors.
+
+\section{The bridge form of the modular propinquity}
+
+We first record the amount of the general theory needed in the proof.  Let
+\[
+  \Omega_j=(E_j,\langle\cdot,\cdot\rangle_j,D_j,A_j,L_j),
+  \qquad j=1,2,
+\]
+be right metrized quantum vector bundles.
+
+\begin{definition}[Modular bridge]
+\label{def:RightModularBridge}
+  A \textnormal{modular bridge} from \(\Omega_1\) to \(\Omega_2\) consists of
+  a bridge
+  \[
+    \gamma^{\mathrm b}
+      =(B,\pi_1,\pi_2,\omega)
+  \]
+  between \((A_1,L_1)\) and \((A_2,L_2)\), a finite index set \(J\), and
+  families
+  \[
+    (\xi_j)_{j\in J}\subseteq E_1,
+    \qquad
+    (\eta_j)_{j\in J}\subseteq E_2,
+    \qquad
+    D_1(\xi_j),D_2(\eta_j)\leq1.
+  \]
+  The two families are called the anchors and co-anchors.
+\end{definition}
+
+For a \(D\)-norm on a right Hilbert module, put
+\begin{equation}\label{eq:ModularMongeKantorovichMetric}
+  k_D(\xi,\eta)
+    =\sup_{D(\zeta)\leq1}
+       \|\langle\xi-\eta,\zeta\rangle\|.
+\end{equation}
+The Hilbert-module Cauchy--Schwarz inequality and \(D\geq\|\cdot\|\) give
+\begin{equation}\label{eq:ModularMKDominatedByModuleNorm}
+  k_D(\xi,\eta)\leq\|\xi-\eta\|.
+\end{equation}
+Write \(\operatorname{bn}_{\gamma^{\mathrm b}}\) for the bridge seminorm of
+the base bridge.  The \textnormal{modular reach} is
+\begin{equation}\label{eq:RightModularBridgeReach}
+  \varrho^\sharp(\gamma)
+    =\max_{j,k\in J}
+       \operatorname{bn}_{\gamma^{\mathrm b}}
+       \bigl(\langle\xi_j,\xi_k\rangle_1,
+             \langle\eta_j,\eta_k\rangle_2\bigr),
+\end{equation}
+and the \textnormal{imprint} is
+\begin{equation}\label{eq:RightModularBridgeImprint}
+\begin{split}
+  \varpi(\gamma)=\max\Bigl\{&
+    \operatorname{Haus}_{k_{D_1}}
+      \bigl(\{\xi_j:j\in J\},\{\xi:D_1(\xi)\leq1\}\bigr),\\
+    &\operatorname{Haus}_{k_{D_2}}
+      \bigl(\{\eta_j:j\in J\},\{\eta:D_2(\eta)\leq1\}\bigr)
+  \Bigr\}.
+\end{split}
+\end{equation}
+Its length is
+\begin{equation}\label{eq:RightModularBridgeLength}
+  \lambda^\sharp(\gamma)
+    =\max\bigl\{
+      \lambda(\gamma^{\mathrm b}),
+      \varrho^\sharp(\gamma)+\varpi(\gamma)
+    \bigr\}.
+\end{equation}
+
+\begin{definition}[Modular propinquity]
+\label{def:RightModularPropinquity}
+  A modular trek is a finite composable chain of modular bridges.  Its length
+  is the sum of their lengths.  The \textnormal{modular propinquity}
+  \(\Lambda^{\mathrm{mod}}\) is the infimum of the lengths of modular treks.
+\end{definition}
+
+This bridge presentation is the one used in
+\cite[Definitions~1.3--1.4]{Latremoliere2020HeisenbergConvergence}.  Passing
+to conjugate modules gives the left-module convention of that paper.  It is
+also compatible with the metrical tunnels of Chapter~61: the standard
+bridge-to-tunnel construction sends a modular bridge to a metrical tunnel
+with no increase beyond its length.
+
+\begin{proposition}[One-bridge bound]
+\label{prop:ModularOneBridgeBound}
+  If \(\gamma\) is a modular bridge from \(\Omega_1\) to \(\Omega_2\), then
+  \[
+    \Lambda^{\mathrm{mod}}(\Omega_1,\Omega_2)
+      \leq\lambda^\sharp(\gamma).
+  \]
+\end{proposition}
+
+\begin{proof}
+  The single bridge \(\gamma\) is a modular trek.  Its trek length is, by
+  definition, \(\lambda^\sharp(\gamma)\), so taking the infimum proves the
+  assertion.
+\end{proof}
+
+\section{Uniform Hermite compression}
+
+For \(n\neq0\), write \(h_\vartheta\) as in
+\eqref{eq:VaryingHeisenbergScale} and introduce the source coordinates for
+the horizontal Weyl action:
+\begin{equation}\label{eq:SourceCoordinateHeisenbergAction}
+  \widetilde\sigma_\vartheta^{x,y}
+    =\sigma_{2\pi h_\vartheta y,2\pi h_\vartheta x}.
+\end{equation}
+Then
+\begin{equation}\label{eq:DNormSourceCoordinates}
+  D_\vartheta^{m,n}(\xi)
+    =\max\left\{
+      \|\xi\|,
+      \sup_{(x,y)\neq0}
+        \frac{\|\widetilde\sigma_\vartheta^{x,y}\xi-\xi\|}
+             {2\pi|h_\vartheta|\sqrt{x^2+y^2}}
+    \right\}.
+\end{equation}
+
+If \(f\in L^1(\mathbb R^2)\), define the integrated operator
+\begin{equation}\label{eq:IntegratedHorizontalWeylOperator}
+  \Sigma_\vartheta^f\xi
+    =\int_{\mathbb R^2}
+       f(x,y)\widetilde\sigma_\vartheta^{x,y}\xi\,dx\,dy.
+\end{equation}
+Since the action is isometric,
+\begin{equation}\label{eq:IntegratedWeylOperatorNorm}
+  \|\Sigma_\vartheta^f\|
+    \leq\|f\|_1.
+\end{equation}
+
+\begin{lemma}[Uniform smoothing]
+\label{lem:UniformHeisenbergSmoothing}
+  Let \(\vartheta_0\in I_{m,n}\), with \(n\neq0\), and let
+  \(\varepsilon>0\).  There are a neighbourhood
+  \(J\Subset I_{m,n}\) of \(\vartheta_0\) and a nonnegative radial
+  \(f\in C_c^\infty(\mathbb R^2)\), with \(\int f=1\), such that for every
+  \(\vartheta\in J\) and every \(\xi\in\operatorname{Dom}
+  (D_\vartheta^{m,n})\),
+  \begin{align}
+    \|\xi-\Sigma_\vartheta^f\xi\|
+      &\leq\varepsilon D_\vartheta^{m,n}(\xi),
+      \label{eq:UniformHeisenbergSmoothingApproximation}\\
+    D_\vartheta^{m,n}(\Sigma_\vartheta^f\xi)
+      &\leq(1+\varepsilon)D_\vartheta^{m,n}(\xi).
+      \label{eq:UniformHeisenbergSmoothingDNorm}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  Choose \(J\) so that
+  \(0<c\leq|h_\vartheta|\leq C\) on \(J\).  From
+  \eqref{eq:DNormSourceCoordinates},
+  \[
+    \|\xi-\Sigma_\vartheta^f\xi\|
+      \leq2\pi|h_\vartheta|D_\vartheta^{m,n}(\xi)
+        \int f(x,y)\sqrt{x^2+y^2}\,dx\,dy.
+  \]
+  An approximate identity supported in a sufficiently small ball makes the
+  right-hand side at most \(\varepsilon D_\vartheta^{m,n}(\xi)\), uniformly
+  on \(J\).
+
+  The projective commutation relation gives
+  \[
+    \widetilde\sigma_\vartheta^z
+      \widetilde\sigma_\vartheta^w
+      =e^{-2\pi i h_\vartheta[z,w]}
+        \widetilde\sigma_\vartheta^w
+        \widetilde\sigma_\vartheta^z,
+  \]
+  where \([z,w]=z_1w_2-z_2w_1\).  Hence
+  \(|e^{2\pi ih_\vartheta[z,w]}-1|
+    \leq2\pi C|z||w|\).  Commuting
+  \(\widetilde\sigma_\vartheta^z\) through the integral in
+  \eqref{eq:IntegratedHorizontalWeylOperator}, dividing by
+  \(2\pi|h_\vartheta||z|\), and using \(D\geq\|\cdot\|\), gives
+  \[
+    D_\vartheta^{m,n}(\Sigma_\vartheta^f\xi)
+      \leq
+      \left(1+\frac Cc\int f(w)|w|\,dw\right)
+      D_\vartheta^{m,n}(\xi).
+  \]
+  Shrinking the support once more proves
+  \eqref{eq:UniformHeisenbergSmoothingDNorm}.  This is the present
+  normalization of
+  \cite[Lemma~2.3]{Latremoliere2020HeisenbergConvergence}.
+\end{proof}
+
+The integrated operators become finite-dimensional after replacing the
+radial kernel by a finite Ces\`aro--Laguerre sum.  We record the precise
+uniform form required below.
+
+\begin{lemma}[Uniform Hermite compression]
+\label{lem:UniformHermiteCompression}
+  Let \(\vartheta_0\in I_{m,n}\), \(n\neq0\), and
+  \(\varepsilon>0\).  There exist a neighbourhood
+  \(J\Subset I_{m,n}\), an integer \(M\), and finite-rank operators
+  \[
+    P_{\vartheta,M}:E_\vartheta^{m,n}\longrightarrow
+      E_\vartheta^{m,n}
+      \qquad(\vartheta\in J)
+  \]
+  such that:
+  \begin{enumerate}
+    \item
+      \(\|\xi-P_{\vartheta,M}\xi\|
+        \leq\varepsilon D_\vartheta^{m,n}(\xi)\);
+    \item
+      \(D_\vartheta^{m,n}(P_{\vartheta,M}\xi)
+        \leq(1+\varepsilon)D_\vartheta^{m,n}(\xi)\);
+    \item the range is spanned by the first \(M+1\) scaled Hermite
+      functions, tensored with \(\mathbb C^N\), and these ranges are
+      identified by the dilations
+      \[
+        (T_\vartheta\xi)(x)
+          =|h_\vartheta|^{1/4}
+             \xi(|h_\vartheta|^{1/2}x);
+      \]
+    \item under this identification, the module norms and the \(D\)-norms
+      on the ranges depend continuously on \(\vartheta\).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Choose the radial kernel in
+  Lemma~\ref{lem:UniformHeisenbergSmoothing}.  The Weyl transform of a radial
+  function is diagonal in the Hermite basis.  Its radial symbol has a
+  Laguerre expansion, and the Ces\`aro sums of this expansion converge in
+  \(L^1(\mathbb R^2)\).  Consequently, by
+  \eqref{eq:IntegratedWeylOperatorNorm}, \(\Sigma_\vartheta^f\) is uniformly
+  approximated by a finite linear combination of the first Hermite spectral
+  projections.  The rescaling identity for the Laguerre functions shows
+  that one integer \(M\) works for all \(\vartheta\) in a sufficiently small
+  neighbourhood of \(\vartheta_0\).  This is
+  \cite[Lemmas~6.8--6.9]{Latremoliere2020Heisenberg} and
+  \cite[Lemma~4.2]{Latremoliere2020HeisenbergConvergence}.
+
+  We need slightly more than the unweighted \(L^1\)-convergence stated
+  above.  This extra point is automatic for the kernel chosen here.  Indeed,
+  a radial function in \(C_c^\infty(\mathbb R^2)\) is a Schwartz vector for
+  the two-dimensional harmonic oscillator.  Its radial Hermite--Laguerre
+  coefficients therefore decrease faster than every power: applying an
+  arbitrary power of the oscillator multiplies the \(j\)-th coefficient by
+  a polynomial in \(j\), while the resulting function remains in
+  \(L^2\).  The spectral partial sums, and hence their Ces\`aro means,
+  consequently converge in every oscillator Sobolev norm.  Sobolev
+  embedding after multiplication by \((1+|z|)^r\) shows that the convergence
+  takes place in Schwartz topology.  In particular, if \(f_M\) denotes a
+  sufficiently late finite Ces\`aro--Laguerre sum, then
+  \[
+    \int_{\mathbb R^2}(1+|z|)|f(z)-f_M(z)|\,dz
+  \]
+  is as small as desired.  Choose the approximation with this weighted
+  \(L^1\)-error small.  The computation in the proof of
+  Lemma~\ref{lem:UniformHeisenbergSmoothing} then preserves
+  \eqref{eq:UniformHeisenbergSmoothingApproximation} and
+  \eqref{eq:UniformHeisenbergSmoothingDNorm}, after replacing
+  \(\varepsilon\) by a smaller preliminary tolerance.  This proves the first
+  two assertions.
+
+  The Weyl transform of the \(j\)-th Laguerre function is the rank-one
+  projection onto the \(j\)-th scaled Hermite function; the finite cyclic
+  coordinate multiplies the rank by \(N\).  This proves the range statement.
+  The dilation formula is immediate from the explicit Hermite functions.
+  Their dependence on \(\vartheta\) is continuous in Schwartz topology, so
+  the last assertion follows from Theorem~
+  \ref{thm:ContinuousHeisenbergDNorms} and Corollary~
+  \ref{cor:UniformFiniteDimensionalHeisenbergDNorms}.
+\end{proof}
+
+\section{Finite anchor fields}
+
+\begin{lemma}[Uniform finite anchors]
+\label{lem:UniformFiniteHeisenbergAnchors}
+  Let \(\vartheta_0\in I_{m,n}\) and \(\varepsilon>0\).  There exist a
+  neighbourhood \(J\Subset I_{m,n}\), a finite set \(F\), and, for every
+  \(j\in F\), a Schwartz-continuous field
+  \[
+    \vartheta\longmapsto\omega_j(\vartheta)
+      \in\mathcal E^{m,n}
+  \]
+  such that
+  \begin{enumerate}
+    \item \(D_\vartheta^{m,n}(\omega_j(\vartheta))\leq1\);
+    \item \(\{\omega_j(\vartheta):j\in F\}\) is
+      \(\varepsilon\)-dense, for the Hilbert-module norm, in the
+      \(D_\vartheta^{m,n}\)-unit ball;
+    \item the coefficient fields
+      \[
+        \vartheta\longmapsto
+        \langle\omega_j(\vartheta),
+               \omega_k(\vartheta)\rangle_\vartheta
+      \]
+      are continuous in \(\mathcal S(\mathbb Z^2)\).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Suppose first that \(n\neq0\).  Apply
+  Lemma~\ref{lem:UniformHermiteCompression} with a preliminary tolerance
+  much smaller than \(\varepsilon\).  After the common dilation, all ranges
+  are one finite-dimensional vector space \(V_M\).  The \(D\)-norms on
+  \(V_M\) are uniformly equivalent and vary uniformly by Corollary~
+  \ref{cor:UniformFiniteDimensionalHeisenbergDNorms}.  Choose a finite net in
+  the \(D_{\vartheta_0}^{m,n}\)-unit ball of \(V_M\), transport its elements
+  by the inverse dilations, and divide each nonzero vector by
+  \[
+    \max\{1,D_\vartheta^{m,n}(\xi)\}.
+  \]
+  These normalized vectors are Schwartz-continuous fields and lie in the
+  appropriate \(D\)-unit balls.
+
+  Every vector of a \(D_\vartheta^{m,n}\)-unit ball is within the preliminary
+  tolerance of its Hermite compression.  The compressed vector, after the
+  harmless factor \((1+\varepsilon)^{-1}\), belongs to the unit ball of the
+  finite-dimensional range.  Uniform equivalence of the finite-dimensional
+  norms and the chosen net then give the asserted \(\varepsilon\)-density,
+  after adding the three errors.  The coefficient assertion follows from
+  Lemma~\ref{lem:ContinuousHeisenbergModuleCoefficients}.  This is the
+  right-module form of
+  \cite[Lemma~4.3]{Latremoliere2020HeisenbergConvergence}.
+
+  For \(n=0\), apply a positive finite Fourier convolution to every component
+  of \((A_\vartheta^\infty)^m\).  The estimate of Chapter~26 moves the
+  \(D\)-unit ball uniformly close to a fixed finite Fourier space.  Finite-
+  dimensional continuity and the same normalization argument complete the
+  proof.
+\end{proof}
+
+By \eqref{eq:ModularMKDominatedByModuleNorm}, the same anchor fields have
+imprint at most \(\varepsilon\).  It remains to compare their finitely many
+inner products through bridges between the base tori.
+
+\begin{lemma}[Base bridges for finitely many Schwartz sections]
+\label{lem:BaseBridgesForSchwartzSections}
+  Let \(a_1(\vartheta),\ldots,a_s(\vartheta)\) be finitely many fields which
+  are continuous in \(\mathcal S(\mathbb Z^2)\) near
+  \(\vartheta_0\).  For every \(\varepsilon>0\), if \(\vartheta\) is close
+  enough to \(\vartheta_0\), there is a bridge
+  \(\gamma_\vartheta^{\mathrm b}\) from
+  \((A_{\vartheta_0},L_{\vartheta_0})\) to
+  \((A_\vartheta,L_\vartheta)\) such that
+  \begin{align}
+    \lambda(\gamma_\vartheta^{\mathrm b})&<\varepsilon,
+      \label{eq:FiniteSectionBaseBridgeLength}\\
+    \operatorname{bn}_{\gamma_\vartheta^{\mathrm b}}
+      (a_l(\vartheta_0),a_l(\vartheta))&<\varepsilon
+      \qquad(l=1,\ldots,s).
+      \label{eq:FiniteSectionBaseBridgeSeminorm}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  Choose one finite Fourier set so that all the fields and all their real and
+  imaginary parts have uniformly small tails in the weighted \(\ell^1\)-norm
+  defining the action seminorm.  The concrete common-representation bridges
+  of Chapters~27--29 have length tending to zero with the parameter.  On the
+  chosen Fourier space, their bridge seminorms tend uniformly to zero by
+  finite-window continuity and the Haagerup--R\o rdam estimate
+  \eqref{eq:RotationParameterHRBound}.  The bridge seminorm of each tail is
+  bounded by its two endpoint norms, and these are controlled by its
+  \(\ell^1\)-norm.  Adding the finite part and the two tails gives
+  \eqref{eq:FiniteSectionBaseBridgeSeminorm}, while
+  Theorem~\ref{thm:FullRotationAlgebraContinuity} and the same bridge
+  construction give \eqref{eq:FiniteSectionBaseBridgeLength}.
+\end{proof}
+
+\section{The modular convergence theorem}
+
+\begin{theorem}[Continuity of Heisenberg modules]
+\label{thm:ModularContinuityHeisenbergModules}
+  Fix \((m,n)\in\mathbb Z^2\).  If
+  \(\vartheta_j,\vartheta\in I_{m,n}\) and
+  \(\vartheta_j\to\vartheta\), then
+  \begin{equation}\label{eq:ModularContinuityHeisenbergModules}
+    \Lambda^{\mathrm{mod}}
+      \bigl(\Omega_{\vartheta_j}^{m,n},
+            \Omega_\vartheta^{m,n}\bigr)
+      \longrightarrow0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Fix \(\varepsilon>0\).  Use
+  Lemma~\ref{lem:UniformFiniteHeisenbergAnchors}, with a preliminary
+  tolerance smaller than \(\varepsilon/4\), to obtain a common finite index
+  set \(F\) and anchor fields \(\omega_j(\cdot)\).  For each pair
+  \(j,k\in F\), set
+  \[
+    a_{j,k}(\eta)
+      =\langle\omega_j(\eta),
+               \omega_k(\eta)\rangle_\eta.
+  \]
+  These are Schwartz-continuous fields.  Apply
+  Lemma~\ref{lem:BaseBridgesForSchwartzSections} simultaneously to this
+  finite family.  For all sufficiently large \(l\), it supplies a base
+  bridge \(\gamma_l^{\mathrm b}\) from \(A_\vartheta\) to
+  \(A_{\vartheta_l}\) whose length is less than \(\varepsilon/2\) and for
+  which
+  \[
+    \max_{j,k\in F}
+    \operatorname{bn}_{\gamma_l^{\mathrm b}}
+      \bigl(a_{j,k}(\vartheta),a_{j,k}(\vartheta_l)\bigr)
+      <\frac\varepsilon2.
+  \]
+
+  Equip this base bridge with anchors
+  \((\omega_j(\vartheta))_{j\in F}\) and co-anchors
+  \((\omega_j(\vartheta_l))_{j\in F}\).  Their modular reach is less than
+  \(\varepsilon/2\).  Their Hilbert-module norm density and
+  \eqref{eq:ModularMKDominatedByModuleNorm} show that the imprint is less
+  than \(\varepsilon/2\).  Therefore the resulting modular bridge
+  \(\gamma_l\) satisfies
+  \[
+    \lambda^\sharp(\gamma_l)<\varepsilon.
+  \]
+  Proposition~\ref{prop:ModularOneBridgeBound} gives
+  \[
+    \Lambda^{\mathrm{mod}}
+      (\Omega_{\vartheta_l}^{m,n},
+       \Omega_\vartheta^{m,n})<\varepsilon
+  \]
+  for all sufficiently large \(l\), proving
+  \eqref{eq:ModularContinuityHeisenbergModules}.
+\end{proof}
+
+The theorem says considerably more than continuity of the base tori.  It
+simultaneously transports their projective modules, their inner products and
+the compact metric balls determined by the canonical connections.  It does
+not yet give an effective modulus of continuity.  Extracting a quantitative
+rate from the Hermite truncation, the finite-section bridges and the
+parameter dependence of the \(D\)-norms is a separate problem; no such rate
+is asserted here.
 
 \clearpage\thispagestyle{empty}
 \appendix

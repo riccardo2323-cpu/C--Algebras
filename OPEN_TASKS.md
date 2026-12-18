@@ -178,6 +178,15 @@ Last updated: 17 December 2026.
   Consequently every standard module of positive trace dimension is a right
   metrized quantum vector bundle. The principal source is Latremoliere,
   translated consistently from left to right modules.
+- Chapter 74, **Continuous Families of Heisenberg Module Metrics**, places
+  all nearby modules on a common Schwartz core, proves continuity of their
+  coefficient fields and module norms, and proves continuity of the
+  connection `D`-norms, uniformly on finite-dimensional cores.
+- Chapter 75, **Modular Convergence of Heisenberg Modules**, develops the
+  needed modular bridges, proves uniform smoothing and finite Hermite anchor
+  approximation, and derives continuity of the standard right Heisenberg
+  modules for the modular propinquity. The proof follows Latremoliere's
+  Theorems 3.1 and 4.1 in the book's coordinates.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -203,7 +212,7 @@ Last updated: 17 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 641 PDF pages.
+- Current length: 651 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -212,11 +221,11 @@ Last updated: 17 December 2026.
 ## Immediate next block
 
 Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
-through Chapter 73. Chapter 74 should introduce only the portion of the
-modular propinquity needed to compare the right metrized Heisenberg modules,
-with every tunnel convention translated explicitly from Latremoliere's left-
-module formulation. The later finite sampling chapters will use
-Jakobsen--Luef.
+through Chapter 75. Chapters 74--75 prove continuity first of the `D`-norms
+and then of the full right metrized Heisenberg modules for the modular
+propinquity. The next block is the finite sampling and periodization problem,
+using Jakobsen--Luef; it must distinguish the known sampling theorems from
+any new modular convergence statement for finite matrix modules.
 
 The established Part VII block remains recorded below for dependency checks.
 

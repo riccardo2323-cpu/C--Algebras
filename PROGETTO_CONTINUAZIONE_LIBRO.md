@@ -522,16 +522,32 @@ traccia positiva è un metrized quantum vector bundle destro. Fonte principale:
 Latremoliere, Definizione 1.5 e Teorema 6.11, tradotti nelle convenzioni destre
 del libro.
 
-#### 74--76. Sviluppo previsto
+#### 74. Continuous Families of Heisenberg Module Metrics
 
-- modular Gromov--Hausdorff propinquity nella sola misura necessaria;
-- continuità dei moduli al variare di `theta`.
+**Completato.** Fissa un core di Schwartz comune, prova la continuità dei
+coefficienti del prodotto hermitiano e delle norme di modulo, quindi usa la
+formula infinitesimale della connessione per dimostrare la continuità delle
+`D`-norm. La continuità è uniforme sui sottospazi finito-dimensionali. Fonte
+principale: Latremoliere, Teorema 3.1 e Lemma 3.2, riscritti nelle coordinate
+destre `(m,n)` del libro.
 
-Le fonti metriche principali sono i tre lavori di Latremoliere sulla
-propinquità modulare e sui moduli di Heisenberg. Essi usano moduli sinistri e
-devono essere tradotti sistematicamente nelle convenzioni destre del libro.
-Jakobsen--Luef sarà la fonte principale per il successivo ponte tramite
-campionamento e periodizzazione verso moduli su algebre matriciali finite.
+#### 75. Modular Convergence of Heisenberg Modules
+
+**Completato.** Richiama la forma a bridge della propinquità modulare,
+costruisce smoothing uniformi della palla `D`, li approssima mediante somme
+finite Laguerre--Hermite e ottiene campi finiti di anchor. Il controllo dei
+prodotti hermitiani attraverso i bridge delle algebre di rotazione conclude
+che `Omega_theta_j^(m,n)` converge a `Omega_theta^(m,n)` nella propinquità
+modulare quando `theta_j -> theta`. Fonte principale: Latremoliere, Lemmi
+4.2--4.3 e Teorema 4.1. La convergenza di Laguerre usata per controllare anche
+la `D`-norm è esplicitata nella topologia di Schwartz.
+
+#### 76 e successivi. Sviluppo previsto
+
+Jakobsen--Luef sarà la fonte principale per il ponte tramite campionamento e
+periodizzazione verso moduli su algebre matriciali finite. Prima di formulare
+una convergenza modulare fuzzy, occorre separare con precisione i loro
+teoremi noti di frame-preservation dall'eventuale nuovo confronto metrico.
 
 ## 9. Programma di ricerca
 
