@@ -37035,9 +37035,11 @@ The formulas are those of Polishchuk--Schwarz
 \[
   VU=e^{2\pi i\theta}UV
 \]
-and to right modules.  Projectivity, positivity of the module inner product
-and the trace computation come from Rieffel's general Heisenberg equivalence
-theorem \cite[Theorem~2.15 and Theorem~3.4]{Rieffel1988}.  We write the
+and to right modules.  The construction originates in Rieffel's general
+Heisenberg equivalence theorem
+\cite[Theorem~2.15 and Theorem~3.4]{Rieffel1988}; below we prove directly
+the special lattice case, including positivity, projectivity and the trace
+computation.  We write the
 parameters in the order dictated by the ordered \(K_0\)-coordinates of
 Chapter~13.
 
@@ -37234,60 +37236,366 @@ In this tracial setting positivity can also be checked directly.
   \(\tau(H)=\|\xi\|_2^2\), so \(H=0\) implies \(\xi=0\).
 \end{proof}
 
-To apply the completion theorem, we specify the lattice and its measures.
-For \(n\neq0\), put \(N=|n|\), \(h=(m+n\theta)/n\), and
+We now prove directly the special lattice-equivalence theorem needed here.
+The general construction is due to Rieffel
+\cite[Sections~2--3]{Rieffel1988}; the argument below keeps only the
+elementary group \(\mathbb R\times\mathbb Z/N\mathbb Z\) and fixes every
+normalizing constant.
+
+\section{The lattice equivalence calculation}
+
+Assume throughout this section that \(n\neq0\), put
 \[
-  M=\mathbb R\times\mathbb Z/N\mathbb Z.
+  N=|n|,\qquad r=m+n\theta,\qquad h=\frac rn,
+  \qquad M=\mathbb R\times\mathbb Z/N\mathbb Z,
 \]
-Identify \(\widehat M\) with the same product by the pairing
-\[
+and identify \(\widehat M\) with
+\(\mathbb R\times\mathbb Z/N\mathbb Z\) through
+\begin{equation}\label{eq:FiniteHeisenbergPairing}
   \chi_{\omega,\beta}(x,\alpha)
     =e^{2\pi i(\omega x+\beta\alpha/n)}.
-\]
-Use Lebesgue measure and counting measure on \(M\), and Lebesgue measure
-and normalized counting measure on \(\widehat M\).  These are dual Haar
-measures.  In \(M\times\widehat M\), let
-\[
+\end{equation}
+We use Lebesgue measure and counting measure on \(M\), and Lebesgue
+measure and normalized counting measure on \(\widehat M\).  These are dual
+Haar measures.  Write \(G=M\times\widehat M\), with the resulting
+self-dual product measure, and define
+\begin{equation}\label{eq:FiniteHeisenbergRepresentation}
+  \bigl(\pi((y,\beta),(\omega,\gamma))\xi\bigr)(x,\alpha)
+    =e^{2\pi i(\omega x+\gamma\alpha/n)}
+       \xi(x-y,\alpha-\beta).
+\end{equation}
+These are unitary operators, and their products differ from the operator
+at the sum of their arguments by a scalar.  Consequently their commutator
+is a bicharacter on \(G\).
+
+Consider the lattice
+\begin{equation}\label{eq:StandardHeisenbergRightLattice}
   D=\mathbb Z d_V+\mathbb Z d_U,\qquad
   d_V=((h,1),(0,0)),\quad d_U=((0,0),(1,-m)).
-\]
-The time--frequency operators at \(d_V,d_U\) are exactly \(R_V,R_U\).
-Their real translation and frequency coordinates show that \(D\) is
-discrete and cocompact.  Its operator algebra represents the opposite
-algebra of the right coefficient algebra, in accordance with
-\eqref{eq:HeisenbergRightAntirepresentation}.
-For a lattice monomial \(W\), our coefficient is
-\((R_{W^*}\eta,\xi)_2=(\eta,R_W\xi)_2\).
-This is the right coefficient form in Rieffel's construction, with counting
-measure on the lattice and normalized trace at the identity; in particular
-its identity coefficient is \((\eta,\xi)_2\).
+\end{equation}
+Then \(\pi(d_V)=R_V\) and \(\pi(d_U)=R_U\).  Thus the projective
+representation of \(D\) is precisely the antirepresentation of the right
+coefficient algebra occurring in
+\eqref{eq:HeisenbergRightAntirepresentation}.  Its adjoint lattice is
+\begin{equation}\label{eq:StandardHeisenbergAdjointLattice}
+  D^\circ
+   =\{z\in G:\pi(z)\pi(d)=\pi(d)\pi(z)
+                    \text{ for every }d\in D\}.
+\end{equation}
 
-\begin{theorem}[Rieffel completion]\label{thm:StandardHeisenbergCompletion}
-  The form \(\langle\cdot,\cdot\rangle_\theta\) is positive definite.
-  Its norm
+\begin{lemma}\label{lem:StandardHeisenbergLatticeCovolume}
+  The groups \(D\) and \(D^\circ\) are discrete and cocompact, and
+  \begin{equation}\label{eq:StandardHeisenbergLatticeCovolume}
+    \operatorname{covol}(D)=r,
+    \qquad
+    \operatorname{covol}(D^\circ)=r^{-1}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The two generators in \eqref{eq:StandardHeisenbergRightLattice} act in
+  the translation and frequency factors separately.  A fundamental set for
+  the translation part is obtained by taking the real coordinate in an
+  interval of length \(|h|\) and leaving all \(N\) finite coordinates; its
+  measure is \(N|h|=r\).  A fundamental set for the frequency part has real
+  coordinate in an interval of length one and all finite coordinates; the
+  normalized counting measure makes its measure equal to one.  This proves
+  that \(D\) is a lattice and gives its covolume.
+
+  Under the commutator bicharacter, \(D^\circ\) is the character group of
+  the compact group \(G/D\), and conversely \(D\) is the character group
+  of \(G/D^\circ\).  Hence \(D^\circ\) is also a lattice.  With the dual
+  measures fixed above, the Fourier-series normalization on \(G/D\) gives
+  \(\operatorname{covol}(D)\operatorname{covol}(D^\circ)=1\), proving the
+  second formula.
+\end{proof}
+
+The only analytic ingredient needed for imprimitivity is the following
+special form of the fundamental identity of time--frequency analysis.
+
+\begin{lemma}[Moyal--Poisson identity]
+  \label{lem:StandardHeisenbergMoyalPoisson}
+  For \(\xi,\eta,\zeta,\omega\in\mathcal S(M)\),
+  \begin{align}
+    \frac1r\sum_{z\in D^\circ}
+       (\xi,\pi(z)\eta)_2(\pi(z)\zeta,\omega)_2
+      &={}
+       \sum_{d\in D}
+       (\pi(d)^*\zeta,\eta)_2(\pi(d)\xi,\omega)_2.
+      \label{eq:StandardHeisenbergMoyalPoisson}
+  \end{align}
+  Both series converge absolutely.
+\end{lemma}
+
+\begin{proof}
+  First observe the orthogonality relation
+  \begin{equation}\label{eq:FiniteHeisenbergMoyalIdentity}
+    \int_G
+      (\xi,\pi(x)\eta)_2
+      \overline{(\omega,\pi(x)\zeta)_2}\,dx
+       =(\xi,\omega)_2\overline{(\eta,\zeta)_2}.
+  \end{equation}
+  Indeed, insert \eqref{eq:FiniteHeisenbergRepresentation}, sum first over
+  the finite frequency coordinate and integrate over the real frequency
+  coordinate.  Fourier inversion forces the two spatial variables to
+  agree.  Translation invariance in the remaining variable then separates
+  the two factors and gives the right-hand side.  This is the ordinary
+  Moyal identity, with formal dimension one because the measures on
+  \(M\) and \(\widehat M\) are dual.
+
+  Put
+  \[
+    F(x)=(\xi,\pi(x)\eta)_2(\pi(x)\zeta,\omega)_2.
+  \]
+  The proof of Lemma~\ref{lem:ShortTimeFourierSchwartz}, applied also to
+  the finite coordinate, shows that \(F\) is Schwartz on \(G\).
+  Let \(\rho\) be the commutator bicharacter, characterized by
+  \[
+    \pi(y)\pi(x)=\rho(y,x)\pi(x)\pi(y),
+  \]
+  and take the Fourier transform with kernel \(\rho\):
+  \[
+    \widehat F(y)=\int_G\rho(y,x)F(x)\,dx.
+  \]
+  Unitarity and the Weyl commutation law give
+  \begin{align*}
+    \rho(y,x)F(x)
+      &=(\pi(y)\xi,\pi(x)\pi(y)\eta)_2
+        (\pi(x)\zeta,\omega)_2.
+  \end{align*}
+  Apply \eqref{eq:FiniteHeisenbergMoyalIdentity}, with the first pair
+  \((\pi(y)\xi,\pi(y)\eta)\) and the second pair
+  \((\omega,\zeta)\).  Since the Hilbert-space inner product is linear in
+  its first variable, this gives
+  \[
+    \widehat F(d)
+      =(\pi(d)^*\zeta,\eta)_2(\pi(d)\xi,\omega)_2.
+  \]
+
+  For completeness, periodize \(F\) over \(D^\circ\):
+  \[
+    P_F(x)=\sum_{z\in D^\circ}F(x+z).
+  \]
+  This is a smooth function on the compact group \(G/D^\circ\).  Its
+  characters are indexed by \(D\), and unfolding a fundamental domain
+  shows that its Fourier coefficient at \(d\in D\) is
+  \[
+    \operatorname{covol}(D^\circ)^{-1}\widehat F(d)
+      =r\widehat F(d).
+  \]
+  The Fourier series is absolutely convergent because \(F\) is Schwartz.
+  Evaluating it at the identity therefore gives
+  \[
+    \sum_{z\in D^\circ}F(z)
+      =r\sum_{d\in D}\widehat F(d).
+  \]
+  Division by \(r\), followed by the preceding formula for \(\widehat F\),
+  is exactly \eqref{eq:StandardHeisenbergMoyalPoisson}.
+\end{proof}
+
+Let \(B_{m,n}^\infty\) be the rapidly decreasing twisted group algebra of
+\(D^\circ\), represented on \(L^2(M)\) by the operators \(\pi(z)\), and
+let \(B_{m,n}\) be its operator-norm closure.  It is unital because
+\(D^\circ\) is discrete.  The coefficient at \(z=0\) defines its canonical
+normalized trace \(\tau_B\).  For \(\xi,\eta\in\mathcal S(M)\), set
+\begin{equation}\label{eq:StandardHeisenbergLeftInnerProduct}
+  {}_B\!\langle\xi,\eta\rangle
+    =\frac1r\sum_{z\in D^\circ}
+       (\xi,\pi(z)\eta)_2\,\pi(z).
+\end{equation}
+The series is rapidly decreasing, so it belongs to
+\(B_{m,n}^\infty\), and
+\begin{equation}\label{eq:StandardHeisenbergLeftInnerProductTrace}
+  \tau_B({}_B\!\langle\xi,\eta\rangle)
+    =\frac1r(\xi,\eta)_2.
+\end{equation}
+
+\begin{proposition}[Fundamental identity]
+  \label{prop:StandardHeisenbergFundamentalIdentity}
+  The left and right coefficient forms satisfy
+  \begin{equation}\label{eq:StandardHeisenbergFundamentalIdentity}
+    {}_B\!\langle\xi,\eta\rangle\zeta
+      =\xi\mathbin{\cdot}\langle\eta,\zeta\rangle_\theta
+    \qquad
+    (\xi,\eta,\zeta\in\mathcal E_\theta^{m,n}).
+  \end{equation}
+  Moreover, \({}_B\!\langle\cdot,\cdot\rangle\) is a positive-definite
+  left \(B_{m,n}^\infty\)-valued inner product.
+\end{proposition}
+
+\begin{proof}
+  Pair the two sides of
+  \eqref{eq:StandardHeisenbergFundamentalIdentity} with an arbitrary
+  \(\omega\in\mathcal S(M)\).  Expanding the left side with
+  \eqref{eq:StandardHeisenbergLeftInnerProduct} gives the left side of
+  \eqref{eq:StandardHeisenbergMoyalPoisson}.  Expanding the right side by
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients} gives its right side;
+  the adjoint in that coefficient formula is exactly what converts the
+  projective representation of \(D\) into the right antirepresentation.
+  Lemma~\ref{lem:StandardHeisenbergMoyalPoisson} proves the identity.
+
+  The adjoint and left-linearity identities follow directly from the Weyl
+  product law.  For positivity, use the fundamental identity and expand:
+  \begin{align*}
+    ({}_B\!\langle\xi,\xi\rangle\zeta,\zeta)_2
+      &=(\xi\mathbin{\cdot}
+          \langle\xi,\zeta\rangle_\theta,\zeta)_2\\
+      &=\sum_{d\in D}|(\pi(d)\xi,\zeta)_2|^2\geq0.
+  \end{align*}
+  The representation of \(B_{m,n}\) on \(L^2(M)\) is faithful: conjugation
+  by all \(\pi(x)\), \(x\in G\), supplies the full dual action of
+  \(\widehat{D^\circ}\), and averaging that action is the faithful
+  coefficient-at-zero expectation.  Hence positivity as an operator is
+  positivity in \(B_{m,n}\).  Finally,
+  \eqref{eq:StandardHeisenbergLeftInnerProductTrace} and faithfulness of
+  \(\tau_B\) show that
+  \({}_B\!\langle\xi,\xi\rangle=0\) only when \(\xi=0\).
+\end{proof}
+
+\begin{lemma}\label{lem:StandardHeisenbergFullnessAndBounds}
+  The linear spans of the right and left inner products are norm dense in
+  \(A_\theta\) and \(B_{m,n}\), respectively.  Furthermore,
+  \begin{align}
+    \|b\xi\|_{m,n}&\leq\|b\|\,\|\xi\|_{m,n},
+       &&b\in B_{m,n}^\infty,
+       \label{eq:StandardHeisenbergLeftBound}\\
+    \|\xi a\|_{m,n}&\leq\|\xi\|_{m,n}\,\|a\|,
+       &&a\in A_\theta^\infty.
+       \label{eq:StandardHeisenbergRightBound}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  The closed span of the right inner products is a nonzero ideal of
+  \(A_\theta\); it is all of \(A_\theta\) by
+  Theorem~\ref{thm:IrrationalTorusSimple}.  For the left side, let \(J\) be
+  the closed span of the left inner products.  The module identities make
+  it an ideal.  Conjugation by \(\pi(x)\) sends a left inner product to the
+  left inner product of \(\pi(x)\xi\) and \(\pi(x)\eta\), up to cancelling
+  scalar phases.  Thus \(J\) is invariant under the full dual action.  If
+  \(0\neq c\in J_+\), averaging its orbit gives
+  \(\tau_B(c)I\in J\).  Faithfulness gives \(\tau_B(c)>0\), so \(I\in J\)
+  and \(J=B_{m,n}\).
+
+  The right estimate follows from
+  \[
+    \langle\xi a,\xi a\rangle_\theta
+      =a^*\langle\xi,\xi\rangle_\theta a
+      \leq\|a\|^2\langle\xi,\xi\rangle_\theta.
+  \]
+  For the left estimate, represent the positive element
+  \(\langle b\xi,b\xi\rangle_\theta\) faithfully on \(L^2(M)\).  For
+  \(\zeta\in\mathcal S(M)\), two applications of
+  \eqref{eq:StandardHeisenbergFundamentalIdentity} give
+  \begin{align*}
+    (\zeta\mathbin{\cdot}\langle b\xi,b\xi\rangle_\theta,\zeta)_2
+      &=\|b(\xi\mathbin{\cdot}
+          \langle\zeta,\zeta\rangle_\theta^{1/2})\|_2^2\\
+      &\leq\|b\|^2
+        \|\xi\mathbin{\cdot}
+          \langle\zeta,\zeta\rangle_\theta^{1/2}\|_2^2\\
+      &=\|b\|^2
+        (\zeta\mathbin{\cdot}\langle\xi,\xi\rangle_\theta,\zeta)_2.
+  \end{align*}
+  Here the square root is taken in \(A_\theta\); the displayed identities
+  follow first for polynomial approximants to it and then by the right
+  estimate and continuity of the concrete actions on \(L^2(M)\).
+  Density of \(\mathcal S(M)\) yields the corresponding order inequality
+  in \(A_\theta\), and hence
+  \eqref{eq:StandardHeisenbergLeftBound}.
+\end{proof}
+
+\begin{theorem}[Special lattice completion]
+  \label{thm:StandardHeisenbergCompletion}
+  The norm
   \[
     \|\xi\|_{m,n}
       =\|\langle\xi,\xi\rangle_\theta\|^{1/2}
   \]
   completes \(\mathcal E_\theta^{m,n}\) to a full finitely generated
-  projective right Hilbert \(A_\theta\)-module, denoted
-  \(E_\theta^{m,n}\).
+  projective right Hilbert \(A_\theta\)-module
+  \(E_\theta^{m,n}\).  The left action extends to a *-isomorphism
+  \begin{equation}\label{eq:StandardHeisenbergLeftCompactIsomorphism}
+    B_{m,n}\xrightarrow{\ \simeq\ }
+      \mathcal K_{A_\theta}(E_\theta^{m,n}).
+  \end{equation}
+  Thus \(E_\theta^{m,n}\) is a
+  \(B_{m,n}\)--\(A_\theta\) imprimitivity bimodule.
 \end{theorem}
 
 \begin{proof}
-  For \(n=0\) this is the standard free-module construction.  Suppose that
-  \(n\neq0\).  Apply Rieffel's construction to \(M\) and \(D\) just
-  specified, with the opposite-algebra convention for the right action.
-  No primitivity assumption is needed for this lattice construction.
-  Positivity was proved above; it also follows from
-  \cite[Proposition~2.13]{Rieffel1988}.  Rieffel proves that the norms are compatible with
-  the two algebra actions \cite[Proposition~2.14]{Rieffel1988}, and that the
-  completion is an equivalence bimodule
-  \cite[Theorem~2.15]{Rieffel1988}.  Since the coefficient algebras are
-  unital, the identity is a compact module endomorphism, so the module is
-  finitely generated projective.  Fullness is part of the imprimitivity
-  conclusion.  For primitive \((m,n)\), the next section identifies the
-  left coefficient algebra explicitly with another rotation algebra.
+  The free case \(n=0\) is immediate, so suppose \(n\neq0\).  Positivity
+  was proved in Lemma~\ref{lem:HeisenbergInnerProductPositive}; the right
+  estimate in Lemma~\ref{lem:StandardHeisenbergFullnessAndBounds} makes the
+  completion a full right Hilbert module.  The left estimate extends the
+  left action to the completion.
+
+  By the fundamental identity, left multiplication by
+  \({}_B\!\langle\xi,\eta\rangle\) is the rank-one operator
+  \(\Theta_{\xi,\eta}\).  Fullness of the left inner products makes the
+  extended map \(B_{m,n}\to\mathcal K_{A_\theta}(E_\theta^{m,n})\)
+  surjective.  It is injective because an element annihilating the module
+  annihilates the dense span of all left inner products.  This proves
+  \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}.
+
+  Since \(B_{m,n}\) is unital, the identity of the completed module belongs
+  to its compact endomorphisms.  Choose a positive finite-rank operator
+  \(S=\sum_{j=1}^q\Theta_{\xi_j,\xi_j}\) with \(\|I-S\|<1\).  Then
+  \(S\) is invertible, and \(e_j=S^{-1/2}\xi_j\) satisfy
+  \begin{equation}\label{eq:StandardHeisenbergFiniteFrame}
+    \sum_{j=1}^q\Theta_{e_j,e_j}=I.
+  \end{equation}
+  The map
+  \[
+    E_\theta^{m,n}\longrightarrow A_\theta^q,
+    \qquad
+    \xi\longmapsto
+       (\langle e_1,\xi\rangle_\theta,\ldots,
+        \langle e_q,\xi\rangle_\theta)
+  \]
+  identifies the module with the range of the projection
+  \((\langle e_i,e_j\rangle_\theta)_{i,j}\in M_q(A_\theta)\).
+  Hence it is finitely generated projective.
+\end{proof}
+
+\begin{proposition}[Trace--covolume formula]
+  \label{prop:StandardHeisenbergTraceCovolume}
+  The canonical trace of the identity endomorphism is
+  \begin{equation}\label{eq:StandardHeisenbergTraceCovolume}
+    \operatorname{Tr}_{E_\theta^{m,n}}(I)
+       =\operatorname{covol}(D)=m+n\theta.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Let \(e_1,\ldots,e_q\) be the finite Parseval frame constructed in
+  \eqref{eq:StandardHeisenbergFiniteFrame}.  Under
+  \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}, its frame identity
+  is
+  \[
+    \sum_{j=1}^q{}_B\!\langle e_j,e_j\rangle=I_{B_{m,n}}.
+  \]
+  Apply \(\tau_B\) and use
+  \eqref{eq:StandardHeisenbergLeftInnerProductTrace}:
+  \begin{equation}\label{eq:StandardHeisenbergFrameL2Mass}
+    1=\frac1r\sum_{j=1}^q\|e_j\|_2^2.
+  \end{equation}
+  On the other hand, the trace of a finite-rank module operator gives
+  \begin{align*}
+    \operatorname{Tr}_{E_\theta^{m,n}}(I)
+      &=\sum_{j=1}^q
+          \tau(\langle e_j,e_j\rangle_\theta)\\
+      &=\sum_{j=1}^q\|e_j\|_2^2=r,
+  \end{align*}
+  where the second equality is the identity coefficient in
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients}.  Both that identity
+  and \eqref{eq:StandardHeisenbergLeftInnerProductTrace} extend from the
+  Schwartz module to its completion, because
+  \(\|\xi\|_2^2=\tau(\langle\xi,\xi\rangle_\theta)leq
+  \|\xi\|_{m,n}^2\).  The last equality follows from
+  \eqref{eq:StandardHeisenbergFrameL2Mass}.  Finally,
+  Lemma~\ref{lem:StandardHeisenbergLatticeCovolume} identifies \(r\) with
+  \(\operatorname{covol}(D)\).
 \end{proof}
 
 \section{Dimension and the ordered \texorpdfstring{\(K_0\)}{K0}-class}
@@ -37315,20 +37623,10 @@ dimension is \(\operatorname{Tr}_E(I_E)\).
 \end{theorem}
 
 \begin{proof}
-  The trace of a Heisenberg equivalence module is the covolume of the
-  lattice defining its right coefficient algebra
-  \cite[Theorem~3.4]{Rieffel1988}.  With the dual Haar measures fixed above,
-  a fundamental domain for \(D\) is obtained by restricting the real
-  translation coordinate to an interval of length \(|h|\) and the real
-  frequency coordinate to \([0,1)\), leaving both finite coordinates
-  unrestricted.  The two finite factors have total measures \(N\) and \(1\),
-  respectively.  Thus the covolume is
-  \[
-    |n|\left|\frac{m+n\theta}{n}\right|
-      =m+n\theta;
-  \]
-  compare \cite[Proposition~4.3]{Rieffel1988}.  This proves
-  \eqref{eq:HeisenbergModuleTraceDimension}; the free case is immediate.
+  For \(n\neq0\), Proposition~
+  \ref{prop:StandardHeisenbergTraceCovolume} proves
+  \eqref{eq:HeisenbergModuleTraceDimension} directly.  For \(n=0\), the
+  module is free of rank \(m\), so the same formula is immediate.
 
   Corollary~\ref{cor:orderedK0RotationCoordinates} identifies the trace map
   on \(K_0(A_\theta)\) with
@@ -37440,11 +37738,11 @@ and put
   \((1/n,a)\).  The second gives \(k=r\eta\in\mathbb Z\) and
   \(\gamma\equiv-k\pmod n\), so its frequency component is an integral
   multiple of \((1/r,-1)\).  These are precisely the two left generators.
-  Rieffel's equivalence theorem
-  \cite[Theorem~2.15]{Rieffel1988} therefore identifies the completion with
-  an imprimitivity bimodule and the left algebra with the compact right-module
-  endomorphisms.  The smooth endomorphism statement is the Schwartz-algebra
-  form of the same construction, also written explicitly in
+  Hence the concrete left algebra is precisely \(B_{m,n}=A_{g\theta}\).
+  Theorem~\ref{thm:StandardHeisenbergCompletion} now identifies the
+  completion with an imprimitivity bimodule and this left algebra with the
+  compact right-module endomorphisms.  The smooth endomorphism statement is
+  the Schwartz-algebra form of the same construction, also written explicitly in
   \cite[Section~1.1]{PolishchukSchwarz2003}.
 \end{proof}
 
@@ -37760,8 +38058,10 @@ Constant curvature has a variational characterization that in this
 two-dimensional setting follows from a single trace inequality.
 
 \begin{theorem}\label{thm:HeisenbergCurvatureEnergyMinimum}
-  Let \(\nabla\) be any Hermitian connection on \(E_\theta^{m,n}\), with
-  curvature \(F_{12}\), and define
+  Let \(\nabla\) be a Hermitian-compatible connection on the smooth module
+  \(\mathcal E_\theta^{m,n}\), in the sense of
+  Definition~\ref{def:HermitianConnection}, and let \(F_{12}\) be its
+  curvature.  Define
   \[
     \mathcal Y(\nabla)
       =-\operatorname{Tr}_{E_\theta^{m,n}}(F_{12}^2).
@@ -37780,8 +38080,28 @@ two-dimensional setting follows from a single trace inequality.
 \end{theorem}
 
 \begin{proof}
-  Hermitian compatibility makes \(F_{12}\) skew-adjoint, so write
-  \(F_{12}=iH\) with \(H=H^*\).  Chern--Weil independence and
+  The difference \(\nabla_j-\nabla_j^0\) of two connections is
+  \(A_\theta^\infty\)-linear.  Hence
+  \[
+    \nabla_j=\nabla_j^0+\omega_j,
+    \qquad
+    \omega_j\in
+      \operatorname{End}_{A_\theta^\infty}
+        (\mathcal E_\theta^{m,n}),
+  \]
+  with \(\omega_j^*=-\omega_j\) by Hermitian compatibility.  It follows
+  from Proposition~\ref{prop:CurvatureModuleLinear} that
+  \[
+    F_{12}\in
+      \operatorname{End}_{A_\theta^\infty}
+        (\mathcal E_\theta^{m,n})
+      \subseteq
+      \mathcal K_{A_\theta}(E_\theta^{m,n}).
+  \]
+  Thus the trace and the energy appearing in the statement are well
+  defined.  Hermitian compatibility makes \(F_{12}\) skew-adjoint, so write
+  \(F_{12}=iH\) with \(H=H^*\).  The Chern--Weil independence theorem,
+  Theorem~\ref{thm:ChernWeilIndependence}, applied to the smooth module, and
   Theorem~\ref{thm:CanonicalHeisenbergCurvature} imply
   \[
     \operatorname{Tr}_{E_\theta^{m,n}}(H)=\frac n{2\pi}.
