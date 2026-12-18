@@ -38908,6 +38908,504 @@ rate from the Hermite truncation, the finite-section bridges and the
 parameter dependence of the \(D\)-norms is a separate problem; no such rate
 is asserted here.
 
+\chapter{Sampling and Periodization of Heisenberg Modules}
+\label{chap:SamplingPeriodizationHeisenbergModules}
+
+The preceding chapters varied the parameter while keeping the modules on a
+continuous Schwartz model.  We now change the underlying group itself.  For a
+rational parameter, restriction to a lattice and periodization to a finite
+cyclic group carry Gabor generators, and hence projective-module generators,
+from \(L^2(\mathbb R)\) to a discrete space and then to a finite-dimensional
+space.  The construction is exact: it does not merely produce an approximate
+projection.
+
+The main results are the specializations to the real line of the sampling and
+periodization theorems of Jakobsen--Luef
+\cite[Theorems~3.2, 4.2 and 6.1]{JakobsenLuef2019}.  We retain Hilbert-space
+inner products linear in the first variable.  The coefficient matrices below
+are therefore left-module matrices; passage to the opposite algebra gives
+the right-module convention used in Chapters~71--75 without changing
+idempotency, self-adjointness or norms.
+
+\section{Three realizations of a rational torus}
+
+Fix positive integers \(a,b,M,N\) such that
+\begin{equation}\label{eq:RationalSamplingFactorization}
+  \vartheta=\frac aM=\frac bN,
+  \qquad
+  d=aN=bM.
+\end{equation}
+No coprimality is imposed on this presentation.  Put
+\[
+  \mathbb Z_d=\mathbb Z/d\mathbb Z,
+  \qquad
+  H_{\mathbb R}=L^2(\mathbb R),\quad
+  H_a=\ell^2(a^{-1}\mathbb Z),\quad
+  H_d=\ell^2(\mathbb Z_d).
+\]
+On the first two spaces use the time--frequency shifts of
+Definition~\ref{def:TranslationModulationOperators}.  On \(H_d\), set
+\begin{equation}\label{eq:FiniteCyclicTimeFrequencyShift}
+  (\pi_d(r,s)c)(t)
+    =e^{2\pi ist/d}c(t-r),
+  \qquad r,s,t\in\mathbb Z_d.
+\end{equation}
+Consider the lattices
+\begin{align}
+  \Lambda_{\mathbb R}
+    &=\mathbb Z\times\vartheta\mathbb Z,
+      \label{eq:ContinuousSamplingLattice}\\
+  \Lambda_a
+    &=\mathbb Z\times\vartheta\mathbb Z_M
+       \subseteq a^{-1}\mathbb Z\times(\mathbb R/a\mathbb Z),
+      \label{eq:DiscreteSamplingLattice}\\
+  \Lambda_d
+    &=a\mathbb Z_N\times b\mathbb Z_M
+       \subseteq\mathbb Z_d^2.
+      \label{eq:FiniteSamplingLattice}
+\end{align}
+Here \(\mathbb Z_M\) and \(\mathbb Z_N\) indicate that the corresponding
+indices are read modulo \(M\) and \(N\).  Let
+\[
+  A_\vartheta^{\mathbb R}
+    =C^*(\pi(\Lambda_{\mathbb R})),\qquad
+  A_\vartheta^{a^{-1}\mathbb Z}
+    =C^*(\pi(\Lambda_a)),\qquad
+  A_\vartheta^{(d)}=C^*(\pi_d(\Lambda_d))\subseteq M_d(\mathbb C).
+\]
+The superscripts label concrete representations; they do not denote
+unitizations or positive cones.
+
+\begin{proposition}\label{prop:ThreeRationalTorusRealizations}
+  In each of the three representations, the two lattice generators satisfy
+  \[
+    VU=e^{2\pi i\vartheta}UV.
+  \]
+  The algebra \(A_\vartheta^{(d)}\) is finite dimensional.  It need not be the
+  irreducible fibre \(F_{p,q}=M_q(\mathbb C)\) when
+  \(\vartheta=p/q\) is reduced.
+\end{proposition}
+
+\begin{proof}
+  On \(\mathbb R\) and \(a^{-1}\mathbb Z\), this is the Weyl relation
+  \eqref{eq:WeylTranslationModulation}.  In the finite model the relevant
+  translation and modulation parameters are \(a\) and \(b\).  Formula
+  \eqref{eq:FiniteCyclicTimeFrequencyShift} gives
+  \[
+    \pi_d(0,b)\pi_d(a,0)
+      =e^{2\pi iab/d}\pi_d(a,0)\pi_d(0,b)
+      =e^{2\pi i\vartheta}\pi_d(a,0)\pi_d(0,b),
+  \]
+  because \(ab/d=a/M=b/N=\vartheta\).  The last algebra acts on
+  \(\mathbb C^d\), hence is finite dimensional.  If
+  \(\vartheta=p/q\) and, for example, \(a=b=p\), \(M=N=q\), then
+  \(d=pq\); the representation may contain several copies of the
+  irreducible \(q\)-dimensional fibre.  Thus it must not be identified with
+  \(F_{p,q}\) without an additional decomposition.
+\end{proof}
+
+\section{Restriction and cyclic periodization}
+
+The natural function class is the Feichtinger algebra.  Fix the Gaussian
+\(\gamma(t)=e^{-\pi t^2}\) and put
+\begin{equation}\label{eq:FeichtingerAlgebraDefinition}
+  S_0(\mathbb R)
+    =\left\{f\in L^2(\mathbb R):
+       \|f\|_{S_0}
+        :=\int_{\mathbb R^2}|V_\gamma f(x,\omega)|\,dx\,d\omega<\infty
+      \right\}.
+\end{equation}
+It is a Banach space invariant under time--frequency shifts, and
+\(\mathcal S(\mathbb R)\subseteq S_0(\mathbb R)\) continuously.  These are
+the properties of \(S_0\) used below; see
+\cite[Section~2.1]{JakobsenLuef2019}.
+
+\begin{definition}\label{def:SamplingPeriodizationOperators}
+  For \(f\in S_0(\mathbb R)\), define its normalized sample by
+  \begin{equation}\label{eq:NormalizedSamplingOperator}
+    (\mathsf S_af)(k/a)=a^{-1/2}f(k/a),
+    \qquad k\in\mathbb Z.
+  \end{equation}
+  For \(c\in\ell^1(a^{-1}\mathbb Z)\), define its periodization by
+  \begin{equation}\label{eq:CyclicPeriodizationOperator}
+    (\mathsf P_{a,d}c)(r)
+      =\sum_{\ell\in\mathbb Z}c((r+\ell d)/a),
+    \qquad r\in\mathbb Z_d.
+  \end{equation}
+  Thus the normalized finite sample of \(f\) is
+  \begin{equation}\label{eq:NormalizedFiniteSample}
+    \mathsf F_{a,d}f
+      =\mathsf P_{a,d}\mathsf S_af,
+    \qquad
+    (\mathsf F_{a,d}f)(r)
+       =a^{-1/2}\sum_{\ell\in\mathbb Z}
+          f((r+\ell d)/a).
+  \end{equation}
+\end{definition}
+
+Absolute convergence in \eqref{eq:CyclicPeriodizationOperator} follows from
+\(S_0(\mathbb R)\subseteq W(C,\ell^1)\).  For Schwartz functions it follows
+directly from rapid decrease.
+
+\begin{lemma}[Exact intertwining]\label{lem:SamplingPeriodizationIntertwining}
+  For \(n,m\in\mathbb Z\) and \(f\in S_0(\mathbb R)\),
+  \begin{align}
+    \mathsf S_a\pi(n,\vartheta m)f
+      &=\pi(n,\vartheta m)\mathsf S_af,
+      \label{eq:SamplingIntertwinesShifts}\\
+    \mathsf P_{a,d}\pi(n,\vartheta m)c
+      &=\pi_d(an,bm)\mathsf P_{a,d}c.
+      \label{eq:PeriodizationIntertwinesShifts}
+  \end{align}
+  In the first line the shift on the right acts on
+  \(\ell^2(a^{-1}\mathbb Z)\).
+\end{lemma}
+
+\begin{proof}
+  At \(k/a\), translation by \(n\) replaces \(k\) by \(k-an\), while
+  modulation by \(\vartheta m\) contributes
+  \[
+    e^{2\pi i\vartheta mk/a}=e^{2\pi imk/M}.
+  \]
+  This proves \eqref{eq:SamplingIntertwinesShifts}.  In a summand of
+  \eqref{eq:CyclicPeriodizationOperator}, replacing \(r\) by \(r-an\)
+  implements translation.  Moreover,
+  \[
+    e^{2\pi im(r+\ell d)/M}
+      =e^{2\pi imr/M}
+      =e^{2\pi i(bm)r/d},
+  \]
+  because \(d=bM\).  This is precisely
+  \eqref{eq:PeriodizationIntertwinesShifts}.
+\end{proof}
+
+For a lattice \(\Lambda\), a Hilbert space \(H\) carrying \(\pi\), and
+two \(r\)-tuples \(\mathbf g=(g_1,\ldots,g_r)\) and
+\(\mathbf h=(h_1,\ldots,h_r)\), let
+\(\mathbf E_\Lambda(\mathbf g,\mathbf h)\) denote the coefficient matrix of
+the corresponding pair of multi-window Gabor systems.  Equivalently, it is
+the matrix-valued idempotent supplied by the analysis and synthesis
+operators when the two systems are dual.  When \(\mathbf g=\mathbf h\) and
+the system is Parseval, \(\mathbf E_\Lambda(\mathbf g,\mathbf g)\) is an
+orthogonal projection.  This is the matrix form of
+Theorem~\ref{thm:GaborFrameProjection}.
+
+\begin{theorem}[Sampling and periodization]
+  \label{thm:ExactHeisenbergSamplingPeriodization}
+  Assume \eqref{eq:RationalSamplingFactorization}.  Let
+  \(\mathbf g=(g_1,\ldots,g_r)\in S_0(\mathbb R)^r\) generate a Parseval
+  multi-window Gabor frame for \(\Lambda_{\mathbb R}\).  Then
+  \begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item \(\mathsf S_a\mathbf g\) generates a Parseval multi-window Gabor
+      frame on \(H_a\), and its coefficient matrix is a projection in
+      \(M_r(A_\vartheta^{a^{-1}\mathbb Z})\);
+    \item \(\mathsf F_{a,d}\mathbf g\) generates a Parseval multi-window
+      Gabor frame on \(H_d\), and its coefficient matrix is a projection in
+      \(M_r(A_\vartheta^{(d)})\).
+  \end{enumerate}
+  More generally, sampling and periodization carry every dual pair
+  \((\mathbf g,\mathbf h)\) to a dual pair and hence carry its coefficient
+  idempotent to an idempotent.
+\end{theorem}
+
+\begin{proof}
+  The sampling theorem
+  \cite[Theorem~3.2]{JakobsenLuef2019} applies with
+  \(G=\mathbb R\), \(H=a^{-1}\mathbb Z\), and the lattices
+  \eqref{eq:ContinuousSamplingLattice}--\eqref{eq:DiscreteSamplingLattice}.
+  Its Haar-measure factor is exactly \(a^{-1/2}\), which is the normalization
+  in \eqref{eq:NormalizedSamplingOperator}.  The periodization theorem
+  \cite[Theorem~4.2]{JakobsenLuef2019} then applies to the quotient
+  \(a^{-1}\mathbb Z/(a^{-1}d\mathbb Z)\cong\mathbb Z_d\).  The quotient
+  lattice is \eqref{eq:FiniteSamplingLattice}, and its normalization is
+  already contained in \(\mathsf S_a\).
+
+  These theorems state that the Wexler--Raz biorthogonality identities for a
+  dual pair are preserved.  Those identities are equivalent to the dual
+  frame identities, hence to idempotency of the coefficient matrix.  If the
+  original pair is the canonical Parseval pair, the stronger lattice
+  equality in \cite[Proposition~3.5]{JakobsenLuef2019} preserves the canonical
+  pair.  The resulting idempotents are therefore self-adjoint projections.
+  Finally, Lemma~\ref{lem:SamplingPeriodizationIntertwining} identifies their
+  coefficient algebras with the three concrete algebras defined above.
+\end{proof}
+
+\begin{example}[A finite theta vector]\label{ex:FiniteThetaVector}
+  Let \(\vartheta=1/q\), choose \(a=b=1\), \(M=N=q\), so that \(d=q\),
+  and take the Gaussian \(g(t)=e^{-\pi t^2}\).  Its finite periodization is
+  the visibly cyclic vector
+  \[
+    (\mathsf F_{1,q}g)(r)
+      =\sum_{\ell\in\mathbb Z}e^{-\pi(r+\ell q)^2},
+    \qquad r\in\mathbb Z_q.
+  \]
+  This is a finite theta series.  After replacing \(g\) by the canonical
+  Parseval window for the lattice \(\mathbb Z\times q^{-1}\mathbb Z\),
+  Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization} turns the vector
+  into a projection in \(M_q(\mathbb C)\).  Thus the classical operation of
+  wrapping a localized function around a finite circle produces a genuine
+  finite projective module, not merely an approximate one.
+\end{example}
+
+\chapter{Finite Generator Approximation of Heisenberg Modules}
+\label{chap:FiniteGeneratorApproximationHeisenbergModules}
+
+Exact rational sampling becomes an approximation theorem when the rational
+parameter tends to an irrational one.  Two logically distinct ingredients
+are required.  Stability of Gabor frames changes the lattice parameter,
+while interpolation of sampled and periodized vectors returns the finite
+data to a common function space.  This chapter follows
+\cite[Section~6]{JakobsenLuef2019}, but states carefully what the conclusion
+does and does not provide: the result is convergence of generators in a
+module norm, not yet convergence in modular propinquity of finite metrized
+modules.
+
+\section{Reconstruction from discrete and finite data}
+
+For \(\gamma>0\), define the hat function
+\[
+  \ell_\gamma(x)=\max\{1-|x|/\gamma,0\}.
+\]
+If \(c\in\ell^1(\gamma\mathbb Z)\), its piecewise-linear reconstruction is
+\begin{equation}\label{eq:LinearSamplingReconstruction}
+  (\mathsf Q_\gamma c)(x)
+    =\sum_{k\in\mathbb Z}c(\gamma k)\ell_\gamma(x-\gamma k).
+\end{equation}
+For \(z\in\mathbb C^d\), let \(\mathsf I_{\gamma,d}z\) be the sequence on
+\(\gamma\mathbb Z\) equal to \(z(k\bmod d)\) on the centered block
+\[
+  -\left\lfloor\frac{d-1}{2}\right\rfloor
+   \leq k\leq
+   \left\lfloor\frac d2\right\rfloor
+\]
+and zero outside it.
+
+\begin{lemma}[Sampling reconstruction]
+  \label{lem:FiniteHeisenbergSamplingReconstruction}
+  For every \(f\in S_0(\mathbb R)\),
+  \begin{align}
+    \lim_{\gamma\downarrow0}
+      \|f-\mathsf Q_\gamma(f|_{\gamma\mathbb Z})\|_{S_0}&=0,
+      \label{eq:DiscreteSamplingReconstructionLimit}\\
+    \lim_{d\to\infty}
+      \left\|f-
+       \mathsf Q_{d^{-1/2}}
+       \mathsf I_{d^{-1/2},d}
+       \mathsf P_{\sqrt d,d}(f|_{d^{-1/2}\mathbb Z})
+      \right\|_{S_0}&=0.
+      \label{eq:FiniteSamplingReconstructionLimit}
+  \end{align}
+\end{lemma}
+
+\begin{proof}
+  These are precisely the two approximation statements in
+  \cite[Lemma~6.2]{JakobsenLuef2019}.  The first is ordinary linear
+  interpolation on a mesh tending to zero.  In the second, the centered
+  truncation separates the principal copy from its periodic translates:
+  the mesh is \(d^{-1/2}\), while the period is \(\sqrt d\), so the former
+  tends to zero and the latter to infinity.  The estimates are in the
+  \(S_0\)-norm, which controls both time and frequency localization and is
+  therefore strong enough to pass to Heisenberg-module norms.
+\end{proof}
+
+The balanced scale in \eqref{eq:FiniteSamplingReconstructionLimit} is useful
+because it can always be built into a rational presentation.
+
+\begin{lemma}[Balanced rational presentation]
+  \label{lem:BalancedRationalSamplingPresentation}
+  If \(p/q\in(0,1)\) is reduced, then
+  \begin{equation}\label{eq:BalancedRationalFactorization}
+    a=pq,\qquad M=q^2,\qquad
+    b=p^2,\qquad N=pq,\qquad
+    d=(pq)^2
+  \end{equation}
+  satisfies \eqref{eq:RationalSamplingFactorization} and
+  \(a=d^{1/2}\).
+\end{lemma}
+
+\begin{proof}
+  Directly,
+  \[
+    \frac aM=\frac{pq}{q^2}=\frac pq,
+    \qquad
+    \frac bN=\frac{p^2}{pq}=\frac pq,
+    \qquad
+    aN=bM=p^2q^2=d.
+  \]
+\end{proof}
+
+This presentation is not dimension-minimal.  Its purpose is to make the
+sampling mesh and period exactly the two scales occurring in
+Lemma~\ref{lem:FiniteHeisenbergSamplingReconstruction}.
+
+\section{Stability under a change of parameter}
+
+Let \(\theta\in(0,1)\setminus\mathbb Q\), put
+\(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\), and let
+\(\mathbf g\in S_0(\mathbb R)^r\) generate a Parseval multi-window Gabor
+frame for \(\Lambda_\theta\).  If \(\vartheta\) is close to \(\theta\), the
+same windows remain a frame, but they need not remain Parseval.  Write
+\(B_\vartheta(\mathbf g)\) for the corresponding frame operator on the
+adjoint-lattice side.
+
+\begin{theorem}[Parameter stability]
+  \label{thm:HeisenbergGeneratorParameterStability}
+  For every rational \(\vartheta\) sufficiently close to \(\theta\),
+  \(B_\vartheta(\mathbf g)\) is invertible both on
+  \(L^2(\mathbb R)^r\) and on \(S_0(\mathbb R)^r\).  The tuple
+  \begin{equation}\label{eq:NearbyRationalDualGenerator}
+    \mathbf h_\vartheta
+      =\mathbf g\,B_\vartheta(\mathbf g)^{-1}
+  \end{equation}
+  is dual to \(\mathbf g\) for \(\Lambda_\vartheta\).  Moreover,
+  \begin{equation}\label{eq:NearbyDualGeneratorConvergence}
+    \|\mathbf h_\vartheta-\mathbf g\|_{S_0^r}\longrightarrow0
+    \qquad(\vartheta\to\theta).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Stability and invertibility are
+  \cite[Theorem~6.4]{JakobsenLuef2019}, which is the Heisenberg-module form
+  of the Feichtinger--Kaiblinger deformation theorem.  The coefficient
+  sequences of \(B_\vartheta(\mathbf g)\) vary continuously in their
+  \(\ell^1\)-Banach algebra because translations and modulations are
+  continuous on \(S_0\), with a common summable majorant on a compact
+  parameter interval.  At \(\vartheta=\theta\), the Parseval identity gives
+  \(B_\theta(\mathbf g)=1\).  Continuity of inversion in a unital Banach
+  algebra therefore gives
+  \(B_\vartheta(\mathbf g)^{-1}\to1\), which proves
+  \eqref{eq:NearbyDualGeneratorConvergence}.  The usual analysis--synthesis
+  identity proves that \eqref{eq:NearbyRationalDualGenerator} is the dual
+  tuple.
+\end{proof}
+
+\section{Approximation along continued fractions}
+
+Let \(p_n/q_n\) be the convergents of \(\theta\), omitting the initial term
+if its numerator is zero.  Use the balanced presentation
+\eqref{eq:BalancedRationalFactorization} and write
+\begin{equation}\label{eq:FiniteHeisenbergDimensionsAlongConvergents}
+  a_n=p_nq_n,\qquad
+  d_n=(p_nq_n)^2,\qquad
+  \vartheta_n=p_n/q_n.
+\end{equation}
+For the dual pair
+\((\mathbf g,\mathbf h_{\vartheta_n})\), define the finite tuples
+\begin{equation}\label{eq:FiniteHeisenbergGeneratorTuples}
+  \mathbf g_n^{\mathrm{fin}}
+     =\mathsf F_{a_n,d_n}\mathbf g,
+  \qquad
+  \mathbf h_n^{\mathrm{fin}}
+     =\mathsf F_{a_n,d_n}\mathbf h_{\vartheta_n}.
+\end{equation}
+
+\begin{theorem}[Finite generator approximation]
+  \label{thm:FiniteHeisenbergGeneratorApproximation}
+  For all sufficiently large \(n\), the coefficient matrix
+  \begin{equation}\label{eq:FiniteHeisenbergIdempotent}
+    e_n^{\mathrm{fin}}
+      =\mathbf E_{\Lambda_{d_n}}
+         (\mathbf g_n^{\mathrm{fin}},
+          \mathbf h_n^{\mathrm{fin}})
+      \in M_r(A_{\vartheta_n}^{(d_n)})
+  \end{equation}
+  is an idempotent and hence defines a finitely generated projective module
+  over the finite-dimensional algebra \(A_{\vartheta_n}^{(d_n)}\).
+
+  Put
+  \begin{align}
+    \mathbf k_n
+      &=d_n^{1/4}\mathsf Q_{d_n^{-1/2}}
+         \mathsf I_{d_n^{-1/2},d_n}
+         \mathbf g_n^{\mathrm{fin}},
+      \label{eq:ReconstructedFiniteGenerator}\\
+    \boldsymbol\ell_n
+      &=d_n^{1/4}\mathsf Q_{d_n^{-1/2}}
+         \mathsf I_{d_n^{-1/2},d_n}
+         \mathbf h_n^{\mathrm{fin}}.
+      \label{eq:ReconstructedFiniteDualGenerator}
+  \end{align}
+  Then
+  \begin{equation}\label{eq:FiniteGeneratorSZeroConvergence}
+    \|\mathbf k_n-\mathbf g\|_{S_0^r}
+      +\|\boldsymbol\ell_n-\mathbf g\|_{S_0^r}
+       \longrightarrow0.
+  \end{equation}
+  Consequently, after viewing the reconstructed vectors in the fixed
+  irrational Heisenberg module,
+  \begin{equation}\label{eq:FiniteGeneratorModuleNormConvergence}
+    \|\mathbf k_n-\mathbf g\|_{E_\theta}
+      +\|\boldsymbol\ell_n-\mathbf g\|_{E_\theta}
+       \longrightarrow0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Theorem~\ref{thm:HeisenbergGeneratorParameterStability} supplies a dual
+  pair for \(\Lambda_{\vartheta_n}\) once \(n\) is large.  Apply the dual-pair
+  form of Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization}; this gives
+  the idempotent \eqref{eq:FiniteHeisenbergIdempotent}.
+
+  Since \(a_n=d_n^{1/2}\), Definition
+  \ref{def:SamplingPeriodizationOperators} shows that multiplying the finite
+  tuple by \(d_n^{1/4}=a_n^{1/2}\) removes precisely the normalization in
+  \(\mathsf F_{a_n,d_n}\).  Therefore
+  \eqref{eq:ReconstructedFiniteGenerator} is the expression in
+  \eqref{eq:FiniteSamplingReconstructionLimit}, applied componentwise to
+  \(\mathbf g\), and hence \(\mathbf k_n\to\mathbf g\) in \(S_0^r\).
+
+  The reconstruction operators in
+  \eqref{eq:FiniteSamplingReconstructionLimit} are uniformly bounded on
+  \(S_0\); this is part of the proof of
+  \cite[Lemma~6.2]{JakobsenLuef2019}.  Combining this bound with
+  \eqref{eq:NearbyDualGeneratorConvergence} shows that
+  \(\boldsymbol\ell_n\to\mathbf g\) as well.  Finally, the coefficient map
+  \(S_0\times S_0\to\ell^1(\Lambda_\theta)\) is bounded, so for a constant
+  depending only on a neighborhood of \(\mathbf g\),
+  \[
+    \|\xi\|_{E_\theta}
+      =\|\langle\xi,\xi\rangle_\theta\|^{1/2}
+      \leq C\|\xi\|_{S_0}.
+  \]
+  This proves \eqref{eq:FiniteGeneratorModuleNormConvergence}.
+\end{proof}
+
+\begin{example}[Golden-mean dimensions]
+  Let \(\theta=(\sqrt5-1)/2\).  For the convergents
+  \[
+    \frac12,\quad\frac23,\quad\frac35,\quad\frac58,\ldots,
+  \]
+  the balanced construction gives
+  \[
+    d_n=(p_nq_n)^2:\qquad
+    4,\quad36,\quad225,\quad1600,\ldots.
+  \]
+  The rapid growth is not an invariant of the module and is not claimed to
+  be optimal.  It is the price of forcing the mesh \(d_n^{-1/2}\) and the
+  period \(d_n^{1/2}\) to be reciprocal in the elementary reconstruction
+  argument.
+\end{example}
+
+\begin{remark}[What has and has not converged]
+  \label{rem:FiniteGeneratorVersusModularConvergence}
+  Theorem~\ref{thm:FiniteHeisenbergGeneratorApproximation} proves three
+  concrete facts: the finite coefficient matrices are exact idempotents, the
+  reconstructed generators converge in \(S_0\), and hence they converge in
+  the fixed irrational module norm.  It does not construct connection
+  \(D\)-norms on the finite cyclic modules, nor modular tunnels joining them
+  to \(E_\theta\).  Consequently it does not assert
+  \[
+    \Lambda^{\mathrm{mod}}
+      (E_n^{\mathrm{fin}},E_\theta)\longrightarrow0.
+  \]
+  Proving that stronger statement would require compatibility of sampling
+  with the canonical connections and uniform compactness estimates for the
+  resulting finite \(D\)-norm balls.  The modular convergence of
+  Chapter~75 concerns continuous Heisenberg modules as the parameter varies
+  and cannot be substituted for these missing finite-dimensional estimates.
+\end{remark}
+
 \clearpage\thispagestyle{empty}
 \appendix
 

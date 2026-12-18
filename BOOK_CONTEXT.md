@@ -27,12 +27,12 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 75, **Modular Convergence of Heisenberg Modules**. Appendix A supplies the functional-
+through Chapter 77, **Finite Generator Approximation of Heisenberg Modules**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 651 pages.
+topologies. The current PDF has 663 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -507,6 +507,19 @@ deferred to a later part rather than mixed into this spectral narrative.
     finite anchor fields, and convergence in modular propinquity as the torus
     parameter varies.
 
+76. **Sampling and periodization of Heisenberg modules**: the three rational
+    realizations on the real line, a discrete subgroup and a finite cyclic
+    group; exact intertwining of time--frequency shifts; and the
+    Jakobsen--Luef theorem carrying Parseval and dual Gabor generators to
+    exact finite-dimensional projections and idempotents.
+
+77. **Finite generator approximation of Heisenberg modules**: balanced
+    rational presentations along continued-fraction convergents, stability
+    of dual Gabor generators, reconstruction from cyclic samples, and
+    convergence in the Feichtinger and fixed irrational module norms.  The
+    chapter explicitly distinguishes this generator theorem from any
+    unproved modular-propinquity convergence of finite metrized modules.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
@@ -516,8 +529,10 @@ book's derivation normalization. Chapter 73 integrates those connections to
 a horizontal Weyl action and proves the full metrized-quantum-vector-bundle
 axioms in the book's right-module conventions. Chapters 74--75 prove
 continuity of the resulting metrics and of the complete modules for the
-modular propinquity. Later chapters will develop the sampling and
-periodization bridge to finite matrix modules.
+modular propinquity. Chapters 76--77 then construct exact rational cyclic
+modules by sampling and periodization and prove generator-level convergence
+along the convergents of the irrational parameter.  They do not claim a
+finite-dimensional modular-propinquity theorem.
 
 ## Principal sources already used
 

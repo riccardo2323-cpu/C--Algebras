@@ -1,6 +1,6 @@
 # Current status and next work
 
-Last updated: 17 December 2026.
+Last updated: 18 December 2026.
 
 ## Completed
 
@@ -187,6 +187,17 @@ Last updated: 17 December 2026.
   approximation, and derives continuity of the standard right Heisenberg
   modules for the modular propinquity. The proof follows Latremoliere's
   Theorems 3.1 and 4.1 in the book's coordinates.
+- Chapter 76, **Sampling and Periodization of Heisenberg Modules**, specializes
+  Jakobsen--Luef's exact sampling and periodization theorems to the book's
+  rational-torus conventions. It separates the finite cyclic coefficient
+  algebra from the irreducible fuzzy fibre and proves the precise
+  intertwining formulas and transfer of Gabor idempotents.
+- Chapter 77, **Finite Generator Approximation of Heisenberg Modules**, uses
+  balanced rational presentations of the convergents, parameter stability
+  and finite reconstruction to obtain exact finite idempotents whose
+  reconstructed generators converge in `S_0` and in the fixed irrational
+  module norm. It explicitly does not claim modular-propinquity convergence
+  for finite metrized modules.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -212,7 +223,7 @@ Last updated: 17 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 651 PDF pages.
+- Current length: 663 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -221,11 +232,12 @@ Last updated: 17 December 2026.
 ## Immediate next block
 
 Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
-through Chapter 75. Chapters 74--75 prove continuity first of the `D`-norms
+through Chapter 77. Chapters 74--75 prove continuity first of the `D`-norms
 and then of the full right metrized Heisenberg modules for the modular
-propinquity. The next block is the finite sampling and periodization problem,
-using Jakobsen--Luef; it must distinguish the known sampling theorems from
-any new modular convergence statement for finite matrix modules.
+propinquity. Chapters 76--77 solve the finite sampling and periodization
+problem at the level established by Jakobsen--Luef: exact finite
+idempotents and convergence of reconstructed generators. A modular
+propinquity theorem for finite modules remains a separate, unproved target.
 
 The established Part VII block remains recorded below for dependency checks.
 
