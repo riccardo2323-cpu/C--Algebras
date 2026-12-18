@@ -149,6 +149,9 @@ tunnels, using Jackson and heat smoothing, a quadratic Fourier lift from a
 rational fibre, a smooth pivot, and radial graph-norm comparison. The
 algebraic tunnel seminorm, its bridge scale, both quotient graph norms, the
 module action estimate and the scalar tunnel are all written explicitly.
+The two directed reaches are proved separately on the self-adjoint
+Lip-unit balls, and the height is proved separately by Jackson density
+states supported in the one-level space of the smooth pivot.
 Chapter 68 converts the weighted matrix-coefficient estimate into the two
 directed Hausdorff bounds in the definition of tunnel separation, for
 arbitrary common source and test lifts, and combines this with the resulting

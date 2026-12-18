@@ -294,7 +294,11 @@ Fourier lift from a rational fibre, introduces a smooth pivot, and obtains an
 effective gradient and graph-norm tunnel of extent `O(q_n^(-2/3))`. The
 bridge scale and tunnel seminorm are explicit, the endpoint seminorms and
 graph norms are verified as quotient norms, and the module and inner-product
-inequalities are checked with fixed constants.
+inequalities are checked with fixed constants. The finite-to-continuous
+reach, continuous-to-finite reach, and height are now three separate
+estimates; no combined reach/height assertion is left implicit. The rational
+fibre quotient is denoted by `varpi_{p,q}`, while `rho_{p,q}` is reserved for
+the twist of the fuzzy spectral triple.
 
 Chapter 68, **A Global Spectral Upper Bound**, is complete. It uses both
 graph weights in the matrix coefficients of the Dirac dynamics and proves

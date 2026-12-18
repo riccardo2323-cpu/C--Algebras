@@ -15306,9 +15306,9 @@ They are respectively called the \textnormal{clock} and
   \]
   determines a surjective unital \(*\)-homomorphism
   \[
-    \rho_{p,q}\colon A_{p/q}\longrightarrow M_q(\mathbb C).
+    \varpi_{p,q}\colon A_{p/q}\longrightarrow M_q(\mathbb C).
   \]
-  Moreover, \(\rho_{p,q}\) is irreducible.
+  Moreover, \(\varpi_{p,q}\) is irreducible.
 \end{proposition}
 
 \begin{proof}
@@ -19527,7 +19527,7 @@ For integers \(R,K,q\) with \(K>\sqrt2\), put
 The quotient map \(A_{p/q}\to M_q(\mathbb C)\) intertwines the finite
 gauge action with the restriction of the continuous gauge action.  Hence
 \begin{equation}\label{eq:RationalQuotientLipContraction}
-  L_{p,q}(\rho_{p,q}(a))\leq L_{p/q}(a).
+  L_{p,q}(\varpi_{p,q}(a))\leq L_{p/q}(a).
 \end{equation}
 
 \section{Gaussian transport between rotation parameters}
@@ -35356,10 +35356,13 @@ quadratic if the element is first smoothed by the gauge heat semigroup.  For
   There is a universal constant \(C_H>0\) such that, for every
   self-adjoint Fourier polynomial \(b\in A_{p/q}\),
   \begin{align}
-    \|\rho_{p,q}(P_sb)-\rho_{p,q}(b)\|
+    \|P_sb-b\|
+      &\leq C_HsL_{p/q}^{\mathrm F}(b),
+      \label{eq:HeatRationalNormError}\\
+    \|\varpi_{p,q}(P_sb)-\varpi_{p,q}(b)\|
       &\leq C_HsL_{p/q}^{\mathrm F}(b),
       \label{eq:HeatFibreNormError}\\
-    L_{p,q}(\rho_{p,q}(P_sb))
+    L_{p,q}(\varpi_{p,q}(P_sb))
       &\leq\left(1+C_H\frac{h_q^2}{s^2}\right)
         L_{p/q}^{\mathrm F}(b).
       \label{eq:HeatFibreGradientError}
@@ -35370,14 +35373,15 @@ quadratic if the element is first smoothed by the gauge heat semigroup.  For
 \begin{proof}
   Component extraction with the skew-adjoint unitaries \(J_j\) gives
   \(\|\delta_jb\|\leq\|K(b)\|\).  Hence gauge displacement and the first
-  moment of \(g_s\) prove \eqref{eq:HeatFibreNormError}.
+  moment of \(g_s\) prove \eqref{eq:HeatRationalNormError}; contractivity
+  of the quotient map then gives \eqref{eq:HeatFibreNormError}.
 
   Write \(N_j=c_j^*c_j\).  Taylor's formula for the forward and backward
   differences, together with
   \([N_j,J_\ell]=-\delta_{j\ell}(c_j+c_j^*)\), gives
   \begin{equation}\label{eq:HeatFibreGradientExpansion}
-    G_{p,q}(\rho_{p,q}(P_sb))
-      =(\rho_{p,q}\otimes\mathrm{id})
+    G_{p,q}(\varpi_{p,q}(P_sb))
+      =(\varpi_{p,q}\otimes\mathrm{id})
        \left(K(P_sb)-\frac{h_q}{2}
        \sum_j[N_j,\delta_jK(P_sb)]+E_{q,s}(b)\right),
   \end{equation}
@@ -35451,7 +35455,7 @@ the canonical Fourier section of a sufficiently small window.
   \[
     b=\sum_{k\in S_R}a_k U^{k_1}V^{k_2}\in A_{p/q}
   \]
-  is self-adjoint, \(\rho_{p,q}(b)=a\), and
+  is self-adjoint, \(\varpi_{p,q}(b)=a\), and
   \begin{equation}\label{eq:QuadraticFourierFibreLift}
     L_{p/q}^{\mathrm F}(b)
       \leq\left(1+8\pi^2\frac{R^2}{q^2}\right)L_{p,q}(a).
@@ -35462,7 +35466,7 @@ the canonical Fourier section of a sufficiently small window.
   Since \(q>2R\), the displayed fibre monomials are distinct modulo \(q\)
   and orthogonal for the normalized trace.  Thus the reduction map is
   injective on their span.  The symmetry of \(S_R\) and
-  \(\rho_{p,q}(b^*-b)=a^*-a=0\) imply \(b=b^*\).
+  \(\varpi_{p,q}(b^*-b)=a^*-a=0\) imply \(b=b^*\).
 
   Put
   \[
@@ -35491,11 +35495,11 @@ the canonical Fourier section of a sufficiently small window.
   faithful and hence
   \begin{equation}\label{eq:RationalTranslatedFibreNorm}
     \|z\|=\sup_{x\in\mathbb T^2}
-      \|(\rho_{p,q}\otimes\mathrm{id})
+      \|(\varpi_{p,q}\otimes\mathrm{id})
         (\alpha_x\otimes\mathrm{id})(z)\|.
   \end{equation}
   Indeed, gauge averaging is faithful; on the amplification its range is
-  \(1\otimes M_4\), where \(\rho_{p,q}\otimes\mathrm{id}\) is faithful.
+  \(1\otimes M_4\), where \(\varpi_{p,q}\otimes\mathrm{id}\) is faithful.
   At every point of the grid \(h_q\mathbb Z^2\), the fibre in
   \eqref{eq:RationalTranslatedFibreNorm} is an inner translate of the
   fibre at zero: if \(r\) satisfies \(pr\equiv1\pmod q\), the two elementary
@@ -35506,7 +35510,7 @@ the canonical Fourier section of a sufficiently small window.
 
   Let
   \[
-    F(x)=(\rho_{p,q}\otimes\mathrm{id})
+    F(x)=(\varpi_{p,q}\otimes\mathrm{id})
       (\alpha_x\otimes\mathrm{id})(K_h(b)).
   \]
   Then \(\sup_x\|F(x)\|=M\), and \(F\) has degree at most \(R\) in
@@ -35808,61 +35812,161 @@ Proposition~\ref{prop:GradientTunnelData}.
 \end{proposition}
 
 \begin{proof}
-  We spell out the dependence which was qualitative in
-  Proposition~\ref{prop:GradientTunnelData}.  Smooth both endpoint
-  Lip-balls with \(\Psi_m\), where \(R=4m\).  Lemma
-  \ref{lem:GradientJacksonEstimates} costs \(C/R\).
-  In the continuous-to-fibre direction, transport the smoothed element to
-  \(A_{p/q}\), apply Lemma~\ref{lem:HeatBeforeFibreQuotient} with
-  \(s=R^{-1}\), and then take the fibre quotient.  In the reverse direction
-  use the exact Fourier section of
-  Lemma~\ref{lem:QuadraticFourierFibreLift}.  Both directions have norm
-  error \(C/R\) and seminorm loss
+  We verify the two directed reaches and the height separately.  Throughout
+  the proof let \(R=4m\), let
   \[
-    1+C\frac{R^2}{q^2}.
+    \eta_{R,q}=C_Q\frac{R^2}{q^2},
   \]
-  Divide the centered part by this factor.  The uniform radius estimate,
-  proved as in Lemma~\ref{lem:UniformCenteredLipRadius} using
-  \eqref{eq:GradientGaugeDisplacement}, shows that this rescaling costs at
-  most \(CR^2/q^2\) in norm.  Thus the two directed reach errors at the
-  rational step are bounded by
-  \(C(R^{-1}+R^2/q^2)\).
+  where \(C_Q\) dominates the constants in
+  \eqref{eq:HeatFibreGradientError} and
+  \eqref{eq:QuadraticFourierFibreLift}, and put
+  \(D_G=4\pi\sqrt2\).  If \(E_t\) denotes gauge averaging on the fuzzy,
+  rational, or continuous algebra under consideration, then
+  \eqref{eq:GradientGaugeDisplacement} and component extraction give
+  \begin{equation}\label{eq:GradientCenteredRadius}
+    E_t(c)=0
+      \quad\Longrightarrow\quad
+    \|c\|\leq D_GL(c),
+    \qquad L\in\{L_{p,q},L_t^{\mathrm F}\}.
+  \end{equation}
+  Indeed,
+  \(c=\int(c-\alpha_z(c))\,dz\), and
+  \(\operatorname{slen}(z)\leq\pi\sqrt2\).  The same argument applies to
+  \(L_{p,q}\).  Scalars are matched exactly below, so we may subtract the
+  scalar Fourier coefficient before using
+  \eqref{eq:GradientCenteredRadius}.
 
-  The gauge-equivariant Gaussian maps of
-  Theorem~\ref{thm:GaussianParameterTransport} are completely positive and
-  intertwine both derivations.  Their matrix amplifications therefore
-  contract the CAR gradient, so they transport the preceding targets from
-  \(p/q\) to \(\theta\) without increasing their seminorms.  All module
-  representations are now in the \(\lambda_t\)-coordinates intertwined by
-  \(\Theta_q\).  Proposition
-  \ref{prop:GaussianLeftRegularTransport}, with \(T=\Omega_q\) and
-  \(L=3q/8\), contributes
+  \emph{The directed reach from \(F_{p,q}\) to \(A_\theta\).}
+  Let \(a=a^*\) with \(L_{p,q}(a)\leq1\), and set
+  \(a_R=\mathcal J_m(a)\).  Lemma
+  \ref{lem:GradientJacksonEstimates} gives
   \[
-    C\left|\theta-\frac pq\right|(q+2R),
+    L_{p,q}(a_R)\leq1,
+    \qquad
+    \|a-a_R\|\leq\frac{C}{R}.
   \]
-  because the support of \(\Omega_q\) has radius at most \(3q/4\) in the
-  \(\ell^1\)-metric.  Choose \(j=\lfloor q/16\rfloor\).  The one-level set
-  of \(\Omega_q\) contains \(P_{2j}\), so the state approximation of
-  Chapter~28 gives height at most \(H_J(j,q)=O(q^{-1})\).  Lemma
-  \ref{lem:SmoothEffectivePivot} gives pivot commutator \(O(q^{-1})\) on
-  the target sets.  Consequently both directed reaches and the height of
-  the bridge
+  The element \(a_R\) is supported on \(S_R\).  By
+  Lemma~\ref{lem:QuadraticFourierFibreLift}, it has a self-adjoint lift
+  \(b_0\in A_{p/q}\) satisfying
+  \[
+    \varpi_{p,q}(b_0)=a_R,
+    \qquad
+    L_{p/q}^{\mathrm F}(b_0)\leq1+\eta_{R,q}.
+  \]
+  Match the scalar parts and divide the centered part of \(b_0\) by
+  \(1+\eta_{R,q}\); call the result \(b_1\).  Then
+  \[
+    L_{p/q}^{\mathrm F}(b_1)\leq1,
+    \qquad
+    \|b_0-b_1\|\leq D_G\eta_{R,q}
+  \]
+  by \eqref{eq:GradientCenteredRadius}.  Finally put
+  \(b=\Phi_{p/q,\theta}(b_1)\).  The Gaussian map and all its matrix
+  amplifications commute with the derivations, so
+  \(L_\theta^{\mathrm F}(b)\leq1\).
+
+  Under the no-wrap conditions displayed below,
+  \(\lambda_{p,q}(a_R)\Omega_q
+    =\lambda_{p/q}(b_0)\Omega_q\).
+  Insert successively \(a_R,b_0,b_1\), and \(b\) into the bridge term.
+  Proposition~\ref{prop:GaussianLeftRegularTransport} and
+  Lemma~\ref{lem:SmoothEffectivePivot} give
+  \begin{equation}\label{eq:EffectiveReachFiniteToContinuous}
+  \begin{split}
+   &\|\lambda_{p,q}(a)\Omega_q
+          -\Omega_q\lambda_\theta(b)\|\\
+   &\quad\leq
+      \|a-a_R\|+\|b_0-b_1\|\\
+   &\qquad+
+      \|(\lambda_{p/q}(b_1)-\lambda_\theta(b))\Omega_q\|
+      +\|[\Omega_q,\lambda_\theta(b)]\|\\
+   &\quad\leq C\left(
+      \frac1R+\frac{R^2}{q^2}+\frac1q
+      +\left|\theta-\frac pq\right|(q+2R)\right).
+  \end{split}
+  \end{equation}
+  This proves one directed-reach estimate for every self-adjoint
+  \(L_{p,q}\)-unit element, with a self-adjoint
+  \(L_\theta^{\mathrm F}\)-unit target.
+
+  \emph{The directed reach from \(A_\theta\) to \(F_{p,q}\).}
+  Let \(b=b^*\) with \(L_\theta^{\mathrm F}(b)\leq1\), and put
+  \(b_R=\mathcal J_m(b)\).  Then
+  \[
+    L_\theta^{\mathrm F}(b_R)\leq1,
+    \qquad
+    \|b-b_R\|\leq\frac{C}{R}.
+  \]
+  Set \(c_0=\Phi_{\theta,p/q}(b_R)\) and
+  \(c_1=P_{R^{-1}}c_0\).  Gaussian transport contracts the flat gradient,
+  while Lemma~\ref{lem:HeatBeforeFibreQuotient} gives
+  \[
+    \|c_1-c_0\|\leq\frac{C}{R},
+    \qquad
+    L_{p,q}(\varpi_{p,q}(c_1))\leq1+\eta_{R,q}.
+  \]
+  Match the scalar part and divide the centered part of
+  \(a_0=\varpi_{p,q}(c_1)\) by \(1+\eta_{R,q}\); denote the result by \(a\).
+  Then \(L_{p,q}(a)\leq1\) and
+  \(\|a-a_0\|\leq D_G\eta_{R,q}\).  Since the heat operator preserves the
+  Fourier window, no wrap-around occurs and
+  \(\lambda_{p,q}(a_0)\Omega_q
+    =\lambda_{p/q}(c_1)\Omega_q\).  Inserting
+  \(a_0,c_1,c_0\), and \(b_R\) yields
+  \begin{equation}\label{eq:EffectiveReachContinuousToFinite}
+  \begin{split}
+   &\|\lambda_{p,q}(a)\Omega_q
+          -\Omega_q\lambda_\theta(b)\|\\
+   &\quad\leq
+      \|a-a_0\|+\|c_1-c_0\|\\
+   &\qquad+
+      \|(\lambda_{p/q}(c_0)-\lambda_\theta(b_R))\Omega_q\|
+      +\|[\Omega_q,\lambda_\theta(b_R)]\|+\|b_R-b\|\\
+   &\quad\leq C\left(
+      \frac1R+\frac{R^2}{q^2}+\frac1q
+      +\left|\theta-\frac pq\right|(q+2R)\right).
+  \end{split}
+  \end{equation}
+  Thus the reverse directed reach has the same bound.
+
+  \emph{The height.}
+  Let \(j\leq q/16\).  Theorem
+  \ref{thm:JacksonStateRealization}, in the left-regular coordinates,
+  assigns to every state \(\varphi\) at either endpoint a density
+  \(D_{\varphi,j}\) supported in \(P_{2j}\), whose restriction is the state
+  \(\varphi\circ\mathcal J_j\).  The coordinate-changing unitaries are
+  diagonal, so this support statement is unchanged.  By
+  Lemma~\ref{lem:GradientJacksonEstimates},
+  \[
+    \operatorname{mk}_{L}
+      (\varphi,\varphi\circ\mathcal J_j)
+       \leq\frac{C}{j}
+       \leq C_HH_J(j,q)
+  \]
+  for one fixed \(C_H\) and for \(L=L_{p,q}\) or
+  \(L=L_\theta^{\mathrm F}\).  Lemma
+  \ref{lem:SmoothEffectivePivot} gives
+  \(\Omega_qP_{2j}=P_{2j}\), so cyclicity of the trace shows that every
+  \(D_{\varphi,j}\) defines a one-level state for \(\Omega_q\).  Hence each
+  endpoint state lies within \(C_HH_J(j,q)\) of the restriction of a
+  one-level state.  Conversely, every restriction of a one-level state is
+  already an endpoint state.  The two directed Hausdorff distances in the
+  definition of height are therefore bounded by \(C_HH_J(j,q)\).
+
+  Equations \eqref{eq:EffectiveReachFiniteToContinuous},
+  \eqref{eq:EffectiveReachContinuousToFinite}, and the preceding height
+  estimate prove separately that both directed reaches and the height of
   \[
     \bigl(\mathcal B(\ell^2(\mathbb Z^2)),
       \lambda_{p,q},\lambda_\theta,\Omega_q\bigr)
   \]
-  are bounded, after increasing the fixed constant \(C_B\) once, by
-  \[
-    \beta_q=C_B\left(
-      \frac1R+\frac{R^2}{q^2}+\frac1q
-      +\left|\theta-\frac pq\right|(q+2R)+H_J(j,q)
-    \right).
-  \]
-  Lemma~\ref{lem:EffectiveBridgeToTunnel} now shows that the explicit
-  seminorm \eqref{eq:EffectiveAlgebraTunnelSeminorm} has the endpoint
-  gradient seminorms as its quotient seminorms and extent at most
-  \(4\beta_q\).
-  Choose
+  are at most \(\beta_q\), once \(C_B\) is chosen larger than the fixed
+  constants displayed above.  Lemma~\ref{lem:EffectiveBridgeToTunnel}
+  therefore applies to the explicit seminorm
+  \eqref{eq:EffectiveAlgebraTunnelSeminorm}, giving the endpoint gradient
+  seminorms as quotient seminorms and extent at most \(4\beta_q\).
+
+  It remains only to verify the size conditions.  Choose
   \[
     R=4\left\lfloor\frac{q^{2/3}}{64}\right\rfloor,
     \qquad j=\left\lfloor\frac q{16}\right\rfloor.
