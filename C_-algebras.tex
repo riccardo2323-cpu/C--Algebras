@@ -36593,14 +36593,17 @@ canonical connections have constant curvature, and their time--frequency
 realization makes both their metric geometry and their finite-dimensional
 approximations accessible.
 
-The construction will be organized in three layers.  We first pass from the
-Schr\"odinger time--frequency representation to lattice actions and
-Gabor frames.  We then construct the standard right
-\(A_\theta^\infty\)-modules, identify their trace dimensions and Chern
-numbers with the coordinates fixed in Chapters~40--42, and recover the
-Morita equivalences of Chapter~14 from explicit bimodules.  Finally, the
-canonical connections will be used to define metrized quantum vector bundles
-and to compare them with the modular Gromov--Hausdorff propinquity.
+We proceed in four stages.  First, the Schr\"odinger time--frequency
+representation leads to lattice actions and Gabor frames.  Second, we
+construct the standard right modules over \(A_\theta^\infty\).  Their trace
+dimensions and Chern numbers are identified with the coordinates of
+Chapters 40--42, while explicit bimodules recover the Morita equivalences of
+Chapter~14.  Third, canonical connections define metrized quantum vector
+bundles and prove their continuity for the modular Gromov--Hausdorff
+propinquity.  Finally, sampling and periodization produce exact modules over
+finite cyclic models.  The last objective is to determine whether these
+finite metrized modules converge to the irrational Heisenberg module in
+modular propinquity.
 
 Our conventions remain those of the preceding chapters: modules are right
 modules, their Hermitian forms are linear in the second variable, and
@@ -36611,13 +36614,14 @@ This requires a systematic translation of the sources.  The concrete module
 formulas are taken principally from Polishchuk--Schwarz
 \cite[Section~1.1]{PolishchukSchwarz2003}, checked against the general
 Heisenberg-module construction of Rieffel~\cite{Rieffel1988}.  The metric
-part will follow Latr\'emoli\`ere
+continuous theory follows Latr\'emoli\`ere
 \cite{Latremoliere2020Heisenberg,Latremoliere2019Modular,
 Latremoliere2020HeisenbergConvergence}, translated from left to right
-modules.  Sampling and periodization will later connect the continuous
-modules to finite matrix models, following Jakobsen--Luef
-\cite{JakobsenLuef2019}.  These foundational results are known; any later
-quantitative strengthening will be stated separately from them.
+modules.  The exact sampling, periodization and generator-reconstruction
+results follow Jakobsen--Luef~\cite{JakobsenLuef2019}.  These sources do not,
+however, establish modular-propinquity convergence of the resulting finite
+cyclic modules.  The final chapters isolate the additional connection,
+compactness and tunnel estimates required for that problem.
 
 \chapter{Weyl Operators and Gabor Frames}
 \label{chap:WeylGaborFrames}
@@ -39404,7 +39408,397 @@ For the dual pair
   resulting finite \(D\)-norm balls.  The modular convergence of
   Chapter~75 concerns continuous Heisenberg modules as the parameter varies
   and cannot be substituted for these missing finite-dimensional estimates.
+  The following chapters address this gap, beginning with an intrinsic
+  finite-difference geometry on the sampled projective modules.
 \end{remark}
+
+\chapter[Finite-Difference Geometry of Heisenberg Modules]
+{Finite-Difference Geometry on Sampled Heisenberg Modules}
+\label{chap:FiniteDifferenceSampledHeisenbergModules}
+
+Chapter~77 constructed exact finite projective modules, but convergence of
+their generators supplied no metric on those modules.  We now provide such a
+metric directly from the finite gauge action.  Every statement in this
+chapter is finite-dimensional or follows from an explicit identity.  In
+particular, no modular-convergence theorem is assumed.
+
+There is an unavoidable distinction from Chapter~72.  A nontrivial finite
+cyclic gauge action has difference quotients rather than infinitesimal
+derivations, so its product rule is twisted.  The appropriate finite
+connection is consequently a twisted Grassmann connection.  We shall prove
+that the ambient difference norm nevertheless satisfies all the axioms of a
+right module \(D\)-norm.  We shall then identify precisely the additional
+uniform estimate required to compare it with the continuous canonical
+connection.
+
+The coefficient matrices in Chapters~76--77 were written in the left-module
+convention of Jakobsen--Luef.  In this chapter we pass to the opposite
+coefficient algebra as explained there and then suppress the word
+``opposite''.  Thus all modules below are right modules, consistently with
+Chapters~71--75.
+
+\section{The finite gauge calculus}
+
+Fix a rational factorization
+\[
+  \vartheta=\frac aM=\frac bN,
+  \qquad d=aN=bM,
+\]
+as in \eqref{eq:RationalSamplingFactorization}, and put
+\[
+  B_d=A_\vartheta^{(d)},
+  \qquad U_d=\pi_d(a,0),
+  \qquad V_d=\pi_d(0,b).
+\]
+The orders of \(U_d\) and \(V_d\) are respectively \(N\) and \(M\).
+
+\begin{lemma}[Finite Fourier basis]
+  \label{lem:FiniteHeisenbergCoefficientFourierBasis}
+  The family
+  \[
+    \{U_d^kV_d^l:(k,l)\in\mathbb Z_N\times\mathbb Z_M\}
+  \]
+  is an orthogonal basis of \(B_d\) for the normalized matrix trace
+  \(\tau_d=d^{-1}\operatorname{Tr}\).  Consequently, for
+  \((r,s)\in\mathbb Z_N\times\mathbb Z_M\), the formula
+  \begin{equation}\label{eq:FiniteHeisenbergGaugeAction}
+    \beta_{r,s}(U_d^kV_d^l)
+      =\exp\!\left(2\pi i\left(\frac{rk}{N}+\frac{sl}{M}\right)\right)
+        U_d^kV_d^l
+  \end{equation}
+  defines an action by trace-preserving *-automorphisms of \(B_d\).
+  Its fixed-point algebra is \(\mathbb C1\).
+\end{lemma}
+
+\begin{proof}
+  A time--frequency shift \(\pi_d(x,\omega)\) has zero matrix trace unless
+  \(x=\omega=0\) in \(\mathbb Z_d\).  Indeed, a nonzero translation has
+  zero diagonal, while for zero translation and nonzero modulation the
+  trace is a complete geometric sum.  Since \(ak=0\) in \(\mathbb Z_d\)
+  exactly when \(k=0\) in \(\mathbb Z_N\), and similarly \(bl=0\) exactly
+  when \(l=0\) in \(\mathbb Z_M\), the displayed monomials are mutually
+  orthogonal.  They span the algebra generated by \(U_d,V_d\), hence form a
+  basis.
+
+  Formula \eqref{eq:FiniteHeisenbergGaugeAction} multiplies each twisted
+  Fourier monomial by a character.  It therefore respects products and
+  adjoints and defines a group action.  Trace preservation is immediate from
+  the Fourier basis.  An element fixed by the two coordinate generators has
+  only its \((0,0)\)-coefficient, and is therefore scalar.
+\end{proof}
+
+Put
+\[
+  \alpha_{d,1}=\beta_{1,0},\qquad
+  \alpha_{d,2}=\beta_{0,1},\qquad
+  h_{d,1}=\frac{2\pi}{N},\qquad
+  h_{d,2}=\frac{2\pi}{M}.
+\]
+For \(j=1,2\), define
+\begin{equation}\label{eq:FiniteHeisenbergForwardBackwardDifferences}
+  \Delta_{d,j}^+
+    =\frac{\alpha_{d,j}-\operatorname{id}}{h_{d,j}},
+  \qquad
+  \Delta_{d,j}^-
+    =\frac{\operatorname{id}-\alpha_{d,j}^{-1}}{h_{d,j}},
+\end{equation}
+and
+\begin{equation}\label{eq:FiniteHeisenbergLipNorm}
+  L_d(x)=
+  \max_{j=1,2}\max\{\|\Delta_{d,j}^+x\|,
+                       \|\Delta_{d,j}^-x\|\}.
+\end{equation}
+
+\begin{theorem}[Finite coefficient geometry]
+  \label{thm:FiniteHeisenbergCoefficientGeometry}
+  The pair \((B_d,L_d)\) is a Leibniz compact quantum metric space.
+  More precisely,
+  \begin{align}
+    L_d(x^*)&=L_d(x),
+      \label{eq:FiniteHeisenbergLipStar}\\
+    L_d(xy)&\leq \|x\|L_d(y)+L_d(x)\|y\|,
+      \label{eq:FiniteHeisenbergLipLeibniz}
+  \end{align}
+  and \(L_d(x)=0\) precisely when \(x\in\mathbb C1\).
+\end{theorem}
+
+\begin{proof}
+  The automorphisms are isometric.  Direct expansion gives the exact twisted
+  rules
+  \begin{align}
+    \Delta_{d,j}^+(xy)
+      &=x\Delta_{d,j}^+(y)
+        +\Delta_{d,j}^+(x)\alpha_{d,j}(y),
+        \label{eq:FiniteHeisenbergForwardProductRule}\\
+    \Delta_{d,j}^-(xy)
+      &=x\Delta_{d,j}^-(y)
+        +\Delta_{d,j}^-(x)\alpha_{d,j}^{-1}(y).
+        \label{eq:FiniteHeisenbergBackwardProductRule}
+  \end{align}
+  Taking norms proves \eqref{eq:FiniteHeisenbergLipLeibniz}.  Moreover,
+  \(\Delta_{d,j}^\pm(x^*)\) is the adjoint of
+  \(\Delta_{d,j}^\pm(x)\), so \eqref{eq:FiniteHeisenbergLipStar} holds.
+  The kernel statement follows from
+  Lemma~\ref{lem:FiniteHeisenbergCoefficientFourierBasis}.
+
+  It remains only to verify the metric condition.  On the finite-dimensional
+  real space \((B_d)_{\mathrm{sa}}/\mathbb R1\), the seminorm induced by
+  \(L_d\) is a norm.  Its unit ball is therefore compact, and the usual
+  finite-dimensional characterization of Lip-norms shows that the
+  Monge--Kantorovich metric of \(L_d\) induces the weak-star topology on the
+  state space.  Thus \((B_d,L_d)\) is a Leibniz compact quantum metric space.
+\end{proof}
+
+\section{A genuine \texorpdfstring{\(D\)}{D}-norm on every finite module}
+
+Let \(e\in M_r(B_d)\) be an idempotent and put
+\[
+  E_e=eB_d^r.
+\]
+This is a finite-dimensional right Hilbert \(B_d\)-module for the restriction
+of the standard inner product
+\[
+  \langle\xi,\eta\rangle
+    =\sum_{k=1}^r\xi_k^*\eta_k.
+\]
+Apply \(\alpha_{d,j}\) and \(\Delta_{d,j}^\pm\) componentwise to \(B_d^r\),
+even though they need not preserve \(E_e\).
+
+\begin{definition}\label{def:FiniteHeisenbergAmbientDNorm}
+  For \(\xi\in E_e\), set
+  \begin{equation}\label{eq:FiniteHeisenbergAmbientDNorm}
+    D_{d,e}(\xi)
+      =\max\left\{
+         \|\xi\|,
+         \max_{j=1,2}\max\{
+           \|\Delta_{d,j}^+\xi\|,
+           \|\Delta_{d,j}^-\xi\|
+         \}
+       \right\}.
+  \end{equation}
+\end{definition}
+
+\begin{theorem}[Finite sampled metrized module]
+  \label{thm:FiniteSampledMetrizedHeisenbergModule}
+  The tuple
+  \[
+    (E_e,\langle\cdot,\cdot\rangle,D_{d,e},B_d,L_d)
+  \]
+  is a right metrized quantum vector bundle in the sense of
+  Definition~\ref{def:RightMetrizedQuantumVectorBundle}.  In particular,
+  for \(x\in B_d\) and \(\xi,\eta\in E_e\),
+  \begin{align}
+    D_{d,e}(\xi x)
+      &\leq(\|x\|+L_d(x))D_{d,e}(\xi),
+      \label{eq:FiniteHeisenbergDNormModuleLeibniz}\\
+    \max\{L_d(\operatorname{Re}\langle\xi,\eta\rangle),
+           L_d(\operatorname{Im}\langle\xi,\eta\rangle)\}
+      &\leq2D_{d,e}(\xi)D_{d,e}(\eta).
+      \label{eq:FiniteHeisenbergDNormInnerLeibniz}
+  \end{align}
+\end{theorem}
+
+\begin{proof}
+  The norm in \eqref{eq:FiniteHeisenbergAmbientDNorm} dominates the module
+  norm and is finite and continuous on the finite-dimensional space \(E_e\).
+  Its closed unit ball is therefore compact.
+
+  The product rules
+  \eqref{eq:FiniteHeisenbergForwardProductRule}--
+  \eqref{eq:FiniteHeisenbergBackwardProductRule}, applied componentwise, give
+  \[
+    \|\Delta_{d,j}^\pm(\xi x)\|
+      \leq\|\xi\|\,\|\Delta_{d,j}^\pm x\|
+        +\|\Delta_{d,j}^\pm\xi\|\,\|x\|.
+  \]
+  Taking the maximum proves
+  \eqref{eq:FiniteHeisenbergDNormModuleLeibniz}.
+
+  Write \(\alpha_{d,j}^+=\alpha_{d,j}\) and
+  \(\alpha_{d,j}^-=\alpha_{d,j}^{-1}\).  A direct cancellation gives
+  \begin{equation}\label{eq:FiniteHeisenbergInnerProductDifferenceRule}
+    \Delta_{d,j}^\pm\langle\xi,\eta\rangle
+      =\langle\xi,\Delta_{d,j}^\pm\eta\rangle
+       +\langle\Delta_{d,j}^\pm\xi,
+                \alpha_{d,j}^\pm\eta\rangle.
+  \end{equation}
+  The Hilbert-module Cauchy--Schwarz inequality and isometry of
+  \(\alpha_{d,j}^\pm\) imply
+  \[
+    L_d(\langle\xi,\eta\rangle)
+      \leq2D_{d,e}(\xi)D_{d,e}(\eta).
+  \]
+  Since \(L_d(z^*)=L_d(z)\), both the real and imaginary parts have
+  \(L_d\)-seminorm no larger than \(L_d(z)\).  This proves
+  \eqref{eq:FiniteHeisenbergDNormInnerLeibniz}, and all the axioms of
+  Definition~\ref{def:RightMetrizedQuantumVectorBundle} follow.
+\end{proof}
+
+For the sequence of Chapter~77, let
+\[
+  B_n=A_{\vartheta_n}^{(d_n)},
+  \qquad E_n^{\mathrm{fin}}=e_n^{\mathrm{fin}}B_n^r,
+\]
+after the fixed passage to right-module coefficients.  The theorem equips
+every sufficiently large \(E_n^{\mathrm{fin}}\) with a genuine finite
+\(D\)-norm.  This closes the first, purely finite-dimensional, gap in
+Remark~\ref{rem:FiniteGeneratorVersusModularConvergence}.  It does not yet
+compare these \(D\)-norms for different \(n\).
+
+\section{Twisted Grassmann connections}
+
+The ambient differences need not preserve \(E_e\).  Their Grassmann
+compressions do.
+
+\begin{definition}\label{def:FiniteTwistedGrassmannConnection}
+  For \(\xi\in E_e\), put
+  \begin{equation}\label{eq:FiniteTwistedGrassmannConnection}
+    \nabla_{d,e,j}^\pm\xi
+      =e\Delta_{d,j}^\pm\xi,
+    \qquad j=1,2.
+  \end{equation}
+\end{definition}
+
+\begin{proposition}[Exact twisted connection identities]
+  \label{prop:FiniteTwistedGrassmannIdentities}
+  For \(\xi\in E_e\), \(x\in B_d\), and \(j=1,2\),
+  \begin{align}
+    \nabla_{d,e,j}^\pm(\xi x)
+      &=\xi\Delta_{d,j}^\pm(x)
+        +\nabla_{d,e,j}^\pm(\xi)\alpha_{d,j}^\pm(x),
+        \label{eq:FiniteTwistedGrassmannLeibniz}\\
+    \Delta_{d,j}^\pm\xi
+      &=\nabla_{d,e,j}^\pm\xi
+        +(\Delta_{d,j}^\pm e)\alpha_{d,j}^\pm(\xi).
+        \label{eq:FiniteTwistedGrassmannDecomposition}
+  \end{align}
+  If
+  \[
+    K_d(e)=\max_{j=1,2}\max\{
+      \|\Delta_{d,j}^+e\|,\|\Delta_{d,j}^-e\|\}
+  \]
+  and
+  \[
+    \widetilde D_{d,e}(\xi)
+      =\max\left\{\|\xi\|,
+          \max_{j,\pm}\|\nabla_{d,e,j}^\pm\xi\|\right\},
+  \]
+  then
+  \begin{equation}\label{eq:FiniteAmbientCompressedDNormComparison}
+    \widetilde D_{d,e}(\xi)
+       \leq\max\{1,\|e\|\}D_{d,e}(\xi),
+    \qquad
+    D_{d,e}(\xi)
+       \leq(1+K_d(e))\widetilde D_{d,e}(\xi).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Apply the componentwise product rules to \(\xi x\) and use \(e\xi=\xi\)
+  to obtain \eqref{eq:FiniteTwistedGrassmannLeibniz}.  Applying the same
+  rules to \(e\xi=\xi\) gives
+  \[
+    \Delta_{d,j}^\pm(e\xi)
+      =e\Delta_{d,j}^\pm\xi
+       +(\Delta_{d,j}^\pm e)\alpha_{d,j}^\pm(\xi),
+  \]
+  which is \eqref{eq:FiniteTwistedGrassmannDecomposition}.  The first
+  inequality in \eqref{eq:FiniteAmbientCompressedDNormComparison} follows
+  from \(\|e\Delta\xi\|\leq\|e\|\,\|\Delta\xi\|\).  The decomposition and
+  isometry of \(\alpha_{d,j}^\pm\) give
+  \[
+    \|\Delta_{d,j}^\pm\xi\|
+      \leq\|\nabla_{d,e,j}^\pm\xi\|+K_d(e)\|\xi\|,
+  \]
+  proving the second inequality.
+\end{proof}
+
+Thus ambient and Grassmann difference norms are equivalent for each fixed
+finite module.  For a sequence, however, uniform equivalence requires
+uniform bounds on \(\|e_n^{\mathrm{fin}}\|\) and
+\(K_{d_n}(e_n^{\mathrm{fin}})\).  This is not a consequence of convergence
+of the generators in the unweighted \(S_0\)-norm.
+
+\section{Why generator convergence is not enough}
+
+The last warning can be made precise already in the continuous basic module.
+
+\begin{lemma}[The \(S_0\)-norm does not control the connection]
+  \label{lem:SZeroDoesNotControlHeisenbergConnection}
+  There is a sequence \((f_k)\) in \(\mathcal S(\mathbb R)\) such that
+  \[
+    \|f_k\|_{S_0}\longrightarrow0,
+    \qquad
+    \liminf_{k\to\infty}D_\theta^{0,1}(f_k)>0.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Choose nonzero \(g\in\mathcal S(\mathbb R)\) and set
+  \(f_k=k^{-1}M_kg\).  Modulation is isometric on \(S_0\), so
+  \(\|f_k\|_{S_0}=k^{-1}\|g\|_{S_0}\to0\).  On the other hand,
+  \[
+    \nabla_1^0f_k
+      =iM_kg+\frac1{2\pi k}M_kg'.
+  \]
+  Hence \(\|\nabla_1^0f_k\|_2\to\|g\|_2\).  Taking \(a=1\) in
+  \eqref{eq:HeisenbergInnerProductTraceCharacterization} shows that the
+  Heisenberg-module norm dominates the ordinary \(L^2\)-norm.  Formula
+  \eqref{eq:CanonicalHeisenbergDNormInfinitesimal} therefore gives
+  \[
+    \liminf_{k\to\infty}D_\theta^{0,1}(f_k)
+      \geq\|g\|_2>0.
+  \]
+\end{proof}
+
+The correct analytic topology must control one derivative and one moment.
+For a finite tuple \(\boldsymbol\xi\) of Schwartz functions, put
+\begin{equation}\label{eq:WeightedSZeroOneNorm}
+  \|\boldsymbol\xi\|_{S_0^{(1)}}
+    =\|\boldsymbol\xi\|_{S_0}
+      +\|\boldsymbol\xi'\|_{S_0}
+      +\|x\boldsymbol\xi\|_{S_0}.
+\end{equation}
+
+\begin{proposition}[A sufficient topology for the continuous \(D\)-norm]
+  \label{prop:WeightedSZeroControlsContinuousDNorm}
+  Fix \(\theta\) and a nonfree Heisenberg module \(E_\theta^{m,n}\).  There
+  is a constant \(C_{\theta,m,n}>0\) such that, on its Schwartz core,
+  \begin{equation}\label{eq:WeightedSZeroContinuousDNormBound}
+    D_\theta^{m,n}(\boldsymbol\xi)
+      \leq C_{\theta,m,n}
+        \|\boldsymbol\xi\|_{S_0^{(1)}}.
+  \end{equation}
+  Consequently, convergence in \(S_0^{(1)}\) implies convergence for the
+  continuous connection \(D\)-norm.
+\end{proposition}
+
+\begin{proof}
+  The coefficient map from \(S_0\times S_0\) to the \(\ell^1\)-coefficient
+  algebra is bounded, as used in the proof of
+  Theorem~\ref{thm:FiniteHeisenbergGeneratorApproximation}.  Hence the module
+  norm is bounded by a constant times the \(S_0\)-norm.  On the Schwartz
+  core, Definition~\ref{def:CanonicalHeisenbergConnection} gives
+  \[
+    \nabla_1^0\boldsymbol\xi
+      =\frac1{2\pi}\boldsymbol\xi',
+    \qquad
+    \nabla_2^0\boldsymbol\xi
+      =\frac{in}{m+n\theta}x\boldsymbol\xi.
+  \]
+  Apply the module-norm estimate to \(\boldsymbol\xi\),
+  \(\boldsymbol\xi'\), and \(x\boldsymbol\xi\), and use
+  Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula}.  This proves
+  \eqref{eq:WeightedSZeroContinuousDNormBound}.
+\end{proof}
+
+We have therefore reached a sharp division of labor.  The finite modules
+now possess honest \(D\)-norms and twisted Grassmann connections.  To compare
+them with \(E_\theta^{m,n}\), the next step is not another abstract
+compactness argument: it is a strengthened sampling theorem in the weighted
+space \(S_0^{(1)}\), together with uniform control of
+\(K_{d_n}(e_n^{\mathrm{fin}})\).  Neither estimate is asserted in this
+chapter.
 
 \clearpage\thispagestyle{empty}
 \appendix

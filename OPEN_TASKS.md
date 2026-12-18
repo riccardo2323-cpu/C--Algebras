@@ -198,6 +198,13 @@ Last updated: 18 December 2026.
   reconstructed generators converge in `S_0` and in the fixed irrational
   module norm. It explicitly does not claim modular-propinquity convergence
   for finite metrized modules.
+- Chapter 78, **Finite-Difference Geometry on Sampled Heisenberg Modules**,
+  constructs the finite cyclic gauge Lip-norm, proves all right module
+  `D`-norm axioms on the sampled projective modules, and derives the exact
+  twisted Grassmann identities. It proves that ordinary `S_0` convergence is
+  insufficient for connection convergence and identifies weighted
+  `S_0^{(1)}` convergence and uniform bounds on the finite idempotent
+  differences as the next two analytic targets.
 - Appendix A now contains the functional-analytic background used in the
   main text, including locally convex and Frechet spaces, with proofs and
   references to Conway and Folland.
@@ -223,7 +230,7 @@ Last updated: 18 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 663 PDF pages.
+- Current length: 669 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -231,13 +238,16 @@ Last updated: 18 December 2026.
 
 ## Immediate next block
 
-Part VIII, **Heisenberg Modules and Modular Geometry**, is now complete
-through Chapter 77. Chapters 74--75 prove continuity first of the `D`-norms
+Part VIII, **Heisenberg Modules and Modular Geometry**, is in progress
+through Chapter 78. Chapters 74--75 prove continuity first of the `D`-norms
 and then of the full right metrized Heisenberg modules for the modular
 propinquity. Chapters 76--77 solve the finite sampling and periodization
 problem at the level established by Jakobsen--Luef: exact finite
-idempotents and convergence of reconstructed generators. A modular
-propinquity theorem for finite modules remains a separate, unproved target.
+idempotents and convergence of reconstructed generators. Chapter 78 gives
+the finite modules genuine metric geometry and isolates, without assuming,
+the strengthened weighted sampling estimate and the uniform control of
+finite projection differences needed next. The finite modular-propinquity
+theorem remains the intended conclusion of Part VIII.
 
 The established Part VII block remains recorded below for dependency checks.
 

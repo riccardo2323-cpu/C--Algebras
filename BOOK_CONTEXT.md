@@ -26,13 +26,14 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 77, **Finite Generator Approximation of Heisenberg Modules**. Appendix A supplies the functional-
+through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is in
+progress through Chapter 78, **Finite-Difference Geometry on Sampled
+Heisenberg Modules**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 663 pages.
+topologies. The current PDF has 669 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -520,6 +521,14 @@ deferred to a later part rather than mixed into this spectral narrative.
     chapter explicitly distinguishes this generator theorem from any
     unproved modular-propinquity convergence of finite metrized modules.
 
+78. **Finite-difference geometry on sampled Heisenberg modules**: the finite
+    cyclic gauge calculus and its Leibniz Lip-norm, genuine right module
+    `D`-norms on every sampled projective module, exact twisted Grassmann
+    identities, and the uniform projection-difference estimate required for
+    convergence.  The chapter also proves that unweighted `S_0` convergence
+    does not control the connection and identifies the weighted
+    `S_0^{(1)}` topology that does.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
@@ -532,7 +541,10 @@ continuity of the resulting metrics and of the complete modules for the
 modular propinquity. Chapters 76--77 then construct exact rational cyclic
 modules by sampling and periodization and prove generator-level convergence
 along the convergents of the irrational parameter.  They do not claim a
-finite-dimensional modular-propinquity theorem.
+finite-dimensional modular-propinquity theorem. Chapter 78 equips those
+finite modules with intrinsic difference `D`-norms and isolates the two
+remaining uniform estimates; Part VIII remains in progress toward the
+finite modular-convergence theorem.
 
 ## Principal sources already used
 
