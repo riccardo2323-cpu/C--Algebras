@@ -40722,7 +40722,7 @@ Let
 \[
   \mathbb B_n=\{\eta:D_{d_n,e_n^{\mathrm{fin}}}(\eta)\leq1\}.
 \]
-There are maps \(\mathcal I_n:E_n^{\mathrm{fin}}\to E_\theta^{m,n}\) such that
+There are maps \(\mathcal I_n:E_n^{\mathrm{fin}}\to E_\theta^{m,\nu}\) such that
 \begin{equation}\label{eq:Chapter80GraphBallTransfer}
   \sup_{\eta\in\mathbb B_n}
   \inf_{\xi\in\mathbb B_\theta}
@@ -40794,6 +40794,33 @@ choose \(n\) so that the fixed-window identification has error
 
 \section{The modular convergence theorem}
 
+\begin{lemma}[Jackson truncation on the continuous module]
+\label{lem:Chapter80ContinuousJackson}
+For the same product Jackson kernels as in Lemma~
+\ref{lem:Chapter80JacksonGraphBall}, the torus action on
+\(E_\theta^{m,\nu}\) defines contractions \(P_{\theta,R}\) satisfying
+\[
+ \|\xi-P_{\theta,R}\xi\|
+ \leq \frac CR D_\theta(\xi),
+ \qquad
+ D_\theta(P_{\theta,R}\xi)\leq D_\theta(\xi).
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(P_{\theta,R}\) as convolution of the two coordinate torus actions
+with the positive product Jackson kernel.  The kernel has mass one, so the
+operator is contractive.  Telescoping the coordinate action gives
+\[
+ \|\alpha_{s,t}(\xi)-\xi\|
+ \leq |s|\,\|\nabla_1\xi\|+|t|\,\|\nabla_2\xi\|,
+\]
+and the two first moments of the kernel are bounded by \(C/R\).  Averaging
+proves the norm estimate.  The canonical torus action commutes with the two
+covariant derivatives, hence convolution commutes with them and cannot
+increase their maximum; this proves the second estimate.
+\end{proof}
+
 \begin{lemma}[Finite-window modular bridge]
 \label{lem:Chapter80FiniteWindowModularBridge}
 Fix \(R\).  There are finite sets of anchors
@@ -40849,9 +40876,10 @@ paired anchor sets.
 Every inner product of two anchors is a Fourier polynomial supported in
 \(S_R-S_R\).  By Proposition~\ref{prop:Chapter80FiniteBaseBridge} and the
 finite-window continuity theorem, its bridge seminorm is at most
-\(\delta_{n,R}\).  Finally, the Jackson estimate gives, for every vector in
-either graph ball, a vector in the corresponding finite-window space within
-\(C/R\) in module norm.  Since the modular Monge--Kantorovich metric is
+\(\delta_{n,R}\).  Finally, Lemmas~\ref{lem:Chapter80JacksonGraphBall} and
+\ref{lem:Chapter80ContinuousJackson} give, for every vector in either graph
+ball, a vector in the corresponding finite-window space within \(C/R\) in
+module norm.  Since the modular Monge--Kantorovich metric is
 dominated by the module norm, the transported finite nets have imprint at most
 \(C/R+\delta_{n,R}\).  This proves all assertions.
 \end{proof}
