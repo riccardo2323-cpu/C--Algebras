@@ -40487,7 +40487,7 @@ one common bridge, anchors from the smoothed lifts, and two directed modular
 reach estimates.  These are the subject of the next chapter.
 
 \clearpage\thispagestyle{empty}
-+% Capitolo 80 -- frammento da inserire dopo il Capitolo 79.
+% Capitolo 80 -- inserito dopo il Capitolo 79.
 % Il capitolo usa le definizioni di B_d, L_d, E_d^{fin} e D_{d,e}
 % introdotte nei Capitoli 76--79.
 
@@ -40551,6 +40551,21 @@ and the averaging map
       \vartheta_\psi(b_\psi)\right)\right)_\chi.
 \end{equation}
 
+For \(\chi\in\Xi_{p,q}\), define the block transport
+\[
+  \tau_\chi\bigl((b_\psi)_\psi\bigr)_\psi
+   =\vartheta_\psi^{-1}
+      \vartheta_{\psi-\chi}(b_{\psi-\chi}).
+\]
+Thus \(\tau_\chi\) permutes the central blocks and uses the fixed
+clock--shift identifications inside each block.  In these coordinates
+\[
+  E_d=\frac1{|\Xi_{p,q}|}\sum_{\chi\in\Xi_{p,q}}\tau_\chi.
+\]
+The transports \(\tau_\chi\) are the gauge transports followed by the
+monomial phase correction described below; in particular they preserve the
+Fourier multipliers defining \(L_d\).
+
 \begin{lemma}[Central averaging]
 \label{lem:Chapter80CentralAveraging}
 The map \(E_d:B_d\to J_d(M_q)\) is unital and completely positive.  There is
@@ -40566,10 +40581,8 @@ restricted seminorm is exactly the finite fuzzy seminorm \(L_{p,q}\).
 \end{lemma}
 
 \begin{proof}
-The map in \eqref{eq:Chapter80CentralAverage} is the average of the
-blockwise *-isomorphisms obtained by transporting one central block to
-another and then returning to the diagonal copy.  Hence it is unital and
-completely positive.
+The displayed formula is the average of the block transports \(\tau_\chi\),
+so it is unital and completely positive.
 
 Let \(\alpha_{r,s}\) be the gauge action of Chapter~78.  For every
 \(\chi\in\Xi_{p,q}\) there is a gauge element \(z_\chi=(r_\chi,s_\chi)\) which
@@ -40591,10 +40604,11 @@ The telescoping identity for the finite action gives
 \]
 The scalar phases occurring when a gauge automorphism changes the chosen
 clock--shift generators are removed by the corresponding monomial inner
-automorphism inside the corner.  On Fourier monomials this correction is
-again a gauge character, so it is isometric for every difference quotient.
-Thus the transported maps used in \eqref{eq:Chapter80CentralAverage} satisfy
-the same estimate.  After transporting all blocks to the reference block and averaging, this
+automorphism inside the corner.  On a Fourier monomial this correction only
+multiplies the coefficient by a scalar of modulus one.  Consequently
+\(\tau_\chi\) is isometric for each of the four difference quotients.  The
+transported blocks therefore satisfy the same estimate.  After transporting
+all blocks to the reference block and averaging, this
 becomes
 \[
   \|b-E_d(b)\|
@@ -40706,16 +40720,18 @@ of the finite-dimensional space
 The dimension of \(V_{n,R}\) is bounded by a constant depending only on
 \(R\) and \(r\), not on \(n\).
 
-For fixed \(R\), let \(\Phi_{n,R}\) be the coefficient identification which
-sends each monomial \(U_{d_n}^kV_{d_n}^l\), with \(|k|,|l|\le 3R\), to the
-corresponding monomial \(U_\theta^kV_\theta^l\).  For large \(n\) this is
-well-defined because reduction modulo the finite orders is injective on the
-fixed window.  Define \(\mathcal I_n\) on \(V_{n,R}\) by applying
-\(\Phi_{n,R}\) componentwise and then multiplying by the continuous
-projection with the corresponding truncated Fourier coefficients.  The
-finite-window continuity theorem~\ref{thm:FiniteWindowContinuity} therefore
-gives uniform convergence of the norms, inner products and difference
-quotients under \(\mathcal I_n\).  Thus the
+For fixed \(R\), one must first apply the central expectation \(E_{d_n}\)
+and then identify the diagonal block with \(M_{q_n}(\mathbb C)\).  Only
+after this reduction do we use the finite-window bridge to
+\(A_\theta\).  More precisely, let \(\Phi_{n,R}\) denote the composition
+of this reduction with the coefficient identification which sends each
+monomial \(U_{q_n}^kV_{q_n}^l\), with \(|k|,|l|\le 3R\), to the corresponding
+monomial in the rational rotation algebra.  The finite-window bridge then
+identifies that monomial with the corresponding monomial of \(A_\theta\).
+Reduction modulo the finite orders is injective on the fixed window for large
+\(n\).  The theorem~\ref{thm:FiniteWindowContinuity} gives uniform
+convergence of the norms, inner products and difference quotients under this
+two-step identification.  Thus the
 unit balls of \(V_{n,R}\) admit finite \(\varepsilon\)-nets with cardinality
 independent of \(n\).  First choose \(R\) so that \(C/R<\varepsilon/3\), then
 choose \(n\) so that the fixed-window identification has error
@@ -40739,16 +40755,21 @@ of Chapter~79.  Then
 \end{theorem}
 
 \begin{proof}
-Fix \(\varepsilon>0\).  By Proposition~
-\ref{prop:Chapter80UniformGraphBallCompactness}, choose a finite family of
-anchors in the continuous \(D\)-unit ball and co-anchors in the finite
-\(D\)-unit ball with imprint less than \(\varepsilon/3\), for all large
-\(j\).  The weighted \(S_0^{(1)}\)-convergence of the reconstructed
-generators from Chapter~79 implies convergence of every inner product of
-these finitely many anchors in the finite-window Fourier topology.  By
-Proposition~\ref{prop:Chapter80FiniteBaseBridge}, their bridge seminorms are
-less than \(\varepsilon/3\) for all sufficiently large \(j\).  Hence the
-modular reach is less than \(\varepsilon/3\).
+Fix \(\varepsilon>0\).  First choose \(R\) so large that the Jackson and
+projection tails in Proposition~\ref{prop:Chapter80UniformGraphBallCompactness}
+are less than \(\varepsilon/6\).  The resulting fixed-window spaces have
+uniformly bounded dimension, so choose a finite \(\varepsilon/6\)-net in the
+continuous unit ball of that window.  Transport its points to the finite
+window by the two-step map used in the proof of Proposition~
+\ref{prop:Chapter80UniformGraphBallCompactness}, and normalize them by the
+finite and continuous \(D\)-norms.  The uniform convergence on the fixed
+window gives anchor/co-anchor pairs with imprint less than \(\varepsilon/3\).
+
+Their inner products are finite Fourier polynomials with support bounded in
+terms of \(R\).  The finite-window bridge theorem and Proposition~
+\ref{prop:Chapter80FiniteBaseBridge} therefore give bridge seminorm less than
+\(\varepsilon/3\) for every such pair, for all sufficiently large \(j\).
+Hence the modular reach is less than \(\varepsilon/3\).
 
 The base bridge length is also less than \(\varepsilon/3\) by
 \eqref{eq:Chapter80BaseBridgeLength}.  Therefore the resulting modular
