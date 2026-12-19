@@ -1,3 +1,11 @@
+NOTA DI REVISIONE (19 dicembre 2026)
+
+Questa lista descrive la versione provvisoria ormai rimossa. Il Capitolo 80
+è stato riscritto e non contiene più il teorema di convergenza né il blocco
+Laplaciano/calore qui criticato. Il file resta come traccia dell'audit, non
+come elenco di correzioni ancora da applicare. Lo stato corrente è descritto
+in AGGIORNAMENTO_PARTE_VIII.md.
+
 Ho riletto il Capitolo 80 integralmente. Il controllo formale è positivo: non risultano etichette duplicate, riferimenti LaTeX mancanti o ambienti `proof` non chiusi. Però la dimostrazione matematica del teorema finale non è ancora completa. Restano questi punti.
 
 ### 1. Problema fondamentale: il Laplaciano non è definito

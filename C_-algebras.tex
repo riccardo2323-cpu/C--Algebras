@@ -40153,191 +40153,9 @@ compressions do.
   proving the second inequality.
 \end{proof}
 
-\begin{lemma}[Uniform curvature bound for the finite Grassmann connection]
-\label{lem:UniformFiniteGrassmannCurvature}
-For \(\varepsilon,\delta\in\{+,-\}\),
-\[
-\bigl[\nabla_{d,e,1}^{\varepsilon},
-      \nabla_{d,e,2}^{\delta}\bigr]\xi
-=e(\Delta_{d,1}^{\varepsilon}e)
-  \alpha_{d,1}^{\varepsilon}(\Delta_{d,2}^{\delta}\xi)
--e(\Delta_{d,2}^{\delta}e)
-  \alpha_{d,2}^{\delta}(\Delta_{d,1}^{\varepsilon}\xi).
-\]
-Consequently,
-\[
-\bigl\|[\nabla_{d,e,1}^{\varepsilon},
-      \nabla_{d,e,2}^{\delta}]\xi\bigr\|
-\leq 2\|e\|K_d(e)(1+K_d(e))\widetilde D_{d,e}(\xi).
-\]
-\end{lemma}
-
-\begin{proof}
-Apply the twisted product rule twice.  Since the two ambient gauge actions
-commute, the terms
-\(e\Delta_{d,1}^{\varepsilon}\Delta_{d,2}^{\delta}\xi\) and
-\(e\Delta_{d,2}^{\delta}\Delta_{d,1}^{\varepsilon}\xi\) cancel, leaving the
-displayed formula.  By
-\eqref{eq:FiniteAmbientCompressedDNormComparison},
-\[
-\|\Delta_{d,j}^{\pm}\xi\|
-\leq(1+K_d(e))\widetilde D_{d,e}(\xi).
-\]
-The gauge actions are isometric, so the triangle inequality gives the stated
-bound.  For \(e=e_n^{\mathrm{fin}}\), the uniform coefficient estimate of
-Theorem~\ref{thm:UniformFiniteHeisenbergProjectionDifferences} makes the
-right-hand side uniform in \(n\).
-\end{proof}
-
-\begin{lemma}[Heat-filter commutator identity]
-\label{lem:FiniteGrassmannHeatCommutator}
-Let
-\[
-\mathcal L_e=(\nabla_{d,e,1})^*\nabla_{d,e,1}
- +(\nabla_{d,e,2})^*\nabla_{d,e,2},
-\qquad H_t=e^{-t\mathcal L_e}.
-\]
-Then
-\[
-\nabla_{d,e,j}H_t\xi-H_t\nabla_{d,e,j}\xi
-=-\int_0^t e^{-(t-s)\mathcal L_e}
-[\nabla_{d,e,j},\mathcal L_e]e^{-s\mathcal L_e}\xi\,ds.
-\]
-Consequently, \(H_t\) is exactly contractive for the graph norm
-\(\max\{\|\xi\|,\|\nabla_{d,e,1}\xi\|,\|\nabla_{d,e,2}\xi\|\}\)
-only if the corresponding commutators vanish, or satisfy an additional
-dissipativity identity.  A curvature bound alone does not imply this.
-\end{lemma}
-
-\begin{proof}
-Differentiate
-\[
-F(s)=e^{-(t-s)\mathcal L_e}\nabla_{d,e,j}e^{-s\mathcal L_e}\xi.
-\]
-The fundamental theorem of calculus gives the displayed integral identity.
-The Hilbert-module norm of \(H_t\xi\) is contractive because \(\mathcal L_e\)
-is positive, but the derivative terms contain the integral commutator.  Thus
-their norm is not bounded by the initial derivative norm unless that
-commutator is controlled separately; bounded curvature only bounds
-\([\nabla_1,\nabla_2]\), not \([\nabla_j,\mathcal L_e]\).
-\end{proof}
-
- \begin{lemma}[Uniform commutator bound for the connection Laplacian]
- \label{lem:UniformFiniteConnectionLaplacianCommutator}
- Assume that
- \[
- \sup_n\|e_n^{\mathrm{fin}}\|<\infty,\qquad
- \sup_n\max_{j,\pm}\|\Delta_{d_n,j}^{\pm}e_n^{\mathrm{fin}}\|<\infty,
- \]
- and that the same holds with one or two successive finite differences
- applied to \(e_n^{\mathrm{fin}}\).  Then there is a constant \(C\),
- independent of \(n\), such that
- \[
- \bigl\|[\nabla_{d_n,e_n^{\mathrm{fin}},j}^{\varepsilon},
- \mathcal L_{e_n^{\mathrm{fin}}}]\xi\bigr\|
- \leq C\,\widetilde D_{d_n,e_n^{\mathrm{fin}}}(\xi)
- \qquad(j=1,2,\ \varepsilon=\pm).
- \]
- The hypotheses hold for the sampled idempotents, by the weighted
- \(\ell^1_4\)-coefficient estimate.
- \end{lemma}
-
- \begin{proof}
- Expand
- \(\mathcal L_e=\sum_k\nabla_k^*\nabla_k\) and use
- \[
- [\nabla_j,\nabla_k^*\nabla_k]
-   =[\nabla_j,\nabla_k^*]\nabla_k
-     +\nabla_k^*[\nabla_j,\nabla_k].
- \]
- Applying the twisted product rule to each term shows that
- \([\nabla_j,\nabla_k]\xi\) is a sum of terms
- \[
- e(\Delta_j e)\alpha_j(\Delta_k\xi),
- \qquad
- e(\Delta_k e)\alpha_k(\Delta_j\xi),
- \]
- plus terms containing one second difference of \(e\) multiplied by \(\xi\).
- The same expansion with the adjoint finite difference gives
- \([\nabla_j,\nabla_k^*]\).  Every coefficient multiplying a first
- difference of \(\xi\) is bounded by a product of \(\|e\|\) and
- \(\|\Delta_\ell e\|\); every zeroth-order coefficient is bounded by
- \(\|e\|\), \(\|\Delta_\ell e\|\), and
- \(\|\Delta_\ell\Delta_m e\|\).  Therefore
- \[
- \|[\nabla_j,\mathcal L_e]\xi\|
- \leq C\left(
- 1+\max_\ell\|\Delta_\ell e\|
-   \max_{\ell,m}\|\Delta_\ell\Delta_m e\|
-   \max_\ell\|\Delta_\ell e\|^2\right)
- \widetilde D_e(\xi).
- \]
- For \(e=e_n^{\mathrm{fin}}\), each displayed coefficient is uniformly
- bounded because a finite difference multiplies the Fourier coefficient at
- \((k,l)\) by a symbol of absolute value at most \(C(1+|k|+|l|)\), while
- the \(\ell^1_4\)-bound is uniform.  This proves the claim.
- \end{proof}
-
- \begin{corollary}[Controlled, rather than exact, heat contraction]
- \label{cor:FiniteGrassmannHeatControlledContraction}
- Under the hypotheses of
- Lemma~\ref{lem:UniformFiniteConnectionLaplacianCommutator}, there is a
- constant \(C\), independent of \(n\), such that
- \[
-   \widetilde D_{d_n,e_n^{\mathrm{fin}}}(H_t\xi)
-   \leq (1+Ct)\,
-      \widetilde D_{d_n,e_n^{\mathrm{fin}}}(\xi),
-   \qquad t\geq0.
- \]
- In particular, for \(t=R^{-2}\) the graph-norm loss is \(O(R^{-2})\).
- \end{corollary}
-
- \begin{proof}
- The zeroth-order term is contractive.  For each \(j\), the heat-filter
- identity and the commutator bound give
- \[
- \|\nabla_jH_t\xi\|
- \leq \|H_t\nabla_j\xi\|
- +\int_0^t C\widetilde D_e(e^{-s\mathcal L_e}\xi)\,ds.
- \]
- Applying the same estimate first on a finite spectral subspace and then by
- finite-dimensional approximation, or equivalently using Gronwall's
- inequality, gives
- \(\widetilde D_e(H_t\xi)\leq e^{Ct}\widetilde D_e(\xi)\).
- On \(0\leq t\leq1\), convexity gives
- \[
-   e^{Ct}\leq 1+(e^C-1)t.
- \]
- Thus, after replacing the constant by \(C_1=e^C-1\), one obtains the
- claimed form \(e^{Ct}\leq1+C_1t\).  This is the only range used below.
- \end{proof}
-
- \begin{corollary}[Heat approximation in the module norm]
- \label{cor:FiniteGrassmannHeatApproximation}
- Under the same hypotheses, the intrinsic heat filter satisfies
- \[
-   \|\xi-H_t\xi\|
-   \leq \sqrt{t}\,
-   \left(\|\nabla_{d,e,1}\xi\|^2+
-         \|\nabla_{d,e,2}\xi\|^2\right)^{1/2}
-   \leq \sqrt{2t}\,\widetilde D_{d,e}(\xi).
- \]
- Thus \(t=R^{-2}\) gives a graph-ball approximation error \(O(R^{-1})\).
- \end{corollary}
-
- \begin{proof}
- On the finite-dimensional Hilbert-module completion, the positive operator
- \(\mathcal L_e\) has spectral resolution.  For every spectral value
- \(\lambda\geq0\),
- \[
- |1-e^{-t\lambda}|\leq\sqrt{t\lambda}.
- \]
- Functional calculus therefore gives
- \(\|1-H_t\|\leq\sqrt t\,\|\mathcal L_e^{1/2}\|\) on each vector, while
- \(\|\mathcal L_e^{1/2}\xi\|^2
- =\|\nabla_1\xi\|^2+\|\nabla_2\xi\|^2\).  This proves the estimate.
- \end{proof}
-
+The preceding comparison is the only one needed here.  No Laplacian is
+associated canonically with the max-form \(D\)-norm, and no heat-semigroup
+contraction is used below.
 Thus ambient and Grassmann difference norms are equivalent for each fixed
 finite module.  For a sequence, however, uniform equivalence requires
 uniform bounds on \(\|e_n^{\mathrm{fin}}\|\) and
@@ -40517,7 +40335,7 @@ For \(\vartheta\) sufficiently close to \(\theta\), put
 Then \(\mathbf g_\vartheta^{\mathrm P}\) is a Parseval multi-window Gabor
 frame for \(\Lambda_\vartheta\), and
 \[
- \|\mathbf g_\vartheta^{\mathrm P}-\mathbf g\|_{\mathcal S,s}	o0
+ \|\mathbf g_\vartheta^{\mathrm P}-\mathbf g\|_{\mathcal S,s}\to0
  \quad(s\in\mathbb N).
 \]
 The same convergence holds in every weighted \(S_0\)-seminorm used in the
@@ -40836,994 +40654,391 @@ The same notation is used entrywise for matrices.
   \eqref{eq:FiniteAmbientCompressedDNormComparison}.
 \end{proof}
 
-The two analytic obstructions identified at the end of Chapter~78 are now
-removed.  The finite cyclic modules have uniformly comparable ambient and
-Grassmann geometries, while their distinguished generators admit smooth
-lifts converging in the continuous connection \(D\)-norm.  What has not yet
-been proved is convergence in modular propinquity: that conclusion requires
-one common bridge, anchors from the smoothed lifts, and two directed modular
-reach estimates.  These are the subject of the next chapter.
+The two analytic estimates isolated at the end of Chapter~78 are now proved.
+The finite cyclic modules have uniformly comparable ambient and Grassmann
+geometries, while their distinguished generators admit smooth lifts
+converging in the continuous connection \(D\)-norm.  These facts give
+fixed-window control, but they do not yet identify the finite Grassmann
+connection with the canonical Heisenberg connection on the whole module.
+The next chapter computes the missing zero-order connection term and states
+the additional uniform estimate required for modular convergence.
 
 \clearpage\thispagestyle{empty}
-% Capitolo 80 -- inserito dopo il Capitolo 79.
-% Il capitolo usa le definizioni di B_d, L_d, E_d^{fin} e D_{d,e}
-% introdotte nei Capitoli 76--79.
+% Chapter 80 replaces the provisional finite-to-irrational argument.
+% It records exactly what the preceding approximation theorems prove and
+% isolates the additional connection estimates needed for modular convergence.
 
-\chapter{Finite Heisenberg Modules and Modular Convergence}
-\label{chap:FiniteHeisenbergModularConvergence}
+\chapter[Connection Coordinates and the Finite Modular Problem]
+{Connection Coordinates and the Finite Modular Problem}
+\label{chap:FiniteHeisenbergModularProblem}
 
-We now complete the passage from the finite sampled Heisenberg modules to the
-irrational Heisenberg module.  The proof has two independent parts.  First we
-remove the redundant central blocks in the concrete cyclic representation.
-Second we combine the resulting base bridge with the uniform graph-ball
-estimate of Chapter~79.
+The sampled modules of Chapters~76--79 are exact finite projective modules,
+and their distinguished generators converge in a topology controlling one
+derivative and one moment.  This does not yet imply convergence for the
+modular propinquity.  The missing point is geometric rather than
+finite-dimensional: after a Heisenberg module is written as the range of a
+projection, its canonical connection is not, in general, the bare
+Grassmann connection of that projection.
 
-Throughout the chapter, \(p/q\) is reduced, \(q\geq2\), and the balanced
-presentation is
-\[
-  N=pq,\qquad M=q^2,qquad d=(pq)^2.
-\]
-We write \(B_d=A_{p/q}^{(d)}\) for the finite algebra generated by the
-cyclic shifts \(U_d,V_d\), and \(L_d\) for the finite gauge seminorm of
-Chapter~78.
+This chapter makes the discrepancy explicit.  We first compute the
+canonical connection in Parseval-frame coordinates.  We then show what the
+finite-difference calculus actually converges to on every fixed Fourier
+window and formulate the corrected discrete connection.  The last section
+reduces finite-to-irrational modular convergence to one precise uniform
+approximation statement.  No convergence theorem is asserted before that
+statement has been proved.
 
-For the sequence used below we use the abbreviations
-\begin{equation}
-  D_n:=D_{d_n,e_n^{\mathrm{fin}}},\qquad
-  \widetilde D_n:=\widetilde D_{d_n,e_n^{\mathrm{fin}}},\qquad
-  D_\theta:=D_\theta^{m,\nu}.
-  \label{eq:Chapter80DNormAbbreviations}
+\section{Canonical connections in Parseval-frame coordinates}
+
+Let \(E=E_\theta^{m,\nu}\), let
+\(\nabla_1,\nabla_2\) be the canonical connection of Chapter~72, and choose a
+smooth finite Parseval frame \(g_1,\ldots,g_r\) in \(E\).  Thus
+\begin{equation}\label{eq:Chapter80ParsevalReconstruction}
+  \xi=\sum_{k=1}^r g_k\langle g_k,\xi\rangle_\theta
+  \qquad(\xi\in E).
 \end{equation}
-Whenever a finite Fourier window is fixed,
-\(\operatorname{coeff}_{M}^{(n)}\) denotes coordinate extraction in the
-basis \(\{U_{d_n}^{k}V_{d_n}^{l}:|k|,|l|\leq M\}\), and \(Q_M\) denotes the
-coordinate projection onto this window.  These are notational conventions
-only; they do not identify the finite and continuous modules.
-
-\begin{lemma}[Finite-window continuity on the full sampled algebra]
-\label{lem:Chapter80FullSampledFiniteWindowContinuity}
-Fix a finite set \(S\subset\mathbb Z^2\). For
+Put
 \[
-A_{n,S}x=e_n^{\mathrm{fin}}
-\sum_{(k,l)\in S}x_{k,l}U_{d_n}^kV_{d_n}^l,
+  p=(\langle g_i,g_k\rangle_\theta)_{i,k}
+     \in M_r(A_\theta^\infty)
 \]
-the norms, the four Grassmann difference quotients, and all pairwise
-inner-product coefficients converge uniformly on bounded coefficient sets
-to the corresponding quantities for
-\[
-A_{\theta,S}x=e_\theta
-\sum_{(k,l)\in S}x_{k,l}W_\theta(k,l).
-\]
-\end{lemma}
-
-\begin{proof}
- The central decomposition makes the norm of \(B_{d_n}\) the maximum of the
- matrix-fibre norms.  We make the choice of roots explicit.  If
- \(\chi=(a,b)\in\mathbb Z_p\times\mathbb Z_q\), put
- \[
-   \alpha_a=e^{i\phi_a/q},\qquad \beta_b=e^{i\psi_b/q},
- \]
- where \(e^{i\phi_a}\) and \(e^{i\psi_b}\) are the prescribed central
- scalars in the \(\chi=(a,b)\) fibre, with
- \(\phi_a,\psi_b\in(-\pi,\pi]\).  Thus
- \(\alpha_a^q\) and \(\beta_b^q\) are exactly those central scalars, and
- \[
-   |\alpha_a-\alpha_0|,\ |\beta_b-\beta_0|
-       \leq \frac{2\pi}{q}.
- \]
- With the reference clock \(D_q\) and shift \(C_q\), the fibre
- identification can therefore be chosen so that
- \[
-   \vartheta_\chi(U_{d_n})=\alpha_aD_q,\qquad
-   \vartheta_\chi(V_{d_n})=\beta_bC_q .
- \]
- For \((k,l)\in S\), telescoping gives the concrete estimate
- \[
- \left\|\alpha_a^k\beta_b^lD_q^kC_q^l-D_q^kC_q^l\right\|
- \leq \frac{2\pi}{q}(|k|+|l|).
- \]
- Consequently every polynomial supported in \(S\), and each of its four
- difference quotients (which only multiplies its Fourier coefficients by
- bounded characters), differs from the reference-fibre polynomial by at most
- \[
-   \frac{2\pi}{q}\sum_{(k,l)\in S}|x_{k,l}|(|k|+|l|).
- \]
-
-The reference fibre converges to the irrational polynomial by
-Theorem~\ref{thm:FiniteWindowContinuity}. The weighted coefficient estimate
-of Lemma~\ref{lem:Chapter80WeightedFiniteWindow} gives convergence of the
-projection coefficients and their four difference quotients in weighted
-\(\ell^1\). Multiplication by the fixed polynomial and the same argument
-applied to products give convergence of the norms, differences, and all
-inner products.
-
- For completeness, the last assertion is a convolution estimate.  If
- \(a_n=\sum a_n(u)W_n(u)\) and \(b_n=\sum b_n(v)W_n(v)\), then
- \[
-   a_n^*b_n=\sum_w c_n(w)W_n(w),\qquad
-   c_n(w)=\sum_u\overline{a_n(u)}\,b_n(u+w)\,\sigma_n(u,w),
- \]
- with \(|\sigma_n(u,w)|=1\).  Hence, for the weighted norm
- \(\|c\|_{\ell^1_2}=\sum_w(1+|w|)^2|c(w)|\),
- \[
- \|a_n^*b_n-a^*b\|_{\ell^1_2}
- \leq \|a_n-a\|_{\ell^1_2}\|b_n\|_{\ell^1_2}
-       \|a\|_{\ell^1_2}\|b_n-b\|_{\ell^1_2}.
- \]
- The uniform \(\ell^1_4\)-bound from
- Lemma~\ref{lem:Chapter80WeightedFiniteWindow} makes the right-hand side
- tend to zero; the finite-window norm estimate then gives convergence of the
- corresponding inner products, not merely of the individual derivatives.
-\end{proof}
-
-\section{The central-block reduction}
-
-\subsection{Equivariant replacement of the sampled idempotent}
-
-The sampled idempotent need not be equivariant for the central block
-permutation.  We therefore replace it by an explicitly equivariant idempotent
-before constructing the modular bridge.  Fix a reference character
-\(\chi_0\in\Xi_{p,q}\), write
-\(e_{n,0}=z_{\chi_0}e_n^{\mathrm{fin}}z_{\chi_0}\), and choose, for every
-\(\chi\in\Xi_{p,q}\), a gauge element \(g_\chi\) carrying \(\chi_0\) to
-\(\chi\).  Define
-\begin{equation}\label{eq:Chapter80EquivariantIdempotent}
-  \widehat e_n
-   =\bigoplus_{\chi\in\Xi_{p,q}}
-      \beta_{g_\chi}^{(r)}(e_{n,0}).
-\end{equation}
-Here \(\beta^{(r)}\) denotes the componentwise gauge action on
-\(M_r(B_{d_n})\).  The finite module used below is
-\(\widehat E_n=\widehat e_nB_{d_n}^r\).
-
-\begin{lemma}[Equivariance of the replacement]
-\label{lem:Chapter80EquivariantReplacement}
-The element \(\widehat e_n\) is an idempotent and, after choosing the
-\(g_\chi\) compatibly with the block labels, the block transports satisfy
-\[
- \beta_{g_\chi}^{(r)}(\widehat e_{n,\psi})
-   =\widehat e_{n,\psi+\chi}.
-\]
-Consequently the induced transports on \(\widehat E_n\) are genuine module
-isometries and preserve the four finite difference seminorms.
-\end{lemma}
-
-\begin{proof}
-Each \(\beta_{g_\chi}^{(r)}\) is a unital *-automorphism, so every summand
-in \eqref{eq:Chapter80EquivariantIdempotent} is an idempotent supported on an
-orthogonal central projection.  Their direct sum is therefore an idempotent.
-Compatibility of the chosen representatives gives the displayed covariance.
-Gauge actions commute with the finite difference quotients, hence the induced
-maps on the ranges of the idempotents preserve the module norm and all four
-difference seminorms.
-\end{proof}
-
-\begin{lemma}[Covariance of the sampled coefficient idempotent]
-\label{lem:Chapter80SampledIdempotentCovariance}
-Let \(\operatorname{ev}_\chi:B_{d_n}\to B_{d_n,\chi}\simeq M_{q_n}(\mathbb C)\)
-be the central fibre representations.  For every \(\chi\) there is a
-*-isomorphism \(\varphi_\chi:B_{d_n,\chi_0}\to B_{d_n,\chi}\) such that
-\[
- \operatorname{ev}_\chi(e_n^{\mathrm{fin}})
- =\varphi_\chi^{(r)}\bigl(\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})\bigr).
-\]
-Consequently all central fibres have the same matrix rank and the original
-finite module is isomorphic, as a right Hilbert module, to \(\widehat E_n\).
-With the compatible choice of the \(g_\chi\), the direct-sum formula
-\eqref{eq:Chapter80EquivariantIdempotent} is exactly
-\(\widehat e_n=e_n^{\mathrm{fin}}\), so no change of the finite module is
-needed after the replacement.
-\end{lemma}
-
-\begin{proof}
-The central fibre representations are determined by the clock--shift
-relations and by the scalar values of \(U_{d_n}^{q_n}\) and
-\(V_{d_n}^{q_n}\).  Changing these values changes only boundary phases.
-Conjugating the cyclic shift by the diagonal unitary
-\(\operatorname{diag}(1,\lambda,\ldots,\lambda^{q_n-1})\), together with
-the corresponding scalar roots, gives the required *-isomorphism
-\(\varphi_\chi\).
-
-By the finite Gabor coefficient formula and
-\eqref{eq:FiniteGaborCoefficientAliasingFormula}, there are matrices
-\(C_n(k,l)\in M_r(\mathbb C)\), independent of the central character, such
-that
-\[
- e_n^{\mathrm{fin}}
-   =\sum_{k\in\mathbb Z_{N_n}}
-      \sum_{l\in\mathbb Z_{M_n}}
-       C_n(k,l)\,U_{d_n}^kV_{d_n}^l.
-\]
-The fibre isomorphism \(\varphi_\chi\) sends the reference clock and shift to
-the clock and shift in the \(\chi\)-fibre, including their scalar boundary
-phases.  Applying it term by term to this finite Fourier expansion gives
-\[
- \varphi_\chi^{(r)}\bigl(\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})\bigr)
- =\sum_{k,l}C_n(k,l)\,\operatorname{ev}_{\chi}(U_{d_n}^kV_{d_n}^l)
- =\operatorname{ev}_{\chi}(e_n^{\mathrm{fin}}).
-\]
-This proves the displayed covariance without any unstated choice of window.
-Isomorphic projections have equal rank, and the induced partial isometry gives
-an isomorphism of the corresponding right Hilbert modules.  Taking the direct
-sum over \(\chi\) gives the asserted isomorphism with \(\widehat E_n\).
-\end{proof}
-
-\begin{lemma}[Global central-block transport]
-\label{lem:Chapter80GlobalCentralBlockTransport}
-With the compatible fibre identifications \(\vartheta_\chi\), the map
-\[
-\mathcal T_n:e_n^{\mathrm{fin}}B_{d_n}^r
-\longrightarrow
-\bigoplus_{\chi\in\Xi_{p_n,q_n}}
-\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})M_{q_n}^r,
-\qquad
-\mathcal T_n(\xi)
-=\bigl(\vartheta_\chi(\operatorname{ev}_\chi(\xi))\bigr)_\chi,
-\]
-is a right Hilbert-module isometry and preserves the four finite difference
-seminorms.
-\end{lemma}
-
-\begin{proof}
-The central decomposition is a finite direct sum
-\(B_{d_n}=\bigoplus_\chi B_{d_n,\chi}\).  Thus
-\[
- \|\xi\|^2=\max_\chi
- \|\operatorname{ev}_\chi(\xi)^*\operatorname{ev}_\chi(\xi)\|,
-\qquad
- \langle\mathcal T_n\xi,\mathcal T_n\zeta\rangle_\chi
- =\vartheta_\chi\!\left(
- \operatorname{ev}_\chi(\xi)^*\operatorname{ev}_\chi(\zeta)\right),
-\]
-and \(\vartheta_\chi\) is isometric.  This proves preservation of the
-right-valued inner product and of the module norm, fibre by fibre.  If
-\(\Delta_j\) is one of the four Grassmann difference quotients, then on a
- monomial \(U_{d_n}^kV_{d_n}^l\) it acts by the scalar
- \[
- \Delta_{d,j}^{+}(U_{d_n}^kV_{d_n}^l)
- =\frac{\chi_j(k,l)-1}{h_{d_n,j}}U_{d_n}^kV_{d_n}^l,\qquad
- \Delta_{d,j}^{-}(U_{d_n}^kV_{d_n}^l)
- =\frac{1-\overline{\chi_j(k,l)}}{h_{d_n,j}}U_{d_n}^kV_{d_n}^l.
- \]
- If \(w=U_{d_n}^{a}V_{d_n}^{b}\), the clock--shift relation gives
- \[
- \operatorname{Ad}(w)(U_{d_n}^kV_{d_n}^l)
- =\omega_{d_n}((a,b),(k,l))U_{d_n}^kV_{d_n}^l,
- \qquad |\omega_{d_n}((a,b),(k,l))|=1.
- \]
- Thus a monomial inner correction changes only the coefficient by a scalar;
- it does not translate the Fourier index.  Since both the differences and
- \(\operatorname{Ad}(w)\) are diagonal in the same Fourier basis,
- \[
- \Delta_{d,j}^{\pm}\operatorname{Ad}(w)
- =\operatorname{Ad}(w)\Delta_{d,j}^{\pm}.
- \]
- Gauge automorphisms commute with the same differences.  Hence
-\[
- \|\Delta_j\vartheta_\chi(\operatorname{ev}_\chi\xi)\|
- =\|\vartheta_\chi(\operatorname{ev}_\chi(\Delta_j\xi))\|
- =\|\operatorname{ev}_\chi(\Delta_j\xi)\|.
-\]
-Taking the maximum over \(\chi\) proves preservation of all four seminorms.
-\end{proof}
-
-The elements \(U_d^q\) and \(V_d^q\) are central.  Their spectra have,
-respectively, \(p\) and \(q\) points.  The corresponding central spectral
-projections give a canonical decomposition
-\begin{equation}\label{eq:Chapter80CentralDecomposition}
-  B_d=\bigoplus_{\chi\in\Xi_{p,q}}B_{d,\chi},
-  \qquad \Xi_{p,q}\simeq\mathbb Z_p\times\mathbb Z_q,
-\end{equation}
-where every \(B_{d,\chi}\) is isomorphic to \(M_q(\mathbb C)\).
-
-More explicitly, if \(\zeta_p=e^{2\pi i/p}\), \(\zeta_q=e^{2\pi i/q}\),
-then the central projections are
-\begin{equation}\label{eq:Chapter80CentralProjections}
- z_{a,b}=\frac1{pq}\sum_{r=0}^{p-1}\sum_{s=0}^{q-1}
-   \zeta_p^{-ar}\zeta_q^{-bs}(U_d^q)^r(V_d^q)^s,
- \qquad (a,b)\in\mathbb Z_p\times\mathbb Z_q.
-\end{equation}
-They are mutually orthogonal, sum to \(1\), and
-\(B_{d,(a,b)}=z_{a,b}B_d\).  In each corner the images of \(U_d,V_d\),
-after multiplication by scalar phases, have order \(q\) and satisfy the
-irreducible clock--shift relation; hence each corner is \(M_q(\mathbb C)\).
-
-Fix a reference block \(B_{d,0}\), choose a gauge element \(z_\chi\) carrying
-it onto each \(B_{d,\chi}\), and choose
-\(\vartheta_0:B_{d,0}\to M_q(\mathbb C)\).  We define the fibre
-identifications coherently by
-\[
- \vartheta_\chi=\vartheta_0\circ\beta_{z_\chi}^{-1}
- \quad\text{on }B_{d,\chi}.
-\]
-This gauge-only choice is deliberate: it makes every transition exactly a
-gauge automorphism, so no uncontrolled phase is hidden in the central
-averaging estimate.  If one wants the standard clock--shift generators in
-each fibre, a monomial inner correction may be applied afterwards; the
-calculation above shows that it commutes with every difference quotient and
-does not change any norm estimate.  Define the diagonal copy
-\begin{equation}\label{eq:Chapter80DiagonalMatrixCopy}
-  J_d(M_q)=
-  \left\{\bigl(\vartheta_\chi^{-1}(x)\bigr)_{\chi\in\Xi_{p,q}}:
-  x\in M_q(\mathbb C)\right\}\subseteq B_d
-\end{equation}
-and the averaging map
-\begin{equation}\label{eq:Chapter80CentralAverage}
-  E_d\bigl((b_\chi)_\chi\bigr)
-   =\left(\vartheta_\chi^{-1}\left(
-      \frac1{|\Xi_{p,q}|}\sum_{\psi\in\Xi_{p,q}}
-      \vartheta_\psi(b_\psi)\right)\right)_\chi.
-\end{equation}
-
-For \(\chi\in\Xi_{p,q}\), define the block transport
-\[
-  \tau_\chi\bigl((b_\psi)_\psi\bigr)_\psi
-   =\vartheta_\psi^{-1}
-      \vartheta_{\psi-\chi}(b_{\psi-\chi}).
-\]
-Thus \(\tau_\chi\) permutes the central blocks and uses the fixed
-clock--shift identifications inside each block.  In these coordinates
-\[
-  E_d=\frac1{|\Xi_{p,q}|}\sum_{\chi\in\Xi_{p,q}}\tau_\chi.
-\]
-By construction each \(\tau_\chi\) is such a composition, hence is a
-*-automorphism and preserves the Fourier multipliers defining \(L_d\).
-
-\begin{lemma}[Central averaging]
-\label{lem:Chapter80CentralAveraging}
-The map \(E_d:B_d\to J_d(M_q)\) is unital and completely positive.  There is
-a constant \(C\), independent of \(p\) and \(q\), such that
-\begin{align}
-  \|b-E_d(b)\|&\leq \frac Cq L_d(b),
-  \label{eq:Chapter80CentralAverageNorm}\\
-  L_d(E_d(b))&\leq L_d(b).
-  \label{eq:Chapter80CentralAverageLip}
-\end{align}
-Moreover, under the identification \(J_d(M_q)\simeq M_q(\mathbb C)\), the
-restricted seminorm is exactly the finite fuzzy seminorm \(L_{p,q}\).
-\end{lemma}
-
-\begin{proof}
-The displayed formula is the average of the block transports \(\tau_\chi\),
-so it is unital and completely positive.
-
-Let \(\alpha_{r,s}\) be the gauge action of Chapter~78.  For every
-\(\chi\in\Xi_{p,q}\) there is a gauge element \(z_\chi=(r_\chi,s_\chi)\) which
-transports the reference block to the block \(\chi\), after the fixed
-identifications \(\vartheta_\chi\).  We choose the representatives with
-\[
-  |r_\chi|\leq p-1,qquad |s_\chi|\leq q-1.
-\]
-The corresponding gauge distance is bounded by
-\[
-  |z_\chi|\leq
-  (p-1)\frac{2\pi}{pq}+(q-1)\frac{2\pi}{q^2}
-  \leq \frac{4\pi}{q}.
-\]
-The telescoping identity for the finite action gives
-\[
-  \|\alpha_{z_\chi}(b)-b\|
-  \leq |z_\chi|L_d(b).
-\]
-  With the coherent gauge-only identifications chosen above, we have
-  \(\tau_\chi=\alpha_{z_\chi}\) exactly.  Consequently
-  \[
-    \|\tau_\chi(b)-b\|
-      =\|\alpha_{z_\chi}(b)-b\|
-      \leq |z_\chi|L_d(b).
-  \]
-  If standard clock--shift identifications are restored by monomial inner
-  corrections, the same corrections are themselves gauge characters on the
-  Fourier basis and can be absorbed into the chosen \(z_\chi\); the coherent
-  gauge-only choice is the one used for the estimate below.  The transported
-  blocks therefore
-  satisfy the same estimate.  After transporting
-all blocks to the reference block and averaging, this
-becomes
-\[
-  \|b-E_d(b)\|
-  \leq \frac1{|\Xi_{p,q}|}\sum_\chi
-       \|\alpha_{z_\chi}(b)-b\|
-  \leq \frac{4\pi}{q}L_d(b),
-\]
-which proves \eqref{eq:Chapter80CentralAverageNorm}.
-
-The averaging commutes with the gauge action.  Since each gauge
-automorphism is isometric for the difference quotients, taking the average
-gives \eqref{eq:Chapter80CentralAverageLip}.  On the diagonal copy the
-central phases disappear and the two remaining difference quotients are
-exactly the clock--shift difference quotients defining \(L_{p,q}\).
-\end{proof}
-
-\begin{proposition}[Finite base bridge]
-\label{prop:Chapter80FiniteBaseBridge}
-Let \(\gamma_{p,q}^{\mathrm{fuzz}}\) be the fuzzy-torus bridge from
-\((M_q,L_{p,q})\) to \((A_\theta,L_\theta)\) constructed in
-Theorem~\ref{thm:ExplicitFuzzyBridge}.  There is a bridge
-\(\gamma_{p,q}^{\mathrm{base}}\) from \((B_d,L_d)\) to
-\((A_\theta,L_\theta)\) satisfying
-\begin{equation}\label{eq:Chapter80BaseBridgeLength}
-  \lambda(\gamma_{p,q}^{\mathrm{base}})
-  \leq \frac Cq+\lambda(\gamma_{p,q}^{\mathrm{fuzz}}).
-\end{equation}
-Consequently, along the convergents \(p_n/q_n\to\theta\),
-\[
-  \lambda(\gamma_{p_n,q_n}^{\mathrm{base}})\longrightarrow0.
-\]
-\end{proposition}
-
-\begin{proof}
-Use the bridge with pivot \(1\) inside the common algebra \(B_d\), with one
-endpoint the identity representation of \(B_d\) and the other endpoint the
-inclusion of \(J_d(M_q)\).  By Lemma~\ref{lem:Chapter80CentralAveraging},
-every element of the \(L_d\)-unit ball lies within \(C/q\) of its image under
-\(E_d\), while \(E_d\) sends the \(L_d\)-unit ball into the
-\(L_{p,q}\)-unit ball.  Thus this bridge has length at most \(C/q\).
-
-Concatenate it with \(\gamma_{p,q}^{\mathrm{fuzz}}\).  The triangle inequality
-for the quantum propinquity gives \eqref{eq:Chapter80BaseBridgeLength}.
-\end{proof}
-
-\section{Uniform finite graph balls}
-
-\begin{lemma}[Weighted finite-window coefficient convergence]
-\label{lem:Chapter80WeightedFiniteWindow}
-For every fixed \(R\), the Fourier coefficients of
-\(e_n^{\mathrm{fin}}\), restricted to \([-3R,3R]^2\), converge uniformly to
-those of the corresponding continuous idempotent \(e_\theta\).  Moreover,
-\[
- \sup_n\sum_{k,l}(1+|k|+|l|)^4
-   |\widehat e_n^{\mathrm{fin}}(k,l)|<\infty .
-\]
-The same assertion holds after applying any one of the four finite
-difference multipliers.
-\end{lemma}
-
-\begin{proof}
-The coefficient identity
-\eqref{eq:FiniteGaborCoefficientAliasingFormula} expresses each finite
-coefficient as a phase-weighted sum of continuous coefficients on the affine
-lattice \((k+uN_n,l+vM_n)\).  The dual generators form a bounded set in
-Schwartz space by Lemma~\ref{lem:SmoothHeisenbergDualParameterStability}; hence
-their coefficient seminorms of order four are uniformly summable.  The terms
-with \((u,v)\ne(0,0)\) are therefore dominated by a summable majorant and
-tend to zero uniformly on every fixed window, while the \((0,0)\)-term tends
-to the coefficient at \(\theta\) by Schwartz continuity of the generators.
-Multiplication by a finite difference symbol only inserts the factor
-\(|k|+|l|\), which is absorbed by the order-four majorant.  This proves
-both assertions by dominated convergence.
-\end{proof}
-
-\begin{lemma}[Explicit Jackson kernels]
-\label{lem:Chapter80ExplicitJacksonKernels}
-For \(R\geq1\), the normalized fourth power of the Dirichlet kernel
-\[
- J_R(t)=c_R^{-1}\left(\frac{\sin((R+1)t/2)}{\sin(t/2)}\right)^4
-\]
-is nonnegative, has integral one, Fourier support in \([-2R,2R]\), and
-\[
-\int_{-\pi}^{\pi}|t|J_R(t)\,dt\leq C/R.
-\]
-Its periodization on \(\mathbb Z_N\), for \(N>4R\), is a positive
-probability kernel with the same Fourier support and discrete first moment
-\(\sum_m d_N(m,0)K_{N,R}(m)\leq C/R\).
-\end{lemma}
-
-\begin{proof}
-The quotient is the Dirichlet kernel, so its fourth power is a
-nonnegative trigonometric polynomial of degree \(2R\). On
-\(|t|\leq(R+1)^{-1}\), \(\sin u\geq2u/\pi\) gives a lower bound
-\(cR^4\) for the unnormalised kernel and hence \(c_R\geq cR^3\).
-Splitting at \(R^{-1}\) and using
-\(|\sin u|\leq|u|\), \(|\sin(t/2)|\geq|t|/\pi\) gives
-\(c_R\leq CR^3\). Consequently
-\[
-J_R(t)\leq CR\quad(|t|\leq R^{-1}),\qquad
-J_R(t)\leq CR^{-3}|t|^{-4}\quad(R^{-1}\leq|t|\leq\pi).
-\]
-Integrating \( |t|J_R(t)\) on these two regions gives \(C/R\).
-Sampling the periodic kernel on \(\mathbb Z_N\) and using discrete Fourier
-orthogonality gives the asserted support when \(N>4R\); the same two-region
-estimate, now as a Riemann sum, gives the discrete first-moment bound.
-\end{proof}
-
-\begin{lemma}[Jackson truncation on the finite module]
-\label{lem:Chapter80JacksonGraphBall}
-There are positive convolution operators \(P_{n,R}\) on the finite gauge
-group, with Fourier support in \([-2R,2R]^2\), such that for
-\(R<\frac14\min\{N_n,M_n\}\),
-\begin{equation}\label{eq:Chapter80JacksonEstimate}
-  \|\eta-P_{n,R}\eta\|
-  \leq \frac C R D_{d_n,e_n^{\mathrm{fin}}}(\eta)
-  \qquad(\eta\in E_n^{\mathrm{fin}}).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Use the product of the kernels from
-Lemma~\ref{lem:Chapter80ExplicitJacksonKernels}.  They are positive, have
-mass one, Fourier support in \([-2R,2R]^2\), and their first moments satisfy
-\[
-  \sum_m K_R(m)|m|\frac{2\pi}{N_n}\leq\frac C R,
+and define the analysis map
+\begin{equation}\label{eq:Chapter80AnalysisMap}
+  T:E\longrightarrow pA_\theta^r,
   \qquad
-  \sum_m K_R(m)|m|\frac{2\pi}{M_n}\leq\frac C R.
-\]
-For the finite gauge action,
-\[
-  \|\alpha_{n,j}^m(\eta)-\eta\|
-  \leq |m|h_{n,j}\,D_{d_n,e_n^{\mathrm{fin}}}(\eta)
-\]
-by telescoping the forward difference.  Averaging this inequality against
-the product Jackson kernel proves \eqref{eq:Chapter80JacksonEstimate}.
-\end{proof}
-
-\begin{proposition}[Uniform compactness of the finite graph balls]
-\label{prop:Chapter80UniformGraphBallCompactness}
-Let
-\[
-  \mathbb B_n=\{\eta:D_{d_n,e_n^{\mathrm{fin}}}(\eta)\leq1\}.
-\]
-There are maps \(\mathcal I_n:E_n^{\mathrm{fin}}\to E_\theta^{m,\nu}\) such that
-\begin{equation}\label{eq:Chapter80GraphBallTransfer}
-  \sup_{\eta\in\mathbb B_n}
-  \inf_{\xi\in\mathbb B_\theta}
-  \|\mathcal I_n\eta-\xi\|\longrightarrow0.
+  T\xi=(\langle g_i,\xi\rangle_\theta)_{i=1}^r.
 \end{equation}
-\end{proposition}
 
-\begin{proof}
-Fix \(R\).  By Lemma~\ref{lem:Chapter80JacksonGraphBall},
-\[
-  \|\eta-e_n^{\mathrm{fin}}P_{n,R}\eta\|\leq C/R.
-\]
-The weighted coefficient estimate of Theorem~
-\ref{thm:UniformFiniteHeisenbergProjectionDifferences} gives
-\[
-  \|e_n^{\mathrm{fin}}-e_{n,R}^{\mathrm{fin}}\|\leq C/R,
-\]
-where \(e_{n,R}^{\mathrm{fin}}\) is the Fourier truncation to
-\([-R,R]^2\).  Hence every element of \(\mathbb B_n\) lies within \(C/R\)
-of the finite-dimensional space
-\[
-  V_{n,R}=e_n^{\mathrm{fin}}P_{n,R}(B_{d_n}^r)
-    \subseteq E_n^{\mathrm{fin}}.
-\]
-The dimension of \(V_{n,R}\) is bounded by a constant depending only on
-\(R\) and \(r\), not on \(n\).
-
-For fixed \(R\), use the coefficient vector before multiplication by the
-projection.  Write
-\[
- P_{n,R}\eta=\sum_{(k,l)\in S_R}x_{k,l}^{(n)}U_{d_n}^kV_{d_n}^l,
- \qquad x_{k,l}^{(n)}\in\mathbb C^r,
-\]
-with \(S_R=[-3R,3R]^2\) enlarged once, if necessary, to contain the Fourier
-support of \(P_{n,R}\).  Then
-\[
- e_n^{\mathrm{fin}}P_{n,R}\eta=A_{n,R}x^{(n)},\qquad
- \mathcal I_{n,R}(P_{n,R}\eta):=A_{\theta,R}x^{(n)}.
-\]
-There is no assertion that the map \(A_{n,R}\) is injective.  Since
-\(\|P_{n,R}\eta\|\leq1\) and the Fourier basis is orthogonal, the coefficient
-vectors \(x^{(n)}\) are uniformly bounded by a constant depending only on
-\(R\).  The operator-norm convergence of the corrected finite-window maps
-therefore gives, uniformly for \(D_{d_n,e_n}^{\rm fin}(\eta)\leq1\),
-\[
- D_\theta(A_{\theta,R}x^{(n)})
- \leq 1+C_R\delta_{n,R}+C/R.
-\]
-After multiplying by \((1+C_R\delta_{n,R}+C/R)^{-1}\), the image lies in the
-continuous graph ball.  Fourier truncations are used only for tail estimates.
- The same finite-dimensional computation gives the corresponding norm
- comparison.  No inverse of \(A_{n,R}\) is used: all entries are finite sums
- of the coefficients \(x_{k,l}^{(n)}\), which are uniformly bounded by the
- norm of \(P_{n,R}\eta\) and hence by a constant depending only on \(R\).
-Extend by \(\mathcal I_n\eta:=\mathcal I_{n,R}P_{n,R}\eta\).  If
-\(c_{n,R}=1+o_n(1)+C/R\) is the graph-norm distortion above, replace
-\(\mathcal I_n\eta\) by \(c_{n,R}^{-1}\mathcal I_n\eta\).  The rescaled
-vector lies in the continuous graph ball, and the extra norm error is
-\(O(c_{n,R}-1)\) on the uniformly bounded fixed-window set.  The Jackson
-estimate then gives
-\[
- \sup_{D_{d_n,e_n}^{\rm fin}(\eta)\leq1}
- \inf_{D_\theta(\xi)\leq1}\|\mathcal I_n\eta-\xi\|
- \leq C/R+o_n(1).
-\]
-Thus the unit balls of \(V_{n,R}\) admit finite \(\varepsilon\)-nets with
-cardinality independent of \(n\).  First choose \(R\) so that \(C/R<\varepsilon/3\), then
-choose \(n\) so that the fixed-window identification has error
-\(<\varepsilon/3\).  The resulting net proves
-\eqref{eq:Chapter80GraphBallTransfer}.
-\end{proof}
-
-\section{The modular convergence theorem}
-
-\begin{lemma}[Jackson truncation on the continuous module]
-\label{lem:Chapter80ContinuousJackson}
-For the same product Jackson kernels as in Lemma~
-\ref{lem:Chapter80JacksonGraphBall}, the torus action on
-\(E_\theta^{m,\nu}\) defines contractions \(P_{\theta,R}\) satisfying
-\[
- \|\xi-P_{\theta,R}\xi\|
- \leq \frac CR D_\theta(\xi),
- \qquad
- D_\theta(P_{\theta,R}\xi)\leq D_\theta(\xi).
-\]
-\end{lemma}
-
-\begin{proof}
-Write \(P_{\theta,R}\) as convolution of the two coordinate torus actions
-with the positive product Jackson kernel.  The kernel has mass one, so the
-operator is contractive.  Telescoping the coordinate action gives
-\[
- \|\alpha_{s,t}(\xi)-\xi\|
- \leq |s|\,\|\nabla_1\xi\|+|t|\,\|\nabla_2\xi\|,
-\]
-and the two first moments of the kernel are bounded by \(C/R\).  Averaging
-proves the norm estimate.  The canonical torus action commutes with the two
-covariant derivatives, hence convolution commutes with them and cannot
-increase their maximum; this proves the second estimate.
-\end{proof}
-
-\begin{lemma}[Uniform convergence of the corrected finite-window maps]
-\label{lem:Chapter80CorrectedFiniteWindowMaps}
-Fix \(R\), and define \(A_{n,R}\) and \(A_{\theta,R}\) as below with the
-genuine projections \(e_n^{\mathrm{fin}}\) and \(e_\theta\).  Then, on the
-finite-dimensional coefficient space \(X_R\), the maps \(A_{n,R}\) converge
-in operator norm to \(A_{\theta,R}\), simultaneously for the module norm,
-the four finite/continuous connection seminorms, and the coefficient maps of
-all pairwise inner products.
-\end{lemma}
-
-\begin{proof}
-Write the Fourier expansions
-\[
- e_n^{\mathrm{fin}}=\sum_{u\in\mathbb Z^2}c_n(u)W_n(u),
- \qquad e_\theta=\sum_{u\in\mathbb Z^2}c(u)W_\theta(u).
-\]
-The weighted coefficient lemma gives
-\[
- \sup_n\sum_u(1+|u|)^4\|c_n(u)\|<\infty,
- \qquad c_n(u)\longrightarrow c(u)
-\]
-for every fixed \(u\).  Hence the coefficient sequences converge in
-\(\ell^1(\mathbb Z^2)\), by splitting the sum into \(|u|\le K\) and
-\(|u|>K\), and then letting first \(n\to\infty\) and next \(K\to\infty\).
-
-For \(x\in X_R\), expand \(A_{n,R}x\) with this Fourier series.  The part
-\(|u|\le K\) is a finite sum of fixed Fourier words, so its norms, difference
-quotients, and inner products converge by Theorem~\ref{thm:FiniteWindowContinuity}.
-The complementary part is bounded uniformly by
-\[
- C\|x\|\sum_{|u|>K}(1+|u|)^{-4}\leq C'K^{-2}\|x\|,
-\]
-and the same estimate holds after one finite difference multiplier.  Taking
-the supremum on the Euclidean unit sphere of \(X_R\) proves the asserted
-operator-norm convergence.  Applying the same argument to the product of two
-such expansions proves the assertion for inner products.
-\end{proof}
-
-\begin{lemma}[Finite-window modular bridge]
-\label{lem:Chapter80FiniteWindowModularBridge}
-Fix \(R\).  There are finite sets of anchors
-\(\mathcal A_{n,R}\subset E_n^{\mathrm{fin}}\) and
-\(\mathcal A_{\theta,R}\subset E_\theta^{m,\nu}\), a pairing
-\(\eta\leftrightarrow\eta^\theta\), and numbers
-\(\delta_{n,R}\to0\), such that, for all sufficiently large \(n\),
-\begin{align}
- D_{d_n,e_n}^{\mathrm{fin}}(\eta)&\leq1,
- &D_\theta(\eta^\theta)&\leq1, \\
-  \operatorname{bn}_{\gamma_{n}^{\mathrm b}}
- \bigl(\langle\eta,\zeta\rangle_{d_n},
-       \langle\eta^\theta,\zeta^\theta\rangle_\theta\bigr)
- &\leq \delta_{n,R}+C_R\beta_{q_n}+C/R^3
- \end{align}
-for every paired \(\eta,\eta^\theta\) and \(\zeta,\zeta^\theta\), where
-\(\gamma_n^{\mathrm b}\) is the base bridge of
-Proposition~\ref{prop:Chapter80FiniteBaseBridge}.  Moreover, the two anchor
-  sets are \((C/R+\delta_{n,R})\)-dense in their respective graph balls for
-the modular Monge--Kantorovich metrics.
-\end{lemma}
-
-\begin{proof}
-Let \(S_R=[-3R,3R]^2\) and let
-\(X_R=\mathbb C^{r|S_R|}\).  Define linear coefficient maps
-\[
- A_{n,R}x=e_n^{\mathrm{fin}}
-       \sum_{(k,l)\in S_R}x_{k,l}U_{d_n}^kV_{d_n}^l,
- \qquad
- A_{\theta,R}x=e_{\theta}
-       \sum_{(k,l)\in S_R}x_{k,l}W_\theta(k,l).
-\]
-Lemmas~\ref{lem:Chapter80CorrectedFiniteWindowMaps} and
-\ref{lem:Chapter80FullSampledFiniteWindowContinuity}, together with the
-finite-window continuity theorem, imply
-that the norms of \(A_{n,R}x\), their four difference quotients, and their
-Hilbert-module inner products converge uniformly to the corresponding
-quantities for \(A_{\theta,R}x\), on the Euclidean unit sphere of \(X_R\).
-Indeed, after choosing the standard basis of \(X_R\), all these quantities
-are norms of matrices whose entries are finite sums of coefficients, and
-finite-dimensional operator norms converge entrywise uniformly.
-
-Consequently there is \(\delta_{n,R}\to0\) such that, for every \(x\in X_R\),
-\[
- (1-\delta_{n,R})D_\theta(A_{\theta,R}x)
- \leq D_{d_n,e_n}^{\mathrm{fin}}(A_{n,R}x)
- \leq(1+\delta_{n,R})D_\theta(A_{\theta,R}x),
-\]
-and the same estimate holds for the norms of all inner products of two such
-vectors.  Normalize the nonzero vectors by the larger of the two graph norms.
-Choose a finite \(\delta_{n,R}\)-net in the unit ball of the finite-dimensional
-space \(A_{\theta,R}(X_R)\), and transport it with \(A_{n,R}\).  This gives the
-paired anchor sets.
-
-Every inner product of two anchors has a Fourier truncation supported in
-\(S_R-S_R\); the weighted coefficient estimate gives a uniform tail bounded
-by \(C/R^3\).  By Proposition~\ref{prop:Chapter80FiniteBaseBridge} and the
-finite-window continuity theorem, the explicit common-representation formula
-for the base bridge gives
-\[
- \operatorname{bn}_{\gamma_n^{\mathrm b}}(c_n,c_\theta)
- \leq C_R\bigl(\beta_{q_n}+\delta_{n,R}\bigr)
- \qquad(\operatorname{supp}\widehat c\subseteq S_R-S_R),
-\]
-where \(\beta_{q_n}\to0\) is the scale in
-\eqref{eq:EffectiveAlgebraBridgeScale}.  Indeed, on this fixed window the
-compression in \eqref{eq:EffectiveLeftRegularBridgeTerm} is the identity;
-the remaining error is the cocycle difference, bounded by finite-window
-continuity, and the coefficient \(\ell^1\)-norm is bounded by the fixed
-finite-dimensional norm.  Thus the bridge seminorm is at most
-\(C_R(\beta_{q_n}+\delta_{n,R})+C/R^3\).  Finally, Lemmas~\ref{lem:Chapter80JacksonGraphBall} and
-\ref{lem:Chapter80ContinuousJackson} give, for every vector in either graph
-ball, a vector in the corresponding finite-window space within \(C/R\) in
-module norm.  Since the modular Monge--Kantorovich metric is
-dominated by the module norm, the transported finite nets have imprint at most
-\(C/R+\delta_{n,R}\).  This proves all assertions.
-\end{proof}
-
-\begin{lemma}[Common-domain coercivity on a fixed Fourier window]
-\label{lem:Chapter80CommonWindowCoercivity}
-Fix \(M\) and let
-\[
- X_M=\mathbb C^{r(2M+1)^2},\qquad
- A_{\theta,M}:X_M\longrightarrow E_\theta,\qquad
- A_{n,M}:X_M\longrightarrow E_n^{\mathrm{fin}}
-\]
-be the coefficient maps defined by the Fourier window
-\(|k|,|l|\le M\).  Put
-\[
- K_M=\ker A_{\theta,M},\qquad Y_M=K_M^\perp.
-\]
-Then there are \(\sigma_M>0\) and \(n(M)\) such that, for \(n\ge n(M)\),
-\[
- \|A_{\theta,M}y\|\ge\sigma_M\|y\|,
-\qquad
- \|A_{n,M}y\|\ge\frac{\sigma_M}{2}\|y\|
-\qquad(y\in Y_M).
-\]
-Moreover,
-\[
- \|A_{n,M}z\|\le\delta_{n,M}\|z\|
-\qquad(z\in K_M),
-\]
-where \(\delta_{n,M}\to0\).
-\end{lemma}
-
-\begin{proof}
-The restriction of \(A_{\theta,M}\) to \(Y_M\) is injective.  Since \(Y_M\)
-is finite-dimensional, its minimum singular value
-\[
- \sigma_M=\inf_{\substack{y\in Y_M\\\|y\|=1}}
- \|A_{\theta,M}y\|
-\]
-is strictly positive.  The finite-window continuity lemma gives
-\(\|A_{n,M}-A_{\theta,M}\|\le\delta_{n,M}\to0\).  Thus, for \(y\in Y_M\),
-\[
- \|A_{n,M}y\|
- \ge \|A_{\theta,M}y\|-\delta_{n,M}\|y\|
- \ge(\sigma_M-\delta_{n,M})\|y\|.
-\]
-For \(n\) large enough that \(\delta_{n,M}\le\sigma_M/2\), this proves the
-second coercivity estimate.  If \(z\in K_M\), then
-\(A_{\theta,M}z=0\), hence
-\[
- \|A_{n,M}z\|
- =\|(A_{n,M}-A_{\theta,M})z\|
- \le\delta_{n,M}\|z\|.
-\]
-\end{proof}
-
-\begin{lemma}[Convergence of the compressed Laplacians]
-\label{lem:Chapter80CompressedLaplacianConvergence}
-On \(Y_M\), let \(q_{\theta,M}\) and \(q_{n,M}\) be the quadratic forms
-induced by the graph norms of \(A_{\theta,M}\) and \(A_{n,M}\).  Let
-\(\mathcal L_{\theta,M}\) and \(\mathcal L_{n,M}\) be their positive
-representing operators for the corresponding equivalent inner products.
-Then
-\[
- \|\mathcal L_{n,M}-\mathcal L_{\theta,M}\|
- \le C_M\delta_{n,M}.
-\]
-Consequently, for \(t\ge0\),
-\[
- \|e^{-t\mathcal L_{n,M}}-e^{-t\mathcal L_{\theta,M}}\|
- \le tC_M\delta_{n,M}.
-\]
-\end{lemma}
-
-\begin{proof}
-All operators act on the same finite-dimensional space \(Y_M\).  The
-finite-window convergence of the four differences and of the module norm
-gives convergence of the associated sesquilinear forms:
-\[
- |q_{n,M}(x,y)-q_{\theta,M}(x,y)|
- \le C_M\delta_{n,M}\|x\|\|y\|.
-\]
-Coercivity from Lemma~\ref{lem:Chapter80CommonWindowCoercivity} identifies
-the form operators in one fixed equivalent norm and yields the first
-estimate.  Duhamel's formula on this common finite-dimensional space gives
-\[
- e^{-t\mathcal L_{n,M}}-e^{-t\mathcal L_{\theta,M}}
- =
- -\int_0^t e^{-(t-s)\mathcal L_{n,M}}
- (\mathcal L_{n,M}-\mathcal L_{\theta,M})
- e^{-s\mathcal L_{\theta,M}}\,ds.
-\]
-Both heat operators are contractions, proving the second estimate.
-\end{proof}
-
-\begin{lemma}[Intrinsic filtered modular bridge]
-\label{lem:Chapter80IntrinsicFilteredModularBridge}
-Fix \(R\) and put
-\[
- t_R=R^{-2},\qquad M_R=R^4,\qquad
- \mathcal Q_{n,R}=H_{n,t_R}^{(M_R)}
- \quad\text{on }Y_{M_R},\qquad
- P^E_{n,R}=A_{n,M_R}\mathcal Q_{n,R}P_{Y_{M_R}}
- \operatorname{coeff}_{M_R}^{(n)}.
-\]
-For all sufficiently large \(n\), there are finite anchor sets
-\(\mathcal A_{n,R}\subset E_n^{\mathrm{fin}}\) and
-\(\mathcal A_{\theta,R}\subset E_\theta^{m,\nu}\), paired anchor-by-anchor,
-such that
-\[
-\operatorname{imprint}(\mathcal A_{n,R},\mathcal A_{\theta,R})
-\leq CR^{-1}+\delta_{n,R},
-\]
-and
-\[
-\operatorname{bn}_{\gamma_n^{\mathrm b}}
-\bigl(\langle\xi,\eta\rangle_{d_n},
-\langle\xi^\theta,\eta^\theta\rangle_\theta\bigr)
-\leq C_R\delta_{n,R}+C_R\beta_{q_n}+CR^{-3}
-\]
-for every paired pair of anchors.  Here
-\(\delta_{n,R}\to0\) for fixed \(R\).
-\end{lemma}
-
-\begin{proof}
-For \(\xi\) in the finite graph ball, let
- \(\operatorname{coeff}_{M_R}^{(n)}(\xi)\) denote its coefficient vector in the
-window \(|k|,|l|\le M_R\), and let
- \(x_\xi=P_{Y_{M_R}}\operatorname{coeff}_{M_R}^{(n)}(\xi)\).  The Sobolev--heat
-estimates on the common coefficient space give
-\[
-\|\xi-A_{n,M_R}H_{n,t_R}^{(M_R)}x_\xi\|\le CR^{-1},\qquad
-\widetilde D_n(A_{n,M_R}H_{n,t_R}^{(M_R)}x_\xi)
-\le(1+CR^{-2})D_n(\xi).
-\]
-The Fourier Sobolev estimate gives
-\[
-\|A_{n,M_R}(H_{n,t_R}^{(M_R)}-1)x_\xi\|
-+\max_{j,\pm}
-\|\Delta_{n,j}A_{n,M_R}(H_{n,t_R}^{(M_R)}-1)x_\xi\|
-\le CR^{-1}.
-\]
-Since \(e_n^{\mathrm{fin}}\xi=\xi\), the twisted Leibniz rule implies
-\[
-\|\xi-P^E_{n,R}\xi\|\le CR^{-1},\qquad
-D_n(P^E_{n,R}\xi)\le(1+CR^{-1})D_n(\xi).
-\]
-After multiplication by \((1+CR^{-1})^{-1}\), the filtered vector belongs to
-the graph ball and remains within \(CR^{-1}\) of \(\xi\).
-
-The range of \(Q_{M_R}\) is spanned by Fourier monomials with
-\(|k|,|l|\le M_R\), hence
-\[
-\dim P^E_{n,R}(E_n^{\mathrm{fin}})
-\le r(2M_R+1)^2,
-\]
-independently of \(n\).  On this fixed-dimensional coefficient space,
-finite-window continuity and the compressed-Laplacian lemma give
-\[
-\|P^E_{n,R}-P^E_{\theta,R}\|
-\le C_R\delta_{n,R}.
-\]
-The same estimate holds for each of the four difference quotients.
-
-Choose a finite net in the unit ball of the range of \(P^E_{\theta,R}\) and
-transport it with \(P^E_{n,R}\).  The preceding estimates and the filtering
-error give the imprint bound.  For paired anchors, Cauchy--Schwarz and
-convergence of the coefficient maps give
-\[
-\|\langle\xi_{n,R},\eta_{n,R}\rangle
--\langle\xi_{\theta,R},\eta_{\theta,R}\rangle\|
-\le C_R\delta_{n,R}.
-\]
-The weighted \(\ell^1_4\)-bound gives a Fourier tail \(CR^{-3}\), and the
-base bridge contributes \(C_R\beta_{q_n}\).  Combining these estimates proves
-the bridge-norm bound.
-\end{proof}
-
-\begin{lemma}[Diagonal limit of the intrinsic filtered bridges]
-\label{lem:Chapter80DiagonalIntrinsicLimit}
-For every \(\varepsilon>0\), there exist \(R_\varepsilon\) and
-\(n_\varepsilon(R)\) such that, for \(R\ge R_\varepsilon\) and
-\(n\ge n_\varepsilon(R)\),
-\[
-\lambda^\sharp(\gamma_{n,R})<\varepsilon.
-\]
-\end{lemma}
-
-\begin{proof}
-Choose \(R\) so large that
-\[
-\frac{C}{R}+\frac{C}{R^3}<\frac{\varepsilon}{4}.
-\]
-This controls the filtering error and the Fourier tail in the inner products.
-With \(R\) fixed, common-window coercivity and compressed-Laplacian
-convergence give \(\delta_{n,R}\to0\).  Choose \(n\) so large that
-\[
-C_R\delta_{n,R}<\frac{\varepsilon}{4},\qquad
-C_R\beta_{q_n}<\frac{\varepsilon}{4},\qquad
-\lambda(\gamma_n^{\mathrm b})<\frac{\varepsilon}{4}.
-\]
-The intrinsic filtered bridge lemma then gives
-\[
-\varpi(\gamma_{n,R})<\frac{\varepsilon}{2},\qquad
-\varrho^\sharp(\gamma_{n,R})<\frac{\varepsilon}{2}.
-\]
-Consequently,
-\[
-\lambda^\sharp(\gamma_{n,R})
-=\max\{\lambda(\gamma_n^{\mathrm b}),
-\varrho^\sharp(\gamma_{n,R})+\varpi(\gamma_{n,R})\}
-<\varepsilon.
-\]
-\end{proof}
-
-\begin{theorem}[Finite-to-irrational modular convergence]
-\label{thm:Chapter80FiniteToIrrationalModularConvergence}
-Fix a module class \((m,\nu)\) and let \(p_j/q_j\to\theta\) be the
-continued-fraction convergents.  Let
-\(\Omega_j^{\mathrm{fin},m,\nu}\) be the finite metrized Heisenberg modules
-of Chapter~79.  Then
-\begin{equation}\label{eq:Chapter80ModularConvergence}
-  \Lambda^{\mathrm{mod}}
-  \bigl(\Omega_j^{\mathrm{fin},m,\nu},\Omega_\theta^{m,\nu}\bigr)
-  \longrightarrow0.
+\begin{theorem}[The connection matrix of a smooth Parseval frame]
+\label{thm:Chapter80FrameConnectionMatrix}
+The map \(T\) is a unitary right Hilbert-module isomorphism from \(E\) onto
+\(pA_\theta^r\).  For \(j=1,2\), set
+\begin{equation}\label{eq:Chapter80FrameConnectionCoefficients}
+  C_j=\bigl(\langle\nabla_jg_i,g_k\rangle_\theta\bigr)_{i,k},
+  \qquad
+  \omega_j=-pC_jp.
 \end{equation}
+Then, on the smooth core,
+\begin{equation}\label{eq:Chapter80FrameConnectionFormula}
+  T\nabla_jT^{-1}x
+    =p\delta_j(x)+\omega_jx
+    \qquad(x\in p(A_\theta^\infty)^r).
+\end{equation}
+Consequently the canonical connection is the Grassmann connection
+\(p\delta_j\) plus the zero-order connection matrix \(\omega_j\).
 \end{theorem}
 
 \begin{proof}
-For every \(\varepsilon>0\), Lemma~
-\ref{lem:Chapter80DiagonalIntrinsicLimit} supplies \(R\) and \(n\) such that
-\(\lambda^\sharp(\gamma_{n,R})<\varepsilon\).  The single-bridge bound
-\ref{prop:ModularOneBridgeBound} then gives
+The Parseval identity gives
 \[
-\Lambda^{\mathrm{mod}}
-\bigl(\Omega_n^{\mathrm{fin},m,\nu},\Omega_\theta^{m,\nu}\bigr)
-\leq\lambda^\sharp(\gamma_{n,R})<\varepsilon.
+  \langle T\xi,T\eta\rangle
+   =\sum_i\langle\xi,g_i\rangle_\theta
+             \langle g_i,\eta\rangle_\theta
+   =\langle\xi,\eta\rangle_\theta.
 \]
-Since \(\varepsilon\) is arbitrary, the asserted convergence follows.
+Moreover,
+\[
+  (pT\xi)_i
+   =\sum_k\langle g_i,g_k\rangle_\theta
+               \langle g_k,\xi\rangle_\theta
+   =\langle g_i,\xi\rangle_\theta,
+\]
+and \eqref{eq:Chapter80ParsevalReconstruction} shows that every element of
+\(pA_\theta^r\) is in the range of \(T\).  Hence \(T\) is unitary.
+
+Write \(x=T\xi\).  Hermitian compatibility of the canonical connection gives
+\[
+ \delta_j(x_i)
+  =\delta_j\langle g_i,\xi\rangle_\theta
+  =\langle\nabla_jg_i,\xi\rangle_\theta
+     +\langle g_i,\nabla_j\xi\rangle_\theta.
+\]
+Using \eqref{eq:Chapter80ParsevalReconstruction} in the first term yields
+\[
+  T\nabla_j\xi=\delta_jx-C_jx.
+\]
+The left side belongs to \(p(A_\theta^\infty)^r\).  Multiplication by \(p\),
+together with \(x=px\), therefore gives
+\[
+  T\nabla_j\xi
+    =p\delta_jx-pC_jpx
+    =p\delta_jx+\omega_jx,
+\]
+which is \eqref{eq:Chapter80FrameConnectionFormula}.
 \end{proof}
 
-\begin{remark}
-This theorem is qualitative.  It does not assert the exponent \(4/5\), nor
-does it identify an optimal quantitative modulus.  The (4/5) problem belongs
-to the spectral approximation problem of Part~VII and is independent of the
-qualitative modular convergence proved here.
+\begin{corollary}[The transported canonical \(D\)-norm]
+\label{cor:Chapter80TransportedCanonicalDNorm}
+For \(x\in p(A_\theta^\infty)^r\),
+\begin{equation}\label{eq:Chapter80TransportedCanonicalDNorm}
+ D_\theta^{m,\nu}(T^{-1}x)
+ =\max\left\{
+   \|x\|,
+   \sup_{s^2+t^2=1}
+   \left\|
+     s(p\delta_1+\omega_1)x+
+     t(p\delta_2+\omega_2)x
+   \right\|
+ \right\}.
+\end{equation}
+In particular, replacing the canonical connection by \(p\delta_j\) is
+legitimate only after proving that the connection matrices can be removed by
+a unitary gauge transformation.  A choice of Parseval frame alone does not
+provide such a transformation.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula} and the
+unitarity of \(T\) to
+\eqref{eq:Chapter80FrameConnectionFormula}.
+\end{proof}
+
+The formula also identifies a second distinction that must be retained.  The
+continuous norm takes the operator norm of the entire directional pencil
+\(s\nabla_1+t\nabla_2\).  The maximum of
+\(\|\nabla_1\xi\|\) and \(\|\nabla_2\xi\|\) is equivalent to this norm, but
+is generally not equal to it.  Equivalence of norms is not sufficient for a
+zero modular-propinquity limit.
+
+\section{What the uncorrected finite differences see}
+
+For the balanced rational data of Chapter~79, write
+\[
+ B_n=A_{\vartheta_n}^{(d_n)},\qquad
+ e_n=e_n^{\mathrm{fin}},\qquad
+ E_n=e_nB_n^r.
+\]
+Let \(\alpha_{n,j}\) and \(h_{n,j}\) be the two finite gauge steps and let
+\(\Delta_{n,j}^{\pm}\) be the forward and backward differences of
+\eqref{eq:FiniteHeisenbergForwardBackwardDifferences}.  On the continuous
+projection module put
+\[
+  \nabla_j^{\mathrm{Gr}}x=p\delta_jx.
+\]
+
+\begin{proposition}[Fixed-window limit of the Grassmann differences]
+\label{prop:Chapter80FixedWindowGrassmannLimit}
+Fix a finite set \(S\subset\mathbb Z^2\).  For coefficient vectors
+\(a=(a_{k,l})_{(k,l)\in S}\), put
+\[
+ x_n(a)=e_n\sum_{(k,l)\in S}
+           a_{k,l}U_{d_n}^kV_{d_n}^l,
+ \qquad
+ x_\theta(a)=p\sum_{(k,l)\in S}a_{k,l}U^kV^l.
+\]
+Uniformly for \(a\) in bounded subsets of the finite-dimensional coefficient
+space, the module norms and all pairwise inner-product coefficients of
+\(x_n(a)\) converge to those of \(x_\theta(a)\).  Moreover, for
+\(j=1,2\), the forward and backward compressed differences
+\[
+ e_n\Delta_{n,j}^{\pm}x_n(a)
+\]
+have the fixed-window limit
+\[
+ p\delta_jx_\theta(a)=\nabla_j^{\mathrm{Gr}}x_\theta(a).
+\]
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:WeightedFiniteHeisenbergGeneratorApproximation} and
+Lemma~\ref{lem:FiniteHeisenbergWeightedAliasing} give coefficientwise
+convergence of \(e_n\) to \(p\), with a uniform summable majorant carrying
+four powers of the Fourier index.  Split every product into a fixed Fourier
+ball and its complement.  The complement is uniformly small in the
+coefficient \(\ell^1\)-norm, also after one difference multiplier.  On the
+fixed ball, Theorem~\ref{thm:FiniteWindowContinuity} applies term by term.
+
+For a centered Fourier word, the two difference symbols are
+\[
+ \frac{e^{ih_{n,j}u_j}-1}{h_{n,j}},
+ \qquad
+ \frac{1-e^{-ih_{n,j}u_j}}{h_{n,j}},
+\]
+and both tend to \(iu_j\), the symbol of \(\delta_j\).  Multiplication by
+\(e_n\), followed by the same tail argument, gives the asserted compressed
+limit.  All estimates are uniform on bounded coefficient sets because their
+domain is finite-dimensional.
+\end{proof}
+
+\begin{remark}[Why Chapters~78--79 do not yet imply modular convergence]
+\label{rem:Chapter80BareGrassmannMismatch}
+Proposition~\ref{prop:Chapter80FixedWindowGrassmannLimit} has the Grassmann
+connection as its limit.  By
+Theorem~\ref{thm:Chapter80FrameConnectionMatrix}, the connection transported
+from the canonical Heisenberg module is instead
+\[
+  p\delta_j+\omega_j.
+\]
+Thus fixed-window convergence of the projections and of their bare
+differences does not prove convergence of the canonical \(D\)-norms.  The
+zero-order matrices \(\omega_j\) have to be discretized and controlled.
+The ambient norm \(D_{d_n,e_n}\) of Chapter~78 cannot remove this issue,
+because its uncompressed differences have the still different limit
+\(\delta_jx\).
 \end{remark}
+
+\section{The corrected twisted discrete connection}
+
+The preceding computation dictates the correct finite object.  Let
+\(\omega_{n,j}^{\pm}\) be matrices satisfying
+\begin{equation}\label{eq:Chapter80FinitePotentialCorner}
+ \omega_{n,j}^{\pm}
+ \in e_nM_r(B_n)\alpha_{n,j}^{\pm}(e_n),
+ \qquad
+ \alpha_{n,j}^{+}=\alpha_{n,j},\quad
+ \alpha_{n,j}^{-}=\alpha_{n,j}^{-1}.
+\end{equation}
+Define
+\begin{equation}\label{eq:Chapter80CorrectedFiniteConnection}
+ \nabla_{n,j}^{\pm,\mathrm{corr}}\xi
+   =e_n\Delta_{n,j}^{\pm}\xi
+     +\omega_{n,j}^{\pm}\alpha_{n,j}^{\pm}(\xi),
+ \qquad \xi\in E_n.
+\end{equation}
+
+\begin{lemma}[Exact twisted Leibniz rule]
+\label{lem:Chapter80CorrectedTwistedLeibniz}
+The operators in
+\eqref{eq:Chapter80CorrectedFiniteConnection} take \(E_n\) into \(E_n\) and
+satisfy
+\begin{equation}\label{eq:Chapter80CorrectedTwistedLeibniz}
+ \nabla_{n,j}^{\pm,\mathrm{corr}}(\xi b)
+  =\xi\Delta_{n,j}^{\pm}(b)
+   +\nabla_{n,j}^{\pm,\mathrm{corr}}(\xi)
+      \alpha_{n,j}^{\pm}(b)
+ \qquad(\xi\in E_n,\ b\in B_n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The corner condition
+\eqref{eq:Chapter80FinitePotentialCorner} implies that the second term of
+\eqref{eq:Chapter80CorrectedFiniteConnection} belongs to \(e_nB_n^r\).
+Apply the twisted product rule
+\[
+ \Delta_{n,j}^{\pm}(\xi b)
+ =\xi\Delta_{n,j}^{\pm}(b)
+   +\Delta_{n,j}^{\pm}(\xi)\alpha_{n,j}^{\pm}(b)
+\]
+and use \(e_n\xi=\xi\).  The potential term factors as
+\[
+ \omega_{n,j}^{\pm}\alpha_{n,j}^{\pm}(\xi b)
+ =\omega_{n,j}^{\pm}\alpha_{n,j}^{\pm}(\xi)
+    \alpha_{n,j}^{\pm}(b),
+\]
+which proves the formula.
+\end{proof}
+
+To retain the directional geometry of
+\eqref{eq:Chapter80TransportedCanonicalDNorm}, the corresponding discrete
+candidate is
+\begin{equation}\label{eq:Chapter80CorrectedDirectionalDNorm}
+ D_n^{\mathrm{corr}}(\xi)
+ =\max\left\{
+  \|\xi\|,
+  \sup_{s^2+t^2=1}\max_{\varepsilon\in\{+,-\}}
+   \left\|
+    s\nabla_{n,1}^{\varepsilon,\mathrm{corr}}\xi+
+    t\nabla_{n,2}^{\varepsilon,\mathrm{corr}}\xi
+   \right\|
+ \right\}.
+\end{equation}
+The use of both signs is harmless on fixed Fourier windows and preserves the
+symmetry of the finite calculus.  Unlike the maximum of the two coordinate
+norms, \eqref{eq:Chapter80CorrectedDirectionalDNorm} has exactly the same
+directional form as the limiting canonical norm.
+
+\section{The remaining uniform estimate}
+
+The local formula is now settled, but modular convergence is a statement
+about entire compact \(D\)-balls.  The following condition isolates the
+remaining work without hiding it in a heat-kernel argument.
+
+\begin{definition}[Uniform corrected graph-ball condition]
+\label{prob:Chapter80UniformCorrectedGraphBalls}
+We say that the finite sampled connections satisfy the uniform corrected
+graph-ball condition if there are potentials \(\omega_{n,j}^{\pm}\) satisfying
+\eqref{eq:Chapter80FinitePotentialCorner} such that:
+
+\begin{enumerate}
+ \item on every fixed Fourier window,
+ \(\omega_{n,j}^{\pm}\) converges in coefficients and operator norm to
+ \(\omega_j\), and the operators in
+ \eqref{eq:Chapter80CorrectedFiniteConnection} converge to
+ \(p\delta_j+\omega_j\);
+
+ \item the norms \(D_n^{\mathrm{corr}}\) satisfy the module and
+ inner-product Leibniz estimates with constants independent of \(n\);
+
+ \item for every \(\varepsilon>0\) there is a Fourier radius \(R\), independent
+ of \(n\), such that the \(D_n^{\mathrm{corr}}\)-unit ball and the
+ \(D_\theta^{m,\nu}\)-unit ball are both within \(\varepsilon\), in module
+ norm, of their corresponding radius-\(R\) subspaces.
+\end{enumerate}
+\end{definition}
+
+The weighted coefficient bounds of Chapter~79 provide the natural candidates
+for the potentials: one samples the coefficient matrices
+\(\langle\nabla_jg_i,g_k\rangle_\theta\), compresses them to the corners in
+\eqref{eq:Chapter80FinitePotentialCorner}, and uses forward and backward
+versions for the two signs.  Those bounds prove the required convergence on
+each fixed window.  They do not, by themselves, prove item~3 uniformly on the
+full graph balls.
+
+\begin{proposition}[Reduction of the modular-convergence problem]
+\label{prop:Chapter80ModularConvergenceReduction}
+Assume the uniform corrected graph-ball condition of
+Definition~\ref{prob:Chapter80UniformCorrectedGraphBalls}
+and that the central-block reduction from \(B_n\) to its irreducible fuzzy
+fibre is implemented by a modular trek whose lengths tend to zero.  Then
+\begin{equation}\label{eq:Chapter80ConditionalModularConvergence}
+ \Lambda^{\mathrm{mod}}
+ \left(
+  (E_n,\langle\cdot,\cdot\rangle,D_n^{\mathrm{corr}},B_n,L_n),
+  \Omega_\theta^{m,\nu}
+ \right)
+ \longrightarrow0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix \(\varepsilon>0\).  Item~3 gives a common Fourier radius \(R\) for which
+both graph balls are within \(\varepsilon\) of their fixed-window parts.
+These parts have dimension bounded in terms of \(R\), independently of \(n\).
+Item~1 and Theorem~\ref{thm:FiniteWindowContinuity} therefore give, uniformly
+on their unit balls, convergence of the module norms, the corrected
+directional \(D\)-norms, and all pairwise inner products.
+
+Choose a finite \(\varepsilon\)-net in the continuous fixed-window ball and
+transport its coefficient vectors to the finite module.  After a scalar
+normalization tending to \(1\), the transported vectors and the original
+vectors are anchors and co-anchors of \(D\)-norm at most \(1\).  Their
+imprint is at most \(3\varepsilon\).  Uniform convergence of their pairwise
+inner products makes the modular reach tend to zero along the assumed base
+trek.  The explicit-anchor criterion of
+Lemma~\ref{lem:ExplicitAnchorImprintCriterion}, applied at each
+stage of the trek, bounds the modular propinquity by the sum of the base
+length, the modular reach, and the imprint.  First let \(n\to\infty\) with
+\(R\) fixed and then let \(\varepsilon\downarrow0\).
+\end{proof}
+
+\begin{remark}[Status of the finite-to-irrational limit]
+\label{rem:Chapter80HonestStatus}
+Chapters~76--79 prove exact sampling, finite projectivity, weighted
+reconstruction, and uniform coefficient bounds.  The present chapter proves
+the frame-coordinate formula and identifies the corrected discrete
+connection required by the canonical metric geometry.  It does
+\emph{not} claim that
+\[
+ \Lambda^{\mathrm{mod}}
+   (\Omega_n^{\mathrm{fin},m,\nu},\Omega_\theta^{m,\nu})\to0
+\]
+for the uncorrected norms of Chapter~78.  Such a statement becomes a theorem
+only after the condition in
+Definition~\ref{prob:Chapter80UniformCorrectedGraphBalls} and the
+central modular trek have been completed.
+\end{remark}
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}

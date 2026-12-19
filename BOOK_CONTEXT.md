@@ -642,17 +642,22 @@ page rather than citing a general book without a locator.
 
 ## Current Part VIII update
 
-The current source includes Chapter 80, **Finite Heisenberg Modules and
-Modular Convergence**, after the weighted reconstruction chapter.  The chapter
-proves qualitative modular convergence of the finite sampled Heisenberg
-modules to the irrational Heisenberg module.  The proof separates the
-central-block reduction of the concrete cyclic representation, the finite
-base bridge, uniform Jackson truncation of graph balls, and the modular
-anchor estimates.
+The current source includes Chapter 80, **Connection Coordinates and the
+Finite Modular Problem**, after the weighted reconstruction chapter.  A
+previous draft claimed qualitative modular convergence, but its heat and
+finite-window arguments did not define the required operators and compared
+the bare Grassmann finite differences with the wrong limiting connection.
+That claim has been removed.
 
-This conclusion is independent of the unresolved quantitative `4/5` problem
-from Part VII.  The latter must not be presented as the rate of the Chapter
-80 theorem.
+Chapter 80 now proves the Parseval-frame coordinate formula for the canonical
+Heisenberg connection.  In projection coordinates the connection is
+`p delta_j + omega_j`, not merely `p delta_j`.  It defines the corresponding
+corrected twisted finite connection and reduces modular convergence to a
+uniform corrected graph-ball condition plus a genuine central modular trek.
+These two points remain open; Part VIII is therefore not yet complete.
+
+This issue is independent of the unresolved quantitative `4/5` problem from
+Part VII.
 
 See `AGGIORNAMENTO_PARTE_VIII.md` for the detailed status and remaining
 compilation checks.

@@ -389,23 +389,27 @@ its upper and lower exponents are not claimed to be optimal.
 
 ## Update: Chapter 80
 
-Chapter 80, **Finite Heisenberg Modules and Modular Convergence**, has now
-been inserted after Chapter 79.  It constructs the central-block reduction,
-the finite base bridge, the Jackson graph-ball truncation, and the modular
-anchors.  Its main conclusion is the qualitative convergence
+Chapter 80 is now **Connection Coordinates and the Finite Modular Problem**.
+It removes the unsupported finite-to-irrational convergence theorem from the
+previous draft and proves the missing frame-coordinate identity
 
 ```text
-Lambda^mod(Omega_{p_n,q_n}^{fin}, Omega_theta^{m,nu}) -> 0.
+T nabla_j T^{-1} = p delta_j + omega_j.
 ```
 
-This is deliberately separate from the quantitative spectral problem of
-Part VII.  No `q^(-4/5)` claim is made here.
+The remaining work is precise:
 
-Before treating Part VIII as publication-ready, compile the complete TeX
-source in the repository TeX environment and inspect the new pages.  The
-local environment used for the present edit lacks `pdflatex.fmt`.
+1. construct finite corner potentials converging to `omega_j`;
+2. prove uniform approximation of the corrected directional `D`-balls by
+   fixed Fourier windows;
+3. implement the central-block reduction by a genuine modular trek rather
+   than treating a concatenation as one bridge.
 
-A detailed report is in `AGGIORNAMENTO_PARTE_VIII.md`.
+Only after these points are proved may the qualitative convergence
+`Lambda^mod -> 0` be reinstated.  This is separate from the quantitative
+spectral problem of Part VII.
+
+A detailed audit is in `AGGIORNAMENTO_PARTE_VIII.md`.
 
 ## Instructions for a fresh chat
 

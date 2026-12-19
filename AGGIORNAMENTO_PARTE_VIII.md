@@ -2,56 +2,63 @@
 
 Data: 19 dicembre 2026.
 
-## Stato raggiunto
+## Esito della revisione del Capitolo 80
 
-È stato aggiunto il Capitolo 80, **Finite Heisenberg Modules and Modular
-Convergence**, dopo il Capitolo 79 e prima dell'appendice.
+La precedente versione di **Finite Heisenberg Modules and Modular
+Convergence** non dimostrava il teorema conclusivo. I problemi non erano
+soltanto refusi:
 
-Il capitolo contiene:
+1. introduceva Laplaciani e filtri del calore non definiti dalla `D`-norma a
+   massimo;
+2. sottraeva mappe con codomini differenti;
+3. trattava una concatenazione di ponti come un singolo ponte;
+4. non controllava il bridge seminorm dei prodotti interni;
+5. soprattutto, confrontava le differenze finite di Grassmann con la
+   connessione canonica senza il termine di ordine zero del frame.
 
-1. la decomposizione centrale della rappresentazione ciclica finita;
-2. la media centrale verso la copia diagonale di `M_q(C)`;
-3. il controllo `O(q^{-1})` della perdita dovuta ai blocchi centrali;
-4. la composizione con il ponte fuzzy già costruito per
-   `M_q(C) -> A_theta`;
-5. la troncatura di Jackson delle palle finite per la `D`-norma;
-6. la compattezza uniforme delle graph-balls;
-7. la costruzione degli anchor e co-anchor;
-8. la conclusione
+Il blocco invalido è stato rimosso e il capitolo è stato riscritto come
+**Connection Coordinates and the Finite Modular Problem**.
 
-   ```text
-   Lambda^mod(Omega_{p_n,q_n}^{fin}, Omega_theta^{m,nu}) -> 0.
-   ```
+## Risultati ora dimostrati
 
-Il teorema è qualitativo. Non usa e non dichiara il tasso `4/5`, che resta
-un problema separato della Parte VII.
+Per un frame di Parseval liscio `g_1,...,g_r`, con proiezione
+`p=(<g_i,g_k>)`, il capitolo prova
 
-## Dipendenze esplicite
+```text
+T nabla_j T^{-1} = p delta_j + omega_j,
+omega_j = -p(<nabla_j g_i,g_k>)p.
+```
 
-Il Capitolo 80 usa soltanto:
+Prova inoltre che, su ogni finestra Fourier fissa, le differenze finite
+compresse convergono alla sola connessione di Grassmann `p delta_j`. Questo
+spiega esattamente perché il vecchio argomento non poteva concludere.
 
-- il ponte fuzzy `thm:ExplicitFuzzyBridge`;
-- la continuità su finestre Fourier finite `thm:FiniteWindowContinuity`;
-- il bound pesato sulle proiezioni finite del Capitolo 79;
-- la convergenza `S_0^{(1)}` dei generatori del Capitolo 79;
-- la definizione della modular propinquity e dei suoi bridge.
+È stata definita la connessione discreta corretta
 
-Le dipendenze sono richiamate nel testo e non lasciate implicite.
+```text
+nabla_{n,j}^{corr} xi
+ = e_n Delta_{n,j} xi + omega_{n,j} alpha_{n,j}(xi),
+```
 
-## Controlli ancora da eseguire
+insieme alla sua regola di Leibniz intrecciata e alla `D`-norma direzionale
+compatibile con quella continua.
 
-- compilazione LaTeX completa nell'ambiente TeX del repository;
-- controllo visuale delle pagine aggiunte;
-- verifica finale delle identificazioni dei blocchi centrali con le convenzioni
-  clock--shift usate nei Capitoli 76--79;
-- controllo bibliografico delle fonti già citate nei capitoli precedenti.
+## Stato scientifico corretto
 
-L'ambiente di lavoro corrente non dispone del formato `pdflatex.fmt`, quindi
-la compilazione locale non è stata eseguita qui.
+La convergenza modulare finito-irrazionale non è ancora un teorema del libro.
+Per ottenerla restano da dimostrare:
 
-## Status scientifico
+1. l'esistenza di potenziali finiti nei corner corretti con controllo
+   uniforme;
+2. l'approssimazione uniforme delle palle per le `D`-norme corrette;
+3. un vero modular trek per eliminare i blocchi centrali.
 
-La Parte VIII non deve essere presentata come una dimostrazione di un tasso
-quantitativo ottimale. Il risultato conclusivo è la convergenza modulare
-qualitativa dei moduli finiti verso il modulo irrazionale, sotto le
-identificazioni e le seminorme costruite nei Capitoli 76--80.
+Il capitolo contiene una proposizione di riduzione: questi tre controlli
+implicano la convergenza modulare qualitativa mediante il criterio degli
+anchor già provato nel Capitolo 75.
+
+## Verifiche
+
+La sorgente deve essere compilata fino alla stabilizzazione dei riferimenti.
+Le pagine del nuovo Capitolo 80 devono poi essere controllate visivamente.
+La questione è indipendente dal problema quantitativo `4/5` della Parte VII.
