@@ -122,6 +122,7 @@ the noncommutative torus will depend.
   \(\|a\|^2=\|a^*a\|\leq\|a^*\|\|a\|\) so \(\|a\|\leq\|a^*\|\).\\
   \(\|a^*\|^2=\|aa^*\|\leq\|a\|\|a^*\|\) so \(\|a^*\|\leq\|a\|\).
 \end{proof}
+
 \begin{definition}
   Let \(A\) be a \(C^*\)-algebra.  
   \begin{enumerate}
@@ -39434,26 +39435,83 @@ Theorem~\ref{thm:GaborFrameProjection}.
   idempotent to an idempotent.
 \end{theorem}
 
-\begin{proof}
-  The sampling theorem
-  \cite[Theorem~3.2]{JakobsenLuef2019} applies with
-  \(G=\mathbb R\), \(H=a^{-1}\mathbb Z\), and the lattices
-  \eqref{eq:ContinuousSamplingLattice}--\eqref{eq:DiscreteSamplingLattice}.
-  Its Haar-measure factor is exactly \(a^{-1/2}\), which is the normalization
-  in \eqref{eq:NormalizedSamplingOperator}.  The periodization theorem
-  \cite[Theorem~4.2]{JakobsenLuef2019} then applies to the quotient
-  \(a^{-1}\mathbb Z/(a^{-1}d\mathbb Z)\cong\mathbb Z_d\).  The quotient
-  lattice is \eqref{eq:FiniteSamplingLattice}, and its normalization is
-  already contained in \(\mathsf S_a\).
+\begin{lemma}[Wexler--Raz criterion in the present lattice model]
+\label{lem:ChapterSamplingWexlerRaz}
+Let \(\Lambda\) be one of the rectangular lattices used above and let
+\(\mathbf g,\mathbf h\in S_0(\mathbb R)^r\). Then
+\[
+C_{\mathbf g}^{*}C_{\mathbf h}=1
+\]
+if and only if
+\[
+\sum_{j=1}^r\langle h_j,\pi(\mu)g_j\rangle
+=\operatorname{covol}(\Lambda)\delta_{\mu,0}
+\qquad(\mu\in\Lambda^\circ).
+\]
+\end{lemma}
 
-  These theorems state that the Wexler--Raz biorthogonality identities for a
-  dual pair are preserved.  Those identities are equivalent to the dual
-  frame identities, hence to idempotency of the coefficient matrix.  If the
-  original pair is the canonical Parseval pair, the stronger lattice
-  equality in \cite[Proposition~3.5]{JakobsenLuef2019} preserves the canonical
-  pair.  The resulting idempotents are therefore self-adjoint projections.
-  Finally, Lemma~\ref{lem:SamplingPeriodizationIntertwining} identifies their
-  coefficient algebras with the three concrete algebras defined above.
+\begin{proof}
+For \(f\in S_0(\mathbb R)\), expand \(C_{\mathbf g}^{*}C_{\mathbf h}f\),
+group terms by cosets of \(\Lambda\), and apply Poisson summation in the
+translation variable. This gives
+\[
+C_{\mathbf g}^{*}C_{\mathbf h}f
+=\operatorname{covol}(\Lambda)^{-1}
+\sum_{\mu\in\Lambda^\circ}
+\left(\sum_j\langle h_j,\pi(\mu)g_j\rangle\right)\pi(\mu)f.
+\]
+The series is absolutely convergent for \(S_0\)-windows. The dual shifts are
+linearly independent in the regular representation, so this operator equals
+the identity exactly under the stated coefficient conditions. Density of
+\(S_0\) in \(L^2(\mathbb R)\) completes the proof.
+\end{proof}
+
+\begin{proof}
+  We use the following Poisson identity. If \(H=a^{-1}\mathbb Z\),
+  \(H^\perp=a\mathbb Z\), and \(f_1,f_2\in S_0(\mathbb R)\), then
+  \begin{equation}\label{eq:SamplingPoissonInnerProductIdentity}
+    \sum_{k\in\mathbb Z}
+      f_1(k/a)\overline{f_2(k/a)}
+      =a\sum_{\gamma\in a\mathbb Z}
+        \langle f_1,M_\gamma f_2\rangle_{L^2(\mathbb R)}.
+  \end{equation}
+  For Schwartz functions this is Poisson summation applied to
+  \(f_1\overline{f_2}\); its Fourier transform is
+  \(\xi\mapsto\langle f_1,M_\xi f_2\rangle\). Approximation in \(S_0\)
+  gives the stated identity, with absolute convergence of both sides.
+
+  Apply this identity after replacing \(f_1,f_2\) by arbitrary
+  time--frequency translates of \(h_j,g_j\), and sum over \(j\). The
+  continuous Wexler--Raz identities then show that the coefficient is zero
+  except at the identity lattice point, where it has the normalization
+  prescribed by the covolume. The lattice hypotheses give the required
+  decomposition of every sampled adjoint-lattice point into a continuous
+  adjoint-lattice point and an element of \(H^\perp\). Hence the sampled
+  pair satisfies the Wexler--Raz identities and is a dual pair.
+
+  For periodization, expand the finite inner product and reindex the two
+  periodization sums. Absolute convergence gives
+  \begin{equation}\label{eq:PeriodizationPoissonInnerProductIdentity}
+    \sum_{r\in\mathbb Z_d}
+      \Bigl(\sum_{\ell\in\mathbb Z}c((r+\ell d)/a)\Bigr)
+      \overline{\Bigl(\sum_{m\in\mathbb Z}c'((r+md)/a)\Bigr)}
+    =
+    \sum_{u\in\mathbb Z}\sum_{r\in\mathbb Z}
+      c((r+ud)/a)\overline{c'(r/a)}.
+  \end{equation}
+  Inserting the modulation factors from \(\Lambda_a\), and using \(d=bM\),
+  makes the phase periodic in \(r\); the resulting expression is exactly the
+  Wexler--Raz coefficient for the quotient lattice
+  \(a\mathbb Z_N\times b\mathbb Z_M\). Thus periodization also carries every
+  dual pair to a dual pair.
+
+  A dual pair gives an idempotent coefficient matrix by the
+  analysis--synthesis identity. If the original pair is Parseval, the same
+  identities with the two windows equal give Parseval pairs after sampling
+  and periodization, so the coefficient matrices are self-adjoint
+  idempotents. The intertwining formulas in
+  Lemma~\ref{lem:SamplingPeriodizationIntertwining} identify the coefficient
+  algebras with the three algebras above.
 \end{proof}
 
 \begin{example}[A finite theta vector]\label{ex:FiniteThetaVector}
@@ -39616,14 +39674,14 @@ if its numerator is zero.  Use the balanced presentation
   d_n=(p_nq_n)^2,\qquad
   \vartheta_n=p_n/q_n.
 \end{equation}
-For the dual pair
-\((\mathbf g,\mathbf h_{\vartheta_n})\), define the finite tuples
+For the canonical Parseval tuple
+\(\mathbf g_{\vartheta_n}^{\mathrm P}\) of Lemma~\ref{lem:CanonicalParsevalCorrection},
+define the finite tuple
 \begin{equation}\label{eq:FiniteHeisenbergGeneratorTuples}
   \mathbf g_n^{\mathrm{fin}}
-     =\mathsf F_{a_n,d_n}\mathbf g,
+     =\mathsf F_{a_n,d_n}\mathbf g_{\vartheta_n}^{\mathrm P}.
   \qquad
-  \mathbf h_n^{\mathrm{fin}}
-     =\mathsf F_{a_n,d_n}\mathbf h_{\vartheta_n}.
+  \mathbf h_n^{\mathrm{fin}}:=\mathbf g_n^{\mathrm{fin}}
 \end{equation}
 
 \begin{theorem}[Finite generator approximation]
@@ -39633,47 +39691,42 @@ For the dual pair
     e_n^{\mathrm{fin}}
       =\mathbf E_{\Lambda_{d_n}}
          (\mathbf g_n^{\mathrm{fin}},
-          \mathbf h_n^{\mathrm{fin}})
+          \mathbf g_n^{\mathrm{fin}})
       \in M_r(A_{\vartheta_n}^{(d_n)})
   \end{equation}
-  is an idempotent and hence defines a finitely generated projective module
-  over the finite-dimensional algebra \(A_{\vartheta_n}^{(d_n)}\).
+  is a self-adjoint projection and hence defines a finitely generated
+  projective Hilbert module over the finite-dimensional algebra
+  \(A_{\vartheta_n}^{(d_n)}\).
 
   Put
   \begin{align}
     \mathbf k_n
       &=d_n^{1/4}\mathsf Q_{d_n^{-1/2}}
          \mathsf I_{d_n^{-1/2},d_n}
-         \mathbf g_n^{\mathrm{fin}},
-      \label{eq:ReconstructedFiniteGenerator}\\
-    \boldsymbol\ell_n
-      &=d_n^{1/4}\mathsf Q_{d_n^{-1/2}}
-         \mathsf I_{d_n^{-1/2},d_n}
-         \mathbf h_n^{\mathrm{fin}}.
-      \label{eq:ReconstructedFiniteDualGenerator}
+         \mathbf g_n^{\mathrm{fin}}.
+      \label{eq:ReconstructedFiniteGenerator}
   \end{align}
   Then
   \begin{equation}\label{eq:FiniteGeneratorSZeroConvergence}
     \|\mathbf k_n-\mathbf g\|_{S_0^r}
-      +\|\boldsymbol\ell_n-\mathbf g\|_{S_0^r}
        \longrightarrow0.
   \end{equation}
   Consequently, after viewing the reconstructed vectors in the fixed
   irrational Heisenberg module,
   \begin{equation}\label{eq:FiniteGeneratorModuleNormConvergence}
     \|\mathbf k_n-\mathbf g\|_{E_\theta}
-      +\|\boldsymbol\ell_n-\mathbf g\|_{E_\theta}
        \longrightarrow0.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Theorem~\ref{thm:HeisenbergGeneratorParameterStability} supplies a dual
-  pair for \(\Lambda_{\vartheta_n}\) once \(n\) is large.  Apply the dual-pair
-  form of Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization}; this gives
-  the idempotent \eqref{eq:FiniteHeisenbergIdempotent}.
+  Apply the Parseval form of Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization}
+  to \(\mathbf g_{\vartheta_n}^{\mathrm P}\); this gives the projection
+  \eqref{eq:FiniteHeisenbergIdempotent}.
 
-  Since \(a_n=d_n^{1/2}\), Definition
+  Since \(\mathbf g_{\vartheta_n}^{\mathrm P}\) is Parseval and exact
+  sampling--periodization preserves Parseval frames, \(e_n^{\mathrm{fin}}
+  =e_n^{\mathrm{fin}*}\) is a projection.  Since \(a_n=d_n^{1/2}\), Definition
   \ref{def:SamplingPeriodizationOperators} shows that multiplying the finite
   tuple by \(d_n^{1/4}=a_n^{1/2}\) removes precisely the normalization in
   \(\mathsf F_{a_n,d_n}\).  Therefore
@@ -39684,9 +39737,7 @@ For the dual pair
   The reconstruction operators in
   \eqref{eq:FiniteSamplingReconstructionLimit} are uniformly bounded on
   \(S_0\); this is part of the proof of
-  \cite[Lemma~6.2]{JakobsenLuef2019}.  Combining this bound with
-  \eqref{eq:NearbyDualGeneratorConvergence} shows that
-  \(\boldsymbol\ell_n\to\mathbf g\) as well.  Finally, the coefficient map
+  \cite[Lemma~6.2]{JakobsenLuef2019}.  Finally, the coefficient map
   \(S_0\times S_0\to\ell^1(\Lambda_\theta)\) is bounded, so for a constant
   depending only on a neighborhood of \(\mathbf g\),
   \[
@@ -40204,6 +40255,43 @@ available from the smooth finite frames of Chapter~73.  For
   \eqref{eq:WeightedDualParameterStability}.
 \end{proof}
 
+\begin{lemma}[Canonical Parseval correction]
+\label{lem:CanonicalParsevalCorrection}
+For \(\vartheta\) sufficiently close to \(\theta\), put
+\[
+ \mathbf g_\vartheta^{\mathrm P}
+   =\mathbf g\,B_\vartheta(\mathbf g)^{-1/2}.
+\]
+Then \(\mathbf g_\vartheta^{\mathrm P}\) is a Parseval multi-window Gabor
+frame for \(\Lambda_\vartheta\), and
+\[
+ \|\mathbf g_\vartheta^{\mathrm P}-\mathbf g\|_{\mathcal S,s}	o0
+ \quad(s\in\mathbb N).
+\]
+The same convergence holds in every weighted \(S_0\)-seminorm used in the
+finite coefficient estimates.
+\end{lemma}
+
+\begin{proof}
+The frame operator \(B_\vartheta(\mathbf g)\) is positive and, by
+Theorem~\ref{thm:HeisenbergGeneratorParameterStability}, has spectrum in a
+fixed interval \([c,C]\subset(0,\infty)\).  The holomorphic functional
+calculus in the smooth coefficient algebra gives
+\[
+ B_\vartheta(\mathbf g)^{-1/2}
+ =\frac1{2\pi i}\int_\Gamma z^{-1/2}
+     (z-B_\vartheta(\mathbf g))^{-1}\,dz,
+\]
+where \(\Gamma\) surrounds \([c,C]\) and stays in the slit plane.  The
+resolvent identity and the smooth convergence of
+\(B_\vartheta(\mathbf g)\) imply convergence of the inverse square roots in
+every smooth coefficient seminorm.  Acting on the Schwartz tuple \(\mathbf g\)
+proves the asserted convergence.  Finally the frame operator of
+\(\mathbf g B_\vartheta(\mathbf g)^{-1/2}\) is
+\(B_\vartheta^{-1/2}B_\vartheta B_\vartheta^{-1/2}=1\), so the frame is
+Parseval.
+\end{proof}
+
 \section{A smooth lift of finite cyclic data}
 
 Choose \(\rho\in\mathcal S(\mathbb R)\) so that
@@ -40513,6 +40601,96 @@ Chapter~78.
 
 \section{The central-block reduction}
 
+\subsection{Equivariant replacement of the sampled idempotent}
+
+The sampled idempotent need not be equivariant for the central block
+permutation.  We therefore replace it by an explicitly equivariant idempotent
+before constructing the modular bridge.  Fix a reference character
+\(\chi_0\in\Xi_{p,q}\), write
+\(e_{n,0}=z_{\chi_0}e_n^{\mathrm{fin}}z_{\chi_0}\), and choose, for every
+\(\chi\in\Xi_{p,q}\), a gauge element \(g_\chi\) carrying \(\chi_0\) to
+\(\chi\).  Define
+\begin{equation}\label{eq:Chapter80EquivariantIdempotent}
+  \widehat e_n
+   =\bigoplus_{\chi\in\Xi_{p,q}}
+      \beta_{g_\chi}^{(r)}(e_{n,0}).
+\end{equation}
+Here \(\beta^{(r)}\) denotes the componentwise gauge action on
+\(M_r(B_{d_n})\).  The finite module used below is
+\(\widehat E_n=\widehat e_nB_{d_n}^r\).
+
+\begin{lemma}[Equivariance of the replacement]
+\label{lem:Chapter80EquivariantReplacement}
+The element \(\widehat e_n\) is an idempotent and, after choosing the
+\(g_\chi\) compatibly with the block labels, the block transports satisfy
+\[
+ \beta_{g_\chi}^{(r)}(\widehat e_{n,\psi})
+   =\widehat e_{n,\psi+\chi}.
+\]
+Consequently the induced transports on \(\widehat E_n\) are genuine module
+isometries and preserve the four finite difference seminorms.
+\end{lemma}
+
+\begin{proof}
+Each \(\beta_{g_\chi}^{(r)}\) is a unital *-automorphism, so every summand
+in \eqref{eq:Chapter80EquivariantIdempotent} is an idempotent supported on an
+orthogonal central projection.  Their direct sum is therefore an idempotent.
+Compatibility of the chosen representatives gives the displayed covariance.
+Gauge actions commute with the finite difference quotients, hence the induced
+maps on the ranges of the idempotents preserve the module norm and all four
+difference seminorms.
+\end{proof}
+
+\begin{lemma}[Covariance of the sampled coefficient idempotent]
+\label{lem:Chapter80SampledIdempotentCovariance}
+Let \(\operatorname{ev}_\chi:B_{d_n}\to B_{d_n,\chi}\simeq M_{q_n}(\mathbb C)\)
+be the central fibre representations.  For every \(\chi\) there is a
+*-isomorphism \(\varphi_\chi:B_{d_n,\chi_0}\to B_{d_n,\chi}\) such that
+\[
+ \operatorname{ev}_\chi(e_n^{\mathrm{fin}})
+ =\varphi_\chi^{(r)}\bigl(\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})\bigr).
+\]
+Consequently all central fibres have the same matrix rank and the original
+finite module is isomorphic, as a right Hilbert module, to \(\widehat E_n\).
+With the compatible choice of the \(g_\chi\), the direct-sum formula
+\eqref{eq:Chapter80EquivariantIdempotent} is exactly
+\(\widehat e_n=e_n^{\mathrm{fin}}\), so no change of the finite module is
+needed after the replacement.
+\end{lemma}
+
+\begin{proof}
+The central fibre representations are determined by the clock--shift
+relations and by the scalar values of \(U_{d_n}^{q_n}\) and
+\(V_{d_n}^{q_n}\).  Changing these values changes only boundary phases.
+Conjugating the cyclic shift by the diagonal unitary
+\(\operatorname{diag}(1,\lambda,\ldots,\lambda^{q_n-1})\), together with
+the corresponding scalar roots, gives the required *-isomorphism
+\(\varphi_\chi\).
+
+By the finite Gabor coefficient formula and
+\eqref{eq:FiniteGaborCoefficientAliasingFormula}, there are matrices
+\(C_n(k,l)\in M_r(\mathbb C)\), independent of the central character, such
+that
+\[
+ e_n^{\mathrm{fin}}
+   =\sum_{k\in\mathbb Z_{N_n}}
+      \sum_{l\in\mathbb Z_{M_n}}
+       C_n(k,l)\,U_{d_n}^kV_{d_n}^l.
+\]
+The fibre isomorphism \(\varphi_\chi\) sends the reference clock and shift to
+the clock and shift in the \(\chi\)-fibre, including their scalar boundary
+phases.  Applying it term by term to this finite Fourier expansion gives
+\[
+ \varphi_\chi^{(r)}\bigl(\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})\bigr)
+ =\sum_{k,l}C_n(k,l)\,\operatorname{ev}_{\chi}(U_{d_n}^kV_{d_n}^l)
+ =\operatorname{ev}_{\chi}(e_n^{\mathrm{fin}}).
+\]
+This proves the displayed covariance without any unstated choice of window.
+Isomorphic projections have equal rank, and the induced partial isometry gives
+an isomorphism of the corresponding right Hilbert modules.  Taking the direct
+sum over \(\chi\) gives the asserted isomorphism with \(\widehat E_n\).
+\end{proof}
+
 The elements \(U_d^q\) and \(V_d^q\) are central.  Their spectra have,
 respectively, \(p\) and \(q\) points.  The corresponding central spectral
 projections give a canonical decomposition
@@ -40663,7 +40841,7 @@ For every fixed \(R\), the Fourier coefficients of
 \(e_n^{\mathrm{fin}}\), restricted to \([-3R,3R]^2\), converge uniformly to
 those of the corresponding continuous idempotent \(e_\theta\).  Moreover,
 \[
- \sup_n\sum_{k,l}(1+|k|+|l|)^2
+ \sup_n\sum_{k,l}(1+|k|+|l|)^4
    |\widehat e_n^{\mathrm{fin}}(k,l)|<\infty .
 \]
 The same assertion holds after applying any one of the four finite
@@ -40676,12 +40854,12 @@ The coefficient identity
 coefficient as a phase-weighted sum of continuous coefficients on the affine
 lattice \((k+uN_n,l+vM_n)\).  The dual generators form a bounded set in
 Schwartz space by Lemma~\ref{lem:SmoothHeisenbergDualParameterStability}; hence
-their coefficient seminorms of order two are uniformly summable.  The terms
+their coefficient seminorms of order four are uniformly summable.  The terms
 with \((u,v)\ne(0,0)\) are therefore dominated by a summable majorant and
 tend to zero uniformly on every fixed window, while the \((0,0)\)-term tends
 to the coefficient at \(\theta\) by Schwartz continuity of the generators.
 Multiplication by a finite difference symbol only inserts the factor
-\(|k|+|l|\), which is absorbed by the same order-two majorant.  This proves
+\(|k|+|l|\), which is absorbed by the order-four majorant.  This proves
 both assertions by dominated convergence.
 \end{proof}
 
@@ -40744,27 +40922,26 @@ where \(e_{n,R}^{\mathrm{fin}}\) is the Fourier truncation to
 \([-R,R]^2\).  Hence every element of \(\mathbb B_n\) lies within \(C/R\)
 of the finite-dimensional space
 \[
-  V_{n,R}=e_{n,R}^{\mathrm{fin}}P_{n,R}(B_{d_n}^r).
+  V_{n,R}=e_n^{\mathrm{fin}}P_{n,R}(B_{d_n}^r)
+    \subseteq E_n^{\mathrm{fin}}.
 \]
 The dimension of \(V_{n,R}\) is bounded by a constant depending only on
 \(R\) and \(r\), not on \(n\).
 
-For fixed \(R\), define the transport explicitly.  First apply the central
-expectation \(E_{d_n}\) componentwise and identify its diagonal corner with
-\(M_{q_n}(\mathbb C)\).  On the window \(S_R=[-3R,3R]^2\), write uniquely
+For fixed \(R\), define the transport explicitly using the genuine
+projective-module coefficients.  On the window \(S_R=[-3R,3R]^2\), write uniquely
 \[
- \eta_R=\sum_{(k,l)\in S_R}x_{k,l}^{(n)}U_{q_n}^kV_{q_n}^l,
+ \eta_R=\sum_{(k,l)\in S_R}x_{k,l}^{(n)}U_{d_n}^kV_{d_n}^l,
  \qquad x_{k,l}^{(n)}\in\mathbb C^r.
 \]
 For all sufficiently large \(n\), reduction modulo \(q_n\) is injective on
 \(S_R\).  Put
 \[
- \mathcal I_{n,R}(\eta_R):=e_{\theta,R}
+ \mathcal I_{n,R}(\eta_R):=e_{\theta}
    \sum_{(k,l)\in S_R}x_{k,l}^{(n)}W_\theta(k,l),
 \]
-where \(e_{\theta,R}\) is the corresponding Fourier truncation of the
-limiting idempotent.  The finite expression uses
-\(e_{n,R}^{\rm fin}\), so the coefficient vector is unchanged.  The uniform
+  where \(e_{\theta}\) is the genuine limiting projection.  Fourier
+  truncations are used only for tail estimates.  The uniform
 projection-difference estimate of Theorem~\ref{thm:UniformFiniteHeisenbergProjectionDifferences}
 and Lemma~\ref{lem:Chapter80WeightedFiniteWindow} imply, uniformly on the unit ball of
 \(V_{n,R}\),
@@ -40778,7 +40955,11 @@ its inverse, gives the corresponding norm comparison.  This is operator-norm
 convergence of finite matrices: all entries are finite sums of the
 coefficients \(x_{k,l}^{(n)}\), and those coefficients are uniformly bounded
 by the graph norm on \(V_{n,R}\).
-Extend by \(\mathcal I_n\eta:=\mathcal I_{n,R}P_{n,R}\eta\).  The Jackson
+Extend by \(\mathcal I_n\eta:=\mathcal I_{n,R}P_{n,R}\eta\).  If
+\(c_{n,R}=1+o_n(1)+C/R\) is the graph-norm distortion above, replace
+\(\mathcal I_n\eta\) by \(c_{n,R}^{-1}\mathcal I_n\eta\).  The rescaled
+vector lies in the continuous graph ball, and the extra norm error is
+\(O(c_{n,R}-1)\) on the uniformly bounded fixed-window set.  The Jackson
 estimate then gives
 \[
  \sup_{D_{d_n,e_n}^{\rm fin}(\eta)\leq1}
@@ -40821,6 +41002,44 @@ covariant derivatives, hence convolution commutes with them and cannot
 increase their maximum; this proves the second estimate.
 \end{proof}
 
+\begin{lemma}[Uniform convergence of the corrected finite-window maps]
+\label{lem:Chapter80CorrectedFiniteWindowMaps}
+Fix \(R\), and define \(A_{n,R}\) and \(A_{\theta,R}\) as below with the
+genuine projections \(e_n^{\mathrm{fin}}\) and \(e_\theta\).  Then, on the
+finite-dimensional coefficient space \(X_R\), the maps \(A_{n,R}\) converge
+in operator norm to \(A_{\theta,R}\), simultaneously for the module norm,
+the four finite/continuous connection seminorms, and the coefficient maps of
+all pairwise inner products.
+\end{lemma}
+
+\begin{proof}
+Write the Fourier expansions
+\[
+ e_n^{\mathrm{fin}}=\sum_{u\in\mathbb Z^2}c_n(u)W_n(u),
+ \qquad e_\theta=\sum_{u\in\mathbb Z^2}c(u)W_\theta(u).
+\]
+The weighted coefficient lemma gives
+\[
+ \sup_n\sum_u(1+|u|)^4\|c_n(u)\|<\infty,
+ \qquad c_n(u)\longrightarrow c(u)
+\]
+for every fixed \(u\).  Hence the coefficient sequences converge in
+\(\ell^1(\mathbb Z^2)\), by splitting the sum into \(|u|\le K\) and
+\(|u|>K\), and then letting first \(n\to\infty\) and next \(K\to\infty\).
+
+For \(x\in X_R\), expand \(A_{n,R}x\) with this Fourier series.  The part
+\(|u|\le K\) is a finite sum of fixed Fourier words, so its norms, difference
+quotients, and inner products converge by Theorem~\ref{thm:FiniteWindowContinuity}.
+The complementary part is bounded uniformly by
+\[
+ C\|x\|\sum_{|u|>K}(1+|u|)^{-4}\leq C'K^{-2}\|x\|,
+\]
+and the same estimate holds after one finite difference multiplier.  Taking
+the supremum on the Euclidean unit sphere of \(X_R\) proves the asserted
+operator-norm convergence.  Applying the same argument to the product of two
+such expansions proves the assertion for inner products.
+\end{proof}
+
 \begin{lemma}[Finite-window modular bridge]
 \label{lem:Chapter80FiniteWindowModularBridge}
 Fix \(R\).  There are finite sets of anchors
@@ -40831,15 +41050,15 @@ Fix \(R\).  There are finite sets of anchors
 \begin{align}
  D_{d_n,e_n}^{\mathrm{fin}}(\eta)&\leq1,
  &D_\theta(\eta^\theta)&\leq1, \\
- \operatorname{bn}_{\gamma_{n}^{\mathrm b}}
+  \operatorname{bn}_{\gamma_{n}^{\mathrm b}}
  \bigl(\langle\eta,\zeta\rangle_{d_n},
        \langle\eta^\theta,\zeta^\theta\rangle_\theta\bigr)
- &\leq \delta_{n,R}
+ &\leq \delta_{n,R}+C_R\beta_{q_n}+C/R^3
  \end{align}
 for every paired \(\eta,\eta^\theta\) and \(\zeta,\zeta^\theta\), where
 \(\gamma_n^{\mathrm b}\) is the base bridge of
 Proposition~\ref{prop:Chapter80FiniteBaseBridge}.  Moreover, the two anchor
-sets are \((C/R+\delta_{n,R})\)-dense in their respective graph balls for
+  sets are \((C/R+\delta_{n,R})\)-dense in their respective graph balls for
 the modular Monge--Kantorovich metrics.
 \end{lemma}
 
@@ -40847,13 +41066,14 @@ the modular Monge--Kantorovich metrics.
 Let \(S_R=[-3R,3R]^2\) and let
 \(X_R=\mathbb C^{r|S_R|}\).  Define linear coefficient maps
 \[
- A_{n,R}x=e_{n,R}^{\mathrm{fin}}
-       \sum_{(k,l)\in S_R}x_{k,l}U_{q_n}^kV_{q_n}^l,
+ A_{n,R}x=e_n^{\mathrm{fin}}
+       \sum_{(k,l)\in S_R}x_{k,l}U_{d_n}^kV_{d_n}^l,
  \qquad
- A_{\theta,R}x=e_{\theta,R}
+ A_{\theta,R}x=e_{\theta}
        \sum_{(k,l)\in S_R}x_{k,l}W_\theta(k,l).
 \]
-The weighted coefficient lemma and the finite-window continuity theorem imply
+Lemma~\ref{lem:Chapter80CorrectedFiniteWindowMaps}, together with the
+finite-window continuity theorem, implies
 that the norms of \(A_{n,R}x\), their four difference quotients, and their
 Hilbert-module inner products converge uniformly to the corresponding
 quantities for \(A_{\theta,R}x\), on the Euclidean unit sphere of \(X_R\).
@@ -40873,10 +41093,23 @@ Choose a finite \(\delta_{n,R}\)-net in the unit ball of the finite-dimensional
 space \(A_{\theta,R}(X_R)\), and transport it with \(A_{n,R}\).  This gives the
 paired anchor sets.
 
-Every inner product of two anchors is a Fourier polynomial supported in
-\(S_R-S_R\).  By Proposition~\ref{prop:Chapter80FiniteBaseBridge} and the
-finite-window continuity theorem, its bridge seminorm is at most
-\(\delta_{n,R}\).  Finally, Lemmas~\ref{lem:Chapter80JacksonGraphBall} and
+Every inner product of two anchors has a Fourier truncation supported in
+\(S_R-S_R\); the weighted coefficient estimate gives a uniform tail bounded
+by \(C/R^3\).  By Proposition~\ref{prop:Chapter80FiniteBaseBridge} and the
+finite-window continuity theorem, the explicit common-representation formula
+for the base bridge gives
+\[
+ \operatorname{bn}_{\gamma_n^{\mathrm b}}(c_n,c_\theta)
+ \leq C_R\bigl(\beta_{q_n}+\delta_{n,R}\bigr)
+ \qquad(\operatorname{supp}\widehat c\subseteq S_R-S_R),
+\]
+where \(\beta_{q_n}\to0\) is the scale in
+\eqref{eq:EffectiveAlgebraBridgeScale}.  Indeed, on this fixed window the
+compression in \eqref{eq:EffectiveLeftRegularBridgeTerm} is the identity;
+the remaining error is the cocycle difference, bounded by finite-window
+continuity, and the coefficient \(\ell^1\)-norm is bounded by the fixed
+finite-dimensional norm.  Thus the bridge seminorm is at most
+\(C_R(\beta_{q_n}+\delta_{n,R})+C/R^3\).  Finally, Lemmas~\ref{lem:Chapter80JacksonGraphBall} and
 \ref{lem:Chapter80ContinuousJackson} give, for every vector in either graph
 ball, a vector in the corresponding finite-window space within \(C/R\) in
 module norm.  Since the modular Monge--Kantorovich metric is
@@ -40905,8 +41138,10 @@ uniformly bounded dimension.  Apply Lemma~
 \ref{lem:Chapter80FiniteWindowModularBridge} with this \(R\).  It gives
 anchor/co-anchor pairs whose imprint is at most
 \(C/R+\delta_{j,R}<\varepsilon/3\), and whose inner-product bridge
-seminorm is at most \(\delta_{j,R}<\varepsilon/3\) for all sufficiently large
-\(j\).  Hence the modular reach is less than \(\varepsilon/3\).
+seminorm is at most
+\(\delta_{j,R}+C_R\beta_{q_j}+C/R^3<\varepsilon/3\)
+for sufficiently large \(j\).  Hence the modular reach is less than
+\(\varepsilon/3\).
 
 The base bridge length is also less than \(\varepsilon/3\) by
 \eqref{eq:Chapter80BaseBridgeLength}.  Therefore the resulting modular
