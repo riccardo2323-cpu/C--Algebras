@@ -1822,10 +1822,12 @@ theory.
 In the case of the Proposition above, it is possible to define two 
 representations of \(A\) by simply restricting the operators to either \(\mathcal{N}\) or \(\mathcal{N}^\bot\). That is,
 we define
-\[\pi|_{\mathcal{N}}(a) = \pi(a)|_\mathcal{N},a \in A.\]
+\[\pi\!\restriction_{\mathcal N}(a) = \pi(a)\!\restriction_{\mathcal N},\qquad a\in A.\]
 Moreover, the direct sum of these two representations is unitarily equivalent
 to the original. That is, we have
-\[(\pi, \mathcal{H}) \thicksim_u (\pi|_\mathcal{N},\mathcal{N})\oplus(\pi|_{\mathcal{N}^\bot},\mathcal{N}^\bot).\]
+\[(\pi, \mathcal{H}) \thicksim_u
+  (\pi\!\restriction_{\mathcal N},\mathcal N)\oplus
+  (\pi\!\restriction_{\mathcal N^\bot},\mathcal N^\bot).\]
 One can, in some sense, consider the notion of reducing a representation to
 an invariant subspace and its complement as an inverse to taking direct sums.
 \begin{definition}
@@ -2017,7 +2019,7 @@ notion of centralizers as follows.
     is an orthonormal set.
     \item Prove that
     \[\pi(A)\xi = span\{\xi,\pi(e_{2,1})\xi,\ldots,\pi(e_{n,1})\xi\}.\]
-    \item Letting \(\mathcal{H}_\xi\) denote the subspace of the last part, prove that \(\pi|_{\mathcal{H}_\xi}\) 
+    \item Letting \(\mathcal{H}_\xi\) denote the subspace of the last part, prove that \(\pi\!\restriction_{\mathcal{H}_\xi}\)
     is unitarily equivalent to \(\rho\).
     \item Let \(\mathcal{B}\) be an orthonormal basis for \(\pi(e_{1,1})\mathcal{H}\). Prove that, for any \(\xi\neq \eta\)
     in \(\mathcal{B}\), \(\mathcal{H}_\xi\) and \(\mathcal{H}_\eta\) are orthogonal.
@@ -2520,7 +2522,7 @@ which sends each group element to the identity operator.
 \begin{proposition}
   If \(\mathcal{N}\) is an invariant subspace for the unitary 
   representation \((u,\mathcal{H})\), then so is \(\mathcal{N}^\perp\). In this case, \(u\) is unitarily equivalent to
-  \(u|_\mathcal{N} \bigoplus u|_{\mathcal{N}^\perp}\).
+  \(u\!\restriction_{\mathcal N} \bigoplus u\!\restriction_{\mathcal N^\perp}\).
 \end{proposition}
 \begin{proof}
   Same as~\ref{prop:1115}.
@@ -6283,10 +6285,10 @@ operation produces an abelian semigroup, the immediate precursor of
   \[
     \mathcal{D}(A) = \mathcal{P}_\infty(A)/\thicksim_0.
   \]
-  For each \(p\) in \(\mathcal{P}_\infty(A)\) let \({[p]}_\mathcal{D}\) in \(\mathcal{D}(A)\) denote the 
+  For each \(p\) in \(\mathcal{P}_\infty(A)\) let \({[p]}_{\mathcal D}\) in \(\mathcal{D}(A)\) denote the
   equivalence class containing \(p\). Define addition on \(\mathcal{D}(A)\) by
   \[
-    {[p]}_\mathcal{D}+{[q]}_\mathcal{D}={[p\oplus q]}_\mathcal{D},\qquad p,q\in\mathcal{P}_\infty (A).
+    {[p]}_{\mathcal D}+{[q]}_{\mathcal D}={[p\oplus q]}_{\mathcal D},\qquad p,q\in\mathcal{P}_\infty (A).
   \]
   It follows from Proposition~\ref{prop:232} that this operation is well-defined and that \((\mathcal{D}(A),+)\) is an Abelian semigroup.
 \end{definition}
@@ -6481,7 +6483,7 @@ projection classes, it defines \(K_0\).
   \]
   Define \({[\cdot]}_0:\mathcal{P}_\infty(A)\rightarrow K_0(A)\) by
   \begin{equation}
-    {[p]}_0=\gamma({[p]_\mathcal{D}})\in K_0(A),\qquad p\in \mathcal{P}_\infty(A),
+    {[p]}_0=\gamma({[p]}_{\mathcal D})\in K_0(A),\qquad p\in \mathcal{P}_\infty(A),
   \end{equation}
   where \(\gamma:\mathcal{D}(A)\rightarrow K_0(A)\) is the Grothendieck map.
 \end{definition}
@@ -6521,18 +6523,18 @@ Proposition~\ref{prop:618} shows that assertions (1), (2), and (3) of Propositio
   \begin{enumerate}
     \item We have
     \[
-      {[p\oplus q]}_0=\gamma({[p\oplus q]}_\mathcal{D})=\gamma({[p]}_\mathcal{D}\oplus {[q]}_\mathcal{D})=\gamma({[p]}_\mathcal{D})+ \gamma({[q]}_\mathcal{D})={[p]}_0+{[q]}_0.
+      {[p\oplus q]}_0=\gamma({[p\oplus q]}_{\mathcal D})=\gamma({[p]}_{\mathcal D}\oplus {[q]}_{\mathcal D})=\gamma({[p]}_{\mathcal D})+ \gamma({[q]}_{\mathcal D})={[p]}_0+{[q]}_0.
     \]
     \item Since \(0_A\oplus 0_A\sim_0 0_A\), (1) yields that \({[0_A]}_0+{[0_A]}_0={[0_A]}_0\), and hence \({[0_A]}_0=0\).
     \item It follows from the implications
     \[
-      p\sim_h q\Rightarrow p\sim q\Rightarrow p\sim_0 q \Leftrightarrow {[p]}_\mathcal{D}={[q]}_\mathcal{D}\Rightarrow {[p]}_0={[q]}_0,
+      p\sim_h q\Rightarrow p\sim q\Rightarrow p\sim_0 q \Leftrightarrow {[p]}_{\mathcal D}={[q]}_{\mathcal D}\Rightarrow {[p]}_0={[q]}_0,
     \]
     where the first two relations are defined only when \(p\) and \(q\) are in the same matrix algebra over \(A\), and the other three relations are defined for all \(p, q\) in \(\mathcal{P}_\infty(A)\). 
     The first implication holds by Proposition~\ref{prop:527}.
     \item We have \(p+q\sim_0 p\oplus q\) (Proposition~\ref{prop:232}), and so \({[p+q]}_0={[p\oplus q]}_0={[p]}_0+{[q]}_0\) by (1).
-    \item If \({[p]}_0={[q]}_0\), then there is a projection \(r\) in \(\mathcal{P}_\infty(A)\) with \({[p]}_\mathcal{D}+{[r]}_\mathcal{D}={[q]}_\mathcal{D}+{[r]}_\mathcal{D}\) by Proposition \ref{prop:613} (4).
-    Hence \({[p\oplus r]}_\mathcal{D}={[q\oplus r]}_\mathcal{D}\), so that \(p\oplus r\sim_0 q\oplus r\), and therefore \(p\sim_s q\).\par
+    \item If \({[p]}_0={[q]}_0\), then there is a projection \(r\) in \(\mathcal{P}_\infty(A)\) with \({[p]}_{\mathcal D}+{[r]}_{\mathcal D}={[q]}_{\mathcal D}+{[r]}_{\mathcal D}\) by Proposition \ref{prop:613} (4).
+    Hence \({[p\oplus r]}_{\mathcal D}={[q\oplus r]}_{\mathcal D}\), so that \(p\oplus r\sim_0 q\oplus r\), and therefore \(p\sim_s q\).\par
     Conversely, if \(p\sim_s q\), then there is a projection \(r\) in \(\mathcal{P}_\infty(A)\) with \(p\oplus r\sim_0 q\oplus r\).
     By (1) we get \({[p]}_0+{[r]}_0={[q]}_0+{[r]}_0\), and because \(K_0(A)\) is a group, we conclude that \({[p]}_0={[q]}_0\).
   \end{enumerate}
@@ -6565,11 +6567,11 @@ commutative.
   \[
     \nu(p)=\nu(p)+\underbrace{\nu(0)+\cdots+\nu(0)}_{4n-k}=\nu(p'\oplus 0_{3n})=\nu(q'\oplus 0_{3n})=\nu(q).
   \]\par
-  It follows that the map \(\beta:\mathcal{D}(A)\rightarrow G\) given by \(\beta({[p]}_\mathcal{D})=\nu(p)\) is well-defined.
+  It follows that the map \(\beta:\mathcal{D}(A)\rightarrow G\) given by \(\beta({[p]}_{\mathcal D})=\nu(p)\) is well-defined.
   Additivity of \(\beta\) follows from
   \begin{align*}
-    \beta({[p]}_\mathcal{D}+{[q]}_\mathcal{D})&=\beta({[p\oplus q]}_\mathcal{D})=\nu(p\oplus q)=\nu(p)+\nu(q)\\
-    &=\beta({[p]}_\mathcal{D})+\beta({[q]}_\mathcal{D}).
+    \beta({[p]}_{\mathcal D}+{[q]}_{\mathcal D})&=\beta({[p\oplus q]}_{\mathcal D})=\nu(p\oplus q)=\nu(p)+\nu(q)\\
+    &=\beta({[p]}_{\mathcal D})+\beta({[q]}_{\mathcal D}).
   \end{align*}
   Now use Proposition~\ref{prop:613} (1) to find a group homomorphism \(\alpha:K_0(A)\rightarrow G\) that makes the diagram commutative.
   The uniqueness of \(\alpha\) follows from (\ref{eq:32}).
@@ -6645,7 +6647,7 @@ The identity map \(A\rightarrow A\) is denoted by \(\textnormal{id}_A\). We shal
   for every \(p\) in \(\mathcal{P}_\infty(A)\). Then use the standard picture of \(K_0\) (equation (\ref{eq:32})) to conclude that (1) and (2) hold.
   \begin{enumerate}
     \item[3.] We have \(\mathcal{P}_n(\{0\})=\{0_n\}\), where \(0_n\) is the zero element in \(M_n(\{0\})\).
-    The zero projections \(0=0_1,0_2,\ldots\) are all equivalent, and so \(\mathcal{D}(\{0\})=\{{[0]_\mathcal{D}}\}\).
+    The zero projections \(0=0_1,0_2,\ldots\) are all equivalent, and so \(\mathcal{D}(\{0\})=\{{[0]_{\mathcal D}}\}\).
     Hence \(K_0(\{0\})=G(\{0\})=\{0\}\).
     \item[4.] Since \(0_{B,A}=0_{B,0}\circ 0_{0,A}:A\rightarrow \{0\}\rightarrow B\), (4) follows from (2) and (3).
   \end{enumerate}
@@ -6735,7 +6737,7 @@ to a unital \cstar. This result will be useful when we define \(K_0\) for non-un
   \]
   by \(\mu(a+\alpha f)=a\) and \(\lambda(\alpha)=\alpha f\). Then
   \[
-    \operatorname{id}_A=\mu\circ\iota,\qquad\operatorname{id}_{\tilde{A}}=\iota\circ\mu+\lambda\circ\pi,\qquad\pi\circ\lambda=\operatorname{id}_{\mathbb{C}},
+    \operatorname{id}_A=\mu\circ\iota,\qquad\operatorname{id}_{\widetilde{A}}=\iota\circ\mu+\lambda\circ\pi,\qquad\pi\circ\lambda=\operatorname{id}_{\mathbb{C}},
   \]
   and the *-homomorphisms \(\iota\circ\mu\) and \(\lambda\circ\pi\) are orthogonal to each other.
   Functoriality of \(K_0\) and Lemma \ref{lemma:627} now yield
@@ -6743,7 +6745,7 @@ to a unital \cstar. This result will be useful when we define \(K_0\) for non-un
     0&=K_0(0)=K_0(\pi\circ\iota)=K_0(\pi)\circ K_0(\iota),\\
     \operatorname{id}_{K_0(\mathbb{C})}&=K_0(\operatorname{id}_\mathbb{C})=K_0(\pi\circ\lambda)=K_0(\pi)\circ K_0(\lambda),\\
     \operatorname{id}_{K_0(A)}&=K_0(\operatorname{id}_A)=K_0(\mu\circ\iota)=K_0(\mu)\circ K_0(\iota),\\
-    \operatorname{id}_{K_0(\tilde{A})}&=K_0(\operatorname{id}_{\tilde{A}})=K_0(\iota\circ\mu+\lambda\circ\pi)\\
+    \operatorname{id}_{K_0(\widetilde{A})}&=K_0(\operatorname{id}_{\widetilde{A}})=K_0(\iota\circ\mu+\lambda\circ\pi)\\
     &=K_0(\iota)\circ K_0(\mu)+K_0(\lambda)\circ K_0(\pi).
   \end{align*}
   Split exactness of (\ref{diag:splitExact36}) follows from these four identities: injectivity of \(K_0(\iota)\)
@@ -6787,7 +6789,7 @@ to a unital \cstar. This result will be useful when we define \(K_0\) for non-un
     \]
     That is, \(vv^*\) and \(q\) are projections satisfying \(vv^*\leq q\leq \|a\|^2\|b\|^2vv^*\). It follows that
     \(vv^*=q\).
-    \item The map \(\mathcal{D}(A)\to V(A)\) given by \({[p]}_\mathcal{D}\mapsto{[p]}_V\) is a semigroup isomorphism. (exercise)
+    \item The map \(\mathcal{D}(A)\to V(A)\) given by \({[p]}_{\mathcal D}\mapsto{[p]}_V\) is a semigroup isomorphism. (exercise)
   \end{enumerate}
 \end{example}
 
@@ -33519,7 +33521,7 @@ the left-regular representation \eqref{eq:LeftRegularConvention}, and let
 \(\lambda_{p,q}\) be the representation obtained by repeating the finite
 left-regular representation on the centered \(q\)-blocks.  If \(L_a\)
 denotes left multiplication by \(a\) on \(\mathcal H_{p,q}\), then,
-after tensoring with \(1_\mathcal S\),
+  after tensoring with \(1_{\mathcal S}\),
 \begin{equation}\label{eq:SpinorRepresentationIntertwining}
   \lambda_{p,q}(a)\Theta_q=\Theta_q L_a
   \qquad(a\in F_{p,q}).
@@ -33593,7 +33595,7 @@ two-dimensional case of
       \quad\text{on }\mathcal H_\theta^{\mathrm F}(S_\varepsilon),
       \label{eq:GradientTunnelCompressionIdentity}
   \end{align}
-  after tensoring \(R_\varepsilon\) with \(1_\mathcal S\).
+  after tensoring \(R_\varepsilon\) with \(1_{\mathcal S}\).
 \end{proposition}
 
 \begin{proof}
@@ -40503,7 +40505,7 @@ estimate of Chapter~79.
 Throughout the chapter, \(p/q\) is reduced, \(q\geq2\), and the balanced
 presentation is
 \[
-  N=pq,\qquad M=q^2,\qquad d=(pq)^2.
+  N=pq,\qquad M=q^2,qquad d=(pq)^2.
 \]
 We write \(B_d=A_{p/q}^{(d)}\) for the finite algebra generated by the
 cyclic shifts \(U_d,V_d\), and \(L_d\) for the finite gauge seminorm of
@@ -40532,12 +40534,14 @@ They are mutually orthogonal, sum to \(1\), and
 after multiplication by scalar phases, have order \(q\) and satisfy the
 irreducible clock--shift relation; hence each corner is \(M_q(\mathbb C)\).
 
-Choose once and for all identifications
-\(
-  \vartheta_\chi:B_{d,\chi}\to M_q(\mathbb C)
-\)
-which send the two noncentral generators to the standard clock and shift
-generators.  Define the diagonal copy
+Fix a reference block \(B_{d,0}\), choose a gauge element carrying it onto
+each \(B_{d,\chi}\), and choose \(\vartheta_0:B_{d,0}\to M_q(\mathbb C)\).
+Define \(\vartheta_\chi\) by transporting \(\vartheta_0\) with that gauge
+element and then applying the unique monomial inner correction which sends
+the two transported generators to the standard clock and shift.  Thus every
+transition map used below is a composition of a gauge automorphism and a
+monomial inner automorphism; both are isometric for all four finite
+difference quotients.  Define the diagonal copy
 \begin{equation}\label{eq:Chapter80DiagonalMatrixCopy}
   J_d(M_q)=
   \left\{\bigl(\vartheta_\chi^{-1}(x)\bigr)_{\chi\in\Xi_{p,q}}:
@@ -40562,9 +40566,8 @@ clock--shift identifications inside each block.  In these coordinates
 \[
   E_d=\frac1{|\Xi_{p,q}|}\sum_{\chi\in\Xi_{p,q}}\tau_\chi.
 \]
-The transports \(\tau_\chi\) are the gauge transports followed by the
-monomial phase correction described below; in particular they preserve the
-Fourier multipliers defining \(L_d\).
+By construction each \(\tau_\chi\) is such a composition, hence is a
+*-automorphism and preserves the Fourier multipliers defining \(L_d\).
 
 \begin{lemma}[Central averaging]
 \label{lem:Chapter80CentralAveraging}
@@ -40602,12 +40605,10 @@ The telescoping identity for the finite action gives
   \|\alpha_{z_\chi}(b)-b\|
   \leq |z_\chi|L_d(b).
 \]
-The scalar phases occurring when a gauge automorphism changes the chosen
-clock--shift generators are removed by the corresponding monomial inner
-automorphism inside the corner.  On a Fourier monomial this correction only
-multiplies the coefficient by a scalar of modulus one.  Consequently
-\(\tau_\chi\) is isometric for each of the four difference quotients.  The
-transported blocks therefore satisfy the same estimate.  After transporting
+  The monomial correction only multiplies each Fourier coefficient by a
+  scalar of modulus one, so it leaves every difference quotient unchanged.
+  Consequently \(\tau_\chi\) is isometric.  The transported blocks therefore
+  satisfy the same estimate.  After transporting
 all blocks to the reference block and averaging, this
 becomes
 \[
@@ -40655,6 +40656,34 @@ for the quantum propinquity gives \eqref{eq:Chapter80BaseBridgeLength}.
 \end{proof}
 
 \section{Uniform finite graph balls}
+
+\begin{lemma}[Weighted finite-window coefficient convergence]
+\label{lem:Chapter80WeightedFiniteWindow}
+For every fixed \(R\), the Fourier coefficients of
+\(e_n^{\mathrm{fin}}\), restricted to \([-3R,3R]^2\), converge uniformly to
+those of the corresponding continuous idempotent \(e_\theta\).  Moreover,
+\[
+ \sup_n\sum_{k,l}(1+|k|+|l|)^2
+   |\widehat e_n^{\mathrm{fin}}(k,l)|<\infty .
+\]
+The same assertion holds after applying any one of the four finite
+difference multipliers.
+\end{lemma}
+
+\begin{proof}
+The coefficient identity
+\eqref{eq:FiniteGaborCoefficientAliasingFormula} expresses each finite
+coefficient as a phase-weighted sum of continuous coefficients on the affine
+lattice \((k+uN_n,l+vM_n)\).  The dual generators form a bounded set in
+Schwartz space by Lemma~\ref{lem:SmoothHeisenbergDualParameterStability}; hence
+their coefficient seminorms of order two are uniformly summable.  The terms
+with \((u,v)\ne(0,0)\) are therefore dominated by a summable majorant and
+tend to zero uniformly on every fixed window, while the \((0,0)\)-term tends
+to the coefficient at \(\theta\) by Schwartz continuity of the generators.
+Multiplication by a finite difference symbol only inserts the factor
+\(|k|+|l|\), which is absorbed by the same order-two majorant.  This proves
+both assertions by dominated convergence.
+\end{proof}
 
 \begin{lemma}[Jackson truncation on the finite module]
 \label{lem:Chapter80JacksonGraphBall}
@@ -40720,26 +40749,112 @@ of the finite-dimensional space
 The dimension of \(V_{n,R}\) is bounded by a constant depending only on
 \(R\) and \(r\), not on \(n\).
 
-For fixed \(R\), one must first apply the central expectation \(E_{d_n}\)
-and then identify the diagonal block with \(M_{q_n}(\mathbb C)\).  Only
-after this reduction do we use the finite-window bridge to
-\(A_\theta\).  More precisely, let \(\Phi_{n,R}\) denote the composition
-of this reduction with the coefficient identification which sends each
-monomial \(U_{q_n}^kV_{q_n}^l\), with \(|k|,|l|\le 3R\), to the corresponding
-monomial in the rational rotation algebra.  The finite-window bridge then
-identifies that monomial with the corresponding monomial of \(A_\theta\).
-Reduction modulo the finite orders is injective on the fixed window for large
-\(n\).  The theorem~\ref{thm:FiniteWindowContinuity} gives uniform
-convergence of the norms, inner products and difference quotients under this
-two-step identification.  Thus the
-unit balls of \(V_{n,R}\) admit finite \(\varepsilon\)-nets with cardinality
-independent of \(n\).  First choose \(R\) so that \(C/R<\varepsilon/3\), then
+For fixed \(R\), define the transport explicitly.  First apply the central
+expectation \(E_{d_n}\) componentwise and identify its diagonal corner with
+\(M_{q_n}(\mathbb C)\).  On the window \(S_R=[-3R,3R]^2\), write uniquely
+\[
+ \eta_R=\sum_{(k,l)\in S_R}x_{k,l}^{(n)}U_{q_n}^kV_{q_n}^l,
+ \qquad x_{k,l}^{(n)}\in\mathbb C^r.
+\]
+For all sufficiently large \(n\), reduction modulo \(q_n\) is injective on
+\(S_R\).  Put
+\[
+ \mathcal I_{n,R}(\eta_R):=e_{\theta,R}
+   \sum_{(k,l)\in S_R}x_{k,l}^{(n)}W_\theta(k,l),
+\]
+where \(e_{\theta,R}\) is the corresponding Fourier truncation of the
+limiting idempotent.  The finite expression uses
+\(e_{n,R}^{\rm fin}\), so the coefficient vector is unchanged.  The uniform
+projection-difference estimate of Theorem~\ref{thm:UniformFiniteHeisenbergProjectionDifferences}
+and Lemma~\ref{lem:Chapter80WeightedFiniteWindow} imply, uniformly on the unit ball of
+\(V_{n,R}\),
+\[
+ D_\theta(\mathcal I_{n,R}\eta_R)
+ \leq \bigl(1+o_n(1)+C/R\bigr)
+      D_{d_n,e_n}^{\rm fin}(\eta_R).
+\]
+The same finite-dimensional computation, applied to the coefficient map and
+its inverse, gives the corresponding norm comparison.  This is operator-norm
+convergence of finite matrices: all entries are finite sums of the
+coefficients \(x_{k,l}^{(n)}\), and those coefficients are uniformly bounded
+by the graph norm on \(V_{n,R}\).
+Extend by \(\mathcal I_n\eta:=\mathcal I_{n,R}P_{n,R}\eta\).  The Jackson
+estimate then gives
+\[
+ \sup_{D_{d_n,e_n}^{\rm fin}(\eta)\leq1}
+ \inf_{D_\theta(\xi)\leq1}\|\mathcal I_n\eta-\xi\|
+ \leq C/R+o_n(1).
+\]
+Thus the unit balls of \(V_{n,R}\) admit finite \(\varepsilon\)-nets with
+cardinality independent of \(n\).  First choose \(R\) so that \(C/R<\varepsilon/3\), then
 choose \(n\) so that the fixed-window identification has error
 \(<\varepsilon/3\).  The resulting net proves
 \eqref{eq:Chapter80GraphBallTransfer}.
 \end{proof}
 
 \section{The modular convergence theorem}
+
+\begin{lemma}[Finite-window modular bridge]
+\label{lem:Chapter80FiniteWindowModularBridge}
+Fix \(R\).  There are finite sets of anchors
+\(\mathcal A_{n,R}\subset E_n^{\mathrm{fin}}\) and
+\(\mathcal A_{\theta,R}\subset E_\theta^{m,\nu}\), a pairing
+\(\eta\leftrightarrow\eta^\theta\), and numbers
+\(\delta_{n,R}\to0\), such that, for all sufficiently large \(n\),
+\begin{align}
+ D_{d_n,e_n}^{\mathrm{fin}}(\eta)&\leq1,
+ &D_\theta(\eta^\theta)&\leq1, \\
+ \operatorname{bn}_{\gamma_{n}^{\mathrm b}}
+ \bigl(\langle\eta,\zeta\rangle_{d_n},
+       \langle\eta^\theta,\zeta^\theta\rangle_\theta\bigr)
+ &\leq \delta_{n,R}
+ \end{align}
+for every paired \(\eta,\eta^\theta\) and \(\zeta,\zeta^\theta\), where
+\(\gamma_n^{\mathrm b}\) is the base bridge of
+Proposition~\ref{prop:Chapter80FiniteBaseBridge}.  Moreover, the two anchor
+sets are \((C/R+\delta_{n,R})\)-dense in their respective graph balls for
+the modular Monge--Kantorovich metrics.
+\end{lemma}
+
+\begin{proof}
+Let \(S_R=[-3R,3R]^2\) and let
+\(X_R=\mathbb C^{r|S_R|}\).  Define linear coefficient maps
+\[
+ A_{n,R}x=e_{n,R}^{\mathrm{fin}}
+       \sum_{(k,l)\in S_R}x_{k,l}U_{q_n}^kV_{q_n}^l,
+ \qquad
+ A_{\theta,R}x=e_{\theta,R}
+       \sum_{(k,l)\in S_R}x_{k,l}W_\theta(k,l).
+\]
+The weighted coefficient lemma and the finite-window continuity theorem imply
+that the norms of \(A_{n,R}x\), their four difference quotients, and their
+Hilbert-module inner products converge uniformly to the corresponding
+quantities for \(A_{\theta,R}x\), on the Euclidean unit sphere of \(X_R\).
+Indeed, after choosing the standard basis of \(X_R\), all these quantities
+are norms of matrices whose entries are finite sums of coefficients, and
+finite-dimensional operator norms converge entrywise uniformly.
+
+Consequently there is \(\delta_{n,R}\to0\) such that, for every \(x\in X_R\),
+\[
+ (1-\delta_{n,R})D_\theta(A_{\theta,R}x)
+ \leq D_{d_n,e_n}^{\mathrm{fin}}(A_{n,R}x)
+ \leq(1+\delta_{n,R})D_\theta(A_{\theta,R}x),
+\]
+and the same estimate holds for the norms of all inner products of two such
+vectors.  Normalize the nonzero vectors by the larger of the two graph norms.
+Choose a finite \(\delta_{n,R}\)-net in the unit ball of the finite-dimensional
+space \(A_{\theta,R}(X_R)\), and transport it with \(A_{n,R}\).  This gives the
+paired anchor sets.
+
+Every inner product of two anchors is a Fourier polynomial supported in
+\(S_R-S_R\).  By Proposition~\ref{prop:Chapter80FiniteBaseBridge} and the
+finite-window continuity theorem, its bridge seminorm is at most
+\(\delta_{n,R}\).  Finally, the Jackson estimate gives, for every vector in
+either graph ball, a vector in the corresponding finite-window space within
+\(C/R\) in module norm.  Since the modular Monge--Kantorovich metric is
+dominated by the module norm, the transported finite nets have imprint at most
+\(C/R+\delta_{n,R}\).  This proves all assertions.
+\end{proof}
 
 \begin{theorem}[Finite-to-irrational modular convergence]
 \label{thm:Chapter80FiniteToIrrationalModularConvergence}
@@ -40758,18 +40873,12 @@ of Chapter~79.  Then
 Fix \(\varepsilon>0\).  First choose \(R\) so large that the Jackson and
 projection tails in Proposition~\ref{prop:Chapter80UniformGraphBallCompactness}
 are less than \(\varepsilon/6\).  The resulting fixed-window spaces have
-uniformly bounded dimension, so choose a finite \(\varepsilon/6\)-net in the
-continuous unit ball of that window.  Transport its points to the finite
-window by the two-step map used in the proof of Proposition~
-\ref{prop:Chapter80UniformGraphBallCompactness}, and normalize them by the
-finite and continuous \(D\)-norms.  The uniform convergence on the fixed
-window gives anchor/co-anchor pairs with imprint less than \(\varepsilon/3\).
-
-Their inner products are finite Fourier polynomials with support bounded in
-terms of \(R\).  The finite-window bridge theorem and Proposition~
-\ref{prop:Chapter80FiniteBaseBridge} therefore give bridge seminorm less than
-\(\varepsilon/3\) for every such pair, for all sufficiently large \(j\).
-Hence the modular reach is less than \(\varepsilon/3\).
+uniformly bounded dimension.  Apply Lemma~
+\ref{lem:Chapter80FiniteWindowModularBridge} with this \(R\).  It gives
+anchor/co-anchor pairs whose imprint is at most
+\(C/R+\delta_{j,R}<\varepsilon/3\), and whose inner-product bridge
+seminorm is at most \(\delta_{j,R}<\varepsilon/3\) for all sufficiently large
+\(j\).  Hence the modular reach is less than \(\varepsilon/3\).
 
 The base bridge length is also less than \(\varepsilon/3\) by
 \eqref{eq:Chapter80BaseBridgeLength}.  Therefore the resulting modular
