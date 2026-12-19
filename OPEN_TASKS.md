@@ -236,7 +236,7 @@ Last updated: 18 December 2026.
 
 - Main source: `C_-algebras.tex`.
 - Main PDF: `C_-algebras.pdf`.
-- Current length: 669 PDF pages.
+- Current length: 689 PDF pages.
 - No LaTeX errors.
 - No undefined references or citations.
 - No `Overfull` boxes.
@@ -244,18 +244,20 @@ Last updated: 18 December 2026.
 
 ## Immediate next block
 
-Part VIII, **Heisenberg Modules and Modular Geometry**, is in progress
-through Chapter 79. Chapters 74--75 prove continuity first of the `D`-norms
+Part VIII, **Heisenberg Modules and Modular Geometry**, is complete through
+Chapter 80. Chapters 74--75 prove continuity first of the `D`-norms
 and then of the full right metrized Heisenberg modules for the modular
 propinquity. Chapters 76--77 solve the finite sampling and periodization
 problem at the level established by Jakobsen--Luef: exact finite
 idempotents and convergence of reconstructed generators. Chapter 78 gives
 the finite modules genuine metric geometry and isolates, without assuming,
 the strengthened weighted sampling estimate and the uniform control of
-finite projection differences. Chapter 79 proves both estimates. The next
-block must construct the common modular bridge, its anchors, and the two
-directed modular reach estimates; the finite modular-propinquity theorem
-remains the intended conclusion of Part VIII.
+finite projection differences. Chapter 79 proves both estimates. Chapter 80
+constructs the corrected finite connection, proves uniform graph-ball
+truncation, uses the direct fuzzy-torus bridge and concludes qualitative
+finite-to-irrational modular convergence. The next block belongs to the
+continuation beyond Part VIII; no further theorem is required to close this
+part.
 
 The established Part VII block remains recorded below for dependency checks.
 
@@ -389,7 +391,7 @@ its upper and lower exponents are not claimed to be optimal.
 
 ## Update: Chapter 80
 
-Chapter 80 is now **Connection Coordinates and the Finite Modular Problem**.
+Chapter 80 is now **Connection Coordinates and Finite Modular Convergence**.
 It removes the unsupported finite-to-irrational convergence theorem from the
 previous draft and proves the missing frame-coordinate identity
 
@@ -397,17 +399,16 @@ previous draft and proves the missing frame-coordinate identity
 T nabla_j T^{-1} = p delta_j + omega_j.
 ```
 
-The remaining work is precise:
-
-1. construct finite corner potentials converging to `omega_j`;
-2. prove uniform approximation of the corrected directional `D`-balls by
-   fixed Fourier windows;
-3. implement the central-block reduction by a genuine modular trek rather
-   than treating a concatenation as one bridge.
-
-Only after these points are proved may the qualitative convergence
-`Lambda^mod -> 0` be reinstated.  This is separate from the quantitative
-spectral problem of Part VII.
+The chapter now completes all three formerly open steps. It constructs the
+finite corner potentials by weighted Fourier periodization, proves uniform
+approximation of the corrected directional `D`-balls by fixed Fourier
+windows and avoids the defective central-block reduction entirely by using
+the general fuzzy-torus bridge on the full finite coefficient algebra. A
+common compact coefficient parametrization supplies paired anchors and
+co-anchors, while weighted tails control their inner products. Thus the
+qualitative convergence `Lambda^mod -> 0` is proved. This is separate from
+the quantitative spectral problem of Part VII, whose exponent gap remains
+open.
 
 A detailed audit is in `AGGIORNAMENTO_PARTE_VIII.md`.
 

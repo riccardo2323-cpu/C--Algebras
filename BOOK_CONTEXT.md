@@ -26,14 +26,14 @@ must not become a collection of speculative claims.
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
-through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is in
-progress through Chapter 79, **Weighted Reconstruction and Uniform Connection
-Bounds**. Appendix A supplies the functional-
+through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
+through Chapter 80, **Connection Coordinates and Finite Modular
+Convergence**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 679 pages.
+topologies. The current PDF has 689 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -537,6 +537,13 @@ deferred to a later part rather than mixed into this spectral narrative.
     four of their gauge differences. Consequently the ambient and twisted
     Grassmann finite `D`-norms are uniformly equivalent.
 
+80. **Connection coordinates and finite modular convergence**: the exact
+    Parseval-frame formula `p delta_j + omega_j`, explicit finite corner
+    potentials, uniform quasi-Leibniz constants, Fourier truncation of the
+    full corrected graph balls, the direct fuzzy-torus base bridge, and the
+    qualitative modular-propinquity convergence of the corrected finite
+    Heisenberg modules to the irrational module.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
@@ -552,8 +559,11 @@ along the convergents of the irrational parameter.  They do not claim a
 finite-dimensional modular-propinquity theorem. Chapter 78 equips those
 finite modules with intrinsic difference `D`-norms and isolates the two
 remaining uniform estimates. Chapter 79 proves both estimates by smooth
-Poisson reconstruction and weighted coefficient control. Part VIII remains
-in progress toward the final finite modular bridge and convergence theorem.
+Poisson reconstruction and weighted coefficient control. Chapter 80 adds the
+missing connection potentials, proves uniform compactness of the corrected
+graph balls and constructs the direct modular bridge. Part VIII is therefore
+complete at the qualitative modular-convergence level. The uncorrected
+Grassmann modules are not claimed to converge to the canonical connection.
 
 ## Principal sources already used
 
@@ -642,8 +652,8 @@ page rather than citing a general book without a locator.
 
 ## Current Part VIII update
 
-The current source includes Chapter 80, **Connection Coordinates and the
-Finite Modular Problem**, after the weighted reconstruction chapter.  A
+The current source includes Chapter 80, **Connection Coordinates and Finite
+Modular Convergence**, after the weighted reconstruction chapter.  A
 previous draft claimed qualitative modular convergence, but its heat and
 finite-window arguments did not define the required operators and compared
 the bare Grassmann finite differences with the wrong limiting connection.
@@ -652,15 +662,19 @@ That claim has been removed.
 Chapter 80 now proves the Parseval-frame coordinate formula for the canonical
 Heisenberg connection.  In projection coordinates the connection is
 `p delta_j + omega_j`, not merely `p delta_j`.  It defines the corresponding
-corrected twisted finite connection and reduces modular convergence to a
-uniform corrected graph-ball condition plus a genuine central modular trek.
-These two points remain open; Part VIII is therefore not yet complete.
+corrected twisted finite connection using explicit periodized corner
+potentials. It proves common quasi-Leibniz constants, uniform Fourier
+truncation of the complete corrected graph balls and fixed-window convergence
+of all connection norms and inner products. The coefficient algebras are
+compared directly by the fuzzy-torus bridge, so no unsupported central-fibre
+reduction is used. The resulting single modular bridge proves qualitative
+modular convergence. Part VIII is complete.
 
 This issue is independent of the unresolved quantitative `4/5` problem from
 Part VII.
 
-See `AGGIORNAMENTO_PARTE_VIII.md` for the detailed status and remaining
-compilation checks.
+See `AGGIORNAMENTO_PARTE_VIII.md` for the detailed proof architecture and
+verification status.
 
 Riccardo expects exact mathematical criticism, not automatic agreement. State
 clearly when a proof has a genuine gap and identify the precise hypothesis or

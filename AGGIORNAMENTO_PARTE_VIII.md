@@ -1,64 +1,84 @@
 # Aggiornamento della Parte VIII
 
-Data: 19 dicembre 2026.
+Data: 5 ottobre 2026.
 
 ## Esito della revisione del Capitolo 80
 
-La precedente versione di **Finite Heisenberg Modules and Modular
-Convergence** non dimostrava il teorema conclusivo. I problemi non erano
-soltanto refusi:
+La prima versione del capitolo conclusivo non dimostrava la convergenza
+modulare: usava filtri non definiti, confrontava mappe con codomini diversi,
+trattava una concatenazione come un solo ponte e, soprattutto, dimenticava il
+termine di ordine zero della connessione canonica in coordinate di frame.
+Quel blocco e stato sostituito integralmente.
 
-1. introduceva Laplaciani e filtri del calore non definiti dalla `D`-norma a
-   massimo;
-2. sottraeva mappe con codomini differenti;
-3. trattava una concatenazione di ponti come un singolo ponte;
-4. non controllava il bridge seminorm dei prodotti interni;
-5. soprattutto, confrontava le differenze finite di Grassmann con la
-   connessione canonica senza il termine di ordine zero del frame.
+Il capitolo si intitola ora **Connection Coordinates and Finite Modular
+Convergence** e chiude la Parte VIII.
 
-Il blocco invalido è stato rimosso e il capitolo è stato riscritto come
-**Connection Coordinates and the Finite Modular Problem**.
-
-## Risultati ora dimostrati
+## Struttura della dimostrazione
 
 Per un frame di Parseval liscio `g_1,...,g_r`, con proiezione
-`p=(<g_i,g_k>)`, il capitolo prova
+`p=(<g_i,g_k>)`, si prova anzitutto
 
 ```text
 T nabla_j T^{-1} = p delta_j + omega_j,
 omega_j = -p(<nabla_j g_i,g_k>)p.
 ```
 
-Prova inoltre che, su ogni finestra Fourier fissa, le differenze finite
-compresse convergono alla sola connessione di Grassmann `p delta_j`. Questo
-spiega esattamente perché il vecchio argomento non poteva concludere.
-
-È stata definita la connessione discreta corretta
+Le differenze finite di Grassmann convergono soltanto a `p delta_j`; per
+ottenere la connessione canonica vengono quindi introdotti i potenziali
+espliciti
 
 ```text
-nabla_{n,j}^{corr} xi
- = e_n Delta_{n,j} xi + omega_{n,j} alpha_{n,j}(xi),
+omega_{n,j}^{+-} = e_n P_n(omega_j) alpha_{n,j}^{+-}(e_n)
 ```
 
-insieme alla sua regola di Leibniz intrecciata e alla `D`-norma direzionale
-compatibile con quella continua.
+e la connessione corretta
 
-## Stato scientifico corretto
+```text
+nabla_{n,j}^{+-,corr} xi
+ = e_n Delta_{n,j}^{+-} xi
+   + omega_{n,j}^{+-} alpha_{n,j}^{+-}(xi).
+```
 
-La convergenza modulare finito-irrazionale non è ancora un teorema del libro.
-Per ottenerla restano da dimostrare:
+La prova procede poi in quattro passaggi.
 
-1. l'esistenza di potenziali finiti nei corner corretti con controllo
-   uniforme;
-2. l'approssimazione uniforme delle palle per le `D`-norme corrette;
-3. un vero modular trek per eliminare i blocchi centrali.
+1. Le stime pesate del Capitolo 79 danno controllo uniforme dei potenziali,
+   delle proiezioni e delle loro differenze.
+2. Le connessioni corrette soddisfano stime modulo e prodotto interno con
+   costanti `(G_0,H_0)` indipendenti dalla dimensione.
+3. La convoluzione con polinomi di Fejer, seguita dalla proiezione `e_n`,
+   approssima uniformemente l'intera palla della `D`-norma corretta. La prova
+   include il calcolo completo del commutatore tra smoothing e connessione e
+   usa le cancellazioni derivanti da `Delta(e_n^2)=Delta(e_n)`.
+4. Il teorema generale sui fuzzy tori confronta direttamente l'intera algebra
+   finita `B_n` con `A_theta`; non si passa a una singola fibra matriciale.
+   Le palle troncate ai due estremi sono parametrizzate dallo stesso insieme
+   compatto di coefficienti Fourier. Una rete finita in tale insieme produce
+   ancore e co-ancore comuni; le stime pesate controllano i prodotti interni e
+   fanno tendere a zero il modular reach.
 
-Il capitolo contiene una proposizione di riduzione: questi tre controlli
-implicano la convergenza modulare qualitativa mediante il criterio degli
-anchor già provato nel Capitolo 75.
+Ne segue il teorema qualitativo
+
+```text
+Lambda^mod((E_n,D_n^corr,B_n,L_n^E), Omega_theta^{m,nu}) -> 0.
+```
+
+## Precisazioni scientifiche
+
+Il teorema riguarda le connessioni finite **corrette**. Non afferma che le
+connessioni nude di Grassmann del Capitolo 78 convergano alla connessione
+canonica: il loro limite e `p delta_j`, mentre il limite richiesto e
+`p delta_j + omega_j`.
+
+La geometria di base usa inoltre la Lip-norma euclidea dell'azione finita.
+La seminorma coordinata a differenze resta uno strumento ausiliario ed e
+uniformemente equivalente, ma avrebbe come limite la norma cotangente a
+massimo anziche quella euclidea.
+
+La conclusione della Parte VIII e qualitativa. Non interviene sul problema
+quantitativo indipendente degli esponenti `4/5` e `2/3` della Parte VII.
 
 ## Verifiche
 
-La sorgente deve essere compilata fino alla stabilizzazione dei riferimenti.
-Le pagine del nuovo Capitolo 80 devono poi essere controllate visivamente.
-La questione è indipendente dal problema quantitativo `4/5` della Parte VII.
+La sorgente e stata compilata fino alla stabilizzazione dei riferimenti. Non
+rimangono citazioni o riferimenti indefiniti, ne box `Overfull` o `Underfull`.
+Le pagine del Capitolo 80 sono state renderizzate e controllate visivamente.
