@@ -17400,17 +17400,33 @@ construction that will be used below.
 \end{theorem}
 
 \begin{proof}
-  For fixed support \(S\), reduction modulo \(q_j\) is injective once
-  \(q_j\) is large.  The matrix coefficients of the regular projective
-  representations are then finite sums of values of the multiplier
-  \(\sigma_t(x,y)=e^{2\pi itx_2y_1}\); they converge as
-  \(p_j/q_j\to\theta\).  Right multiplication by the finite-rank operator
-  \(T\) turns this coefficientwise convergence into norm convergence on a
-  finite-dimensional range.  Continuity of the \(C^*\)-norms and of the
-  Lip-norms on a fixed Fourier space is the continuous-field result
-  \cite[Theorem~4.10, Corollary~4.12, and
-  Theorem~4.16]{Latremoliere2015Fuzzy}.  Uniformity on
-  bounded sets follows because the coefficient space is finite-dimensional.
+  Put \(t_j=p_j/q_j\).  For \(f\) supported on \(S\), the quantitative
+  Fourier-window estimate
+  \eqref{eq:QuantitativeFourierWindowNorm} gives
+  \[
+    \bigl|\|W_\theta(f)\|-\|W_{t_j}^{(q_j)}(f)\|\bigr|
+    \leq C_S\!\left(\sqrt{|t_j-\theta|}+q_j^{-1}\right)\|f\|_1.
+  \]
+  Since \(S\) is finite, the right side tends to zero uniformly on bounded
+  subsets of the coefficient space.  This proves the first assertion.
+
+  For the second assertion apply the same estimate to
+  \(\delta_vW_\theta(f)\) and to the corresponding finite difference
+  multiplier, uniformly for \(|v|_2=1\).  The coefficient support remains
+  \(S\), while the coefficient \(\ell^1\)-norm is bounded by
+  \(C_S\|f\|_1\).  Taking the supremum over the compact unit circle and using
+  Lemma~\ref{lem:LipNormDirectionalDerivatives} proves convergence of the
+  Lip-norms.
+
+  Finally, choose the standard left-regular realizations.  For \(h\in S\),
+  the matrix coefficient of
+  \(\pi_{t_j}(W_{t_j}^h)-\pi_\theta(W_\theta^h)\) between basis vectors in
+  the finite-dimensional range of \(T\) is a finite sum of scalar factors
+  \(e^{2\pi i t_j h_2x_1}\).  These factors converge uniformly in the
+  finitely many indices involved.  Hence the compressed operator norm tends
+  to zero for each \(h\), and summing over the finite set \(S\) gives the
+  third assertion.  Uniformity again follows from finite dimensionality of
+  the coefficient space.
 \end{proof}
 
 \section{The diagonal pivot}
@@ -38900,6 +38916,43 @@ with no increase beyond its length.
   assertion.
 \end{proof}
 
+\begin{lemma}[Explicit anchor--imprint criterion]
+\label{lem:ExplicitAnchorImprintCriterion}
+Let \(\gamma\) be a modular bridge with bridge norm
+\(\operatorname{bn}_\gamma\).  Suppose that finite anchor sets
+\(\mathcal A_i\subseteq\{\xi:D_i(\xi)\leq1\}\) satisfy:
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item every vector in either graph ball is within \(\varepsilon\) in
+      \(k_{D_i}\) of an anchor;
+\item for every paired pair of anchors \(\xi\in\mathcal A_1\),
+      \(\eta\in\mathcal A_2\), and every paired co-anchor
+      \(\zeta\in\mathcal A_1\), \(\omega\in\mathcal A_2\),
+\[
+ \operatorname{bn}_\gamma
+   \bigl(\langle\xi,\zeta\rangle_1,
+         \langle\eta,\omega\rangle_2\bigr)\leq\delta .
+\]
+\end{enumerate}
+Then the modular imprint is at most \(\varepsilon\), the modular reach is
+at most \(\delta\), and
+\[
+ \lambda^\sharp(\gamma)
+ \leq\max\{\lambda(\gamma^{\mathrm b}),\delta+\varepsilon\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Condition (a) is exactly the two Hausdorff bounds in the definition of the
+imprint, hence \(\varpi(\gamma)\leq\varepsilon\).  Condition (b), taking the
+maximum over all anchor and co-anchor indices, is exactly the defining
+maximum for \(\varrho^\sharp(\gamma)\), hence
+\(\varrho^\sharp(\gamma)\leq\delta\).  Substitution in
+\eqref{eq:RightModularBridgeLength} gives the displayed inequality.  No
+additional completeness or density assertion is used: the graph-ball
+approximants are already elements of the two modules, and
+\(k_D\leq\|\cdot\|\) by \eqref{eq:ModularMKDominatedByModuleNorm}.
+\end{proof}
+
 \section{Uniform Hermite compression}
 
 For \(n\neq0\), write \(h_\vartheta\) as in
@@ -39452,18 +39505,32 @@ if and only if
 
 \begin{proof}
 For \(f\in S_0(\mathbb R)\), expand \(C_{\mathbf g}^{*}C_{\mathbf h}f\),
-group terms by cosets of \(\Lambda\), and apply Poisson summation in the
-translation variable. This gives
+group terms by cosets of \(\Lambda\), and apply the already proved
+Moyal--Poisson identity
+\(\ref{lem:StandardHeisenbergMoyalPoisson}\). This gives
 \[
 C_{\mathbf g}^{*}C_{\mathbf h}f
 =\operatorname{covol}(\Lambda)^{-1}
 \sum_{\mu\in\Lambda^\circ}
 \left(\sum_j\langle h_j,\pi(\mu)g_j\rangle\right)\pi(\mu)f.
 \]
-The series is absolutely convergent for \(S_0\)-windows. The dual shifts are
-linearly independent in the regular representation, so this operator equals
-the identity exactly under the stated coefficient conditions. Density of
-\(S_0\) in \(L^2(\mathbb R)\) completes the proof.
+    The series is absolutely convergent for \(S_0\)-windows.  We record the
+    coefficient-extraction argument, rather than invoking linear independence
+    abstractly.  The gauge action is characterized by
+    \(\gamma_z(\pi(\mu))=z^\mu\pi(\mu)\), and its scalar expectation
+    \(E_0(T)=\int_{\mathbb T^2}\gamma_z(T)\,dz\) satisfies
+    \[
+      E_0\!\left(\pi(-\nu)\sum_\mu c_\mu\pi(\mu)\right)
+        =c_\nu\,1.
+    \]
+    This identity follows first for finite sums by integrating characters,
+    and then for the absolutely convergent series by norm convergence.
+    Therefore \(T=0\) forces every \(c_\nu=0\).  Applying this to
+    the displayed expansion of \(C_{\mathbf g}^{*}C_{\mathbf h}\) shows that
+    the coefficient at \(0\) is \(1\) and all non-zero coefficients vanish.
+    Conversely those coefficient identities make the expansion equal to the
+    identity on \(S_0\), and density of \(S_0\) in \(L^2(\mathbb R)\) completes
+    the proof.
 \end{proof}
 
 \begin{proof}
@@ -40447,7 +40514,7 @@ The same notation is used entrywise for matrices.
   satisfy
   \begin{equation}\label{eq:ContinuousWeightedGaborCoefficientBound}
     \sum_{k,l\in\mathbb Z}
-       (1+|k|+|l|)\|c(k,l)\|\leq C.
+       (1+|k|+|l|)^4\|c(k,l)\|\leq C.
   \end{equation}
   Their sampled-periodized finite coefficient matrices satisfy
   \begin{equation}\label{eq:FiniteWeightedGaborCoefficientBound}
@@ -40459,9 +40526,24 @@ The same notation is used entrywise for matrices.
 \end{lemma}
 
 \begin{proof}
-  The first assertion is the Schwartz-coefficient estimate of
-  Lemma~\ref{lem:ShortTimeFourierSchwartz}, uniformly on bounded Schwartz
-  sets and compact parameter intervals.
+  We prove the first assertion directly. For one entry, write
+  \[
+    c(k,l)=\int_{\mathbb R}
+      f(t)\overline{h(t-k)}e^{-2\pi i\vartheta lt}\,dt.
+  \]
+  Multiplication by \(k\) is controlled by
+  \(k=(t-k)-(-t)\); multiplication by \(l\) is controlled by integrating by
+  parts in \(t\), using \(\vartheta\geq\vartheta_0>0\). Repeating these two
+  operations four times expresses
+  \((1+|k|+|l|)^4c(k,l)\) as a finite linear combination of integrals of
+  products of derivatives and polynomial weights of \(f\) and \(h\).
+  Cauchy--Schwarz bounds each integral by a product of Schwartz seminorms.
+  The bound is uniform for \(\vartheta\) in a compact subinterval of
+  \((0,1)\), and summing the resulting majorant over \((k,l)\) proves
+  \[
+    \sum_{k,l}(1+|k|+|l|)^4|c(k,l)|\leq C.
+  \]
+  The same argument applies entrywise to tuples.
 
   It is enough to consider one matrix entry.  Expand the finite inner product
   using \eqref{eq:NormalizedFiniteSample}.  If \(r\) runs through
@@ -40522,9 +40604,10 @@ The same notation is used entrywise for matrices.
 \end{theorem}
 
 \begin{proof}
-  Lemma~\ref{lem:SmoothHeisenbergDualParameterStability} places
-  \(\mathbf g\) and \(\mathbf h_{\vartheta_n}\) in one bounded Schwartz
-  set.  Lemma~\ref{lem:FiniteHeisenbergWeightedAliasing} therefore gives a
+  Lemma~\ref{lem:CanonicalParsevalCorrection} places the actual windows
+  \(\mathbf g_{\vartheta_n}^{\mathrm P}\) used in
+  \(e_n^{\mathrm{fin}}\) in one bounded Schwartz set.  Lemma~
+  \ref{lem:FiniteHeisenbergWeightedAliasing} therefore gives a
   uniform bound for
   \(\|e_n^{\mathrm{fin}}\|_{1,1}^{(N_n,M_n)}\), and the unweighted part
   dominates the operator norm.
@@ -40598,6 +40681,82 @@ presentation is
 We write \(B_d=A_{p/q}^{(d)}\) for the finite algebra generated by the
 cyclic shifts \(U_d,V_d\), and \(L_d\) for the finite gauge seminorm of
 Chapter~78.
+
+\begin{lemma}[Finite-window continuity on the full sampled algebra]
+\label{lem:Chapter80FullSampledFiniteWindowContinuity}
+Fix a finite set \(S\subset\mathbb Z^2\). For
+\[
+A_{n,S}x=e_n^{\mathrm{fin}}
+\sum_{(k,l)\in S}x_{k,l}U_{d_n}^kV_{d_n}^l,
+\]
+the norms, the four Grassmann difference quotients, and all pairwise
+inner-product coefficients converge uniformly on bounded coefficient sets
+to the corresponding quantities for
+\[
+A_{\theta,S}x=e_\theta
+\sum_{(k,l)\in S}x_{k,l}W_\theta(k,l).
+\]
+\end{lemma}
+
+\begin{proof}
+ The central decomposition makes the norm of \(B_{d_n}\) the maximum of the
+ matrix-fibre norms.  We make the choice of roots explicit.  If
+ \(\chi=(a,b)\in\mathbb Z_p\times\mathbb Z_q\), put
+ \[
+   \alpha_a=e^{i\phi_a/q},\qquad \beta_b=e^{i\psi_b/q},
+ \]
+ where \(e^{i\phi_a}\) and \(e^{i\psi_b}\) are the prescribed central
+ scalars in the \(\chi=(a,b)\) fibre, with
+ \(\phi_a,\psi_b\in(-\pi,\pi]\).  Thus
+ \(\alpha_a^q\) and \(\beta_b^q\) are exactly those central scalars, and
+ \[
+   |\alpha_a-\alpha_0|,\ |\beta_b-\beta_0|
+       \leq \frac{2\pi}{q}.
+ \]
+ With the reference clock \(D_q\) and shift \(C_q\), the fibre
+ identification can therefore be chosen so that
+ \[
+   \vartheta_\chi(U_{d_n})=\alpha_aD_q,\qquad
+   \vartheta_\chi(V_{d_n})=\beta_bC_q .
+ \]
+ For \((k,l)\in S\), telescoping gives the concrete estimate
+ \[
+ \left\|\alpha_a^k\beta_b^lD_q^kC_q^l-D_q^kC_q^l\right\|
+ \leq \frac{2\pi}{q}(|k|+|l|).
+ \]
+ Consequently every polynomial supported in \(S\), and each of its four
+ difference quotients (which only multiplies its Fourier coefficients by
+ bounded characters), differs from the reference-fibre polynomial by at most
+ \[
+   \frac{2\pi}{q}\sum_{(k,l)\in S}|x_{k,l}|(|k|+|l|).
+ \]
+
+The reference fibre converges to the irrational polynomial by
+Theorem~\ref{thm:FiniteWindowContinuity}. The weighted coefficient estimate
+of Lemma~\ref{lem:Chapter80WeightedFiniteWindow} gives convergence of the
+projection coefficients and their four difference quotients in weighted
+\(\ell^1\). Multiplication by the fixed polynomial and the same argument
+applied to products give convergence of the norms, differences, and all
+inner products.
+
+ For completeness, the last assertion is a convolution estimate.  If
+ \(a_n=\sum a_n(u)W_n(u)\) and \(b_n=\sum b_n(v)W_n(v)\), then
+ \[
+   a_n^*b_n=\sum_w c_n(w)W_n(w),\qquad
+   c_n(w)=\sum_u\overline{a_n(u)}\,b_n(u+w)\,\sigma_n(u,w),
+ \]
+ with \(|\sigma_n(u,w)|=1\).  Hence, for the weighted norm
+ \(\|c\|_{\ell^1_2}=\sum_w(1+|w|)^2|c(w)|\),
+ \[
+ \|a_n^*b_n-a^*b\|_{\ell^1_2}
+ \leq \|a_n-a\|_{\ell^1_2}\|b_n\|_{\ell^1_2}
+       \|a\|_{\ell^1_2}\|b_n-b\|_{\ell^1_2}.
+ \]
+ The uniform \(\ell^1_4\)-bound from
+ Lemma~\ref{lem:Chapter80WeightedFiniteWindow} makes the right-hand side
+ tend to zero; the finite-window norm estimate then gives convergence of the
+ corresponding inner products, not merely of the individual derivatives.
+\end{proof}
 
 \section{The central-block reduction}
 
@@ -40689,6 +40848,50 @@ This proves the displayed covariance without any unstated choice of window.
 Isomorphic projections have equal rank, and the induced partial isometry gives
 an isomorphism of the corresponding right Hilbert modules.  Taking the direct
 sum over \(\chi\) gives the asserted isomorphism with \(\widehat E_n\).
+\end{proof}
+
+\begin{lemma}[Global central-block transport]
+\label{lem:Chapter80GlobalCentralBlockTransport}
+With the compatible fibre identifications \(\vartheta_\chi\), the map
+\[
+\mathcal T_n:e_n^{\mathrm{fin}}B_{d_n}^r
+\longrightarrow
+\bigoplus_{\chi\in\Xi_{p_n,q_n}}
+\operatorname{ev}_{\chi_0}(e_n^{\mathrm{fin}})M_{q_n}^r,
+\qquad
+\mathcal T_n(\xi)
+=\bigl(\vartheta_\chi(\operatorname{ev}_\chi(\xi))\bigr)_\chi,
+\]
+is a right Hilbert-module isometry and preserves the four finite difference
+seminorms.
+\end{lemma}
+
+\begin{proof}
+The central decomposition is a finite direct sum
+\(B_{d_n}=\bigoplus_\chi B_{d_n,\chi}\).  Thus
+\[
+ \|\xi\|^2=\max_\chi
+ \|\operatorname{ev}_\chi(\xi)^*\operatorname{ev}_\chi(\xi)\|,
+\qquad
+ \langle\mathcal T_n\xi,\mathcal T_n\zeta\rangle_\chi
+ =\vartheta_\chi\!\left(
+ \operatorname{ev}_\chi(\xi)^*\operatorname{ev}_\chi(\zeta)\right),
+\]
+and \(\vartheta_\chi\) is isometric.  This proves preservation of the
+right-valued inner product and of the module norm, fibre by fibre.  If
+\(\Delta_j\) is one of the four Grassmann difference quotients, then on a
+monomial \(U_{d_n}^kV_{d_n}^l\) it multiplies the coefficient by a scalar
+\(\lambda_j(k,l)\) of modulus one (or subtracts the same monomial with the
+corresponding scalar).  A gauge automorphism only changes this coefficient
+by another scalar of modulus one, and a monomial inner correction sends
+\((k,l)\) to an integral affine translate while preserving
+\(|\lambda_j(k,l)-1|\).  Hence
+\[
+ \|\Delta_j\vartheta_\chi(\operatorname{ev}_\chi\xi)\|
+ =\|\vartheta_\chi(\operatorname{ev}_\chi(\Delta_j\xi))\|
+ =\|\operatorname{ev}_\chi(\Delta_j\xi)\|.
+\]
+Taking the maximum over \(\chi\) proves preservation of all four seminorms.
 \end{proof}
 
 The elements \(U_d^q\) and \(V_d^q\) are central.  Their spectra have,
@@ -40863,6 +41066,39 @@ Multiplication by a finite difference symbol only inserts the factor
 both assertions by dominated convergence.
 \end{proof}
 
+\begin{lemma}[Explicit Jackson kernels]
+\label{lem:Chapter80ExplicitJacksonKernels}
+For \(R\geq1\), the normalized fourth power of the Dirichlet kernel
+\[
+ J_R(t)=c_R^{-1}\left(\frac{\sin((R+1)t/2)}{\sin(t/2)}\right)^4
+\]
+is nonnegative, has integral one, Fourier support in \([-2R,2R]\), and
+\[
+\int_{-\pi}^{\pi}|t|J_R(t)\,dt\leq C/R.
+\]
+Its periodization on \(\mathbb Z_N\), for \(N>4R\), is a positive
+probability kernel with the same Fourier support and discrete first moment
+\(\sum_m d_N(m,0)K_{N,R}(m)\leq C/R\).
+\end{lemma}
+
+\begin{proof}
+The quotient is the Dirichlet kernel, so its fourth power is a
+nonnegative trigonometric polynomial of degree \(2R\). On
+\(|t|\leq(R+1)^{-1}\), \(\sin u\geq2u/\pi\) gives a lower bound
+\(cR^4\) for the unnormalised kernel and hence \(c_R\geq cR^3\).
+Splitting at \(R^{-1}\) and using
+\(|\sin u|\leq|u|\), \(|\sin(t/2)|\geq|t|/\pi\) gives
+\(c_R\leq CR^3\). Consequently
+\[
+J_R(t)\leq CR\quad(|t|\leq R^{-1}),\qquad
+J_R(t)\leq CR^{-3}|t|^{-4}\quad(R^{-1}\leq|t|\leq\pi).
+\]
+Integrating \( |t|J_R(t)\) on these two regions gives \(C/R\).
+Sampling the periodic kernel on \(\mathbb Z_N\) and using discrete Fourier
+orthogonality gives the asserted support when \(N>4R\); the same two-region
+estimate, now as a Riemann sum, gives the discrete first-moment bound.
+\end{proof}
+
 \begin{lemma}[Jackson truncation on the finite module]
 \label{lem:Chapter80JacksonGraphBall}
 There are positive convolution operators \(P_{n,R}\) on the finite gauge
@@ -40876,10 +41112,9 @@ group, with Fourier support in \([-2R,2R]^2\), such that for
 \end{lemma}
 
 \begin{proof}
-Take in each coordinate the periodisation of the classical Jackson kernel
-of order \(R\), and take their product.  The kernels are positive and have
-mass one.  Their Fourier transforms are supported in \([-2R,2R]\), and their
-first moments satisfy
+Use the product of the kernels from
+Lemma~\ref{lem:Chapter80ExplicitJacksonKernels}.  They are positive, have
+mass one, Fourier support in \([-2R,2R]^2\), and their first moments satisfy
 \[
   \sum_m K_R(m)|m|\frac{2\pi}{N_n}\leq\frac C R,
   \qquad
@@ -41072,8 +41307,9 @@ Let \(S_R=[-3R,3R]^2\) and let
  A_{\theta,R}x=e_{\theta}
        \sum_{(k,l)\in S_R}x_{k,l}W_\theta(k,l).
 \]
-Lemma~\ref{lem:Chapter80CorrectedFiniteWindowMaps}, together with the
-finite-window continuity theorem, implies
+Lemmas~\ref{lem:Chapter80CorrectedFiniteWindowMaps} and
+\ref{lem:Chapter80FullSampledFiniteWindowContinuity}, together with the
+finite-window continuity theorem, imply
 that the norms of \(A_{n,R}x\), their four difference quotients, and their
 Hilbert-module inner products converge uniformly to the corresponding
 quantities for \(A_{\theta,R}x\), on the Euclidean unit sphere of \(X_R\).
