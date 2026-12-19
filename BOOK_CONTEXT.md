@@ -640,6 +640,23 @@ page rather than citing a general book without a locator.
 
 ## Collaboration preferences
 
+## Current Part VIII update
+
+The current source includes Chapter 80, **Finite Heisenberg Modules and
+Modular Convergence**, after the weighted reconstruction chapter.  The chapter
+proves qualitative modular convergence of the finite sampled Heisenberg
+modules to the irrational Heisenberg module.  The proof separates the
+central-block reduction of the concrete cyclic representation, the finite
+base bridge, uniform Jackson truncation of graph balls, and the modular
+anchor estimates.
+
+This conclusion is independent of the unresolved quantitative `4/5` problem
+from Part VII.  The latter must not be presented as the rate of the Chapter
+80 theorem.
+
+See `AGGIORNAMENTO_PARTE_VIII.md` for the detailed status and remaining
+compilation checks.
+
 Riccardo expects exact mathematical criticism, not automatic agreement. State
 clearly when a proof has a genuine gap and identify the precise hypothesis or
 line that fails. Conversely, do not flag standard omissions when the text or

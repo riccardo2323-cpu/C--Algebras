@@ -387,6 +387,26 @@ its upper and lower exponents are not claimed to be optimal.
   integers and primes parked until a precise theorem and a source-based
   dependency chain are identified.
 
+## Update: Chapter 80
+
+Chapter 80, **Finite Heisenberg Modules and Modular Convergence**, has now
+been inserted after Chapter 79.  It constructs the central-block reduction,
+the finite base bridge, the Jackson graph-ball truncation, and the modular
+anchors.  Its main conclusion is the qualitative convergence
+
+```text
+Lambda^mod(Omega_{p_n,q_n}^{fin}, Omega_theta^{m,nu}) -> 0.
+```
+
+This is deliberately separate from the quantitative spectral problem of
+Part VII.  No `q^(-4/5)` claim is made here.
+
+Before treating Part VIII as publication-ready, compile the complete TeX
+source in the repository TeX environment and inspect the new pages.  The
+local environment used for the present edit lacks `pdflatex.fmt`.
+
+A detailed report is in `AGGIORNAMENTO_PARTE_VIII.md`.
+
 ## Instructions for a fresh chat
 
 A fresh Codex chat should:
