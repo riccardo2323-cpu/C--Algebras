@@ -37498,10 +37498,16 @@ The series is rapidly decreasing, so it belongs to
 
   The right estimate follows from
   \[
-    \langle\xi a,\xi a\rangle_\theta
-      =a^*\langle\xi,\xi\rangle_\theta a
-      \leq\|a\|^2\langle\xi,\xi\rangle_\theta.
+    \|\xi a\|_{m,n}^2
+      =\bigl\|a^*\langle\xi,\xi\rangle_\theta a\bigr\|
+      \leq\|a\|^2
+        \bigl\|\langle\xi,\xi\rangle_\theta\bigr\|
+      =\|a\|^2\|\xi\|_{m,n}^2.
   \]
+  Notice that no order inequality
+  \(a^*Ha\leq\|a\|^2H\) is used here: it is false for a general positive
+  \(H\) not commuting with \(a\).  The displayed estimate is the
+  \(C^*\)-norm inequality.
   For the left estimate, let \(a\in A_\theta^\infty\).  The left and right
   lattice actions commute, so
   \[
@@ -38750,7 +38756,13 @@ when \(\vartheta\) is irrational.
 
 \begin{proof}
 Put \(r_\vartheta=m+n\vartheta>0\).  We check separately the points at
-which the parameter enters.  The right action calculation in
+which the parameter enters.  If \(n=0\), then \(m>0\) and the module is the
+free module \(A_\vartheta^m\).  Its standard coordinate frame, the
+componentwise gauge connection and the action \(D\)-norm give all the
+assertions directly for every \(\vartheta\).  We may therefore assume
+\(n\neq0\).
+
+The right action calculation in
 Proposition~\ref{prop:StandardHeisenbergRightModule} uses only
 \(r_\vartheta-m=n\vartheta\), and therefore gives the relation of
 \(A_\vartheta\) for every real \(\vartheta\).  The coefficient estimates in
@@ -38791,9 +38803,11 @@ whenever \(r_\vartheta>0\), and their proof uses only
 the finite Parseval identity and identify the completion with a projection
 module over \(A_\vartheta\).  The formulas for the canonical connection,
 its Hermitian compatibility and its curvature are algebraic identities in
-\(r_\vartheta\).  The proof of compactness of the \(D\)-ball uses the same
-finite Parseval frame and the harmonic-oscillator resolvent, whose confining
-coefficient is nonzero because \(r_\vartheta>0\).  This establishes every
+\(r_\vartheta\).  Compactness of the \(D\)-ball follows exactly as in
+Theorem~\ref{thm:CanonicalHeisenbergDNormCompactBall}: the finite Parseval
+frame converts the ball into finitely many norm-bounded
+\(L_\vartheta\)-balls, which are compact by
+Theorem~\ref{thm:TorusActionLipNorm}.  This establishes every
 analytic assertion in the proposition.  At a rational parameter we make no
 ordered \(K_0\)-identification, since the injectivity argument for the trace
 used in Theorem~\ref{thm:HeisenbergModuleDimensionAndClass} is specific to
@@ -39348,15 +39362,22 @@ For \(h=h_\vartheta\), this is exactly
 \end{lemma}
 
 \begin{proof}
-  We first work at scale \(|h|=1\).  Let \(a^*=2^{-1/2}(x-d/dx)\) and
-  \(a=2^{-1/2}(x+d/dx)\).  Starting from the normalized Gaussian
-  \(\psi_0\), the functions
-  \(\psi_j=(j!)^{-1/2}(a^*)^j\psi_0\) are orthonormal and satisfy
+  We first work at scale \(|h|=1\).  The creation and annihilation
+  operators must be normalized for the \(2\pi\)-Fourier convention in
+  \eqref{eq:ScaledSymmetricWeylRepresentation}.  Put
   \[
-    (-d^2/dx^2+x^2)\psi_j=(2j+1)\psi_j.
+    \psi_0(u)=2^{1/4}e^{-\pi u^2},\qquad
+    b^*=\frac{-d/du+2\pi u}{2\sqrt\pi},\qquad
+    b=\frac{d/du+2\pi u}{2\sqrt\pi}.
+  \]
+  The functions
+  \(\psi_j=(j!)^{-1/2}(b^*)^j\psi_0\) are orthonormal and satisfy
+  \[
+    (-d^2/du^2+4\pi^2u^2)\psi_j
+      =2\pi(2j+1)\psi_j.
   \]
   They are complete: if \(u\in L^2(\mathbb R)\) is orthogonal to all of
-  them, then \(u(x)e^{-x^2/2}\in L^1\) has all moments zero.  Its Fourier
+  them, then \(u(x)e^{-\pi x^2}\in L^1\) has all moments zero.  Its Fourier
   transform extends to an entire function, by Cauchy--Schwarz against the
   Gaussian, and all its derivatives at the origin vanish.  Hence it is
   zero, and so is \(u\).
@@ -39376,18 +39397,25 @@ For \(h=h_\vartheta\), this is exactly
        =\langle u,\psi_j\rangle\langle\psi_j,v\rangle.
   \]
   This is \eqref{eq:LaguerreWeylRankOneProjection}.  Repeatedly applying
-  the creation formula to the Gaussian coefficient shows directly that
-  \(\mathcal L_j(z)\) is a Gaussian times the \(j\)-th Laguerre polynomial
-  in \(|z|^2\); in particular it is radial and Schwartz.
+  the creation formula to the Gaussian coefficient gives, with
+  \(t=\pi(x^2+y^2)\),
+  \[
+    \mathcal L_j(x,y)=e^{-t/2}L_j(t).
+  \]
+  In particular it is radial and Schwartz.  The normalization is essential:
+  the oscillator ground state \(\pi^{-1/4}e^{-u^2/2}\) would instead give
+  \(e^{-\pi^2x^2-y^2/4}\), which is not radial in the present
+  \((x,y)\)-coordinates.
 
   It remains to prove the density assertion.  In polar coordinates, the
   substitution \(t=|z|^2\) identifies radial \(L^2(\mathbb R^2)\) with
   \(L^2(\mathbb R_+,dt)\), up to a constant.  The Laguerre functions are
   the eigenfunctions of
   \[
-    \mathcal L=-t\frac{d^2}{dt^2}-(1-t)\frac d{dt}+\frac14t
+    \mathcal L=-t\frac{d^2}{dt^2}-\frac d{dt}+\frac14t
   \]
-  with eigenvalues growing linearly in \(j\).  Their completeness follows
+  with eigenvalue \(j+\tfrac12\).  This follows directly from
+  \(tL_j''+(1-t)L_j'+jL_j=0\).  Their completeness follows
   without an external spectral theorem: if a function is orthogonal to all
   Laguerre functions, then after multiplication by the Gaussian it is
   orthogonal to every polynomial.  Its Laplace transform is analytic on a
@@ -39459,16 +39487,22 @@ For \(h=h_\vartheta\), this is exactly
 \begin{proof}
   Choose the radial kernel in
   Lemma~\ref{lem:UniformHeisenbergSmoothing}.  By
-  Lemma~\ref{lem:RadialWeylHermiteExpansion}, there is a finite radial
-  Laguerre sum \(f_M\) such that, uniformly for \(\vartheta\) in a smaller
-  neighborhood of \(\vartheta_0\),
+  Lemma~\ref{lem:RadialWeylHermiteExpansion}, there are one integer \(M\)
+  and coefficients \(a_j(h)\), continuous for \(h\) in the compact range
+  of the \(h_\vartheta\), such that the \(h\)-dependent finite sums
   \[
-    \int_{\mathbb R^2}(1+|z|)|f(z)-f_M(z)|\,dz
+    f_{h,M}=\sum_{j=0}^M a_j(h)\mathcal L_{h,j}
+  \]
+  satisfy, uniformly for \(\vartheta\) in a smaller neighborhood of
+  \(\vartheta_0\),
+  \[
+    \int_{\mathbb R^2}(1+|z|)
+       |f(z)-f_{h_\vartheta,M}(z)|\,dz
   \]
   is as small as desired.  Equations
   \eqref{eq:IntegratedWeylOperatorNorm} and
   \eqref{eq:LaguerreWeylRankOneProjection} show that
-  \(\Sigma_\vartheta^{f_M}\) is a finite linear combination of the first
+  \(\Sigma_\vartheta^{f_{h_\vartheta,M}}\) is a finite linear combination of the first
   \(M+1\) scaled Hermite projections.  The computation in the proof of
   Lemma~\ref{lem:UniformHeisenbergSmoothing} then preserves
   \eqref{eq:UniformHeisenbergSmoothingApproximation} and
@@ -39629,18 +39663,68 @@ inner products through bridges between the base tori.
 \end{lemma}
 
 \begin{proof}
-  Choose one finite Fourier set so that all the fields and all their real and
-  imaginary parts have uniformly small tails in the weighted \(\ell^1\)-norm
-  defining the action seminorm.  The concrete common-representation bridges
-  of Chapters~27--29 have length tending to zero with the parameter.  On the
-  chosen Fourier space, their bridge seminorms tend uniformly to zero by
-  finite-window continuity and the Haagerup--R\o rdam estimate
-  \eqref{eq:RotationParameterHRBound}.  The bridge seminorm of each tail is
-  bounded by its two endpoint norms, and these are controlled by its
-  \(\ell^1\)-norm.  Adding the finite part and the two tails gives
-  \eqref{eq:FiniteSectionBaseBridgeSeminorm}, while
-  Theorem~\ref{thm:FullRotationAlgebraContinuity} and the same bridge
-  construction give \eqref{eq:FiniteSectionBaseBridgeLength}.
+  We construct one bridge which has both properties.  Put
+  \(t=\vartheta_0\) and \(u=\vartheta\).  By
+  \eqref{eq:RotationParameterHRBound}, there are faithful representations
+  \(\pi_t:A_t\to B(H)\) and \(\pi_u:A_u\to B(H)\) for which the two pairs
+  of canonical generators are at distance at most
+  \(c|t-u|^{1/2}\).  Use the bridge
+  \[
+    \gamma_{t,u}^{\mathrm b}
+      =(B(H),\pi_t,\pi_u,1).
+  \]
+  Its height is zero.  Indeed, the one-level set of the pivot \(1\) is the
+  whole state space of \(B(H)\), and every state of either represented
+  unital \(C^*\)-subalgebra extends to a state of \(B(H)\).
+
+  We verify the reach rather than infer it from convergence of an infimum.
+  Let \(\Phi_R\) be convolution by a nonnegative two-variable Fej\'er
+  kernel of integral one, chosen so that its first moment is \(\mu_R\).
+  For \(a=a^*\) with \(L_t(a)\leq1\), subtract the scalar \(\tau_t(a)1\),
+  which does not affect the Lip-norm or the bridge comparison.  The standard
+  averaging estimate gives
+  \[
+    \|a-\Phi_R(a)\|\leq\mu_R,
+    \qquad L_t(\Phi_R(a))\leq1,
+  \]
+  and the centered Lip-ball has the uniform norm bound
+  \(C_0=\int_{\mathbb T^2}\ell(g)\,dg\).  Write
+  \(\Phi_R(a)=W_t(f)\) on its fixed Fourier support and put
+  \(b'=W_u(f)\).  Every coefficient of \(f\) is bounded by \(C_0\).
+  Telescoping the two close generator pairs therefore gives, uniformly on
+  this coefficient ball,
+  \[
+    \|\pi_t(W_t(f))-\pi_u(W_u(f))\|\longrightarrow0.
+  \]
+  The directional-derivative formula
+  of Lemma~\ref{lem:LipNormDirectionalDerivatives}, applied on this fixed
+  Fourier space, also gives
+  \(L_u(b')-L_t(W_t(f))\to0\) uniformly.  Rescale only the nonconstant part
+  of \(b'\) by
+  \[
+    r_u(f)=\min\{1,L_u(b')^{-1}\},
+  \]
+  with \(r_u(f)=1\) when \(L_u(b')=0\), and restore the subtracted scalar.
+  The resulting element \(b\) satisfies \(L_u(b)\leq1\), while
+  \(\|b-b'\|\to0\) uniformly.  After first choosing \(R\) so that
+  \(\mu_R\) is small and then taking \(u\) close to \(t\), this proves one
+  directed reach estimate.  Interchanging \(u\) and \(t\) proves the other.
+  Hence the length of \(\gamma_{t,u}^{\mathrm b}\) tends to zero.
+
+  It remains to impose the finitely many prescribed sections on this same
+  bridge.  Choose one finite Fourier set so that all the fields
+  \(a_l(\eta)\), and their real and imaginary parts, have uniformly small
+  tails in weighted \(\ell^1(\mathbb Z^2)\) near \(t\).  On the finite
+  part, coefficient continuity and the common-representation generator
+  estimate give
+  \[
+    \|\pi_t(a_l(t))-\pi_u(a_l(u))\|\longrightarrow0
+  \]
+  simultaneously for \(l=1,\ldots,s\).  Each tail contributes at most its
+  \(\ell^1\)-norm at the corresponding endpoint.  Thus the very bridge
+  whose length was just estimated satisfies
+  \eqref{eq:FiniteSectionBaseBridgeSeminorm}; taking the parameter close
+  enough also gives \eqref{eq:FiniteSectionBaseBridgeLength}.
 \end{proof}
 
 \section{The modular convergence theorem}
@@ -39731,15 +39815,20 @@ periodization theorems of Jakobsen--Luef
 inner products linear in the first variable.  The coefficient matrices below
 are therefore left-module matrices.  The conversion to the right-module
 convention is not entrywise: if \(A\) is a \(C^*\)-algebra, the canonical
-*-anti-isomorphism \(A\to A^{\mathrm{op}}\) induces the *-isomorphism
+*-anti-isomorphism \(A\to A^{\mathrm{op}}\) induces the *-anti-isomorphism
 \begin{equation}\label{eq:MatrixOppositeTranspose}
  \mathfrak o_r:M_r(A)\longrightarrow M_r(A^{\mathrm{op}}),
  \qquad
  \mathfrak o_r((a_{ij}))=(a_{ji}^{\mathrm{op}}).
 \end{equation}
-Indeed, transposition reverses the order of matrix multiplication while
-passage to \(A^{\mathrm{op}}\) reverses the order of the entries.  Thus
-\(\mathfrak o_r\) preserves products, adjoints, projections and norms.  This
+Indeed, a direct index calculation gives
+\[
+ \mathfrak o_r(X)\mathfrak o_r(Y)=\mathfrak o_r(YX),
+ \qquad \mathfrak o_r(X)^*=\mathfrak o_r(X^*).
+\]
+Thus \(\mathfrak o_r\) reverses products and preserves adjoints and norms.
+In particular it preserves projections, because
+\(\mathfrak o_r(P)^2=\mathfrak o_r(P^2)=\mathfrak o_r(P)\).  This
 map, together with the explicit generator identification below, is used
 whenever a sampled left coefficient matrix is regarded as a right-module
 Gram projection.
@@ -39997,6 +40086,17 @@ the system is Parseval, \(\mathbf E_\Lambda(\mathbf g,\mathbf g)\) is an
 orthogonal projection.  This is the matrix form of
 Theorem~\ref{thm:GaborFrameProjection}.
 
+With the present Hilbert-space convention its left-algebra entries are
+\begin{equation}\label{eq:LeftGaborCoefficientMatrixEntries}
+ \bigl(\mathbf E_\Lambda(\mathbf g,\mathbf g)\bigr)_{ij}
+   =\sum_{\lambda\in\Lambda}
+      \langle g_i,\pi(\lambda)g_j\rangle_2\,\pi(\lambda).
+\end{equation}
+After applying \(\mathfrak o_r\), the \((i,j)\)-entry is therefore the
+opposite-algebra image of the sum with coefficient
+\(\langle g_j,\pi(\lambda)g_i\rangle_2\).  This index reversal will be used
+in the aliasing formulas below.
+
 \begin{theorem}[Sampling and periodization]
   \label{thm:ExactHeisenbergSamplingPeriodization}
   Assume \eqref{eq:RationalSamplingFactorization}.  Let
@@ -40031,7 +40131,7 @@ C_{\mathbf g}^{*}C_{\mathbf h}=1
 \]
 if and only if
 \[
-\sum_{j=1}^r\langle h_j,\pi(\mu)g_j\rangle
+\sum_{j=1}^r\langle g_j,\pi(\mu)h_j\rangle
 =\operatorname{covol}(\Lambda)\delta_{\mu,0}
 \qquad(\mu\in\Lambda^\circ).
 \]
@@ -40047,7 +40147,7 @@ Poisson summation on \(G\times\widehat G\) gives
 C_{\mathbf g}^{*}C_{\mathbf h}f
 =\operatorname{covol}(\Lambda)^{-1}
 \sum_{\mu\in\Lambda^\circ}
-\left(\sum_j\langle h_j,\pi(\mu)g_j\rangle\right)\pi(\mu)f.
+\left(\sum_j\langle g_j,\pi(\mu)h_j\rangle\right)\pi(\mu)f.
 \]
 Here Poisson summation is the ordinary formula when \(G=\mathbb R\),
 Fourier-series orthogonality when \(G=a^{-1}\mathbb Z\), and the finite
@@ -40462,7 +40562,7 @@ For \(k,l\in\mathbb Z\),
 \[
  \mathscr F(M_kT_{l\theta}\xi)
    =T_kM_{-l\theta}\mathscr F\xi
-   =e^{-2\pi ikl\theta}M_{-l\theta}T_k\mathscr F\xi.
+   =e^{2\pi ikl\theta}M_{-l\theta}T_k\mathscr F\xi.
 \]
 As \(l\) ranges over \(\mathbb Z\), these are precisely the shifts of
 \(\mathbb Z\times\theta\mathbb Z\).  The phase has absolute value one and
@@ -40519,7 +40619,7 @@ and passing to the opposite algebra, the Fourier coefficient of the
 right-module inner product
 \(\langle g_i,g_j\rangle_\theta^{\sim}\).
 Equation~\eqref{eq:MatrixOppositeTranspose} is exactly the matrix operation
-which preserves multiplication and adjoints, and
+which reverses multiplication while preserving adjoints and projections, and
 \eqref{eq:SamplingOppositeGeneratorIdentification} restores the abstract
 generators \(U,V\).
 \end{proof}
@@ -42328,7 +42428,8 @@ The gauge displacement estimate for the continuous action gives
  \|x-Q_Rx\|\leq \mu_R C_0' D_\theta^{0,1}(T^{-1}x)
 \]
 for a fixed constant \(C_0'\).  In frame coordinates the connection is
-\(\nabla_jx=p\delta_jx+\omega_jx\).  Since \(S_R\delta_j=\delta_jS_R\),
+\(\nabla_jx=p\delta_jx+\omega_jx\).  First suppose that \(x\) is smooth.
+Since \(S_R\delta_j=\delta_jS_R\),
 direct expansion gives
 \begin{equation}\label{eq:Chapter80ContinuousConnectionSmoothingCommutator}
  \nabla_j(Q_Rx)-pS_R(\nabla_jx)
@@ -42359,6 +42460,19 @@ Taking directional combinations gives
  D_\theta^{0,1}(T^{-1}Q_Rx)
  \leq D_\theta^{0,1}(T^{-1}x)+\sqrt2C_2'\mu_R\|x\|.
 \]
+We now remove the smoothness assumption.  Haar mollification of the
+horizontal action, as proved in
+Lemma~\ref{lem:GeneralProjectiveMollification}, gives smooth \(x_k\) with
+\[
+ \|x_k-x\|\longrightarrow0,
+ \qquad D_\theta^{0,1}(T^{-1}x_k)
+       \leq D_\theta^{0,1}(T^{-1}x).
+\]
+For fixed \(R\), the range of \(Q_R=pS_R\) lies in a fixed
+finite-dimensional smooth Fourier space.  Hence module-norm convergence
+\(Q_Rx_k\to Q_Rx\) implies convergence of their \(D\)-norms on that
+space.  Passing to the limit proves the same estimate for every vector in
+the domain of \(D\); no norm derivative \(\delta_jx\) is being postulated.
 For a vector in the continuous \(D\)-unit ball, divide \(Q_Rx\) by
 \(1+\sqrt2C_2'\mu_R\).  The resulting vector remains in that unit ball,
 lies in the radius-\(R\) Fourier space and is within
@@ -42568,6 +42682,20 @@ all \(n\) through the coefficient coordinates, and let
 \(K_\theta\) and \(K_n\) be the restrictions of the state spaces of
 \(A_\theta\) and \(B_n\) to \(V_R\).  These are compact convex subsets of
 one finite-dimensional affine space.
+We use on its translation space the dual coefficient norm
+\[
+ \|\lambda\|_{R,*}
+  =\max_{h\in S_R\setminus\{0\}}
+    \max\bigl\{|\lambda(\Re\mathcal W^h)|,
+                |\lambda(\Im\mathcal W^h)|\bigr\}.
+\]
+Thus, if two restricted states are within \(\delta\), their evaluations on
+\(W(f)\) differ by at most \(2\sqrt2\,\delta\|f\|_1\).  For a smoothed,
+centered Lip-unit element each Fourier coefficient is bounded by the
+centered Lip-ball radius
+\(C_0=\int_{\mathbb T^2}\ell(g)\,dg\), and hence this error is at most
+\(2\sqrt2|S_R|C_0\delta\).  This fixes the norm and the constant used in
+the state matching below; \(\delta\) is chosen only after \(R\).
 
 For self-adjoint \(f\in V_R\), their support functions are
 \[
@@ -42624,7 +42752,8 @@ first moment.  Therefore each directed Monge--Kantorovich distance to the
 restrictions of the one-level set is bounded by
 \[
  2\max\{\mu_R,\mu_{n,R}\}
-  +\operatorname{Haus}(K_n,K_\theta)+3\varepsilon.
+  +2\sqrt2|S_R|C_0\operatorname{Haus}_{\|\cdot\|_{R,*}}
+      (K_n,K_\theta)+3\varepsilon.
 \]
 First choose \(R\), then the finite state net, and finally \(n\).  The bound
 tends to zero in both directions, so the height of
@@ -42637,14 +42766,14 @@ tends to zero.
 \noindent\emph{Step 5: the reach.}
 Keep \(R\) fixed as in Step~3.  On the self-adjoint quotient of
 \(V_R\) by the scalars, the limiting Lip-norm is a norm.  Compactness of its
-coefficient unit sphere and
+centered coefficient unit sphere and
 \eqref{eq:Chapter80RectangularWindowLipConvergence} give \(y_R>0\) such
 that
 \[
  L_\theta(W_\theta(f)),\ L_n^{\mathrm E}(W_n(f))
    \geq y_R\|f\|_1
 \]
-for every nonconstant self-adjoint \(f\in V_R\) and all sufficiently large
+for every self-adjoint \(f\in V_R\) with \(f(0)=0\) and all sufficiently large
 \(n\).  Choose \(J\) so large that
 \[
  \max_{h\in S_R}|h|_1/J<\varepsilon y_R.
@@ -42698,6 +42827,20 @@ by a quantity tending to zero.  The smoothing error then gives the same
 conclusion for \(a\).  Reversing the two algebras produces, for every
 finite Lip-unit element, a continuous Lip-unit partner with the same bound.
 Thus both directed reaches tend to zero.
+
+To make the phrase ``a sequence of explicit bridges'' literal, diagonalize
+the preceding choices.  For each integer \(s\geq1\), perform Steps~3--5
+with tolerance \(1/s\), obtaining parameters \(R_s,K_s,J_s\).  Enlarge
+\(J_s\) so that
+\(\max_{h\in S_{R_s}}|h|_1/J_s<1/(2s)\), and then choose an increasing threshold
+\(n_s\) such that, for every \(n\geq n_s\), there is no wrap-around on all
+supports used at level \(s\) and all the finite-window representation and
+state-space errors are below \(1/(2s)\).  For
+\(n_s\leq n<n_{s+1}\), use the pivot and state net from level \(s\).
+The resulting single sequence of bridges has height and reach tending to
+zero.  On every fixed Fourier window its bridge seminorm tends uniformly
+to zero, because that window is eventually contained in the level-\(s\)
+support.
 
 The height and reach of the explicit bridges \(\gamma_n\) tend to zero.
 Proposition~\ref{prop:SingleBridgeBound} now proves
@@ -43684,10 +43827,19 @@ If \(\nu\neq0\), construct \(\widetilde\Omega_j^{m,\nu}\) by
 \eqref{eq:GeneralCorrectedFiniteDNorm}.  If \(\nu=0\), so that \(m>0\),
 put
 \[
- \widetilde E_j=B_j^m
+ \widetilde E_j=B_j^m,
+ \qquad
+ D_j^{m,0}(\xi)
+  =\max\left\{\|\xi\|,
+    \sup_{g\neq e}
+      \frac{\|\beta_{j,g}^{(m)}(\xi)-\xi\|}{\ell_j(g)}
+    \right\},
 \]
-with its coordinatewise finite gauge \(D\)-norm and zero connection
-potential.  Then
+where \(\beta_{j,g}^{(m)}\) is the coordinatewise finite gauge action and
+\(\ell_j\) is the restricted geodesic length.  Equivalently, on a fixed
+Fourier window this is the supremum of the Euclidean directional finite
+differences; it is not the maximum of the two coordinate differences.  The
+connection potential is zero.  Then
 \begin{equation}\label{eq:GeneralFiniteModularConvergence}
  \Lambda^{\mathrm{mod}}
  \left(\widetilde\Omega_j^{m,\nu},
@@ -43699,8 +43851,16 @@ No primitivity hypothesis on \((m,\nu)\) and no sign condition on
 \end{theorem}
 
 \begin{proof}
-The free case is the argument below with \(p=I_m\) and
-\(\omega_1=\omega_2=0\), so suppose \(\nu\neq0\).
+For \(\nu=0\), Fej\'er convolution for the coordinatewise gauge action
+uniformly truncates both free \(D\)-unit balls, without increasing the
+displayed action \(D\)-norm.  On every fixed Fourier window,
+\eqref{eq:Chapter80RectangularWindowNormConvergence} and
+\eqref{eq:Chapter80RectangularWindowLipConvergence}, applied
+coordinatewise, give uniform convergence of the module norms and of the
+directional action \(D\)-norms.  The finite-net modular-bridge argument
+below then applies with \(p=I_m\) and zero connection potential.  This
+proves the free case with the Euclidean directional norm, so suppose
+\(\nu\neq0\).
 Fix \(\eta>0\).  By Proposition~
 \ref{prop:UniformGeneralFiniteGeometry}, choose one finite Fourier window
 \(S_R\) such that the continuous and all sufficiently late finite

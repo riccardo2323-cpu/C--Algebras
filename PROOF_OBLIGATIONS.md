@@ -47,3 +47,23 @@ places formerly summarized by an appeal to an unchanged proof--rational
 parameter existence and continuous graph-ball truncation--are now expanded.
 The complete book compiles through all cross-reference passes with no LaTeX
 warnings, undefined references, overfull boxes or underfull boxes.
+
+### P8-04: second convention and bridge audit
+
+Status: `PROVED AFTER CORRECTION`.
+
+A second independent audit found and repaired four local convention errors:
+the false order inequality in the right-module estimate, the polarity of the
+mixed Janssen coefficient under the first-variable-linear Hilbert-space
+convention, the Weyl reordering phase after Fourier transport, and the
+Fourier normalization of the Hermite--Laguerre basis.  The matrix map
+`M_r(A) -> M_r(A^op)` is now correctly described as a star anti-isomorphism;
+its preservation of projections, rather than a false multiplicativity
+claim, is what is used for right Gram matrices.
+
+The same audit expanded the common-representation bridge with pivot `1`,
+the extension of the continuous graph-ball estimate from smooth vectors,
+the norm and constants in the rectangular state comparison, the centered
+coefficient lower bound, the diagonal sequence of pivots, and the free-module
+finite gauge D-norm.  None of these corrections changes the statement of the
+general finite modular convergence theorem.
