@@ -39396,8 +39396,48 @@ For \(h=h_\vartheta\), this is exactly
       \langle\widetilde\sigma_1^zu,v\rangle\,dz
        =\langle u,\psi_j\rangle\langle\psi_j,v\rangle.
   \]
-  This is \eqref{eq:LaguerreWeylRankOneProjection}.  Repeatedly applying
-  the creation formula to the Gaussian coefficient gives, with
+  This is \eqref{eq:LaguerreWeylRankOneProjection}.  We now compute the
+  coefficient, including its normalization.  In terms of the physicists'
+  Hermite polynomials,
+  \[
+    \psi_j(u)=\frac{2^{1/4}}{(2^jj!)^{1/2}}
+      H_j(\sqrt{2\pi}\,u)e^{-\pi u^2}.
+  \]
+  The generating function
+  \(e^{2\rho v-\rho^2}=\sum_{k\geq0}H_k(v)\rho^k/k!\) gives, after multiplying two
+  copies and integrating the Gaussian,
+  \[
+    \int_{\mathbb R}e^{-v^2}H_j(v+a)H_j(v+b)\,dv
+      =\sqrt\pi\,2^jj!L_j(-2ab),
+      \qquad a,b\in\mathbb C.
+  \]
+  Indeed, the integral of the product of the two generating functions is
+  \(\sqrt\pi e^{2\rho\sigma+2a\rho+2b\sigma}\), and comparison of the
+  coefficient of \(\rho^j\sigma^j\) gives the displayed identity.
+
+  By \eqref{eq:ScaledSymmetricWeylRepresentation} and the convention that
+  the Hilbert-space inner product is linear in its first variable,
+  \begin{align*}
+    \mathcal L_j(x,y)
+      &=\frac{\sqrt2}{2^jj!}
+        \int_{\mathbb R}
+          H_j(\sqrt{2\pi}\,u)
+          H_j(\sqrt{2\pi}(u+y))\\
+      &\hspace{35mm}{}\times
+          e^{-\pi u^2-\pi(u+y)^2-2\pi ix(u+y/2)}\,du.
+  \end{align*}
+  Put \(w=\sqrt{2\pi}(u+y/2)\) and then
+  \(v=w+i\sqrt{2\pi}x/2\).  Shifting the contour is legitimate because
+  the integrand is an entire polynomial times a Gaussian.  The scalar
+  factor produced by completing the square is
+  \(e^{-\pi(x^2+y^2)/2}\), while the two Hermite arguments become
+  \[
+    v+a,\quad v+b,\qquad
+    a=-\sqrt{\frac\pi2}(y+ix),\quad
+    b= \sqrt{\frac\pi2}(y-ix).
+  \]
+  Since \(-2ab=\pi(x^2+y^2)\), the preceding integral identity and the
+  factor \(du=dv/\sqrt{2\pi}\) give, with
   \(t=\pi(x^2+y^2)\),
   \[
     \mathcal L_j(x,y)=e^{-t/2}L_j(t).
@@ -42894,9 +42934,9 @@ are below \(1/(2s)\).  These requirements are simultaneous but finite once
 For
 \(n_s\leq n<n_{s+1}\), use the pivot and state net from level \(s\).
 The resulting single sequence of bridges has height and reach tending to
-zero.  On every fixed Fourier window its bridge seminorm tends uniformly
-to zero, because that window is eventually contained in the level-\(s\)
-support.
+  zero.  On every fixed Fourier window its bridge seminorm tends uniformly
+  to zero on bounded subsets of the corresponding coefficient space,
+  because that window is eventually contained in the level-\(s\) support.
 
 The height and reach of the explicit bridges \(\gamma_n\) tend to zero.
 Proposition~\ref{prop:SingleBridgeBound} now proves
