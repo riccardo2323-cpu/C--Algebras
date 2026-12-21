@@ -39407,9 +39407,13 @@ For \(h=h_\vartheta\), this is exactly
   \(e^{-\pi^2x^2-y^2/4}\), which is not radial in the present
   \((x,y)\)-coordinates.
 
-  It remains to prove the density assertion.  In polar coordinates, the
-  substitution \(t=|z|^2\) identifies radial \(L^2(\mathbb R^2)\) with
-  \(L^2(\mathbb R_+,dt)\), up to a constant.  The Laguerre functions are
+  It remains to prove the density assertion.  In polar coordinates, keep
+  the variable used above,
+  \[
+    t=\pi|z|^2,\qquad dt=2\pi r\,dr.
+  \]
+  Thus radial \(L^2(\mathbb R^2)\) is identified with
+  \(L^2(\mathbb R_+,dt)\).  The Laguerre functions are
   the eigenfunctions of
   \[
     \mathcal L=-t\frac{d^2}{dt^2}-\frac d{dt}+\frac14t
@@ -39426,9 +39430,21 @@ For \(h=h_\vartheta\), this is exactly
   If \(f\) is radial and Schwartz, repeated integration by parts with
   \(\mathcal L\) shows that its Laguerre coefficient \(a_j\) satisfies
   \(|a_j|\leq C_N(1+j)^{-N}\) for every \(N\).  Conversely, the Schwartz
-  seminorms of \(\mathcal L_j\) grow at most polynomially in \(j\): this
-  follows inductively from the three-term recurrence and the differential
-  equation for the Laguerre polynomials.  Therefore
+  seminorms of \(\mathcal L_j\) grow at most polynomially in \(j\).  Here is
+  the required estimate.  Put \(F_j(t)=e^{-t/2}L_j(t)\).  Since \(F_j\) is
+  the coefficient of a unit vector in a unitary Weyl representation,
+  \(\lvert F_j(t)\rvert\leq1\) for \(t\geq0\).  The Laguerre identities give
+  \[
+    F_j'=-\frac12F_j-\sum_{k=0}^{j-1}F_k,
+    \qquad
+    tF_j=(2j+1)F_j-(j+1)F_{j+1}-jF_{j-1},
+  \]
+  with the last term omitted when \(j=0\).  Iterating these two formulas
+  shows that every expression \(t^aF_j^{(b)}(t)\), for fixed \(a,b\), is a
+  finite linear combination of \(F_k\)'s whose sum of coefficient moduli is
+  bounded by a polynomial in \(j\).  The chain rule for
+  \(t=\pi(x^2+y^2)\) then gives the same polynomial bound for every Schwartz
+  seminorm of \(\mathcal L_j\).  Therefore
   \(\sum_ja_j\mathcal L_j\) converges to \(f\) in every Schwartz seminorm.
   This proves density in the radial Schwartz space.
 
@@ -39680,7 +39696,8 @@ inner products through bridges between the base tori.
   We verify the reach rather than infer it from convergence of an infimum.
   Let \(\Phi_R\) be convolution by a nonnegative two-variable Fej\'er
   kernel of integral one, chosen so that its first moment is \(\mu_R\).
-  For \(a=a^*\) with \(L_t(a)\leq1\), subtract the scalar \(\tau_t(a)1\),
+  For \(a=a^*\) with \(L_t(a)\leq1\), put \(c=\tau_t(a)\) and subtract
+  the scalar \(c1\),
   which does not affect the Lip-norm or the bridge comparison.  The standard
   averaging estimate gives
   \[
@@ -39689,8 +39706,11 @@ inner products through bridges between the base tori.
   \]
   and the centered Lip-ball has the uniform norm bound
   \(C_0=\int_{\mathbb T^2}\ell(g)\,dg\).  Write
-  \(\Phi_R(a)=W_t(f)\) on its fixed Fourier support and put
-  \(b'=W_u(f)\).  Every coefficient of \(f\) is bounded by \(C_0\).
+  \(\Phi_R(a-c1)=W_t(f)\) on its fixed Fourier support and put
+  \(b'_u=\Re W_u(f)\).  The real part is necessary: with the ordered
+  monomials \(U^kV^l\), the coefficient relation expressing
+  self-adjointness depends on the twisting parameter.  Every coefficient of
+  \(f\) is bounded by \(C_0\).
   Telescoping the two close generator pairs therefore gives, uniformly on
   this coefficient ball,
   \[
@@ -39699,14 +39719,24 @@ inner products through bridges between the base tori.
   The directional-derivative formula
   of Lemma~\ref{lem:LipNormDirectionalDerivatives}, applied on this fixed
   Fourier space, also gives
-  \(L_u(b')-L_t(W_t(f))\to0\) uniformly.  Rescale only the nonconstant part
-  of \(b'\) by
+  \(L_u(b'_u)-L_t(W_t(f))\to0\) uniformly.  Indeed, on the fixed Fourier
+  space the coefficient array of \(\Re W_u(f)\), including the twisting
+  phases introduced by the involution, converges uniformly to the
+  coefficient array of \(W_t(f)\); the same is true after multiplication by
+  every directional symbol \(i(kv_1+lv_2)\), uniformly for
+  \(v\in S^1\).  Finite-window norm continuity then proves the assertion.
+  In particular, no continuity of a Lip-norm with respect to the ambient
+  \(C^*\)-norm is being assumed.  Rescale only the nonconstant part by
   \[
-    r_u(f)=\min\{1,L_u(b')^{-1}\},
+    r_u(f)=\min\{1,L_u(b'_u)^{-1}\},
   \]
-  with \(r_u(f)=1\) when \(L_u(b')=0\), and restore the subtracted scalar.
-  The resulting element \(b\) satisfies \(L_u(b)\leq1\), while
-  \(\|b-b'\|\to0\) uniformly.  After first choosing \(R\) so that
+  with \(r_u(f)=1\) when \(L_u(b'_u)=0\), and set
+  \(b=c1+r_u(f)b'_u\).  The resulting element is self-adjoint and
+  satisfies \(L_u(b)\leq1\), while
+  \[
+    \|b-(c1+b'_u)\|\longrightarrow0
+  \]
+  uniformly.  After first choosing \(R\) so that
   \(\mu_R\) is small and then taking \(u\) close to \(t\), this proves one
   directed reach estimate.  Interchanging \(u\) and \(t\) proves the other.
   Hence the length of \(\gamma_{t,u}^{\mathrm b}\) tends to zero.
@@ -40979,16 +41009,21 @@ define the finite tuple
 
   Finally, \(\mathscr F:E_\theta^{0,1}\to\widetilde E_\theta\) is a unitary
   module map by Proposition~\ref{prop:FourierTransportBasicHeisenbergModule}.
-  The coefficient map
-  \(S_0\times S_0\to\ell^1(\Lambda_\theta)\) is bounded, so for a constant
-  depending only on a neighborhood of \(\mathbf g\),
+  Put \(\mathbf d_n=\mathbf k_n-\mathbf g\).  The preceding argument gives
+  \(\mathbf d_n\to0\) in Schwartz topology.  The proof of the coefficient
+  estimate in Lemma~\ref{lem:SchwartzTimeFrequencySummability}, applied to
+  every pair of components of \(\mathbf d_n\), bounds the coefficient at a
+  lattice point \(z\) by
+  \(C_Np_N(\mathbf d_n)^2(1+|z|)^{-N}\), for a fixed Schwartz seminorm
+  \(p_N\).  Choose \(N>2\) and sum over the lattice.  Since
+  \(p_N(\mathbf d_n)\to0\), this gives
   \[
-    \|\xi\|_{\widetilde E_\theta}
-      =\|\langle\xi,\xi\rangle_\theta^{\sim}\|^{1/2}
-      \leq C\|\xi\|_{S_0}.
+    \|\langle\mathbf d_n,\mathbf d_n\rangle_\theta^{\sim}\|_{\ell^1}
+      \longrightarrow0.
   \]
-  Therefore \(\mathbf k_n\to\mathbf g\) in
-  \(\widetilde E_\theta\), and applying \(\mathscr F^{-1}\) proves
+  The \(C^*\)-norm of a Fourier series is bounded by its coefficient
+  \(\ell^1\)-norm, and hence \(\|\mathbf d_n\|_{\widetilde E_\theta}\to0\).
+  Thus applying \(\mathscr F^{-1}\) proves
   \eqref{eq:FiniteGeneratorModuleNormConvergence}.
 \end{proof}
 
@@ -42720,15 +42755,26 @@ identical.  Hence
  \operatorname{Haus}(K_n,K_\theta)\longrightarrow0.
 \end{equation}
 
-By Lemma~\ref{lem:FiniteRankNormalStates}, choose finitely many density
-operators \(R_1,\ldots,R_s\), supported in one
-\(P_KH\), whose restrictions through \(\pi_\theta\) are an
-\(\varepsilon\)-net of \(K_\theta\).  On the finite-dimensional range of
-\(P_K\), the matrix entries from Step~1 converge, so the restrictions of
-the same normal states through \(\pi_n\) converge to the continuous ones,
-uniformly on \(V_R\).  Together with
-\eqref{eq:Chapter80RestrictedStateHausdorff}, they form a
-\(3\varepsilon\)-net of \(K_n\) for large \(n\).
+Fix \(\delta>0\).  The weak-* density of the restrictions of normal states,
+used in the proof of Lemma~\ref{lem:FiniteRankNormalStates}, together with
+compactness of the finite-dimensional set \(K_\theta\), allows us to choose
+finitely many density operators \(R_1,\ldots,R_s\), supported in one
+\(P_KH\), whose restrictions through \(\pi_\theta\) form a \(\delta\)-net
+of \(K_\theta\) for the norm \(\|\cdot\|_{R,*}\).  Put
+\[
+ d_n=\operatorname{Haus}_{\|\cdot\|_{R,*}}(K_n,K_\theta)
+\]
+and let \(e_n\) be the largest \(\|\cdot\|_{R,*}\)-distance between the
+restrictions through \(\pi_\theta\) and \(\pi_n\) of the same state
+\(\psi_{R_j}\).  On the finite-dimensional range of \(P_K\), the matrix
+entries from Step~1 converge.  Hence \(e_n\to0\), while
+\eqref{eq:Chapter80RestrictedStateHausdorff} gives \(d_n\to0\).  If
+\(\lambda_n\in K_n\), first choose \(\lambda\in K_\theta\) within \(d_n\),
+then a network point within \(\delta\), and finally pass to the restriction
+of the same normal state through \(\pi_n\).  Thus the latter restrictions
+form a \((d_n+\delta+e_n)\)-net of \(K_n\).  Notice that this is a statement
+in the dual coefficient norm; evaluation on a centered smoothed Lip-unit
+element multiplies the radius by \(C_R=2\sqrt2|S_R|C_0\).
 
 Choose \(J\) and use the diagonal pivot \(\omega_{K,J}\) of
 \eqref{eq:FuzzyPivot}.  Since \(P_K\omega_{K,J}=P_K\), every
@@ -42751,9 +42797,8 @@ changes each of the two state evaluations by at most the corresponding
 first moment.  Therefore each directed Monge--Kantorovich distance to the
 restrictions of the one-level set is bounded by
 \[
- 2\max\{\mu_R,\mu_{n,R}\}
-  +2\sqrt2|S_R|C_0\operatorname{Haus}_{\|\cdot\|_{R,*}}
-      (K_n,K_\theta)+3\varepsilon.
+  2\max\{\mu_R,\mu_{n,R}\}
+   +C_R(d_n+\delta+e_n).
 \]
 First choose \(R\), then the finite state net, and finally \(n\).  The bound
 tends to zero in both directions, so the height of
@@ -42829,13 +42874,24 @@ finite Lip-unit element, a continuous Lip-unit partner with the same bound.
 Thus both directed reaches tend to zero.
 
 To make the phrase ``a sequence of explicit bridges'' literal, diagonalize
-the preceding choices.  For each integer \(s\geq1\), perform Steps~3--5
-with tolerance \(1/s\), obtaining parameters \(R_s,K_s,J_s\).  Enlarge
-\(J_s\) so that
-\(\max_{h\in S_{R_s}}|h|_1/J_s<1/(2s)\), and then choose an increasing threshold
-\(n_s\) such that, for every \(n\geq n_s\), there is no wrap-around on all
-supports used at level \(s\) and all the finite-window representation and
-state-space errors are below \(1/(2s)\).  For
+the preceding choices while retaining the constants just displayed.  For
+each integer \(s\geq1\), choose \(R_s\geq s\) so that
+\(\mu_{R_s}<1/(8s)\), and then choose
+\(\delta_s<1/(6sC_{R_s})\).  Fix the resulting finite normal-state network
+and a common support projection \(P_{K_s}\).  Enlarge \(J_s\) so that
+\(\max_{h\in S_{R_s}}|h|_1/J_s<1/(2s)\).  Finally choose an increasing
+threshold \(n_s>n_{s-1}\) such that, for every \(n\geq n_s\), there is no
+wrap-around on any support used at level \(s\),
+\[
+ \mu_{n,R_s}<\frac1{4s},\qquad
+ d_{n,s},e_{n,s}<\frac1{6sC_{R_s}},
+\]
+where \(d_{n,s}\) and \(e_{n,s}\) denote the two errors defined above for
+the level-\(s\) window and network,
+and all the finite-window representation and reach errors at that level
+are below \(1/(2s)\).  These requirements are simultaneous but finite once
+\(s\) is fixed.  The displayed height bound is then less than \(1/s\).
+For
 \(n_s\leq n<n_{s+1}\), use the pivot and state net from level \(s\).
 The resulting single sequence of bridges has height and reach tending to
 zero.  On every fixed Fourier window its bridge seminorm tends uniformly
@@ -43835,11 +43891,12 @@ put
       \frac{\|\beta_{j,g}^{(m)}(\xi)-\xi\|}{\ell_j(g)}
     \right\},
 \]
-where \(\beta_{j,g}^{(m)}\) is the coordinatewise finite gauge action and
-\(\ell_j\) is the restricted geodesic length.  Equivalently, on a fixed
-Fourier window this is the supremum of the Euclidean directional finite
-differences; it is not the maximum of the two coordinate differences.  The
-connection potential is zero.  Then
+  where \(\beta_{j,g}^{(m)}\) is the coordinatewise finite gauge action and
+  \(\ell_j\) is the restricted geodesic length.  This definition uses all
+  increments of the finite gauge group.  It must not be replaced by the
+  maximum, or by Euclidean combinations, of the two elementary coordinate
+  differences: those seminorms need not agree at finite level.  The
+  connection potential is zero.  Then
 \begin{equation}\label{eq:GeneralFiniteModularConvergence}
  \Lambda^{\mathrm{mod}}
  \left(\widetilde\Omega_j^{m,\nu},
@@ -43851,16 +43908,65 @@ No primitivity hypothesis on \((m,\nu)\) and no sign condition on
 \end{theorem}
 
 \begin{proof}
-For \(\nu=0\), Fej\'er convolution for the coordinatewise gauge action
-uniformly truncates both free \(D\)-unit balls, without increasing the
-displayed action \(D\)-norm.  On every fixed Fourier window,
-\eqref{eq:Chapter80RectangularWindowNormConvergence} and
-\eqref{eq:Chapter80RectangularWindowLipConvergence}, applied
-coordinatewise, give uniform convergence of the module norms and of the
-directional action \(D\)-norms.  The finite-net modular-bridge argument
-below then applies with \(p=I_m\) and zero connection potential.  This
-proves the free case with the Euclidean directional norm, so suppose
-\(\nu\neq0\).
+For \(\nu=0\), we prove directly the fixed-window assertion needed below.
+Let \(S\subset\mathbb Z^2\) be finite and write
+\[
+ x_j(c)=\sum_{u\in S}c_uW_j^u\in B_j^m,
+ \qquad
+ x_\theta(c)=\sum_{u\in S}c_uW_\theta^u\in A_\theta^m,
+\]
+where \(c_u\in\mathbb C^m\).  Since
+\[
+ \|x_j(c)\|^2
+  =\left\|\sum_{i=1}^m x_{j,i}(c)^*x_{j,i}(c)\right\|,
+\]
+the square of the column norm is the norm of a Fourier polynomial supported
+in \(S-S\).  Its coefficients are finite sums of products of the entries of
+\(c\) and twisting phases converging to their continuous counterparts.
+The uniform finite-window norm convergence from Step~2 of
+Proposition~\ref{prop:Chapter80DirectBaseBridge}, followed by the square
+root, therefore gives
+\begin{equation}\label{eq:GeneralFreeColumnNormConvergence}
+ \|x_j(c)\|\longrightarrow\|x_\theta(c)\|
+\end{equation}
+uniformly when \(c\) ranges in a compact coefficient set.
+
+Represent a finite group element by its centered angle \(v\neq0\).  The
+corresponding difference quotient is obtained from \(x_j(c)\) by replacing
+each coefficient \(c_u\) with
+\[
+ c_u\frac{e^{iu\cdot v}-1}{|v|_2}.
+\]
+The multiplier has modulus at most \(|u|_2\).  Thus, for \(c\) in a compact
+set, all coefficient arrays arising from all nonzero finite angles lie in
+one compact finite-dimensional set.  Equation
+\eqref{eq:GeneralFreeColumnNormConvergence} applies uniformly to this whole
+family.  It follows first that the limsup of the finite action seminorm is
+at most the continuous action seminorm.  Conversely, every nonzero point
+of the torus is approximated by points of the rectangular finite grids,
+and the quotient is continuous there.  Taking the supremum, and treating
+angles tending to zero by
+\[
+ \frac{e^{iu\cdot v}-1}{|v|_2}
+   =i\,u\cdot\frac v{|v|_2}+O_S(|v|_2),
+\]
+gives the reverse liminf.  The estimates are uniform on compact coefficient
+sets because changing \(c\) changes every quotient by at most
+\(\sum_{u\in S}|u|_2\|c_u-c'_u\|_2\).  Hence the full action \(D\)-norms,
+not merely two coordinate differences, converge uniformly on every fixed
+Fourier window.
+
+Convolution by a positive normalized Fej\'er kernel contracts the module
+norm and this action seminorm, because it is an average of commuting
+isometries.  Its error on either \(D\)-unit ball is bounded by the first
+moment of the kernel.  Fourier coefficients of the truncations are
+uniformly bounded, since coefficient extraction is a contractive gauge
+average.  The truncated balls therefore lie in one compact coefficient
+cube.  The finite-net modular-bridge argument below now applies with
+\(p=I_m\) and zero connection potential; products of two truncated columns
+have support in \(S-S\), so their inner products are controlled by the same
+fixed-window bridge estimate.  This proves the free case for the displayed
+full action \(D\)-norm.  We may henceforth suppose \(\nu\neq0\).
 Fix \(\eta>0\).  By Proposition~
 \ref{prop:UniformGeneralFiniteGeometry}, choose one finite Fourier window
 \(S_R\) such that the continuous and all sufficiently late finite

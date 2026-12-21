@@ -67,3 +67,28 @@ the norm and constants in the rectangular state comparison, the centered
 coefficient lower bound, the diagonal sequence of pivots, and the free-module
 finite gauge D-norm.  None of these corrections changes the statement of the
 general finite modular convergence theorem.
+
+### P8-05: state-height, free-module and finite-section audit
+
+Status: `PROVED AFTER CORRECTION`.
+
+A third audit corrected the scale used in the finite-dimensional state
+network: the Hausdorff error, the network radius and the same-state
+restriction error are now all measured in the declared dual coefficient norm
+and multiplied by the same evaluation constant.  The diagonal sequence of
+bridges records these constants explicitly.
+
+The free-module case now uses the full finite gauge-action `D`-norm.  The
+text no longer identifies it with Euclidean combinations of the two
+elementary coordinate differences, which need not agree at finite level.
+Uniform fixed-window convergence of the full action seminorm is proved
+directly from compact coefficient families and density of the rectangular
+grids.
+
+The same audit fixed the radial variable in the Hermite--Laguerre argument,
+proved polynomial control of all required Schwartz seminorms, preserved
+self-adjointness in the common-representation bridge by taking the real
+part after changing the twisting parameter, and restored the scalar before
+measuring the rescaling error.  The final generator-to-module-norm passage
+is now proved directly by the book's Schwartz coefficient estimates rather
+than by an unproved general assertion about the Feichtinger algebra.
