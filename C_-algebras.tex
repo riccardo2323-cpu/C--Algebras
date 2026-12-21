@@ -39182,10 +39182,10 @@ This bridge presentation is the one used in
 \cite[Definitions~1.3--1.4]{Latremoliere2020HeisenbergConvergence}; the two
 orders in \eqref{eq:RightModularBridgeDeckSeminorm} are the right-module
 translation of the source's deck seminorm.  Passing
-to conjugate modules gives the left-module convention of that paper.  It is
-also compatible with the metrical tunnels of Chapter~61: the standard
-bridge-to-tunnel construction sends a modular bridge to a metrical tunnel
-with no increase beyond its length.
+to conjugate modules gives the left-module convention of that paper.  This
+bridge presentation is used independently of the metrical-tunnel formalism
+of Chapter~61.  No bridge-to-tunnel comparison is needed below, since the
+modular propinquity is defined directly through modular treks.
 
 \begin{proposition}[One-bridge bound]
 \label{prop:ModularOneBridgeBound}
@@ -41546,11 +41546,73 @@ this is precisely the weighted norm \(S_0^{(1)}\) introduced in
 \end{proposition}
 
 \begin{proof}
-  The coefficient map from \(S_0\times S_0\) to the \(\ell^1\)-coefficient
-  algebra is bounded, as used in the proof of
-  Theorem~\ref{thm:FiniteHeisenbergGeneratorApproximation}.  Hence the module
-  norm is bounded by a constant times the \(S_0\)-norm.  On the Schwartz
-  core, Definition~\ref{def:CanonicalHeisenbergConnection} gives
+  Put \(r=m+n\theta>0\), let
+  \(\gamma(x)=e^{-\pi x^2}\), as in
+  \eqref{eq:FeichtingerAlgebraDefinition}, and denote by \(\gamma_\alpha\)
+  the vector having \(\gamma\) in the \(\alpha\)-th component and zero in
+  the other components.  We first prove directly that the module norm is
+  controlled by the \(S_0\)-norm.
+
+  With the time--frequency convention of
+  \eqref{eq:TimeFrequencyShiftDefinition}, Fourier inversion gives, for
+  every \(f\in\mathcal S(\mathbb R)\),
+  \begin{equation}\label{eq:STFTInversionForHeisenbergModuleNorm}
+    f=\frac1{\|\gamma\|_2^2}
+      \int_{\mathbb R^2}
+        V_\gamma f(y,\omega)\,\pi(y,\omega)\gamma\,dy\,d\omega.
+  \end{equation}
+  Indeed,
+  \[
+    V_\gamma f(y,\omega)
+      =\int_{\mathbb R}f(u)e^{-2\pi i\omega u}
+         \overline{\gamma(u-y)}\,du,
+  \]
+  and multiplication by
+  \((\pi(y,\omega)\gamma)(x)=e^{2\pi i\omega x}\gamma(x-y)\),
+  followed first by integration in \(\omega\) and then in \(y\), gives
+  \(f(x)\int_{\mathbb R}|\gamma(x-y)|^2dy
+    =\|\gamma\|_2^2f(x)\).
+
+  The integrand in
+  \eqref{eq:STFTInversionForHeisenbergModuleNorm} is also Bochner integrable
+  in the Heisenberg-module norm.  In fact, if
+  \[
+    s=-2\pi y,
+    \qquad
+    t=\frac{2\pi r}{n}\omega,
+  \]
+  then \eqref{eq:HeisenbergHorizontalWeylAction} gives, componentwise,
+  \[
+    \pi(y,\omega)\gamma_\alpha
+      =e^{\pi i\omega y}\sigma_{s,t}\gamma_\alpha.
+  \]
+  Proposition~\ref{prop:HeisenbergHorizontalWeylProperties} therefore yields
+  \[
+    \|\pi(y,\omega)\gamma_\alpha\|_{E_\theta^{m,n}}
+      =\|\gamma_\alpha\|_{E_\theta^{m,n}}.
+  \]
+  Since \(V_\gamma f\in L^1(\mathbb R^2)\), the asserted Bochner
+  integrability follows.  Moreover, the trace characterization
+  \eqref{eq:HeisenbergInnerProductTraceCharacterization} shows that the
+  module norm dominates the ordinary \(L^2\)-norm.  Hence the module-valued
+  integral agrees with the \(L^2\)-identity
+  \eqref{eq:STFTInversionForHeisenbergModuleNorm}, and
+  \begin{equation}\label{eq:SZeroControlsHeisenbergModuleNormComponent}
+    \|f\,e_\alpha\|_{E_\theta^{m,n}}
+      \leq
+      \frac{\|\gamma_\alpha\|_{E_\theta^{m,n}}}
+           {\|\gamma\|_2^2}\,\|f\|_{S_0}.
+  \end{equation}
+
+  Summing \eqref{eq:SZeroControlsHeisenbergModuleNormComponent} over the
+  finitely many components gives a constant \(C_0=C_0(\theta,m,n)>0\)
+  such that
+  \[
+    \|\boldsymbol f\|_{E_\theta^{m,n}}
+      \leq C_0\sum_\alpha\|f_\alpha\|_{S_0}.
+  \]
+  On the Schwartz core,
+  Definition~\ref{def:CanonicalHeisenbergConnection} gives
   \[
     \nabla_1^0\boldsymbol\xi
       =\frac1{2\pi}\boldsymbol\xi',
@@ -41558,10 +41620,25 @@ this is precisely the weighted norm \(S_0^{(1)}\) introduced in
     \nabla_2^0\boldsymbol\xi
       =\frac{in}{m+n\theta}x\boldsymbol\xi.
   \]
-  Apply the module-norm estimate to \(\boldsymbol\xi\),
-  \(\boldsymbol\xi'\), and \(x\boldsymbol\xi\), and use
-  Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula}.  This proves
-  \eqref{eq:WeightedSZeroContinuousDNormBound}.
+  Consequently, for \(s^2+t^2=1\),
+  \[
+  \begin{split}
+    \|s\nabla_1^0\boldsymbol\xi
+        +t\nabla_2^0\boldsymbol\xi\|_{E_\theta^{m,n}}
+      \leq C_0\left(
+        \frac1{2\pi}\sum_\alpha\|\xi_\alpha'\|_{S_0}
+        +\frac{|n|}{r}\sum_\alpha\|x\xi_\alpha\|_{S_0}
+      \right).
+  \end{split}
+  \]
+  Combining this estimate with the corresponding bound for
+  \(\|\boldsymbol\xi\|_{E_\theta^{m,n}}\) and with
+  Theorem~\ref{thm:CanonicalHeisenbergDNormConnectionFormula} proves
+  \eqref{eq:WeightedSZeroContinuousDNormBound}, for example with
+  \[
+    C_{\theta,m,n}
+      =C_0\max\left\{1,\frac1{2\pi},\frac{|n|}{m+n\theta}\right\}.
+  \]
 \end{proof}
 
 We have therefore reached a sharp division of labor.  The finite modules
