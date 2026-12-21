@@ -5177,14 +5177,6 @@ UV=VU.
 Hence \(A_0\) is commutative.
 \end{remark}
 
-
-
-
-
-
-
-
-
 \section{Realization as a crossed product}
 The universal relation is equivalent to covariance for rotation of the
 circle.  This identifies the abstractly generated algebra with the dynamical
@@ -5559,6 +5551,7 @@ subalgebra \(\mathcal A_\theta\), and therefore on \(A_\theta\). This is
 the classical uniqueness property of the normalized trace on the
 irrational rotation algebra; see \cite[p.~415]{Rieffel1981}.
 \end{proof}
+
 
 
 
@@ -36620,9 +36613,15 @@ Chapters 40--42, while explicit bimodules recover the Morita equivalences of
 Chapter~14.  Third, canonical connections define metrized quantum vector
 bundles and prove their continuity for the modular Gromov--Hausdorff
 propinquity.  Finally, sampling and periodization produce exact modules over
-finite cyclic models.  The last objective is to determine whether these
-finite metrized modules converge to the irrational Heisenberg module in
-modular propinquity.
+finite cyclic models.  The real-line construction is first developed for
+the basic module \(E_\theta^{0,1}\), where the mechanism of the corrected
+finite connection is most transparent.  We then pass to
+\(\mathbb R\times\mathbb Z/|n|\mathbb Z\), use a translated sampling grid
+adapted to \((m,n)\), and prove the general result: every standard module
+of positive dimension is the modular-propinquity limit of exact finite
+projective modules carrying corrected finite connections.  The finite
+coefficient algebras are unchanged; what necessarily depends on \((m,n)\)
+is the sampled module over them.
 
 Our conventions remain those of the preceding chapters: modules are right
 modules, their Hermitian forms are linear in the second variable, and
@@ -37502,25 +37501,19 @@ The series is rapidly decreasing, so it belongs to
       =a^*\langle\xi,\xi\rangle_\theta a
       \leq\|a\|^2\langle\xi,\xi\rangle_\theta.
   \]
-  For the left estimate, represent the positive element
-  \(\langle b\xi,b\xi\rangle_\theta\) faithfully on \(L^2(M)\).  For
-  \(\zeta\in\mathcal S(M)\), two applications of
-  \eqref{eq:StandardHeisenbergFundamentalIdentity} give
-  \begin{align*}
-    (\zeta\mathbin{\cdot}\langle b\xi,b\xi\rangle_\theta,\zeta)_2
-      &=\|b(\xi\mathbin{\cdot}
-          \langle\zeta,\zeta\rangle_\theta^{1/2})\|_2^2\\
-      &\leq\|b\|^2
-        \|\xi\mathbin{\cdot}
-          \langle\zeta,\zeta\rangle_\theta^{1/2}\|_2^2\\
-      &=\|b\|^2
-        (\zeta\mathbin{\cdot}\langle\xi,\xi\rangle_\theta,\zeta)_2.
-  \end{align*}
-  Here the square root is taken in \(A_\theta\); the displayed identities
-  follow first for polynomial approximants to it and then by the right
-  estimate and continuity of the concrete actions on \(L^2(M)\).
-  Density of \(\mathcal S(M)\) yields the corresponding order inequality
-  in \(A_\theta\), and hence
+  For the left estimate, let \(a\in A_\theta^\infty\).  The left and right
+  lattice actions commute, so
+  \[
+    \tau\!\left(a^*\langle b\xi,b\xi\rangle_\theta a\right)
+      =\|b(\xi a)\|_2^2
+      \leq\|b\|^2\|\xi a\|_2^2
+      =\tau\!\left(a^*\bigl(\|b\|^2
+          \langle\xi,\xi\rangle_\theta\bigr)a\right).
+  \]
+  Hence the faithful tracial GNS representation is nonnegative on
+  \(\|b\|^2\langle\xi,\xi\rangle_\theta-
+    \langle b\xi,b\xi\rangle_\theta\).  Faithfulness therefore gives the
+  corresponding order inequality in \(A_\theta\), and taking norms proves
   \eqref{eq:StandardHeisenbergLeftBound}.
 \end{proof}
 
@@ -37558,9 +37551,37 @@ The series is rapidly decreasing, so it belongs to
   \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}.
 
   Since \(B_{m,n}\) is unital, the identity of the completed module belongs
-  to its compact endomorphisms.  Choose a positive finite-rank operator
-  \(S=\sum_{j=1}^q\Theta_{\xi_j,\xi_j}\) with \(\|I-S\|<1\).  Then
-  \(S\) is invertible, and \(e_j=S^{-1/2}\xi_j\) satisfy
+  to its compact endomorphisms.  The Schwartz core is dense in the module,
+  and the estimate
+  \[
+    \|\Theta_{\xi,\eta}-\Theta_{\xi',\eta'}\|
+    \leq
+    \|\xi-\xi'\|\,\|\eta\|
+      +\|\xi'\|\,\|\eta-\eta'\|
+  \]
+  shows that finite-rank operators whose entries lie in the Schwartz core
+  are dense in the compact endomorphisms.  We may therefore choose
+  \(\xi_1,\ldots,\xi_q\in\mathcal E_\theta^{m,n}\) so that the positive
+  operator
+  \[
+    S=\sum_{j=1}^q\Theta_{\xi_j,\xi_j}
+  \]
+  satisfies \(\|I-S\|<1\).
+
+  Under \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}, each
+  \(\Theta_{\xi_j,\xi_j}\) corresponds to the rapidly decreasing left
+  coefficient \({}_B\!\langle\xi_j,\xi_j\rangle\).  Thus \(S\) belongs to
+  the smooth torus \(B_{m,n}^\infty\).  Choosing the two generators of
+  \(D^\circ\) identifies this algebra with a smooth rotation algebra (the
+  parameter is computed explicitly below).  It is positive and invertible,
+  so spectral invariance and holomorphic functional calculus, proved in
+  Theorem~\ref{thm:SmoothSpectralInvariance}, give
+  \(S^{-1/2}\in B_{m,n}^\infty\).  The smooth left action preserves
+  \(\mathcal E_\theta^{m,n}\), hence
+  \[
+    e_j=S^{-1/2}\xi_j\in\mathcal E_\theta^{m,n}.
+  \]
+  These Schwartz vectors satisfy
   \begin{equation}\label{eq:StandardHeisenbergFiniteFrame}
     \sum_{j=1}^q\Theta_{e_j,e_j}=I.
   \end{equation}
@@ -37575,6 +37596,28 @@ The series is rapidly decreasing, so it belongs to
   identifies the module with the range of the projection
   \((\langle e_i,e_j\rangle_\theta)_{i,j}\in M_q(A_\theta)\).
   Hence it is finitely generated projective.
+\end{proof}
+
+\begin{corollary}[Schwartz Parseval frame]
+  \label{cor:StandardHeisenbergSchwartzParsevalFrame}
+  Every standard Heisenberg module \(E_\theta^{m,n}\) admits a finite
+  Parseval module frame contained in its Schwartz core.  For the basic
+  module \(E_\theta^{0,1}\), whose Schwartz core is
+  \(\mathcal S(\mathbb R)\), this is equivalently a multi-window Parseval
+  Gabor frame for the lattice
+  \(\mathbb Z\times\theta\mathbb Z\).
+\end{corollary}
+
+\begin{proof}
+  The vectors \(e_1,\ldots,e_q\) constructed in the proof of
+  Theorem~\ref{thm:StandardHeisenbergCompletion} belong to the Schwartz
+  core and satisfy \eqref{eq:StandardHeisenbergFiniteFrame}.  For
+  \((m,n)=(0,1)\), the lattice realization of the fundamental identity
+  identifies this equality with the multi-window Parseval reconstruction
+  identity on \(L^2(\mathbb R)\).  For a general pair \((m,n)\), the
+  corresponding statement lives instead on
+  \(L^2(\mathbb R\times\mathbb Z/|n|\mathbb Z)\); no identification with
+  the fixed real-line lattice is asserted.
 \end{proof}
 
 \begin{proposition}[Trace--covolume formula]
@@ -37655,17 +37698,17 @@ dimension is \(\operatorname{Tr}_E(I_E)\).
   \ref{thm:ChernCoordinatesRotationAlgebra}.
 \end{proof}
 
-\begin{remark}[Primitive and multiple modules]
+\begin{remark}[Primitive classes and multiples]
   If \(d=\gcd(|m|,|n|)>1\), then
   \[
-    E_\theta^{m,n}
-      \cong
-    \bigl(E_\theta^{m/d,n/d}\bigr)^{\oplus d}.
+    [E_\theta^{m,n}]
+      =d[E_\theta^{m/d,n/d}]
+      \quad\text{in }K_0(A_\theta).
   \]
-  This is the direct-sum reduction of
-  \cite[Section~1.1]{PolishchukSchwarz2003}.  Thus primitive pairs provide
-  the basic modules; the general standard module is a finite direct sum of
-  them.
+  This is immediate from \eqref{eq:HeisenbergModuleK0Class}, and the trace
+  dimension is multiplied by the same factor.  Thus primitive pairs provide
+  the basic Morita classes.  No module isomorphism is being inferred here
+  merely from equality of \(K_0\)-classes.
 \end{remark}
 
 \section{The commuting torus and Morita equivalence}
@@ -37760,9 +37803,21 @@ and put
   Hence the concrete left algebra is precisely \(B_{m,n}=A_{g\theta}\).
   Theorem~\ref{thm:StandardHeisenbergCompletion} now identifies the
   completion with an imprimitivity bimodule and this left algebra with the
-  compact right-module endomorphisms.  The smooth endomorphism statement is
-  the Schwartz-algebra form of the same construction, also written explicitly in
-  \cite[Section~1.1]{PolishchukSchwarz2003}.
+  compact right-module endomorphisms.
+
+  For the smooth statement, use the Schwartz Parseval frame
+  \(e_1,\ldots,e_q\) of
+  Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}.  Its analysis
+  map identifies the smooth module with
+  \(p(A_\theta^\infty)^q\), and therefore identifies its
+  \(A_\theta^\infty\)-linear endomorphisms with
+  \(pM_q(A_\theta^\infty)p\).  Every element of this corner is a finite sum
+  of rank-one operators \(\Theta_{e_i a_{ij},e_j}\), with
+  \(a_{ij}\in A_\theta^\infty\).  By the fundamental identity, each such
+  operator is left multiplication by the Schwartz coefficient
+  \({}_B\!\langle e_i a_{ij},e_j\rangle\).  Hence this corner is exactly
+  \(B_{m,n}^\infty=A_{g\theta}^\infty\), proving the second isomorphism in
+  \eqref{eq:HeisenbergEndomorphismAlgebra}.
 \end{proof}
 
 For the remaining primitive case \(n=0\), positivity forces \(m=1\).
@@ -38109,7 +38164,13 @@ two-dimensional setting follows from a single trace inequality.
         (\mathcal E_\theta^{m,n}),
   \]
   with \(\omega_j^*=-\omega_j\) by Hermitian compatibility.  It follows
-  from Proposition~\ref{prop:CurvatureModuleLinear} that
+  from Proposition~\ref{prop:CurvatureModuleLinear} that the curvature is
+  module-linear.  To verify boundedness without any primitivity assumption,
+  use the Schwartz Parseval frame of
+  Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}: its analysis
+  map identifies the smooth module with \(p(A_\theta^\infty)^q\), so every
+  smooth module-linear endomorphism belongs to
+  \(pM_q(A_\theta^\infty)p\subseteq pM_q(A_\theta)p\).  Consequently
   \[
     F_{12}\in
       \operatorname{End}_{A_\theta^\infty}
@@ -38567,14 +38628,48 @@ Fix \((m,n)\in\mathbb Z^2\) and let
 \begin{equation}\label{eq:HeisenbergAdmissibleParameterInterval}
   I_{m,n}=\{\vartheta\in\mathbb R:m+n\vartheta>0\}.
 \end{equation}
-For every \(\vartheta\in I_{m,n}\), Chapters~71--73 give a metrized right
-module
+Although Chapter~71 fixed an irrational parameter in order to identify the
+ordered \(K_0\)-class, its analytic construction also applies at rational
+parameters.  We record the extension because rational parameters occur
+later in the sampling argument.
+
+\begin{proposition}[Parameter-uniform existence]
+\label{prop:HeisenbergModulesAllParameters}
+For every \(\vartheta\in I_{m,n}\), the formulas of Chapters~71--73 define a
+full finitely generated projective right Hilbert \(A_\vartheta\)-module
+\(E_\vartheta^{m,n}\), its canonical connection, and a metrized right module
 \[
   \Omega_\vartheta^{m,n}
     =\left(E_\vartheta^{m,n},
       \langle\cdot,\cdot\rangle_\vartheta,
       D_\vartheta^{m,n},A_\vartheta,L_\vartheta\right).
 \]
+The ordered \(K_0\)-identification of
+Theorem~\ref{thm:HeisenbergModuleDimensionAndClass} is asserted here only
+when \(\vartheta\) is irrational.
+\end{proposition}
+
+\begin{proof}
+Every calculation in the positivity, Moyal--Poisson, completion, connection
+and compactness arguments is valid whenever
+\(m+n\vartheta>0\).  The only use of irrationality in the analytic
+construction was the appeal to simplicity when proving fullness of the
+right inner product.  That appeal can be removed.  Let \(I\) be the closed
+span of the right inner products.  It is nonzero because
+\(\tau_\vartheta(\langle\xi,\xi\rangle_\vartheta)=\|\xi\|_2^2\) for every
+nonzero Schwartz vector \(\xi\).  Gauge covariance of the coefficient
+formula makes \(I\) invariant under the full \(\mathbb T^2\)-action.  If
+\(0\ne c\in I_+\), averaging its gauge orbit gives
+\(\tau_\vartheta(c)1\in I\).  The canonical trace is faithful for every
+rotation parameter, so \(\tau_\vartheta(c)>0\), whence \(1\in I\).  Thus
+the right inner product is full.  The identical dual-action averaging
+argument already used for the left inner product proves left fullness.
+The rest of the proof of
+Theorem~\ref{thm:StandardHeisenbergCompletion}, and then Chapters~72--73,
+goes through unchanged.  For rational \(\vartheta\) we do not use trace
+injectivity on \(K_0\), so no ordered-class conclusion is needed.
+\end{proof}
+
 The purpose of this chapter is to show that the norms in this expression form
 a continuous family.  This is the right-module version of
 \cite[Theorem~3.1]{Latremoliere2020HeisenbergConvergence}.  The connection
@@ -39063,6 +39158,111 @@ The integrated operators become finite-dimensional after replacing the
 radial kernel by a finite Ces\`aro--Laguerre sum.  We record the precise
 uniform form required below.
 
+For clarity, when \(h\ne0\) write \(\widetilde\sigma_h\) for the symmetric
+Weyl representation
+\begin{equation}\label{eq:ScaledSymmetricWeylRepresentation}
+ (\widetilde\sigma_h^{x,y}\xi)(u)
+   =e^{2\pi ix(u+hy/2)}\xi(u+hy).
+\end{equation}
+For \(h=h_\vartheta\), this is exactly
+\eqref{eq:SourceCoordinateHeisenbergAction}, as follows by substituting
+\((s,t)=2\pi h_\vartheta(y,x)\) in
+\eqref{eq:HeisenbergHorizontalWeylAction}.
+
+\begin{lemma}[Radial Weyl--Hermite expansion]
+  \label{lem:RadialWeylHermiteExpansion}
+  Fix \(h\neq0\), and let \((\psi_{h,j})_{j\geq0}\) be the Hermite basis
+  obtained from the usual Hermite functions by the dilation
+  \(T_h\xi(x)=|h|^{-1/4}\xi(x/|h|^{1/2})\).  There are radial functions
+  \(\mathcal L_{h,j}\in\mathcal S(\mathbb R^2)\) such that
+  \begin{equation}\label{eq:LaguerreWeylRankOneProjection}
+    \int_{\mathbb R^2}\mathcal L_{h,j}(z)
+       \widetilde\sigma_h^z\,dz
+       =|\psi_{h,j}\rangle\langle\psi_{h,j}|.
+  \end{equation}
+  The finite span of the \(\mathcal L_{h,j}\) is dense in the radial
+  Schwartz space.  If \(h\) ranges in a compact subset of
+  \(\mathbb R\setminus\{0\}\), the approximation may be chosen uniformly
+  after identifying the Schwartz spaces by the corresponding dilations.
+\end{lemma}
+
+\begin{proof}
+  We first work at scale \(|h|=1\).  Let \(a^*=2^{-1/2}(x-d/dx)\) and
+  \(a=2^{-1/2}(x+d/dx)\).  Starting from the normalized Gaussian
+  \(\psi_0\), the functions
+  \(\psi_j=(j!)^{-1/2}(a^*)^j\psi_0\) are orthonormal and satisfy
+  \[
+    (-d^2/dx^2+x^2)\psi_j=(2j+1)\psi_j.
+  \]
+  They are complete: if \(u\in L^2(\mathbb R)\) is orthogonal to all of
+  them, then \(u(x)e^{-x^2/2}\in L^1\) has all moments zero.  Its Fourier
+  transform extends to an entire function, by Cauchy--Schwarz against the
+  Gaussian, and all its derivatives at the origin vanish.  Hence it is
+  zero, and so is \(u\).
+
+  Define \(\mathcal L_j\) to be the ambiguity coefficient
+  \[
+    \mathcal L_j(z)
+       =\langle\psi_j,\widetilde\sigma_1^z\psi_j\rangle.
+  \]
+  With the dual Haar measures fixed in Chapter~71, the Moyal formal
+  dimension at scale one is exactly one.  Applying the Moyal identity
+  proved in Lemma~\ref{lem:StandardHeisenbergMoyalPoisson}
+  to the four vectors \(\psi_j,\psi_j,u,v\) gives
+  \[
+    \int_{\mathbb R^2}\mathcal L_j(z)
+      \langle\widetilde\sigma_1^zu,v\rangle\,dz
+       =\langle u,\psi_j\rangle\langle\psi_j,v\rangle.
+  \]
+  This is \eqref{eq:LaguerreWeylRankOneProjection}.  Repeatedly applying
+  the creation formula to the Gaussian coefficient shows directly that
+  \(\mathcal L_j(z)\) is a Gaussian times the \(j\)-th Laguerre polynomial
+  in \(|z|^2\); in particular it is radial and Schwartz.
+
+  It remains to prove the density assertion.  In polar coordinates, the
+  substitution \(t=|z|^2\) identifies radial \(L^2(\mathbb R^2)\) with
+  \(L^2(\mathbb R_+,dt)\), up to a constant.  The Laguerre functions are
+  the eigenfunctions of
+  \[
+    \mathcal L=-t\frac{d^2}{dt^2}-(1-t)\frac d{dt}+\frac14t
+  \]
+  with eigenvalues growing linearly in \(j\).  Their completeness follows
+  without an external spectral theorem: if a function is orthogonal to all
+  Laguerre functions, then after multiplication by the Gaussian it is
+  orthogonal to every polynomial.  Its Laplace transform is analytic on a
+  right half-plane and has all derivatives zero at one interior point;
+  hence it vanishes, and uniqueness of the Laplace transform gives the
+  original function zero.
+
+  If \(f\) is radial and Schwartz, repeated integration by parts with
+  \(\mathcal L\) shows that its Laguerre coefficient \(a_j\) satisfies
+  \(|a_j|\leq C_N(1+j)^{-N}\) for every \(N\).  Conversely, the Schwartz
+  seminorms of \(\mathcal L_j\) grow at most polynomially in \(j\): this
+  follows inductively from the three-term recurrence and the differential
+  equation for the Laguerre polynomials.  Therefore
+  \(\sum_ja_j\mathcal L_j\) converges to \(f\) in every Schwartz seminorm.
+  This proves density in the radial Schwartz space.
+
+  Finally, direct substitution in
+  \eqref{eq:ScaledSymmetricWeylRepresentation} gives
+  \[
+   T_h^{-1}\widetilde\sigma_h^{x,y}T_h
+    =\widetilde\sigma_1^{\sqrt{|h|}x,
+       \operatorname{sgn}(h)\sqrt{|h|}y}.
+  \]
+  Consequently
+  \[
+   \mathcal L_{h,j}(x,y)
+     =|h|\mathcal L_j(\sqrt{|h|}x,
+       \operatorname{sgn}(h)\sqrt{|h|}y)
+  \]
+  satisfies \eqref{eq:LaguerreWeylRankOneProjection}.  It is radial because
+  \(\mathcal L_j\) is radial.  On a compact set bounded away from zero,
+  these dilations and their inverses are uniformly continuous for every
+  fixed Schwartz seminorm.  The same finite partial sum consequently gives
+  the asserted uniform approximation.
+\end{proof}
+
 \begin{lemma}[Uniform Hermite compression]
 \label{lem:UniformHermiteCompression}
   Let \(\vartheta_0\in I_{m,n}\), \(n\neq0\), and
@@ -39081,50 +39281,34 @@ uniform form required below.
     \item
       \(D_\vartheta^{m,n}(P_{\vartheta,M}\xi)
         \leq(1+\varepsilon)D_\vartheta^{m,n}(\xi)\);
-    \item the range is spanned by the first \(M+1\) scaled Hermite
-      functions, tensored with \(\mathbb C^N\), and these ranges are
-      identified by the dilations
+    \item the range is contained in the span of the first \(M+1\) scaled
+      Hermite functions, tensored with \(\mathbb C^N\), and these ambient
+      finite-dimensional spaces are identified by the dilations
       \[
         (T_\vartheta\xi)(x)
-          =|h_\vartheta|^{1/4}
-             \xi(|h_\vartheta|^{1/2}x);
+          =|h_\vartheta|^{-1/4}
+             \xi(x/|h_\vartheta|^{1/2});
       \]
     \item under this identification, the module norms and the \(D\)-norms
-      on the ranges depend continuously on \(\vartheta\).
+      on the ambient finite-dimensional spaces depend continuously on
+      \(\vartheta\).
   \end{enumerate}
 \end{lemma}
 
 \begin{proof}
   Choose the radial kernel in
-  Lemma~\ref{lem:UniformHeisenbergSmoothing}.  The Weyl transform of a radial
-  function is diagonal in the Hermite basis.  Its radial symbol has a
-  Laguerre expansion, and the Ces\`aro sums of this expansion converge in
-  \(L^1(\mathbb R^2)\).  Consequently, by
-  \eqref{eq:IntegratedWeylOperatorNorm}, \(\Sigma_\vartheta^f\) is uniformly
-  approximated by a finite linear combination of the first Hermite spectral
-  projections.  The rescaling identity for the Laguerre functions shows
-  that one integer \(M\) works for all \(\vartheta\) in a sufficiently small
-  neighbourhood of \(\vartheta_0\).  This is
-  \cite[Lemmas~6.8--6.9]{Latremoliere2020Heisenberg} and
-  \cite[Lemma~4.2]{Latremoliere2020HeisenbergConvergence}.
-
-  We need slightly more than the unweighted \(L^1\)-convergence stated
-  above.  This extra point is automatic for the kernel chosen here.  Indeed,
-  a radial function in \(C_c^\infty(\mathbb R^2)\) is a Schwartz vector for
-  the two-dimensional harmonic oscillator.  Its radial Hermite--Laguerre
-  coefficients therefore decrease faster than every power: applying an
-  arbitrary power of the oscillator multiplies the \(j\)-th coefficient by
-  a polynomial in \(j\), while the resulting function remains in
-  \(L^2\).  The spectral partial sums, and hence their Ces\`aro means,
-  consequently converge in every oscillator Sobolev norm.  Sobolev
-  embedding after multiplication by \((1+|z|)^r\) shows that the convergence
-  takes place in Schwartz topology.  In particular, if \(f_M\) denotes a
-  sufficiently late finite Ces\`aro--Laguerre sum, then
+  Lemma~\ref{lem:UniformHeisenbergSmoothing}.  By
+  Lemma~\ref{lem:RadialWeylHermiteExpansion}, there is a finite radial
+  Laguerre sum \(f_M\) such that, uniformly for \(\vartheta\) in a smaller
+  neighborhood of \(\vartheta_0\),
   \[
     \int_{\mathbb R^2}(1+|z|)|f(z)-f_M(z)|\,dz
   \]
-  is as small as desired.  Choose the approximation with this weighted
-  \(L^1\)-error small.  The computation in the proof of
+  is as small as desired.  Equations
+  \eqref{eq:IntegratedWeylOperatorNorm} and
+  \eqref{eq:LaguerreWeylRankOneProjection} show that
+  \(\Sigma_\vartheta^{f_M}\) is a finite linear combination of the first
+  \(M+1\) scaled Hermite projections.  The computation in the proof of
   Lemma~\ref{lem:UniformHeisenbergSmoothing} then preserves
   \eqref{eq:UniformHeisenbergSmoothingApproximation} and
   \eqref{eq:UniformHeisenbergSmoothingDNorm}, after replacing
@@ -39133,12 +39317,16 @@ uniform form required below.
 
   The Weyl transform of the \(j\)-th Laguerre function is the rank-one
   projection onto the \(j\)-th scaled Hermite function; the finite cyclic
-  coordinate multiplies the rank by \(N\).  This proves the range statement.
+  coordinate multiplies the rank by \(N\).  This proves containment in the
+  asserted finite-dimensional space.
   The dilation formula is immediate from the explicit Hermite functions.
   Their dependence on \(\vartheta\) is continuous in Schwartz topology, so
   the last assertion follows from Theorem~
   \ref{thm:ContinuousHeisenbergDNorms} and Corollary~
   \ref{cor:UniformFiniteDimensionalHeisenbergDNorms}.
+  This argument expands, in the present normalization, the Hermite--Laguerre
+  compression used in \cite[Lemmas~6.8--6.9]{Latremoliere2020Heisenberg}
+  and \cite[Lemma~4.2]{Latremoliere2020HeisenbergConvergence}.
 \end{proof}
 
 \section{Finite anchor fields}
@@ -39171,8 +39359,9 @@ uniform form required below.
 \begin{proof}
   Suppose first that \(n\neq0\).  Apply
   Lemma~\ref{lem:UniformHermiteCompression} with a preliminary tolerance
-  much smaller than \(\varepsilon\).  After the common dilation, all ranges
-  are one finite-dimensional vector space \(V_M\).  The \(D\)-norms on
+  much smaller than \(\varepsilon\).  After the common dilation, all
+  compressed ranges lie in one finite-dimensional vector space \(V_M\).
+  The \(D\)-norms on
   \(V_M\) are uniformly equivalent and vary uniformly by Corollary~
   \ref{cor:UniformFiniteDimensionalHeisenbergDNorms}.  Choose a finite net in
   the \(D_{\vartheta_0}^{m,n}\)-unit ball of \(V_M\), transport its elements
@@ -39193,11 +39382,20 @@ uniform form required below.
   right-module form of
   \cite[Lemma~4.3]{Latremoliere2020HeisenbergConvergence}.
 
-  For \(n=0\), apply a positive finite Fourier convolution to every component
-  of \((A_\vartheta^\infty)^m\).  The estimate of Chapter~26 moves the
-  \(D\)-unit ball uniformly close to a fixed finite Fourier space.  Finite-
-  dimensional continuity and the same normalization argument complete the
-  proof.
+  For \(n=0\), choose a nonnegative Fej\'er polynomial \(\phi\) of integral
+  one and sufficiently small first moment, and apply the gauge average
+  \[
+    S_\vartheta^\phi\xi
+      =\int_{\mathbb T^2}\phi(g)\gamma_g(\xi)\,dg
+  \]
+  componentwise.  The defining action estimate gives
+  \(\|\xi-S_\vartheta^\phi\xi\|\leq
+    \mu(\phi)D_\vartheta^{m,0}(\xi)\), uniformly in \(\vartheta\).
+  Gauge convolution commutes with the two derivations, so it does not
+  increase the connection part of the \(D\)-norm.  Its range lies in the
+  fixed finite Fourier support of \(\phi\).  Finite-dimensional continuity,
+  followed by the same finite-net and normalization argument used above,
+  completes the free case.
 \end{proof}
 
 By \eqref{eq:ModularMKDominatedByModuleNorm}, the same anchor fields have
@@ -39403,8 +39601,11 @@ unitizations or positive cones.
 
 \section{Restriction and cyclic periodization}
 
-The natural function class is the Feichtinger algebra.  Fix the Gaussian
-\(\gamma(t)=e^{-\pi t^2}\) and put
+The natural general function class is the Feichtinger algebra.  We record it
+to relate the construction to the sampling literature, but all windows used
+in the finite modular approximation will belong to the Schwartz core.  This
+allows every summability statement needed below to be proved directly.  Fix
+the Gaussian \(\gamma(t)=e^{-\pi t^2}\) and put
 \begin{equation}\label{eq:FeichtingerAlgebraDefinition}
   S_0(\mathbb R)
     =\left\{f\in L^2(\mathbb R):
@@ -39412,10 +39613,60 @@ The natural function class is the Feichtinger algebra.  Fix the Gaussian
         :=\int_{\mathbb R^2}|V_\gamma f(x,\omega)|\,dx\,d\omega<\infty
       \right\}.
 \end{equation}
-It is a Banach space invariant under time--frequency shifts, and
-\(\mathcal S(\mathbb R)\subseteq S_0(\mathbb R)\) continuously.  These are
-the properties of \(S_0\) used below; see
-\cite[Section~2.1]{JakobsenLuef2019}.
+For later connection estimates, define on \(\mathcal S(\mathbb R)\) the
+weighted norm
+\begin{equation}\label{eq:WeightedSZeroOneNorm}
+  \|f\|_{S_0^{(1)}}
+    =\|f\|_{S_0}+\|f'\|_{S_0}+\|xf\|_{S_0},
+\end{equation}
+and use the sum of the component norms for finite tuples.  The inclusion
+\(\mathcal S(\mathbb R)\hookrightarrow S_0^{(1)}(\mathbb R)\) is
+continuous because differentiation and multiplication by \(x\) preserve
+Schwartz space and the inclusion into \(S_0\) is continuous.
+The general Banach-space theory of \(S_0\) is developed in
+\cite[Section~2.1]{JakobsenLuef2019}.  The following elementary Schwartz
+version contains everything used in this book.
+
+\begin{lemma}[Schwartz time--frequency summability]
+  \label{lem:SchwartzTimeFrequencySummability}
+  Let \(f,g\in\mathcal S(\mathbb R)\).
+  \begin{enumerate}
+    \item The inclusion
+      \(\mathcal S(\mathbb R)\hookrightarrow S_0(\mathbb R)\) is
+      continuous.
+    \item For every \(a>0\), the sequence
+      \((f(k/a))_{k\in\mathbb Z}\) is absolutely summable.
+    \item If \(K\Subset(0,\infty)\), then, for every \(N\), there is
+      \(C_{K,N}\) such that
+      \[
+        |\langle f,\pi(r/\vartheta,s)g\rangle|
+          \leq C_{K,N}(1+|r|+|s|)^{-N}
+      \]
+      for \(\vartheta\in K\) and \(r,s\in\mathbb Z\).  The same estimate
+      holds after applying any fixed number of derivatives or polynomial
+      weights to \(f\) and \(g\).
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Lemma~\ref{lem:ShortTimeFourierSchwartz} gives
+  \(V_\gamma f\in\mathcal S(\mathbb R^2)\), and integration of a sufficiently
+  high Schwartz majorant proves the first assertion and its continuity.
+  For the second, choose \(N>1\) and use
+  \[
+    \sum_{k\in\mathbb Z}|f(k/a)|
+      \leq p_N(f)\sum_{k\in\mathbb Z}(1+|k|/a)^{-N},
+    \qquad
+    p_N(f)=\sup_x(1+|x|)^N|f(x)|.
+  \]
+  For the last assertion, Lemma~\ref{lem:ShortTimeFourierSchwartz} bounds
+  \(|V_gf(x,\omega)|\) by
+  \(C_N(1+|x|+|\omega|)^{-N}\).  On a compact
+  \(K\Subset(0,\infty)\), the quantities
+  \(1+|r|/\vartheta+|s|\) and \(1+|r|+|s|\) are uniformly equivalent.
+  Derivatives and polynomial weights preserve the Schwartz class, so the
+  same argument proves the final statement.
+\end{proof}
 
 \begin{definition}\label{def:SamplingPeriodizationOperators}
   For \(f\in S_0(\mathbb R)\), define its normalized sample by
@@ -39440,12 +39691,11 @@ the properties of \(S_0\) used below; see
   \end{equation}
 \end{definition}
 
-Absolute convergence in \eqref{eq:CyclicPeriodizationOperator} follows from
-\(S_0(\mathbb R)\subseteq W(C,\ell^1)\).  For Schwartz functions it follows
-directly from rapid decrease.
+For every function used below, absolute convergence in
+\eqref{eq:CyclicPeriodizationOperator} follows directly from rapid decrease.
 
 \begin{lemma}[Exact intertwining]\label{lem:SamplingPeriodizationIntertwining}
-  For \(n,m\in\mathbb Z\) and \(f\in S_0(\mathbb R)\),
+  For \(n,m\in\mathbb Z\) and \(f\in\mathcal S(\mathbb R)\),
   \begin{align}
     \mathsf S_a\pi(n,\vartheta m)f
       &=\pi(n,\vartheta m)\mathsf S_af,
@@ -39490,7 +39740,7 @@ Theorem~\ref{thm:GaborFrameProjection}.
 \begin{theorem}[Sampling and periodization]
   \label{thm:ExactHeisenbergSamplingPeriodization}
   Assume \eqref{eq:RationalSamplingFactorization}.  Let
-  \(\mathbf g=(g_1,\ldots,g_r)\in S_0(\mathbb R)^r\) generate a Parseval
+  \(\mathbf g=(g_1,\ldots,g_r)\in\mathcal S(\mathbb R)^r\) generate a Parseval
   multi-window Gabor frame for \(\Lambda_{\mathbb R}\).  Then
   \begin{enumerate}[label=\textnormal{(\roman*)}]
     \item \(\mathsf S_a\mathbf g\) generates a Parseval multi-window Gabor
@@ -39500,15 +39750,22 @@ Theorem~\ref{thm:GaborFrameProjection}.
       Gabor frame on \(H_d\), and its coefficient matrix is a projection in
       \(M_r(A_\vartheta^{(d)})\).
   \end{enumerate}
-  More generally, sampling and periodization carry every dual pair
-  \((\mathbf g,\mathbf h)\) to a dual pair and hence carry its coefficient
-  idempotent to an idempotent.
+  More generally, sampling and periodization carry every Schwartz dual pair
+  \((\mathbf g,\mathbf h)\) to a dual pair and
+  hence carry its coefficient idempotent to an idempotent.
 \end{theorem}
 
 \begin{lemma}[Wexler--Raz criterion in the present lattice model]
 \label{lem:ChapterSamplingWexlerRaz}
-Let \(\Lambda\) be one of the rectangular lattices used above and let
-\(\mathbf g,\mathbf h\in S_0(\mathbb R)^r\). Then
+Let \(G\) be one of
+\[
+ \mathbb R,\qquad a^{-1}\mathbb Z,\qquad \mathbb Z_d,
+\]
+with the Haar measures fixed above, and let \(\Lambda\subseteq
+G\times\widehat G\) be the corresponding rectangular lattice.  Let
+\(\mathbf g,\mathbf h\) belong respectively to
+\(\mathcal S(\mathbb R)^r\), to the rapidly decreasing sequences on
+\(a^{-1}\mathbb Z\), or to \((\mathbb C^d)^r\).  Then
 \[
 C_{\mathbf g}^{*}C_{\mathbf h}=1
 \]
@@ -39521,38 +39778,44 @@ if and only if
 \end{lemma}
 
 \begin{proof}
-For \(f\in S_0(\mathbb R)\), expand \(C_{\mathbf g}^{*}C_{\mathbf h}f\),
-group terms by cosets of \(\Lambda\), and apply the already proved
-Moyal--Poisson identity
-\(\ref{lem:StandardHeisenbergMoyalPoisson}\). This gives
+Let \(\mathcal C(G)\) denote the three test-function spaces appearing in
+the statement.  For \(f,u\in\mathcal C(G)\), expand
+\(\langle C_{\mathbf g}^{*}C_{\mathbf h}f,u\rangle\) and periodize the
+resulting product of two time--frequency coefficients over \(\Lambda\).
+Poisson summation on \(G\times\widehat G\) gives
 \[
 C_{\mathbf g}^{*}C_{\mathbf h}f
 =\operatorname{covol}(\Lambda)^{-1}
 \sum_{\mu\in\Lambda^\circ}
 \left(\sum_j\langle h_j,\pi(\mu)g_j\rangle\right)\pi(\mu)f.
 \]
-    The series is absolutely convergent for \(S_0\)-windows.  We record the
-    coefficient-extraction argument, rather than invoking linear independence
-    abstractly.  The gauge action is characterized by
-    \(\gamma_z(\pi(\mu))=z^\mu\pi(\mu)\), and its scalar expectation
-    \(E_0(T)=\int_{\mathbb T^2}\gamma_z(T)\,dz\) satisfies
-    \[
-      E_0\!\left(\pi(-\nu)\sum_\mu c_\mu\pi(\mu)\right)
-        =c_\nu\,1.
-    \]
-    This identity follows first for finite sums by integrating characters,
-    and then for the absolutely convergent series by norm convergence.
-    Therefore \(T=0\) forces every \(c_\nu=0\).  Applying this to
-    the displayed expansion of \(C_{\mathbf g}^{*}C_{\mathbf h}\) shows that
-    the coefficient at \(0\) is \(1\) and all non-zero coefficients vanish.
-    Conversely those coefficient identities make the expansion equal to the
-    identity on \(S_0\), and density of \(S_0\) in \(L^2(\mathbb R)\) completes
-    the proof.
+Here Poisson summation is the ordinary formula when \(G=\mathbb R\),
+Fourier-series orthogonality when \(G=a^{-1}\mathbb Z\), and the finite
+character orthogonality relation when \(G=\mathbb Z_d\).  Thus no
+continuous-group assertion is being transferred to the discrete or finite
+model without proof.  Absolute convergence follows from
+Lemma~\ref{lem:SchwartzTimeFrequencySummability} in the first two cases;
+the last case is a finite sum.  The identity initially holds on
+\(\mathcal C(G)\) and hence on \(L^2(G)\) by density and boundedness.
+
+We record coefficient extraction as well.  The dual gauge action is
+characterized by
+\(\gamma_z(\pi(\mu))=z^\mu\pi(\mu)\).  Its scalar expectation satisfies
+\[
+ E_0\!\left(\pi(\nu)^*\sum_\mu c_\mu\pi(\mu)\right)
+   =c_\nu1.
+\]
+For the continuous and discrete cases this follows first for finite sums
+by integrating characters and then for the absolutely convergent series;
+for the finite case it is exactly finite character orthogonality.  Hence an
+operator represented by the displayed series is the identity precisely
+when its coefficient at zero is one and all its other coefficients vanish.
+Substitution in the Janssen expansion proves both implications.
 \end{proof}
 
 \begin{proof}
   We use the following Poisson identity. If \(H=a^{-1}\mathbb Z\),
-  \(H^\perp=a\mathbb Z\), and \(f_1,f_2\in S_0(\mathbb R)\), then
+  \(H^\perp=a\mathbb Z\), and \(f_1,f_2\in\mathcal S(\mathbb R)\), then
   \begin{equation}\label{eq:SamplingPoissonInnerProductIdentity}
     \sum_{k\in\mathbb Z}
       f_1(k/a)\overline{f_2(k/a)}
@@ -39561,20 +39824,74 @@ C_{\mathbf g}^{*}C_{\mathbf h}f
   \end{equation}
   For Schwartz functions this is Poisson summation applied to
   \(f_1\overline{f_2}\); its Fourier transform is
-  \(\xi\mapsto\langle f_1,M_\xi f_2\rangle\). Approximation in \(S_0\)
-  gives the stated identity, with absolute convergence of both sides.
+  \(\xi\mapsto\langle f_1,M_\xi f_2\rangle\).  Both sides converge
+  absolutely by Schwartz decay, so the classical Poisson formula applies
+  without an approximation argument.
 
-  Apply this identity after replacing \(f_1,f_2\) by arbitrary
-  time--frequency translates of \(h_j,g_j\), and sum over \(j\). The
-  continuous Wexler--Raz identities then show that the coefficient is zero
-  except at the identity lattice point, where it has the normalization
-  prescribed by the covolume. The lattice hypotheses give the required
-  decomposition of every sampled adjoint-lattice point into a continuous
-  adjoint-lattice point and an element of \(H^\perp\). Hence the sampled
-  pair satisfies the Wexler--Raz identities and is a dual pair.
+  We spell out the lattice bookkeeping in the present normalization.  The
+  adjoint lattice of
+  \(\Lambda_{\mathbb R}=\mathbb Z\times\vartheta\mathbb Z\) is
+  \[
+    \Lambda_{\mathbb R}^{\circ}
+      =\vartheta^{-1}\mathbb Z\times\mathbb Z
+      =\frac Ma\mathbb Z\times\mathbb Z.
+  \]
+  With Lebesgue measure on \(\mathbb R\), counting measure on
+  \(a^{-1}\mathbb Z\), normalized Haar measure on its compact dual, and
+  counting measure on \(\mathbb Z_d\) paired with normalized counting
+  measure on its dual, the three lattice covolumes are all equal to
+  \(\vartheta\).  Indeed,
+  \[
+   \operatorname{covol}(\Lambda_{\mathbb R})=\vartheta,
+   \qquad
+   \operatorname{covol}(\Lambda_a)=\frac aM=\vartheta,
+   \qquad
+   \operatorname{covol}(\Lambda_d)
+      =\frac d{NM}=\frac{ab}{d}=\vartheta.
+  \]
+  These identities are the normalization check needed in both applications
+  of the Wexler--Raz criterion below.
+  Characters of \(H=a^{-1}\mathbb Z\) are read modulo
+  \(H^\perp=a\mathbb Z\).  Consequently the adjoint lattice of
+  \(\Lambda_a\) is
+  \[
+    \Lambda_a^\circ
+      =\frac Ma\mathbb Z\times(\mathbb Z/a\mathbb Z).
+  \]
+  Let \(\mu=(Mr/a,\overline s)\in\Lambda_a^\circ\), and choose
+  \(s\in\mathbb Z\) representing \(\overline s\).  Apply
+  \eqref{eq:SamplingPoissonInnerProductIdentity} to the translates and
+  modulates occurring in the Wexler--Raz coefficient.  After multiplication
+  by the two factors \(a^{-1/2}\) from \(\mathsf S_a\), it gives
+  \begin{equation}\label{eq:SampledWexlerRazLift}
+   \sum_j\langle\mathsf S_ah_j,
+        \pi_H(\mu)\mathsf S_ag_j\rangle
+    =\sum_{\gamma\in a\mathbb Z}\epsilon_{\mu,\gamma}
+       \sum_j\langle h_j,
+        \pi_{\mathbb R}(Mr/a,s+\gamma)g_j\rangle,
+  \end{equation}
+  where \(|\epsilon_{\mu,\gamma}|=1\) is the Weyl phase produced by the
+  chosen order of translations and modulations.  Every point
+  \((Mr/a,s+\gamma)\) belongs to
+  \(\Lambda_{\mathbb R}^{\circ}\).  The continuous Wexler--Raz identities
+  therefore annihilate every term unless
+  \(r=0\) and \(s+\gamma=0\).  Such a term exists precisely when
+  \(\mu=0\), and then it is unique and its phase is \(1\).  Thus
+  \eqref{eq:SampledWexlerRazLift} has exactly the identity coefficient and
+  covolume normalization required by
+  Lemma~\ref{lem:ChapterSamplingWexlerRaz}.  The sampled pair is dual.
 
-  For periodization, expand the finite inner product and reindex the two
-  periodization sums. Absolute convergence gives
+  We next periodize.  The adjoint lattice of
+  \(\Lambda_d=a\mathbb Z_N\times b\mathbb Z_M\) is
+  \[
+    \Lambda_d^\circ
+      =M\mathbb Z_b\times N\mathbb Z_a\subseteq\mathbb Z_d^2.
+  \]
+  Indeed, \(\pi_d(x,\omega)\) commutes with \(\pi_d(a,0)\) exactly when
+  \(a\omega=0\) in \(\mathbb Z_d\), and it commutes with
+  \(\pi_d(0,b)\) exactly when \(bx=0\) in \(\mathbb Z_d\).
+  Expand the finite inner product and reindex the two periodization sums.
+  Absolute convergence gives
   \begin{equation}\label{eq:PeriodizationPoissonInnerProductIdentity}
     \sum_{r\in\mathbb Z_d}
       \Bigl(\sum_{\ell\in\mathbb Z}c((r+\ell d)/a)\Bigr)
@@ -39583,11 +39900,25 @@ C_{\mathbf g}^{*}C_{\mathbf h}f
     \sum_{u\in\mathbb Z}\sum_{r\in\mathbb Z}
       c((r+ud)/a)\overline{c'(r/a)}.
   \end{equation}
-  Inserting the modulation factors from \(\Lambda_a\), and using \(d=bM\),
-  makes the phase periodic in \(r\); the resulting expression is exactly the
-  Wexler--Raz coefficient for the quotient lattice
-  \(a\mathbb Z_N\times b\mathbb Z_M\). Thus periodization also carries every
-  dual pair to a dual pair.
+  Let \(\nu=(Mr,Ns)\in\Lambda_d^\circ\), with \(r\) read modulo \(b\) and
+  \(s\) modulo \(a\).  Under the quotient
+  \(a^{-1}\mathbb Z\to\mathbb Z_d\), this time--frequency shift lifts to
+  \((Mr/a,\overline s)\in\Lambda_a^\circ\).  Formula
+  \eqref{eq:PeriodizationPoissonInnerProductIdentity}, with the modulation
+  inserted, becomes
+  \begin{equation}\label{eq:PeriodizedWexlerRazLift}
+   \sum_j\langle\mathsf P_{a,d}c_j,
+        \pi_d(\nu)\mathsf P_{a,d}c'_j\rangle
+    =\sum_{u\in\mathbb Z}\eta_{\nu,u}
+       \sum_j\langle c_j,
+        \pi_H(Mr/a+u\,d/a,\overline s)c'_j\rangle,
+  \end{equation}
+  with \(|\eta_{\nu,u}|=1\).  Since \(d/a=N\), every point on the
+  right is in \(\Lambda_a^\circ\).  The sampled Wexler--Raz identities
+  annihilate all terms unless \(\nu=0\), in which case exactly one lift is
+  the identity and its phase is \(1\).  Hence the finite Wexler--Raz
+  identities hold with the required normalization.  Periodization therefore
+  carries the sampled dual pair to a dual pair on \(H_d\).
 
   A dual pair gives an idempotent coefficient matrix by the
   analysis--synthesis identity. If the original pair is Parseval, the same
@@ -39630,15 +39961,22 @@ modules.
 
 \section{Reconstruction from discrete and finite data}
 
-For \(\gamma>0\), define the hat function
+Choose \(\rho\in\mathcal S(\mathbb R)\) with
+\(\widehat\rho\in C_c^\infty(\mathbb R)\) and
+\(\widehat\rho=1\) on a neighborhood of the origin.  Thus
+\(\int\rho=1\).  Put
 \[
-  \ell_\gamma(x)=\max\{1-|x|/\gamma,0\}.
+  \rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon).
 \]
-If \(c\in\ell^1(\gamma\mathbb Z)\), its piecewise-linear reconstruction is
-\begin{equation}\label{eq:LinearSamplingReconstruction}
-  (\mathsf Q_\gamma c)(x)
-    =\sum_{k\in\mathbb Z}c(\gamma k)\ell_\gamma(x-\gamma k).
+For \(c\in\ell^1(\gamma\mathbb Z)\), define
+\begin{equation}\label{eq:SmoothedSamplingReconstruction}
+  (\mathsf R_{\gamma,\varepsilon}c)(x)
+    =\gamma\sum_{k\in\mathbb Z}
+       c(\gamma k)\rho_\varepsilon(x-\gamma k).
 \end{equation}
+The series and all its derivatives converge locally uniformly whenever
+\(c\) has rapid decrease.
+
 For \(z\in\mathbb C^d\), let \(\mathsf I_{\gamma,d}z\) be the sequence on
 \(\gamma\mathbb Z\) equal to \(z(k\bmod d)\) on the centered block
 \[
@@ -39648,32 +39986,73 @@ For \(z\in\mathbb C^d\), let \(\mathsf I_{\gamma,d}z\) be the sequence on
 \]
 and zero outside it.
 
-\begin{lemma}[Sampling reconstruction]
+\begin{lemma}[Smooth sampling reconstruction]
   \label{lem:FiniteHeisenbergSamplingReconstruction}
-  For every \(f\in S_0(\mathbb R)\),
-  \begin{align}
-    \lim_{\gamma\downarrow0}
-      \|f-\mathsf Q_\gamma(f|_{\gamma\mathbb Z})\|_{S_0}&=0,
-      \label{eq:DiscreteSamplingReconstructionLimit}\\
-    \lim_{d\to\infty}
-      \left\|f-
-       \mathsf Q_{d^{-1/2}}
-       \mathsf I_{d^{-1/2},d}
-       \mathsf P_{\sqrt d,d}(f|_{d^{-1/2}\mathbb Z})
-      \right\|_{S_0}&=0.
-      \label{eq:FiniteSamplingReconstructionLimit}
-  \end{align}
+  Let \((f_j)\) be bounded in \(\mathcal S(\mathbb R)\) and converge to
+  \(f\) in the Schwartz topology.  Suppose
+  \(\gamma_j\downarrow0\), \(\varepsilon_j\downarrow0\), and
+  \(\gamma_j/\varepsilon_j\to0\).  Then
+  \begin{equation}\label{eq:DiscreteSamplingReconstructionLimit}
+    \mathsf R_{\gamma_j,\varepsilon_j}
+      (f_j|_{\gamma_j\mathbb Z})\longrightarrow f
+    \quad\text{in }\mathcal S(\mathbb R).
+  \end{equation}
+  If in addition \(d_j\to\infty\),
+  \(\gamma_j=d_j^{-1/2}\), and
+  \(\varepsilon_j=\gamma_j^{1/2}\), then
+  \begin{equation}\label{eq:FiniteSamplingReconstructionLimit}
+    \mathsf R_{\gamma_j,\varepsilon_j}
+       \mathsf I_{\gamma_j,d_j}
+       \mathsf P_{\sqrt{d_j},d_j}
+         (f_j|_{\gamma_j\mathbb Z})
+       \longrightarrow f
+    \quad\text{in }\mathcal S(\mathbb R).
+  \end{equation}
 \end{lemma}
 
 \begin{proof}
-  These are precisely the two approximation statements in
-  \cite[Lemma~6.2]{JakobsenLuef2019}.  The first is ordinary linear
-  interpolation on a mesh tending to zero.  In the second, the centered
-  truncation separates the principal copy from its periodic translates:
-  the mesh is \(d^{-1/2}\), while the period is \(\sqrt d\), so the former
-  tends to zero and the latter to infinity.  The estimates are in the
-  \(S_0\)-norm, which controls both time and frequency localization and is
-  therefore strong enough to pass to Heisenberg-module norms.
+  Poisson summation, valid absolutely for Schwartz functions, gives
+  \begin{equation}\label{eq:SmoothReconstructionPoissonFormula}
+    \widehat{\mathsf R_{\gamma,\varepsilon}
+       (f|_{\gamma\mathbb Z})}(\xi)
+      =\widehat\rho(\varepsilon\xi)
+         \sum_{m\in\mathbb Z}\widehat f(\xi+m/\gamma).
+  \end{equation}
+  The term \(m=0\) converges to \(\widehat f\) in Schwartz topology.
+  Indeed, \(\widehat\rho(\varepsilon_j\xi)=1\) on an interval whose radius
+  tends to infinity, and the complementary Schwartz tails tend to zero in
+  every seminorm, uniformly for \((f_j)\) in a bounded Schwartz set.
+
+  Let \(\operatorname{supp}\widehat\rho\subseteq[-R,R]\).  On the support
+  of \(\widehat\rho(\varepsilon_j\xi)\), one has
+  \(|\xi|\leq R/\varepsilon_j=o(\gamma_j^{-1})\).  Thus, for \(m\neq0\)
+  and all sufficiently large \(j\),
+  \[
+    |\xi+m/\gamma_j|\geq\frac{|m|}{2\gamma_j}.
+  \]
+  Differentiate \eqref{eq:SmoothReconstructionPoissonFormula}.  Arbitrary
+  Schwartz decay of \(\widehat f_j\), followed by summation of
+  \(\sum_{m\neq0}|m|^{-N}\), shows that all nonprincipal terms tend to zero
+  in every Schwartz seminorm.  Fourier inversion proves
+  \eqref{eq:DiscreteSamplingReconstructionLimit}.
+
+  For the finite statement, the centered sequence differs from the full
+  sample by the exterior samples and the nonprincipal periodized copies.
+  Its mesh is \(\gamma_j\), whereas its period is
+  \(\gamma_jd_j=\gamma_j^{-1}\).  For every \(A\) and every \(N\),
+  Schwartz decay gives
+  \[
+    \sum_{k\in\mathbb Z}(1+|\gamma_jk|)^A
+     \left|
+      f_j(\gamma_jk)-c_j(\gamma_jk)
+     \right|
+       \leq C_{A,N}\gamma_j^N,
+  \]
+  where \(c_j\) denotes the centered periodized sequence.  Derivatives of
+  the synthesis kernel cost powers of
+  \(\varepsilon_j^{-1}=\gamma_j^{-1/2}\); choosing \(N\) arbitrarily large
+  shows that the two reconstructions have the same Schwartz limit.  The
+  first part completes the proof.
 \end{proof}
 
 The balanced scale in \eqref{eq:FiniteSamplingReconstructionLimit} is useful
@@ -39710,20 +40089,113 @@ Lemma~\ref{lem:FiniteHeisenbergSamplingReconstruction}.
 
 Let \(\theta\in(0,1)\setminus\mathbb Q\), put
 \(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\), and let
-\(\mathbf g\in S_0(\mathbb R)^r\) generate a Parseval multi-window Gabor
-frame for \(\Lambda_\theta\).  If \(\vartheta\) is close to \(\theta\), the
-same windows remain a frame, but they need not remain Parseval.  Write
-\(B_\vartheta(\mathbf g)\) for the corresponding frame operator on the
-adjoint-lattice side.
+\(\mathbf g\in\mathcal S(\mathbb R)^r\) be the Schwartz Parseval tuple
+provided by Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}
+for the basic module \(E_\theta^{0,1}\).
+
+\begin{lemma}[The class selected by the real-line lattice]
+\label{lem:RealLineGaborLatticeSelectsBasicModule}
+Let
+\[
+ p=\mathbf E_{\Lambda_\theta}(\mathbf g,\mathbf g)
+   \in M_r(A_\theta)
+\]
+be the frame projection.  Then
+\[
+ (\tau\otimes\operatorname{Tr}_r)(p)=\theta,
+\]
+and the analysis map identifies \(pA_\theta^r\) with
+\(E_\theta^{0,1}\).  In particular, the fixed real-line lattice used in
+Chapters~76--80 does not represent an arbitrary
+\(E_\theta^{m,n}\).
+\end{lemma}
+
+\begin{proof}
+The diagonal coefficient of the frame projection gives
+\[
+ (\tau\otimes\operatorname{Tr}_r)(p)
+   =\sum_{j=1}^r\|g_j\|_2^2.
+\]
+The Wexler--Raz identity of
+Lemma~\ref{lem:ChapterSamplingWexlerRaz}, evaluated at the zero element of
+the adjoint lattice, gives
+\[
+ \sum_{j=1}^r\|g_j\|_2^2
+   =\operatorname{covol}(\Lambda_\theta)=\theta.
+\]
+For \((m,n)=(0,1)\), the right action and the coefficient inner product of
+Chapter~71 are precisely those of the lattice
+\(\Lambda_\theta\).  The Parseval reconstruction identity therefore makes
+the Gabor analysis map a unitary right-module map from
+\(E_\theta^{0,1}\) onto \(pA_\theta^r\), as in the proof of
+Theorem~\ref{thm:StandardHeisenbergCompletion}.  The final assertion also
+follows numerically: the trace of \(E_\theta^{m,n}\) is
+\(m+n\theta\), which equals \(\theta\) only for \((m,n)=(0,1)\) because
+\(\theta\) is irrational.
+\end{proof}
+If \(\vartheta\) is close to \(\theta\), the same windows remain a frame,
+but they need not remain Parseval.  Denote their frame operator by
+\(S_\vartheta\).
+
+\begin{lemma}[Rapid Janssen coefficients]
+  \label{lem:RapidJanssenParameterCoefficients}
+  For \(\vartheta>0\), put
+  \begin{equation}\label{eq:JanssenParameterCoefficients}
+    c_\vartheta(u,v)
+      =\frac1\vartheta\sum_{j=1}^r
+        \langle g_j,\pi(u/\vartheta,v)g_j\rangle,
+    \qquad (u,v)\in\mathbb Z^2.
+  \end{equation}
+  Then, on \(\mathcal S(\mathbb R)\),
+  \begin{equation}\label{eq:JanssenParameterExpansion}
+    S_\vartheta f
+      =\sum_{u,v\in\mathbb Z}
+         c_\vartheta(u,v)\pi(u/\vartheta,v)f.
+  \end{equation}
+  The series converges in Schwartz topology.  Moreover, for every
+  \(N\in\mathbb N\),
+  \begin{equation}\label{eq:RapidJanssenParameterConvergence}
+    \sum_{u,v}(1+|u|+|v|)^N
+       |c_\vartheta(u,v)-\delta_{u,0}\delta_{v,0}|
+       \longrightarrow0
+       \qquad(\vartheta\to\theta).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Formula \eqref{eq:JanssenParameterExpansion} is the
+  Wexler--Raz expansion in the proof of
+  Lemma~\ref{lem:ChapterSamplingWexlerRaz}, applied to the frame operator
+  instead of the identity.  Lemma~
+  \ref{lem:SchwartzTimeFrequencySummability} gives absolute convergence
+  after every derivative and polynomial weight, hence convergence in
+  Schwartz topology.
+
+  Since \(\mathbf g\) is Parseval at \(\theta\), the Wexler--Raz criterion
+  gives
+  \[
+    c_\theta(u,v)=\delta_{u,0}\delta_{v,0}.
+  \]
+  Each coefficient in \eqref{eq:JanssenParameterCoefficients} is continuous
+  in \(\vartheta\).  Lemma~\ref{lem:ShortTimeFourierSchwartz}, uniformly on
+  a compact parameter interval, gives for every \(M\)
+  \[
+    |c_\vartheta(u,v)|
+      \leq C_M(1+|u|+|v|)^{-M}.
+  \]
+  Choose \(M>N+2\) and apply dominated convergence on \(\mathbb Z^2\).
+  This proves \eqref{eq:RapidJanssenParameterConvergence}.
+\end{proof}
 
 \begin{theorem}[Parameter stability]
   \label{thm:HeisenbergGeneratorParameterStability}
   For every rational \(\vartheta\) sufficiently close to \(\theta\),
-  \(B_\vartheta(\mathbf g)\) is invertible both on
-  \(L^2(\mathbb R)^r\) and on \(S_0(\mathbb R)^r\).  The tuple
+  \(S_\vartheta\) is invertible on \(L^2(\mathbb R)\), preserves
+  \(\mathcal S(\mathbb R)\), and its inverse preserves
+  \(\mathcal S(\mathbb R)\).  The tuple
   \begin{equation}\label{eq:NearbyRationalDualGenerator}
     \mathbf h_\vartheta
-      =\mathbf g\,B_\vartheta(\mathbf g)^{-1}
+      =(S_\vartheta^{-1}g_1,\ldots,S_\vartheta^{-1}g_r)
   \end{equation}
   is dual to \(\mathbf g\) for \(\Lambda_\vartheta\).  Moreover,
   \begin{equation}\label{eq:NearbyDualGeneratorConvergence}
@@ -39733,19 +40205,136 @@ adjoint-lattice side.
 \end{theorem}
 
 \begin{proof}
-  Stability and invertibility are
-  \cite[Theorem~6.4]{JakobsenLuef2019}, which is the Heisenberg-module form
-  of the Feichtinger--Kaiblinger deformation theorem.  The coefficient
-  sequences of \(B_\vartheta(\mathbf g)\) vary continuously in their
-  \(\ell^1\)-Banach algebra because translations and modulations are
-  continuous on \(S_0\), with a common summable majorant on a compact
-  parameter interval.  At \(\vartheta=\theta\), the Parseval identity gives
-  \(B_\theta(\mathbf g)=1\).  Continuity of inversion in a unital Banach
-  algebra therefore gives
-  \(B_\vartheta(\mathbf g)^{-1}\to1\), which proves
-  \eqref{eq:NearbyDualGeneratorConvergence}.  The usual analysis--synthesis
-  identity proves that \eqref{eq:NearbyRationalDualGenerator} is the dual
-  tuple.
+  By \eqref{eq:RapidJanssenParameterConvergence} with \(N=0\),
+  \[
+    \|S_\vartheta-I\|_{B(L^2)}
+      \leq\sum_{u,v}
+        |c_\vartheta(u,v)-\delta_{u,0}\delta_{v,0}|
+      \longrightarrow0.
+  \]
+  Hence \(S_\vartheta\) is positive and invertible for \(\vartheta\) close
+  to \(\theta\), with
+  \[
+    S_\vartheta^{-1}
+       =\sum_{k=0}^\infty(I-S_\vartheta)^k
+  \]
+  not only in operator norm but in the twisted \(\ell^1(\mathbb Z^2)\)
+  coefficient algebra, because the right-hand side of the preceding
+  estimate is its \(\ell^1\)-norm and is smaller than one.  The coefficients
+  of \(S_\vartheta-I\) are rapidly decreasing.  Twisted convolution
+  preserves rapidly decreasing sequences,
+  and the derivations
+  \[
+    \partial_1 a(u,v)=u a(u,v),
+    \qquad
+    \partial_2 a(u,v)=v a(u,v)
+  \]
+  satisfy the ordinary Leibniz rule for every twisting parameter.  Applying
+  repeatedly
+  \[
+    \partial_j(S_\vartheta^{-1})
+      =-S_\vartheta^{-1}
+        \partial_j(S_\vartheta)S_\vartheta^{-1}
+  \]
+  proves that \(S_\vartheta^{-1}\) has rapidly decreasing coefficients and
+  that these coefficients converge to those of \(I\) in every weighted
+  \(\ell^1\)-seminorm.  Formula
+  \eqref{eq:JanssenParameterExpansion} and the polynomial Schwartz bounds
+  for time--frequency shifts then imply
+  \[
+    S_\vartheta^{-1}f\longrightarrow f
+    \quad\text{in }\mathcal S(\mathbb R)
+  \]
+  for every \(f\in\mathcal S(\mathbb R)\).  The continuous inclusion
+  \(\mathcal S\hookrightarrow S_0\), proved in
+  Lemma~\ref{lem:SchwartzTimeFrequencySummability}, now gives
+  \eqref{eq:NearbyDualGeneratorConvergence}.
+
+  Finally, the standard frame identity gives, for every \(f\in L^2\),
+  \[
+    f=S_\vartheta^{-1}S_\vartheta f
+      =\sum_{j=1}^r\sum_{\lambda\in\Lambda_\vartheta}
+        \langle f,\pi(\lambda)g_j\rangle
+          \pi(\lambda)S_\vartheta^{-1}g_j.
+  \]
+  Thus \eqref{eq:NearbyRationalDualGenerator} is the dual tuple.  This
+  proves, in the Schwartz case needed here, the parameter-stability result
+  whose general \(S_0\)-form is due to Feichtinger--Kaiblinger and is used
+  in \cite[Theorem~6.4]{JakobsenLuef2019}.
+\end{proof}
+
+\begin{lemma}[Smooth parameter stability]
+  \label{lem:SmoothHeisenbergDualParameterStability}
+  As \(\vartheta\to\theta\), the rational dual tuples satisfy
+  \begin{equation}\label{eq:SmoothHeisenbergDualParameterStability}
+    \|\mathbf h_\vartheta-\mathbf g\|_{\mathcal S,s}
+      \longrightarrow0
+      \qquad(s\in\mathbb N),
+  \end{equation}
+  where \(\|\cdot\|_{\mathcal S,s}\) is any fixed defining sequence of
+  Schwartz seminorms.  In particular,
+  \begin{equation}\label{eq:WeightedDualParameterStability}
+    \|\mathbf h_\vartheta-\mathbf g\|_{S_0^{(1)}}
+      \longrightarrow0.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  The proof of Theorem~
+  \ref{thm:HeisenbergGeneratorParameterStability} already gives convergence
+  of \(S_\vartheta^{-1}\) to \(I\) in every rapidly decreasing coefficient
+  seminorm.  Acting on the fixed Schwartz tuple \(\mathbf g\), and using
+  the polynomial estimates for time--frequency shifts, gives
+  \eqref{eq:SmoothHeisenbergDualParameterStability}.
+
+  Differentiation and multiplication by \(x\) are continuous from
+  \(\mathcal S(\mathbb R)\) to \(S_0(\mathbb R)\).  Applying these maps
+  componentwise gives \eqref{eq:WeightedDualParameterStability}.
+\end{proof}
+
+\begin{lemma}[Canonical Parseval correction]
+\label{lem:CanonicalParsevalCorrection}
+For \(\vartheta\) sufficiently close to \(\theta\), put
+\[
+ \mathbf g_\vartheta^{\mathrm P}
+   =(S_\vartheta^{-1/2}g_1,\ldots,
+     S_\vartheta^{-1/2}g_r).
+\]
+Then \(\mathbf g_\vartheta^{\mathrm P}\) is a Parseval multi-window Gabor
+frame for \(\Lambda_\vartheta\), and
+\[
+ \|\mathbf g_\vartheta^{\mathrm P}-\mathbf g\|_{\mathcal S,s}\to0
+ \quad(s\in\mathbb N).
+\]
+The same convergence holds in every weighted \(S_0\)-seminorm used in the
+finite coefficient estimates.
+\end{lemma}
+
+\begin{proof}
+Write \(S_\vartheta=I+K_\vartheta\).  By
+\eqref{eq:RapidJanssenParameterConvergence}, after restricting
+\(\vartheta\) to a sufficiently small neighbourhood of \(\theta\), the
+twisted coefficient \(\ell^1\)-norm of \(K_\vartheta\) is smaller than a
+fixed number \(r<1\).  Hence the binomial series
+\[
+ S_\vartheta^{-1/2}
+   =\sum_{k=0}^\infty \binom{-1/2}{k}K_\vartheta^k
+\]
+converges absolutely in the twisted \(\ell^1\)-algebra and agrees with the
+positive inverse square root in the faithful operator representation.
+Apply the coefficient derivations repeatedly to this series.  The Leibniz
+rule expresses every differentiated power as a sum of at most polynomially
+many products containing differentiated copies of \(K_\vartheta\); the
+remaining undifferentiated factors contribute the geometric factor
+\(r^{k-j}\).  Equation
+\eqref{eq:RapidJanssenParameterConvergence} therefore implies convergence
+of the series, and convergence to \(I\), in every rapidly decreasing
+coefficient seminorm.  Acting on the Schwartz tuple proves the asserted
+Schwartz and weighted \(S_0\) convergence without invoking an external
+spectral-invariance theorem.
+Finally, since \(S_\vartheta^{-1/2}\) commutes with the lattice shifts, the
+frame operator of the corrected tuple is
+\(S_\vartheta^{-1/2}S_\vartheta S_\vartheta^{-1/2}=I\).
 \end{proof}
 
 \section{Approximation along continued fractions}
@@ -39756,7 +40345,9 @@ if its numerator is zero.  Use the balanced presentation
 \begin{equation}\label{eq:FiniteHeisenbergDimensionsAlongConvergents}
   a_n=p_nq_n,\qquad
   d_n=(p_nq_n)^2,\qquad
-  \vartheta_n=p_n/q_n.
+  \vartheta_n=p_n/q_n,\qquad
+  \gamma_n=d_n^{-1/2},\qquad
+  \varepsilon_n=\gamma_n^{1/2}.
 \end{equation}
 For the canonical Parseval tuple
 \(\mathbf g_{\vartheta_n}^{\mathrm P}\) of Lemma~\ref{lem:CanonicalParsevalCorrection},
@@ -39785,8 +40376,8 @@ define the finite tuple
   Put
   \begin{align}
     \mathbf k_n
-      &=d_n^{1/4}\mathsf Q_{d_n^{-1/2}}
-         \mathsf I_{d_n^{-1/2},d_n}
+      &=d_n^{1/4}\mathsf R_{\gamma_n,\varepsilon_n}
+         \mathsf I_{\gamma_n,d_n}
          \mathbf g_n^{\mathrm{fin}}.
       \label{eq:ReconstructedFiniteGenerator}
   \end{align}
@@ -39795,10 +40386,10 @@ define the finite tuple
     \|\mathbf k_n-\mathbf g\|_{S_0^r}
        \longrightarrow0.
   \end{equation}
-  Consequently, after viewing the reconstructed vectors in the fixed
-  irrational Heisenberg module,
+  Consequently, after viewing the reconstructed vectors in the fixed basic
+  irrational Heisenberg module \(E_\theta^{0,1}\),
   \begin{equation}\label{eq:FiniteGeneratorModuleNormConvergence}
-    \|\mathbf k_n-\mathbf g\|_{E_\theta}
+    \|\mathbf k_n-\mathbf g\|_{E_\theta^{0,1}}
        \longrightarrow0.
   \end{equation}
 \end{theorem}
@@ -39814,14 +40405,18 @@ define the finite tuple
   \ref{def:SamplingPeriodizationOperators} shows that multiplying the finite
   tuple by \(d_n^{1/4}=a_n^{1/2}\) removes precisely the normalization in
   \(\mathsf F_{a_n,d_n}\).  Therefore
-  \eqref{eq:ReconstructedFiniteGenerator} is the expression in
-  \eqref{eq:FiniteSamplingReconstructionLimit}, applied componentwise to
-  \(\mathbf g\), and hence \(\mathbf k_n\to\mathbf g\) in \(S_0^r\).
+  \eqref{eq:ReconstructedFiniteGenerator} is exactly the finite
+  reconstruction in \eqref{eq:FiniteSamplingReconstructionLimit}, applied
+  componentwise to the varying tuple
+  \(\mathbf g_{\vartheta_n}^{\mathrm P}\).  Lemma~
+  \ref{lem:CanonicalParsevalCorrection} shows that these tuples converge to
+  \(\mathbf g\) in Schwartz topology and form a bounded Schwartz family.
+  Lemma~\ref{lem:FiniteHeisenbergSamplingReconstruction} therefore gives
+  \(\mathbf k_n\to\mathbf g\) in Schwartz topology.  The continuous
+  inclusion \(\mathcal S\hookrightarrow S_0\) proves
+  \eqref{eq:FiniteGeneratorSZeroConvergence}.
 
-  The reconstruction operators in
-  \eqref{eq:FiniteSamplingReconstructionLimit} are uniformly bounded on
-  \(S_0\); this is part of the proof of
-  \cite[Lemma~6.2]{JakobsenLuef2019}.  Finally, the coefficient map
+  Finally, the coefficient map
   \(S_0\times S_0\to\ell^1(\Lambda_\theta)\) is bounded, so for a constant
   depending only on a neighborhood of \(\mathbf g\),
   \[
@@ -40070,7 +40665,7 @@ metric assertion.
 
 \section{A genuine \texorpdfstring{\(D\)}{D}-norm on every finite module}
 
-Let \(e\in M_r(B_d)\) be an idempotent and put
+Let \(e=e^*=e^2\in M_r(B_d)\) be a projection and put
 \[
   E_e=eB_d^r.
 \]
@@ -40273,14 +40868,9 @@ The last warning can be made precise already in the continuous basic module.
   \]
 \end{proof}
 
-The correct analytic topology must control one derivative and one moment.
-For a finite tuple \(\boldsymbol\xi\) of Schwartz functions, put
-\begin{equation}\label{eq:WeightedSZeroOneNorm}
-  \|\boldsymbol\xi\|_{S_0^{(1)}}
-    =\|\boldsymbol\xi\|_{S_0}
-      +\|\boldsymbol\xi'\|_{S_0}
-      +\|x\boldsymbol\xi\|_{S_0}.
-\end{equation}
+The correct analytic topology must control one derivative and one moment;
+this is precisely the weighted norm \(S_0^{(1)}\) introduced in
+\eqref{eq:WeightedSZeroOneNorm}.
 
 \begin{proposition}[A sufficient topology for the continuous \(D\)-norm]
   \label{prop:WeightedSZeroControlsContinuousDNorm}
@@ -40316,7 +40906,7 @@ For a finite tuple \(\boldsymbol\xi\) of Schwartz functions, put
 
 We have therefore reached a sharp division of labor.  The finite modules
 now possess honest \(D\)-norms and twisted Grassmann connections.  To compare
-them with \(E_\theta^{m,n}\), the next step is not another abstract
+them with the basic module \(E_\theta^{0,1}\), the next step is not another abstract
 compactness argument: it is a strengthened sampling theorem in the weighted
 space \(S_0^{(1)}\), together with uniform control of
 \(K_{d_n}(e_n^{\mathrm{fin}})\).  Neither estimate is asserted in this
@@ -40325,183 +40915,19 @@ chapter.
 \chapter[Weighted Reconstruction]{Weighted Reconstruction and Uniform Connection Bounds}
 \label{chap:WeightedFiniteHeisenbergReconstruction}
 
-The preceding chapter isolated two analytic estimates.  We now prove both
-of them.  The exact sampling and periodization statements remain those of
-Jakobsen--Luef \cite[Sections~3--6]{JakobsenLuef2019}; the additional work is
-to retain one derivative and one moment uniformly along the rational
-approximants.
-
-The piecewise-linear reconstruction of Chapter~77 cannot itself converge in
-the norm \(S_0^{(1)}\): its derivative is a step function and therefore need
-not belong to \(S_0(\mathbb R)\), whose elements are continuous.  We repair
-this without altering the finite vectors by synthesizing their samples with
-a Schwartz kernel at a scale larger than the mesh but still tending to zero.
-The second part of the chapter works directly with the finite Fourier
-coefficients and is independent of this choice of lift.
-
-\section{Smooth stability of the rational dual windows}
-
-Fix a Schwartz Parseval tuple
-\(\mathbf g=(g_1,\ldots,g_r)\in\mathcal S(\mathbb R)^r\) for
-\(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\).  Such tuples are
-available from the smooth finite frames of Chapter~73.  For
-\(\vartheta\) near \(\theta\), retain the dual tuple
-\(\mathbf h_\vartheta\) of
-\eqref{eq:NearbyRationalDualGenerator}.
-
-\begin{lemma}[Smooth parameter stability]
-  \label{lem:SmoothHeisenbergDualParameterStability}
-  As \(\vartheta\to\theta\), the rational dual tuples satisfy
-  \begin{equation}\label{eq:SmoothHeisenbergDualParameterStability}
-    \|\mathbf h_\vartheta-\mathbf g\|_{\mathcal S,s}
-      \longrightarrow0
-      \qquad(s\in\mathbb N),
-  \end{equation}
-  where \(\|\cdot\|_{\mathcal S,s}\) is any fixed defining sequence of
-  Schwartz seminorms.  In particular,
-  \begin{equation}\label{eq:WeightedDualParameterStability}
-    \|\mathbf h_\vartheta-\mathbf g\|_{S_0^{(1)}}
-      \longrightarrow0.
-  \end{equation}
-\end{lemma}
-
-\begin{proof}
-  The entries of the adjoint-lattice frame operator
-  \(B_\vartheta(\mathbf g)\) are sampled short-time Fourier transforms of
-  pairs of Schwartz functions.  Lemma~\ref{lem:ShortTimeFourierSchwartz},
-  and dominated convergence give, for every \(s\),
-  \[
-    \|B_\vartheta(\mathbf g)-B_\theta(\mathbf g)\|_{s}
-       \longrightarrow0
-  \]
-  in the rapidly decreasing coefficient topology.  The constants are
-  uniform on a compact interval contained in \((0,1)\).  Since
-  \(B_\theta(\mathbf g)=I\), the operators are invertible for
-  \(\vartheta\) close to \(\theta\).
-
-  Matrix spectral invariance and continuity of inversion in the smooth
-  torus, proved in Theorem~\ref{thm:SmoothSpectralInvariance} and its matrix
-  version in Chapter~40, apply to these coefficient matrices.  The twisted
-  products vary continuously with \(\vartheta\), and the identity
-  \[
-    B_\vartheta^{-1}-I
-      =B_\vartheta^{-1}(I-B_\vartheta)
-  \]
-  together with the Leibniz estimates for every coefficient seminorm gives
-  \[
-    \|B_\vartheta(\mathbf g)^{-1}-I\|_s
-       \longrightarrow0.
-  \]
-  The action of a rapidly decreasing coefficient sequence on a Schwartz
-  tuple is jointly continuous, with the same statement after applying any
-  number of derivatives or polynomial weights.  Therefore
-  \(\mathbf h_\vartheta=\mathbf gB_\vartheta(\mathbf g)^{-1}\) satisfies
-  \eqref{eq:SmoothHeisenbergDualParameterStability}.
-
-  Differentiation and multiplication by \(x\) are continuous from
-  \(\mathcal S(\mathbb R)\) to \(S_0(\mathbb R)\).  Applying these three
-  continuous maps componentwise gives
-  \eqref{eq:WeightedDualParameterStability}.
-\end{proof}
-
-\begin{lemma}[Canonical Parseval correction]
-\label{lem:CanonicalParsevalCorrection}
-For \(\vartheta\) sufficiently close to \(\theta\), put
-\[
- \mathbf g_\vartheta^{\mathrm P}
-   =\mathbf g\,B_\vartheta(\mathbf g)^{-1/2}.
-\]
-Then \(\mathbf g_\vartheta^{\mathrm P}\) is a Parseval multi-window Gabor
-frame for \(\Lambda_\vartheta\), and
-\[
- \|\mathbf g_\vartheta^{\mathrm P}-\mathbf g\|_{\mathcal S,s}\to0
- \quad(s\in\mathbb N).
-\]
-The same convergence holds in every weighted \(S_0\)-seminorm used in the
-finite coefficient estimates.
-\end{lemma}
-
-\begin{proof}
-The frame operator \(B_\vartheta(\mathbf g)\) is positive and, by
-Theorem~\ref{thm:HeisenbergGeneratorParameterStability}, has spectrum in a
-fixed interval \([c,C]\subset(0,\infty)\).  The holomorphic functional
-calculus in the smooth coefficient algebra gives
-\[
- B_\vartheta(\mathbf g)^{-1/2}
- =\frac1{2\pi i}\int_\Gamma z^{-1/2}
-     (z-B_\vartheta(\mathbf g))^{-1}\,dz,
-\]
-where \(\Gamma\) surrounds \([c,C]\) and stays in the slit plane.  The
-resolvent identity and the smooth convergence of
-\(B_\vartheta(\mathbf g)\) imply convergence of the inverse square roots in
-every smooth coefficient seminorm.  Acting on the Schwartz tuple \(\mathbf g\)
-proves the asserted convergence.  Finally the frame operator of
-\(\mathbf g B_\vartheta(\mathbf g)^{-1/2}\) is
-\(B_\vartheta^{-1/2}B_\vartheta B_\vartheta^{-1/2}=1\), so the frame is
-Parseval.
-\end{proof}
+The preceding chapter constructed a smooth reconstruction which converges
+in Schwartz topology, and therefore retains every derivative and moment
+needed by the canonical connection.  We now apply that construction to the
+finite generators and prove the second analytic estimate: uniform weighted
+control of their coefficient projections.
 
 \section{A smooth lift of finite cyclic data}
 
-Choose \(\rho\in\mathcal S(\mathbb R)\) so that
-\(\widehat\rho\in C_c^\infty(\mathbb R)\) and
-\(\widehat\rho=1\) on a neighborhood of the origin.  In particular,
-\(\int_{\mathbb R}\rho=1\).  Put
-\[
-  \rho_\varepsilon(x)=\varepsilon^{-1}\rho(x/\varepsilon).
-\]
-For a sequence \(c\in\ell^1(\gamma\mathbb Z)\), define the smoothed
-reconstruction
-\begin{equation}\label{eq:SmoothedSamplingReconstruction}
-  (\mathsf R_{\gamma,\varepsilon}c)(x)
-    =\gamma\sum_{k\in\mathbb Z}
-       c(\gamma k)\rho_\varepsilon(x-\gamma k).
-\end{equation}
-
-\begin{lemma}[Smooth weighted reconstruction]
-  \label{lem:WeightedSmoothSamplingReconstruction}
-  Let \((f_j)\) be bounded in \(\mathcal S(\mathbb R)\) and converge to
-  \(f\) in the Schwartz topology.  If
-  \(\gamma_j\downarrow0\), \(\varepsilon_j\downarrow0\), and
-  \(\gamma_j/\varepsilon_j\to0\), then
-  \begin{equation}\label{eq:WeightedSmoothSamplingReconstruction}
-    \|\mathsf R_{\gamma_j,\varepsilon_j}
-         (f_j|_{\gamma_j\mathbb Z})-f\|_{S_0^{(1)}}
-       \longrightarrow0.
-  \end{equation}
-  In fact, the convergence holds in \(\mathcal S(\mathbb R)\).
-\end{lemma}
-
-\begin{proof}
-  Poisson summation, valid absolutely for Schwartz functions, gives
-  \begin{equation}\label{eq:SmoothReconstructionPoissonFormula}
-    \widehat{\mathsf R_{\gamma,\varepsilon}
-       (f|_{\gamma\mathbb Z})}(\xi)
-      =\widehat\rho(\varepsilon\xi)
-         \sum_{m\in\mathbb Z}\widehat f(\xi+m/\gamma).
-  \end{equation}
-  The term with \(m=0\) converges to \(\widehat f\) in the Schwartz
-  topology.  Indeed, \(\widehat\rho(\varepsilon\xi)=1\) on an interval whose
-  radius tends to infinity, and the complementary Schwartz tails tend to
-  zero in every seminorm.
-
-  Let \(\operatorname{supp}\widehat\rho\subseteq[-R,R]\).  On the support of
-  \(\widehat\rho(\varepsilon_j\xi)\),
-  \(|\xi|\leq R/\varepsilon_j=o(\gamma_j^{-1})\).  Hence, for
-  \(m\neq0\),
-  \[
-    |\xi+m/\gamma_j|
-      \geq \frac{|m|}{2\gamma_j}
-  \]
-  once \(j\) is large.  Differentiating
-  \eqref{eq:SmoothReconstructionPoissonFormula} and using arbitrary Schwartz
-  decay therefore shows that the sum of all \(m\neq0\) terms tends to zero
-  in every Schwartz seminorm, uniformly for \((f_j)\) in a bounded Schwartz
-  set.  Fourier inversion proves convergence in \(\mathcal S\).
-  Since differentiation and multiplication by \(x\) are continuous from
-  \(\mathcal S\) to \(S_0\), this implies
-  \eqref{eq:WeightedSmoothSamplingReconstruction}.
-\end{proof}
+The reconstruction operator \(\mathsf R_{\gamma,\varepsilon}\), its kernel
+\(\rho\), and the convergence needed here were defined and proved in
+Lemma~\ref{lem:FiniteHeisenbergSamplingReconstruction}.  In particular,
+convergence in Schwartz topology implies convergence in the weighted norm
+\(S_0^{(1)}\).
 
 For the balanced data of Chapter~77, put
 \begin{equation}\label{eq:WeightedFiniteReconstructionScales}
@@ -40531,10 +40957,10 @@ and lift the centered finite sequences by
     \|\widetilde{\boldsymbol\ell}_n-\mathbf g\|_{S_0^{(1)}}
        \longrightarrow0.
   \end{equation}
-  Consequently, in the fixed irrational Heisenberg module,
+  Consequently, in the fixed basic irrational Heisenberg module,
   \begin{equation}\label{eq:WeightedFiniteGeneratorDNormConvergence}
-    D_\theta^{m,n}(\widetilde{\mathbf k}_n-\mathbf g)
-      +D_\theta^{m,n}
+    D_\theta^{0,1}(\widetilde{\mathbf k}_n-\mathbf g)
+      +D_\theta^{0,1}
          (\widetilde{\boldsymbol\ell}_n-\mathbf g)
        \longrightarrow0.
   \end{equation}
@@ -40546,11 +40972,13 @@ and lift the centered finite sequences by
   Thus, on the centered block, the first sequence in
   \eqref{eq:SmoothedFiniteGeneratorTuples} is
   \[
-    \sum_{s\in\mathbb Z}\mathbf g\bigl(\gamma_n(k+sd_n)\bigr),
+    \sum_{s\in\mathbb Z}
+      \mathbf g_{\vartheta_n}^{\mathrm P}
+        \bigl(\gamma_n(k+sd_n)\bigr),
   \]
   and it is zero outside that block.  Its difference from the full sample
-  \(\mathbf g(\gamma_n k)\) consists of the omitted exterior samples and the
-  nonprincipal periodized copies.  The period is
+  \(\mathbf g_{\vartheta_n}^{\mathrm P}(\gamma_n k)\) consists of the
+  omitted exterior samples and the nonprincipal periodized copies.  The period is
   \(\gamma_nd_n=\gamma_n^{-1}\to\infty\).  Rapid decay therefore makes this
   difference smaller than every power of \(\gamma_n\) in each weighted
   \(\ell^1\)-seminorm.  Derivatives of the synthesis kernel in
@@ -40558,12 +40986,13 @@ and lift the centered finite sequences by
   \(\varepsilon_n^{-1}=\gamma_n^{-1/2}\); consequently the finite and full
   smooth reconstructions have the same Schwartz limit.
 
-  Lemma~\ref{lem:WeightedSmoothSamplingReconstruction} applies to the full
-  samples of \(\mathbf g\).  Lemma~
-  \ref{lem:SmoothHeisenbergDualParameterStability} places
-  \((\mathbf h_{\vartheta_n})\) in a bounded Schwartz set and makes it
-  converge to \(\mathbf g\) in the Schwartz topology, so the same argument
-  applies to the second tuple.  This proves
+  Lemma~\ref{lem:CanonicalParsevalCorrection} places
+  \((\mathbf g_{\vartheta_n}^{\mathrm P})\) in a bounded Schwartz set and
+  makes it converge to \(\mathbf g\).  Lemma~
+  \ref{lem:FiniteHeisenbergSamplingReconstruction} therefore applies to
+  these full samples.  Since
+  \(\mathbf h_n^{\mathrm{fin}}=\mathbf g_n^{\mathrm{fin}}\), the two
+  reconstructed tuples coincide.  This proves
   \eqref{eq:WeightedFiniteGeneratorConvergence}.  Proposition~
   \ref{prop:WeightedSZeroControlsContinuousDNorm} then gives
   \eqref{eq:WeightedFiniteGeneratorDNormConvergence}.
@@ -40615,14 +41044,21 @@ The same notation is used entrywise for matrices.
       f(t)\overline{h(t-k)}e^{-2\pi i\vartheta lt}\,dt.
   \]
   Multiplication by \(k\) is controlled by
-  \(k=(t-k)-(-t)\); multiplication by \(l\) is controlled by integrating by
-  parts in \(t\), using \(\vartheta\geq\vartheta_0>0\). Repeating these two
-  operations four times expresses
-  \((1+|k|+|l|)^4c(k,l)\) as a finite linear combination of integrals of
-  products of derivatives and polynomial weights of \(f\) and \(h\).
-  Cauchy--Schwarz bounds each integral by a product of Schwartz seminorms.
-  The bound is uniform for \(\vartheta\) in a compact subinterval of
-  \((0,1)\), and summing the resulting majorant over \((k,l)\) proves
+  \(k=t-(t-k)\); multiplication by \(l\) is controlled by integrating by
+  parts in \(t\), using \(\vartheta\geq\vartheta_0>0\).  More precisely, for
+  every \(N\in\mathbb N\), repeated use of these two operations expresses
+  every quantity \(k^al^bc(k,l)\), \(a+b\leq N\), as a finite linear
+  combination of integrals of products of derivatives and polynomial
+  weights of \(f\) and \(h\).  Cauchy--Schwarz therefore gives
+  \begin{equation}\label{eq:UniformSchwartzGaborCoefficientDecay}
+    |c(k,l)|\leq C_N(1+|k|+|l|)^{-N},
+  \end{equation}
+  uniformly for \(f,h\) in the prescribed bounded Schwartz set and for
+  \(\vartheta\) in the prescribed compact interval.  Choose \(N=8\).  Since
+  \[
+    \sum_{k,l\in\mathbb Z}(1+|k|+|l|)^{-4}<\infty,
+  \]
+  equation \eqref{eq:UniformSchwartzGaborCoefficientDecay} implies
   \[
     \sum_{k,l}(1+|k|+|l|)^4|c(k,l)|\leq C.
   \]
@@ -40769,9 +41205,13 @@ convergence.
 
 \section{Canonical connections in Parseval-frame coordinates}
 
-Let \(E=E_\theta^{m,\nu}\), let
-\(\nabla_1,\nabla_2\) be the canonical connection of Chapter~72, and choose a
-smooth finite Parseval frame \(g_1,\ldots,g_r\) in \(E\).  Thus
+In this chapter \(E=E_\theta^{0,1}\), and the Parseval frame is the same
+real-line Gabor frame fixed in Chapter~77.  This restriction is forced by
+Lemma~\ref{lem:RealLineGaborLatticeSelectsBasicModule}; it is what makes the
+finite projections \(e_n\) below converge to the continuous frame
+projection \(p\).  Let
+\(\nabla_1,\nabla_2\) be the canonical connection of Chapter~72, and denote
+that fixed smooth Parseval frame by \(g_1,\ldots,g_r\).  Thus
 \begin{equation}\label{eq:Chapter80ParsevalReconstruction}
   \xi=\sum_{k=1}^r g_k\langle g_k,\xi\rangle_\theta
   \qquad(\xi\in E).
@@ -40850,7 +41290,7 @@ which is \eqref{eq:Chapter80FrameConnectionFormula}.
 \label{cor:Chapter80TransportedCanonicalDNorm}
 For \(x\in p(A_\theta^\infty)^r\),
 \begin{equation}\label{eq:Chapter80TransportedCanonicalDNorm}
- D_\theta^{m,\nu}(T^{-1}x)
+ D_\theta^{0,1}(T^{-1}x)
  =\max\left\{
    \|x\|,
    \sup_{s^2+t^2=1}
@@ -41093,7 +41533,7 @@ Uniformly for \(a\) in compact coefficient sets,
  \|x_n(a)\|\longrightarrow\|x_\theta(a)\|,
  \qquad
  D_n^{\mathrm{corr}}(x_n(a))\longrightarrow
- D_\theta^{m,\nu}(T^{-1}x_\theta(a)).
+ D_\theta^{0,1}(T^{-1}x_\theta(a)).
 \end{equation}
 For two such coefficient vectors \(a,b\), the coefficients of
 \(\langle x_n(a),x_n(b)\rangle\) converge to those of
@@ -41139,7 +41579,7 @@ such that, for all sufficiently large \(n\),
  (E_n,\langle\cdot,\cdot\rangle,D_n^{\mathrm{corr}},B_n,L_n^{\mathrm E})
 \]
 is a right \((G_0,H_0)\)-metrized quantum vector bundle.  The continuous
-bundle \(\Omega_\theta^{m,\nu}\) belongs to the same common class.
+bundle \(\Omega_\theta^{0,1}\) belongs to the same common class.
 \end{proposition}
 
 \begin{proof}
@@ -41202,6 +41642,16 @@ the span of the modes in \(S_R\), and its discrete first moment
 \begin{equation}\label{eq:Chapter80DiscreteFirstMoment}
  \limsup_{n\to\infty}\mu_{n,R}\leq2\mu_R.
 \end{equation}
+Indeed, for fixed \(R\), the functions \(\phi_R\) and
+\(g\mapsto\phi_R(g)\ell(g)\) are continuous on \(\mathbb T^2\).  The
+normalized sums over
+\(\mathbb U_{N_n}\times\mathbb U_{M_n}\) are rectangular Riemann sums and
+therefore converge respectively to \(1\) and \(\mu_R\).  The normalizing
+factor in the definition of \(S_{n,R}\) consequently tends to \(1\), so in
+fact \(\mu_{n,R}\to\mu_R\).  The weaker bound
+\eqref{eq:Chapter80DiscreteFirstMoment} follows after increasing \(n\).
+Fourier orthogonality on the finite subgroup also shows that no two modes in
+\(S_R\) alias when \(N_n,M_n>2R\), which proves the asserted range statement.
 
 \begin{lemma}[Uniform coefficient regularity]
 \label{lem:Chapter80UniformCoefficientRegularity}
@@ -41247,7 +41697,7 @@ with
  D_n^{\mathrm{corr}}(\eta)\leq1,
  \qquad \|\xi-\eta\|\leq\varepsilon.
 \]
-The analogous assertion holds for the continuous \(D_\theta^{m,\nu}\)-unit
+The analogous assertion holds for the continuous \(D_\theta^{0,1}\)-unit
 ball in the frame coordinates of
 Theorem~\ref{thm:Chapter80FrameConnectionMatrix}.
 \end{theorem}
@@ -41305,8 +41755,32 @@ the second cancellation in
 \[
  (1-e)S\xi=(1-e)(S(e\xi)-eS\xi).
 \]
-Lemma~\ref{lem:Chapter80UniformCoefficientRegularity} then gives a constant
-\(C_2\), independent of \(n,R\), such that
+Here are the three estimates explicitly.  Put
+\(A=(1-e)(\Delta e)\) and \(y=\alpha(\xi)\).  Since \(eA=0\),
+\eqref{eq:Chapter80AveragingProductCommutator} gives
+\[
+ \|eS(Ay)\|
+  =\|e(S(Ay)-AS(y))\|
+  \leq\mu_{n,R}L_n^{\mathrm E}(A)\|\xi\|.
+\]
+Next, the second identity in
+\eqref{eq:Chapter80TwistedProjectionCancellation}, commutation of \(S\) with
+\(\alpha\), and \(\xi=e\xi\) give
+\begin{align*}
+ \|e(\Delta e)\alpha(S\xi)\|
+ &=\|e(\Delta e)(1-\alpha(e))\alpha(S\xi)\|\\
+ &\leq\|e(\Delta e)\|\,
+       \|(1-e)S(e\xi)\|\\
+ &\leq\mu_{n,R}\|e(\Delta e)\|L_n^{\mathrm E}(e)\|\xi\|.
+\end{align*}
+Finally, \(e\omega=\omega\) and \(S\alpha=\alpha S\) imply
+\[
+ \|\omega\alpha(S\xi)-eS(\omega\alpha\xi)\|
+ \leq\mu_{n,R}L_n^{\mathrm E}(\omega)\|\xi\|.
+\]
+Lemma~\ref{lem:Chapter80UniformCoefficientRegularity} bounds the three
+coefficients on the right uniformly.  Hence there is a constant \(C_2\),
+independent of \(n,R\), such that
 \begin{equation}\label{eq:Chapter80ConnectionSmoothingError}
  \|\nabla_{n,j}^{\pm,\mathrm{corr}}Q_{n,R}\xi
     -e_nS_{n,R}(\nabla_{n,j}^{\pm,\mathrm{corr}}\xi)\|
@@ -41338,8 +41812,9 @@ coefficients are smooth, so the corresponding constants are finite.
 \section{The direct modular bridge}
 
 The finite coefficient algebra must not be collapsed to one irreducible
-fibre.  Its center is part of the finite fuzzy torus and is already covered
-by the general convergence theorem.
+fibre.  Its center is part of the finite fuzzy torus, so the square-matrix
+argument cannot simply be quoted.  We prove the required rectangular
+convergence directly below.
 
 \begin{proposition}[Direct convergence of the coefficient algebras]
 \label{prop:Chapter80DirectBaseBridge}
@@ -41352,38 +41827,320 @@ bridge seminorms tend to zero.
 \end{proposition}
 
 \begin{proof}
+We give the rectangular bridge argument in full.  This is necessary because
+the algebras \(B_n\) need not be irreducible matrix fibres.
+
+\smallskip
+\noindent\emph{Step 1: the common Fourier model.}
 Lemma~\ref{lem:FiniteHeisenbergCoefficientFourierBasis} identifies
 \[
- B_n\cong
- C^*(\mathbb Z_{N_n}\times\mathbb Z_{M_n},\sigma_n),
+ B_n\cong C^*(G_n,\sigma_n),
+ \qquad
+ G_n=\mathbb Z_{N_n}\times\mathbb Z_{M_n},
  \qquad
  \sigma_n((k,l),(k',l'))=e^{2\pi i\vartheta_nlk'}.
 \]
-The multiplier descends because
-\(\vartheta_nM_n\) and \(\vartheta_nN_n\) are integers in the balanced
-presentation.  The cohomology-invariance discussion preceding
-\cite[Definition~3.5]{Latremoliere2015Fuzzy} permits passage to the
-cohomologous skew-bicharacter convention used there: the implementing
-diagonal gauge change commutes with the dual action and hence preserves its
-Lip-norm.  In the displayed multiplier convention, pointwise convergence on
-every fixed subset of \(\mathbb Z^2\times\mathbb Z^2\) follows directly from
-\(\vartheta_n\to\theta\).  Moreover,
+The multiplier descends because \(\vartheta_nM_n\) and
+\(\vartheta_nN_n\) are integers.  On a fixed centered Fourier window use
+the symmetric Weyl monomials
 \[
- N_n,M_n\longrightarrow\infty,
- \qquad \vartheta_n\longrightarrow\theta,
+ \mathcal W_n^{k,l}
+   =e^{\pi i\vartheta_nkl}U_{d_n}^kV_{d_n}^l,
+ \qquad
+ \mathcal W_\theta^{k,l}
+   =e^{\pi i\theta kl}U^kV^l.
 \]
-so the lifted multipliers converge pointwise on \(\mathbb Z^2\).  The
-seminorm \(L_n^{\mathrm E}\) is precisely the action Lip-norm obtained by
-restricting the fixed Euclidean length on \(\mathbb T^2\).  Theorem~5.12 of
-\cite{Latremoliere2015Fuzzy} therefore gives
-\eqref{eq:Chapter80DirectBaseConvergence}.  Its proof uses one diagonal-pivot
-bridge and proves uniform convergence of the bridge seminorm on every fixed
-Fourier window.  Simplicity of the twisted finite algebra is nowhere
-required; fuzzy tori in that theorem may be finite direct sums of matrix
-algebras.
+They satisfy \((\mathcal W_t^{k,l})^*=\mathcal W_t^{-k,-l}\), so the
+self-adjoint coefficient condition is independent of \(t\).  Write
+\[
+ W_n(f)=\sum_{k,l}f(k,l)\mathcal W_n^{k,l},
+ \qquad
+ W_\theta(f)=\sum_{k,l}f(k,l)\mathcal W_\theta^{k,l}
+\]
+whenever \(f\) has finite support in \(\mathbb Z^2\); for large \(n\) its
+support injects into \(G_n\).
+
+Let \(H=\ell^2(\mathbb Z^2)\).  Represent \(A_\theta\) by its faithful
+regular representation \(\pi_\theta\).  Represent \(B_n\) first by the
+left regular representation on \(\ell^2(G_n)\), and then repeat this
+representation on the translates of the centered fundamental rectangle in
+\(\mathbb Z^2\).  The resulting representation
+\(\pi_n:B_n\to B(H)\) is faithful.  On every fixed centered set of basis
+vectors and every fixed Fourier support, there is no wrap-around for large
+\(n\), and the matrix coefficients of \(\pi_n(W_n(f))\) converge to those
+of \(\pi_\theta(W_\theta(f))\), uniformly for \(f\) in bounded coefficient
+sets.
+
+\smallskip
+\noindent\emph{Step 2: finite-window norm convergence.}
+We prove that, for every finite \(S\subset\mathbb Z^2\),
+\begin{equation}\label{eq:Chapter80RectangularWindowNormConvergence}
+ \|W_n(f)\|\longrightarrow\|W_\theta(f)\|
+\end{equation}
+uniformly on bounded subsets of the coefficient space supported in \(S\).
+For the lower bound, choose a finitely supported unit vector \(\xi\) in
+\(\ell^2(\mathbb Z^2)\) such that
+\[
+ \|\pi_\theta(W_\theta(f))\xi\|
+   \geq\|W_\theta(f)\|-\varepsilon.
+\]
+For large \(n\), the support of \(\xi\) and all its translates by \(S\)
+lie in one fundamental rectangle.  The coefficientwise convergence from
+Step~1 then gives
+\[
+ \liminf_n\|W_n(f)\|\geq\|W_\theta(f)\|-\varepsilon.
+\]
+
+For the reverse inequality, fix a square
+\(F_R=[-R,R]^2\cap\mathbb Z^2\) and let
+\(P_{x,R}\) be multiplication by the characteristic function of
+\(x+F_R\) on \(\ell^2(G_n)\).  If \(T_n\) is left convolution by
+\(W_n(f)\), then
+\begin{equation}\label{eq:Chapter80FolnerCommutatorAverage}
+ \sum_{x\in G_n}\|[T_n,P_{x,R}]\eta\|^2
+ \leq C_S\frac{|\partial_SF_R|}{|F_R|}
+       \|f\|_1^2
+       \sum_{x\in G_n}\|P_{x,R}\eta\|^2
+\end{equation}
+for every \(\eta\in\ell^2(G_n)\).  Indeed, expand
+\(T_n=\sum_{h\in S}f(h)\lambda_n(h)\).  For a single translation
+\(\lambda_n(h)\), the commutator is supported precisely where membership in
+\(x+F_R\) changes after translation by \(h\); summing first over \(x\),
+then using Cauchy--Schwarz in the finite sum over \(h\), gives
+\eqref{eq:Chapter80FolnerCommutatorAverage}.  The constant depends only on
+the fixed set \(S\), and
+\(|\partial_SF_R|/|F_R|\to0\).
+
+Take a unit vector \(\eta_n\) with
+\(\|T_n\eta_n\|\geq\|T_n\|-\varepsilon\).  Since
+\[
+ \sum_x\|P_{x,R}\eta_n\|^2=|F_R|,
+ \qquad
+ \sum_x\|P_{x,R}T_n\eta_n\|^2=|F_R|\|T_n\eta_n\|^2,
+\]
+the averaged estimate implies that, for some \(x\), the localized vector
+\(P_{x,R}\eta_n\) is nonzero and
+\[
+ \frac{\|T_nP_{x,R}\eta_n\|}{\|P_{x,R}\eta_n\|}
+ \geq\|T_n\|-\varepsilon-C_S
+       \left(\frac{|\partial_SF_R|}{|F_R|}\right)^{1/2}\|f\|_1.
+\]
+First choose \(R\) so that the last term is below \(\varepsilon\).  For
+large \(n\), translate this localized vector away from the boundary and
+lift it to \(\ell^2(\mathbb Z^2)\).  To justify this translation in the
+twisted model, use the commuting right regular operators
+\[
+ \rho_n(y)\delta_x=\sigma_n(x,y)\delta_{x+y}.
+\]
+The cocycle identity gives
+\(\lambda_n(h)\rho_n(y)=\rho_n(y)\lambda_n(h)\), so the localization
+quotient is unchanged while its support is moved into the centered
+fundamental rectangle.  On that fixed support the twisted coefficients
+converge, hence
+\[
+ \limsup_n\|W_n(f)\|\leq\|W_\theta(f)\|+3\varepsilon.
+\]
+This proves \eqref{eq:Chapter80RectangularWindowNormConvergence}.  All
+estimates are uniform on the unit sphere of the finite-dimensional
+coefficient space, which gives the asserted uniformity.
+
+The same argument applied to the finitely many differentiated coefficient
+polynomials gives
+\begin{equation}\label{eq:Chapter80RectangularWindowLipConvergence}
+ L_n^{\mathrm E}(W_n(f))\longrightarrow
+ L_\theta(W_\theta(f))
+\end{equation}
+uniformly on bounded coefficient sets.  Here are the details near the
+identity, where division by the group length must be controlled.  If
+\(v=(v_1,v_2)\) is a centered angle and \(h=(k,l)\in S\), then
+\[
+ \frac{e^{i(kv_1+lv_2)}-1}{|v|}
+   =i(k\widehat v_1+l\widehat v_2)+O_S(|v|),
+ \qquad \widehat v=v/|v|,
+\]
+uniformly in \(h\in S\).  Thus the corresponding finite difference
+quotient differs, in norm, by at most \(C_S|v|\|f\|_1\) from the directional
+polynomial with coefficients
+\(i(k\widehat v_1+l\widehat v_2)f(k,l)\).  Norm convergence for these
+directional polynomials is uniform in \(\widehat v\in S^1\), and the
+directions of the rectangular grids become dense in \(S^1\) because
+\(N_n,M_n\to\infty\).  To make the uniformity explicit, as
+\(\widehat v\) ranges over \(S^1\) the corresponding differentiated
+coefficient arrays form a compact subset of the fixed finite-dimensional
+coefficient space.  The uniform form of
+\eqref{eq:Chapter80RectangularWindowNormConvergence} therefore applies to
+the entire family at once.  Away from the identity, division by the group
+length is uniformly bounded, and the coefficient arrays obtained by
+multiplication with
+\[
+  \frac{e^{i(kv_1+lv_2)}-1}{|v|}
+\]
+range over another compact subset of the same finite-dimensional space.
+Uniform continuity in the angle and
+\eqref{eq:Chapter80RectangularWindowNormConvergence} consequently give
+uniform convergence there as well.
+Taking the two suprema proves
+\eqref{eq:Chapter80RectangularWindowLipConvergence}.
+
+\smallskip
+\noindent\emph{Step 3: smoothing.}
+Choose a nonnegative two-variable Fej\'er polynomial \(\phi_R\) of integral
+one, with Fourier support \(S_R\), as in
+\eqref{eq:Chapter80SmoothingFirstMoment}.  Let \(\alpha_\theta^{\phi_R}\)
+and \(\alpha_n^{\phi_R}\) be Haar and normalized discrete gauge averages.
+The action estimate gives
+\begin{align}
+ \|a-\alpha_\theta^{\phi_R}(a)\|
+   &\leq\mu_RL_\theta(a),
+   \label{eq:Chapter80ContinuousBaseSmoothing}\\
+ \|b-\alpha_n^{\phi_R}(b)\|
+   &\leq\mu_{n,R}L_n^{\mathrm E}(b).
+   \label{eq:Chapter80FiniteBaseSmoothing}
+\end{align}
+The proof of \eqref{eq:Chapter80DiscreteFirstMoment} gives
+\(\mu_{n,R}\to\mu_R\), and no modes in \(S_R\) alias for large \(n\).
+Thus \(R\) may be chosen so that both errors are arbitrarily small,
+uniformly on the two Lip-unit balls.
+
+\smallskip
+\noindent\emph{Step 4: the height.}
+We prove the required state-space comparison rather than invoking a
+continuous-field theorem.  Let \(V_R\) be the real self-adjoint coefficient
+space supported in \(S_R\), with the unit included.  Identify its dual for
+all \(n\) through the coefficient coordinates, and let
+\(K_\theta\) and \(K_n\) be the restrictions of the state spaces of
+\(A_\theta\) and \(B_n\) to \(V_R\).  These are compact convex subsets of
+one finite-dimensional affine space.
+
+For self-adjoint \(f\in V_R\), their support functions are
+\[
+ h_\theta(f)=\max\operatorname{spec}(W_\theta(f)),
+ \qquad
+ h_n(f)=\max\operatorname{spec}(W_n(f)).
+\]
+Choose \(c\) larger than a common bound for the norms of these elements.
+Then
+\[
+ h_n(f)=\|c1+W_n(f)\|-c.
+\]
+Equation \eqref{eq:Chapter80RectangularWindowNormConvergence}, also applied
+to \(c1+f\), shows that \(h_n\to h_\theta\) uniformly on the unit sphere of
+\(V_R\).  Uniform convergence of support functions implies Hausdorff
+convergence of the compact convex sets: if, for example, a point of
+\(K_n\) stayed a fixed distance from \(K_\theta\), the finite-dimensional
+separation theorem would provide a unit vector \(f\) for which
+\(h_n(f)-h_\theta(f)\) stayed positive.  The reverse directed distance is
+identical.  Hence
+\begin{equation}\label{eq:Chapter80RestrictedStateHausdorff}
+ \operatorname{Haus}(K_n,K_\theta)\longrightarrow0.
+\end{equation}
+
+By Lemma~\ref{lem:FiniteRankNormalStates}, choose finitely many density
+operators \(R_1,\ldots,R_s\), supported in one
+\(P_KH\), whose restrictions through \(\pi_\theta\) are an
+\(\varepsilon\)-net of \(K_\theta\).  On the finite-dimensional range of
+\(P_K\), the matrix entries from Step~1 converge, so the restrictions of
+the same normal states through \(\pi_n\) converge to the continuous ones,
+uniformly on \(V_R\).  Together with
+\eqref{eq:Chapter80RestrictedStateHausdorff}, they form a
+\(3\varepsilon\)-net of \(K_n\) for large \(n\).
+
+Choose \(J\) and use the diagonal pivot \(\omega_{K,J}\) of
+\eqref{eq:FuzzyPivot}.  Since \(P_K\omega_{K,J}=P_K\), every
+\(\psi_{R_j}\) belongs directly to its one-level set:
+\[
+ \psi_{R_j}(\omega_{K,J}T)
+  =\psi_{R_j}(T\omega_{K,J})=\psi_{R_j}(T).
+\]
+No-wrap holds once
+\(K+J+R<\min\{(N_n-1)/2,(M_n-1)/2\}\).
+The restricted state nets and the smoothing estimates
+\eqref{eq:Chapter80ContinuousBaseSmoothing}--
+\eqref{eq:Chapter80FiniteBaseSmoothing} give the following explicit
+estimate.  A state on either algebra is first restricted to \(V_R\), then
+matched within the Hausdorff error in
+\eqref{eq:Chapter80RestrictedStateHausdorff}, and finally matched to one of
+the normal states \(\psi_{R_j}\) in the one-level set.  On an arbitrary
+self-adjoint Lip-unit element, replacing it by its \(\phi_R\)-average
+changes each of the two state evaluations by at most the corresponding
+first moment.  Therefore each directed Monge--Kantorovich distance to the
+restrictions of the one-level set is bounded by
+\[
+ 2\max\{\mu_R,\mu_{n,R}\}
+  +\operatorname{Haus}(K_n,K_\theta)+3\varepsilon.
+\]
+First choose \(R\), then the finite state net, and finally \(n\).  The bound
+tends to zero in both directions, so the height of
+\[
+ \gamma_n=(B(H),\pi_\theta,\pi_n,\omega_{K,J})
+\]
+tends to zero.
+
+\smallskip
+\noindent\emph{Step 5: the reach.}
+Keep \(R\) fixed as in Step~3.  On the self-adjoint quotient of
+\(V_R\) by the scalars, the limiting Lip-norm is a norm.  Compactness of its
+coefficient unit sphere and
+\eqref{eq:Chapter80RectangularWindowLipConvergence} give \(y_R>0\) such
+that
+\[
+ L_\theta(W_\theta(f)),\ L_n^{\mathrm E}(W_n(f))
+   \geq y_R\|f\|_1
+\]
+for every nonconstant self-adjoint \(f\in V_R\) and all sufficiently large
+\(n\).  Choose \(J\) so large that
+\[
+ \max_{h\in S_R}|h|_1/J<\varepsilon y_R.
+\]
+The proof of Lemma~\ref{lem:PivotCommutator} applies verbatim to the
+rectangular regular representation and gives
+\[
+ \|[\omega_{K,J},\pi_n(W_n^h)]\|,
+ \ \|[\omega_{K,J},\pi_\theta(W_\theta^h)]\|
+ \leq |h|_1/J.
+\]
+Furthermore, Step~1 gives
+\[
+ \|(\pi_n(W_n(f))-\pi_\theta(W_\theta(f)))\omega_{K,J}\|
+   \longrightarrow0
+\]
+uniformly on bounded subsets of \(V_R\).
+
+Let \(a=a^*\) with \(L_\theta(a)\leq1\), smooth it into
+\(a_R=W_\theta(f)\), and separate its scalar coefficient.  Rescale the
+nonconstant part \(f_0\) by
+\[
+ r_n(f_0)=
+ \begin{cases}
+  \min\!\left\{1,
+   \dfrac{L_\theta(W_\theta(f_0))}
+         {L_n^{\mathrm E}(W_n(f_0))}\right\},
+     &f_0\neq0,\\[6pt]
+  1,&f_0=0,
+ \end{cases}
+\]
+and put \(b_R=f(0)1+r_n(f_0)W_n(f_0)\).  Then
+\(L_n^{\mathrm E}(b_R)\leq L_\theta(a_R)\leq1\), while
+\eqref{eq:Chapter80RectangularWindowLipConvergence} and the lower bound
+\(y_R\) give \(r_n(f_0)\to1\) uniformly on the relevant coefficient ball.
+The preceding three estimates therefore bound
+\[
+ \|\pi_\theta(a_R)\omega_{K,J}
+     -\omega_{K,J}\pi_n(b_R)\|
+\]
+by a quantity tending to zero.  The smoothing error then gives the same
+conclusion for \(a\).  Reversing the two algebras produces, for every
+finite Lip-unit element, a continuous Lip-unit partner with the same bound.
+Thus both directed reaches tend to zero.
+
+The height and reach of the explicit bridges \(\gamma_n\) tend to zero.
+Proposition~\ref{prop:SingleBridgeBound} now proves
+\eqref{eq:Chapter80DirectBaseConvergence}.  This completes the proof without
+using an external convergence theorem; the general construction in
+\cite{Latremoliere2015Fuzzy} is retained only as its historical source.
 \end{proof}
 
-\begin{theorem}[Finite modular approximation of a Heisenberg module]
+\begin{theorem}[Finite modular approximation of the basic Heisenberg module]
 \label{thm:Chapter80FiniteModularConvergence}
 Let \(p_n/q_n\) be the continued-fraction convergents of \(\theta\), and use
 the balanced finite modules and corrected connections above.  Then
@@ -41391,7 +42148,7 @@ the balanced finite modules and corrected connections above.  Then
  \Lambda^{\mathrm{mod}}
  \left(
   (E_n,\langle\cdot,\cdot\rangle,D_n^{\mathrm{corr}},B_n,L_n^{\mathrm E}),
-  \Omega_\theta^{m,\nu}
+  \Omega_\theta^{0,1}
  \right)
  \longrightarrow0
 \end{equation}
@@ -41404,7 +42161,10 @@ Fix \(\varepsilon>0\).  By
 Theorem~\ref{thm:Chapter80UniformCorrectedGraphBalls}, choose \(R\) so that
 both \(D\)-unit balls are within \(\varepsilon\), in module norm and hence in
 the modular Monge--Kantorovich metric, of their radius-\(R\) parts.  We make
-the common parametrization of those parts explicit.  If \(D(\xi)\leq1\),
+the common parametrization of those parts explicit.  Throughout this proof
+we use the unitary analysis map \(T\) to regard the continuous module as the
+isomorphic metrized module \(pA_\theta^r\); modular propinquity is unchanged
+under this full quantum isometry.  If \(D(\xi)\leq1\),
 each component Fourier coefficient of \(S_{n,R}\xi\) has norm at most one;
 the same statement holds for Haar smoothing on the continuous module.
 Consequently every truncated vector produced in the proof of that theorem
@@ -41421,7 +42181,7 @@ Choose a sufficiently fine finite coefficient net
 \[
  \xi^j=
  \frac{x_\theta(a^j)}
-      {\max\{1,D_\theta^{m,\nu}(T^{-1}x_\theta(a^j))\}},
+      {\max\{1,D_\theta^{0,1}(T^{-1}x_\theta(a^j))\}},
  \qquad
  \xi_n^j=
  \frac{x_n(a^j)}
@@ -41429,9 +42189,24 @@ Choose a sufficiently fine finite coefficient net
 \]
 They are legitimate anchors and co-anchors.  Lemma~
 \ref{lem:Chapter80CorrectedFixedWindowConvergence} says that the two norm
-functions on \(K_R\) converge uniformly.  Hence the normalized maps above
-are uniformly equicontinuous there.  Taking the coefficient net fine enough
-and then \(n\) large shows that the two anchor families are
+functions on \(K_R\) converge uniformly.  We record the uniform
+equicontinuity needed here.  Equip the coefficient space on \(S_R\) with
+its Euclidean norm.  The maps \(a\mapsto x_n(a)\) are linear and have
+uniformly bounded operator norms, because the Fourier words are unitary and
+\(\sup_n\|e_n\|<\infty\).  Fixed-window convergence of the corrected
+connections gives, on the same finite-dimensional space, a constant \(C_R\)
+such that
+\[
+ |D_n^{\mathrm{corr}}(x_n(a))
+    -D_n^{\mathrm{corr}}(x_n(b))|
+ \leq C_R\|a-b\|
+\]
+for all large \(n\); the continuous expression satisfies the same estimate.
+Since \(t\mapsto\max\{1,t\}^{-1}\) is \(1\)-Lipschitz on
+\([0,\infty)\), and \(K_R\) is bounded, the two normalized maps displayed
+above have one common modulus of continuity on \(K_R\).  Taking the
+coefficient net fine enough and then \(n\) large shows that the two anchor
+families are
 \(3\varepsilon\)-dense in their respective full graph balls.  This proves
 the required imprint bound without assuming that the finite truncated
 subspaces have already been identified with the continuous one.
@@ -41458,7 +42233,7 @@ Thus the modular reach tends to zero.  The base length also tends to zero,
 and Lemma~\ref{lem:ExplicitAnchorImprintCriterion} gives
 \[
  \limsup_{n\to\infty}
- \Lambda^{\mathrm{mod}}(\Omega_n,\Omega_\theta^{m,\nu})
+ \Lambda^{\mathrm{mod}}(\Omega_n,\Omega_\theta^{0,1})
  \leq3\varepsilon.
 \]
 Letting \(\varepsilon\downarrow0\) proves
@@ -41474,8 +42249,1021 @@ differences of Chapter~78 have limit \(p\delta_j\), whereas the canonical
 Heisenberg connection has frame-coordinate form
 \(p\delta_j+\omega_j\).  No convergence of those uncorrected modules to the
 canonical metrized module is asserted.  This is a difference of geometric
-data, not a missing step in the theorem above.
+data, not a missing step in the theorem above.  The theorem in this chapter
+concerns the basic module \(E_\theta^{0,1}\).  The next chapter supplies the
+genuinely different sampling space needed for a general
+\(E_\theta^{m,n}\), proves its exact frame-transfer identity, and then
+extends the corrected modular convergence argument to every positive
+standard module.
 \end{remark}
+
+\chapter[General Finite Approximation]
+{General Finite Approximation of Standard Heisenberg Modules}
+\label{chap:GeneralFiniteHeisenbergApproximation}
+
+The preceding construction used the real-line lattice
+\(\mathbb Z\times\theta\mathbb Z\).  Its frame projection has trace
+\(\theta\), so it necessarily selects \(E_\theta^{0,1}\).  We now perform
+the sampling on the actual Schwartz core
+\[
+ \mathcal S(\mathbb R\times\mathbb Z/|n|\mathbb Z)
+\]
+of a general standard module.  The finite coefficient algebras remain those
+of Chapters~76--80, but the finite scalar representation and the resulting
+projective module depend on \((m,n)\).  This distinction is forced by the
+trace and is the key to the general theorem.  The use of sampling and
+periodization on
+\(\mathbb R\times\mathbb Z/|n|\mathbb Z\) is motivated by the general
+locally compact abelian-group results of Jakobsen--Luef
+\cite[Theorems~3.2 and~4.2 and Section~5.3]{JakobsenLuef2019}.  We give the
+special argument needed here in full, including its phases and
+normalizations, because the modular convergence and the corrected
+connections do not follow from those sampling theorems alone.
+
+Throughout the nonfree case fix
+\[
+ (m,\nu)\in\mathbb Z^2,\qquad \nu\neq0,\qquad
+ r_\theta=m+\nu\theta>0,
+\]
+and put \(v=|\nu|\) and \(\varepsilon=\operatorname{sgn}(\nu)\).  We use
+\(\nu\) rather than \(n\) for the Chern coordinate, reserving subscripts
+for the approximating sequence.
+
+\section{A parameter-continuous Parseval frame}
+
+Choose a compact interval \(J\subset(0,1)\) containing \(\theta\) in its
+interior and such that
+\[
+ r_t=m+\nu t>0\qquad(t\in J).
+\]
+Put \(h_t=r_t/\nu\).  On the common Schwartz space
+\[
+ \mathcal E=\mathcal S(\mathbb R\times\mathbb Z_v)
+\]
+the right action at parameter \(t\) is
+\begin{align}
+ (fU_t)(x,\alpha)
+  &=e^{2\pi i(x-m\alpha/\nu)}f(x,\alpha),\label{eq:GeneralFrameActionU}\\
+ (fV_t)(x,\alpha)
+  &=f(x-h_t,\alpha-1).\label{eq:GeneralFrameActionV}
+\end{align}
+The quotient of the two scalar factors is
+\(e^{2\pi i(h_t-m/\nu)}=e^{2\pi it}\), so these formulas give the standard
+right \(A_t\)-module of Chapter~71 for every \(t\in J\).
+
+For \(W_t^{k,l}=U_t^kV_t^l\), the coefficient formula is
+\begin{equation}\label{eq:GeneralFrameCoefficientFormula}
+\begin{split}
+ c_{f,g}^t(k,l)
+  &=
+  \tau_t\!\left((W_t^{k,l})^*\langle f,g\rangle_t\right)\\
+  &=\sum_{\alpha\in\mathbb Z_v}\int_{\mathbb R}
+    e^{-2\pi ik(x-m\alpha/\nu)}
+    g(x+lh_t,\alpha+l)\overline{f(x,\alpha)}\,dx .
+\end{split}
+\end{equation}
+If \(f\) and \(g\) range over a bounded subset of \(\mathcal E\), then,
+uniformly for \(t\in J\), integration by parts and the fact that
+\(\inf_{t\in J}|h_t|>0\) give
+\begin{equation}\label{eq:GeneralFrameRapidCoefficientBound}
+ |c_{f,g}^t(k,l)|
+ \leq C_{a,b}(1+|k|)^{-a}(1+|l|)^{-b}
+ \qquad(a,b\in\mathbb N).
+\end{equation}
+Indeed, powers of \(k\) are transferred to derivatives of the two
+Schwartz factors, while
+\[
+ (1+|l|)^b
+ \leq C_b(1+|x|)^b(1+|x+lh_t|)^b.
+\]
+Dominated convergence for each coefficient, followed by
+\eqref{eq:GeneralFrameRapidCoefficientBound} at a higher order, proves
+continuity in every polynomially weighted coefficient \(\ell^1\)-norm.
+
+\begin{proposition}[A common smooth Parseval frame]
+\label{prop:GeneralExplicitParsevalFrame}
+There are \(b\in\mathbb N\) and maps
+\[
+ g_1,\ldots,g_b:J\longrightarrow\mathcal E
+\]
+continuous in the Schwartz topology such that, for every \(t\in J\),
+\((g_i(t))_{i=1}^b\) is a Parseval module frame of
+\(E_t^{m,\nu}\).  Its Gram projection \(p_t\in M_b(A_t^\infty)\) satisfies
+\begin{equation}\label{eq:GeneralFrameTrace}
+ (\operatorname{Tr}_b\otimes\tau_t)(p_t)=m+\nu t.
+\end{equation}
+The Fourier coefficients of \(p_t\), and of every matrix obtained by
+applying a fixed number of canonical covariant derivatives to the
+frame vectors, depend continuously on \(t\) in all polynomially weighted
+\(\ell^1\)-norms.
+\end{proposition}
+
+\begin{proof}
+Let \(r_+=\max_{t\in J}r_t\).  Choose finitely many
+\(b_i\in C_c^\infty(\mathbb R)\), each supported in an interval of length
+strictly smaller than \(1/r_+\), whose integer translates cover the line
+on their nonzero sets.  Then
+\[
+ H(u)=\sum_{i,z\in\mathbb Z}|b_i(u-z)|^2
+\]
+is smooth, positive and one-periodic.  Put
+\[
+ \psi_i=b_iH^{-1/2},\qquad
+ g_i(t)(x,\alpha)=\mathbf1_{\{0\}}(\alpha)\psi_i(x/r_t).
+\]
+Thus
+\begin{equation}\label{eq:GeneralFramePartition}
+ \sum_{i,z\in\mathbb Z}|\psi_i(u-z)|^2=1.
+\end{equation}
+For fixed \(l\), the vectors \(g_i(t)W_t^{k,l}\), as \(k\) varies, are
+integer modulations of a function supported in an interval of length less
+than one and lying in the component \(\alpha=l\pmod v\).  Parseval's
+identity for Fourier series on a unit interval gives
+\[
+ \sum_k|(f,g_i(t)W_t^{k,l})_2|^2
+ =\int_{\mathbb R}|f(x,\alpha)|^2
+   |\psi_i((x-lh_t)/r_t)|^2\,dx .
+\]
+For a fixed component write \(l=\alpha+vz\).  Since
+\(vh_t=\varepsilon r_t\), summing over \(i,z\) and using
+\eqref{eq:GeneralFramePartition} gives \(\|f\|_2^2\).  Hence the scalar
+Gabor family is Parseval.  Expanding the module inner product by
+\eqref{eq:GeneralFrameCoefficientFormula} yields
+\[
+ f=\sum_i g_i(t)\langle g_i(t),f\rangle_t.
+\]
+For Schwartz \(f\) the series converges in every Schwartz seminorm by
+\eqref{eq:GeneralFrameRapidCoefficientBound}; completion gives the module
+identity.
+
+Finally,
+\[
+ \sum_i\|g_i(t)\|_2^2
+ =r_t\sum_i\int_{\mathbb R}|\psi_i(u)|^2\,du=r_t,
+\]
+where the last equality is obtained by integrating
+\eqref{eq:GeneralFramePartition} over \([0,1]\).  This is
+\eqref{eq:GeneralFrameTrace}.  The final regularity assertion follows from
+\eqref{eq:GeneralFrameCoefficientFormula} and
+\eqref{eq:GeneralFrameRapidCoefficientBound}; the canonical derivatives
+only add derivatives or polynomial factors in the real variable.
+\end{proof}
+
+\section{The module-adapted finite sampling space}
+
+Let \(t_j=p_j/q_j\) be the continued-fraction convergents of \(\theta\),
+with \(p_j,q_j>0\) and the fraction reduced.  Discarding finitely many
+terms, assume \(t_j\in J\).  As in the preceding chapters, put
+\begin{equation}\label{eq:GeneralFiniteOrders}
+ K_j=p_jq_j,\qquad L_j=q_j^2.
+\end{equation}
+Thus \(K_jt_j=p_j^2\) and \(L_jt_j=p_jq_j\) are integers.  Set
+\[
+ r_j=m+\nu t_j,\qquad h_j=r_j/\nu.
+\]
+
+Define a discrete subgroup of
+\(\mathbb R\times\mathbb Z_v\) by
+\begin{equation}\label{eq:GeneralTranslatedSamplingGroup}
+ X_j=
+ \left\{(x,\alpha):
+  x-\frac{m\alpha}{\nu}\in K_j^{-1}\mathbb Z
+ \right\},
+\end{equation}
+and define the finite abelian group
+\begin{equation}\label{eq:GeneralFiniteSamplingGroup}
+ Y_j=X_j/\mathbb Z(L_jh_j,L_j).
+\end{equation}
+Changing the representative of \(\alpha\in\mathbb Z_v\) changes
+\(m\alpha/\nu\) by the integer \(m\varepsilon\), so
+\eqref{eq:GeneralTranslatedSamplingGroup} is well defined.
+
+\begin{lemma}[Cardinality and finite torus action]
+\label{lem:GeneralFiniteSamplingGroup}
+The group \(Y_j\) has cardinality
+\begin{equation}\label{eq:GeneralFiniteSamplingCardinality}
+ |Y_j|=K_jL_jr_j.
+\end{equation}
+On \(\mathcal H_j=\ell^2(Y_j)\), the formulas
+\begin{align}
+ (cU_j)([x,\alpha])
+  &=e^{2\pi i(x-m\alpha/\nu)}c([x,\alpha]),
+  \label{eq:GeneralFiniteActionU}\\
+ (cV_j)([x,\alpha])
+  &=c([x-h_j,\alpha-1])
+  \label{eq:GeneralFiniteActionV}
+\end{align}
+are well defined and satisfy
+\[
+ U_j^{K_j}=V_j^{L_j}=1,\qquad
+ V_jU_j=e^{2\pi it_j}U_jV_j.
+\]
+The resulting right antirepresentation of
+\[
+ B_j=C^*(\mathbb Z_{K_j}\times\mathbb Z_{L_j},\sigma_{t_j})
+\]
+is faithful; equivalently, the associated representation of
+\(B_j^{\mathrm{op}}\) is faithful.
+\end{lemma}
+
+\begin{proof}
+The group \(X_j\) is generated by
+\[
+ a=(K_j^{-1},0),\qquad c=(m/\nu,1),
+\]
+with relation \(vc=K_jm\varepsilon a\).  Since
+\((h_j,1)=c+K_jt_ja\), quotienting by
+\(\mathbb Z(L_jh_j,L_j)\) adds the relation
+\[
+ L_jc+L_jK_jt_ja=0.
+\]
+The absolute determinant of these two relations is
+\[
+ K_jL_j|m\varepsilon+vt_j|=K_jL_jr_j,
+\]
+which proves \eqref{eq:GeneralFiniteSamplingCardinality}.  This number is
+indeed an integer, since
+\[
+ K_jL_jr_j
+ =p_jq_j^2(mq_j+\nu p_j).
+\]
+
+The phase in \eqref{eq:GeneralFiniteActionU} is unchanged along the
+period vector because \(L_jt_j\in\mathbb Z\), and
+\eqref{eq:GeneralFiniteActionV} is translation by the class of
+\((h_j,1)\).  The stated relations follow directly.  With the normalized
+operator trace on \(B(\mathcal H_j)\), the \(K_jL_j\) right-action operators
+\(U_j^kV_j^l\) are orthonormal: a nonzero translation has no fixed point,
+and for \(l=0\) the sum of the nontrivial character \(U_j^k\) is zero.
+They are therefore linearly independent, which proves faithfulness.
+\end{proof}
+
+Let \(\rho_j:A_{t_j}\to B_j\) be the quotient sending the canonical
+generators to \(U_j,V_j\).  For \(f\in\mathcal E\), define
+\begin{equation}\label{eq:GeneralFiniteSamplingOperator}
+ (F_jf)([x,\alpha])
+ =K_j^{-1/2}\sum_{z\in\mathbb Z}
+   f(x+zL_jh_j,\alpha+zL_j).
+\end{equation}
+The sum converges absolutely and does not depend on the representative of
+the class in \(Y_j\).
+
+\begin{theorem}[Exact general frame transfer]
+\label{thm:ExactGeneralFrameTransfer}
+The map \(F_j:\mathcal E\to\mathcal H_j\) is surjective and satisfies
+\begin{align}
+ F_j(fU_{t_j})&=(F_jf)U_j,&
+ F_j(fV_{t_j})&=(F_jf)V_j.
+ \label{eq:GeneralFiniteIntertwining}
+\end{align}
+If the \(B_j\)-valued inner product on \(\mathcal H_j\) is defined by
+\begin{equation}\label{eq:GeneralFiniteInnerProduct}
+ \langle c,d\rangle_j
+ =\sum_{\substack{k\bmod K_j\\l\bmod L_j}}
+   (R_{(U_j^kV_j^l)^*}d,c)_{\mathcal H_j}U_j^kV_j^l,
+\end{equation}
+then, for \(f,g\in\mathcal E\),
+\begin{equation}\label{eq:GeneralExactAliasing}
+ \langle F_jf,F_jg\rangle_j
+ =\rho_j(\langle f,g\rangle_{t_j}).
+\end{equation}
+Equivalently, for centered representatives \(k,l\),
+\begin{equation}\label{eq:GeneralAliasingCoefficients}
+ c_{F_jf,F_jg}^{\,j}(k,l)
+ =\sum_{u,w\in\mathbb Z}
+   c_{f,g}^{t_j}(k+uK_j,l+wL_j).
+\end{equation}
+
+Consequently, if \(g_1(t_j),\ldots,g_b(t_j)\) is the frame of
+Proposition~\ref{prop:GeneralExplicitParsevalFrame}, then
+\[
+ g_{j,i}=F_jg_i(t_j)
+\]
+is a Parseval module frame and
+\begin{equation}\label{eq:GeneralFiniteGramProjection}
+ e_j=(\langle g_{j,i},g_{j,k}\rangle_j)_{i,k}
+     =\rho_j^{(b)}(p_{t_j})
+\end{equation}
+is a projection in \(M_b(B_j)\).  The resulting module
+\(\widetilde E_j=e_jB_j^b\) satisfies
+\begin{equation}\label{eq:GeneralFiniteModuleTensorIdentification}
+ \widetilde E_j
+ \cong E_{t_j}^{m,\nu}\otimes_{\rho_j}B_j
+\end{equation}
+and
+\begin{equation}\label{eq:GeneralFiniteProjectionTrace}
+ (\operatorname{Tr}_b\otimes\tau_j)(e_j)
+ =m+\nu t_j.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The form \eqref{eq:GeneralFiniteInnerProduct} is a positive-definite
+\(B_j\)-valued inner product.  Indeed, for \(H=\langle c,c\rangle_j\) and
+every \(a\in B_j\), traciality and the antirepresentation give
+\[
+ \tau_j(a^*Ha)=\|ca\|_{\mathcal H_j}^2\geq0.
+\]
+Faithfulness of the canonical trace proves \(H\geq0\), while
+\(\tau_j(H)=\|c\|_{\mathcal H_j}^2\) proves definiteness.  Right linearity
+and adjoint symmetry follow directly on the Fourier basis and hence on all
+of \(B_j\).
+
+The intertwining identities follow by substitution.  In the \(U\)-identity
+the summands acquire \(e^{2\pi izL_jt_j}=1\); the \(V\)-identity uses
+translation by \((h_j,1)\).
+
+Expanding a coefficient of the left-hand side of
+\eqref{eq:GeneralExactAliasing} and unfolding one period gives
+\[
+ \frac1{K_j}\sum_{\alpha\in\mathbb Z_v}
+ \sum_{x\in m\alpha/\nu+K_j^{-1}\mathbb Z}\sum_{z\in\mathbb Z}
+ e^{-2\pi ik(x-m\alpha/\nu)}
+ g(x+(l+zL_j)h_j,\alpha+l+zL_j)\overline{f(x,\alpha)}.
+\]
+For a Schwartz function \(G\), Poisson summation on the translated grid is
+\[
+ \frac1{K_j}\sum_{s\in\mathbb Z}
+ G(a+s/K_j)
+ =\sum_{u\in\mathbb Z}e^{2\pi iuK_ja}
+   \int_{\mathbb R}G(x)e^{-2\pi iuK_jx}\,dx .
+\]
+Taking \(a=m\alpha/\nu\), the additional phase changes the frequency
+exactly from \(k\) to \(k+uK_j\); the remaining index is \(l+zL_j\).
+This proves \eqref{eq:GeneralAliasingCoefficients}, and hence
+\eqref{eq:GeneralExactAliasing}.  All exchanges are justified by Schwartz
+decay.
+
+Surjectivity follows by choosing one representative of every point of
+\(Y_j\) and interpolating prescribed values, component by component, with
+smooth bumps of radius less than \(1/(3K_j)\).  Applying \(F_j\) to the
+continuous Parseval reconstruction, and then using surjectivity, proves
+Parseval reconstruction on all of \(\mathcal H_j\).  This gives
+\eqref{eq:GeneralFiniteGramProjection}.  The map
+\[
+ f\otimes b\longmapsto(F_jf)b
+\]
+is balanced by \eqref{eq:GeneralFiniteIntertwining}, preserves inner
+products by \eqref{eq:GeneralExactAliasing}, and is onto; this proves
+\eqref{eq:GeneralFiniteModuleTensorIdentification}.
+
+Finally, taking the ordinary trace in the scalar Parseval identity gives
+\[
+ K_jL_j\sum_i\|g_{j,i}\|_2^2=|Y_j|.
+\]
+The identity coefficient of
+\(\langle g_{j,i},g_{j,i}\rangle_j\) is \(\|g_{j,i}\|_2^2\), so
+\eqref{eq:GeneralFiniteSamplingCardinality} proves
+\eqref{eq:GeneralFiniteProjectionTrace}.
+\end{proof}
+
+\section{Weighted convergence and corrected finite connections}
+
+For a coefficient array on
+\(\mathbb Z_{K_j}\times\mathbb Z_{L_j}\), use centered representatives and
+write
+\[
+ \|a\|_{1,s}^{(K_j,L_j)}
+ =\sum_{k,l}(1+|k|+|l|)^s\|a_{k,l}\|.
+\]
+Extend its centered array by zero to \(\mathbb Z^2\).
+
+\begin{lemma}[Weighted convergence of the general projections]
+\label{lem:GeneralFiniteWeightedProjectionConvergence}
+For every \(s\geq0\),
+\begin{equation}\label{eq:GeneralFiniteWeightedProjectionConvergence}
+ \|\widehat e_j-\widehat p_\theta\|_{1,s}\longrightarrow0.
+\end{equation}
+The same assertion holds for the coefficient matrices formed from
+\(g_i(t_j)\), \(\nabla_a^0g_i(t_j)\), and any fixed finite number of
+canonical covariant derivatives.  In particular, all the corresponding
+weighted norms of any fixed order are uniformly bounded.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:GeneralExplicitParsevalFrame}, the coefficient
+arrays of \(p_{t_j}\) converge to those of \(p_\theta\) in every weighted
+\(\ell^1\)-norm.  Formula~\eqref{eq:GeneralAliasingCoefficients} says that
+the coefficients of \(e_j\) are the rectangular periodization of those of
+\(p_{t_j}\).  If \(a>s+2\), the difference between this periodization and
+centered truncation is bounded by
+\[
+ C\min\{K_j,L_j\}^{s-a}\|p_{t_j}\|_{1,a}.
+\]
+The right-hand side tends to zero, uniformly in \(j\).  Adding the tail of
+\(p_\theta\) and \(p_{t_j}-p_\theta\) proves
+\eqref{eq:GeneralFiniteWeightedProjectionConvergence}.  The proof for
+covariant derivatives is identical, using the last assertion of
+Proposition~\ref{prop:GeneralExplicitParsevalFrame}.
+\end{proof}
+
+\begin{lemma}[Matrix-valued finite-window convergence]
+\label{lem:GeneralMatrixFiniteWindowConvergence}
+Let \(S\subset\mathbb Z^2\) be finite and, for coefficient vectors
+\(a=(a_u)_{u\in S}\), put
+\[
+ z_j(a)=\sum_{u\in S}a_uW_j^u,
+ \qquad
+ z_\theta(a)=\sum_{u\in S}a_uW_\theta^u.
+\]
+If \(K\) is a compact subset of the coefficient space, then, uniformly for
+\(a\in K\),
+\begin{equation}\label{eq:GeneralMatrixFiniteWindowNormConvergence}
+ \|e_jz_j(a)\|\longrightarrow\|p_\theta z_\theta(a)\|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We include the matrix amplification and the passage from finite Fourier
+polynomials to the projections, since neither follows merely from
+coefficientwise convergence.  For a centered Fourier window \(S_N\), write
+\[
+ e_j=e_j^{(N)}+r_j^{(N)},\qquad
+ p_\theta=p_\theta^{(N)}+r^{(N)}.
+\]
+Lemma~\ref{lem:GeneralFiniteWeightedProjectionConvergence} gives, for every
+fixed weight \(s\),
+\begin{equation}\label{eq:GeneralUniformProjectionTail}
+ \lim_{N\to\infty}\left(
+  \sup_{j\geq j_0}\|r_j^{(N)}\|_{1,s}
+  +\|r^{(N)}\|_{1,s}\right)=0
+\end{equation}
+after increasing \(j_0\) once.  The finitely many omitted indices do not
+enter any limiting assertion.  Since the \(C^*\)-norm of a Fourier series
+is bounded by its coefficient \(\ell^1\)-norm and \(K\) is bounded,
+\[
+ \sup_{a\in K}\|r_j^{(N)}z_j(a)\|
+ \leq C_K\|r_j^{(N)}\|_1,
+\]
+and the analogous continuous estimate holds.
+
+For fixed \(N\), the products \(e_j^{(N)}z_j(a)\) and
+\(p_\theta^{(N)}z_\theta(a)\) have one common finite Fourier support.  The
+finite-window norm argument of
+Proposition~\ref{prop:Chapter80DirectBaseBridge}, Step~2, applies to
+matrices: tensor its faithful regular representations with
+\(\mathbb C^b\).  It follows that
+\[
+ \|e_j^{(N)}z_j(a)\|
+ \longrightarrow\|p_\theta^{(N)}z_\theta(a)\|
+\]
+uniformly on \(K\).  First choose \(N\) using
+\eqref{eq:GeneralUniformProjectionTail}, and then let \(j\to\infty\); this
+proves \eqref{eq:GeneralMatrixFiniteWindowNormConvergence}.
+
+\end{proof}
+
+Let \(p=p_\theta\), and use the analysis map of the frame
+\((g_i(\theta))\) to identify \(E_\theta^{m,\nu}\) with \(pA_\theta^b\).
+Theorem~\ref{thm:Chapter80FrameConnectionMatrix}, whose proof is valid for
+every smooth Parseval module frame, gives
+\begin{equation}\label{eq:GeneralFrameConnectionFormula}
+ T\nabla_a^0T^{-1}x=p\delta_ax+\omega_ax,
+ \qquad
+ \omega_a=-pC_ap,\qquad
+ (C_a)_{ik}=\langle\nabla_a^0g_i(\theta),g_k(\theta)\rangle.
+\end{equation}
+The entries of \(p\) and \(\omega_a\) are Schwartz Fourier series.
+
+Let \(\alpha_{j,1}\) and \(\alpha_{j,2}\) be the elementary gauge
+automorphisms of \(B_j\), with angular steps \(2\pi/K_j\) and
+\(2\pi/L_j\).  Define \(\Delta_{j,a}^{\pm}\) exactly as in
+\eqref{eq:FiniteHeisenbergForwardBackwardDifferences}, with
+\(\alpha_{j,a}^{+}=\alpha_{j,a}\) and
+\(\alpha_{j,a}^{-}=\alpha_{j,a}^{-1}\).  For a Schwartz Fourier series
+\(c=\sum c_{k,l}U^kV^l\), let
+\begin{equation}\label{eq:GeneralRectangularPeriodization}
+ \mathcal P_j(c)=
+ \sum_{\substack{k\bmod K_j,\ l\bmod L_j\\\mathrm{centered}}}
+ \left(\sum_{u,w\in\mathbb Z}
+   c_{k+uK_j,l+wL_j}\right)U_j^kV_j^l.
+\end{equation}
+This is a linear coefficient periodization, not a homomorphism.
+
+Put
+\begin{equation}\label{eq:GeneralFiniteConnectionPotentials}
+ \omega_{j,a}^{\pm}
+ =e_j\mathcal P_j(\omega_a)\alpha_{j,a}^{\pm}(e_j)
+ \in e_jM_b(B_j)\alpha_{j,a}^{\pm}(e_j),
+\end{equation}
+and define
+\begin{equation}\label{eq:GeneralCorrectedFiniteConnection}
+ \nabla_{j,a}^{\pm}\xi
+ =e_j\Delta_{j,a}^{\pm}\xi+
+   \omega_{j,a}^{\pm}\alpha_{j,a}^{\pm}(\xi).
+\end{equation}
+The corner condition makes this an operator on
+\(\widetilde E_j=e_jB_j^b\), and the twisted product rule gives, exactly,
+\begin{equation}\label{eq:GeneralCorrectedTwistedLeibniz}
+ \nabla_{j,a}^{\pm}(\xi c)
+ =\xi\Delta_{j,a}^{\pm}(c)+
+   \nabla_{j,a}^{\pm}(\xi)\alpha_{j,a}^{\pm}(c).
+\end{equation}
+Finally set
+\begin{equation}\label{eq:GeneralCorrectedFiniteDNorm}
+ D_j^{m,\nu}(\xi)
+ =\max\left\{
+  \|\xi\|,
+  \sup_{s^2+t^2=1}\max_{\epsilon\in\{+,-\}}
+  \|s\nabla_{j,1}^{\epsilon}\xi+
+    t\nabla_{j,2}^{\epsilon}\xi\|
+ \right\}.
+\end{equation}
+
+\begin{corollary}[Fixed-window convergence of the corrected geometry]
+\label{cor:GeneralCorrectedFiniteWindowConvergence}
+In the notation of
+Lemma~\ref{lem:GeneralMatrixFiniteWindowConvergence}, the two corrected
+connections and the inner products converge uniformly on \(K\).
+Consequently,
+\begin{equation}\label{eq:GeneralMatrixFiniteWindowDConvergence}
+ D_j^{m,\nu}(e_jz_j(a))
+ \longrightarrow
+ D_\theta^{m,\nu}(T^{-1}pz_\theta(a))
+\end{equation}
+uniformly for \(a\in K\).
+\end{corollary}
+
+\begin{proof}
+A finite difference multiplies the coefficient of \(W_j^{(k,l)}\) by a
+symbol bounded by \(C(1+|k|+|l|)\), uniformly in \(j\), and therefore
+consumes at most one coefficient weight.  Apply the truncation argument of
+Lemma~\ref{lem:GeneralMatrixFiniteWindowConvergence} simultaneously to
+\[
+ e_j,\quad \Delta_{j,a}^{\pm}e_j,\quad
+ \omega_{j,a}^{\pm},
+\]
+using Lemma~\ref{lem:GeneralFiniteWeightedProjectionConvergence} and
+\eqref{eq:GeneralFiniteConnectionPotentials}.  This proves uniform
+convergence on \(K\) of both corrected connections.  Products of two such
+vectors are handled in the same way, using the weighted
+\(\ell^1\)-algebra estimate, and give the inner-product assertion.
+Finally, the circle of directions is compact and the two sign choices are
+finite, so taking the supremum in
+\eqref{eq:GeneralCorrectedFiniteDNorm} preserves uniform convergence.
+\end{proof}
+
+\begin{lemma}[Projective mollification of the continuous graph ball]
+\label{lem:GeneralProjectiveMollification}
+For every \(\varepsilon>0\) there is a finite Fourier window
+\(S_R\subset\mathbb Z^2\) such that every
+\(\xi\in E_\theta^{m,\nu}\) with
+\(D_\theta^{m,\nu}(\xi)\leq1\) admits
+\[
+ \eta\in p\operatorname{span}\{W_\theta^u:u\in S_R\}^b
+\]
+with
+\[
+ D_\theta^{m,\nu}(T^{-1}\eta)\leq1,
+ \qquad
+ \|T\xi-\eta\|\leq\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+The integrated operators used below are the special Heisenberg-module
+convolutions of Latr\'emoli\`ere
+\cite[Lemmas~6.5--6.6]{Latremoliere2020Heisenberg}.  We reproduce the
+argument because his approximation estimate alone does not assert the
+\(D\)-norm control required here.
+
+Write \(r_\theta=m+\nu\theta\) and let
+\(u=(s,t)\), \(v=(s',t')\).  The projective relation
+\eqref{eq:HeisenbergHorizontalWeylRelation} gives
+\[
+ \sigma_u\sigma_v
+ =\chi(u,v)^2\sigma_v\sigma_u,
+ \qquad
+ \chi(u,v)=
+ \exp\!\left(\frac{i\nu}{4\pi r_\theta}(t's-ts')\right).
+\]
+Hence
+\begin{equation}\label{eq:GeneralProjectiveMultiplierEstimate}
+ |\chi(u,v)^2-1|
+ \leq c_\theta|u|_2|v|_2,
+ \qquad
+ c_\theta=\frac{|\nu|}{2\pi r_\theta}.
+\end{equation}
+If \(D_\theta^{m,\nu}(\xi)<\infty\), isometry of \(\sigma_v\), followed by
+\eqref{eq:GeneralProjectiveMultiplierEstimate}, yields
+\[
+ \|\sigma_u\sigma_v\xi-\sigma_v\xi\|
+ \leq\|\sigma_u\xi-\xi\|
+       +c_\theta|u|_2|v|_2\|\xi\|.
+\]
+Divide by \(|u|_2\), take the supremum, and include the module norm to get
+\begin{equation}\label{eq:GeneralProjectiveTranslateDControl}
+ D_\theta^{m,\nu}(\sigma_v\xi)
+ \leq D_\theta^{m,\nu}(\xi)
+      +c_\theta|v|_2\|\xi\|.
+\end{equation}
+
+Choose a nonnegative \(\varphi_\delta\in C_c^\infty(\mathbb R^2)\) with
+integral one and support in the Euclidean ball of radius \(\delta\), and
+put
+\[
+ P_\delta\xi
+ =\int_{\mathbb R^2}\varphi_\delta(v)\sigma_v\xi\,dv.
+\]
+The integral exists in the Hilbert-module norm by strong continuity.  From
+the definition of \(D_\theta^{m,\nu}\),
+\begin{equation}\label{eq:GeneralProjectiveMollificationNormError}
+ \|P_\delta\xi-\xi\|
+ \leq\delta D_\theta^{m,\nu}(\xi).
+\end{equation}
+Approximation of the integral by finite convex sums, lower
+semicontinuity of \(D_\theta^{m,\nu}\), and
+\eqref{eq:GeneralProjectiveTranslateDControl} give
+\begin{equation}\label{eq:GeneralProjectiveMollificationDControl}
+ D_\theta^{m,\nu}(P_\delta\xi)
+ \leq D_\theta^{m,\nu}(\xi)
+      +c_\theta\delta\|\xi\|.
+\end{equation}
+Thus, on the \(D\)-unit ball,
+\[
+ \widetilde P_\delta\xi
+ =\frac{P_\delta\xi}{1+c_\theta\delta}
+\]
+again belongs to the \(D\)-unit ball and
+\begin{equation}\label{eq:GeneralNormalizedMollificationError}
+ \|\xi-\widetilde P_\delta\xi\|
+ \leq(1+c_\theta)\delta.
+\end{equation}
+
+It remains to obtain one Fourier window uniformly for all \(\xi\) in the
+ball.  The projective action is the restriction of the genuine
+Heisenberg-group representation.  The standard G\aa rding convolution
+argument \cite{Garding1947} therefore shows that \(P_\delta\xi\) is a
+smooth vector.  Explicitly, after the change of variables \(w=u+v\),
+\[
+ \sigma_uP_\delta\xi
+ =\int_{\mathbb R^2}
+   \varphi_\delta(w-u)\chi(u,w-u)\sigma_w\xi\,dw.
+\]
+Every derivative in \(u\) falls on the compactly supported smooth scalar
+kernel.  Consequently, for every multi-index \(\alpha\),
+\begin{equation}\label{eq:GeneralUniformMollifiedDerivatives}
+ \sup_{D_\theta^{m,\nu}(\xi)\leq1}
+ \left\|
+  \left.\partial_u^\alpha(\sigma_uP_\delta\xi)\right|_{u=0}
+ \right\|<\infty.
+\end{equation}
+The differentiated inner-product rule applied to the fixed smooth frame
+\((g_i(\theta))\) transfers these bounds to all canonical derivatives of
+the coefficients of \(TP_\delta\xi\).  We record explicitly the Fourier
+estimate used here.  If
+\(a=\sum_{k,l}\widehat a(k,l)W_\theta^{k,l}\in A_\theta^\infty\), then,
+for every integer \(N\geq0\),
+\begin{equation}\label{eq:GeneralFourierDerivativeCoefficientEstimate}
+ (1+|k|+|l|)^N|\widehat a(k,l)|
+ \leq C_N
+   \max_{\alpha+\beta\leq N}
+   \|\delta_1^\alpha\delta_2^\beta(a)\|.
+\end{equation}
+Indeed, the Fourier coefficient of
+\(\delta_1^\alpha\delta_2^\beta(a)\) at \((k,l)\) is
+\((ik)^\alpha(il)^\beta\widehat a(k,l)\), its absolute value is at most
+the \(C^*\)-norm of that derivative, and the monomials with
+\(\alpha+\beta\leq N\) dominate
+\((1+|k|+|l|)^N\) up to a constant.  Multiplying
+\eqref{eq:GeneralFourierDerivativeCoefficientEstimate} by
+\((1+|k|+|l|)^s\) and summing, with \(N>s+2\), gives
+\[
+ \|a\|_{1,s}
+ \leq C_{s,N}
+   \max_{\alpha+\beta\leq N}
+   \|\delta_1^\alpha\delta_2^\beta(a)\|.
+\]
+Applying this estimate entrywise gives, for every \(s\), a constant
+\(C_{s,\delta}\) such that
+\[
+ \sup_{D_\theta^{m,\nu}(\xi)\leq1}
+ \|TP_\delta\xi\|_{1,s}\leq C_{s,\delta}.
+\]
+Choose \(s>3\), let \(\Pi_R\) denote coefficient truncation to \(S_R\), and
+put
+\[
+ y_{\delta,R}(\xi)
+ =p\Pi_R(T\widetilde P_\delta\xi).
+\]
+Then \(y_{\delta,R}(\xi)\) belongs to
+\(p\operatorname{span}\{W_\theta^u:u\in S_R\}^b\).  The uniform
+weight-\(s\) bound makes both the norm tails and their first-derivative
+tails tend to zero as \(R\to\infty\).  Multiplication by the fixed smooth
+matrices \(p\) and \(\omega_a\) preserves these estimates.  Consequently,
+uniformly on the original \(D\)-unit ball,
+\[
+ \|y_{\delta,R}(\xi)-T\widetilde P_\delta\xi\|\longrightarrow0
+\]
+and
+\[
+ D_\theta^{m,\nu}(T^{-1}y_{\delta,R}(\xi))
+ -D_\theta^{m,\nu}(\widetilde P_\delta\xi)
+ \longrightarrow0
+\]
+in absolute value.  Dividing \(y_{\delta,R}(\xi)\) by the maximum of one
+and its \(D\)-norm puts it in the \(D\)-unit ball and changes it by a
+quantity tending uniformly to zero.  First choose \(\delta\) using
+\eqref{eq:GeneralNormalizedMollificationError}, and then \(R\); the two
+errors give the stated \(\varepsilon\)-approximation.
+
+When \(\nu=0\), the multiplier is trivial, so \(c_\theta=0\) and the same
+proof reduces to ordinary convolution for the gauge action.
+\end{proof}
+
+\begin{proposition}[Uniform general-module geometry]
+\label{prop:UniformGeneralFiniteGeometry}
+There are constants \(G_{m,\nu},H_{m,\nu}\geq2\), independent of \(j\),
+such that, for all sufficiently large \(j\),
+\[
+ \widetilde\Omega_j^{m,\nu}
+ =(\widetilde E_j,\langle\cdot,\cdot\rangle_j,
+   D_j^{m,\nu},B_j,L_j^{\mathrm E})
+\]
+is a right \((G_{m,\nu},H_{m,\nu})\)-metrized quantum vector bundle.
+The continuous bundle \(\Omega_\theta^{m,\nu}\) belongs to the same class.
+Moreover:
+\begin{enumerate}
+\item on every fixed Fourier window, module norms, the two corrected
+connections, the \(D\)-norms and the inner products converge uniformly on
+compact coefficient sets to their continuous counterparts;
+\item the corrected \(D\)-unit balls are uniformly approximable, in module
+norm, by their intersections with one fixed Fourier window.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify explicitly that the estimates proved in Chapter~80 apply with
+\(e_j\) in place of its basic-module projection.  Weighted
+\(\ell^1\) is a Banach algebra for twisted convolution, and a finite
+difference consumes at most one coefficient weight.  Lemma~
+\ref{lem:GeneralFiniteWeightedProjectionConvergence}, applied also to the
+connection coefficients, therefore gives constants \(C_1,C_2\) such that
+\begin{equation}\label{eq:GeneralUniformCoefficientGeometry}
+\begin{split}
+ \sup_j\max_{a,\pm}\{&
+ \|e_j\|_{1,2}^{(K_j,L_j)},
+ \|\omega_{j,a}^{\pm}\|_{1,2}^{(K_j,L_j)},
+ \|\Delta_{j,a}^{\pm}e_j\|,\\
+ &L_j^{\mathrm E}(e_j),
+ L_j^{\mathrm E}(\omega_{j,a}^{\pm}),
+ L_j^{\mathrm E}((1-e_j)\Delta_{j,a}^{\pm}e_j)
+ \}<\infty .
+\end{split}
+\end{equation}
+Indeed, \(|e^{ikh}-1|/|h|\leq|k|\), and similarly in the second
+coordinate, while multiplication of coefficient arrays is controlled by
+submultiplicativity of \(1+|k|+|l|\).
+
+For \(\xi=e_j\xi\), the exact identity
+\begin{equation}\label{eq:GeneralAmbientDifferenceRecovery}
+ \Delta_{j,a}^{\pm}\xi
+ =\nabla_{j,a}^{\pm}\xi+
+  (\Delta_{j,a}^{\pm}e_j-\omega_{j,a}^{\pm})
+    \alpha_{j,a}^{\pm}(\xi)
+\end{equation}
+and \eqref{eq:GeneralUniformCoefficientGeometry} give
+\[
+ \max_{a,\pm}\|\Delta_{j,a}^{\pm}\xi\|
+ \leq C_1D_j^{m,\nu}(\xi).
+\]
+The proof of Proposition~\ref{prop:Chapter80UniformQuasiLeibniz} now uses
+only \eqref{eq:GeneralCorrectedTwistedLeibniz}, the preceding estimate and
+the inner-product difference rule
+\eqref{eq:FiniteHeisenbergInnerProductDifferenceRule}.  It therefore gives
+constants \(G_{m,\nu},H_{m,\nu}\) independent of \(j\).  Finite
+dimensionality makes each finite \(D\)-unit ball compact.  The continuous
+bundle satisfies the sharper estimates of Chapter~73.
+
+On a fixed Fourier window,
+\eqref{eq:GeneralFiniteWeightedProjectionConvergence} gives
+\[
+ e_j\longrightarrow p,\qquad
+ \Delta_{j,a}^{\pm}e_j\longrightarrow\delta_a p,\qquad
+ \omega_{j,a}^{\pm}\longrightarrow\omega_a
+\]
+with uniformly summable weighted tails.  Lemma~
+\ref{lem:GeneralMatrixFiniteWindowConvergence} and Corollary~
+\ref{cor:GeneralCorrectedFiniteWindowConvergence} now give, without an
+implicit appeal to scalar moment convergence, uniform convergence of the
+module norms, both corrected connections, the directional \(D\)-norms and
+the inner products on compact coefficient sets.  This proves part~(1).
+
+For completeness, we also record why the full graph balls, rather than
+only fixed windows, are controlled.  Let \(S_{j,R}\) be the finite gauge
+convolution by the Fej\'er kernel used in
+Theorem~\ref{thm:Chapter80UniformCorrectedGraphBalls}, and put
+\[
+ Q_{j,R}\xi=e_jS_{j,R}\xi.
+\]
+If \(\mu_{j,R}\) is its first moment, then
+\(\limsup_j\mu_{j,R}\leq2\mu_R\) and \(\mu_R\to0\).  Telescoping
+\eqref{eq:GeneralAmbientDifferenceRecovery} gives
+\[
+ \|\xi-Q_{j,R}\xi\|
+ \leq\sqrt2C_1\mu_{j,R}D_j^{m,\nu}(\xi).
+\]
+For one coordinate and one sign abbreviate
+\(e=e_j,\Delta=\Delta_{j,a}^{\pm},
+\alpha=\alpha_{j,a}^{\pm},\omega=\omega_{j,a}^{\pm}\).
+A direct expansion gives
+\[
+\begin{split}
+ \nabla(eS\xi)-eS(\nabla\xi)
+ ={}&eS((1-e)(\Delta e)\alpha\xi)
+     +e(\Delta e)\alpha(S\xi)\\
+   &+\omega\alpha(S\xi)-eS(\omega\alpha\xi).
+\end{split}
+\]
+The projection identities
+\[
+ e(1-e)\Delta e=0,\qquad e(\Delta e)\alpha(e)=0
+\]
+and the averaging estimate
+\[
+ \|S(cy)-cS(y)\|
+ \leq\mu_{j,R}L_j^{\mathrm E}(c)\|y\|
+\]
+bound the three displayed terms by
+\(C_2\mu_{j,R}\|\xi\|\), uniformly in \(j\).  Hence
+\[
+ D_j^{m,\nu}(Q_{j,R}\xi)
+ \leq D_j^{m,\nu}(\xi)+
+      \sqrt2C_2\mu_{j,R}\|\xi\|.
+\]
+Dividing \(Q_{j,R}\xi\) by
+\(1+\sqrt2C_2\mu_{j,R}\) gives an element of the \(D\)-unit ball in a
+fixed Fourier window and at distance \(O(\mu_{j,R})\) from \(\xi\).
+This proves the finite assertion in part~(2).  The continuous assertion,
+including the passage from the smooth core to the entire \(D\)-unit ball,
+is precisely Lemma~\ref{lem:GeneralProjectiveMollification}.  Thus no
+graph-core density assumption is being used implicitly.
+\end{proof}
+
+\section{The general modular convergence theorem}
+
+The base algebras of the new modules are exactly the \(B_j\) of
+Chapter~80.  We therefore use the single bridges
+\(\gamma_j^{\mathrm b}\) constructed in
+Proposition~\ref{prop:Chapter80DirectBaseBridge}; their reach and height
+tend to zero independently of the projective module placed over them.
+
+\begin{theorem}[Finite modular approximation of every standard module]
+\label{thm:GeneralFiniteModularConvergence}
+Let \(\theta\in(0,1)\setminus\mathbb Q\) and
+\((m,\nu)\in\mathbb Z^2\) satisfy \(m+\nu\theta>0\).  Let
+\((p_j/q_j)\) be the continued-fraction convergents of \(\theta\).
+If \(\nu\neq0\), construct \(\widetilde\Omega_j^{m,\nu}\) by
+\eqref{eq:GeneralTranslatedSamplingGroup}--%
+\eqref{eq:GeneralCorrectedFiniteDNorm}.  If \(\nu=0\), so that \(m>0\),
+put
+\[
+ \widetilde E_j=B_j^m
+\]
+with its coordinatewise finite gauge \(D\)-norm and zero connection
+potential.  Then
+\begin{equation}\label{eq:GeneralFiniteModularConvergence}
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},
+       \Omega_\theta^{m,\nu}\right)
+ \longrightarrow0.
+\end{equation}
+No primitivity hypothesis on \((m,\nu)\) and no sign condition on
+\(\nu\) is required.
+\end{theorem}
+
+\begin{proof}
+The free case is the argument below with \(p=I_m\) and
+\(\omega_1=\omega_2=0\), so suppose \(\nu\neq0\).
+Fix \(\eta>0\).  By Proposition~
+\ref{prop:UniformGeneralFiniteGeometry}, choose one finite Fourier window
+\(S_R\) such that the continuous and all sufficiently late finite
+\(D\)-unit balls lie within \(\eta\), in module norm, of their normalized
+radius-\(R\) truncations.
+
+In the frame coordinates these truncations have the form
+\[
+ x_\theta(a)=p\sum_{u\in S_R}a_uW_\theta^u,\qquad
+ x_j(a)=e_j\sum_{u\in S_R}a_uW_j^u,
+\]
+where \(a\) ranges over one compact coefficient cube \(K_R\), independent
+of \(j\).  Part (1) of the same proposition says that, uniformly on
+\(K_R\),
+\[
+ \|x_j(a)\|\to\|x_\theta(a)\|,\qquad
+ D_j^{m,\nu}(x_j(a))
+ \to D_\theta^{m,\nu}(T^{-1}x_\theta(a)).
+\]
+Choose a finite sufficiently fine net
+\(a^1,\ldots,a^N\) in \(K_R\) and set
+\[
+ \xi^k=
+ \frac{x_\theta(a^k)}
+  {\max\{1,D_\theta^{m,\nu}(T^{-1}x_\theta(a^k))\}},
+ \qquad
+ \xi_j^k=
+ \frac{x_j(a^k)}
+  {\max\{1,D_j^{m,\nu}(x_j(a^k))\}}.
+\]
+Uniform boundedness of the fixed-window connection matrices makes the two
+normalized maps equicontinuous.  Refining the net and then increasing \(j\)
+therefore makes these paired families \(3\eta\)-dense in the two full
+\(D\)-unit balls.  They are anchors and co-anchors for a modular bridge
+whose base bridge is \(\gamma_j^{\mathrm b}\).
+
+The anchor density and
+\eqref{eq:ModularMKDominatedByModuleNorm} give
+\begin{equation}\label{eq:GeneralFiniteModularImprintBound}
+ \varpi(\gamma_j)\leq3\eta.
+\end{equation}
+We verify the modular reach with the order of the two limits made explicit.
+For the finitely many pairs \(k,l\), put
+\[
+ a^{kl}=\langle\xi^k,\xi^l\rangle,
+ \qquad
+ a_j^{kl}=\langle\xi_j^k,\xi_j^l\rangle.
+\]
+Their weight-two coefficient norms are uniformly bounded, and their
+coefficients converge on fixed windows.  Given \(\delta>0\), choose one
+window \(S_M\), common to all the pairs, such that
+\begin{equation}\label{eq:GeneralFiniteModularUniformTails}
+ \|a^{kl}-a^{kl}_{(M)}\|<\delta,
+ \qquad
+ \sup_{j\geq j_0}
+ \|a_j^{kl}-a_{j,(M)}^{kl}\|<\delta.
+\end{equation}
+For the base bridge \(\gamma_j^{\mathrm b}\), contractivity of its two
+representations and of its pivot gives
+\[
+ \operatorname{bn}_{\gamma_j^{\mathrm b}}(a^{kl},a_j^{kl})
+ \leq
+ \operatorname{bn}_{\gamma_j^{\mathrm b}}
+   (a^{kl}_{(M)},a_{j,(M)}^{kl})+2\delta.
+\]
+The first term tends to zero by the fixed-window assertion in
+Proposition~\ref{prop:Chapter80DirectBaseBridge}.  Taking the maximum over
+the finite set of pairs gives
+\[
+ \limsup_{j\to\infty}\varrho^\sharp(\gamma_j)\leq2\delta.
+\]
+Since \(\delta\) was arbitrary,
+\begin{equation}\label{eq:GeneralFiniteModularReachLimit}
+ \varrho^\sharp(\gamma_j)\longrightarrow0.
+\end{equation}
+The length of the base bridge tends to zero as well.  By the exact
+definition \eqref{eq:RightModularBridgeLength},
+\[
+ \lambda^\sharp(\gamma_j)
+ =\max\left\{
+   \lambda(\gamma_j^{\mathrm b}),
+   \varrho^\sharp(\gamma_j)+\varpi(\gamma_j)
+  \right\}.
+\]
+Equations~\eqref{eq:GeneralFiniteModularImprintBound} and
+\eqref{eq:GeneralFiniteModularReachLimit} therefore give
+\[
+ \limsup_{j\to\infty}\lambda^\sharp(\gamma_j)\leq3\eta.
+\]
+The one-bridge bound then yields
+\[
+ \limsup_{j\to\infty}
+ \Lambda^{\mathrm{mod}}
+  (\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu})
+ \leq3\eta.
+\]
+Letting \(\eta\downarrow0\) proves
+\eqref{eq:GeneralFiniteModularConvergence}.  The argument uses neither an
+identification of the old basic-module projections with the new ones nor a
+passage through an intermediate module.
+\end{proof}
+
+\begin{remark}[Why the sampled module must depend on the class]
+\label{rem:GeneralFiniteModuleNecessity}
+For the old real-line finite frame,
+\[
+ (\operatorname{Tr}\otimes\tau_j)(e_j^{\mathrm{basic}})
+ =t_j\longrightarrow\theta.
+\]
+For the general module constructed here,
+\[
+ (\operatorname{Tr}\otimes\tau_j)(e_j)
+ =m+\nu t_j\longrightarrow m+\nu\theta.
+\]
+Consequently the old projections can converge to the general frame
+projection only for \((m,\nu)=(0,1)\).  Theorem~
+\ref{thm:GeneralFiniteModularConvergence} keeps the coefficient algebras
+fixed but changes the sampled projective modules, exactly as required by
+their ordered \(K_0\)-classes.
+\end{remark}
+
+
+
+
+
+
+
+
+
 
 \appendix
 
@@ -42224,6 +44012,13 @@ algebras is invoked.
   Van Nostrand Reinhold,
   New York,
   1969.
+
+\bibitem{Garding1947}
+  L. G\aa rding,
+  \textit{Note on continuous representations of Lie groups},
+  Proceedings of the National Academy of Sciences of the United States of
+  America \textbf{33}, no.~11 (1947), 331--332,
+  \url{https://doi.org/10.1073/pnas.33.11.331}.
 
 \bibitem{Powers1975}
   R. T. Powers,
