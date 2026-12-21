@@ -7,6 +7,7 @@
 \usepackage{emptypage}
 % \geometry{legalpaper, landscape, margin=2in} 
 \usepackage{amsmath,amssymb}
+\usepackage{mathrsfs}
 \usepackage{amsthm} 
 \usepackage{mathtools}
 \usepackage{lmodern}
@@ -37517,6 +37518,111 @@ The series is rapidly decreasing, so it belongs to
   \eqref{eq:StandardHeisenbergLeftBound}.
 \end{proof}
 
+\begin{proposition}[Explicit smooth Parseval module frame]
+  \label{prop:StandardHeisenbergExplicitParsevalFrame}
+  Every standard Heisenberg module has a finite Parseval frame contained in
+  its Schwartz core.  More precisely, if \(n\neq0\), put
+  \[
+    v=|n|,\qquad \varepsilon=\operatorname{sgn}(n),\qquad
+    r=m+n\theta,\qquad h=\frac rn.
+  \]
+  There are \(b\in\mathbb N\) and
+  \(g_1,\ldots,g_b\in
+    \mathcal S(\mathbb R\times\mathbb Z/v\mathbb Z)\) such that
+  \begin{equation}\label{eq:StandardHeisenbergExplicitParsevalIdentity}
+    \xi=\sum_{i=1}^b
+      g_i\langle g_i,\xi\rangle_\theta
+    \qquad
+    (\xi\in\mathcal E_\theta^{m,n}).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  The free case is given by the standard basis of
+  \((A_\theta^\infty)^m\), so assume \(n\neq0\).  Choose finitely many
+  functions \(b_1,\ldots,b_b\in C_C^\infty(\mathbb R)\), each supported in
+  an interval of length strictly less than \(1/r\), such that the sets
+  \[
+    \{u\in\mathbb R:b_i(u-z)\neq0\},
+    \qquad i=1,\ldots,b,\quad z\in\mathbb Z,
+  \]
+  cover the real line.  Then
+  \[
+    H(u)=\sum_{i=1}^b\sum_{z\in\mathbb Z}|b_i(u-z)|^2
+  \]
+  is a positive smooth one-periodic function.  Set
+  \[
+    \psi_i=b_iH^{-1/2},\qquad
+    g_i(x,\alpha)=\mathbf1_{\{0\}}(\alpha)\psi_i(x/r).
+  \]
+  These are Schwartz vectors and
+  \begin{equation}\label{eq:StandardHeisenbergPartitionIdentity}
+    \sum_{i=1}^b\sum_{z\in\mathbb Z}
+       |\psi_i(u-z)|^2=1
+    \qquad(u\in\mathbb R).
+  \end{equation}
+
+  We first prove the corresponding scalar Parseval identity.  Up to a
+  scalar of absolute value one, the vector
+  \(g_i\mathbin{\cdot}U^kV^l\) is the integer modulation of
+  \[
+    (x,\alpha)\longmapsto
+      \mathbf1_{\{l\}}(\alpha)
+      \psi_i\!\left(\frac{x-lh}{r}\right).
+  \]
+  For fixed \(i,l\), this function is supported in an interval of length
+  strictly less than one.  Extending it by zero to any interval of length
+  one and applying Parseval's identity for the exponentials
+  \(e^{2\pi ikx}\) gives, for
+  \(f\in\mathcal S(\mathbb R\times\mathbb Z/v\mathbb Z)\),
+  \[
+    \sum_{k\in\mathbb Z}
+      |(f,g_i\mathbin{\cdot}U^kV^l)_2|^2
+    =\int_{\mathbb R}|f(x,\overline l)|^2
+       \left|\psi_i\!\left(\frac{x-lh}{r}\right)\right|^2dx.
+  \]
+  Fix a component \(\alpha\in\mathbb Z/v\mathbb Z\), choose its
+  representative in \(\{0,\ldots,v-1\}\), and write
+  \(l=\alpha+vz\).  Since \(vh=\varepsilon r\),
+  \[
+    \frac{x-lh}{r}
+      =\frac{x-\alpha h}{r}-\varepsilon z.
+  \]
+  Summing first over \(i\), then over \(z\), and using
+  \eqref{eq:StandardHeisenbergPartitionIdentity}, we obtain
+  \begin{equation}\label{eq:StandardHeisenbergScalarParsevalIdentity}
+    \sum_{i=1}^b\sum_{k,l\in\mathbb Z}
+       |(f,g_i\mathbin{\cdot}U^kV^l)_2|^2
+      =\|f\|_2^2.
+  \end{equation}
+  The same computation with two different Schwartz vectors, by
+  polarization, gives the scalar reconstruction formula
+  \begin{equation}\label{eq:StandardHeisenbergScalarReconstruction}
+    f=\sum_{i=1}^b\sum_{k,l\in\mathbb Z}
+       (f,g_i\mathbin{\cdot}U^kV^l)_2\,
+       g_i\mathbin{\cdot}U^kV^l.
+  \end{equation}
+  All series converge in every Schwartz seminorm: the scalar products are
+  restrictions of Schwartz short-time Fourier transforms, hence decay
+  faster than every power, whereas the Schwartz seminorms of the translated
+  and modulated \(g_i\)'s grow at most polynomially.
+
+  It remains to identify \eqref{eq:StandardHeisenbergScalarReconstruction}
+  with the module formula.  If \(W^{k,l}=U^kV^l\), then
+  \eqref{eq:HeisenbergModuleInnerProductCoefficients} and
+  \(R_{(W^{k,l})^*}^*=R_{W^{k,l}}\) give
+  \[
+    \tau\!\left((W^{k,l})^*
+       \langle g_i,f\rangle_\theta\right)
+      =(R_{(W^{k,l})^*}f,g_i)_2
+      =(f,R_{W^{k,l}}g_i)_2.
+  \]
+  Expanding \(g_i\langle g_i,f\rangle_\theta\) in its rapidly decreasing
+  Fourier series therefore gives exactly the \(i\)-th summand of
+  \eqref{eq:StandardHeisenbergScalarReconstruction}.  This proves
+  \eqref{eq:StandardHeisenbergExplicitParsevalIdentity}.
+\end{proof}
+
 \begin{theorem}[Special lattice completion]
   \label{thm:StandardHeisenbergCompletion}
   The norm
@@ -37550,52 +37656,30 @@ The series is rapidly decreasing, so it belongs to
   annihilates the dense span of all left inner products.  This proves
   \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}.
 
-  Since \(B_{m,n}\) is unital, the identity of the completed module belongs
-  to its compact endomorphisms.  The Schwartz core is dense in the module,
-  and the estimate
-  \[
-    \|\Theta_{\xi,\eta}-\Theta_{\xi',\eta'}\|
-    \leq
-    \|\xi-\xi'\|\,\|\eta\|
-      +\|\xi'\|\,\|\eta-\eta'\|
-  \]
-  shows that finite-rank operators whose entries lie in the Schwartz core
-  are dense in the compact endomorphisms.  We may therefore choose
-  \(\xi_1,\ldots,\xi_q\in\mathcal E_\theta^{m,n}\) so that the positive
-  operator
-  \[
-    S=\sum_{j=1}^q\Theta_{\xi_j,\xi_j}
-  \]
-  satisfies \(\|I-S\|<1\).
-
-  Under \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}, each
-  \(\Theta_{\xi_j,\xi_j}\) corresponds to the rapidly decreasing left
-  coefficient \({}_B\!\langle\xi_j,\xi_j\rangle\).  Thus \(S\) belongs to
-  the smooth torus \(B_{m,n}^\infty\).  Choosing the two generators of
-  \(D^\circ\) identifies this algebra with a smooth rotation algebra (the
-  parameter is computed explicitly below).  It is positive and invertible,
-  so spectral invariance and holomorphic functional calculus, proved in
-  Theorem~\ref{thm:SmoothSpectralInvariance}, give
-  \(S^{-1/2}\in B_{m,n}^\infty\).  The smooth left action preserves
-  \(\mathcal E_\theta^{m,n}\), hence
-  \[
-    e_j=S^{-1/2}\xi_j\in\mathcal E_\theta^{m,n}.
-  \]
-  These Schwartz vectors satisfy
+  Let \(e_1,\ldots,e_b\) be the explicit Schwartz vectors of
+  Proposition~\ref{prop:StandardHeisenbergExplicitParsevalFrame}.
+  Equation~\eqref{eq:StandardHeisenbergExplicitParsevalIdentity} extends by
+  continuity from the dense Schwartz core to the completion and says
   \begin{equation}\label{eq:StandardHeisenbergFiniteFrame}
-    \sum_{j=1}^q\Theta_{e_j,e_j}=I.
+    \sum_{j=1}^b\Theta_{e_j,e_j}=I.
   \end{equation}
   The map
   \[
-    E_\theta^{m,n}\longrightarrow A_\theta^q,
+    E_\theta^{m,n}\longrightarrow A_\theta^b,
     \qquad
     \xi\longmapsto
        (\langle e_1,\xi\rangle_\theta,\ldots,
-        \langle e_q,\xi\rangle_\theta)
+        \langle e_b,\xi\rangle_\theta)
   \]
-  identifies the module with the range of the projection
-  \((\langle e_i,e_j\rangle_\theta)_{i,j}\in M_q(A_\theta)\).
-  Hence it is finitely generated projective.
+  is isometric by the Parseval identity.  Its adjoint is
+  \((a_j)\mapsto\sum_je_ja_j\), and their two compositions are the identity
+  on the module and the matrix
+  \[
+    p=(\langle e_i,e_j\rangle_\theta)_{i,j}\in M_b(A_\theta),
+    \qquad p=p^*=p^2,
+  \]
+  respectively.  Thus the map identifies the module with \(pA_\theta^b\),
+  and the module is finitely generated projective.
 \end{proof}
 
 \begin{corollary}[Schwartz Parseval frame]
@@ -37604,14 +37688,20 @@ The series is rapidly decreasing, so it belongs to
   Parseval module frame contained in its Schwartz core.  For the basic
   module \(E_\theta^{0,1}\), whose Schwartz core is
   \(\mathcal S(\mathbb R)\), this is equivalently a multi-window Parseval
-  Gabor frame for the lattice
-  \(\mathbb Z\times\theta\mathbb Z\).
+  Gabor frame
+  \[
+    \{M_kT_{l\theta}e_i:
+       k,l\in\mathbb Z,\ i=1,\ldots,b\}
+  \]
+  for the time--frequency lattice
+  \(\theta\mathbb Z\times\mathbb Z\), with coordinates ordered as
+  \((\textnormal{translation},\textnormal{modulation})\).
 \end{corollary}
 
 \begin{proof}
-  The vectors \(e_1,\ldots,e_q\) constructed in the proof of
-  Theorem~\ref{thm:StandardHeisenbergCompletion} belong to the Schwartz
-  core and satisfy \eqref{eq:StandardHeisenbergFiniteFrame}.  For
+  Proposition~\ref{prop:StandardHeisenbergExplicitParsevalFrame} and
+  Theorem~\ref{thm:StandardHeisenbergCompletion} give the Schwartz frame and
+  \eqref{eq:StandardHeisenbergFiniteFrame}.  For
   \((m,n)=(0,1)\), the lattice realization of the fundamental identity
   identifies this equality with the multi-window Parseval reconstruction
   identity on \(L^2(\mathbb R)\).  For a general pair \((m,n)\), the
@@ -37630,24 +37720,24 @@ The series is rapidly decreasing, so it belongs to
 \end{proposition}
 
 \begin{proof}
-  Let \(e_1,\ldots,e_q\) be the finite Parseval frame constructed in
+  Let \(e_1,\ldots,e_b\) be the explicit finite Parseval frame in
   \eqref{eq:StandardHeisenbergFiniteFrame}.  Under
   \eqref{eq:StandardHeisenbergLeftCompactIsomorphism}, its frame identity
   is
   \[
-    \sum_{j=1}^q{}_B\!\langle e_j,e_j\rangle=I_{B_{m,n}}.
+    \sum_{j=1}^b{}_B\!\langle e_j,e_j\rangle=I_{B_{m,n}}.
   \]
   Apply \(\tau_B\) and use
   \eqref{eq:StandardHeisenbergLeftInnerProductTrace}:
   \begin{equation}\label{eq:StandardHeisenbergFrameL2Mass}
-    1=\frac1r\sum_{j=1}^q\|e_j\|_2^2.
+    1=\frac1r\sum_{j=1}^b\|e_j\|_2^2.
   \end{equation}
   On the other hand, the trace of a finite-rank module operator gives
   \begin{align*}
     \operatorname{Tr}_{E_\theta^{m,n}}(I)
-      &=\sum_{j=1}^q
+      &=\sum_{j=1}^b
           \tau(\langle e_j,e_j\rangle_\theta)\\
-      &=\sum_{j=1}^q\|e_j\|_2^2=r,
+      &=\sum_{j=1}^b\|e_j\|_2^2=r,
   \end{align*}
   where the second equality is the identity coefficient in
   \eqref{eq:HeisenbergModuleInnerProductCoefficients}.  Both that identity
@@ -37805,13 +37895,13 @@ and put
   completion with an imprimitivity bimodule and this left algebra with the
   compact right-module endomorphisms.
 
-  For the smooth statement, use the Schwartz Parseval frame
-  \(e_1,\ldots,e_q\) of
+  For the smooth statement, use a Schwartz Parseval frame
+  \(e_1,\ldots,e_b\) from
   Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}.  Its analysis
   map identifies the smooth module with
-  \(p(A_\theta^\infty)^q\), and therefore identifies its
+  \(p(A_\theta^\infty)^b\), and therefore identifies its
   \(A_\theta^\infty\)-linear endomorphisms with
-  \(pM_q(A_\theta^\infty)p\).  Every element of this corner is a finite sum
+  \(pM_b(A_\theta^\infty)p\).  Every element of this corner is a finite sum
   of rank-one operators \(\Theta_{e_i a_{ij},e_j}\), with
   \(a_{ij}\in A_\theta^\infty\).  By the fundamental identity, each such
   operator is left multiplication by the Schwartz coefficient
@@ -38166,11 +38256,20 @@ two-dimensional setting follows from a single trace inequality.
   with \(\omega_j^*=-\omega_j\) by Hermitian compatibility.  It follows
   from Proposition~\ref{prop:CurvatureModuleLinear} that the curvature is
   module-linear.  To verify boundedness without any primitivity assumption,
-  use the Schwartz Parseval frame of
+  use the Schwartz Parseval frame
+  \(e_1,\ldots,e_b\) of
   Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}: its analysis
-  map identifies the smooth module with \(p(A_\theta^\infty)^q\), so every
-  smooth module-linear endomorphism belongs to
-  \(pM_q(A_\theta^\infty)p\subseteq pM_q(A_\theta)p\).  Consequently
+  map identifies the smooth module with \(p(A_\theta^\infty)^b\).  More
+  explicitly, if \(S\) is an \(A_\theta^\infty\)-linear endomorphism of the
+  smooth module, then its frame-coordinate matrix is
+  \[
+    \bigl(\langle e_i,Se_j\rangle_\theta\bigr)_{i,j}
+       \in pM_b(A_\theta^\infty)p,
+  \]
+  and Parseval reconstruction shows that this matrix represents \(S\).
+  Hence every such endomorphism extends adjointably to the completion and
+  belongs to
+  \(pM_b(A_\theta^\infty)p\subseteq pM_b(A_\theta)p\).  Consequently
   \[
     F_{12}\in
       \operatorname{End}_{A_\theta^\infty}
@@ -38193,9 +38292,15 @@ two-dimensional setting follows from a single trace inequality.
       \leq\operatorname{Tr}_E(I)\operatorname{Tr}_E(H^2)
       =(m+n\theta)\mathcal Y(\nabla).
   \]
-  This proves \eqref{eq:HeisenbergCurvatureEnergyMinimum}.  Equality in
-  Cauchy--Schwarz holds precisely when \(H\) is a scalar multiple of the
-  identity.  Its trace fixes that scalar to
+  This proves \eqref{eq:HeisenbergCurvatureEnergyMinimum}.  For completeness,
+  put \(c=\operatorname{Tr}_E(H)/\operatorname{Tr}_E(I)\).  Then
+  \[
+    \operatorname{Tr}_E((H-cI)^2)
+      =\operatorname{Tr}_E(H^2)
+       -\frac{\operatorname{Tr}_E(H)^2}{\operatorname{Tr}_E(I)}.
+  \]
+  Equality therefore holds exactly when the positive element
+  \((H-cI)^2\) has trace zero.  Faithfulness gives \(H=cI\).  Its trace fixes that scalar to
   \(n/(2\pi(m+n\theta))\), proving the equality statement.
 \end{proof}
 
@@ -38218,10 +38323,10 @@ standard Heisenberg modules.
 The framework is the right-module translation of Latr\'emoli\`ere's metrized
 quantum vector bundles
 \cite[Definition~1.5 and Theorem~6.11]{Latremoliere2020Heisenberg}.  Our proof
-of compactness approximates a finite continuous module frame by Schwartz
-vectors and uses the resulting invertible frame operator.
-This gives a shorter argument in the present
-setting and keeps every convention compatible with Chapters~71--72.
+of compactness uses the explicit smooth Parseval frame constructed in
+Chapter~71.  It therefore gives an exact finite reconstruction, with no
+approximate frame operator or spectral-invariance step, and keeps every
+convention compatible with Chapters~71--72.
 
 \section{The right-module metric axioms}
 
@@ -38513,41 +38618,35 @@ the same compactness principle as Latr\'emoli\`ere's Theorem~6.11, but the
 finite projective model makes it transparent: finitely many Schwartz vectors convert
 module vectors into finitely many elements of compact \(L_\theta\)-balls.
 
-\begin{lemma}[An invertible frame operator with Schwartz vectors]
+\begin{lemma}[A smooth finite Parseval frame]
 \label{lem:SmoothFiniteFrameHeisenberg}
   The module \(E_\theta^{m,n}\) admits vectors
   \(e_1,\ldots,e_N\in\mathcal E_\theta^{m,n}\) such that
   \[
-    F=\sum_{k=1}^N\Theta_{e_k,e_k},\qquad
+    \sum_{k=1}^N\Theta_{e_k,e_k}=I,\qquad
     \Theta_{u,v}(\xi)=u\langle v,\xi\rangle_\theta,
-    \qquad \|F-I\|<\tfrac12.
   \]
-  In particular \(F\) is invertible and
   \begin{equation}\label{eq:SmoothFiniteFrameReconstruction}
-    \xi=F^{-1}\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta
+    \xi=\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta
     \qquad(\xi\in E_\theta^{m,n}).
   \end{equation}
 \end{lemma}
 
 \begin{proof}
-  The continuous Hilbert module is finitely generated projective by
-  Theorem~\ref{thm:StandardHeisenbergCompletion}.  A Hilbert-module
-  realization as \(pA_\theta^N\) supplies a finite Parseval frame
-  \(f_1,\ldots,f_N\): take the images of the columns of \(p\).
-  Thus \(\sum_k\Theta_{f_k,f_k}=I\).
-  Approximate each \(f_k\) in module norm by
-  \(e_k\in\mathcal E_\theta^{m,n}\), using density.  The estimate
+  If \(n\neq0\), take the explicit compactly supported smooth vectors
+  constructed in Proposition~
+  \ref{prop:StandardHeisenbergExplicitParsevalFrame}.  That proposition
+  proves on the Schwartz core that
   \[
-    \|\Theta_{e_k,e_k}-\Theta_{f_k,f_k}\|
-      \leq\|e_k-f_k\|(\|e_k\|+\|f_k\|)
+    \xi=\sum_{k=1}^Ne_k\langle e_k,\xi\rangle_\theta.
   \]
-  follows by splitting the difference into two rank-one operators and using
-  \(\|\Theta_{u,v}\|\leq\|u\|\|v\|\).
-  Choose the finitely many approximations so that the sum of these bounds
-  is less than \(1/2\).  Then \(\|F-I\|<1/2\), and the Neumann series
-  gives an inverse in the algebra of adjointable endomorphisms.
-  The reconstruction formula follows.  No assertion that \(F^{-1}\)
-  preserves the Schwartz space is needed.
+  Each summand extends to a bounded rank-one module operator, so density of
+  the Schwartz core extends the identity to the completion.
+
+  If \(n=0\), the module is the free module \(A_\theta^m\).  Its standard
+  coordinate vectors belong to \((A_\theta^\infty)^m\) and form a finite
+  Parseval frame.  This proves both the operator identity and the displayed
+  reconstruction formula in every case.
 \end{proof}
 
 \begin{theorem}[Compactness of the canonical \(D\)-ball]
@@ -38562,7 +38661,7 @@ module vectors into finitely many elements of compact \(L_\theta\)-balls.
 \end{theorem}
 
 \begin{proof}
-  Let \(e_1,\ldots,e_N\) and \(F\) be as in
+  Let \(e_1,\ldots,e_N\) be as in
   Lemma~\ref{lem:SmoothFiniteFrameHeisenberg}, and for
   \(\xi\in\mathbb B_D\) put
   \(a_k(\xi)=\langle e_k,\xi\rangle_\theta\).  Then
@@ -38585,8 +38684,8 @@ module vectors into finitely many elements of compact \(L_\theta\)-balls.
   Given a sequence \((\xi_j)\) in \(\mathbb B_D\), a finite diagonal
   argument supplies a subsequence for which every coefficient
   \(a_k(\xi_j)\) converges in \(A_\theta\).  The reconstruction formula
-  \eqref{eq:SmoothFiniteFrameReconstruction}, together with boundedness of
-  \(F^{-1}\), then shows that \(\xi_j\) converges in \(E_\theta^{m,n}\).
+  \eqref{eq:SmoothFiniteFrameReconstruction} then shows that \(\xi_j\)
+  converges in \(E_\theta^{m,n}\).
   Thus \(\mathbb B_D\) is relatively
   compact.  It is closed because \(D_\theta^{m,n}\) is lower
   semicontinuous, and hence it is compact.
@@ -38650,24 +38749,55 @@ when \(\vartheta\) is irrational.
 \end{proposition}
 
 \begin{proof}
-Every calculation in the positivity, Moyal--Poisson, completion, connection
-and compactness arguments is valid whenever
-\(m+n\vartheta>0\).  The only use of irrationality in the analytic
-construction was the appeal to simplicity when proving fullness of the
-right inner product.  That appeal can be removed.  Let \(I\) be the closed
-span of the right inner products.  It is nonzero because
+Put \(r_\vartheta=m+n\vartheta>0\).  We check separately the points at
+which the parameter enters.  The right action calculation in
+Proposition~\ref{prop:StandardHeisenbergRightModule} uses only
+\(r_\vartheta-m=n\vartheta\), and therefore gives the relation of
+\(A_\vartheta\) for every real \(\vartheta\).  The coefficient estimates in
+Lemma~\ref{lem:HeisenbergInnerProductSchwartz} use only that
+\(h_\vartheta=r_\vartheta/n\ne0\).  The trace characterization
+\eqref{eq:HeisenbergInnerProductTraceCharacterization} then proves right
+linearity and adjoint symmetry exactly as before.  Positivity follows from
+\[
+ \tau_\vartheta(a^*\langle\xi,\xi\rangle_\vartheta a)
+   =\|\xi a\|_2^2\geq0,
+\]
+because the canonical tracial representation of every rotation algebra,
+rational or irrational, is faithful.  The Moyal--Poisson calculation and
+the fundamental identity depend only on the dual Haar measures and on the
+lattice covolume \(r_\vartheta\), so their proofs contain no irrationality
+hypothesis.
+
+We next verify fullness, which is the one place where Chapter~71 invoked
+simplicity.  Let \(I\) be the closed span of the right inner products.  It
+is a two-sided ideal and is nonzero, since
 \(\tau_\vartheta(\langle\xi,\xi\rangle_\vartheta)=\|\xi\|_2^2\) for every
 nonzero Schwartz vector \(\xi\).  Gauge covariance of the coefficient
 formula makes \(I\) invariant under the full \(\mathbb T^2\)-action.  If
-\(0\ne c\in I_+\), averaging its gauge orbit gives
-\(\tau_\vartheta(c)1\in I\).  The canonical trace is faithful for every
-rotation parameter, so \(\tau_\vartheta(c)>0\), whence \(1\in I\).  Thus
-the right inner product is full.  The identical dual-action averaging
-argument already used for the left inner product proves left fullness.
-The rest of the proof of
-Theorem~\ref{thm:StandardHeisenbergCompletion}, and then Chapters~72--73,
-goes through unchanged.  For rational \(\vartheta\) we do not use trace
-injectivity on \(K_0\), so no ordered-class conclusion is needed.
+\(0\ne c\in I_+\), its Bochner average belongs to \(I\) and Fourier
+orthogonality gives
+\[
+ \int_{\mathbb T^2}\gamma_z(c)\,dz
+   =\tau_\vartheta(c)1.
+\]
+Faithfulness of the canonical trace gives \(\tau_\vartheta(c)>0\), hence
+\(1\in I\) and \(I=A_\vartheta\).  The same argument for the dual action on
+the adjoint-lattice algebra proves left fullness.
+
+Finally, the explicit vectors of
+Proposition~\ref{prop:StandardHeisenbergExplicitParsevalFrame} are defined
+whenever \(r_\vartheta>0\), and their proof uses only
+\(|n|h_\vartheta=\operatorname{sgn}(n)r_\vartheta\).  They therefore give
+the finite Parseval identity and identify the completion with a projection
+module over \(A_\vartheta\).  The formulas for the canonical connection,
+its Hermitian compatibility and its curvature are algebraic identities in
+\(r_\vartheta\).  The proof of compactness of the \(D\)-ball uses the same
+finite Parseval frame and the harmonic-oscillator resolvent, whose confining
+coefficient is nonzero because \(r_\vartheta>0\).  This establishes every
+analytic assertion in the proposition.  At a rational parameter we make no
+ordered \(K_0\)-identification, since the injectivity argument for the trace
+used in Theorem~\ref{thm:HeisenbergModuleDimensionAndClass} is specific to
+irrational \(\vartheta\).
 \end{proof}
 
 The purpose of this chapter is to show that the norms in this expression form
@@ -38971,15 +39101,43 @@ The Hilbert-module Cauchy--Schwarz inequality and \(D\geq\|\cdot\|\) give
   k_D(\xi,\eta)\leq\|\xi-\eta\|.
 \end{equation}
 Write \(\operatorname{bn}_{\gamma^{\mathrm b}}\) for the bridge seminorm of
-the base bridge.  The \textnormal{modular reach} is
+the base bridge.  In the right-module convention of this book, the
+\textnormal{deck seminorm} associated with the chosen anchors is
+\begin{equation}\label{eq:RightModularBridgeDeckSeminorm}
+\begin{split}
+  \operatorname{dn}_\gamma(\xi,\eta)
+   =\max_{k\in J}\Bigl\{&
+      \operatorname{bn}_{\gamma^{\mathrm b}}
+       \bigl(\langle\xi,\xi_k\rangle_1,
+             \langle\eta,\eta_k\rangle_2\bigr),\\
+     &\operatorname{bn}_{\gamma^{\mathrm b}}
+       \bigl(\langle\xi_k,\xi\rangle_1,
+             \langle\eta_k,\eta\rangle_2\bigr)
+       \Bigr\}.
+\end{split}
+\end{equation}
+Both orders are required: the inner products are sesquilinear, and this
+symmetrization makes \(\operatorname{dn}_\gamma\) a seminorm on the direct
+sum of the two underlying complex vector spaces.  The
+\textnormal{modular reach} is
 \begin{equation}\label{eq:RightModularBridgeReach}
   \varrho^\sharp(\gamma)
-    =\max_{j,k\in J}
-       \operatorname{bn}_{\gamma^{\mathrm b}}
-       \bigl(\langle\xi_j,\xi_k\rangle_1,
-             \langle\eta_j,\eta_k\rangle_2\bigr),
+    =\max_{j\in J}\operatorname{dn}_\gamma(\xi_j,\eta_j).
 \end{equation}
-and the \textnormal{imprint} is
+Equivalently,
+\begin{equation}\label{eq:RightModularBridgeReachExpanded}
+\begin{split}
+ \varrho^\sharp(\gamma)=\max_{j,k\in J}\Bigl\{&
+      \operatorname{bn}_{\gamma^{\mathrm b}}
+       \bigl(\langle\xi_j,\xi_k\rangle_1,
+             \langle\eta_j,\eta_k\rangle_2\bigr),\\
+     &\operatorname{bn}_{\gamma^{\mathrm b}}
+       \bigl(\langle\xi_k,\xi_j\rangle_1,
+             \langle\eta_k,\eta_j\rangle_2\bigr)
+       \Bigr\}.
+\end{split}
+\end{equation}
+The \textnormal{imprint} is
 \begin{equation}\label{eq:RightModularBridgeImprint}
 \begin{split}
   \varpi(\gamma)=\max\Bigl\{&
@@ -39007,7 +39165,9 @@ Its length is
 \end{definition}
 
 This bridge presentation is the one used in
-\cite[Definitions~1.3--1.4]{Latremoliere2020HeisenbergConvergence}.  Passing
+\cite[Definitions~1.3--1.4]{Latremoliere2020HeisenbergConvergence}; the two
+orders in \eqref{eq:RightModularBridgeDeckSeminorm} are the right-module
+translation of the source's deck seminorm.  Passing
 to conjugate modules gives the left-module convention of that paper.  It is
 also compatible with the metrical tunnels of Chapter~61: the standard
 bridge-to-tunnel construction sends a modular bridge to a metrical tunnel
@@ -39055,9 +39215,10 @@ at most \(\delta\), and
 
 \begin{proof}
 Condition (a) is exactly the two Hausdorff bounds in the definition of the
-imprint, hence \(\varpi(\gamma)\leq\varepsilon\).  Condition (b), taking the
-maximum over all anchor and co-anchor indices, is exactly the defining
-maximum for \(\varrho^\sharp(\gamma)\), hence
+imprint, hence \(\varpi(\gamma)\leq\varepsilon\).  Condition (b), applied
+both to \((\xi,\zeta)\) and to \((\zeta,\xi)\), bounds the two terms in
+\eqref{eq:RightModularBridgeReachExpanded}.  Taking the maximum over all
+paired indices therefore gives
 \(\varrho^\sharp(\gamma)\leq\delta\).  Substitution in
 \eqref{eq:RightModularBridgeLength} gives the displayed inequality.  No
 additional completeness or density assertion is used: the graph-ball
@@ -39358,26 +39519,69 @@ For \(h=h_\vartheta\), this is exactly
 
 \begin{proof}
   Suppose first that \(n\neq0\).  Apply
-  Lemma~\ref{lem:UniformHermiteCompression} with a preliminary tolerance
-  much smaller than \(\varepsilon\).  After the common dilation, all
-  compressed ranges lie in one finite-dimensional vector space \(V_M\).
-  The \(D\)-norms on
-  \(V_M\) are uniformly equivalent and vary uniformly by Corollary~
-  \ref{cor:UniformFiniteDimensionalHeisenbergDNorms}.  Choose a finite net in
-  the \(D_{\vartheta_0}^{m,n}\)-unit ball of \(V_M\), transport its elements
-  by the inverse dilations, and divide each nonzero vector by
+  Lemma~\ref{lem:UniformHermiteCompression} with a number
+  \(0<\delta<\varepsilon/8\).  After the common dilation, all compressed
+  ranges lie in one finite-dimensional vector space \(V_M\).  Write
   \[
-    \max\{1,D_\vartheta^{m,n}(\xi)\}.
+    d_\vartheta(v)
+      =D_\vartheta^{m,n}(J_\vartheta v),
+      \qquad v\in V_M,
   \]
-  These normalized vectors are Schwartz-continuous fields and lie in the
-  appropriate \(D\)-unit balls.
+  where \(J_\vartheta:V_M\to E_\vartheta^{m,n}\) denotes the inverse of the
+  dilation identification in
+  Lemma~\ref{lem:UniformHermiteCompression}.  After shrinking \(J\),
+  Corollary~\ref{cor:UniformFiniteDimensionalHeisenbergDNorms} gives, for a
+  number \(0<\alpha<\varepsilon/16\),
+  \begin{equation}\label{eq:UniformAnchorFiniteDimensionalNormComparison}
+    (1-\alpha)d_{\vartheta_0}(v)
+       \leq d_\vartheta(v)
+       \leq(1+\alpha)d_{\vartheta_0}(v)
+       \qquad(v\in V_M,\ \vartheta\in J).
+  \end{equation}
+  Choose a finite \(\eta\)-net \(v_1,\ldots,v_s\) in the
+  \(d_{\vartheta_0}\)-unit ball, where
+  \(0<\eta<\varepsilon/16\), and define
+  \begin{equation}\label{eq:UniformAnchorNormalizedFields}
+    \omega_j(\vartheta)
+      =\frac{J_\vartheta v_j}
+       {\max\{1,d_\vartheta(v_j)\}}.
+  \end{equation}
+  These are Schwartz-continuous fields, because both the dilations and
+  \(d_\vartheta(v_j)\) are continuous.  By construction
+  \(D_\vartheta^{m,n}(\omega_j(\vartheta))\leq1\).
 
-  Every vector of a \(D_\vartheta^{m,n}\)-unit ball is within the preliminary
-  tolerance of its Hermite compression.  The compressed vector, after the
-  harmless factor \((1+\varepsilon)^{-1}\), belongs to the unit ball of the
-  finite-dimensional range.  Uniform equivalence of the finite-dimensional
-  norms and the chosen net then give the asserted \(\varepsilon\)-density,
-  after adding the three errors.  The coefficient assertion follows from
+  We verify density without suppressing the rescaling errors.  Let
+  \(D_\vartheta^{m,n}(\xi)\leq1\), put
+  \(y=P_{\vartheta,M}\xi\), and set \(z=y/(1+\delta)\).  Then
+  \[
+    D_\vartheta^{m,n}(z)\leq1,
+    \qquad
+    \|\xi-z\|
+      \leq\|\xi-y\|+\frac{\delta}{1+\delta}\|y\|
+      \leq2\delta.
+  \]
+  Write \(z=J_\vartheta v\), so \(d_\vartheta(v)\leq1\), and put
+  \(u=(1-\alpha)v\).  The left inequality in
+  \eqref{eq:UniformAnchorFiniteDimensionalNormComparison} gives
+  \(d_{\vartheta_0}(u)\leq1\).  Choose \(v_j\) with
+  \(d_{\vartheta_0}(u-v_j)<\eta\).  Since
+  \(d_\vartheta(v_j)\leq1+\alpha\), normalization in
+  \eqref{eq:UniformAnchorNormalizedFields} moves \(J_\vartheta v_j\) by at
+  most \(\alpha\) in \(D_\vartheta^{m,n}\).  Consequently,
+  \begin{align*}
+   \|z-\omega_j(\vartheta)\|
+    &\leq D_\vartheta^{m,n}
+       (z-\omega_j(\vartheta))\\
+    &\leq d_\vartheta(v-u)+d_\vartheta(u-v_j)+\alpha\\
+    &\leq \alpha+(1+\alpha)\eta+\alpha.
+  \end{align*}
+  Thus
+  \[
+    \|\xi-\omega_j(\vartheta)\|
+      \leq2\delta+2\alpha+(1+\alpha)\eta<\varepsilon
+  \]
+  after decreasing the three preliminary constants if necessary.  This
+  proves the uniform density assertion.  The coefficient assertion follows from
   Lemma~\ref{lem:ContinuousHeisenbergModuleCoefficients}.  This is the
   right-module form of
   \cite[Lemma~4.3]{Latremoliere2020HeisenbergConvergence}.
@@ -39393,9 +39597,12 @@ For \(h=h_\vartheta\), this is exactly
     \mu(\phi)D_\vartheta^{m,0}(\xi)\), uniformly in \(\vartheta\).
   Gauge convolution commutes with the two derivations, so it does not
   increase the connection part of the \(D\)-norm.  Its range lies in the
-  fixed finite Fourier support of \(\phi\).  Finite-dimensional continuity,
-  followed by the same finite-net and normalization argument used above,
-  completes the free case.
+  fixed finite Fourier support of \(\phi\).  On this common
+  finite-dimensional range, use
+  \eqref{eq:UniformAnchorFiniteDimensionalNormComparison}--
+  \eqref{eq:UniformAnchorNormalizedFields} with the Fourier cutoff in place
+  of \(P_{\vartheta,M}\).  The same three displayed estimates prove density
+  and continuity, and hence complete the free case.
 \end{proof}
 
 By \eqref{eq:ModularMKDominatedByModuleNorm}, the same anchor fields have
@@ -39478,7 +39685,11 @@ inner products through bridges between the base tori.
   Equip this base bridge with anchors
   \((\omega_j(\vartheta))_{j\in F}\) and co-anchors
   \((\omega_j(\vartheta_l))_{j\in F}\).  Their modular reach is less than
-  \(\varepsilon/2\).  Their Hilbert-module norm density and
+  \(\varepsilon/2\): indeed, for fixed \(j\), the two terms in
+  \(\operatorname{dn}_{\gamma_l}
+    (\omega_j(\vartheta),\omega_j(\vartheta_l))\)
+  are indexed by \(k\in F\), and they are exactly the estimates above with
+  the ordered pairs \((j,k)\) and \((k,j)\).  Their Hilbert-module norm density and
   \eqref{eq:ModularMKDominatedByModuleNorm} show that the imprint is less
   than \(\varepsilon/2\).  Therefore the resulting modular bridge
   \(\gamma_l\) satisfies
@@ -39518,9 +39729,20 @@ The main results are the specializations to the real line of the sampling and
 periodization theorems of Jakobsen--Luef
 \cite[Theorems~3.2, 4.2 and 6.1]{JakobsenLuef2019}.  We retain Hilbert-space
 inner products linear in the first variable.  The coefficient matrices below
-are therefore left-module matrices; passage to the opposite algebra gives
-the right-module convention used in Chapters~71--75 without changing
-idempotency, self-adjointness or norms.
+are therefore left-module matrices.  The conversion to the right-module
+convention is not entrywise: if \(A\) is a \(C^*\)-algebra, the canonical
+*-anti-isomorphism \(A\to A^{\mathrm{op}}\) induces the *-isomorphism
+\begin{equation}\label{eq:MatrixOppositeTranspose}
+ \mathfrak o_r:M_r(A)\longrightarrow M_r(A^{\mathrm{op}}),
+ \qquad
+ \mathfrak o_r((a_{ij}))=(a_{ji}^{\mathrm{op}}).
+\end{equation}
+Indeed, transposition reverses the order of matrix multiplication while
+passage to \(A^{\mathrm{op}}\) reverses the order of the entries.  Thus
+\(\mathfrak o_r\) preserves products, adjoints, projections and norms.  This
+map, together with the explicit generator identification below, is used
+whenever a sampled left coefficient matrix is regarded as a right-module
+Gram projection.
 
 \section{Three realizations of a rational torus}
 
@@ -39570,6 +39792,44 @@ indices are read modulo \(M\) and \(N\).  Let
 \]
 The superscripts label concrete representations; they do not denote
 unitizations or positive cones.
+
+Write
+\[
+ \mathsf U_\vartheta=T_1,\qquad
+ \mathsf V_\vartheta=M_\vartheta
+\]
+in the real-line representation, and use the analogous symbols for the
+discrete and finite representations.  Since
+\(\mathsf V_\vartheta\mathsf U_\vartheta
+ =e^{2\pi i\vartheta}\mathsf U_\vartheta\mathsf V_\vartheta\), the formulas
+\begin{equation}\label{eq:SamplingOppositeGeneratorIdentification}
+ \iota_\vartheta(U)=\mathsf U_\vartheta^{\mathrm{op}},
+ \qquad
+ \iota_\vartheta(V)=(\mathsf V_\vartheta^{-1})^{\mathrm{op}}
+\end{equation}
+define a *-isomorphism
+\[
+ \iota_\vartheta:A_\vartheta
+   \xrightarrow{\ \simeq\ }(A_\vartheta^{\mathbb R})^{\mathrm{op}}.
+\]
+To verify the relation rather than infer it from the parameter, observe that
+\[
+ (\mathsf V_\vartheta^{-1})^{\mathrm{op}}
+ \mathsf U_\vartheta^{\mathrm{op}}
+ =(\mathsf U_\vartheta\mathsf V_\vartheta^{-1})^{\mathrm{op}}
+ =e^{2\pi i\vartheta}
+   (\mathsf V_\vartheta^{-1}\mathsf U_\vartheta)^{\mathrm{op}}
+ =e^{2\pi i\vartheta}
+   \mathsf U_\vartheta^{\mathrm{op}}
+   (\mathsf V_\vartheta^{-1})^{\mathrm{op}}.
+\]
+For the discrete and finite concrete coefficient algebras, which may be
+quotients of the full rational rotation algebra, the same formulas instead
+define their right opposite presentations: the right generators are
+\(\mathsf U_\vartheta^{\mathrm{op}}\) and
+\((\mathsf V_\vartheta^{-1})^{\mathrm{op}}\).  In particular, the first
+Fourier coordinate on the right is translation and the second is negative
+modulation.  This sign will also be built into the transported connection.
 
 \begin{proposition}\label{prop:ThreeRationalTorusRealizations}
   In each of the three representations, the two lattice generators satisfy
@@ -40085,26 +40345,216 @@ This presentation is not dimension-minimal.  Its purpose is to make the
 sampling mesh and period exactly the two scales occurring in
 Lemma~\ref{lem:FiniteHeisenbergSamplingReconstruction}.
 
+\section{Fourier transport of the basic module}
+
+The real-line lattice in the sampling theorem is not the lattice acting in
+the basic right module with the same windows.  We now construct the required
+intertwiner explicitly.
+
+\begin{proposition}[The two lattices cannot share arbitrary windows]
+\label{prop:BasicHeisenbergLatticeMismatchCounterexample}
+Fix \(\theta\in(0,1)\) and choose \(d\) with \(\theta<d<1\).  There exists
+\(g\in C_C^\infty(\mathbb R)\) such that
+\[
+ \{M_kT_{l\theta}g:k,l\in\mathbb Z\}
+\]
+is a Parseval frame for \(L^2(\mathbb R)\), whereas
+\[
+ \{M_{\theta l}T_kg:k,l\in\mathbb Z\}
+\]
+is not even complete.  Thus an identification between the two realizations
+must transport the windows as well as the lattice.
+\end{proposition}
+
+\begin{proof}
+Choose \(\phi\in C_C^\infty(\mathbb R)\), supported in an interval \(I\) of
+length \(d\), positive on the interior of \(I\).  Since \(d>\theta\), the
+translates of that interior by \(\theta\mathbb Z\) cover \(\mathbb R\).
+Consequently
+\[
+ H(x)=\sum_{l\in\mathbb Z}|\phi(x-l\theta)|^2
+\]
+is a positive smooth \(\theta\)-periodic function.  Put
+\(g=\phi H^{-1/2}\).  Then
+\begin{equation}\label{eq:LatticeMismatchPartition}
+ \sum_{l\in\mathbb Z}|g(x-l\theta)|^2=1
+ \qquad(x\in\mathbb R).
+\end{equation}
+For fixed \(l\), the function \(T_{l\theta}g\) is supported in an interval
+of length \(d<1\).  Extend it by zero to any containing interval of length
+one.  Parseval's identity for the exponentials \(e^{2\pi ikx}\) gives
+\[
+ \sum_{k\in\mathbb Z}
+  |(f,M_kT_{l\theta}g)_2|^2
+  =\int_{\mathbb R}|f(x)|^2|g(x-l\theta)|^2\,dx .
+\]
+Summing in \(l\) and using
+\eqref{eq:LatticeMismatchPartition} proves the Parseval identity for the
+first system.
+
+Every vector \(M_{\theta l}T_kg\) in the second system is supported in
+\(I+k\).  Because \(d<1\), the union
+\(\bigcup_{k\in\mathbb Z}(I+k)\) leaves a nonempty open interval in each
+period.  Any nonzero \(L^2\)-function supported in one of those gaps is
+orthogonal to the entire second system.  Hence that system is incomplete.
+\end{proof}
+
+\begin{proposition}[Exact transport between the two Gabor realizations]
+\label{prop:FourierTransportBasicHeisenbergModule}
+Let
+\[
+ (\mathscr Ff)(\xi)=\int_{\mathbb R}f(x)e^{-2\pi ix\xi}\,dx
+\]
+be the unitary Fourier transform.  If \(E_\theta^{0,1}\) is the standard
+right module of Chapter~71, then
+\[
+ \widetilde E_\theta=\mathscr F(E_\theta^{0,1})
+\]
+is the same abstract right Hilbert \(A_\theta\)-module in the realization
+\begin{equation}\label{eq:TransportedBasicRightAction}
+ f\mathbin{\cdot}U=T_1f,\qquad
+ f\mathbin{\cdot}V=M_{-\theta}f.
+\end{equation}
+Its inner product is defined by
+\begin{equation}\label{eq:TransportedBasicInnerProduct}
+ \langle\mathscr F\xi,\mathscr F\eta\rangle_\theta^{\sim}
+   =\langle\xi,\eta\rangle_\theta.
+\end{equation}
+Under the isomorphism
+\eqref{eq:SamplingOppositeGeneratorIdentification}, its scalar Gabor orbit
+is the sampling lattice
+\(\mathbb Z\times\theta\mathbb Z\), with the second index reversed.
+
+The canonical connection is transported to
+\begin{equation}\label{eq:FourierTransportedCanonicalConnection}
+ \widetilde\nabla_1
+   =\mathscr F\nabla_1\mathscr F^{-1}=ix,\qquad
+ \widetilde\nabla_2
+   =\mathscr F\nabla_2\mathscr F^{-1}
+    =-\frac1{2\pi\theta}\frac d{dx}.
+\end{equation}
+It satisfies the Leibniz identities for the action
+\eqref{eq:TransportedBasicRightAction} and the standard derivations
+\(\delta_1,\delta_2\) of \(A_\theta\).
+\end{proposition}
+
+\begin{proof}
+For \(x,\omega\in\mathbb R\), direct changes of variables give
+\begin{equation}\label{eq:FourierTranslationModulationConjugacy}
+ \mathscr FT_x\mathscr F^{-1}=M_{-x},
+ \qquad
+ \mathscr FM_\omega\mathscr F^{-1}=T_\omega.
+\end{equation}
+The standard basic module has \(R_U=M_1\) and \(R_V=T_\theta\).
+Conjugating these two operators by \(\mathscr F\) gives
+\eqref{eq:TransportedBasicRightAction}.  We check the right-module relation:
+\[
+ T_1M_{-\theta}
+   =e^{2\pi i\theta}M_{-\theta}T_1.
+\]
+Thus
+\((f\mathbin{\cdot}V)\mathbin{\cdot}U
+ =e^{2\pi i\theta}(f\mathbin{\cdot}U)\mathbin{\cdot}V\), exactly as
+required.  Definition~\eqref{eq:TransportedBasicInnerProduct} makes
+\(\mathscr F\) a unitary right Hilbert-module map by construction.
+
+For \(k,l\in\mathbb Z\),
+\[
+ \mathscr F(M_kT_{l\theta}\xi)
+   =T_kM_{-l\theta}\mathscr F\xi
+   =e^{-2\pi ikl\theta}M_{-l\theta}T_k\mathscr F\xi.
+\]
+As \(l\) ranges over \(\mathbb Z\), these are precisely the shifts of
+\(\mathbb Z\times\theta\mathbb Z\).  The phase has absolute value one and
+therefore changes neither frame bounds nor the frame operator.  Formula
+\eqref{eq:SamplingOppositeGeneratorIdentification} records the corresponding
+right-algebra labels: \(U\) acts by translation and \(V\) by negative
+modulation.
+
+Finally,
+\[
+ \mathscr F(f')(\xi)=2\pi i\xi\,\mathscr Ff(\xi),
+ \qquad
+ \mathscr F(xf)(\xi)=\frac{i}{2\pi}(\mathscr Ff)'(\xi).
+\]
+Since the original basic connection is
+\(\nabla_1=(2\pi)^{-1}d/dx\) and
+\(\nabla_2=i\theta^{-1}x\), these identities prove
+\eqref{eq:FourierTransportedCanonicalConnection}.  The Leibniz rules can
+also be checked directly on the two generators:
+\[
+ [ix,T_1]=iT_1,\qquad [ix,M_{-\theta}]=0,
+\]
+and
+\[
+ \left[-\frac1{2\pi\theta}\frac d{dx},T_1\right]=0,\qquad
+ \left[-\frac1{2\pi\theta}\frac d{dx},M_{-\theta}\right]
+   =iM_{-\theta}.
+\]
+These are precisely the four generator identities for
+\(\delta_1(U)=iU\), \(\delta_1(V)=0\),
+\(\delta_2(U)=0\), and \(\delta_2(V)=iV\).
+\end{proof}
+
+\begin{corollary}[Transport of Parseval windows]
+\label{cor:FourierTransportParsevalWindows}
+If \(e_1,\ldots,e_r\) is a Schwartz Parseval module frame of
+\(E_\theta^{0,1}\), then
+\[
+ g_i=\mathscr Fe_i,\qquad i=1,\ldots,r,
+\]
+is a Schwartz Parseval multi-window Gabor frame for
+\(\mathbb Z\times\theta\mathbb Z\).  Its right-module Gram projection is
+obtained from the left Gabor coefficient projection by first applying
+\(\mathfrak o_r\) from \eqref{eq:MatrixOppositeTranspose} and then
+\(\iota_\theta^{-1}\) entrywise.
+\end{corollary}
+
+\begin{proof}
+The first assertion follows from the scalar Parseval identity and the
+unitarity of \(\mathscr F\), using the orbit calculation in the preceding
+proof.  For the last assertion, the left coefficient
+\((g_j,\pi(\lambda)g_i)_2\) becomes, after reversing the two matrix indices
+and passing to the opposite algebra, the Fourier coefficient of the
+right-module inner product
+\(\langle g_i,g_j\rangle_\theta^{\sim}\).
+Equation~\eqref{eq:MatrixOppositeTranspose} is exactly the matrix operation
+which preserves multiplication and adjoints, and
+\eqref{eq:SamplingOppositeGeneratorIdentification} restores the abstract
+generators \(U,V\).
+\end{proof}
+
 \section{Stability under a change of parameter}
 
 Let \(\theta\in(0,1)\setminus\mathbb Q\), put
-\(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\), and let
-\(\mathbf g\in\mathcal S(\mathbb R)^r\) be the Schwartz Parseval tuple
-provided by Corollary~\ref{cor:StandardHeisenbergSchwartzParsevalFrame}
-for the basic module \(E_\theta^{0,1}\).
+\(\Lambda_\theta=\mathbb Z\times\theta\mathbb Z\).  Let
+\(\mathbf e=(e_1,\ldots,e_r)\) be the explicit Schwartz Parseval frame of
+\(E_\theta^{0,1}\) supplied by
+Proposition~\ref{prop:StandardHeisenbergExplicitParsevalFrame}, and put
+\begin{equation}\label{eq:TransportedSamplingWindows}
+ \mathbf g=(g_1,\ldots,g_r)
+   =(\mathscr Fe_1,\ldots,\mathscr Fe_r).
+\end{equation}
+By Corollary~\ref{cor:FourierTransportParsevalWindows},
+\(\mathbf g\) is a Parseval tuple for \(\Lambda_\theta\).
 
 \begin{lemma}[The class selected by the real-line lattice]
 \label{lem:RealLineGaborLatticeSelectsBasicModule}
 Let
 \[
- p=\mathbf E_{\Lambda_\theta}(\mathbf g,\mathbf g)
-   \in M_r(A_\theta)
+ P=\mathbf E_{\Lambda_\theta}(\mathbf g,\mathbf g)
+   \in M_r(A_\theta^{\mathbb R})
 \]
-be the frame projection.  Then
+be the left Gabor frame projection, and define the right-module projection
+\begin{equation}\label{eq:TransportedBasicGramProjection}
+ p=(\iota_\theta^{-1})^{(r)}
+      \bigl(\mathfrak o_r(P)\bigr)\in M_r(A_\theta).
+\end{equation}
+Then
 \[
  (\tau\otimes\operatorname{Tr}_r)(p)=\theta,
 \]
-and the analysis map identifies \(pA_\theta^r\) with
+and the transported analysis map identifies \(pA_\theta^r\) with
 \(E_\theta^{0,1}\).  In particular, the fixed real-line lattice used in
 Chapters~76--80 does not represent an arbitrary
 \(E_\theta^{m,n}\).
@@ -40123,12 +40573,13 @@ the adjoint lattice, gives
  \sum_{j=1}^r\|g_j\|_2^2
    =\operatorname{covol}(\Lambda_\theta)=\theta.
 \]
-For \((m,n)=(0,1)\), the right action and the coefficient inner product of
-Chapter~71 are precisely those of the lattice
-\(\Lambda_\theta\).  The Parseval reconstruction identity therefore makes
-the Gabor analysis map a unitary right-module map from
-\(E_\theta^{0,1}\) onto \(pA_\theta^r\), as in the proof of
-Theorem~\ref{thm:StandardHeisenbergCompletion}.  The final assertion also
+The lattice action is not literally the action of Chapter~71 with unchanged
+windows.  Proposition~\ref{prop:FourierTransportBasicHeisenbergModule} and
+Corollary~\ref{cor:FourierTransportParsevalWindows} give the required unitary
+transport, while \eqref{eq:TransportedBasicGramProjection} performs the
+opposite-algebra conversion.  Hence the transported Gabor analysis map is a
+unitary right-module map from \(E_\theta^{0,1}\) onto \(pA_\theta^r\).
+The final assertion also
 follows numerically: the trace of \(E_\theta^{m,n}\) is
 \(m+n\theta\), which equals \(\theta\) only for \((m,n)=(0,1)\) because
 \(\theta\) is irrational.
@@ -40361,17 +40812,23 @@ define the finite tuple
 
 \begin{theorem}[Finite generator approximation]
   \label{thm:FiniteHeisenbergGeneratorApproximation}
-  For all sufficiently large \(n\), the coefficient matrix
-  \begin{equation}\label{eq:FiniteHeisenbergIdempotent}
-    e_n^{\mathrm{fin}}
+  For all sufficiently large \(n\), the left coefficient matrix
+  \begin{equation}\label{eq:FiniteHeisenbergLeftIdempotent}
+    P_n^{\mathrm{fin}}
       =\mathbf E_{\Lambda_{d_n}}
          (\mathbf g_n^{\mathrm{fin}},
           \mathbf g_n^{\mathrm{fin}})
       \in M_r(A_{\vartheta_n}^{(d_n)})
   \end{equation}
-  is a self-adjoint projection and hence defines a finitely generated
-  projective Hilbert module over the finite-dimensional algebra
-  \(A_{\vartheta_n}^{(d_n)}\).
+  is a self-adjoint projection.  Put
+  \begin{equation}\label{eq:FiniteHeisenbergIdempotent}
+   B_n=(A_{\vartheta_n}^{(d_n)})^{\mathrm{op}},
+   \qquad
+   e_n^{\mathrm{fin}}=\mathfrak o_r(P_n^{\mathrm{fin}})
+      \in M_r(B_n).
+  \end{equation}
+  Then \(e_n^{\mathrm{fin}}\) is a self-adjoint projection and defines a
+  finitely generated projective right Hilbert \(B_n\)-module.
 
   Put
   \begin{align}
@@ -40386,22 +40843,26 @@ define the finite tuple
     \|\mathbf k_n-\mathbf g\|_{S_0^r}
        \longrightarrow0.
   \end{equation}
-  Consequently, after viewing the reconstructed vectors in the fixed basic
-  irrational Heisenberg module \(E_\theta^{0,1}\),
+  Consequently, after transporting the reconstructed vectors back to the
+  standard realization of the basic irrational Heisenberg module,
   \begin{equation}\label{eq:FiniteGeneratorModuleNormConvergence}
-    \|\mathbf k_n-\mathbf g\|_{E_\theta^{0,1}}
+    \|\mathscr F^{-1}\mathbf k_n-\mathbf e\|_{E_\theta^{0,1}}
        \longrightarrow0.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
   Apply the Parseval form of Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization}
-  to \(\mathbf g_{\vartheta_n}^{\mathrm P}\); this gives the projection
-  \eqref{eq:FiniteHeisenbergIdempotent}.
+  to \(\mathbf g_{\vartheta_n}^{\mathrm P}\); this gives the left projection
+  \eqref{eq:FiniteHeisenbergLeftIdempotent}.  Equation
+  \eqref{eq:MatrixOppositeTranspose} then proves directly that
+  \(e_n^{\mathrm{fin}}\) in \eqref{eq:FiniteHeisenbergIdempotent} is a
+  self-adjoint projection over \(B_n\).
 
   Since \(\mathbf g_{\vartheta_n}^{\mathrm P}\) is Parseval and exact
-  sampling--periodization preserves Parseval frames, \(e_n^{\mathrm{fin}}
-  =e_n^{\mathrm{fin}*}\) is a projection.  Since \(a_n=d_n^{1/2}\), Definition
+  sampling--periodization preserves Parseval frames,
+  \(P_n^{\mathrm{fin}}=P_n^{\mathrm{fin}*}\) is a projection.  Since
+  \(a_n=d_n^{1/2}\), Definition
   \ref{def:SamplingPeriodizationOperators} shows that multiplying the finite
   tuple by \(d_n^{1/4}=a_n^{1/2}\) removes precisely the normalization in
   \(\mathsf F_{a_n,d_n}\).  Therefore
@@ -40416,15 +40877,19 @@ define the finite tuple
   inclusion \(\mathcal S\hookrightarrow S_0\) proves
   \eqref{eq:FiniteGeneratorSZeroConvergence}.
 
-  Finally, the coefficient map
+  Finally, \(\mathscr F:E_\theta^{0,1}\to\widetilde E_\theta\) is a unitary
+  module map by Proposition~\ref{prop:FourierTransportBasicHeisenbergModule}.
+  The coefficient map
   \(S_0\times S_0\to\ell^1(\Lambda_\theta)\) is bounded, so for a constant
   depending only on a neighborhood of \(\mathbf g\),
   \[
-    \|\xi\|_{E_\theta}
-      =\|\langle\xi,\xi\rangle_\theta\|^{1/2}
+    \|\xi\|_{\widetilde E_\theta}
+      =\|\langle\xi,\xi\rangle_\theta^{\sim}\|^{1/2}
       \leq C\|\xi\|_{S_0}.
   \]
-  This proves \eqref{eq:FiniteGeneratorModuleNormConvergence}.
+  Therefore \(\mathbf k_n\to\mathbf g\) in
+  \(\widetilde E_\theta\), and applying \(\mathscr F^{-1}\) proves
+  \eqref{eq:FiniteGeneratorModuleNormConvergence}.
 \end{proof}
 
 \begin{example}[Golden-mean dimensions]
@@ -40484,10 +40949,11 @@ uniform estimate required to compare it with the continuous canonical
 connection.
 
 The coefficient matrices in Chapters~76--77 were written in the left-module
-convention of Jakobsen--Luef.  In this chapter we pass to the opposite
-coefficient algebra as explained there and then suppress the word
-``opposite''.  Thus all modules below are right modules, consistently with
-Chapters~71--75.
+convention of Jakobsen--Luef.  We now perform, rather than suppress, the
+opposite-algebra conversion from
+\eqref{eq:MatrixOppositeTranspose}--%
+\eqref{eq:SamplingOppositeGeneratorIdentification}.  All modules below are
+right modules, consistently with Chapters~71--75.
 
 \section{The finite gauge calculus}
 
@@ -40496,11 +40962,27 @@ Fix a rational factorization
   \vartheta=\frac aM=\frac bN,
   \qquad d=aN=bM,
 \]
-as in \eqref{eq:RationalSamplingFactorization}, and put
+as in \eqref{eq:RationalSamplingFactorization}.  In the concrete left
+representation put
 \[
-  B_d=A_\vartheta^{(d)},
-  \qquad U_d=\pi_d(a,0),
-  \qquad V_d=\pi_d(0,b).
+  \mathsf U_d=\pi_d(a,0),
+  \qquad \mathsf V_d=\pi_d(0,b).
+\]
+The right coefficient algebra and its standard generators are
+\begin{equation}\label{eq:FiniteOppositeCoefficientGenerators}
+  B_d=(A_\vartheta^{(d)})^{\mathrm{op}},
+  \qquad
+  U_d=\mathsf U_d^{\mathrm{op}},
+  \qquad
+  V_d=(\mathsf V_d^{-1})^{\mathrm{op}}.
+\end{equation}
+They satisfy, by direct calculation,
+\[
+ V_dU_d
+   =(\mathsf U_d\mathsf V_d^{-1})^{\mathrm{op}}
+   =e^{2\pi i\vartheta}
+      (\mathsf V_d^{-1}\mathsf U_d)^{\mathrm{op}}
+   =e^{2\pi i\vartheta}U_dV_d.
 \]
 The orders of \(U_d\) and \(V_d\) are respectively \(N\) and \(M\).
 
@@ -40510,7 +40992,8 @@ The orders of \(U_d\) and \(V_d\) are respectively \(N\) and \(M\).
   \[
     \{U_d^kV_d^l:(k,l)\in\mathbb Z_N\times\mathbb Z_M\}
   \]
-  is an orthogonal basis of \(B_d\) for the normalized matrix trace
+  is an orthogonal basis of \(B_d\) for the trace transported from the
+  normalized matrix trace
   \(\tau_d=d^{-1}\operatorname{Tr}\).  Consequently, for
   \((r,s)\in\mathbb Z_N\times\mathbb Z_M\), the formula
   \begin{equation}\label{eq:FiniteHeisenbergGaugeAction}
@@ -40523,14 +41006,16 @@ The orders of \(U_d\) and \(V_d\) are respectively \(N\) and \(M\).
 \end{lemma}
 
 \begin{proof}
-  A time--frequency shift \(\pi_d(x,\omega)\) has zero matrix trace unless
+  In the underlying concrete algebra a time--frequency shift
+  \(\pi_d(x,\omega)\) has zero matrix trace unless
   \(x=\omega=0\) in \(\mathbb Z_d\).  Indeed, a nonzero translation has
   zero diagonal, while for zero translation and nonzero modulation the
-  trace is a complete geometric sum.  Since \(ak=0\) in \(\mathbb Z_d\)
-  exactly when \(k=0\) in \(\mathbb Z_N\), and similarly \(bl=0\) exactly
-  when \(l=0\) in \(\mathbb Z_M\), the displayed monomials are mutually
-  orthogonal.  They span the algebra generated by \(U_d,V_d\), hence form a
-  basis.
+  trace is a complete geometric sum.  Passing to the opposite algebra and
+  replacing \(\mathsf V_d\) by its inverse do not change these traces.
+  Since \(ak=0\) in \(\mathbb Z_d\) exactly when \(k=0\) in
+  \(\mathbb Z_N\), and similarly \(bl=0\) exactly when \(l=0\) in
+  \(\mathbb Z_M\), the displayed monomials are mutually orthogonal.  They
+  span the algebra generated by \(U_d,V_d\), hence form a basis.
 
   Formula \eqref{eq:FiniteHeisenbergGaugeAction} multiplies each twisted
   Fourier monomial by a character.  It therefore respects products and
@@ -40750,10 +41235,10 @@ even though they need not preserve \(E_e\).
 
 For the sequence of Chapter~77, let
 \[
-  B_n=A_{\vartheta_n}^{(d_n)},
+  B_n=(A_{\vartheta_n}^{(d_n)})^{\mathrm{op}},
   \qquad E_n^{\mathrm{fin}}=e_n^{\mathrm{fin}}B_n^r,
 \]
-after the fixed passage to right-module coefficients.  The theorem equips
+as in \eqref{eq:FiniteHeisenbergIdempotent}.  The theorem equips
 every sufficiently large \(E_n^{\mathrm{fin}}\) with a genuine finite
 \(D\)-norm.  This closes the first, purely finite-dimensional, gap in
 Remark~\ref{rem:FiniteGeneratorVersusModularConvergence}.  It does not yet
@@ -40957,11 +41442,13 @@ and lift the centered finite sequences by
     \|\widetilde{\boldsymbol\ell}_n-\mathbf g\|_{S_0^{(1)}}
        \longrightarrow0.
   \end{equation}
-  Consequently, in the fixed basic irrational Heisenberg module,
+  Consequently, after Fourier transport back to the fixed basic irrational
+  Heisenberg module,
   \begin{equation}\label{eq:WeightedFiniteGeneratorDNormConvergence}
-    D_\theta^{0,1}(\widetilde{\mathbf k}_n-\mathbf g)
+    D_\theta^{0,1}
+      (\mathscr F^{-1}\widetilde{\mathbf k}_n-\mathbf e)
       +D_\theta^{0,1}
-         (\widetilde{\boldsymbol\ell}_n-\mathbf g)
+         (\mathscr F^{-1}\widetilde{\boldsymbol\ell}_n-\mathbf e)
        \longrightarrow0.
   \end{equation}
 \end{theorem}
@@ -40993,8 +41480,14 @@ and lift the centered finite sequences by
   these full samples.  Since
   \(\mathbf h_n^{\mathrm{fin}}=\mathbf g_n^{\mathrm{fin}}\), the two
   reconstructed tuples coincide.  This proves
-  \eqref{eq:WeightedFiniteGeneratorConvergence}.  Proposition~
-  \ref{prop:WeightedSZeroControlsContinuousDNorm} then gives
+  \eqref{eq:WeightedFiniteGeneratorConvergence}.  Fourier conjugation sends
+  the two operators in
+  \eqref{eq:FourierTransportedCanonicalConnection} back to the canonical
+  pair.  Since the Fourier transform is continuous on Schwartz space,
+  convergence in all the derivative and moment seminorms used here gives
+  convergence for the transported connection norm.  Equivalently, apply
+  Proposition~\ref{prop:WeightedSZeroControlsContinuousDNorm} after
+  \(\mathscr F^{-1}\).  This proves
   \eqref{eq:WeightedFiniteGeneratorDNormConvergence}.
 \end{proof}
 
@@ -41123,12 +41616,17 @@ The same notation is used entrywise for matrices.
 
 \begin{proof}
   Lemma~\ref{lem:CanonicalParsevalCorrection} places the actual windows
-  \(\mathbf g_{\vartheta_n}^{\mathrm P}\) used in
-  \(e_n^{\mathrm{fin}}\) in one bounded Schwartz set.  Lemma~
+  \(\mathbf g_{\vartheta_n}^{\mathrm P}\) used in the left projection
+  \(P_n^{\mathrm{fin}}\) in one bounded Schwartz set.  Lemma~
   \ref{lem:FiniteHeisenbergWeightedAliasing} therefore gives a
   uniform bound for
-  \(\|e_n^{\mathrm{fin}}\|_{1,1}^{(N_n,M_n)}\), and the unweighted part
-  dominates the operator norm.
+  \(\|P_n^{\mathrm{fin}}\|_{1,1}^{(N_n,M_n)}\).  The map
+  \(\mathfrak o_r\) transposes the matrix indices and, under
+  \eqref{eq:FiniteOppositeCoefficientGenerators}, replaces the modulation
+  index by its negative.  Centered absolute values and hence every weighted
+  coefficient norm are unchanged.  Thus the same bound holds for
+  \(e_n^{\mathrm{fin}}\), and its unweighted part dominates the operator
+  norm.
 
   On a Fourier monomial, the two forward differences are the multipliers
   \begin{align*}
@@ -41205,13 +41703,23 @@ convergence.
 
 \section{Canonical connections in Parseval-frame coordinates}
 
-In this chapter \(E=E_\theta^{0,1}\), and the Parseval frame is the same
-real-line Gabor frame fixed in Chapter~77.  This restriction is forced by
-Lemma~\ref{lem:RealLineGaborLatticeSelectsBasicModule}; it is what makes the
-finite projections \(e_n\) below converge to the continuous frame
-projection \(p\).  Let
-\(\nabla_1,\nabla_2\) be the canonical connection of Chapter~72, and denote
-that fixed smooth Parseval frame by \(g_1,\ldots,g_r\).  Thus
+In this chapter we work in the Fourier-transported realization
+\(\widetilde E_\theta=\mathscr F(E_\theta^{0,1})\) of
+Proposition~\ref{prop:FourierTransportBasicHeisenbergModule}.  We write
+\(E=\widetilde E_\theta\), suppress the tilde on its transported inner
+product, and put
+\[
+ \nabla_1=ix,\qquad
+ \nabla_2=-\frac1{2\pi\theta}\frac d{dx}.
+\]
+These are not new geometric data: \(\mathscr F^{-1}\) carries them exactly
+to the canonical connection of Chapter~72.  The fixed Parseval windows are
+the transported vectors \(g_i=\mathscr Fe_i\) from
+\eqref{eq:TransportedSamplingWindows}.  Hence they are simultaneously a
+Parseval module frame in \(E\) and a Parseval Gabor frame for the sampling
+lattice.  This explicit transport, rather than equality of the two
+lattices, is what makes the finite projections \(e_n\) below converge to the
+continuous frame projection \(p\).  Thus
 \begin{equation}\label{eq:Chapter80ParsevalReconstruction}
   \xi=\sum_{k=1}^r g_k\langle g_k,\xi\rangle_\theta
   \qquad(\xi\in E).
@@ -41243,7 +41751,8 @@ Then, on the smooth core,
     =p\delta_j(x)+\omega_jx
     \qquad(x\in p(A_\theta^\infty)^r).
 \end{equation}
-Consequently the canonical connection is the Grassmann connection
+Consequently the Fourier transport of the canonical connection is the
+Grassmann connection
 \(p\delta_j\) plus the zero-order connection matrix \(\omega_j\).
 \end{theorem}
 
@@ -41265,7 +41774,11 @@ Moreover,
 and \eqref{eq:Chapter80ParsevalReconstruction} shows that every element of
 \(pA_\theta^r\) is in the range of \(T\).  Hence \(T\) is unitary.
 
-Write \(x=T\xi\).  Hermitian compatibility of the canonical connection gives
+Write \(x=T\xi\).  Hermitian compatibility of the transported canonical
+connection, which follows either by conjugating
+Proposition~\ref{prop:CanonicalHeisenbergHermitian} by \(\mathscr F\) or by
+checking the two operators in
+\eqref{eq:FourierTransportedCanonicalConnection}, gives
 \[
  \delta_j(x_i)
   =\delta_j\langle g_i,\xi\rangle_\theta
@@ -41323,7 +41836,7 @@ zero modular-propinquity limit.
 
 For the balanced rational data of Chapter~79, write
 \[
- B_n=A_{\vartheta_n}^{(d_n)},\qquad
+ B_n=(A_{\vartheta_n}^{(d_n)})^{\mathrm{op}},\qquad
  e_n=e_n^{\mathrm{fin}},\qquad
  E_n=e_nB_n^r.
 \]
@@ -41804,9 +42317,53 @@ Then \(D_n^{\mathrm{corr}}(\eta)\leq1\), while
  \leq\sqrt2(C_0+C_2)\mu_{n,R}.
 \]
 Choose \(R\) by \eqref{eq:Chapter80SmoothingFirstMoment} and then \(n_0\)
-by \eqref{eq:Chapter80DiscreteFirstMoment}.  The continuous proof is the
-same computation with \(p,\delta_j,\omega_j\) and Haar integration; all
-coefficients are smooth, so the corresponding constants are finite.
+by \eqref{eq:Chapter80DiscreteFirstMoment}.  We finish by writing out the
+continuous argument.  Let \(S_R\) denote Haar convolution by \(\phi_R\) on
+\(A_\theta\), acting componentwise on \(A_\theta^r\), and put
+\[
+ Q_Rx=pS_Rx\qquad(x\in pA_\theta^r).
+\]
+The gauge displacement estimate for the continuous action gives
+\[
+ \|x-Q_Rx\|\leq \mu_R C_0' D_\theta^{0,1}(T^{-1}x)
+\]
+for a fixed constant \(C_0'\).  In frame coordinates the connection is
+\(\nabla_jx=p\delta_jx+\omega_jx\).  Since \(S_R\delta_j=\delta_jS_R\),
+direct expansion gives
+\begin{equation}\label{eq:Chapter80ContinuousConnectionSmoothingCommutator}
+ \nabla_j(Q_Rx)-pS_R(\nabla_jx)
+  =pS_R((1-p)(\delta_jp)x)
+    +p(\delta_jp)S_Rx
+    +\omega_jS_Rx-pS_R(\omega_jx).
+\end{equation}
+Differentiating \(p^2=p\) yields
+\[
+ p(\delta_jp)p=0,
+ \qquad p(1-p)\delta_jp=0.
+\]
+For every smooth matrix coefficient \(a\), Haar convolution satisfies
+\[
+ \|S_R(ay)-aS_Ry\|
+  \leq\mu_RL_\theta(a)\|y\|.
+\]
+Applying this estimate to the three terms in
+\eqref{eq:Chapter80ContinuousConnectionSmoothingCommutator}, exactly with
+\(a=(1-p)\delta_jp,p,\omega_j\), gives a constant \(C_2'\), independent of
+\(R\), for which
+\[
+ \|\nabla_j(Q_Rx)-pS_R(\nabla_jx)\|
+   \leq C_2'\mu_R\|x\|.
+\]
+Taking directional combinations gives
+\[
+ D_\theta^{0,1}(T^{-1}Q_Rx)
+ \leq D_\theta^{0,1}(T^{-1}x)+\sqrt2C_2'\mu_R\|x\|.
+\]
+For a vector in the continuous \(D\)-unit ball, divide \(Q_Rx\) by
+\(1+\sqrt2C_2'\mu_R\).  The resulting vector remains in that unit ball,
+lies in the radius-\(R\) Fourier space and is within
+\(\sqrt2(C_0'+C_2')\mu_R\) of \(x\).  Since \(\mu_R\to0\), this proves the
+continuous assertion with no graph-core density assumption.
 \end{proof}
 
 \section{The direct modular bridge}
@@ -42092,8 +42649,17 @@ for every nonconstant self-adjoint \(f\in V_R\) and all sufficiently large
 \[
  \max_{h\in S_R}|h|_1/J<\varepsilon y_R.
 \]
-The proof of Lemma~\ref{lem:PivotCommutator} applies verbatim to the
-rectangular regular representation and gives
+For completeness, the commutator estimate is unchanged by the rectangular
+shape for an explicit reason.  A regular Weyl word of index \(h\) sends a
+basis vector \(e_x\) to a scalar multiple of \(e_{x+h}\).  Hence its
+commutator with the diagonal pivot sends \(e_x\) to a vector of norm
+\[
+ |w_{K,J}(x+h)-w_{K,J}(x)|
+   \leq |h|_1/J.
+\]
+The no-wrap condition used in Step~4 ensures that the same index calculation
+holds in every finite rectangular block.  Taking the supremum over the
+orthonormal basis therefore gives
 \[
  \|[\omega_{K,J},\pi_n(W_n^h)]\|,
  \ \|[\omega_{K,J},\pi_\theta(W_\theta^h)]\|

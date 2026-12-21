@@ -9,7 +9,8 @@ Before doing any work in this repository:
 1. Read this file completely.
 2. Read `BOOK_CONTEXT.md` completely.
 3. Read `OPEN_TASKS.md` completely.
-4. Inspect the current version of `C_-algebras.tex`; the source file is the
+4. Read `MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md` completely.
+5. Inspect the current version of `C_-algebras.tex`; the source file is the
    authority whenever an older chat summary disagrees with it.
 
 ## Files and repository
@@ -59,6 +60,46 @@ and timestamped backups must remain untracked.
   precisely and cite the source. Do not accuse a source of error casually.
 - Paraphrase sources except for short quotations; do not reproduce large
   copyrighted passages verbatim.
+
+## Mandatory mathematical audit protocol
+
+The book is written by Codex.  The user must never be treated as the final
+mathematical checker.  Before inserting or certifying a theorem, Codex must
+perform both a constructive proof pass and a separate hostile falsification
+pass.
+
+- Treat every proposed identification of representations, modules, lattices,
+  coefficient algebras, connections, or finite models as false until an
+  explicit intertwining map has been written down and checked on every
+  generator.
+- Matching parameters, dimensions, traces, covolumes, commutation phases, or
+  K-theory classes are necessary invariants, never sufficient evidence of an
+  identification.
+- An identification involving metric or differential data must also verify
+  the inner product and every connection or derivation:
+  `J R_U J^{-1}`, `J R_V J^{-1}`, `J nabla_1 J^{-1}`, and
+  `J nabla_2 J^{-1}` must all be computed explicitly.
+- A passage to an opposite algebra must state the generator map and its effect
+  on derivation indices.  Never suppress an opposite algebra before this is
+  done.
+- Words such as "the same", "identifies", "unchanged", "equivalently",
+  "applies verbatim", and "up to convention" require the corresponding
+  formulas in the proof.  If the formulas are absent, record a proof
+  obligation instead of making the claim.
+- For every frame or sampling assertion, verify the actual orbit of the
+  windows, not only the lattice covolume.  Attempt a compact-support test and
+  a low-dimensional or finite-group test whenever applicable.
+- For every theorem, list its exact hypotheses and dependencies, check signs,
+  primitivity, torsion, left/right conventions, and the variable in which the
+  inner product is linear.
+- Do not write a later chapter on top of an open interface lemma.  A dependency
+  may be used only when it is marked `PROVED` or `SOURCE VERIFIED` in
+  `PROOF_OBLIGATIONS.md`.
+- After writing a proof, reread it from a falsification perspective: search
+  for a counterexample, test boundary and nonprimitive cases, and recompute
+  all generator formulas without relying on the prose of the first pass.
+- Compilation verifies typography, not mathematics.  Never use successful
+  compilation as evidence that a proof is correct.
 
 ## Writing style
 
