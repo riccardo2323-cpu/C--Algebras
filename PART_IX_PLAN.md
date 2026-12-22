@@ -1,8 +1,8 @@
 # Part IX plan: Curvature, Yang--Mills Theory, and Finite Approximation
 
-Status: Chapter 82 and the introduction to Part IX are written; later
-chapters remain an architectural plan, not a certification of the proposed
-new theorems.
+Status: Chapters 82--87 and the introduction to Part IX are written.  The
+classical Block A is complete; Block B remains an architectural plan, not a
+certification of the proposed new theorems.
 
 The general geometric prerequisites have been separated into Appendix B,
 **Differential-Geometric Background**.  That appendix is entirely classical
@@ -95,6 +95,8 @@ path integrals, particles, temperature or quantum fields.
 
 ### Chapter 83 -- The Connes--Rieffel Yang--Mills Functional
 
+Status: completed and internally proved.
+
 Planned content:
 
 - the general C*-dynamical-system setting and its Lie algebra of derivations;
@@ -107,9 +109,13 @@ Planned content:
 - the first variation and the noncommutative Yang--Mills equation.
 
 The chapter ends by proving that the curvature energy of Chapter 72 is
-exactly this functional in the book's normalization.
+exactly this functional in the book's normalization.  It also supplies the
+Euler--Lagrange derivation that the primary source deliberately omits, with
+the formal adjoint written explicitly for a possibly nonabelian Lie algebra.
 
 ### Chapter 84 -- Constant Curvature and the Topological Minimum
+
+Status: completed and internally proved.
 
 Planned content:
 
@@ -121,7 +127,15 @@ Planned content:
 - state precisely what Chapter 72 proves for `E_theta^{m,n}` and what the
   abstract argument adds.
 
+The completed chapter strengthens the planned inequality to an exact
+square-completion formula.  It also proves a weighted variance formula for
+the topological defect of block-diagonal constant-curvature connections and
+carefully avoids inferring nonminimality when attainment on the direct-sum
+module has not separately been established.
+
 ### Chapter 85 -- The Moduli Space of Minimizers
+
+Status: completed and internally proved for the exact scope below.
 
 Target known theorem: the Connes--Rieffel description of the gauge classes of
 minimizing compatible connections, including
@@ -145,7 +159,19 @@ Required proof components:
 Do not broaden the theorem from primitive modules to arbitrary modules until
 the factorization and multiplicity hypotheses have been checked exactly.
 
+The completed theorem concerns
+`(E_theta^{m_0,n_0})^{direct sum d}` for a primitive nonfree pair.  It proves
+the smooth finite-multiplicity CCR normal form instead of citing the general
+Stone--von Neumann integration step, computes the residual periods from the
+endomorphism Fourier derivations, and constructs magnetic holonomies whose
+joint spectrum proves the symmetric-product parametrization is a
+homeomorphism.  The extension to arbitrary projective modules is deferred
+until tensor-product connections and their gauge equivariance have been
+proved in Chapter 87.
+
 ### Chapter 86 -- Critical Yang--Mills Connections
+
+Status: completed and internally proved.
 
 Purpose: describe the full classical critical landscape, not only its global
 minimum.
@@ -162,7 +188,15 @@ Planned content, subject to complete verification against Rieffel's paper:
 No classification statement may be imported before checking rational versus
 irrational parameters, primitivity, multiplicity and smoothness hypotheses.
 
+The completed chapter proves stable-rank-one cancellation in the AT model,
+uses compact resolvent and an explicit ladder argument to obtain finite
+curvature spectrum, and derives the complete arithmetic classification and
+local finiteness of critical values.  It then identifies every nonflat
+critical stratum as a product of symmetric products.
+
 ### Chapter 87 -- Yang--Mills Theory and Morita Equivalence
+
+Status: completed and internally proved.
 
 Planned content:
 
@@ -175,6 +209,14 @@ Planned content:
 
 The mathematical Morita theorem is the content. T-duality may be mentioned
 only as a short interpretive remark.
+
+The completed chapter constructs the tensor and dual differential
+connections, proves that their transports are inverse and gauge equivariant,
+tracks the Morita-corresponding traces and the affine transformation of the
+energy, and proves covariance of critical points and minima.  It then uses
+an explicitly oriented Heisenberg equivalence to treat the free primitive
+block, obtaining `Sym^d(T^2)` for every projective module and the product
+formula for every critical stratum.
 
 ## 4. Block B: finite Yang--Mills theory and convergence
 

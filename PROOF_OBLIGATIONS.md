@@ -92,3 +92,95 @@ part after changing the twisting parameter, and restored the scalar before
 measuring the rescaling error.  The final generator-to-module-norm passage
 is now proved directly by the book's Schwartz coefficient estimates rather
 than by an unproved general assertion about the Feichtinger algebra.
+
+### P9-01: Connes--Rieffel functional and field equation
+
+Status: `PROVED`.
+
+Chapter 83 constructs compatible connections and the endomorphism trace on a
+smooth projective right module, proves curvature covariance and gauge
+invariance, and derives the first-variation formula and the equation
+`d_nabla^* F_nabla = 0`.  The proof includes the nonabelian bracket term in
+the explicit formula for the covariant adjoint and does not appeal to the
+Euler--Lagrange calculation omitted by the primary source.
+
+The convention audit verifies that the book's gauge action
+`nabla^u = u^* nabla u` is the inverse parametrization of the source action
+and leaves both curvature covariance and the functional unchanged.  On the
+two-torus the functional is exactly the curvature energy of Chapter 72, with
+value `n^2/(4 pi^2 (m+n theta))` on the canonical constant-curvature
+connection.
+
+### P9-02: topological minimum and slope defect
+
+Status: `PROVED`.
+
+Chapter 84 proves directly that the trace-curvature charge is independent of
+the compatible connection in the two-dimensional abelian calculus.  It then
+establishes the exact identity
+
+```text
+YM(nabla) = c_tau(E)^2/(4 pi^2 r_tau(E))
+            + Tr_E((F_12-i lambda_tau(E)I)^*
+                   (F_12-i lambda_tau(E)I)).
+```
+
+Faithfulness of the endomorphism trace gives the equality case.  Existence of
+a scalar constant-curvature connection is retained as a genuine hypothesis
+when concluding that the lower bound is attained.  For direct sums, the
+block energy defect is proved to be the weighted variance of the component
+slopes; the text does not infer nonminimality from a positive defect unless
+attainment on the whole module is separately known.
+
+### P9-03: moduli space of minimizing connections
+
+Status: `PROVED IN THE EXPLICIT PRIMITIVE-BLOCK SCOPE`.
+
+Chapter 85 fixes a primitive nonfree pair `(m_0,n_0)` and proves
+
+```text
+M_min((E_theta^{m_0,n_0})^{direct sum d}) ~= Sym^d(T^2).
+```
+
+The proof is internal.  A bounded-smooth finite-multiplicity CCR lemma uses
+the annihilation operator, compact graph embedding, Fredholm index and the
+ladder decomposition to obtain the required smooth normal form.  Fourier
+eigenvalues in the endomorphism torus give the exact residual lattice
+`(1/r_0) Z^2`, and Hall's matching argument produces the permutation.  The
+topology is proved by explicit magnetic holonomies; their order-`|n_0|`
+central powers give a continuous commuting unitary pair whose unordered
+joint spectrum is the inverse parametrization.
+
+This item does not claim that `E_theta^{d m_0,d n_0}` is the displayed direct
+sum merely because the K0 classes agree, and it does not yet include free or
+arbitrary projective modules.  Those extensions remain dependent on the
+tensor-product connection and Morita-equivariance proof planned for Chapter
+87.
+
+### P9-04: critical-point decomposition and critical values
+
+Status: `PROVED`.
+
+Chapter 86 proves cancellation for smooth projective modules over the
+irrational rotation algebra from its circle-algebra inductive-limit model.
+For a critical connection it sets `H=-iF` and uses the compact-resolvent
+operator `N=K^*K`, together with the exact ladder commutators, to prove that
+`H` has finite spectrum.  Its smooth invariant spectral projections give
+the constant-curvature block decomposition.  The chapter then proves the
+arithmetic formula for every critical value, its sharp minimum inequality,
+local finiteness, and the nonflat critical-stratum moduli formula.
+
+### P9-05: differential Morita covariance and arbitrary modules
+
+Status: `PROVED`.
+
+Chapter 87 proves the balanced tensor-product connection, its curvature
+formula, the dual connection and the inverse transport.  It checks gauge
+equivariance and traces the Morita-corresponding coefficient traces before
+deriving the energy transformation, so critical points and minimizers are
+preserved.  The left/right orientation is fixed explicitly in the free
+primitive case: an `A_theta`--`A_phi` Heisenberg bimodule sends
+`(A_theta)^d` to `X^d`.  Consequently every projective module of class
+`(m,n)` has minimizing moduli `Sym^gcd(|m|,|n|)(T^2)`, with the usual
+interpretation when `n=0`, and every critical stratum has the corresponding
+product form.

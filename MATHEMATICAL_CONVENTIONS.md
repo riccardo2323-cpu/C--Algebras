@@ -91,3 +91,79 @@ map must be fixed before Chapters 76--80 can be certified.
 Equal covolume of `theta Z x Z` and `Z x theta Z` does not permit the same
 windows to be used.  A compactly supported Parseval window for the first
 lattice can fail even to be complete for the second.
+
+## Part IX: Yang--Mills conventions
+
+For smooth projective right modules, inner products remain linear in the
+second variable.  The gauge group is the unitary group of the smooth
+endomorphism algebra and acts by
+
+```text
+nabla^u_X = u^* nabla_X u,
+F_{nabla^u}(X,Y) = u^* F_nabla(X,Y) u.
+```
+
+For an orthonormal Lie-algebra basis, the Yang--Mills functional is
+
+```text
+YM(nabla) = sum_{i<j} Tr_E(F_ij^* F_ij).
+```
+
+On the noncommutative two-torus,
+
+```text
+F_12 = [nabla_1,nabla_2],
+YM(nabla) = -Tr_E(F_12^2).
+```
+
+Connes--Rieffel write the curvature as `Theta_nabla` and parametrize the same
+gauge orbits by `u nabla u^*`; translation from the source therefore replaces
+their gauge parameter by `u^*`, but does not change the curvature sign or the
+normalization of the functional.
+
+In the two-dimensional abelian calculus, use
+
+```text
+r_tau(E) = Tr_E(I_E),
+c_tau(E) = -2 pi i Tr_E(F_12),
+lambda_tau(E) = c_tau(E)/(2 pi r_tau(E)).
+```
+
+For `A_theta^infinity`, this charge is the first Chern number fixed in
+Chapter 41.  A scalar constant-curvature connection therefore has
+`F_12 = i lambda_tau(E) I_E`.  Do not conclude that a connection with a
+positive defect above the universal lower bound is nonminimizing unless
+attainment of that bound on the same module has been proved separately.
+
+For Chapter 85, if `(m_0,n_0)` is primitive and nonfree and
+`r_0=m_0+n_0 theta>0`, the diagonal constant-curvature parameters have the
+residual gauge periods
+
+```text
+(s_1,s_2) ~ (s_1+a/r_0, s_2+b/r_0),  a,b in Z.
+```
+
+Thus the parameter torus is `(R/(r_0^{-1} Z))^2`, canonically homeomorphic
+to `T^2`.  For a `d`-fold direct sum, simultaneous permutation of the `d`
+parameter pairs gives `Sym^d(T^2)`.  Do not replace an arbitrary module with
+this direct sum from K0 equality alone.
+
+For Chapter 86, an arithmetic partition of `(m,n)` is recorded as distinct
+primitive positive pairs `(m_k,n_k)` with multiplicities `d_k`; equal slopes
+are combined.  Its critical value is
+
+```text
+(1/(4 pi^2)) sum_k d_k n_k^2/(m_k+n_k theta).
+```
+
+For Chapter 87, a differential imprimitivity bimodule `Omega` is oriented as
+a `B`--`A` bimodule, and the transport of a right `B`-module is
+
+```text
+T_Omega(F) = F tensor_B Omega,
+nabla^T = nabla^F tensor 1 + 1 tensor nabla^Omega.
+```
+
+Never reverse this orientation silently.  The Morita-corresponding traces
+give equality of endomorphism traces; normalized canonical traces may differ
+by one explicitly declared positive scalar.

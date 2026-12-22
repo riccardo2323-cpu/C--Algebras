@@ -44928,6 +44928,2182 @@ The next chapter can therefore formulate Yang--Mills theory directly on a
 smooth projective module, without suppressing any classical hypothesis or
 changing any convention from Chapters~41 and~72.
 
+\chapter{The Connes--Rieffel Yang--Mills Functional}
+\label{chap:ConnesRieffelYangMillsFunctional}
+
+Connes and Rieffel formulate Yang--Mills theory for a smooth dynamical
+system by replacing vector fields with infinitesimal generators of a Lie
+group action, bundle sections with a projective module and integration with
+an invariant trace \cite[Section~1]{ConnesRieffel1987}.  The curvature and
+gauge formulas required for the noncommutative two-torus were already proved
+in Chapter~40.  The purpose of this chapter is to assemble those objects into
+the variational theory, to derive the Euler--Lagrange equation in the book's
+right-module convention and to identify the resulting functional exactly
+with the curvature energy of Chapter~72.
+
+\section{Euclidean dynamical data and compatible connections}
+
+Let \(G\) be a connected Lie group with finite-dimensional real Lie algebra
+\(\mathfrak g\), and let \(\alpha:G\to\operatorname{Aut}(A)\) be a strongly
+continuous action on a unital \(C^*\)-algebra.  Write
+\[
+  \mathcal A=A^\infty
+\]
+for the dense Fr\'echet \(^*\)-algebra of smooth vectors.  For
+\(X\in\mathfrak g\), put
+\begin{equation}\label{eq:CRInfinitesimalAction}
+  \delta_X(a)
+    =\left.\frac d{dt}\right|_{t=0}
+       \alpha_{\exp(tX)}(a).
+\end{equation}
+Then \(X\mapsto\delta_X\) is a Lie-algebra representation by
+\(^*\)-derivations:
+\begin{equation}\label{eq:CRLieDerivations}
+  [\delta_X,\delta_Y]=\delta_{[X,Y]},
+  \qquad
+  \delta_X(a^*)=\delta_X(a)^*.
+\end{equation}
+Fix a positive-definite inner product on \(\mathfrak g\) and a faithful
+tracial state \(\tau\) on \(A\) which is \(G\)-invariant.  Differentiating
+\(\tau(\alpha_{\exp(tX)}(a))=\tau(a)\) gives
+\begin{equation}\label{eq:CRInvariantTraceDerivation}
+  \tau(\delta_X(a))=0
+  \qquad(X\in\mathfrak g,\ a\in\mathcal A).
+\end{equation}
+We call this collection the \textnormal{Euclidean dynamical data}.
+
+Let
+\[
+  \mathcal E=p\mathcal A^N,
+  \qquad p=p^*=p^2\in M_N(\mathcal A),
+\]
+with its standard right Hermitian structure
+\(\langle\xi,\eta\rangle=\xi^*\eta\).  Its smooth endomorphism algebra is
+\[
+  \mathscr E=\operatorname{End}_{\mathcal A}(\mathcal E)
+    \simeq pM_N(\mathcal A)p.
+\]
+
+\begin{definition}\label{def:CRCompatibleConnection}
+  A \textnormal{compatible connection} on \(\mathcal E\) is a real-linear
+  assignment
+  \[
+    \mathfrak g\longrightarrow
+      \operatorname{End}_{\mathbb C}(\mathcal E),
+    \qquad X\longmapsto\nabla_X,
+  \]
+  such that
+  \begin{align}
+    \nabla_X(\xi a)
+      &=(\nabla_X\xi)a+\xi\delta_X(a),
+      \label{eq:CRConnectionLeibniz}\\
+    \delta_X\langle\xi,\eta\rangle
+      &=\langle\nabla_X\xi,\eta\rangle
+        +\langle\xi,\nabla_X\eta\rangle
+      \label{eq:CRConnectionHermitian}
+  \end{align}
+  for \(X\in\mathfrak g\), \(a\in\mathcal A\) and
+  \(\xi,\eta\in\mathcal E\).
+\end{definition}
+
+\begin{proposition}[Existence and affine structure]
+\label{prop:CRConnectionsAffineSpace}
+  The formula
+  \begin{equation}\label{eq:CRGrassmannConnection}
+    \nabla_X^0\xi=p\delta_X(\xi)
+  \end{equation}
+  defines a compatible connection.  Every compatible connection is uniquely
+  of the form
+  \begin{equation}\label{eq:CRConnectionPotential}
+    \nabla_X=\nabla_X^0+\omega_X,
+    \qquad
+    \omega_X\in\mathscr E,\qquad \omega_X^*=-\omega_X,
+  \end{equation}
+  where \(X\mapsto\omega_X\) is real-linear.  Thus compatible connections
+  form an affine space modelled on
+  \(\operatorname{Hom}_{\mathbb R}(\mathfrak g,\mathscr E_{\mathrm{sk}})\).
+\end{proposition}
+
+\begin{proof}
+  Applying \(\delta_X\) entrywise and using \(p\xi=\xi\) gives
+  \[
+    p\delta_X(\xi a)
+      =p\delta_X(\xi)a+\xi\delta_X(a),
+  \]
+  so \(\nabla^0\) satisfies the Leibniz rule.  Moreover,
+  \begin{align*}
+    \langle p\delta_X(\xi),\eta\rangle
+      +\langle\xi,p\delta_X(\eta)\rangle
+      &=\delta_X(\xi)^*\eta+\xi^*\delta_X(\eta)\\
+      &=\delta_X(\xi^*\eta),
+  \end{align*}
+  proving compatibility.
+
+  If \(\nabla\) and \(\nabla'\) are connections, their Leibniz terms
+  cancel, so \(\nabla_X-\nabla'_X\) is \(\mathcal A\)-linear and hence
+  belongs to \(\mathscr E\).  Subtracting their compatibility identities
+  yields
+  \[
+    \langle(\nabla_X-\nabla'_X)\xi,\eta\rangle
+      +\langle\xi,(\nabla_X-\nabla'_X)\eta\rangle=0,
+  \]
+  which says that the difference is skew-adjoint.  Conversely, adding a
+  real-linear skew-adjoint \(\mathscr E\)-valued one-form preserves both
+  identities.  Taking \(\nabla'=\nabla^0\) proves the assertion and
+  uniqueness.
+\end{proof}
+
+\section{The endomorphism trace and covariant differentiation}
+
+The invariant trace supplies the analogue of integration over the base
+space.
+
+\begin{definition}\label{def:CREndomorphismTrace}
+  For \(T\in\mathscr E=pM_N(\mathcal A)p\), define
+  \begin{equation}\label{eq:CREndomorphismTrace}
+    \operatorname{Tr}_{\mathcal E}(T)
+      =(\tau\otimes\operatorname{Tr}_N)(T).
+  \end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:CREndomorphismTraceProperties}
+  The functional \(\operatorname{Tr}_{\mathcal E}\) is a faithful positive
+  trace on \(\mathscr E\).  For the rank-one endomorphism
+  \(\Theta_{\xi,\eta}(\zeta)=\xi\langle\eta,\zeta\rangle\),
+  \begin{equation}\label{eq:CRRankOneTrace}
+    \operatorname{Tr}_{\mathcal E}(\Theta_{\xi,\eta})
+      =\tau(\langle\eta,\xi\rangle).
+  \end{equation}
+  In particular,
+  \begin{equation}\label{eq:CRModuleDimension}
+    \dim_\tau(\mathcal E)
+      :=\operatorname{Tr}_{\mathcal E}(I_{\mathcal E})
+      =(\tau\otimes\operatorname{Tr}_N)(p).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Positivity, traciality and faithfulness are inherited from
+  \(\tau\otimes\operatorname{Tr}_N\) by restriction to the corner.  In
+  column coordinates, \(\Theta_{\xi,\eta}=\xi\eta^*\), and cyclicity gives
+  \[
+    (\tau\otimes\operatorname{Tr}_N)(\xi\eta^*)
+      =\tau(\eta^*\xi)
+      =\tau(\langle\eta,\xi\rangle).
+  \]
+  Finally, the identity of the corner is \(p\), which proves
+  \eqref{eq:CRModuleDimension}.
+\end{proof}
+
+For a compatible connection \(\nabla\), define
+\begin{equation}\label{eq:CRCovariantEndomorphismDerivative}
+  D_XT=[\nabla_X,T]
+  \qquad(X\in\mathfrak g,\ T\in\mathscr E).
+\end{equation}
+Although \(\nabla_X\) is not \(\mathcal A\)-linear, the commutator is.
+
+\begin{lemma}[Covariant invariance of the trace]
+\label{lem:CRCovariantTraceInvariance}
+  The map \(D_X\) is a \(^*\)-derivation of \(\mathscr E\), and
+  \begin{equation}\label{eq:CRCovariantTraceInvariance}
+    \operatorname{Tr}_{\mathcal E}(D_XT)=0
+    \qquad(X\in\mathfrak g,\ T\in\mathscr E).
+  \end{equation}
+  Consequently,
+  \begin{equation}\label{eq:CRCovariantIntegrationByParts}
+    \operatorname{Tr}_{\mathcal E}((D_XS)^*T)
+      =-\operatorname{Tr}_{\mathcal E}(S^*D_XT).
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Write \(\nabla_X=p\delta_X+\omega_X\) as in
+  \eqref{eq:CRConnectionPotential}.  A direct application of the Leibniz
+  rule gives
+  \begin{equation}\label{eq:CRCovariantDerivativeCornerFormula}
+    D_XT=p\delta_X(T)p+[\omega_X,T].
+  \end{equation}
+  This is a derivation on the corner.  Since \(\delta_X\) preserves the
+  involution and \(\omega_X^*=-\omega_X\), the right-hand side commutes with
+  adjunction.
+
+  Differentiate \(T=pTp\).  The two terms containing \(\delta_X(p)\) have
+  zero trace: cyclicity and \(p\delta_X(p)p=0\) give
+  \[
+    (\tau\otimes\operatorname{Tr}_N)(\delta_X(p)Tp)
+      =(\tau\otimes\operatorname{Tr}_N)(p\delta_X(p)pT)=0
+  \]
+  and similarly for \(pT\delta_X(p)\).  Hence
+  \[
+    (\tau\otimes\operatorname{Tr}_N)(p\delta_X(T)p)
+      =(\tau\otimes\operatorname{Tr}_N)(\delta_X(T))=0
+  \]
+  by \eqref{eq:CRInvariantTraceDerivation}.  The commutator in
+  \eqref{eq:CRCovariantDerivativeCornerFormula} also has trace zero, proving
+  \eqref{eq:CRCovariantTraceInvariance}.  Apply that identity to \(S^*T\)
+  and use the \(^*\)-derivation rule to obtain
+  \eqref{eq:CRCovariantIntegrationByParts}.
+\end{proof}
+
+\section{Curvature and the Yang--Mills functional}
+
+\begin{definition}\label{def:CRCurvature}
+  The curvature of \(\nabla\) is the alternating \(\mathscr E\)-valued
+  two-form
+  \begin{equation}\label{eq:CRCurvature}
+    F_\nabla(X,Y)
+      =[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}.
+  \end{equation}
+\end{definition}
+
+\begin{proposition}\label{prop:CRCurvatureProperties}
+  For every \(X,Y\in\mathfrak g\), the operator \(F_\nabla(X,Y)\) belongs
+  to \(\mathscr E\) and is skew-adjoint.  The Bianchi identity is
+  \begin{align}
+    0={}&D_XF_\nabla(Y,Z)+D_YF_\nabla(Z,X)+D_ZF_\nabla(X,Y)\notag\\
+       &-F_\nabla([X,Y],Z)-F_\nabla([Y,Z],X)
+        -F_\nabla([Z,X],Y).
+    \label{eq:CRBianchiIdentity}
+  \end{align}
+\end{proposition}
+
+\begin{proof}
+  Expanding \(F_\nabla(X,Y)(\xi a)\) with
+  \eqref{eq:CRConnectionLeibniz}, the terms containing one derivative of
+  \(a\) cancel, while the remaining second-order term is
+  \(\xi([\delta_X,\delta_Y]-\delta_{[X,Y]})(a)=0\) by
+  \eqref{eq:CRLieDerivations}.  Thus curvature is \(\mathcal A\)-linear.
+
+  Apply
+  \([\delta_X,\delta_Y]-\delta_{[X,Y]}=0\) to
+  \(\langle\xi,\eta\rangle\) and repeatedly use
+  \eqref{eq:CRConnectionHermitian}.  The mixed terms cancel in pairs and
+  leave
+  \[
+    \langle F_\nabla(X,Y)\xi,\eta\rangle
+      +\langle\xi,F_\nabla(X,Y)\eta\rangle=0,
+  \]
+  proving skew-adjointness.  Finally, substitute
+  \eqref{eq:CRCurvature} into the left-hand side of
+  \eqref{eq:CRBianchiIdentity}.  The triple commutators vanish by the Jacobi
+  identity for operators, and the remaining terms vanish by the Jacobi
+  identity in \(\mathfrak g\).
+\end{proof}
+
+Let \(X_1,\ldots,X_d\) be an orthonormal basis of \(\mathfrak g\).  For
+alternating \(\mathscr E\)-valued \(k\)-forms define
+\begin{equation}\label{eq:CRFormsTracePairing}
+  \langle\Phi,\Psi\rangle_{k,\mathcal E}
+    =\sum_{i_1<\cdots<i_k}
+       \operatorname{Tr}_{\mathcal E}
+       \bigl(\Phi_{i_1\cdots i_k}^*
+             \Psi_{i_1\cdots i_k}\bigr).
+\end{equation}
+An orthogonal change of basis acts orthogonally on
+\(\Lambda^k\mathfrak g^*\), so the expression is basis-independent.
+Faithfulness of \(\operatorname{Tr}_{\mathcal E}\) makes it positive
+definite.
+
+\begin{definition}\label{def:CRYangMillsFunctional}
+  The \textnormal{Connes--Rieffel Yang--Mills functional} is
+  \begin{align}
+    \operatorname{YM}(\nabla)
+      &=\langle F_\nabla,F_\nabla\rangle_{2,\mathcal E}\notag\\
+      &=\sum_{i<j}\operatorname{Tr}_{\mathcal E}
+          \bigl(F_\nabla(X_i,X_j)^*F_\nabla(X_i,X_j)\bigr)\notag\\
+      &=-\sum_{i<j}\operatorname{Tr}_{\mathcal E}
+          \bigl(F_\nabla(X_i,X_j)^2\bigr).
+    \label{eq:CRYangMillsFunctional}
+  \end{align}
+\end{definition}
+
+The last equality uses skew-adjointness of curvature.  It also shows directly
+that the convention agrees with the bilinear curvature pairing used by
+Connes and Rieffel.
+
+\begin{theorem}[Gauge invariance]\label{thm:CRYangMillsGaugeInvariance}
+  Let
+  \[
+    \mathcal G(\mathcal E)=U(\mathscr E)
+  \]
+  and, for \(u\in\mathcal G(\mathcal E)\), put
+  \begin{equation}\label{eq:CRGaugeActionConnection}
+    \nabla_X^u=u^*\nabla_Xu.
+  \end{equation}
+  Then \(\nabla^u\) is compatible,
+  \begin{equation}\label{eq:CRGaugeCurvature}
+    F_{\nabla^u}(X,Y)=u^*F_\nabla(X,Y)u,
+  \end{equation}
+  and
+  \begin{equation}\label{eq:CRGaugeInvariantYangMills}
+    \operatorname{YM}(\nabla^u)=\operatorname{YM}(\nabla).
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Unitarity gives
+  \(\langle u\xi,u\eta\rangle=\langle\xi,\eta\rangle\).  Applying the
+  compatibility identity for \(\nabla\) to \(u\xi,u\eta\) proves it for
+  \(u^*\nabla u\); the Leibniz rule is equally immediate because \(u\) is
+  \(\mathcal A\)-linear.  Since \(uu^*=I_{\mathcal E}\), composition of
+  the transformed covariant derivatives gives
+  \[
+    [u^*\nabla_Xu,u^*\nabla_Yu]
+      -u^*\nabla_{[X,Y]}u
+      =u^*F_\nabla(X,Y)u,
+  \]
+  proving \eqref{eq:CRGaugeCurvature}.  Substitute this identity into
+  \eqref{eq:CRYangMillsFunctional} and use traciality to obtain
+  \eqref{eq:CRGaugeInvariantYangMills}.
+\end{proof}
+
+\begin{remark}[Comparison with the source convention]
+  Connes and Rieffel denote curvature by \(\Theta_\nabla\) and write their
+  gauge action as \(\gamma_u(\nabla)=u\nabla u^*\).  Our convention
+  \(\nabla^u=u^*\nabla u\), already fixed in Chapter~40, is obtained by
+  replacing their parameter \(u\) with \(u^*\).  Thus the two orbit spaces
+  and the Yang--Mills functional are identical; no curvature sign is changed.
+\end{remark}
+
+\section{First variation and the noncommutative field equation}
+
+Let \(a:\mathfrak g\to\mathscr E_{\mathrm{sk}}\) be real-linear and set
+\(\nabla^t=\nabla+ta\).  Define
+\begin{equation}\label{eq:CRCovariantExteriorDerivativeOneForm}
+  (d_\nabla a)(X,Y)
+    =D_X(a_Y)-D_Y(a_X)-a_{[X,Y]}.
+\end{equation}
+
+\begin{lemma}[Curvature of an affine variation]
+\label{lem:CRCurvatureAffineVariation}
+  For every \(X,Y\in\mathfrak g\),
+  \begin{equation}\label{eq:CRCurvatureAffineVariation}
+    F_{\nabla^t}(X,Y)
+      =F_\nabla(X,Y)
+        +t(d_\nabla a)(X,Y)+t^2[a_X,a_Y].
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  Expand
+  \([
+    \nabla_X+ta_X,\nabla_Y+ta_Y
+   ]-(\nabla_{[X,Y]}+ta_{[X,Y]})\).
+  The coefficient of \(t\) is
+  \([\nabla_X,a_Y]-[\nabla_Y,a_X]-a_{[X,Y]}\), which is
+  \eqref{eq:CRCovariantExteriorDerivativeOneForm}; the quadratic term is
+  \([a_X,a_Y]\).
+\end{proof}
+
+To state the equation without hiding a formal-adjoint convention, write
+\([X_i,X_j]=\sum_kc_{ij}^kX_k\).  For an alternating two-form \(\Phi\), put
+\begin{equation}\label{eq:CRCovariantCodifferential}
+  (d_\nabla^*\Phi)_k
+    =-\sum_iD_{X_i}(\Phi_{ik})
+      -\sum_{i<j}c_{ij}^k\Phi_{ij},
+  \qquad
+  \Phi_{ik}=\Phi(X_i,X_k).
+\end{equation}
+
+\begin{lemma}[Covariant adjoint identity]
+\label{lem:CRCovariantAdjointIdentity}
+  With the pairing \eqref{eq:CRFormsTracePairing},
+  \begin{equation}\label{eq:CRCovariantAdjointIdentity}
+    \langle d_\nabla a,\Phi\rangle_{2,\mathcal E}
+      =\langle a,d_\nabla^*\Phi\rangle_{1,\mathcal E}.
+  \end{equation}
+\end{lemma}
+
+\begin{proof}
+  In the orthonormal basis,
+  \[
+    (d_\nabla a)_{ij}
+      =D_{X_i}a_j-D_{X_j}a_i-\sum_kc_{ij}^ka_k.
+  \]
+  Insert this formula into the left-hand side of
+  \eqref{eq:CRCovariantAdjointIdentity}.  Move every \(D_{X_i}\) from
+  \(a_j\) to \(\Phi_{ij}\) with
+  \eqref{eq:CRCovariantIntegrationByParts}.  The coefficient of \(a_k^*\)
+  is
+  \[
+    -\sum_iD_{X_i}(\Phi_{ik})
+      -\sum_{i<j}c_{ij}^k\Phi_{ij},
+  \]
+  which is exactly \((d_\nabla^*\Phi)_k\).
+\end{proof}
+
+\begin{theorem}[First variation and Yang--Mills equation]
+\label{thm:CRYangMillsEquation}
+  For every skew-adjoint endomorphism-valued one-form \(a\),
+  \begin{equation}\label{eq:CRYangMillsFirstVariation}
+    \left.\frac d{dt}\right|_{t=0}
+       \operatorname{YM}(\nabla+ta)
+      =2\operatorname{Re}
+        \langle a,d_\nabla^*F_\nabla\rangle_{1,\mathcal E}.
+  \end{equation}
+  Consequently, \(\nabla\) is a critical point of the Yang--Mills
+  functional on the affine space of compatible connections if and only if
+  \begin{equation}\label{eq:CRYangMillsEquation}
+    d_\nabla^*F_\nabla=0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:CRCurvatureAffineVariation}, differentiation of the
+  squared norm gives
+  \begin{align*}
+    \left.\frac d{dt}\right|_{t=0}
+      \operatorname{YM}(\nabla+ta)
+      &=2\operatorname{Re}
+        \langle F_\nabla,d_\nabla a\rangle_{2,\mathcal E}\\
+      &=2\operatorname{Re}
+        \langle a,d_\nabla^*F_\nabla\rangle_{1,\mathcal E},
+  \end{align*}
+  where conjugate symmetry followed by
+  Lemma~\ref{lem:CRCovariantAdjointIdentity} gives the second equality.
+  Formula \eqref{eq:CRCovariantCodifferential} shows that
+  \(d_\nabla^*F_\nabla\) is skew-adjoint because curvature is skew-adjoint
+  and \(D_X\) preserves adjunction.  Hence it is an allowed variation.
+  If the first variation vanishes in every direction, take
+  \(a=d_\nabla^*F_\nabla\).  Faithfulness of the trace pairing gives
+  \(d_\nabla^*F_\nabla=0\).  The converse follows immediately from
+  \eqref{eq:CRYangMillsFirstVariation}.
+\end{proof}
+
+This derivation fills a step intentionally omitted in the original paper,
+where the Yang--Mills equations are described as the Euler--Lagrange
+equations but are not needed for the subsequent minimization argument
+\cite[p.~241]{ConnesRieffel1987}.
+
+\section{The two-dimensional noncommutative torus}
+
+Take \(G=\mathbb T^2\), \(\mathfrak g=\mathbb R^2\) with its standard
+orthonormal basis, \(\mathcal A=A_\theta^\infty\), and let
+\(X_j\) act by the derivation \(\delta_j\) normalized by
+\(\delta_1(U)=iU\), \(\delta_2(V)=iV\).  Since \(\mathfrak g\) is
+abelian, the curvature has the single component
+\[
+  F_{12}=[\nabla_1,\nabla_2],
+\]
+and
+\begin{equation}\label{eq:CRYangMillsTwoTorus}
+  \operatorname{YM}(\nabla)
+    =\operatorname{Tr}_{\mathcal E}(F_{12}^*F_{12})
+    =-\operatorname{Tr}_{\mathcal E}(F_{12}^2).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:CRYangMillsTwoTorusCodifferential}
+  d_\nabla^*F_\nabla
+    =D_2(F_{12})\,\varepsilon_1
+      -D_1(F_{12})\,\varepsilon_2.
+\end{equation}
+Thus the field equation becomes
+\begin{equation}\label{eq:CRYangMillsTwoTorusEquation}
+  [\nabla_1,F_{12}]=0,
+  \qquad
+  [\nabla_2,F_{12}]=0.
+\end{equation}
+This is the exact noncommutative counterpart of the surface statement that
+the Hodge dual of the curvature is covariantly constant.
+
+\begin{example}[The free module]
+  On \(\mathcal E=(A_\theta^\infty)^N\), every compatible connection is
+  \[
+    \nabla_j=\delta_j+\omega_j,
+    \qquad \omega_j^*=-\omega_j,
+  \]
+  and Chapter~40 gives
+  \[
+    F_{12}
+      =\delta_1(\omega_2)-\delta_2(\omega_1)
+        +[\omega_1,\omega_2].
+  \]
+  For \(\theta=0\) and \(N=1\), the last commutator vanishes.  For an
+  irrational torus it need not vanish even in rank one, so the corresponding
+  Yang--Mills functional is already nonlinear.
+\end{example}
+
+Finally let \(\mathcal E=\mathcal E_\theta^{m,n}\), with
+\(r=m+n\theta>0\), and use the canonical connection of Chapter~72.  Its
+curvature and trace dimension are
+\[
+  F_{12}^0=\frac{in}{2\pi r}I,
+  \qquad
+  \operatorname{Tr}_{\mathcal E}(I)=r.
+\]
+Therefore
+\begin{align}
+  \operatorname{YM}(\nabla^0)
+    &=-\operatorname{Tr}_{\mathcal E}((F_{12}^0)^2)\notag\\
+    &=\frac{n^2}{4\pi^2r^2}
+       \operatorname{Tr}_{\mathcal E}(I)
+      =\frac{n^2}{4\pi^2(m+n\theta)}.
+  \label{eq:CRCanonicalHeisenbergYangMills}
+\end{align}
+This is exactly the functional \(\mathcal Y\) and the minimum value in
+Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum}; no rescaling has been
+introduced.  Since the curvature is a scalar multiple of the identity,
+\eqref{eq:CRYangMillsTwoTorusEquation} also proves directly that the
+canonical connection is a Yang--Mills critical point.  Chapter~72 proves the
+stronger assertion that it is an absolute minimizer.  The next chapter will
+separate the trace-topological reason for that minimum from the special
+Schwartz realization of the Heisenberg module.
+
+\chapter{Constant Curvature and the Topological Minimum}
+\label{chap:YangMillsTopologicalMinimum}
+
+The minimum found in Chapter~72 is not a peculiarity of the explicit
+Schwartz model.  In two dimensions the trace of the curvature is fixed by
+the projective module, while the Yang--Mills functional is its squared
+trace norm.  An exact orthogonal decomposition therefore separates a
+topological term from a nonnegative curvature defect.
+
+This is the mechanism behind the constant-curvature theorem of Connes and
+Rieffel \cite[Theorem~2.1]{ConnesRieffel1987}.  We prove it in the
+right-module convention of this book and retain the defect term, which will
+be useful when different constant-curvature blocks are compared.  The
+argument applies before any classification of the minimizing connections.
+
+\section{The trace-curvature charge}
+
+Retain the Euclidean dynamical data of Chapter~83, but suppose in this
+chapter that
+\[
+  G=\mathbb T^2,
+  \qquad
+  \mathfrak g=\mathbb R^2,
+\]
+with its standard oriented orthonormal basis \(X_1,X_2\).  Thus
+\([X_1,X_2]=0\).  Let \(\mathcal E=p\mathcal A^N\) be a nonzero smooth
+projective right module and put
+\begin{equation}\label{eq:YMTraceDimension}
+  r_\tau(\mathcal E)
+    =\operatorname{Tr}_{\mathcal E}(I_{\mathcal E})>0.
+\end{equation}
+
+\begin{definition}\label{def:YMTraceCurvatureCharge}
+  For a compatible connection \(\nabla\) on \(\mathcal E\), define its
+  \textnormal{trace-curvature charge} by
+  \begin{equation}\label{eq:YMTraceCurvatureCharge}
+    c_\tau(\mathcal E,\nabla)
+      =-2\pi i\,\operatorname{Tr}_{\mathcal E}(F_{12}),
+    \qquad
+    F_{12}=F_\nabla(X_1,X_2).
+  \end{equation}
+\end{definition}
+
+The notation initially records the connection because its independence is
+part of the next proposition.  No integrality is asserted for an arbitrary
+dynamical system.
+
+\begin{proposition}[Trace-Chern invariance]
+\label{prop:YMTraceCurvatureChargeInvariant}
+  The number in \eqref{eq:YMTraceCurvatureCharge} is real and is independent
+  of the compatible connection.  It is invariant under gauge
+  transformations and additive under orthogonal direct sums.  We may
+  therefore write it as \(c_\tau(\mathcal E)\).
+\end{proposition}
+
+\begin{proof}
+  Curvature is skew-adjoint by
+  Proposition~\ref{prop:CRCurvatureProperties}, so its trace is purely
+  imaginary and \(c_\tau(\mathcal E,\nabla)\) is real.
+
+  Let \(\nabla'=\nabla+a\), where
+  \(a_j=a(X_j)\in\mathscr E_{\mathrm{sk}}\).  The affine curvature formula
+  of Lemma~\ref{lem:CRCurvatureAffineVariation}, with \(t=1\) and
+  \([X_1,X_2]=0\), gives
+  \begin{equation}\label{eq:YMCurvatureTransgressionTwoDimensional}
+    F'_{12}-F_{12}
+      =D_1a_2-D_2a_1+[a_1,a_2].
+  \end{equation}
+  Lemma~\ref{lem:CRCovariantTraceInvariance} annihilates the first two
+  terms after applying \(\operatorname{Tr}_{\mathcal E}\), and traciality
+  annihilates the commutator.  Hence the two curvature traces agree.
+
+  Gauge covariance, Theorem~\ref{thm:CRYangMillsGaugeInvariance}, gives
+  \(F_{12}^{\nabla^u}=u^*F_{12}u\), so gauge invariance also follows
+  directly from traciality.  For an orthogonal direct sum, the curvature and
+  the endomorphism trace are block diagonal.  Their traces add, proving the
+  final assertion.
+\end{proof}
+
+\begin{remark}[Relation with the first Chern number]
+  For \(\mathcal A=A_\theta^\infty\), with the orientation and derivations
+  fixed in Chapter~41, Definition~\ref{def:YMTraceCurvatureCharge} is exactly
+  Definition~\ref{def:FirstChernNumberConnection}.  Consequently,
+  \begin{equation}\label{eq:YMChernChargeRotationAlgebra}
+    c_\tau(\mathcal E)=c_1(\mathcal E)\in\mathbb Z.
+  \end{equation}
+  Proposition~\ref{prop:YMTraceCurvatureChargeInvariant} is the
+  two-dimensional endomorphism-trace form of the Chern--Weil argument.  Its
+  proof was included because the abstract minimum below needs only the
+  covariant trace identity of Chapter~83 and not a chosen projection
+  representative.
+\end{remark}
+
+\section{The exact energy decomposition}
+
+Set
+\begin{equation}\label{eq:YMTopologicalSlope}
+  \lambda_\tau(\mathcal E)
+    =\frac{c_\tau(\mathcal E)}{2\pi r_\tau(\mathcal E)}.
+\end{equation}
+This is the curvature slope in the normalization of the book.
+
+\begin{theorem}[Topological decomposition of the Yang--Mills energy]
+\label{thm:YMTopologicalEnergyDecomposition}
+  Every compatible connection on \(\mathcal E\) satisfies the exact
+  identity
+  \begin{equation}\label{eq:YMTopologicalEnergyDecomposition}
+    \operatorname{YM}(\nabla)
+      =\frac{c_\tau(\mathcal E)^2}
+        {4\pi^2r_\tau(\mathcal E)}
+       +\operatorname{Tr}_{\mathcal E}\!\left(
+          \bigl(F_{12}-i\lambda_\tau(\mathcal E)I\bigr)^*
+          \bigl(F_{12}-i\lambda_\tau(\mathcal E)I\bigr)
+        \right).
+  \end{equation}
+  In particular,
+  \begin{equation}\label{eq:YMTopologicalLowerBound}
+    \operatorname{YM}(\nabla)
+      \geq
+      \frac{c_\tau(\mathcal E)^2}
+        {4\pi^2r_\tau(\mathcal E)},
+  \end{equation}
+  and equality holds if and only if
+  \begin{equation}\label{eq:YMScalarConstantCurvature}
+    F_{12}=i\lambda_\tau(\mathcal E)I_{\mathcal E}.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Write \(F_{12}=iH\), where \(H=H^*\).  By
+  Proposition~\ref{prop:YMTraceCurvatureChargeInvariant},
+  \begin{equation}\label{eq:YMMeanCurvatureTrace}
+    \operatorname{Tr}_{\mathcal E}(H)
+      =\frac{c_\tau(\mathcal E)}{2\pi}
+      =r_\tau(\mathcal E)\lambda_\tau(\mathcal E).
+  \end{equation}
+  Since \(\operatorname{YM}(\nabla)
+  =-\operatorname{Tr}_{\mathcal E}(F_{12}^2)
+  =\operatorname{Tr}_{\mathcal E}(H^2)\), expansion about the scalar mean
+  gives
+  \begin{align*}
+    \operatorname{Tr}_{\mathcal E}(H^2)
+      &=\operatorname{Tr}_{\mathcal E}
+          \bigl((H-\lambda_\tau I)^2\bigr)
+        +2\lambda_\tau\operatorname{Tr}_{\mathcal E}(H)
+        -\lambda_\tau^2\operatorname{Tr}_{\mathcal E}(I)\\
+      &=\operatorname{Tr}_{\mathcal E}
+          \bigl((H-\lambda_\tau I)^2\bigr)
+        +r_\tau(\mathcal E)\lambda_\tau^2.
+  \end{align*}
+  The first term is the second term on the right-hand side of
+  \eqref{eq:YMTopologicalEnergyDecomposition}; the last term is
+  \(c_\tau(\mathcal E)^2/(4\pi^2r_\tau(\mathcal E))\).  This proves the
+  identity and the inequality.  The trace is faithful, so its value on the
+  positive element \((H-\lambda_\tau I)^2\) is zero exactly when
+  \(H=\lambda_\tau I\), which is
+  \eqref{eq:YMScalarConstantCurvature}.
+\end{proof}
+
+The decomposition is an equality, not merely an application of an
+unspecified Cauchy--Schwarz inequality.  It identifies the entire excess
+energy with the squared trace norm of the noncentral part of the curvature.
+
+\begin{corollary}[Connes--Rieffel minimum theorem]
+\label{cor:YMConnesRieffelMinimum}
+  If \(\mathcal E\) admits a compatible connection with scalar constant
+  curvature, then the absolute minimizers of the Yang--Mills functional are
+  exactly the compatible connections satisfying
+  \eqref{eq:YMScalarConstantCurvature}.  All minimizing connections have the
+  same curvature.
+\end{corollary}
+
+\begin{proof}
+  A scalar constant-curvature connection must have scalar
+  \(i\lambda_\tau(\mathcal E)\), because its curvature trace is fixed by
+  \eqref{eq:YMMeanCurvatureTrace}.  It therefore attains the lower bound in
+  \eqref{eq:YMTopologicalLowerBound}.  Conversely, every absolute minimizer
+  must attain that already attained bound, and the equality statement of
+  Theorem~\ref{thm:YMTopologicalEnergyDecomposition} gives
+  \eqref{eq:YMScalarConstantCurvature}.
+\end{proof}
+
+\begin{remark}[Attainment is an additional assertion]
+  The inequality \eqref{eq:YMTopologicalLowerBound} holds without assuming
+  the existence of a constant-curvature connection.  Without that
+  hypothesis it does not assert that the bound is attained, or even that a
+  minimizing connection exists.  This is why the existence hypothesis in
+  the Connes--Rieffel theorem is mathematically substantive rather than a
+  cosmetic part of its statement.
+\end{remark}
+
+\begin{corollary}[Minimizers solve the field equation]
+\label{cor:YMConstantCurvatureSolvesFieldEquation}
+  Every scalar constant-curvature connection satisfies
+  \(d_\nabla^*F_\nabla=0\), and hence is a Yang--Mills critical point.
+\end{corollary}
+
+\begin{proof}
+  In the two-dimensional formula \eqref{eq:CRYangMillsTwoTorusCodifferential},
+  both covariant derivatives of
+  \(F_{12}=i\lambda_\tau I\) vanish because
+  \([\nabla_j,I]=0\).  The assertion follows from
+  Theorem~\ref{thm:CRYangMillsEquation}.
+\end{proof}
+
+The field equation requires curvature to be covariantly constant; it does
+not by itself assert that curvature is a single scalar on the whole module.
+No converse to Corollary~\ref{cor:YMConstantCurvatureSolvesFieldEquation} is
+claimed here.  The critical-point question will be revisited only after the
+relevant invariant block decomposition has been proved.
+
+\section{Standard Heisenberg modules}
+
+For \(\mathcal E=\mathcal E_\theta^{m,n}\), Chapters~41 and 72 give
+\begin{equation}\label{eq:YMStandardModuleTopologicalData}
+  r_\tau(\mathcal E_\theta^{m,n})=m+n\theta,
+  \qquad
+  c_\tau(\mathcal E_\theta^{m,n})=n.
+\end{equation}
+Substitution into Theorem~\ref{thm:YMTopologicalEnergyDecomposition} yields
+\begin{align}
+  \operatorname{YM}(\nabla)
+    &=\frac{n^2}{4\pi^2(m+n\theta)}
+      +\operatorname{Tr}_{\mathcal E}\!\left(
+        \left(F_{12}-\frac{in}{2\pi(m+n\theta)}I\right)^*
+        \left(F_{12}-\frac{in}{2\pi(m+n\theta)}I\right)
+      \right).
+  \label{eq:YMStandardModuleExactDefect}
+\end{align}
+The canonical connection of Chapter~72 makes the second term vanish.
+Thus \eqref{eq:YMStandardModuleExactDefect} recovers
+Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum}, but now separates its
+two ingredients:
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+  \item Chapter~72 constructs a compatible scalar-curvature connection on
+    the concrete Schwartz module;
+  \item the present chapter proves abstractly that any such connection is
+    an absolute minimizer and identifies the exact defect of every other
+    connection.
+\end{enumerate}
+
+\begin{example}[The free module]
+  For \(\mathcal E=(A_\theta^\infty)^N\), one has
+  \(r_\tau(\mathcal E)=N\) and \(c_\tau(\mathcal E)=0\).  Hence
+  \[
+    \operatorname{YM}(\nabla)
+      =\operatorname{Tr}_{\mathcal E}(F_{12}^*F_{12}),
+  \]
+  and the absolute minimizers are precisely the flat compatible
+  connections.  This does not say that all flat connections are gauge
+  equivalent; that is a moduli question.
+\end{example}
+
+\section{Direct sums and the slope defect}
+
+The exact decomposition becomes especially informative for reducible
+modules.  Let
+\[
+  \mathcal E=\bigoplus_{a=1}^s\mathcal E_a,
+  \qquad
+  r_a=r_\tau(\mathcal E_a),
+  \qquad
+  c_a=c_\tau(\mathcal E_a),
+  \qquad
+  \mu_a=\frac{c_a}{r_a}.
+\]
+Put \(r=\sum_a r_a\), \(c=\sum_a c_a\) and \(\mu=c/r\).
+
+\begin{proposition}[Weighted slope defect]
+\label{prop:YMWeightedSlopeDefect}
+  Suppose that each \(\mathcal E_a\) carries a scalar constant-curvature
+  connection \(\nabla^{(a)}\), and give \(\mathcal E\) the block-diagonal
+  connection \(\nabla=\bigoplus_a\nabla^{(a)}\).  Then
+  \begin{align}
+    \operatorname{YM}(\nabla)
+      &=\sum_{a=1}^s\frac{c_a^2}{4\pi^2r_a},
+      \label{eq:YMBlockEnergy}\\
+    \operatorname{YM}(\nabla)-\frac{c^2}{4\pi^2r}
+      &=\frac1{4\pi^2}
+        \sum_{a=1}^s r_a(\mu_a-\mu)^2.
+      \label{eq:YMWeightedSlopeDefect}
+  \end{align}
+  Consequently, this block-diagonal connection attains the universal
+  topological lower bound if and only if all the slopes \(\mu_a\) are
+  equal.  In that case it is an absolute minimizer on \(\mathcal E\).
+\end{proposition}
+
+\begin{proof}
+  On the \(a\)-th block,
+  \[
+    F_{12}^{(a)}=\frac{ic_a}{2\pi r_a}I_{\mathcal E_a}.
+  \]
+  The trace of the squared block-diagonal curvature is the sum of the block
+  traces, which gives \eqref{eq:YMBlockEnergy}.  The elementary weighted
+  variance identity
+  \[
+    \sum_a r_a\mu_a^2-r\mu^2
+      =\sum_a r_a(\mu_a-\mu)^2
+  \]
+  gives \eqref{eq:YMWeightedSlopeDefect}.  Its right-hand side vanishes
+  precisely when every \(\mu_a=\mu\).  Equivalently, all curvature blocks
+  are the same scalar.  The equality statement and the asserted minimality
+  then follow from
+  Theorem~\ref{thm:YMTopologicalEnergyDecomposition}.  If the slopes are
+  unequal, the formula proves a positive gap above the universal bound but,
+  without a separate attainment theorem for the direct-sum module, makes no
+  stronger claim about the infimum over all its connections.
+\end{proof}
+
+\begin{example}[Two Heisenberg summands]
+  Let
+  \[
+    \mathcal E
+      =\mathcal E_\theta^{m_1,n_1}
+       \oplus\mathcal E_\theta^{m_2,n_2},
+    \qquad
+    r_j=m_j+n_j\theta>0,
+  \]
+  and take the direct sum of the canonical connections.  Its two slopes are
+  \(\mu_j=n_j/r_j\).  They agree exactly when
+  \begin{equation}\label{eq:YMHeisenbergEqualSlopeArithmetic}
+    n_1m_2=n_2m_1;
+  \end{equation}
+  the terms containing \(\theta\) cancel.  When the slopes differ, the exact
+  excess above the topological minimum is
+  \begin{equation}\label{eq:YMTwoBlockSlopeExcess}
+    \frac1{4\pi^2}\frac{r_1r_2}{r_1+r_2}
+      \left(\frac{n_1}{r_1}-\frac{n_2}{r_2}\right)^2.
+  \end{equation}
+  Thus a direct sum of individually minimizing connections need not attain
+  the topological lower bound of the direct-sum module.  Its exact defect is
+  the variance of the trace-normalized Chern coordinates.  Determining
+  whether a different connection attains that bound is a separate existence
+  problem.
+\end{example}
+
+\section{The commutative surface comparison}
+
+The same square-completion is familiar for bundles on surfaces.  We include
+the computation to make the normalization transparent.
+
+\begin{proposition}[Classical topological bound]
+\label{prop:YMClassicalSurfaceTopologicalBound}
+  Let \(E\to M\) be a Hermitian vector bundle of rank \(N\) and degree
+  \(k\) over a compact connected oriented Riemannian surface of area
+  \(V\).  For a unitary connection write
+  \[
+    F_\nabla=iH\,\mathrm{vol}_M,
+    \qquad H=H^*.
+  \]
+  With
+  \[
+    k=\frac1{2\pi i}\int_M\operatorname{tr}(F_\nabla)
+      =\frac1{2\pi}\int_M\operatorname{tr}(H)\,\mathrm{vol}_M,
+  \]
+  its curvature energy satisfies
+  \begin{equation}\label{eq:YMClassicalSurfaceTopologicalBound}
+    \int_M\operatorname{tr}(H^2)\,\mathrm{vol}_M
+      \geq\frac{4\pi^2k^2}{NV}.
+  \end{equation}
+  Equality holds if and only if
+  \begin{equation}\label{eq:YMClassicalSurfaceCentralCurvature}
+    F_\nabla=\frac{2\pi ik}{NV}I_E\,\mathrm{vol}_M.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Put \(\lambda=2\pi k/(NV)\).  Expanding the nonnegative integral gives
+  \begin{align*}
+    \int_M\operatorname{tr}((H-\lambda I)^2)\,\mathrm{vol}_M
+      &=\int_M\operatorname{tr}(H^2)\,\mathrm{vol}_M
+        -2\lambda\int_M\operatorname{tr}(H)\,\mathrm{vol}_M
+        +\lambda^2NV\\
+      &=\int_M\operatorname{tr}(H^2)\,\mathrm{vol}_M
+        -\frac{4\pi^2k^2}{NV}.
+  \end{align*}
+  This proves the inequality.  Equality makes the continuous nonnegative
+  function \(x\mapsto\operatorname{tr}((H(x)-\lambda I)^2)\) have zero
+  integral, hence it vanishes everywhere.  This is exactly
+  \eqref{eq:YMClassicalSurfaceCentralCurvature}.
+\end{proof}
+
+In the noncommutative formula, ordinary area times rank is replaced by the
+trace dimension \(r_\tau(\mathcal E)\), integration by
+\(\operatorname{Tr}_{\mathcal E}\), and the degree by
+\(c_\tau(\mathcal E)\).  The formal identity is unchanged.  What is not
+contained in the square-completion is the classification of all connections
+having the prescribed scalar curvature.  That quotient by the gauge group
+is the subject of the next chapter.
+
+\chapter{The Moduli Space of Minimizers}
+\label{chap:YangMillsModuliMinimizers}
+
+The preceding chapter identifies the curvature of every Yang--Mills
+minimizer but does not classify the connections having that curvature.  We
+now perform this quotient for finite multiples of a primitive nonfree
+Heisenberg module.  The answer is a symmetric product of the ordinary
+two-torus.
+
+Connes and Rieffel obtain this result by integrating the perturbed
+infinitesimal Heisenberg relations and invoking Stone--von Neumann
+uniqueness \cite[Sections~3--4]{ConnesRieffel1987}.  Since neither step is
+otherwise needed in the book, we prove below the exact smooth,
+finite-multiplicity version required here.  This makes explicit why the
+classification concerns unordered points of a torus rather than merely the
+two-parameter affine family exhibited in Chapter~72.
+
+\section{The primitive block and its multiples}
+
+Fix \(\theta\in(0,1)\setminus\mathbb Q\) and a primitive pair
+\((m_0,n_0)\in\mathbb Z^2\) such that
+\begin{equation}\label{eq:YMPrimitiveBlockData}
+  n_0\neq0,
+  \qquad
+  r_0=m_0+n_0\theta>0.
+\end{equation}
+Write
+\[
+  \mathcal E_0=\mathcal E_\theta^{m_0,n_0},
+  \qquad
+  \mathcal E=\mathcal E_0^{\oplus d},
+  \qquad d\geq1,
+\]
+and let \(\nabla^0\) denote the componentwise canonical connection.
+Theorem~\ref{thm:ExplicitHeisenbergMoritaEquivalence} identifies
+\begin{equation}\label{eq:YMPrimitiveEndomorphismAlgebra}
+  \operatorname{End}_{A_\theta^\infty}(\mathcal E)
+    \cong M_d(B^\infty),
+  \qquad
+  B=A_{g\theta},
+\end{equation}
+where \(g\in SL_2(\mathbb Z)\) is the matrix fixed in
+\eqref{eq:HeisenbergBezoutMatrix}.  Let \(L_U,L_V\in B^\infty\) be the
+left generators from
+Proposition~\ref{prop:HeisenbergCommutingLeftAction}.  The induced
+derivations
+\[
+  D_j(T)=[\nabla_j^0,T]
+\]
+satisfy
+\begin{equation}\label{eq:YMEndomorphismFourierDerivations}
+  D_1(L_U)=\frac i{r_0}L_U,
+  \quad D_1(L_V)=0,
+  \qquad
+  D_2(L_U)=0,
+  \quad D_2(L_V)=\frac i{r_0}L_V.
+\end{equation}
+
+The trace dimension and Chern charge of \(\mathcal E\) are \(dr_0\) and
+\(dn_0\).  Hence Chapter~84 shows that a compatible connection on
+\(\mathcal E\) minimizes Yang--Mills exactly when
+\begin{equation}\label{eq:YMMinimizerFixedCurvature}
+  [\nabla_1,\nabla_2]
+    =\frac{in_0}{2\pi r_0}I_{\mathcal E}.
+\end{equation}
+
+For real diagonal matrices
+\[
+  S_j=\operatorname{diag}(s_j^1,\ldots,s_j^d),
+  \qquad j=1,2,
+\]
+put
+\begin{equation}\label{eq:YMDiagonalConstantCurvatureSlice}
+  \nabla_j^{\boldsymbol s}=\nabla_j^0+iS_j.
+\end{equation}
+These connections have the curvature
+\eqref{eq:YMMinimizerFixedCurvature}.  The main issue is to prove that every
+minimizer is gauge equivalent to one of them.
+
+\section{A smooth finite-multiplicity CCR lemma}
+
+The following lemma replaces the two external representation-theoretic
+steps in the original proof.  Its hypotheses are tailored to the smooth
+endomorphism perturbations occurring above.
+
+\begin{lemma}[Smooth bounded CCR normal form]
+\label{lem:YMSmoothBoundedCCRNormalForm}
+  Let \(K\) be a finite-dimensional Hilbert space and let \(P_1,P_2\) be
+  skew-adjoint operators on \(L^2(\mathbb R,K)\) with common invariant core
+  \(\mathcal S(\mathbb R,K)\), such that
+  \begin{equation}\label{eq:YMCanonicalCCRPair}
+    [P_1,P_2]=i\kappa I,
+    \qquad \kappa\in\mathbb R\setminus\{0\}.
+  \end{equation}
+  Assume that, after a linear rescaling of the real variable, this pair is
+  the standard differentiation--multiplication pair.  Let
+  \(A_j=P_j+\omega_j\), where \(\omega_j\) is bounded and skew-adjoint,
+  preserves the Schwartz core, and has bounded iterated commutators of all
+  orders with \(P_1,P_2\).  If
+  \begin{equation}\label{eq:YMPerturbedCCRPair}
+    [A_1,A_2]=i\kappa I
+  \end{equation}
+  on the Schwartz core, then there is a unitary \(Q\) on
+  \(L^2(\mathbb R,K)\) such that
+  \begin{equation}\label{eq:YMCCRIntertwiner}
+    Q\mathcal S(\mathbb R,K)=\mathcal S(\mathbb R,K),
+    \qquad
+    QP_jQ^*=A_j
+    \quad(j=1,2).
+  \end{equation}
+  The commutant of \(P_1,P_2\) is
+  \(I_{L^2(\mathbb R)}\otimes\mathcal B(K)\).
+\end{lemma}
+
+\begin{proof}
+  Put \(X_j=-iP_j\), \(Y_j=-iA_j\),
+  \(\varepsilon=\operatorname{sgn}(\kappa)\), and define the closed
+  annihilation operators
+  \[
+    a_0=\frac{X_1-i\varepsilon X_2}{\sqrt{2|\kappa|}},
+    \qquad
+    a=\frac{Y_1-i\varepsilon Y_2}{\sqrt{2|\kappa|}}.
+  \]
+  Their domains agree and \(a-a_0\) is bounded.  Equations
+  \eqref{eq:YMCanonicalCCRPair} and
+  \eqref{eq:YMPerturbedCCRPair} give
+  \begin{equation}\label{eq:YMAnnihilationCommutator}
+    [a_0,a_0^*]=I,
+    \qquad
+    [a,a^*]=I.
+  \end{equation}
+
+  We first record the finite multiplicity.  The graph norm of the standard
+  annihilation operator controls both the weak derivative and multiplication
+  by the real variable.  The inclusion of its graph domain into
+  \(L^2(\mathbb R,K)\) is compact: on a fixed bounded interval this is the
+  Rellich compactness argument, while the multiplication term makes the
+  tails uniformly small.  A bounded perturbation has an equivalent graph
+  norm, so the same is true for
+  \(a_t=a_0+t(a-a_0)\), \(0\leq t\leq1\).  Since \(a_t\) is a bounded
+  perturbation of the closed operator \(a_0\), it is closed on the same
+  domain.  The compact graph inclusion implies that
+  \((1+a_t^*a_t)^{-1}\) is compact.  Hence \(\ker a_t\) is finite
+  dimensional and, on its orthogonal complement, \(a_t^*a_t\) is bounded
+  below by its first positive eigenvalue; in particular
+  \(\operatorname{ran}a_t\) is closed.  The same argument for \(a_t^*\)
+  proves that every \(a_t\) is Fredholm.  The family is continuous in the
+  gap topology because its domain is fixed and \(a_t-a_0\) is
+  norm-continuous and bounded.  Equivalently, its bounded transforms vary
+  continuously in norm.  Its Fredholm index is therefore constant.  Since
+  the standard annihilation operator is onto, has kernel the Gaussian
+  vectors \(e^{-x^2/2}\otimes K\), and has adjoint with zero kernel,
+  \begin{equation}\label{eq:YMAnnihilationIndex}
+    \operatorname{ind}(a)=\operatorname{ind}(a_0)=\dim K.
+  \end{equation}
+  On the common Schwartz core, the second identity in
+  \eqref{eq:YMAnnihilationCommutator} gives
+  \[
+    \|a^*\xi\|^2=\|a\xi\|^2+\|\xi\|^2.
+  \]
+  The core is a core for both sides because the perturbation is bounded, so
+  this quadratic-form identity extends to the closed operators.  Thus
+  \(a^*\) is bounded below, \(\ker a^*=0\), and its range is closed.  Since
+  \(\operatorname{ran}a=(\ker a^*)^\perp\) and \(\operatorname{ran}a\) is
+  already closed, \(a\) is onto.
+  Therefore \(\dim\ker a=\dim K\).
+
+  Let \(N=a^*a\).  Its resolvent is compact by the graph compactness just
+  proved.  Moreover,
+  \begin{equation}\label{eq:YMLadderRelations}
+    [N,a]=-a,
+    \qquad
+    [N,a^*]=a^*.
+  \end{equation}
+  An eigenvector of \(N\) belongs to the domain of every power of \(N\).
+  The bounded-commutator hypothesis and the graph-norm equivalence proved
+  below then put it in the common Schwartz core, so the ladder identities
+  may be applied without a domain ambiguity.  If
+  \(N\xi=\lambda\xi\) with \(\lambda>0\), then
+  \(a\xi\neq0\) and is an eigenvector with eigenvalue \(\lambda-1\).
+  Repetition and positivity force \(\lambda\in\mathbb N\).  Conversely,
+  \((a^*)^n\ker a\) is the eigenspace for \(n\), and
+  \eqref{eq:YMLadderRelations} shows that these spaces exhaust the spectral
+  decomposition of \(N\).  After the usual normalization by \(\sqrt{n!}\),
+  they give a unitary identification
+  \[
+    L^2(\mathbb R,K)
+       \cong \ell^2(\mathbb N_0)\otimes\ker a
+  \]
+  under which \(a\) is the standard lowering operator.  The identical
+  construction for \(a_0\), together with
+  \(\dim\ker a=\dim K\), produces a unitary \(Q\) intertwining \(a_0\)
+  and \(a\).  Taking real and imaginary parts gives
+  \(QP_jQ^*=A_j\).
+
+  It remains to check the smooth domain.  For the standard harmonic
+  oscillator,
+  \[
+    \mathcal S(\mathbb R,K)
+      =\bigcap_{k\geq0}\operatorname{Dom}((a_0^*a_0)^k);
+  \]
+  this follows inductively from the formulas expressing differentiation and
+  multiplication as linear combinations of \(a_0,a_0^*\).  Expanding powers
+  of \(a^*a\) and commuting the bounded perturbations past \(a_0,a_0^*\)
+  shows, by induction on \(k\), that the corresponding graph norms are
+  equivalent because all the iterated commutators in the hypothesis are
+  bounded.  Hence
+  \[
+    \bigcap_{k\geq0}\operatorname{Dom}((a^*a)^k)
+      =\mathcal S(\mathbb R,K).
+  \]
+  Since \(Q\) intertwines the two number operators, it preserves this
+  intersection and therefore the Schwartz core.
+
+  Finally, an operator commuting with \(P_1,P_2\) commutes with
+  \(a_0,a_0^*\).  In the decomposition into the standard ladder basis it
+  acts identically on the \(\ell^2(\mathbb N_0)\)-factor and arbitrarily on
+  the multiplicity space \(K\).  This proves the commutant statement.
+\end{proof}
+
+\begin{remark}
+  The preceding proof is the finite-multiplicity Stone--von Neumann argument
+  specialized to bounded smooth perturbations of the Schrödinger pair.  The
+  index calculation prevents the multiplicity from changing.  Thus no
+  general exponentiation theorem for unbounded Lie-algebra representations
+  is being assumed.
+\end{remark}
+
+\section{Normal form for minimizing connections}
+
+\begin{proposition}[Diagonal normal form]
+\label{prop:YMDiagonalNormalForm}
+  Every Yang--Mills minimizing compatible connection on
+  \(\mathcal E_0^{\oplus d}\) is gauge equivalent to a connection
+  \(\nabla^{\boldsymbol s}\) of the form
+  \eqref{eq:YMDiagonalConstantCurvatureSlice}.
+\end{proposition}
+
+\begin{proof}
+  Write \(\nabla=\nabla^0+\omega\).  The entries of
+  \(\omega_j\in M_d(B^\infty)\) are bounded skew-adjoint operators on the
+  Hilbert completion
+  \[
+    \mathcal H
+      =L^2(\mathbb R\times\mathbb Z/|n_0|\mathbb Z)\otimes\mathbb C^d
+      \cong L^2(\mathbb R,K),
+    \qquad
+    K=\mathbb C^{|n_0|}\otimes\mathbb C^d.
+  \]
+  Smooth Fourier decay in \(B^\infty\), together with
+  \eqref{eq:YMEndomorphismFourierDerivations}, implies that every iterated
+  commutator with \(\nabla_1^0,\nabla_2^0\) is bounded.  Since \(\nabla\)
+  is minimizing, \eqref{eq:YMMinimizerFixedCurvature} holds.  Lemma
+  \ref{lem:YMSmoothBoundedCCRNormalForm} therefore supplies a unitary
+  \(Q\) preserving the Schwartz space and satisfying
+  \begin{equation}\label{eq:YMHilbertCCRIntertwiner}
+    Q\nabla_j^0Q^*=\nabla_j^0+\omega_j.
+  \end{equation}
+
+  The unitary \(Q\) need not yet commute with the right
+  \(A_\theta^\infty\)-action.  Let \(R_U,R_V\) denote right multiplication
+  by the two generators.  The Leibniz rule gives
+  \begin{equation}\label{eq:YMRightGeneratorConnectionShift}
+    R_U^*\nabla_1^0R_U=\nabla_1^0+iI,
+    \quad
+    R_V^*\nabla_2^0R_V=\nabla_2^0+iI,
+  \end{equation}
+  with the two crossed conjugations unchanged.  Applying
+  \eqref{eq:YMHilbertCCRIntertwiner} before and after these conjugations
+  shows that
+  \[
+    Q^*R_UQR_U^*,
+    \qquad
+    Q^*R_VQR_V^*
+  \]
+  commute with both canonical covariant derivatives.  By the commutant
+  statement of Lemma~\ref{lem:YMSmoothBoundedCCRNormalForm}, they have the
+  form \(I\otimes u_1\) and \(I\otimes u_2\) on the finite-dimensional
+  multiplicity space \(K\).
+
+  The finite parts of \(R_U,R_V\) are the clock--shift representation on
+  \(\mathbb C^{|n_0|}\), repeated \(d\) times.  Its irreducibility follows
+  directly because the spectral projections of the clock matrix and their
+  translates by the shift matrix generate all matrix units.  The two
+  modified finite operators \(u_1w_1,u_2w_2\) satisfy the same clock--shift
+  relation as \(w_1,w_2\).  Decomposing this finite representation into
+  irreducibles and using the matrix-unit observation, there are a finite
+  unitary change of multiplicity basis and phases
+  \(\beta_j^k\in\mathbb T\), \(1\leq k\leq d\), such that on the \(k\)-th
+  irreducible summand the modified pair is unitarily equivalent to
+  \(\beta_1^kw_1,\beta_2^kw_2\).
+
+  On each Schrödinger summand, translation and modulation conjugate the two
+  right generators by arbitrary prescribed phases.  Choose such shifts for
+  the phases \(\beta_j^k\), and denote by \(s_1^k,s_2^k\) the resulting real
+  scalar changes of the two covariant derivatives.  Their precise periods
+  will be computed intrinsically from
+  \eqref{eq:YMEndomorphismFourierDerivations} in
+  Proposition~\ref{prop:YMResidualGaugeRelation}; no phase normalization is
+  being assumed here.  Let \(N\) be the direct sum of these time--frequency
+  shifts and include the preceding finite change of basis in its
+  definition.  The
+  operator
+  \[
+    u=QN
+  \]
+  then commutes with \(R_U,R_V\).  Both \(Q\) and \(N\), as well as their
+  inverses, act continuously on the Schwartz Fr\'echet space.  Under the
+  identification \eqref{eq:YMPrimitiveEndomorphismAlgebra}, this says
+  precisely that \(u\) and \(u^*\) belong to \(M_d(B^\infty)\); thus \(u\)
+  is a smooth gauge transformation.  Their infinitesimal conjugation
+  formulas
+  give
+  \[
+    N^*\nabla_j^0N=\nabla_j^0+iS_j,
+    \qquad
+    S_j=\operatorname{diag}(s_j^1,\ldots,s_j^d).
+  \]
+  Combining this identity with
+  \eqref{eq:YMHilbertCCRIntertwiner} yields
+  \[
+    u^*\nabla_ju=\nabla_j^0+iS_j.
+  \]
+  Thus \(\nabla\) is gauge equivalent to
+  \(\nabla^{\boldsymbol s}\).
+\end{proof}
+
+Every step in the last finite-dimensional reduction is constructive.  The
+nonuniqueness of the irreducible decomposition is exactly what produces the
+permutation symmetry below.
+
+\section{Residual gauge equivalence}
+
+Define the rescaled parameter torus
+\begin{equation}\label{eq:YMParameterTorus}
+  \mathbb T_{r_0}^2
+    =\left(\mathbb R/(r_0^{-1}\mathbb Z)\right)^2.
+\end{equation}
+It is canonically homeomorphic to \(\mathbb T^2\) by
+\((s,t)\mapsto(e^{2\pi ir_0s},e^{2\pi ir_0t})\).
+
+\begin{proposition}[Residual gauge relation]
+\label{prop:YMResidualGaugeRelation}
+  Two diagonal connections
+  \(\nabla^{\boldsymbol s}\) and \(\nabla^{\boldsymbol t}\) are gauge
+  equivalent if and only if there are a permutation
+  \(\rho\in\Sigma_d\) and integers \(a_k,b_k\) such that
+  \begin{equation}\label{eq:YMResidualGaugeRelation}
+    t_1^{\rho(k)}=s_1^k+\frac{a_k}{r_0},
+    \qquad
+    t_2^{\rho(k)}=s_2^k+\frac{b_k}{r_0}
+    \qquad(1\leq k\leq d).
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  Suppose first that a unitary \(u=(u_{k\ell})\in M_d(B^\infty)\)
+  satisfies
+  \((\nabla^{\boldsymbol s})^u=\nabla^{\boldsymbol t}\).  Multiplying the
+  intertwining equation by \(u\) gives, entrywise,
+  \begin{equation}\label{eq:YMGaugeEntryEigenvalueEquation}
+    D_j(u_{k\ell})
+      =i(t_j^\ell-s_j^k)u_{k\ell},
+    \qquad j=1,2.
+  \end{equation}
+  Expand an entry in its rapidly decreasing Fourier series
+  \[
+    u_{k\ell}
+      =\sum_{a,b\in\mathbb Z}c_{ab}^{k\ell}L_U^aL_V^b.
+  \]
+  By \eqref{eq:YMEndomorphismFourierDerivations}, a nonzero coefficient in
+  \eqref{eq:YMGaugeEntryEigenvalueEquation} forces
+  \begin{equation}\label{eq:YMGaugeEntryLatticeDifference}
+    t_1^\ell-s_1^k=\frac a{r_0},
+    \qquad
+    t_2^\ell-s_2^k=\frac b{r_0}.
+  \end{equation}
+
+  The bipartite graph whose edge \((k,\ell)\) means
+  \(u_{k\ell}\neq0\) has a perfect matching.  Indeed, if a set of rows
+  \(S\) had fewer neighbouring columns \(N(S)\), and \(P_S,Q_{N(S)}\)
+  denoted the corresponding diagonal projections, then
+  \(P_Su=P_SuQ_{N(S)}\).  Hence \(P_S\) would be Murray--von Neumann
+  subequivalent to \(Q_{N(S)}\).  The faithful matrix trace would give
+  \(|S|\leq|N(S)|\), a contradiction.  Hall's finite matching argument
+  therefore supplies a permutation \(\rho\) with
+  \(u_{k,\rho(k)}\neq0\).  Equation
+  \eqref{eq:YMGaugeEntryLatticeDifference} gives
+  \eqref{eq:YMResidualGaugeRelation}.
+
+  Conversely, permutation matrices implement the simultaneous permutation
+  of the diagonal entries.  By
+  \eqref{eq:YMEndomorphismFourierDerivations}, the diagonal gauge unitary
+  with \(k\)-th entry \(L_U^{a_k}L_V^{b_k}\) adds
+  \((a_k/r_0,b_k/r_0)\) to that component.  These two operations implement
+  every relation in \eqref{eq:YMResidualGaugeRelation}.
+\end{proof}
+
+\section{The symmetric-product theorem}
+
+Let \(\mathcal C_{\min}(\mathcal E)\) be the space of minimizing compatible
+connections, with the Fr\'echet topology inherited from
+\(M_d(B^\infty)_{\mathrm{sk}}^2\), and let
+\begin{equation}\label{eq:YMModuliDefinition}
+  \mathcal M_{\min}(\mathcal E)
+    =\mathcal C_{\min}(\mathcal E)/\mathcal G(\mathcal E)
+\end{equation}
+carry the quotient topology.
+
+\begin{lemma}[Topology of the normal-form quotient]
+\label{lem:YMNormalFormQuotientTopology}
+  The bijection induced by the diagonal slice,
+  \[
+    (\mathbb T_{r_0}^2)^d/\Sigma_d
+       \longrightarrow \mathcal M_{\min}(\mathcal E),
+  \]
+  is a homeomorphism.
+\end{lemma}
+
+\begin{proof}
+  Surjectivity is Proposition~\ref{prop:YMDiagonalNormalForm}, and
+  injectivity is Proposition~\ref{prop:YMResidualGaugeRelation}.  It remains
+  to verify the topology rather than infer it from the set-theoretic normal
+  form.
+
+  Put
+  \[
+    \kappa=\frac{n_0}{2\pi r_0},
+    \qquad q=|n_0|.
+  \]
+  For a minimizing connection \(\nabla\), define its two magnetic
+  holonomies on the Hilbert completion by
+  \begin{equation}\label{eq:YMMagneticHolonomies}
+    H_U(\nabla)=e^{-\nabla_2/\kappa}R_U,
+    \qquad
+    H_V(\nabla)=e^{\nabla_1/\kappa}R_V.
+  \end{equation}
+  The Leibniz identities
+  \([\nabla_1,R_U]=iR_U\), \([\nabla_2,R_U]=0\),
+  \([\nabla_1,R_V]=0\), and \([\nabla_2,R_V]=iR_V\), together with
+  \([\nabla_1,\nabla_2]=i\kappa I\), give directly
+  \[
+    [\nabla_j,H_U(\nabla)]=[\nabla_j,H_V(\nabla)]=0
+    \qquad(j=1,2).
+  \]
+  The Weyl commutation formula applies because all commutators occurring
+  here are scalar.  It shows that \(H_U(\nabla)\) and \(H_V(\nabla)\)
+  satisfy the same order-\(q\) clock--shift relation as the finite
+  right-action factors.  Consequently their \(q\)-th powers commute and,
+  under the CCR normal form, act only on the \(d\)-dimensional multiplicity
+  space.  Dividing by the fixed scalar \(q\)-th powers belonging to
+  \(\nabla^0\) gives a commuting pair
+  \[
+    (Z_U(\nabla),Z_V(\nabla))\in U(d)^2.
+  \]
+  A smooth gauge transformation commutes with \(R_U,R_V\), so functional
+  calculus in \eqref{eq:YMMagneticHolonomies} shows that it simultaneously
+  conjugates this pair.  Its simultaneous conjugacy class is therefore a
+  well-defined invariant of the gauge class.
+
+  This invariant is continuous.  Indeed, for a skew-adjoint \(A\) and a
+  bounded skew-adjoint perturbation \(B\), the strong Duhamel identity
+  \[
+    e^{t(A+B)}-e^{tA}
+      =\int_0^t e^{(t-s)(A+B)}B e^{sA}\,ds
+  \]
+  implies the norm estimate \(\|e^{t(A+B)}-e^{tA}\|\leq|t|\|B\|\).
+  Applied to \eqref{eq:YMMagneticHolonomies}, it gives norm continuity of
+  the two finite holonomies and hence of their joint conjugacy class.
+  A commuting pair of finite-dimensional unitaries is simultaneously
+  diagonalizable.  Its simultaneous conjugacy class is therefore the
+  unordered list of its \(d\) joint eigenvalue pairs.  This gives a
+  homeomorphism
+  \begin{equation}\label{eq:YMCommutingUnitaryPairQuotient}
+    \{(z,w)\in U(d)^2:zw=wz\}/U(d)
+       \cong (\mathbb T^2)^d/\Sigma_d.
+  \end{equation}
+  To see the topological assertion directly, the simultaneous
+  diagonalization map is a continuous surjection from the compact space
+  \(U(d)\times(\mathbb T^2)^d\); its fibers are exactly simultaneous
+  conjugacy and permutation, and the target orbit space is Hausdorff because
+  compact-group orbits are closed.  Hence the induced continuous bijection
+  from the compact symmetric product is a homeomorphism.
+
+  For the diagonal connection \(\nabla^{\boldsymbol s}\), the scalar
+  matrices \(S_j\) commute with the canonical covariant derivatives.
+  Therefore \eqref{eq:YMMagneticHolonomies} and
+  \(q/\kappa=2\pi r_0\operatorname{sgn}(n_0)\) show that the normalized
+  joint eigenvalue pairs are
+  \[
+    \bigl(e^{-2\pi i r_0\operatorname{sgn}(n_0)s_2^k},
+          e^{ 2\pi i r_0\operatorname{sgn}(n_0)s_1^k}\bigr),
+    \qquad 1\leq k\leq d.
+  \]
+  The displayed rotation and sign change is a fixed automorphism of
+  \(\mathbb T^2\).  Hence the holonomy invariant is a continuous inverse to
+  the bijection induced by the diagonal slice.  This proves the lemma.
+\end{proof}
+
+\begin{theorem}[Connes--Rieffel moduli space]
+\label{thm:YMConnesRieffelModuliSpace}
+  Let \(\theta\in(0,1)\setminus\mathbb Q\), let
+  \((m_0,n_0)\) be primitive with \(n_0\neq0\) and
+  \(m_0+n_0\theta>0\), and put
+  \(\mathcal E=(\mathcal E_\theta^{m_0,n_0})^{\oplus d}\).  Then
+  \begin{equation}\label{eq:YMConnesRieffelModuliSpace}
+    \boxed{
+      \mathcal M_{\min}(\mathcal E)
+        \cong \operatorname{Sym}^d(\mathbb T^2)
+        =\frac{(\mathbb T^2)^d}{\Sigma_d}.}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Combine Lemma~\ref{lem:YMNormalFormQuotientTopology} with the canonical
+  rescaling \(\mathbb T_{r_0}^2\cong\mathbb T^2\).
+\end{proof}
+
+\begin{example}[The primitive case]
+  For \(d=1\), every minimizing connection is gauge equivalent to
+  \[
+    \nabla_1^0+isI,
+    \qquad
+    \nabla_2^0+itI,
+  \]
+  and the periods are \((s,t)\sim(s+k/r_0,t+l/r_0)\).  Hence the moduli
+  space is an ordinary two-torus.  This proves that the affine family of
+  Proposition~\ref{prop:AffineCanonicalHeisenbergConnections} exhausts all
+  minimizers in the primitive nonfree case; that proposition alone proved
+  only that the displayed family consisted of minimizers.
+\end{example}
+
+\begin{remark}[Exact scope]
+  Theorem~\ref{thm:YMConnesRieffelModuliSpace} concerns an explicit
+  \(d\)-fold direct sum of a primitive nonfree Heisenberg module.  It does
+  not identify \(\mathcal E_\theta^{dm_0,dn_0}\) with that direct sum merely
+  from equality of their \(K_0\)-classes, and it does not yet include free
+  modules.  Connes and Rieffel pass from this theorem to arbitrary projective
+  modules by tensoring connections through a full Morita equivalence
+  \cite[Section~5]{ConnesRieffel1987}.  We postpone that extension until the
+  tensor-product connection and its gauge equivariance have been proved in
+  the Morita chapter.  No unproved cancellation or transport statement is
+  being used here.
+\end{remark}
+
+\chapter{Critical Yang--Mills Connections}
+\label{chap:CriticalYangMillsConnections}
+
+The minimum theorem determines the bottom of the Yang--Mills functional,
+but its other critical points contain additional arithmetic information.
+Rieffel proved that every critical connection on an irrational
+noncommutative two-torus is a finite direct sum of constant-curvature
+connections \cite{Rieffel1990Critical}.  We give the proof in the conventions
+of this book.  The compact-resolvent argument below replaces the external
+exponentiation theorem used in the original article.
+
+Throughout this chapter, \(\theta\in(0,1)\setminus\mathbb Q\),
+\(\mathcal B=A_\theta^\infty\), and \(\mathcal E\) is a nonzero smooth
+Hermitian projective right \(\mathcal B\)-module.  Write
+\[
+  r_\tau(\mathcal E)=m+n\theta>0,
+  \qquad
+  c_\tau(\mathcal E)=n.
+\]
+
+\section{Cancellation and positive classes}
+
+We first make explicit the cancellation input which turns decompositions of
+the ordered \(K_0\)-class into actual module decompositions.
+
+\begin{lemma}[Cancellation for the irrational rotation algebra]
+\label{lem:YMIrrationalRotationCancellation}
+  If two smooth projective \(\mathcal B\)-modules determine the same class
+  in \(K_0(A_\theta)\), then they are smoothly isomorphic.  Consequently,
+  every positive class \((m,n)\in\mathbb Z^2\) with
+  \(m+n\theta>0\) determines exactly one smooth projective module up to
+  smooth isomorphism.
+\end{lemma}
+
+\begin{proof}
+  Chapter~23 writes \(A_\theta\) as a unital inductive limit of finite direct
+  sums of circle algebras.  We first verify cancellation in that model.
+  Invertible elements are dense in \(C(\mathbb T,M_k(\mathbb C))\): approximate
+  a matrix-valued function by a polygonal loop and perturb its finitely many
+  vertices slightly so that every segment avoids the singular matrices.
+  This is possible because the zero set of the complex determinant has real
+  codimension two; a generic real one-dimensional segment misses it.  The
+  perturbation may be made cyclic at the common endpoint.  The same argument
+  applies to finite direct sums and every matrix amplification.
+
+  Density of invertibles passes to a unital inductive limit.  Indeed, an
+  element of the limit is approximated by the image of an element \(a\) at
+  one stage; approximate \(a\) there by an invertible \(b\).  The image of
+  \(b\) remains invertible and approximates the original element.  Thus
+  \(A_\theta\) has stable rank one.
+
+  We include the module cancellation argument.  First observe that every
+  corner of a stable-rank-one algebra again has dense invertibles.  Indeed,
+  for a projection \(e\) and \(x\in eAe\), approximate
+  \(x+(1-e)\) by an invertible matrix
+  \(\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)\) relative to
+  \(e\oplus(1-e)\).  If the approximation is sufficiently close, then
+  \(d\) is invertible, and the Schur complement
+  \(a-bd^{-1}c\) is an invertible element of \(eAe\) arbitrarily close to
+  \(x\).
+
+  Now let \(P,Q,R\) be finitely generated projective modules and suppose
+  \(P\oplus R\cong Q\oplus R\).  Write an invertible adjointable module map
+  implementing this isomorphism as
+  \[
+    X=\begin{pmatrix}a&b\\c&d\end{pmatrix}
+      \colon P\oplus R\longrightarrow Q\oplus R.
+  \]
+  The preceding corner argument lets us perturb \(d\), by an arbitrarily
+  small amount, to an invertible endomorphism \(d'\) of \(R\).  The resulting
+  block matrix \(X'\) remains invertible.  Elementary block multiplication
+  gives
+  \[
+    \begin{pmatrix}1&-bd'^{-1}\\0&1\end{pmatrix}
+    X'
+    \begin{pmatrix}1&0\\-d'^{-1}c&1\end{pmatrix}
+      =\begin{pmatrix}a-bd'^{-1}c&0\\0&d'\end{pmatrix}.
+  \]
+  Hence the Schur complement is an invertible adjointable map from \(P\) to
+  \(Q\), and its polar part is a unitary module isomorphism.  Thus finitely
+  generated projective modules cancel.  Applied to projection modules, this
+  says that equality of \(K_0\)-classes implies Murray--von Neumann
+  equivalence of the representing projections.
+
+  The smooth representative theorem, specifically the uniqueness part of
+  Theorem~\ref{thm:SmoothProjectiveRepresentative}, replaces the resulting
+  continuous partial isometry by a smooth one.  This proves smooth
+  isomorphism.  Finally, Chapter~13 identifies the positive cone with
+  \[
+    \{0\}\cup\{(m,n):m+n\theta>0\},
+  \]
+  which proves the last assertion.
+\end{proof}
+
+\begin{definition}[Arithmetic partition]
+\label{def:YMCriticalArithmeticPartition}
+  An \textnormal{arithmetic partition} of \((m,n)\) is a finite family
+  \[
+    \pi=\{(d_k,m_k,n_k):1\leq k\leq N\}
+  \]
+  such that
+  \begin{enumerate}
+    \item \(d_k\in\mathbb N\), \(\gcd(m_k,n_k)=1\), and
+      \(r_k=m_k+n_k\theta>0\);
+    \item the primitive pairs \((m_k,n_k)\) are pairwise distinct;
+    \item
+      \[
+        (m,n)=\sum_{k=1}^N d_k(m_k,n_k).
+      \]
+  \end{enumerate}
+  Partitions which differ only by a permutation of their entries are
+  identified.
+\end{definition}
+
+The distinctness condition combines all summands having the same slope
+\(n_k/r_k\).  Lemma~\ref{lem:YMIrrationalRotationCancellation} shows that
+every arithmetic partition is realized by an actual orthogonal direct-sum
+decomposition of \(\mathcal E\).
+
+\section{Finite spectrum of the curvature}
+
+The following is the analytic heart of the classification.
+
+\begin{lemma}[Finite-spectrum curvature]
+\label{lem:YMCriticalCurvatureFiniteSpectrum}
+  Let \(\nabla\) be a Yang--Mills critical connection on \(\mathcal E\), and
+  put \(F=[\nabla_1,\nabla_2]\).  Then the self-adjoint endomorphism
+  \(H=-iF\) has finite spectrum.  Every spectral projection of \(H\) is a
+  smooth endomorphism and is invariant under both covariant derivatives.
+\end{lemma}
+
+\begin{proof}
+  By Theorem~\ref{thm:CRYangMillsEquation} and the two-dimensional
+  formula following it,
+  \[
+    [\nabla_1,F]=[\nabla_2,F]=0.
+  \]
+  Thus \(H=H^*\) commutes with \(\nabla_1\) and \(\nabla_2\).  On the
+  tracial Hilbert-space completion define
+  \[
+    K=\nabla_1-i\nabla_2,
+    \qquad N=K^*K.
+  \]
+  Relative to a projection realization of \(\mathcal E\), the operator
+  \(K\) has the same principal symbol as the compression of
+  \(\delta_1-i\delta_2\); the remaining connection coefficients have order
+  zero.  Elliptic regularity from Chapter~45 and the Rellich theorem from
+  Chapter~38 imply that \((1+N)^{-1}\) is compact.  Smooth vectors form a
+  common core for all operators below.
+
+  Since \(F=iH\), direct multiplication gives
+  \begin{equation}\label{eq:YMCriticalLadderCommutator}
+    K^*K-KK^*=-2H,
+    \qquad
+    [N,K]=-2HK,
+    \qquad
+    [N,K^*]=2HK^*.
+  \end{equation}
+  The compact resolvent of \(N\) decomposes the Hilbert space into
+  finite-dimensional eigenspaces.  Because \(H\) commutes with \(N\), each
+  of these eigenspaces has an orthonormal basis of \(H\)-eigenvectors.
+
+  Let \(H\xi=h\xi\) and \(N\xi=\lambda\xi\).  If \(h>0\), then
+  \[
+    N(K^j\xi)=(\lambda-2jh)K^j\xi
+  \]
+  as long as \(K^j\xi\neq0\).  Positivity of \(N\) therefore forces a first
+  integer \(j\geq1\) for which \(K^j\xi=0\); the vector
+  \(K^{j-1}\xi\) is nonzero, belongs to \(\ker K\), and still has
+  \(H\)-eigenvalue \(h\).  More explicitly, at every preceding step
+  \(\|K\eta\|^2=\langle N\eta,\eta\rangle>0\), so the ladder cannot stop
+  before its \(N\)-eigenvalue reaches zero.  If \(h<0\), then
+  \[
+    N((K^*)^j\xi)=(\lambda+2jh)(K^*)^j\xi,
+  \]
+  and
+  \(\|K^*\eta\|^2=\langle(N+2H)\eta,\eta\rangle\); hence the same reasoning
+  embeds that eigenvalue into \(\ker K^*\).
+  Both kernels are finite dimensional because \(K\) is Fredholm.  Distinct
+  eigenvalues of the self-adjoint operator \(H\) give orthogonal vectors;
+  hence only finitely many positive and negative joint eigenvalues occur.
+
+  It remains to exclude hidden spectral values.  The bounded operator \(H\)
+  preserves every finite-dimensional eigenspace of the compact-resolvent
+  operator \(N\), and the algebraic direct sum of those eigenspaces is
+  dense.  Diagonalizing \(H\) on every such eigenspace therefore gives a
+  complete orthonormal family of joint eigenvectors.  The spectrum of \(H\)
+  is the closure of their eigenvalues.  The preceding paragraph shows that
+  this set is finite (with zero possibly added), so it is already closed.
+
+  For a spectral value \(h\), its projection is the polynomial
+  \[
+    e_h=\prod_{h'\in\operatorname{sp}(H),\ h'\neq h}
+      \frac{H-h'I}{h-h'}.
+  \]
+  Thus \(e_h\) is a smooth endomorphism.  Since \(H\) commutes with both
+  covariant derivatives, so does \(e_h\).
+\end{proof}
+
+\begin{theorem}[Rieffel's critical-point decomposition]
+\label{thm:YMCriticalPointDecomposition}
+  A compatible connection \(\nabla\) on \(\mathcal E\) is a Yang--Mills
+  critical point if and only if there is an orthogonal decomposition
+  \[
+    \mathcal E=\bigoplus_{k=1}^N\mathcal E_k
+  \]
+  into smooth projective modules such that \(\nabla\) preserves every
+  \(\mathcal E_k\) and its restriction \(\nabla^{(k)}\) has scalar constant
+  curvature.
+\end{theorem}
+
+\begin{proof}
+  Suppose first that \(\nabla\) is critical.  Apply
+  Lemma~\ref{lem:YMCriticalCurvatureFiniteSpectrum} to
+  \(H=-iF\).  Its finitely many smooth spectral projections \(e_k\) are
+  mutually orthogonal, sum to the identity and commute with the connection.
+  Hence
+  \[
+    \mathcal E_k=e_k\mathcal E,
+    \qquad
+    \nabla^{(k)}=e_k\nabla e_k
+  \]
+  give the required decomposition, and
+  \(F_{\nabla^{(k)}}=ih_kI_{\mathcal E_k}\).
+
+  Conversely, a scalar curvature commutes with the corresponding connection,
+  so every block satisfies the two-dimensional Yang--Mills equation.
+  The direct sum then satisfies it blockwise.  Theorem~
+  \ref{thm:CRYangMillsEquation} proves criticality.
+\end{proof}
+
+\section{Critical values}
+
+For a partition \(\pi=\{(d_k,m_k,n_k)\}\), put
+\begin{equation}\label{eq:YMCriticalValueOfPartition}
+  \mathscr Y_\theta(\pi)
+    =\frac1{4\pi^2}
+      \sum_{k=1}^N\frac{d_kn_k^2}{m_k+n_k\theta}.
+\end{equation}
+
+\begin{theorem}[Arithmetic classification of critical values]
+\label{thm:YMCriticalValues}
+  The Yang--Mills values at the critical connections on a module of class
+  \((m,n)\) are exactly the numbers
+  \(\mathscr Y_\theta(\pi)\), where \(\pi\) ranges over the arithmetic
+  partitions of \((m,n)\).
+\end{theorem}
+
+\begin{proof}
+  By Theorem~\ref{thm:YMCriticalPointDecomposition}, every critical
+  connection is a direct sum of scalar-curvature blocks.  Combine blocks
+  with equal slope.  Irrationality of \(\theta\) shows that
+  \[
+    \frac{n_1}{m_1+n_1\theta}
+      =\frac{n_2}{m_2+n_2\theta}
+  \]
+  for primitive positive pairs only when the pairs are equal.  The resulting
+  classes therefore form an arithmetic partition.  On the block of class
+  \(d_k(m_k,n_k)\), Chapter~84 gives curvature
+  \[
+    \frac{in_k}{2\pi(m_k+n_k\theta)}I
+  \]
+  and energy
+  \[
+    \frac{d_kn_k^2}{4\pi^2(m_k+n_k\theta)}.
+  \]
+  Additivity of the endomorphism trace yields
+  \eqref{eq:YMCriticalValueOfPartition}.
+
+  Conversely, Lemma~\ref{lem:YMIrrationalRotationCancellation} realizes
+  every partition by a direct sum of the indicated modules.  Put a canonical
+  constant-curvature connection on each summand and apply the converse
+  direction of Theorem~\ref{thm:YMCriticalPointDecomposition}.
+\end{proof}
+
+\begin{corollary}[The minimum inequality]
+\label{cor:YMCriticalPartitionInequality}
+  Every arithmetic partition of \((m,n)\) satisfies
+  \[
+    \sum_k\frac{d_kn_k^2}{m_k+n_k\theta}
+      \geq\frac{n^2}{m+n\theta},
+  \]
+  with equality exactly when all slopes
+  \(n_k/(m_k+n_k\theta)\) are equal.
+\end{corollary}
+
+\begin{proof}
+  Apply Cauchy--Schwarz to
+  \[
+    a_k=n_k\sqrt{\frac{d_k}{r_k}},
+    \qquad
+    b_k=\sqrt{d_kr_k}.
+  \]
+  Since \(\sum a_kb_k=n\) and \(\sum b_k^2=m+n\theta\), the result follows.
+  Equality in Cauchy--Schwarz is precisely equality of the displayed slopes.
+\end{proof}
+
+\begin{proposition}[Discreteness below a fixed energy]
+\label{prop:YMCriticalValuesLocallyFinite}
+  For every \(C>0\), only finitely many arithmetic partitions of \((m,n)\)
+  satisfy \(\mathscr Y_\theta(\pi)\leq C\).  In particular, the critical
+  values form a discrete subset of \([0,\infty)\), and every critical value
+  comes from only finitely many partition types.
+\end{proposition}
+
+\begin{proof}
+  Put \(r=m+n\theta\).  For every entry of such a partition,
+  \(0<d_kr_k\leq r\), while
+  \[
+    d_kn_k^2\leq4\pi^2Cr_k\leq4\pi^2Cr.
+  \]
+  Thus \(|n_k|\) is uniformly bounded.  If \(n_k\neq0\), then \(d_k\) is
+  uniformly bounded as well.  If \(n_k=0\), primitivity and positivity force
+  \(m_k=1\), and \(d_k\leq r\).  Finally,
+  \(0<m_k+n_k\theta\leq r\) and boundedness of \(n_k\) bound \(m_k\).
+  Hence only finitely many primitive pairs and multiplicities can occur.
+  Distinctness of the primitive pairs bounds the number of entries.
+\end{proof}
+
+\begin{remark}[Arithmetic degeneracy]
+  The partition need not be determined by the critical value when \(\theta\)
+  is algebraic; Rieffel gives an explicit example for
+  \(\theta=\sqrt2\) \cite[Proposition~3.4]{Rieffel1990Critical}.  When
+  \(\theta\) is transcendental, distinct partitions give distinct values.
+  Here is the algebraic point in full.  For distinct primitive pairs with
+  positive \(m_k+n_k\theta\), the numbers
+  \((m_k+n_k\theta)^{-1}\) are linearly independent over \(\mathbb Q\).
+  Otherwise, after clearing denominators, \(\theta\) would be a zero of
+  \[
+    P(x)=\sum_k c_k\prod_{j\neq k}(m_j+n_jx),
+    \qquad c_k\in\mathbb Z.
+  \]
+  This polynomial is not zero: for \(n_k\neq0\), evaluation at
+  \(-m_k/n_k\) isolates the \(k\)-th term, and at most one primitive pair
+  can have \(n_k=0\); its coefficient is then isolated by the leading
+  coefficient after the others have vanished.  Transcendence gives a
+  contradiction.  Equality of two critical values would now give such a
+  relation with coefficients equal to the differences of the multiplicities
+  times \(n_k^2\).  Thus all nonflat multiplicities agree; equality of the
+  total \(K_0\)-classes then forces the flat multiplicities to agree as well.
+\end{remark}
+
+\section{Critical strata}
+
+Fix an arithmetic partition \(\pi\).  Let
+\(\mathcal C_{\mathrm{crit}}(\pi)\) be the critical connections whose
+curvature decomposition has type \(\pi\).
+
+\begin{theorem}[Nonflat critical strata]
+\label{thm:YMNonflatCriticalStratum}
+  Suppose \(n_k\neq0\) for every entry of \(\pi\).  Then
+  \[
+    \mathcal C_{\mathrm{crit}}(\pi)/\mathcal G(\mathcal E)
+      \cong
+      \prod_{k=1}^N\operatorname{Sym}^{d_k}(\mathbb T^2).
+  \]
+\end{theorem}
+
+\begin{proof}
+  By Lemma~\ref{lem:YMIrrationalRotationCancellation}, all orthogonal
+  decompositions of type \(\pi\) are carried into one another by a smooth
+  unitary module automorphism: choose smooth isomorphisms on the summands and
+  take their polar parts in the spectrally invariant smooth endomorphism
+  algebra.  We may therefore fix one decomposition.
+
+  The scalar curvatures of distinct primitive types are distinct.  A gauge
+  transformation intertwining two critical connections of type \(\pi\)
+  must consequently preserve every curvature spectral projection.  The
+  quotient is therefore the Cartesian product of the minimizing moduli
+  spaces of the blocks.  Each block is a \(d_k\)-fold sum of a primitive
+  nonfree Heisenberg module, so Theorem~
+  \ref{thm:YMConnesRieffelModuliSpace} identifies its quotient with
+  \(\operatorname{Sym}^{d_k}(\mathbb T^2)\).  The same spectral-projection
+  argument gives the product topology.
+\end{proof}
+
+The exclusion of flat primitive blocks in the last theorem is temporary.
+Chapter~\ref{chap:YMMoritaEquivalence} will transport the free module to a
+nonfree Heisenberg module and remove it without assuming a classification
+not yet proved.
+
+\chapter{Yang--Mills Theory and Morita Equivalence}
+\label{chap:YMMoritaEquivalence}
+
+We now prove that differential Morita equivalence transports connections,
+curvature, critical points and minimizing moduli spaces.  The construction is
+that of Connes and Rieffel \cite[Section~5]{ConnesRieffel1987}, rewritten for
+right modules and inner products linear in the second variable.
+
+\section{Differential imprimitivity bimodules}
+
+Let \(A^\infty\) and \(B^\infty\) be smooth unital pre-\(C^*\)-algebras
+carrying actions of the same abelian two-dimensional Lie algebra
+\(L=\mathbb RX_1\oplus\mathbb RX_2\), with derivations
+\(\delta^A_j\) and \(\delta^B_j\).  Let \(\Omega\) be a smooth
+\(B^\infty\)-\(A^\infty\) imprimitivity bimodule.
+
+\begin{definition}
+  A \textnormal{differential imprimitivity connection} on \(\Omega\) is a
+  compatible connection \(\nabla^\Omega\) for the right \(A^\infty\)-action
+  such that
+  \begin{equation}\label{eq:YMDifferentialMoritaLeftLeibniz}
+    \nabla_j^\Omega(b\omega)
+      =\delta_j^B(b)\omega+b\nabla_j^\Omega\omega
+  \end{equation}
+  for \(b\in B^\infty\).  It has \textnormal{scalar curvature} if
+  \[
+    [\nabla_1^\Omega,\nabla_2^\Omega]
+      =i\kappa I_\Omega
+  \]
+  for some \(\kappa\in\mathbb R\).
+\end{definition}
+
+If one begins only with the right connection, then
+\(\delta_j^B(b)=[\nabla_j^\Omega,b]\) defines the induced derivation on
+\(B^\infty=\operatorname{End}_{A^\infty}(\Omega)\), and
+\eqref{eq:YMDifferentialMoritaLeftLeibniz} is automatic.
+
+\section{Tensor-product connections}
+
+\begin{proposition}[Tensor-product connection]
+\label{prop:YMTensorProductConnection}
+  Let \(\mathcal F\) be a smooth Hermitian projective right
+  \(B^\infty\)-module with compatible connection \(\nabla^\mathcal F\).
+  On
+  \[
+    T_\Omega(\mathcal F)=\mathcal F\otimes_{B^\infty}\Omega
+  \]
+  define
+  \begin{equation}\label{eq:YMTensorProductConnection}
+    \nabla_j^{T}(\xi\otimes\omega)
+      =\nabla_j^\mathcal F\xi\otimes\omega
+        +\xi\otimes\nabla_j^\Omega\omega.
+  \end{equation}
+  This is a well-defined compatible connection for \(\delta^A\), and
+  \begin{equation}\label{eq:YMTensorProductCurvature}
+    F_{12}^{T}
+      =F_{12}^{\mathcal F}\otimes I_\Omega
+        +I_\mathcal F\otimes F_{12}^\Omega.
+  \end{equation}
+\end{proposition}
+
+\begin{proof}
+  For the balanced relation \(\xi b\otimes\omega=\xi\otimes b\omega\),
+  the first expression in \eqref{eq:YMTensorProductConnection} gives
+  \begin{align*}
+    \nabla_j^\mathcal F(\xi b)\otimes\omega
+       +\xi b\otimes\nabla_j^\Omega\omega
+      &=\nabla_j^\mathcal F\xi\otimes b\omega
+        +\xi\otimes\delta_j^B(b)\omega
+        +\xi\otimes b\nabla_j^\Omega\omega\notag\\
+      &=\nabla_j^\mathcal F\xi\otimes b\omega
+        +\xi\otimes\nabla_j^\Omega(b\omega),
+  \end{align*}
+  proving well-definedness.  The right Leibniz rule follows from that of
+  \(\nabla^\Omega\).
+
+  The tensor-product inner product is
+  \[
+    \langle\xi\otimes\omega,\eta\otimes\zeta\rangle_A
+      =\langle\omega,
+          \langle\xi,\eta\rangle_B\zeta\rangle_A.
+  \]
+  Applying the two compatibility identities and
+  \eqref{eq:YMDifferentialMoritaLeftLeibniz} proves compatibility of
+  \(\nabla^T\).  Finally, expand
+  \([\nabla_1^T,\nabla_2^T]\).  The two mixed terms cancel, leaving exactly
+  \eqref{eq:YMTensorProductCurvature}.
+\end{proof}
+
+\section{The dual connection and inverse transport}
+
+Let \(\widetilde\Omega\) be the conjugate
+\(A^\infty\)-\(B^\infty\) imprimitivity bimodule.  We write
+\(\widetilde\omega\) for the element corresponding to \(\omega\in\Omega\),
+with actions
+\[
+  a\widetilde\omega b
+    =\widetilde{b^*\omega a^*}.
+\]
+
+\begin{lemma}[Dual differential connection]
+\label{lem:YMDualDifferentialConnection}
+  The formula
+  \[
+    \nabla_j^{\widetilde\Omega}(\widetilde\omega)
+      =\widetilde{\nabla_j^\Omega\omega}
+  \]
+  defines a compatible differential connection on \(\widetilde\Omega\).
+  Under the natural unitary bimodule maps
+  \begin{align*}
+    \widetilde\Omega\otimes_{B^\infty}\Omega&\longrightarrow A^\infty,
+      &\widetilde\omega\otimes\zeta&\longmapsto
+        \langle\omega,\zeta\rangle_A,\\
+    \Omega\otimes_{A^\infty}\widetilde\Omega&\longrightarrow B^\infty,
+      &\omega\otimes\widetilde\zeta&\longmapsto
+        {}_B\langle\omega,\zeta\rangle,
+  \end{align*}
+  the corresponding tensor-product connections become \(\delta^A\) and
+  \(\delta^B\), respectively.
+\end{lemma}
+
+\begin{proof}
+  The action formula and the two Leibniz identities for
+  \(\nabla^\Omega\) give both Leibniz rules for the displayed dual
+  connection.  Compatibility follows by conjugating the compatibility
+  identities on \(\Omega\).  For the first natural map, the tensor
+  connection sends \(\widetilde\omega\otimes\zeta\) to
+  \[
+    \widetilde{\nabla_j^\Omega\omega}\otimes\zeta
+      +\widetilde\omega\otimes\nabla_j^\Omega\zeta,
+  \]
+  whose image is
+  \[
+    \langle\nabla_j^\Omega\omega,\zeta\rangle_A
+      +\langle\omega,\nabla_j^\Omega\zeta\rangle_A
+      =\delta_j^A\langle\omega,\zeta\rangle_A.
+  \]
+  The left-inner-product compatibility identity gives the second assertion
+  in the same way.
+\end{proof}
+
+\begin{theorem}[Invertibility and gauge equivariance of transport]
+\label{thm:YMMoritaTransportBijection}
+  Tensoring with \((\Omega,\nabla^\Omega)\) gives an affine homeomorphism
+  from compatible connections on \(\mathcal F\) to compatible connections
+  on \(T_\Omega(\mathcal F)\).  Tensoring with the dual differential
+  bimodule is its inverse.  Moreover,
+  \[
+    \operatorname{End}_{B^\infty}(\mathcal F)
+      \longrightarrow
+    \operatorname{End}_{A^\infty}(T_\Omega(\mathcal F)),
+    \qquad S\longmapsto S\otimes I_\Omega,
+  \]
+  is a smooth star-isomorphism, and transport is equivariant for the
+  corresponding gauge groups.
+\end{theorem}
+
+\begin{proof}
+  Apply Proposition~\ref{prop:YMTensorProductConnection} first with
+  \(\Omega\) and then with \(\widetilde\Omega\).  Associativity of balanced
+  tensor products and Lemma~\ref{lem:YMDualDifferentialConnection} identify
+  the result with
+  \[
+    \mathcal F\otimes_{B^\infty}B^\infty\cong\mathcal F
+  \]
+  carrying the original connection.  Reversing the order gives the other
+  composite.  Thus the two affine maps are inverse and continuous in the
+  smooth coefficient topologies.
+
+  The map on endomorphisms is injective by fullness of \(\Omega\).  Applying
+  the inverse tensor functor to an endomorphism of
+  \(T_\Omega(\mathcal F)\) proves surjectivity and preservation of adjoints.
+  If \(u\) is unitary, direct substitution in
+  \eqref{eq:YMTensorProductConnection} gives
+  \[
+    T_\Omega(\nabla^{\mathcal F,u})
+      =(u\otimes I_\Omega)^*T_\Omega(\nabla^\mathcal F)
+        (u\otimes I_\Omega),
+  \]
+  which is the claimed equivariance.
+\end{proof}
+
+\section{Curvature, energy and critical points}
+
+\begin{proposition}[Trace and energy under transport]
+\label{prop:YMMoritaEnergyTransform}
+  Fix an invariant trace \(\tau_B\) on \(B\), and let \(\tau_A^\Omega\) be
+  its Morita-corresponding trace on \(A\).  If the invariant trace used on
+  \(A\) is \(\tau_A\) and
+  \(\tau_A^\Omega=c_\Omega\tau_A\) for some \(c_\Omega>0\), put
+  \(\sigma_\Omega=c_\Omega^{-1}\).  Then
+  \[
+    \operatorname{Tr}_{T_\Omega(\mathcal F)}^{\tau_A}(S\otimes I_\Omega)
+      =\sigma_\Omega\operatorname{Tr}_\mathcal F^{\tau_B}(S).
+  \]
+  For irrational rotation algebras with their normalized canonical traces,
+  the displayed proportionality hypothesis is automatic by uniqueness of
+  trace.  If \(F_{12}^\Omega=i\kappa I\), then
+  \begin{align}
+    \operatorname{YM}_A(T_\Omega\nabla)
+      =\sigma_\Omega\Bigl(&\operatorname{YM}_B(\nabla)
+       -2i\kappa\operatorname{Tr}_\mathcal F(F_{12}^\nabla)
+       +\kappa^2r_{\tau_B}(\mathcal F)\Bigr).
+    \label{eq:YMMoritaEnergyTransform}
+  \end{align}
+  The last two terms are independent of \(\nabla\).
+\end{proposition}
+
+\begin{proof}
+  First use the corresponding trace \(\tau_A^\Omega\).  For a finite module
+  frame \((\xi_\ell)\) of \(\mathcal F\), the endomorphism trace is the sum
+  of the coefficient traces
+  \(\tau_B(\langle\xi_\ell,S\xi_\ell\rangle_B)\).  Substituting a finite
+  frame of \(\Omega\) into the tensor-product inner product and applying the
+  linking-algebra trace identity of
+  Proposition~\ref{prop:TraceLinkingAlgebra} gives
+  \[
+    \operatorname{Tr}_{T_\Omega(\mathcal F)}^{\tau_A^\Omega}
+       (S\otimes I_\Omega)
+      =\operatorname{Tr}_\mathcal F^{\tau_B}(S).
+  \]
+  Both sides are independent of the chosen frames.  Since endomorphism
+  traces depend linearly on the coefficient trace and
+  \(\tau_A^\Omega=c_\Omega\tau_A\), division by \(c_\Omega\) proves the
+  asserted formula.  Positivity and fullness imply \(c_\Omega>0\).
+
+  Formula \eqref{eq:YMTensorProductCurvature} becomes
+  \(F_{12}^{T}=(F_{12}^\nabla+i\kappa I)\otimes I\).  Expand
+  \(-\operatorname{Tr}((F_{12}^{T})^2)\) and use the trace-scaling identity.
+  Connection-independence of
+  \(\operatorname{Tr}_\mathcal F(F_{12}^\nabla)\) was proved in
+  Proposition~\ref{prop:YMTraceCurvatureChargeInvariant}; the module dimension is
+  fixed as well.
+\end{proof}
+
+\begin{theorem}[Morita covariance of Yang--Mills theory]
+\label{thm:YMMoritaCovariance}
+  Let \((\Omega,\nabla^\Omega)\) have scalar curvature, and equip the two
+  coefficient algebras with Morita-corresponding invariant traces, allowing
+  a positive normalization scalar as in
+  Proposition~\ref{prop:YMMoritaEnergyTransform}.  Differential Morita
+  transport induces homeomorphisms between the gauge-orbit spaces of
+  compatible connections.  Under these homeomorphisms:
+  \begin{enumerate}
+    \item critical connections correspond to critical connections;
+    \item minimizing connections correspond to minimizing connections;
+    \item the critical stratification by curvature spectral projections is
+      preserved.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  The orbit-space homeomorphism follows from Theorem~
+  \ref{thm:YMMoritaTransportBijection}.  Since the added curvature
+  \(i\kappa I\) is central, the covariant derivatives of curvature before
+  and after transport correspond under \(S\mapsto S\otimes I\).  The
+  two-dimensional Yang--Mills equation therefore holds on one side exactly
+  when it holds on the other.  Alternatively, this follows by differentiating
+  \eqref{eq:YMMoritaEnergyTransform}; the remaining terms are constant on
+  the affine connection space and \(\sigma_\Omega>0\).  The same formula
+  preserves global minimizers.  Finally, adding a scalar translates the
+  finite curvature spectrum without changing its spectral projections.
+\end{proof}
+
+If the induced derivations on a Morita partner are
+\(\delta_j^B=\alpha\delta_j^{B,0}\) for a positive scalar \(\alpha\), then
+\(\nabla\mapsto\alpha^{-1}\nabla\) identifies connections for the two
+calculi, multiplies curvature by \(\alpha^{-2}\), and multiplies the
+Yang--Mills functional by \(\alpha^{-4}\).  This positive rescaling changes
+neither critical points nor their gauge-orbit topology.
+
+\section{All projective modules over the irrational torus}
+
+\begin{theorem}[Minimizing moduli for an arbitrary projective module]
+\label{thm:YMArbitraryProjectiveModuli}
+  Let \(\mathcal E\) have class \((m,n)\), put
+  \(d=\gcd(|m|,|n|)\), with \(d=|m|\) when \(n=0\), and assume
+  \(m+n\theta>0\).  Then
+  \[
+    \mathcal M_{\min}(\mathcal E)
+      \cong\operatorname{Sym}^{d}(\mathbb T^2).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Write \((m,n)=d(m_0,n_0)\) with \((m_0,n_0)\) primitive.  By
+  Lemma~\ref{lem:YMIrrationalRotationCancellation},
+  \(\mathcal E\cong\Lambda^{\oplus d}\), where \(\Lambda\) is the unique
+  module of class \((m_0,n_0)\).
+
+  If \(n_0\neq0\), this is exactly Theorem~
+  \ref{thm:YMConnesRieffelModuliSpace}.  If \(n_0=0\), positivity and
+  primitivity give \((m_0,n_0)=(1,0)\), so \(\Lambda\cong A_\theta^\infty\).
+  Choose a nontrivial modular Morita equivalence
+  \(A_\theta\sim_M A_\varphi\) from Chapter~14 and orient its smooth
+  Heisenberg bimodule \(X\) as an
+  \(A_\theta^\infty\)-\(A_\varphi^\infty\) equivalence.  Thus, in the
+  notation of this chapter, \(B=A_\theta^\infty\),
+  \(A=A_\varphi^\infty\), and \(\Omega=X\).  The transport is therefore
+  \[
+    (A_\theta^\infty)^{\oplus d}
+      \longmapsto
+    (A_\theta^\infty)^{\oplus d}
+      \otimes_{A_\theta^\infty}X
+      \cong X^{\oplus d},
+  \]
+  a \(d\)-fold sum of a primitive nonfree Heisenberg module over
+  \(A_\varphi^\infty\).  Chapters~71--72 provide the scalar-curvature
+  differential connection on \(X\) and compute the induced derivations.
+  Theorems~\ref{thm:YMMoritaCovariance} and
+  \ref{thm:YMConnesRieffelModuliSpace} now give the required symmetric
+  product.  The rescaling of the induced derivations noted above does not
+  change the moduli space.
+\end{proof}
+
+\begin{corollary}[Critical-stratum moduli]
+\label{cor:YMAllCriticalStrata}
+  For every arithmetic partition
+  \(\pi=\{(d_k,m_k,n_k)\}_{k=1}^N\) of the class of \(\mathcal E\),
+  \[
+    \mathcal C_{\mathrm{crit}}(\pi)/\mathcal G(\mathcal E)
+      \cong
+      \prod_{k=1}^N\operatorname{Sym}^{d_k}(\mathbb T^2).
+  \]
+\end{corollary}
+
+\begin{proof}
+  Repeat the spectral-projection reduction from Theorem~
+  \ref{thm:YMNonflatCriticalStratum}.  Theorem~
+  \ref{thm:YMArbitraryProjectiveModuli} now supplies the minimizing moduli
+  space of every block, including the flat free type.
+\end{proof}
+
+The classical block of Part IX is now complete.  The theory has identified
+the field equation, the sharp topological minimum, all critical
+decompositions and values, their moduli spaces, and their covariance under
+Morita equivalence.  The next block asks which portions of this second-order
+geometry survive finite approximation.
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -45578,26 +47754,51 @@ bundles, and Hermitian products are linear in the second variable.
 
 \section{Manifolds, bundles and sections}
 
-A smooth \(n\)-manifold is a topological space locally modelled on open
-subsets of \(\mathbb R^n\), with smoothly compatible coordinate charts.
-For \(x\in M\), the tangent space \(T_xM\) may be defined as the space of
-derivations at \(x\); the cotangent space is its dual \(T_x^*M\).  Their
-disjoint unions form the tangent and cotangent bundles \(TM\) and \(T^*M\).
-A smooth vector field is a smooth section of \(TM\).
+A \textnormal{smooth \(n\)-manifold} is a Hausdorff, second-countable
+topological space \(M\) equipped with a maximal atlas of charts
+\(\varphi:U\to\varphi(U)\subseteq\mathbb R^n\), where \(U\) is open,
+\(\varphi\) is a homeomorphism onto an open subset, and every transition map
+between overlapping charts is smooth.  For \(x\in M\), the tangent space
+\(T_xM\) is the vector space of derivations at \(x\): the linear maps
+\(D:C^\infty(M)\to\mathbb R\) satisfying
+\[
+  D(fg)=f(x)D(g)+g(x)D(f).
+\]
+The cotangent space is the dual \(T_x^*M\).  Their disjoint unions, with the
+smooth structures induced by the charts, form the tangent and cotangent
+bundles \(TM\) and \(T^*M\).  A smooth vector field is a smooth section of
+\(TM\).
 
 \begin{definition}
-  A smooth complex vector bundle of rank \(r\) over \(M\) is a smooth map
-  \(\pi:E\to M\) whose fibres are \(r\)-dimensional complex vector spaces
-  and which is locally isomorphic, by fibrewise-linear maps, to
-  \(U\times\mathbb C^r\to U\).  A smooth section is a smooth map
-  \(s:M\to E\) satisfying \(\pi\circ s=\operatorname{id}_M\).  Its space of
-  smooth sections is denoted by \(\Gamma^\infty(E)\).
+  A \textnormal{smooth complex vector bundle of rank \(r\) over \(M\)}
+  consists of a smooth manifold \(E\), called the \textnormal{total space},
+  together with a smooth surjective map \(\pi:E\to M\), called the
+  \textnormal{bundle projection}, such that:
+  \begin{enumerate}
+    \item for each \(x\in M\), the fibre
+      \(E_x=\pi^{-1}(\{x\})\) is an \(r\)-dimensional complex vector space;
+    \item every \(x\in M\) has an open neighbourhood \(U\) and a
+      diffeomorphism
+      \[
+        \Phi:\pi^{-1}(U)\longrightarrow U\times\mathbb C^r
+      \]
+      such that \(\operatorname{pr}_1\circ\Phi=\pi\), and the restriction
+      \(\Phi|_{E_y}:E_y\to\{y\}\times\mathbb C^r\) is complex-linear for
+      every \(y\in U\).
+  \end{enumerate}
+  The map \(\Phi\) is a \textnormal{smooth local trivialization}.  A
+  \textnormal{smooth section} is a smooth map \(s:M\to E\) satisfying
+  \(\pi\circ s=\operatorname{id}_M\).  Its space of smooth sections is
+  denoted by \(\Gamma^\infty(E)\); compare
+  \cite[Chapter~10]{Lee2013SmoothManifolds}.
 \end{definition}
 
 Local trivializations identify sections with vector-valued functions.  A
-local frame \(e_1,\ldots,e_r\) is a collection of sections which is a basis
-in every fibre.  The dual, tensor, exterior and endomorphism bundles are
-formed fibrewise.  In particular,
+\textnormal{local frame over an open set \(U\subseteq M\)} is a family
+\(e_1,\ldots,e_r\in\Gamma^\infty(E|_U)\) such that
+\(e_1(x),\ldots,e_r(x)\) is a basis of \(E_x\) for every \(x\in U\).
+The dual, tensor, exterior and endomorphism bundles are formed fibrewise.  In
+particular,
 \[
   \operatorname{End}E=E^*\otimes E.
 \]
@@ -45607,10 +47808,13 @@ Serre--Swan dictionary and is proved where that dictionary is used, in
 Proposition~\ref{prop:ClassicalProjectiveModuleDictionary}.
 
 \begin{definition}
-  A Hermitian metric on \(E\) is a smoothly varying Hermitian product
-  \(\langle\cdot,\cdot\rangle_x\) on each fibre.  A local frame is unitary
-  if it is orthonormal in every fibre.  The bundle of skew-adjoint
-  endomorphisms is denoted by \(\mathfrak u(E)\).
+  A \textnormal{Hermitian metric} on \(E\) is a family of positive-definite
+  Hermitian inner products \(\langle\cdot,\cdot\rangle_x\) on the fibres
+  \(E_x\) which varies smoothly: equivalently, for every pair of smooth
+  local sections \(s,t\), the function
+  \(x\mapsto\langle s(x),t(x)\rangle_x\) is smooth.  A local frame is
+  \textnormal{unitary} if it is orthonormal in every fibre.  The bundle of
+  skew-adjoint endomorphisms is denoted by \(\mathfrak u(E)\).
 \end{definition}
 
 The unitary group and its Lie algebra are
@@ -45631,31 +47835,36 @@ For \(k\geq0\), put
   \qquad
   \Omega^k(M,E)=\Gamma^\infty(E\otimes\Lambda^kT^*M).
 \]
-The wedge product is determined by alternation, and the exterior derivative
-is the unique family of maps
+The wedge product is determined by alternation.  The exterior derivative is
+the unique family of real-linear maps
 \(d:\Omega^k(M)\to\Omega^{k+1}(M)\) satisfying
-\[
-  d^2=0,
-  \qquad
+\begin{align*}
+  df(X)&=Xf
+    &&(f\in C^\infty(M),\ X\in\Gamma^\infty(TM)),\\
+  d^2&=0,\\
   d(\alpha\wedge\beta)
-    =d\alpha\wedge\beta+(-1)^k\alpha\wedge d\beta
-  \quad(\alpha\in\Omega^k(M)).
-\]
-In coordinates it is obtained by differentiating the coefficient functions
-and alternating the coordinate differentials.
+    &=d\alpha\wedge\beta+(-1)^k\alpha\wedge d\beta
+    &&(\alpha\in\Omega^k(M)).
+\end{align*}
+It extends complex-linearly to complex-valued forms.  In coordinates it is
+obtained by differentiating the coefficient functions and alternating the
+coordinate differentials.
 
-An orientation is a consistent choice of positive ordered bases of the
-tangent spaces.  Compactly supported top-degree forms on an oriented
+An orientation of an \(n\)-manifold is a maximal smooth atlas for which all
+transition maps have positive Jacobian determinant; equivalently, it is a
+smooth choice of one of the two orientation classes of ordered bases of
+every tangent space.  Compactly supported top-degree forms on an oriented
 \(n\)-manifold are integrated by coordinate integration and a partition of
 unity.  The transformation formula for multiple integrals makes the result
 independent of the oriented charts.
 
-Let \(g\) be a Riemannian metric on an oriented \(n\)-manifold.  It induces
-an inner product on \(\Lambda^kT_x^*M\) and a positive volume form
+Let \(g\) be a Riemannian metric on an oriented \(n\)-manifold, that is, a
+smooth positive-definite symmetric section of \(T^*M\otimes T^*M\).  It
+induces an inner product on \(\Lambda^kT_x^*M\) and a positive volume form
 \(d\operatorname{vol}_g\).
 
 \begin{definition}
-  The Hodge star is the fibrewise-linear map
+  The Hodge star is the fibrewise-linear map on real forms
   \[
     *:\Omega^k(M)\longrightarrow\Omega^{n-k}(M)
   \]
@@ -45664,7 +47873,8 @@ an inner product on \(\Lambda^kT_x^*M\) and a positive volume form
     \alpha\wedge *\beta
       =\langle\alpha,\beta\rangle_g\,d\operatorname{vol}_g.
   \]
-  It acts only on the form factor of a bundle-valued form.
+  It is extended complex-linearly to complex forms and acts only on the form
+  factor of a bundle-valued form.
 \end{definition}
 
 \begin{proposition}[Elementary Hodge identities]
@@ -45797,6 +48007,9 @@ Gram--Schmidt in a local frame then gives local unitary frames.
   \[
     \nabla(sf)=(\nabla s)f+s\otimes df.
   \]
+  Here \(s\in\Gamma^\infty(E)\) and \(f\in C^\infty(M)\).  For a vector
+  field \(X\), its covariant derivative is
+  \(\nabla_Xs=(\nabla s)(X)\).
   It is Hermitian-compatible if
   \[
     X\langle s,t\rangle
@@ -46022,7 +48235,8 @@ base point.
 
 \begin{proposition}[Parallel endomorphisms and holonomy]
 \label{prop:AppendixParallelEndomorphismsHolonomy}
-  If \(\Phi\in\Gamma^\infty(\operatorname{End}E)\) is parallel, then
+  Assume that \(M\) is connected.  If
+  \(\Phi\in\Gamma^\infty(\operatorname{End}E)\) is parallel, then
   \[
     P_\gamma\Phi_{\gamma(a)}
       =\Phi_{\gamma(b)}P_\gamma
