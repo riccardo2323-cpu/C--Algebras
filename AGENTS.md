@@ -10,7 +10,8 @@ Before doing any work in this repository:
 2. Read `BOOK_CONTEXT.md` completely.
 3. Read `OPEN_TASKS.md` completely.
 4. Read `MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md` completely.
-5. Inspect the current version of `C_-algebras.tex`; the source file is the
+5. Before working on Part IX, read `PART_IX_PLAN.md` completely.
+6. Inspect the current version of `C_-algebras.tex`; the source file is the
    authority whenever an older chat summary disagrees with it.
 
 ## Files and repository
@@ -149,10 +150,8 @@ For every meaningful source change:
    an earlier version.
 5. Do not claim success merely because LaTeX returned exit code zero.
 
-The currently accepted compilation state has no errors, undefined references,
-or `Overfull` boxes. It has three older `Underfull \vbox` warnings on PDF pages
-71, 88, and 89. Do not attribute these warnings to a new edit unless their
-location or severity actually changes.
+The currently accepted compilation state has no errors, undefined references
+or citations, `Overfull` boxes, or `Underfull` boxes.
 
 ## Git workflow
 

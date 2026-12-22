@@ -39982,6 +39982,24 @@ To verify the relation rather than infer it from the parameter, observe that
    \mathsf U_\vartheta^{\mathrm{op}}
    (\mathsf V_\vartheta^{-1})^{\mathrm{op}}.
 \]
+The resulting homomorphism is onto by definition of
+\(A_\vartheta^{\mathbb R}\).  It is also injective.  Indeed, for
+\(s,t\in\mathbb R\), conjugation on \(L^2(\mathbb R)\) gives
+\[
+ \operatorname{Ad}(M_sT_t)(\mathsf U_\vartheta)
+    =e^{2\pi is}\mathsf U_\vartheta,
+ \qquad
+ \operatorname{Ad}(M_sT_t)(\mathsf V_\vartheta)
+    =e^{-2\pi i\vartheta t}\mathsf V_\vartheta.
+\]
+Since \(\vartheta>0\), the two phases range independently over
+\(\mathbb T\).  Thus the quotient map from the universal rotation algebra
+intertwines the full gauge actions.  Averaging over \(\mathbb T^2\) gives on
+both algebras the scalar-coefficient expectation.  The expectation on
+\(A_\vartheta\) is faithful by the argument in
+Lemma~\ref{lem:FaithfulWeylRepresentation}; hence a positive element in the
+kernel has zero faithful expectation and must vanish.  This proves the
+claimed isomorphism, also when \(\vartheta\) is rational.
 For the discrete and finite concrete coefficient algebras, which may be
 quotients of the full rational rotation algebra, the same formulas instead
 define their right opposite presentations: the right generators are
@@ -40243,7 +40261,7 @@ when its coefficient at zero is one and all its other coefficients vanish.
 Substitution in the Janssen expansion proves both implications.
 \end{proof}
 
-\begin{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:ExactHeisenbergSamplingPeriodization}]
   We use the following Poisson identity. If \(H=a^{-1}\mathbb Z\),
   \(H^\perp=a\mathbb Z\), and \(f_1,f_2\in\mathcal S(\mathbb R)\), then
   \begin{equation}\label{eq:SamplingPoissonInnerProductIdentity}
@@ -42103,7 +42121,7 @@ projection module put
 \begin{proposition}[Fixed-window limit of the Grassmann differences]
 \label{prop:Chapter80FixedWindowGrassmannLimit}
 Fix a finite set \(S\subset\mathbb Z^2\).  For coefficient vectors
-\(a=(a_{k,l})_{(k,l)\in S}\), put
+\(a=(a_{k,l})_{(k,l)\in S}\), with \(a_{k,l}\in\mathbb C^r\), put
 \[
  x_n(a)=e_n\sum_{(k,l)\in S}
            a_{k,l}U_{d_n}^kV_{d_n}^l,
@@ -42367,8 +42385,8 @@ give a constant \(C_0\) such that
 For a unit vector \((s,t)\), the twisted Leibniz rule and
 \(L_n\leq L_n^{\mathrm E}\) give
 \[
- \|s\nabla_{n,1}^{\pm}(\xi b)
-     +t\nabla_{n,2}^{\pm}(\xi b)\|
+ \|s\nabla_{n,1}^{\pm,\mathrm{corr}}(\xi b)
+     +t\nabla_{n,2}^{\pm,\mathrm{corr}}(\xi b)\|
  \leq\sqrt2\bigl(L_n^{\mathrm E}(b)+\|b\|\bigr)
        D_n^{\mathrm{corr}}(\xi).
 \]
@@ -42725,14 +42743,27 @@ For the reverse inequality, fix a square
        \|f\|_1^2
        \sum_{x\in G_n}\|P_{x,R}\eta\|^2
 \end{equation}
-for every \(\eta\in\ell^2(G_n)\).  Indeed, expand
-\(T_n=\sum_{h\in S}f(h)\lambda_n(h)\).  For a single translation
-\(\lambda_n(h)\), the commutator is supported precisely where membership in
-\(x+F_R\) changes after translation by \(h\); summing first over \(x\),
-then using Cauchy--Schwarz in the finite sum over \(h\), gives
+for every \(\eta\in\ell^2(G_n)\).  Here is the counting argument.  Expand
+\(T_n=\sum_{h\in S}f(h)\lambda_n(h)\).  For a single translation,
+\[
+ [\lambda_n(h),P_{x,R}]
+   =\lambda_n(h)P_{x,R}-P_{x,R}\lambda_n(h)
+\]
+vanishes at a basis vector unless that vector and its translate by \(h\)
+lie on opposite sides of \(x+F_R\).  Consequently,
+\[
+ \sum_{x\in G_n}
+  \|[\lambda_n(h),P_{x,R}]\eta\|^2
+ \leq |(F_R+h)\mathbin\triangle F_R|\,\|\eta\|^2.
+\]
+Also, each basis vector belongs to exactly \(|F_R|\) of the translates, so
+\[
+ \sum_x\|P_{x,R}\eta\|^2=|F_R|\|\eta\|^2.
+\]
+Cauchy--Schwarz in the fixed finite sum over \(h\in S\), followed by
+\(|(F_R+h)\triangle F_R|\leq C_S|\partial_SF_R|\), proves
 \eqref{eq:Chapter80FolnerCommutatorAverage}.  The constant depends only on
-the fixed set \(S\), and
-\(|\partial_SF_R|/|F_R|\to0\).
+\(S\), and \(|\partial_SF_R|/|F_R|\to0\).
 
 Take a unit vector \(\eta_n\) with
 \(\|T_n\eta_n\|\geq\|T_n\|-\varepsilon\).  Since
@@ -42741,8 +42772,24 @@ Take a unit vector \(\eta_n\) with
  \qquad
  \sum_x\|P_{x,R}T_n\eta_n\|^2=|F_R|\|T_n\eta_n\|^2,
 \]
-the averaged estimate implies that, for some \(x\), the localized vector
-\(P_{x,R}\eta_n\) is nonzero and
+put
+\[
+ A_x=\|P_{x,R}\eta_n\|,
+ \quad B_x=\|P_{x,R}T_n\eta_n\|,
+ \quad E_x=\|[T_n,P_{x,R}]\eta_n\|.
+\]
+The reverse triangle inequality gives
+\(\|T_nP_{x,R}\eta_n\|\geq B_x-E_x\).  Moreover,
+\[
+ \|(B_x)_x\|_{\ell^2}=|F_R|^{1/2}\|T_n\eta_n\|,
+ \qquad
+ \|(A_x)_x\|_{\ell^2}=|F_R|^{1/2},
+\]
+whereas \eqref{eq:Chapter80FolnerCommutatorAverage} bounds
+\(\|(E_x)_x\|_{\ell^2}\).  If the quotient below were smaller than the
+right-hand side for every \(x\) with \(A_x\ne0\), squaring and summing would
+contradict these three estimates.  Hence, for some \(x\), the localized
+vector \(P_{x,R}\eta_n\) is nonzero and
 \[
  \frac{\|T_nP_{x,R}\eta_n\|}{\|P_{x,R}\eta_n\|}
  \geq\|T_n\|-\varepsilon-C_S
@@ -42879,17 +42926,21 @@ finitely many density operators \(R_1,\ldots,R_s\), supported in one
 \(P_KH\), whose restrictions through \(\pi_\theta\) form a \(\delta\)-net
 of \(K_\theta\) for the norm \(\|\cdot\|_{R,*}\).  Put
 \[
- d_n=\operatorname{Haus}_{\|\cdot\|_{R,*}}(K_n,K_\theta)
+ \delta_{n,R}=\operatorname{Haus}_{\|\cdot\|_{R,*}}(K_n,K_\theta)
 \]
-and let \(e_n\) be the largest \(\|\cdot\|_{R,*}\)-distance between the
+and let \(\varepsilon_{n,R}\) be the largest
+\(\|\cdot\|_{R,*}\)-distance between the
 restrictions through \(\pi_\theta\) and \(\pi_n\) of the same state
 \(\psi_{R_j}\).  On the finite-dimensional range of \(P_K\), the matrix
-entries from Step~1 converge.  Hence \(e_n\to0\), while
-\eqref{eq:Chapter80RestrictedStateHausdorff} gives \(d_n\to0\).  If
-\(\lambda_n\in K_n\), first choose \(\lambda\in K_\theta\) within \(d_n\),
+entries from Step~1 converge.  Hence \(\varepsilon_{n,R}\to0\), while
+\eqref{eq:Chapter80RestrictedStateHausdorff} gives
+\(\delta_{n,R}\to0\).  If
+\(\lambda_n\in K_n\), first choose \(\lambda\in K_\theta\) within
+\(\delta_{n,R}\),
 then a network point within \(\delta\), and finally pass to the restriction
 of the same normal state through \(\pi_n\).  Thus the latter restrictions
-form a \((d_n+\delta+e_n)\)-net of \(K_n\).  Notice that this is a statement
+form a \((\delta_{n,R}+\delta+\varepsilon_{n,R})\)-net of \(K_n\).  Notice
+that this is a statement
 in the dual coefficient norm; evaluation on a centered smoothed Lip-unit
 element multiplies the radius by \(C_R=2\sqrt2|S_R|C_0\).
 
@@ -42915,7 +42966,7 @@ first moment.  Therefore each directed Monge--Kantorovich distance to the
 restrictions of the one-level set is bounded by
 \[
   2\max\{\mu_R,\mu_{n,R}\}
-   +C_R(d_n+\delta+e_n).
+   +C_R(\delta_{n,R}+\delta+\varepsilon_{n,R}).
 \]
 First choose \(R\), then the finite state net, and finally \(n\).  The bound
 tends to zero in both directions, so the height of
@@ -43440,16 +43491,42 @@ and
 \end{theorem}
 
 \begin{proof}
-The form \eqref{eq:GeneralFiniteInnerProduct} is a positive-definite
-\(B_j\)-valued inner product.  Indeed, for \(H=\langle c,c\rangle_j\) and
-every \(a\in B_j\), traciality and the antirepresentation give
+We first verify the algebraic identities before using positivity.  On the
+Fourier basis, the cocycle relation and the fact that the action on
+\(\mathcal H_j\) is an antirepresentation give
 \[
- \tau_j(a^*Ha)=\|ca\|_{\mathcal H_j}^2\geq0.
+ \langle ca,db\rangle_j
+    =a^*\langle c,d\rangle_jb,
+ \qquad
+ \langle c,d\rangle_j^*=\langle d,c\rangle_j
+ \qquad(a,b\in B_j).
 \]
-Faithfulness of the canonical trace proves \(H\geq0\), while
-\(\tau_j(H)=\|c\|_{\mathcal H_j}^2\) proves definiteness.  Right linearity
-and adjoint symmetry follow directly on the Fourier basis and hence on all
-of \(B_j\).
+Indeed, for Fourier words \(a,b\), the coefficient at a word \(W\) on the
+right is the coefficient of \(\langle c,d\rangle_j\) at \(aWb^*\), hence
+contains \(R_{(aWb^*)^*}=R_{bW^*a^*}\).  Moving the right actions by
+\(a\) and \(b\) through the scalar product on the left produces the same
+operator, with the same cocycle phase.  Linearity proves the identities for
+arbitrary \(a,b\).
+Moreover, the identity coefficient in
+\eqref{eq:GeneralFiniteInnerProduct} is
+\[
+ \tau_j(\langle c,d\rangle_j)=(d,c)_{\mathcal H_j}.
+\]
+
+Now put \(H=\langle c,c\rangle_j\).  The preceding identities show that
+\(H=H^*\) and, for every \(a\in B_j\),
+\[
+ \tau_j(a^*Ha)
+   =\tau_j(\langle ca,ca\rangle_j)
+   =\|ca\|_{\mathcal H_j}^2\geq0.
+\]
+If the negative spectral part of \(H\) were nonzero, functional calculus
+would provide \(a\in B_j\) supported in that part with
+\(\tau_j(a^*Ha)<0\), contradicting the displayed inequality.  Hence
+\(H\geq0\).  Finally,
+\(\tau_j(H)=\|c\|_{\mathcal H_j}^2\), so \(H=0\) implies \(c=0\).
+Thus \eqref{eq:GeneralFiniteInnerProduct} is a positive-definite
+\(B_j\)-valued inner product.
 
 The intertwining identities follow by substitution.  In the \(U\)-identity
 the summands acquire \(e^{2\pi izL_jt_j}=1\); the \(V\)-identity uses
@@ -43471,7 +43548,17 @@ For a Schwartz function \(G\), Poisson summation on the translated grid is
    \int_{\mathbb R}G(x)e^{-2\pi iuK_jx}\,dx .
 \]
 Taking \(a=m\alpha/\nu\), the additional phase changes the frequency
-exactly from \(k\) to \(k+uK_j\); the remaining index is \(l+zL_j\).
+exactly from \(k\) to \(k+uK_j\).  More explicitly, the product of the
+phase in the summand with the Poisson phase is
+\[
+ e^{-2\pi ik(x-a)}e^{-2\pi iuK_j(x-a)}
+   =e^{-2\pi i(k+uK_j)(x-m\alpha/\nu)}.
+\]
+The remaining translate and component index are respectively
+\((l+zL_j)h_j\) and \(\alpha+l+zL_j\).  Thus the corresponding integral is
+exactly
+\(c_{f,g}^{t_j}(k+uK_j,l+zL_j)\), with no residual phase or normalization
+factor.
 This proves \eqref{eq:GeneralAliasingCoefficients}, and hence
 \eqref{eq:GeneralExactAliasing}.  All exchanges are justified by Schwartz
 decay.

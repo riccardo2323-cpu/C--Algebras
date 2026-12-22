@@ -27,13 +27,13 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 80, **Connection Coordinates and Finite Modular
-Convergence**. Appendix A supplies the functional-
+through Chapter 81, **General Finite Approximation of Standard Heisenberg
+Modules**. Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
-topologies. The current PDF has 689 pages.
+topologies. The current PDF has 725 pages.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -542,7 +542,12 @@ deferred to a later part rather than mixed into this spectral narrative.
     potentials, uniform quasi-Leibniz constants, Fourier truncation of the
     full corrected graph balls, the direct fuzzy-torus base bridge, and the
     qualitative modular-propinquity convergence of the corrected finite
-    Heisenberg modules to the irrational module.
+    basic module to the irrational module.
+
+81. **General finite approximation of standard Heisenberg modules**: the
+    genuine sampling groups for `E_theta^{m,n}`, exact transfer of the general
+    finite frames and connections, and the extension of corrected finite
+    modular convergence to every standard module of positive trace dimension.
 
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
@@ -561,9 +566,12 @@ finite modules with intrinsic difference `D`-norms and isolates the two
 remaining uniform estimates. Chapter 79 proves both estimates by smooth
 Poisson reconstruction and weighted coefficient control. Chapter 80 adds the
 missing connection potentials, proves uniform compactness of the corrected
-graph balls and constructs the direct modular bridge. Part VIII is therefore
-complete at the qualitative modular-convergence level. The uncorrected
-Grassmann modules are not claimed to converge to the canonical connection.
+graph balls and constructs the direct modular bridge for the basic module.
+Chapter 81 constructs the genuine sampling spaces for every positive standard
+module and extends the corrected finite modular-convergence theorem to general
+`(m,n)`. Part VIII is therefore complete at the qualitative
+modular-convergence level. The uncorrected Grassmann modules are not claimed
+to converge to the canonical connection.
 
 ## Principal sources already used
 
@@ -652,8 +660,9 @@ page rather than citing a general book without a locator.
 
 ## Current Part VIII update
 
-The current source includes Chapter 80, **Connection Coordinates and Finite
-Modular Convergence**, after the weighted reconstruction chapter.  A
+The current source includes Chapters 80--81, **Connection Coordinates and
+Finite Modular Convergence** and **General Finite Approximation of Standard
+Heisenberg Modules**. A
 previous draft claimed qualitative modular convergence, but its heat and
 finite-window arguments did not define the required operators and compared
 the bare Grassmann finite differences with the wrong limiting connection.
@@ -670,11 +679,18 @@ compared directly by the fuzzy-torus bridge, so no unsupported central-fibre
 reduction is used. The resulting single modular bridge proves qualitative
 modular convergence. Part VIII is complete.
 
+Chapter 81 removes the remaining restriction to the basic module
+`E_theta^{0,1}`. It performs the sampling on the genuine Schwartz core of a
+general standard module, checks the finite representation and frame-transfer
+formulas, and extends the corrected modular convergence theorem to every
+pair `(m,n)` with positive trace dimension.
+
 This issue is independent of the unresolved quantitative `4/5` problem from
 Part VII.
 
-See `AGGIORNAMENTO_PARTE_VIII.md` for the detailed proof architecture and
-verification status.
+The certified interface and the repaired convention issues are recorded in
+`MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md`. The continuation is
+governed by `PART_IX_PLAN.md`.
 
 Riccardo expects exact mathematical criticism, not automatic agreement. State
 clearly when a proof has a genuine gap and identify the precise hypothesis or
