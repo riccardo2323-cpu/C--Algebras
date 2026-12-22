@@ -38028,6 +38028,19 @@ not inserted in anticipation of the curvature computation.
   to \(A_\theta^\infty\).
 \end{proof}
 
+\begin{remark}[Classical and noncommutative connections]
+  The Leibniz identity in
+  \eqref{eq:CanonicalHeisenbergLeibniz} is exactly the algebraic form of the
+  classical connection rule.  Locally, a connection on a vector bundle over
+  \(\mathbb T^2\) is written
+  \(\nabla_j=\partial_j+A_j\), whereas here the coordinate derivations
+  \(\partial_j\) are replaced by \(\delta_j\) and the section module by the
+  right \(A_\theta^\infty\)-module \(\mathcal E_\theta^{m,n}\).  The classical
+  construction, including the extension of a connection to bundle-valued
+  forms, is proved in
+  Proposition~\ref{prop:AppendixConnectionExtensionLocalForm}.
+\end{remark}
+
 \begin{example}[The module of dimension \(\theta\)]
   On \(\mathcal E_\theta^{0,1}=\mathcal S(\mathbb R)\),
   \[
@@ -38093,6 +38106,18 @@ ordinary \(L^2\)-space.
   \eqref{eq:CanonicalHeisenbergHermitian}.
 \end{proof}
 
+\begin{remark}[Hermitian compatibility]
+  In a local unitary frame, a classical connection has the form
+  \(d+A\) and is Hermitian-compatible exactly when \(A^*=-A\); see
+  Proposition~\ref{prop:AppendixConnectionExtensionLocalForm}.  The
+  skew-symmetry used in the preceding proof is the corresponding statement
+  for the two operators defining the Heisenberg-module connection.  More
+  generally, both in the classical and the projective-module settings, the
+  difference of two Hermitian connections is a skew-adjoint
+  endomorphism-valued one-form; compare
+  Proposition~\ref{prop:AppendixAffineHermitianConnections}.
+\end{remark}
+
 \section{Constant curvature and the Chern coordinate}
 
 \begin{theorem}[Canonical constant curvature]
@@ -38151,7 +38176,10 @@ Chapter~41.
   \]
   This is the classical central-curvature connection of a bundle of slope
   \(n/m\).  Thus the irrational expression \(n/(m+n\theta)\) is the
-  deformation of the ordinary slope.
+  deformation of the ordinary slope.  The classical curvature formula and
+  its gauge covariance are established in
+  Propositions~\ref{prop:AppendixCurvatureBianchi} and
+  \ref{prop:AppendixGaugeCovariance}.
 \end{example}
 
 \section{Holomorphic combinations and gauge periods}
@@ -38217,10 +38245,18 @@ The real connection also admits a simple affine family.
   \eqref{eq:CanonicalConnectionGaugePeriods}.
 \end{proof}
 
-Thus the elementary constant-curvature family is periodic in two real
-directions.  Its parameter torus is the noncommutative counterpart of the
-Jacobian that parametrizes constant-central-curvature connections on a
-classical bundle over \(\mathbb T^2\).
+\begin{remark}[Gauge periods and the classical Jacobian]
+  The elementary constant-curvature family is periodic in two real
+  directions.  Its parameter torus is the noncommutative counterpart of the
+  Jacobian that parametrizes constant-central-curvature connections on a
+  classical bundle over \(\mathbb T^2\).  Classically, connections form an
+  affine space and unitary gauge transformations act by
+  \(A\mapsto u^*Au+u^*du\); see
+  Propositions~\ref{prop:AppendixAffineHermitianConnections} and
+  \ref{prop:AppendixGaugeCovariance}.  Formula
+  \eqref{eq:CanonicalConnectionGaugePeriods} is the explicit
+  Heisenberg-module realization of the resulting periodic identification.
+\end{remark}
 
 \section{A sharp curvature-energy bound}
 
@@ -38309,6 +38345,20 @@ two-dimensional setting follows from a single trace inequality.
   \((H-cI)^2\) has trace zero.  Faithfulness gives \(H=cI\).  Its trace fixes that scalar to
   \(n/(2\pi(m+n\theta))\), proving the equality statement.
 \end{proof}
+
+\begin{remark}[The classical Yang--Mills comparison]
+  On an oriented Riemannian surface, the Hodge star identifies curvature
+  two-forms with endomorphism-valued functions.  After the integrated trace
+  of the curvature has been fixed, the same Cauchy--Schwarz argument shows
+  that the classical curvature energy is minimized by constant central
+  curvature whenever such a connection exists.  Theorem
+  \ref{thm:HeisenbergCurvatureEnergyMinimum} replaces integration by the
+  canonical finite trace and the ordinary rank by the module dimension
+  \(m+n\theta\).  The Hodge operator, Stokes' theorem and the covariant
+  adjoint needed for the classical argument are developed in
+  Appendix~\ref{app:DifferentialGeometry}, especially
+  Theorem~\ref{thm:AppendixCovariantHodgeAdjoint}.
+\end{remark}
 
 The chapter has now connected all three descriptions of the standard
 module: its Murray--von Neumann dimension is \(m+n\theta\), its integral
@@ -42069,6 +42119,17 @@ together with \(x=px\), therefore gives
 which is \eqref{eq:Chapter80FrameConnectionFormula}.
 \end{proof}
 
+\begin{remark}[Local frames and Parseval frames]
+  In a local frame of a classical vector bundle, a connection is written
+  \(d+A\); see Proposition~\ref{prop:AppendixConnectionExtensionLocalForm}.
+  Formula \eqref{eq:Chapter80FrameConnectionFormula} has the same structure,
+  but a Parseval module frame need not be a basis and is generally
+  redundant.  The projection \(p\) records that redundancy: \(p\delta_j\)
+  is the Grassmann part and \(\omega_j\) is the connection potential.  Thus
+  the formal resemblance does not justify discarding \(\omega_j\), as the
+  following corollary emphasizes.
+\end{remark}
+
 \begin{corollary}[The transported canonical \(D\)-norm]
 \label{cor:Chapter80TransportedCanonicalDNorm}
 For \(x\in p(A_\theta^\infty)^r\),
@@ -42256,6 +42317,17 @@ Define the corrected finite connections by
      +\omega_{n,j}^{\pm}\alpha_{n,j}^{\pm}(\xi),
  \qquad \xi\in E_n.
 \end{equation}
+
+\begin{remark}[A discrete covariant derivative]
+  The classical local expression \(\partial_j+A_j\) consists of a derivation
+  and a zero-order potential.  The corrected finite connection has the same
+  division of labour: \(e_n\Delta_{n,j}^{\pm}\) is the difference-quotient
+  part and \(\omega_{n,j}^{\pm}\alpha_{n,j}^{\pm}\) is the finite potential.
+  The automorphism in the second term is forced by the twisted Leibniz rule;
+  it has no counterpart in the ordinary formula of
+  Proposition~\ref{prop:AppendixConnectionExtensionLocalForm} and records
+  the genuinely finite noncommutative geometry.
+\end{remark}
 
 \begin{lemma}[Exact twisted Leibniz rule]
 \label{lem:Chapter80CorrectedTwistedLeibniz}
@@ -44301,6 +44373,561 @@ their ordered \(K_0\)-classes.
 
 
 
+\part{Curvature, Yang--Mills Theory, and Finite Approximation}
+\label{part:YangMillsTheory}
+
+The preceding parts have produced two structures that have so far been
+studied mainly in parallel.  On the one hand, smooth projective modules over
+the noncommutative torus carry connections, curvature and characteristic
+numbers.  On the other hand, those modules and their finite models can be
+compared by modular metric methods.  Yang--Mills theory is the natural place
+where these two lines meet: curvature is no longer only a topological
+quantity, but the variable of a variational problem.
+
+The first half of this part develops the established theory.  We begin with
+Hermitian vector bundles over an ordinary compact surface, derive the
+Yang--Mills equation and translate every object into the language of
+projective modules.  We shall subsequently return to the noncommutative
+two-torus, where Connes and Rieffel established the basic variational theory
+\cite{ConnesRieffel1987} and Rieffel described its critical points
+\cite{Rieffel1990Critical}.  In particular, the sharp inequality of
+Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum} will be reinterpreted as
+the constant-curvature minimum in a genuine Yang--Mills problem, rather than
+reproved under a new name.
+
+The second half will ask what survives under finite approximation.  That is
+a separate problem: convergence of modules and connections does not by
+itself imply convergence of curvature or of a quadratic energy.  Accordingly,
+no variational convergence statement will be used before its curvature,
+trace and compactness estimates have been proved.  This separation between
+the classical theory and the finite approximation problem is deliberate; it
+will make clear which conclusions come from the established theory and which
+require new arguments.
+
+\chapter{From Classical Gauge Theory to Projective Modules}
+\label{chap:ClassicalGaugeTheoryProjectiveModules}
+
+This chapter fixes the classical model that will govern the rest of the
+part.  Let \(M\) be a compact connected oriented Riemannian surface without
+boundary and let \(E\to M\) be a smooth Hermitian vector bundle.  We use Hermitian products
+that are linear in the second variable, as for the right Hilbert modules in
+this book.  Appendix~\ref{app:DifferentialGeometry} develops the general
+differential geometry used here, including forms, the Hodge star,
+connections, parallel transport, holonomy and gauge transformations.  We
+recall the formulas needed for the argument, but do not interrupt the
+Yang--Mills narrative by reproving the general bundle theory.  The
+presentation follows the framework of Atiyah--Bott
+\cite[Sections~2--5]{AtiyahBott1983}.
+
+\section{The classical gauge data}
+
+Write \(\Omega^k(M,E)=\Gamma^\infty(E\otimes\Lambda^kT^*M)\).  Scalar
+forms act on the right, consistently with the module convention used later.
+
+\begin{definition}\label{def:ClassicalBundleConnection}
+  A \textnormal{connection} on \(E\) is a complex-linear map
+  \[
+    \nabla:\Gamma^\infty(E)\longrightarrow\Omega^1(M,E)
+  \]
+  such that
+  \begin{equation}\label{eq:ClassicalConnectionLeibniz}
+    \nabla(sf)=(\nabla s)f+s\otimes df
+    \qquad
+    (s\in\Gamma^\infty(E),\ f\in C^\infty(M)).
+  \end{equation}
+  It is \textnormal{Hermitian-compatible} if, for every vector field \(X\),
+  \begin{equation}\label{eq:ClassicalHermitianCompatibility}
+    X\langle s,t\rangle
+      =\langle\nabla_Xs,t\rangle+\langle s,\nabla_Xt\rangle.
+  \end{equation}
+\end{definition}
+
+The connection extends to \(E\)-valued forms by
+\begin{equation}\label{eq:ClassicalConnectionExtension}
+  d_\nabla(s\otimes\omega)
+    =(\nabla s)\wedge\omega+s\otimes d\omega.
+\end{equation}
+
+\begin{definition}\label{def:ClassicalCurvature}
+  The \textnormal{curvature} of \(\nabla\) is
+  \[
+    F_\nabla=d_\nabla^2
+      \in\Omega^2(M,\operatorname{End}E).
+  \]
+  Equivalently,
+  \[
+    F_\nabla(X,Y)
+      =[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}.
+  \]
+\end{definition}
+
+In a local unitary frame a Hermitian connection is
+\(\nabla=d+A\), with \(A\in\Omega^1(M,\mathfrak u(r))\), and
+\begin{equation}\label{eq:ClassicalLocalCurvature}
+  F_\nabla=dA+A\wedge A,
+  \qquad F_\nabla^*=-F_\nabla.
+\end{equation}
+
+\begin{example}[The abelian case]\label{ex:ClassicalAbelianConnection}
+  In a unitary trivialization of a Hermitian line bundle, every compatible
+  connection has the form
+  \[
+    \nabla=d+i\alpha,
+    \qquad \alpha\in\Omega^1(M,\mathbb R),
+  \]
+  and \(F_\nabla=i\,d\alpha\).  The quadratic term vanishes because scalar
+  one-forms anticommute.  For higher rank it need not vanish: this is the
+  first visible difference between abelian and nonabelian gauge theory.
+\end{example}
+
+\begin{definition}\label{def:ClassicalGaugeGroup}
+  The \textnormal{gauge group} of \(E\) is
+  \[
+    \mathcal G(E)=\Gamma^\infty(U(E)),
+  \]
+  the group of smooth unitary bundle automorphisms covering the identity of
+  \(M\).  For \(u\in\mathcal G(E)\), define
+  \[
+    \nabla^u=u^*\nabla u.
+  \]
+\end{definition}
+
+Gauge transformation preserves Hermitian compatibility and satisfies
+\begin{align}
+  A^u&=u^*Au+u^*du,
+    \label{eq:ClassicalGaugePotential}\\
+  F_{\nabla^u}&=u^*F_\nabla u.
+    \label{eq:ClassicalGaugeCurvature}
+\end{align}
+
+Gauge covariance is the structural reason for taking a trace of a polynomial
+in the curvature: conjugation then disappears.  It is also why a connection,
+rather than a particular matrix \(A\), is the geometric object.
+
+\section{The Yang--Mills functional}
+
+The connection \(\nabla\) induces a connection on
+\(\operatorname{End}E\).  On an endomorphism-valued \(k\)-form \(\Phi\), its
+local formula is
+\begin{equation}\label{eq:ClassicalAdjointCovariantDerivative}
+  d_\nabla\Phi
+    =d\Phi+A\wedge\Phi-(-1)^k\Phi\wedge A.
+\end{equation}
+It satisfies the Bianchi identity \(d_\nabla F_\nabla=0\) and is compatible
+with adjunction.  Hermitian connections form an affine space modelled on
+\(\Omega^1(M,\mathfrak u(E))\).
+
+Let \(\mathfrak u(E)\subseteq\operatorname{End}E\) denote the bundle of
+skew-adjoint endomorphisms.  Let \(d_\nabla^*\) be the formal adjoint of
+\(d_\nabla\) for the real \(L^2\)-pairing
+\[
+  \langle\alpha,\beta\rangle_{L^2}
+    =\operatorname{Re}\int_M
+       \operatorname{tr}(\alpha^*\wedge *\beta).
+\]
+This pairing is defined by the Riemannian metric, the Hermitian metric of
+\(E\) and integration over \(M\).
+On endomorphism-valued two-forms over the surface, its formal adjoint is
+\begin{equation}\label{eq:ClassicalFormalAdjointSurface}
+  d_\nabla^*=-*d_\nabla*.
+\end{equation}
+
+\begin{definition}\label{def:ClassicalYangMillsFunctional}
+  The \textnormal{Yang--Mills functional} is
+  \begin{equation}\label{eq:ClassicalYangMillsFunctional}
+    \operatorname{YM}(\nabla)
+      =\|F_\nabla\|_{L^2}^2
+      =\int_M |F_\nabla|^2\,d\operatorname{vol}.
+  \end{equation}
+  A Hermitian connection is a \textnormal{Yang--Mills connection} if it is
+  a critical point of this functional among Hermitian connections.
+\end{definition}
+
+\begin{theorem}[First variation and Yang--Mills equation]
+\label{thm:ClassicalYangMillsEquation}
+  The functional \(\operatorname{YM}\) is gauge invariant.  If
+  \(a\in\Omega^1(M,\mathfrak u(E))\), then
+  \begin{equation}\label{eq:ClassicalYangMillsFirstVariation}
+    \left.\frac d{dt}\right|_{t=0}
+      \operatorname{YM}(\nabla+ta)
+      =2\langle a,d_\nabla^*F_\nabla\rangle_{L^2}.
+  \end{equation}
+  Consequently,
+  \begin{equation}\label{eq:ClassicalYangMillsEquation}
+    \nabla\text{ is Yang--Mills}
+      \quad\Longleftrightarrow\quad
+    d_\nabla^*F_\nabla=0.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Equation~\eqref{eq:ClassicalGaugeCurvature}, unitary invariance of the
+  fibrewise Hilbert--Schmidt norm and invariance of the volume form give
+  \(\operatorname{YM}(\nabla^u)=\operatorname{YM}(\nabla)\).
+
+  The curvature of the affine path \(\nabla_t=\nabla+ta\) is
+  \begin{equation}\label{eq:ClassicalCurvatureVariation}
+    F_{\nabla_t}=F_\nabla+t\,d_\nabla a+t^2a\wedge a.
+  \end{equation}
+  To verify the formula, work in a local unitary frame and expand
+  \begin{align*}
+    d(A+ta)&+(A+ta)\wedge(A+ta)\\
+      &=dA+A\wedge A
+        +t\bigl(da+A\wedge a+a\wedge A\bigr)+t^2a\wedge a.
+  \end{align*}
+  Formula~\eqref{eq:ClassicalAdjointCovariantDerivative} with \(k=1\)
+  identifies the coefficient of \(t\) with \(d_\nabla a\), proving
+  \eqref{eq:ClassicalCurvatureVariation}.  Differentiating the squared norm
+  at \(t=0\) gives
+  \[
+    \left.\frac d{dt}\right|_{t=0}\operatorname{YM}(\nabla_t)
+      =2\langle F_\nabla,d_\nabla a\rangle_{L^2}
+      =2\langle d_\nabla^*F_\nabla,a\rangle_{L^2}.
+  \]
+  Every tangent direction to the affine space of Hermitian connections is,
+  and every \(a\in\Omega^1(M,\mathfrak u(E))\) occurs as, a variation
+  through Hermitian connections.  The curvature is skew-adjoint, so
+  \(d_\nabla^*F_\nabla\) is a skew-adjoint endomorphism-valued one-form.
+  If the derivative vanishes for every \(a\), choose
+  \(a=d_\nabla^*F_\nabla\); positivity of the real \(L^2\)-pairing then
+  gives \(d_\nabla^*F_\nabla=0\).  The converse follows directly from the
+  variation formula.
+\end{proof}
+
+On a surface the equation has a particularly transparent form.
+
+\begin{corollary}[Yang--Mills on a surface]
+\label{cor:ClassicalYangMillsSurfaceParallelCurvature}
+  A Hermitian connection on \(E\to M\) is Yang--Mills if and only if the
+  endomorphism field
+  \[
+    \Phi=*F_\nabla\in\Omega^0(M,\mathfrak u(E))
+  \]
+  is covariantly constant:
+  \begin{equation}\label{eq:ClassicalParallelCurvature}
+    d_\nabla\Phi=0.
+  \end{equation}
+\end{corollary}
+
+\begin{proof}
+  Equation~\eqref{eq:ClassicalFormalAdjointSurface} gives
+  \(d_\nabla^*F_\nabla=-*d_\nabla(*F_\nabla)\).
+  The Hodge star is fibrewise invertible, so the left-hand side vanishes
+  exactly when \(d_\nabla(*F_\nabla)=0\).
+\end{proof}
+
+Thus Yang--Mills curvature on a surface is not an arbitrary harmonic-looking
+two-form: after applying the Hodge star it is a parallel skew-adjoint
+endomorphism.
+
+\begin{proposition}[The irreducible case]
+\label{prop:ClassicalIrreducibleYangMillsCentralCurvature}
+  Suppose that the holonomy representation of \(\nabla\) on one, and hence
+  every, fibre of \(E\) is irreducible.  If \(\nabla\) is Yang--Mills, then
+  there is a real constant \(\lambda\) such that
+  \[
+    *F_\nabla=i\lambda I_E.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Put \(\Phi=*F_\nabla\).  By
+  Corollary~\ref{cor:ClassicalYangMillsSurfaceParallelCurvature},
+  \(d_\nabla\Phi=0\).  Parallel transport along a path from \(x\) to \(y\)
+  therefore intertwines \(\Phi_x\) and \(\Phi_y\); in particular,
+  \(\Phi_x\) commutes with every holonomy operator based at \(x\).
+  The endomorphism \(\Phi_x\) is skew-adjoint and hence normal.  Each of its
+  eigenspaces is invariant under the holonomy representation.  Irreducibility
+  forces there to be only one eigenspace, so
+  \(\Phi_x=i\lambda I_{E_x}\) for some \(\lambda\in\mathbb R\).
+  Parallel transport shows that the same scalar occurs on every fibre
+  connected to \(x\); connectedness of \(M\) completes the proof.
+\end{proof}
+
+Thus in the irreducible case the surface equation becomes the
+constant-central-curvature condition that will reappear on the
+noncommutative torus.
+
+\section{From bundles to projective modules}
+
+We now remove the points of \(M\) from the notation.  The required form of
+the smooth Serre--Swan correspondence is included for completeness; compare
+Swan \cite{Swan1962}.
+
+\begin{theorem}[Smooth Serre--Swan correspondence]
+\label{thm:SmoothSerreSwanYangMills}
+  Let \(M\) be a compact smooth manifold.
+  \begin{enumerate}
+    \item For every smooth complex vector bundle \(E\to M\), there are an
+      integer \(N\) and a smooth projection
+      \(p\in M_N(C^\infty(M))\) such that
+      \[
+        \Gamma^\infty(E)\simeq pC^\infty(M)^N.
+      \]
+    \item Conversely, a smooth projection \(p\in M_N(C^\infty(M))\)
+      defines the smooth vector bundle with fibre \(p(x)\mathbb C^N\), and
+      its module of sections is \(pC^\infty(M)^N\).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Choose a Hermitian metric on \(E\).  Fibrewise Gram--Schmidt, whose
+  coefficients are smooth because its
+  denominators are the positive norms of linearly independent vectors,
+  then refines these
+  trivializations to a finite unitary trivializing cover
+  \(U_1,\ldots,U_l\).  By
+  Lemma~\ref{lem:AppendixSquaredPartitionUnity}, choose
+  \(\rho_1,\ldots,\rho_l\) with
+  \(\sum_j\rho_j^2=1\) and
+  \(\operatorname{supp}\rho_j\subseteq U_j\).  If
+  \(\varphi_j:E|_{U_j}\to U_j\times\mathbb C^r\) are the unitary
+  trivializations, define
+  \[
+    \iota(v)
+      =\bigl(\rho_1(x)\varphi_1(v),\ldots,
+              \rho_l(x)\varphi_l(v)\bigr),
+    \qquad v\in E_x,
+  \]
+  extending each component by zero off \(U_j\).  This extension is smooth:
+  the support of \(\rho_j\) is a closed subset of \(U_j\), so the component
+  already vanishes on a neighbourhood of the boundary of \(U_j\).  For
+  \(v,w\in E_x\), unitarity and the squared partition give
+  \[
+    \langle\iota(v),\iota(w)\rangle
+      =\sum_j\rho_j(x)^2\langle v,w\rangle
+      =\langle v,w\rangle.
+  \]
+  Thus \(\iota\) is an isometric smooth bundle monomorphism into the trivial
+  bundle \(M\times\mathbb C^{lr}\).  Its adjoint \(\iota^*\) is smooth, and
+  \(p=\iota\iota^*\) satisfies
+  \(p^2=\iota(\iota^*\iota)\iota^*=p=p^*\).  Hence it is a smooth
+  orthogonal projection with range \(\iota(E_x)\) in each fibre.
+
+  The map \(s\mapsto\iota s\) sends a smooth section to an element of
+  \(pC^\infty(M)^{lr}\).  It is injective because \(\iota\) is.  If
+  \(f\in pC^\infty(M)^{lr}\), then
+  \(s=\iota^*f\) is smooth and
+  \(\iota s=\iota\iota^*f=pf=f\); hence the map is also surjective.
+
+  Conversely, \(\operatorname{rank}p(x)=\operatorname{Tr}(p(x))\) is a
+  continuous integer-valued function and is therefore locally constant.
+  Fix \(x\), let this rank be \(r\), and choose standard basis vectors
+  \(e_{i_1},\ldots,e_{i_r}\) such that
+  \(p(x)e_{i_1},\ldots,p(x)e_{i_r}\) form a basis of
+  \(p(x)\mathbb C^N\).  A nonzero \(r\)-minor remains nonzero on a
+  neighbourhood \(V\) of \(x\), so the smooth vectors
+  \(p(y)e_{i_1},\ldots,p(y)e_{i_r}\) remain independent there.  Since the
+  range has dimension \(r\), they form a smooth local frame.  The ranges
+  \(p(x)\mathbb C^N\) therefore form a smooth vector bundle.  Its smooth
+  sections are exactly the smooth functions
+  \(s:M\to\mathbb C^N\) satisfying \(p(x)s(x)=s(x)\), namely
+  \(pC^\infty(M)^N\).
+\end{proof}
+
+\begin{proposition}[The differential-geometric dictionary]
+\label{prop:ClassicalProjectiveModuleDictionary}
+  Put \(\mathcal B=C^\infty(M)\) and
+  \(\mathcal E=\Gamma^\infty(E)\).  Under the identification of
+  Theorem~\ref{thm:SmoothSerreSwanYangMills}:
+  \begin{enumerate}
+    \item bundle endomorphisms of \(E\) are exactly the
+      \(\mathcal B\)-linear endomorphisms of \(\mathcal E\);
+    \item Hermitian bundle automorphisms are exactly the unitary elements of
+      \(\operatorname{End}_{\mathcal B}(\mathcal E)\);
+    \item bundle connections are exactly the maps
+      \[
+        \nabla:\mathcal E\longrightarrow
+          \mathcal E\otimes_{\mathcal B}\Omega^1(M)
+      \]
+      satisfying the module Leibniz rule;
+    \item curvature, gauge transformation and Hermitian compatibility agree
+      with Definitions~\ref{def:ConnectionCurvature},
+      \ref{def:SmoothGaugeGroup} and \ref{def:HermitianConnection}.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  A bundle endomorphism acts pointwise and is \(\mathcal B\)-linear.
+  Conversely, let \(T:\mathcal E\to\mathcal E\) be \(\mathcal B\)-linear.
+  We first show that \((Ts)(x)\) depends only on \(s(x)\).  Suppose that
+  \(s(x)=0\), choose a local frame \(e_1,\ldots,e_r\) on a neighbourhood
+  \(U\) of \(x\), and write \(s=\sum_j e_jf_j\) there.  Choose
+  \(\chi,\psi\in C^\infty(M)\) supported in \(U\), with \(\chi=1\) near
+  \(x\) and \(\psi=1\) on \(\operatorname{supp}\chi\).  Each
+  \(\psi e_j\) extends by zero to a global section, and
+  \[
+    \chi s=\sum_j(\psi e_j)(\chi f_j).
+  \]
+  Since \(f_j(x)=0\), module linearity gives
+  \(T(\chi s)(x)=0\).  It also gives
+  \(T((1-\chi)s)(x)=(1-\chi(x))T(s)(x)=0\).  Hence \((Ts)(x)=0\).
+  Therefore
+  \(T_x(s(x))=(Ts)(x)\) is well defined.  Its smoothness can be checked
+  without suppressing a localization step.  If \(e_1,\ldots,e_r\) is a
+  local frame on \(U\), choose \(\psi\in C^\infty(M)\) supported in \(U\)
+  and equal to one on a smaller open neighbourhood \(V\) of \(x\).  Write
+  on \(V\)
+  \[
+    T(\psi e_j)=\sum_i e_i t_{ij}.
+  \]
+  The coefficients \(t_{ij}\) are smooth because the left-hand side is a
+  smooth section, and on \(V\) they are exactly the matrix coefficients of
+  \(T_x\).  Thus \(x\mapsto T_x\) is a smooth bundle endomorphism.  This
+  proves the first assertion.
+
+  If a bundle automorphism \(u\) is Hermitian, its action on sections is
+  unitary.  Conversely, choose global sections taking arbitrary prescribed
+  values in a fixed fibre; evaluation of the two unitary identities gives
+  \(u_x^*u_x=u_xu_x^*=I_{E_x}\).  Thus a unitary module endomorphism is
+  exactly a Hermitian bundle automorphism.
+
+  We next identify the target of a module connection.  If
+  \(\mathcal E=p\mathcal B^N\), the balanced map
+  \[
+    (pf)\otimes\omega\longmapsto p(f\omega)
+  \]
+  is an isomorphism
+  \begin{equation}\label{eq:ClassicalSectionsFormsTensorIdentification}
+    \mathcal E\otimes_{\mathcal B}\Omega^1(M)
+      \simeq p\Omega^1(M)^N
+      \simeq\Omega^1(M,E).
+  \end{equation}
+  Its inverse sends \(p(\omega_1,\ldots,\omega_N)^t\) to
+  \(\sum_j(pe_j)\otimes\omega_j\); the balancing relation verifies directly
+  that the two maps are inverse.
+
+  Under \eqref{eq:ClassicalSectionsFormsTensorIdentification}, a bundle
+  connection satisfies exactly the module Leibniz rule.  Conversely, a
+  module connection may be evaluated on a vector field \(X\) to give
+  \[
+    \nabla_X(sf)=\nabla_X(s)f+sX(f).
+  \]
+  In a local frame, write
+  \(\nabla e_j=\sum_i e_iA_{ij}\).  The \(A_{ij}\) are smooth one-forms,
+  and the Leibniz rule forces
+  \[
+    \nabla\Bigl(\sum_j e_jf_j\Bigr)
+      =\sum_{i,j}e_iA_{ij}f_j+\sum_je_j\otimes df_j.
+  \]
+  This is precisely a smooth bundle connection, and the two constructions
+  are inverse.
+
+  Finally, under the same identification, extension to forms gives the same
+  operator \(d_\nabla\), so its square gives the same curvature.  The
+  formula \(u^*\nabla u\) evaluates fibrewise to the classical gauge
+  transform.  The module Hermitian identity, evaluated on an arbitrary
+  vector field, is exactly
+  \eqref{eq:ClassicalHermitianCompatibility}.  This proves the remaining
+  assertions.
+\end{proof}
+
+If \(T\in\Gamma^\infty(\operatorname{End}E)\), set
+\begin{equation}\label{eq:ClassicalModuleIntegratedTrace}
+  \operatorname{Tr}_{\mathcal E}(T)
+    =\int_M\operatorname{tr}_{E_x}(T_x)\,d\operatorname{vol}(x).
+\end{equation}
+For \(\mathcal E=p\mathcal B^N\), this is matrix trace followed by
+integration.  Since \(*F_\nabla\) is skew-adjoint,
+\begin{equation}\label{eq:ClassicalYangMillsModuleForm}
+  \operatorname{YM}(\nabla)
+    =-\operatorname{Tr}_{\mathcal E}\bigl((*F_\nabla)^2\bigr).
+\end{equation}
+Indeed, pointwise
+\[
+  -\operatorname{tr}\bigl((*F_\nabla)^2\bigr)
+    =\operatorname{tr}\bigl((*F_\nabla)^*(*F_\nabla)\bigr)
+    =|*F_\nabla|^2=|F_\nabla|^2,
+\]
+and integration gives \eqref{eq:ClassicalYangMillsModuleForm}.
+This is precisely the form that remains meaningful after \(C^\infty(M)\)
+is replaced by a noncommutative smooth algebra.
+
+\section{The normalization on the two-torus}
+
+Let \(\mathbb T^2=\mathbb R^2/\mathbb Z^2\), with coordinates \(x_1,x_2\),
+and put
+\[
+  U(x)=e^{2\pi ix_1},
+  \qquad
+  V(x)=e^{2\pi ix_2}.
+\]
+The derivations used throughout this book are
+\[
+  \delta_j=\frac1{2\pi}\frac{\partial}{\partial x_j};
+\]
+thus \(\delta_1(U)=iU\) and \(\delta_2(V)=iV\).  If a classical connection
+is evaluated in this frame, then
+\begin{equation}\label{eq:ClassicalNCGCurvatureNormalization}
+  F_{12}=[\nabla_1,\nabla_2]
+    =\frac1{(2\pi)^2}
+       F_\nabla(\partial_{x_1},\partial_{x_2}).
+\end{equation}
+To see this directly, write
+\(\nabla_j=(2\pi)^{-1}\nabla_{\partial_{x_j}}\).  Since the coordinate
+fields commute,
+\[
+  [\nabla_1,\nabla_2]
+    =(2\pi)^{-2}
+      [\nabla_{\partial_{x_1}},\nabla_{\partial_{x_2}}]
+    =(2\pi)^{-2}
+      F_\nabla(\partial_{x_1},\partial_{x_2}).
+\]
+The trace \(\tau\) is integration against normalized Haar measure.  Hence
+the Chern-number convention of Chapter~41 becomes
+\begin{align*}
+  -2\pi i\operatorname{Tr}_{\mathcal E}(F_{12})
+   &=-\frac{i}{2\pi}\int_{\mathbb T^2}
+        \operatorname{tr}F_\nabla(\partial_{x_1},\partial_{x_2})
+        \,dx_1dx_2\\
+   &=\frac1{2\pi i}\int_{\mathbb T^2}
+        \operatorname{tr}F_\nabla.
+\end{align*}
+Here the last integral uses the orientation
+\(dx_1\wedge dx_2\), and the equality
+\(-i=(1/i)\) accounts for the sign.  The final expression is the classical
+Chern--Weil curvature expression.  The equality just proved is algebraic
+and uses no unproved integrality assertion.  For the smooth projective
+modules used in this book, connection-independence of the left-hand side is
+proved in Theorem~\ref{thm:ChernWeilIndependence}, and its integer value on
+the \(K_0\)-classes of the rotation algebra is proved in
+Theorem~\ref{thm:ChernCoordinatesRotationAlgebra}.  The factor \(2\pi\) in
+Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum} is therefore a
+normalization, not a discrepancy between the classical and
+noncommutative theories.
+
+The dictionary may now be read without analogy:
+\begin{align*}
+  C^\infty(M)
+    &\longleftrightarrow A_\theta^\infty,
+  &\Gamma^\infty(E)
+    &\longleftrightarrow p(A_\theta^\infty)^N,\\
+  \Gamma^\infty(\operatorname{End}E)
+    &\longleftrightarrow pM_N(A_\theta^\infty)p,
+  &\mathcal G(E)
+    &\longleftrightarrow U\bigl(pM_N(A_\theta^\infty)p\bigr),\\
+  \int_M\operatorname{tr}(\,\cdot\,)
+    &\longleftrightarrow\operatorname{Tr}_E,
+  &(2\pi)^{-4}\|F_\nabla\|_2^2
+    &\longleftrightarrow-\operatorname{Tr}_E(F_{12}^2).
+\end{align*}
+The right-hand column is exactly the language already developed in
+Chapters~40--41 and evaluated on Heisenberg modules in Chapter~72.
+
+\section{What has been established}
+
+The Yang--Mills functional is the squared \(L^2\)-norm of curvature, is
+gauge invariant and has Euler--Lagrange equation
+\(d_\nabla^*F_\nabla=0\).  On an oriented surface this says that
+\(*F_\nabla\) is parallel.  Smooth Serre--Swan theory turns sections,
+connections, curvature, gauge transformations and the integrated trace into
+the projective-module objects already used in this book.  Finally,
+Equation~\eqref{eq:ClassicalNCGCurvatureNormalization} fixes the precise
+\(2\pi\)-normalization relating the ordinary torus to \(A_\theta^\infty\).
+The next chapter can therefore formulate Yang--Mills theory directly on a
+smooth projective module, without suppressing any classical hypothesis or
+changing any convention from Chapters~41 and~72.
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -44934,6 +45561,561 @@ Likewise, weak-star topology always depends on a specified predual.  These
 distinctions are essential when compactness of state spaces or multiplier
 algebras is invoked.
 
+\chapter{Differential-Geometric Background}
+\label{app:DifferentialGeometry}
+
+This appendix fixes the differential-geometric language used in
+Part~IX.  It concerns ordinary smooth manifolds and vector bundles; no
+noncommutative algebra is involved.  The organization follows the standard
+development in Lee~\cite{Lee2013SmoothManifolds}, while the discussion of
+connections, parallel transport and holonomy follows
+Kobayashi--Nomizu~\cite{KobayashiNomizu1963}.  Citations record provenance;
+the identities used in the book are proved below.
+
+Throughout, manifolds are finite-dimensional, Hausdorff, second countable
+and smooth.  All vector bundles are finite-dimensional complex vector
+bundles, and Hermitian products are linear in the second variable.
+
+\section{Manifolds, bundles and sections}
+
+A smooth \(n\)-manifold is a topological space locally modelled on open
+subsets of \(\mathbb R^n\), with smoothly compatible coordinate charts.
+For \(x\in M\), the tangent space \(T_xM\) may be defined as the space of
+derivations at \(x\); the cotangent space is its dual \(T_x^*M\).  Their
+disjoint unions form the tangent and cotangent bundles \(TM\) and \(T^*M\).
+A smooth vector field is a smooth section of \(TM\).
+
+\begin{definition}
+  A smooth complex vector bundle of rank \(r\) over \(M\) is a smooth map
+  \(\pi:E\to M\) whose fibres are \(r\)-dimensional complex vector spaces
+  and which is locally isomorphic, by fibrewise-linear maps, to
+  \(U\times\mathbb C^r\to U\).  A smooth section is a smooth map
+  \(s:M\to E\) satisfying \(\pi\circ s=\operatorname{id}_M\).  Its space of
+  smooth sections is denoted by \(\Gamma^\infty(E)\).
+\end{definition}
+
+Local trivializations identify sections with vector-valued functions.  A
+local frame \(e_1,\ldots,e_r\) is a collection of sections which is a basis
+in every fibre.  The dual, tensor, exterior and endomorphism bundles are
+formed fibrewise.  In particular,
+\[
+  \operatorname{End}E=E^*\otimes E.
+\]
+A smooth bundle endomorphism acts pointwise on smooth sections.  The
+converse identification with module endomorphisms belongs to the
+Serre--Swan dictionary and is proved where that dictionary is used, in
+Proposition~\ref{prop:ClassicalProjectiveModuleDictionary}.
+
+\begin{definition}
+  A Hermitian metric on \(E\) is a smoothly varying Hermitian product
+  \(\langle\cdot,\cdot\rangle_x\) on each fibre.  A local frame is unitary
+  if it is orthonormal in every fibre.  The bundle of skew-adjoint
+  endomorphisms is denoted by \(\mathfrak u(E)\).
+\end{definition}
+
+The unitary group and its Lie algebra are
+\[
+  U(r)=\{u\in M_r(\mathbb C):u^*u=uu^*=I\},
+  \qquad
+  \mathfrak u(r)=\{X\in M_r(\mathbb C):X^*=-X\}.
+\]
+Indeed, differentiating \(u(t)^*u(t)=I\) at \(u(0)=I\) gives
+\(u'(0)^*+u'(0)=0\), while \(e^{tX}\) is unitary when \(X^*=-X\).
+Fibrewise these give the bundles \(U(E)\) and \(\mathfrak u(E)\).
+
+\section{Differential forms, orientation and the Hodge star}
+
+For \(k\geq0\), put
+\[
+  \Omega^k(M)=\Gamma^\infty(\Lambda^kT^*M),
+  \qquad
+  \Omega^k(M,E)=\Gamma^\infty(E\otimes\Lambda^kT^*M).
+\]
+The wedge product is determined by alternation, and the exterior derivative
+is the unique family of maps
+\(d:\Omega^k(M)\to\Omega^{k+1}(M)\) satisfying
+\[
+  d^2=0,
+  \qquad
+  d(\alpha\wedge\beta)
+    =d\alpha\wedge\beta+(-1)^k\alpha\wedge d\beta
+  \quad(\alpha\in\Omega^k(M)).
+\]
+In coordinates it is obtained by differentiating the coefficient functions
+and alternating the coordinate differentials.
+
+An orientation is a consistent choice of positive ordered bases of the
+tangent spaces.  Compactly supported top-degree forms on an oriented
+\(n\)-manifold are integrated by coordinate integration and a partition of
+unity.  The transformation formula for multiple integrals makes the result
+independent of the oriented charts.
+
+Let \(g\) be a Riemannian metric on an oriented \(n\)-manifold.  It induces
+an inner product on \(\Lambda^kT_x^*M\) and a positive volume form
+\(d\operatorname{vol}_g\).
+
+\begin{definition}
+  The Hodge star is the fibrewise-linear map
+  \[
+    *:\Omega^k(M)\longrightarrow\Omega^{n-k}(M)
+  \]
+  characterized by
+  \[
+    \alpha\wedge *\beta
+      =\langle\alpha,\beta\rangle_g\,d\operatorname{vol}_g.
+  \]
+  It acts only on the form factor of a bundle-valued form.
+\end{definition}
+
+\begin{proposition}[Elementary Hodge identities]
+\label{prop:AppendixHodgeIdentities}
+  On \(k\)-forms,
+  \[
+    *^2=(-1)^{k(n-k)}I,
+    \qquad
+    \langle *\alpha,*\beta\rangle_g
+      =\langle\alpha,\beta\rangle_g.
+  \]
+\end{proposition}
+
+\begin{proof}
+  At a point choose a positively oriented orthonormal coframe
+  \(e^1,\ldots,e^n\).  If
+  \(I=(i_1<\cdots<i_k)\) and \(I^c\) is its complementary multi-index, the
+  definition gives
+  \[
+    *e^I=\varepsilon(I,I^c)e^{I^c},
+  \]
+  where \(\varepsilon(I,I^c)\) is the sign of the permutation
+  \((I,I^c)\).  Interchanging the blocks \(I\) and \(I^c\) introduces
+  \((-1)^{k(n-k)}\), proving the first identity.  The displayed formula
+  sends an orthonormal basis of \(\Lambda^kT_x^*M\) to an orthonormal basis
+  of \(\Lambda^{n-k}T_x^*M\), proving the second.
+\end{proof}
+
+For endomorphism-valued forms, adjunction is taken in the endomorphism
+coefficient and extended to products by the graded rule
+\begin{equation}\label{eq:AppendixGradedAdjointForms}
+  (\alpha\wedge\beta)^*
+    =(-1)^{kl}\beta^*\wedge\alpha^*
+  \qquad
+  (\deg\alpha=k,\ \deg\beta=l).
+\end{equation}
+This convention makes adjunction independent of how a form is decomposed
+into elementary matrix-valued factors.
+
+For Hermitian \(E\), the pointwise metrics combine to give
+\[
+  \langle\alpha,\beta\rangle_{L^2}
+    =\operatorname{Re}\int_M
+       \operatorname{tr}(\alpha^*\wedge *\beta)
+\]
+on endomorphism-valued forms.  The real part makes this a real inner
+product on the real vector space of skew-adjoint forms.
+
+\section{Bump functions, partitions of unity and Stokes' theorem}
+
+The following construction is the only partition-of-unity result used in
+the book.
+
+\begin{lemma}[Squared partitions of unity]
+\label{lem:AppendixSquaredPartitionUnity}
+  Let \(M\) be compact and let \(U_1,\ldots,U_l\) be a finite open cover.
+  After repeating members of the cover if necessary, there are nonnegative
+  functions \(\rho_1,\ldots,\rho_N\in C^\infty(M)\) such that each
+  \(\rho_a\) is supported in one of the corresponding sets and
+  \[
+    \sum_{a=1}^N\rho_a^2=1.
+  \]
+\end{lemma}
+
+\begin{proof}
+  For every \(x\in M\), choose a coordinate ball whose closure is contained
+  in some member of the cover.  In its coordinates choose
+  \(0<r<R\) and put
+  \[
+    h(t)=
+      \begin{cases}
+        e^{-1/t},&t>0,\\
+        0,&t\leq0,
+      \end{cases}
+    \qquad
+    \chi(y)=
+      \frac{h(R^2-|y|^2)}
+      {h(R^2-|y|^2)+h(|y|^2-r^2)}.
+  \]
+  The function \(h\) is smooth and flat at zero.  The denominator in the
+  formula for \(\chi\) never vanishes, so \(\chi\) is smooth, equals one on
+  \(\overline{B(0,r)}\), and vanishes outside \(B(0,R)\).  Pull it back and
+  extend it by zero.  Compactness gives finitely many such functions
+  \(\chi_1,\ldots,\chi_N\) whose regions of value one cover \(M\).  Hence
+  \(H=\sum_a\chi_a^2\) is smooth and strictly positive.  The functions
+  \(\rho_a=\chi_aH^{-1/2}\) have the required properties.
+\end{proof}
+
+In particular, \((\rho_a^2)\) is an ordinary partition of unity.  Averaging
+local Hermitian metrics with these weights proves that every complex vector
+bundle over a compact manifold admits a Hermitian metric.  Applying smooth
+Gram--Schmidt in a local frame then gives local unitary frames.
+
+\begin{theorem}[Stokes' theorem for a closed manifold]
+\label{thm:AppendixStokesClosedManifold}
+  If \(M\) is a compact oriented \(n\)-manifold without boundary, then
+  \[
+    \int_Md\eta=0
+    \qquad(\eta\in\Omega^{n-1}(M)).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Choose a finite oriented coordinate cover and a squared partition of
+  unity \((\rho_a)\) subordinate to it.  Since \(\sum_a\rho_a^2=1\),
+  \[
+    d\eta=\sum_ad(\rho_a^2\eta).
+  \]
+  It suffices to integrate one summand in a coordinate chart.  Write
+  \[
+    \rho_a^2\eta
+      =\sum_{j=1}^n(-1)^{j-1}f_j\,
+        dx^1\wedge\cdots\wedge\widehat{dx^j}\wedge\cdots\wedge dx^n,
+  \]
+  with compactly supported smooth coefficients.  Its exterior derivative
+  is \((\sum_j\partial_jf_j)\,dx^1\wedge\cdots\wedge dx^n\).  Extend the
+  coefficients by zero.  Fubini's theorem and the fundamental theorem of
+  calculus make the integral of each \(\partial_jf_j\) vanish.  Summing
+  over the cover proves the theorem.
+\end{proof}
+
+\section{Connections, curvature and induced connections}
+
+\begin{definition}
+  A connection on \(E\to M\) is a complex-linear map
+  \[
+    \nabla:\Gamma^\infty(E)\longrightarrow\Omega^1(M,E)
+  \]
+  satisfying
+  \[
+    \nabla(sf)=(\nabla s)f+s\otimes df.
+  \]
+  It is Hermitian-compatible if
+  \[
+    X\langle s,t\rangle
+      =\langle\nabla_Xs,t\rangle+\langle s,\nabla_Xt\rangle
+  \]
+  for all vector fields \(X\).
+\end{definition}
+
+\begin{proposition}[Extension and local form]
+\label{prop:AppendixConnectionExtensionLocalForm}
+  A connection extends uniquely to \(E\)-valued forms by
+  \[
+    d_\nabla(s\otimes\omega)
+      =(\nabla s)\wedge\omega+s\otimes d\omega.
+  \]
+  In a local frame it has the form \(\nabla=d+A\), where
+  \(A\in\Omega^1(M,M_r(\mathbb C))\).  In a unitary frame, the connection is
+  Hermitian-compatible exactly when \(A^*=-A\).
+\end{proposition}
+
+\begin{proof}
+  For \(f\in C^\infty(M)\),
+  \begin{align*}
+    d_\nabla(sf\otimes\omega)
+      &=(\nabla s)f\wedge\omega+s\otimes df\wedge\omega
+        +sf\otimes d\omega\\
+      &=(\nabla s)\wedge(f\omega)+s\otimes d(f\omega),
+  \end{align*}
+  so the formula respects the balancing relation.  Elementary tensors span,
+  proving uniqueness.  If \(e_1,\ldots,e_r\) is a local frame, write
+  \(\nabla e_j=\sum_ie_iA_{ij}\); the Leibniz rule gives
+  \(\nabla s=ds+As\).  In a unitary frame, compatibility applied to
+  \(e_i,e_j\) gives \(A_{ij}+\overline{A_{ji}}=0\), which is \(A^*=-A\).
+  Conversely that identity inserted in the local formula proves
+  compatibility for arbitrary sections.
+\end{proof}
+
+\begin{definition}
+  The curvature is the endomorphism-valued two-form
+  \[
+    F_\nabla=d_\nabla^2,
+    \qquad
+    F_\nabla(X,Y)
+      =[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}.
+  \]
+\end{definition}
+
+\begin{proposition}[Local curvature and the Bianchi identity]
+\label{prop:AppendixCurvatureBianchi}
+  In a local frame,
+  \[
+    F_\nabla=dA+A\wedge A,
+    \qquad
+    d_\nabla F_\nabla=0.
+  \]
+  If \(\nabla\) is Hermitian-compatible, then \(F_\nabla^*=-F_\nabla\).
+  In that case the induced connection commutes with adjunction:
+  \[
+    d_\nabla(\Phi^*)=(d_\nabla\Phi)^*.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Applying \(d+A\wedge\) twice to a section gives
+  \((dA+A\wedge A)s\), because the terms involving \(A\wedge ds\) cancel.
+  The connection induced on endomorphism-valued \(k\)-forms is
+  \begin{equation}\label{eq:AppendixInducedEndomorphismConnection}
+    d_\nabla\Phi
+      =d\Phi+A\wedge\Phi-(-1)^k\Phi\wedge A.
+  \end{equation}
+  Indeed, this is the unique expression for which
+  \[
+    d_\nabla(\Phi\wedge s)
+      =(d_\nabla\Phi)\wedge s+(-1)^k\Phi\wedge d_\nabla s.
+  \]
+  Therefore
+  \begin{align*}
+    d_\nabla F_\nabla
+      &=d(dA+A\wedge A)
+        +A\wedge(dA+A\wedge A)-(dA+A\wedge A)\wedge A\\
+      &=(dA\wedge A-A\wedge dA)
+        +(A\wedge dA-dA\wedge A)=0.
+  \end{align*}
+  Finally, in a unitary frame \(A^*=-A\).  With the graded involution
+  \eqref{eq:AppendixGradedAdjointForms}, one has
+  \((dA)^*=-dA\) and \((A\wedge A)^*=-A\wedge A\), proving the last
+  assertion about curvature.  Taking the adjoint of
+  \eqref{eq:AppendixInducedEndomorphismConnection} and using \(A^*=-A\)
+  gives
+  \[
+    (d_\nabla\Phi)^*
+      =d(\Phi^*)+A\wedge\Phi^*
+       -(-1)^k\Phi^*\wedge A
+      =d_\nabla(\Phi^*),
+  \]
+  which proves the remaining assertion.
+\end{proof}
+
+\begin{proposition}[The affine space of Hermitian connections]
+\label{prop:AppendixAffineHermitianConnections}
+  Connections form an affine space modelled on
+  \(\Omega^1(M,\operatorname{End}E)\).  Hermitian connections form an
+  affine subspace modelled on \(\Omega^1(M,\mathfrak u(E))\).
+\end{proposition}
+
+\begin{proof}
+  If \(\nabla'\) and \(\nabla\) are connections, their Leibniz terms cancel,
+  so \(a=\nabla'-\nabla\) is \(C^\infty(M)\)-linear and hence is an
+  endomorphism-valued one-form.  Conversely, adding such a form preserves
+  the Leibniz rule.  Subtracting the two Hermitian-compatibility identities
+  gives
+  \[
+    \langle a_Xs,t\rangle+\langle s,a_Xt\rangle=0,
+  \]
+  which is equivalent to \(a_X^*=-a_X\).  The calculation reverses, proving
+  the converse.
+\end{proof}
+
+\section{Formal adjoints of covariant derivatives}
+
+\begin{theorem}[Covariant Hodge-adjoint formula]
+\label{thm:AppendixCovariantHodgeAdjoint}
+  Let \(M\) be a compact oriented Riemannian \(n\)-manifold without
+  boundary and let \(\nabla\) be Hermitian-compatible.  On
+  endomorphism-valued \(r\)-forms,
+  \begin{equation}\label{eq:AppendixCovariantHodgeAdjoint}
+    d_\nabla^*
+      =(-1)^{n(r+1)+1}*d_\nabla*.
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Let \(a\) have degree \(r-1\) and \(b\) degree \(r\).  Compatibility
+  with adjunction and cyclicity of the matrix trace give
+  \[
+    d\,\operatorname{tr}(a^*\wedge *b)
+      =\operatorname{tr}((d_\nabla a)^*\wedge *b)
+       +(-1)^{r-1}\operatorname{tr}(a^*\wedge d_\nabla(*b)).
+  \]
+  Theorem~\ref{thm:AppendixStokesClosedManifold} therefore gives
+  \[
+    \langle d_\nabla a,b\rangle_{L^2}
+      =(-1)^r\operatorname{Re}\int_M
+        \operatorname{tr}(a^*\wedge d_\nabla(*b)).
+  \]
+  Put \(\eta=d_\nabla(*b)\), which has degree \(n-r+1\).  By
+  Proposition~\ref{prop:AppendixHodgeIdentities},
+  \[
+    *\bigl((-1)^{n(r+1)+1}*\eta\bigr)
+      =(-1)^r\eta.
+  \]
+  Substitution into the preceding integral proves
+  \eqref{eq:AppendixCovariantHodgeAdjoint}.
+\end{proof}
+
+For a surface and an endomorphism-valued two-form this reduces to
+\[
+  d_\nabla^*=-*d_\nabla*.
+\]
+
+\section{Parallel transport and holonomy}
+
+Let \(\gamma:[a,b]\to M\) be a piecewise-smooth path.  A section along
+\(\gamma\) is a smooth map \(s(t)\in E_{\gamma(t)}\).  In a local frame,
+the covariant derivative along \(\gamma\) is
+\[
+  \frac{D^\nabla s}{dt}
+    =\frac{ds}{dt}+A_{\gamma(t)}(\dot\gamma(t))s(t).
+\]
+The transformation law for \(A\) shows that this definition is independent
+of the frame.
+
+\begin{theorem}[Parallel transport]
+\label{thm:AppendixParallelTransport}
+  For \(v\in E_{\gamma(a)}\), there is a unique section \(s\) along
+  \(\gamma\) satisfying
+  \[
+    \frac{D^\nabla s}{dt}=0,
+    \qquad s(a)=v.
+  \]
+  Its terminal value defines a linear isomorphism
+  \(P_\gamma:E_{\gamma(a)}\to E_{\gamma(b)}\).  Parallel transport obeys
+  \[
+    P_{\gamma_2*\gamma_1}=P_{\gamma_2}P_{\gamma_1},
+    \qquad
+    P_{\gamma^{-1}}=P_\gamma^{-1}.
+  \]
+  If \(\nabla\) is Hermitian-compatible, \(P_\gamma\) is unitary.
+\end{theorem}
+
+\begin{proof}
+  Subdivide the interval so that each piece of the path lies in a
+  trivializing neighbourhood.  On one piece the equation is the linear ODE
+  \[
+    s'(t)=-A_{\gamma(t)}(\dot\gamma(t))s(t),
+  \]
+  whose smooth coefficient matrix gives a unique solution for every initial
+  value.  Successively using the terminal value of one piece as the initial
+  value of the next produces a global solution.  Uniqueness on overlapping
+  pieces makes it independent of the subdivision and the local frames.
+  Solving successively along concatenated paths proves the composition law;
+  solving along the reversed path proves the inverse law.  Finally, for
+  parallel sections \(s,t\), Hermitian compatibility gives
+  \[
+    \frac d{dt}\langle s(t),t(t)\rangle
+      =\left\langle\frac{D^\nabla s}{dt},t\right\rangle
+       +\left\langle s,\frac{D^\nabla t}{dt}\right\rangle=0,
+  \]
+  so \(P_\gamma\) preserves the Hermitian product.
+\end{proof}
+
+\begin{definition}
+  Fix \(x\in M\).  The holonomy group \(\operatorname{Hol}_x(\nabla)\) is
+  the subgroup of \(\operatorname{GL}(E_x)\) consisting of \(P_\gamma\)
+  for piecewise-smooth loops based at \(x\).  A connection is
+  \textnormal{irreducible} if this representation on \(E_x\) has no
+  nontrivial invariant complex subspace.
+\end{definition}
+
+For a connected manifold, holonomy groups at different base points are
+conjugate by parallel transport, so irreducibility is independent of the
+base point.
+
+\begin{proposition}[Parallel endomorphisms and holonomy]
+\label{prop:AppendixParallelEndomorphismsHolonomy}
+  If \(\Phi\in\Gamma^\infty(\operatorname{End}E)\) is parallel, then
+  \[
+    P_\gamma\Phi_{\gamma(a)}
+      =\Phi_{\gamma(b)}P_\gamma
+  \]
+  for every path \(\gamma\).  Conversely, if
+  \(T\in\operatorname{End}(E_x)\) commutes with
+  \(\operatorname{Hol}_x(\nabla)\), then there is a unique parallel
+  endomorphism \(\Phi\) with \(\Phi_x=T\).
+\end{proposition}
+
+\begin{proof}
+  If \(s\) is parallel along \(\gamma\), the induced connection satisfies
+  \[
+    \frac{D^\nabla}{dt}(\Phi s)
+      =(d_\nabla\Phi)(\dot\gamma)s
+       +\Phi\frac{D^\nabla s}{dt}.
+  \]
+  Thus parallel \(\Phi\) sends parallel sections to parallel sections,
+  proving the intertwining identity.  Conversely, for \(y\in M\), choose a
+  path \(\gamma\) from \(x\) to \(y\) and set
+  \(\Phi_y=P_\gamma TP_\gamma^{-1}\).  If \(\gamma'\) is another path,
+  then \(P_{\gamma'}^{-1}P_\gamma\) is the transport around a loop based at
+  \(x\) and commutes with \(T\); hence the definition is path-independent.
+  Locally, choosing paths which vary smoothly with \(y\) shows that
+  \(\Phi\) is smooth, and differentiation along such paths gives
+  \(d_\nabla\Phi=0\).  The value at \(x\) and connectedness give uniqueness.
+\end{proof}
+
+\begin{corollary}[Irreducible holonomy]
+\label{cor:AppendixIrreducibleHolonomyScalar}
+  If \(\nabla\) is irreducible and
+  \(\Phi\in\Gamma^\infty(\mathfrak u(E))\) is parallel, then
+  \(\Phi=i\lambda I_E\) for a real constant \(\lambda\).
+\end{corollary}
+
+\begin{proof}
+  By Proposition~\ref{prop:AppendixParallelEndomorphismsHolonomy},
+  \(\Phi_x\) commutes with the holonomy representation.  It is skew-adjoint
+  and hence normal.  Its eigenspaces are holonomy invariant; irreducibility
+  forces a single eigenspace.  Therefore \(\Phi_x=i\lambda I\) with
+  \(\lambda\in\mathbb R\).  Parallel transport gives the same scalar on
+  every fibre.
+\end{proof}
+
+\section{Gauge transformations and variations}
+
+\begin{definition}
+  The gauge group of a Hermitian bundle is
+  \[
+    \mathcal G(E)=\Gamma^\infty(U(E)),
+  \]
+  the group of smooth unitary bundle automorphisms covering
+  \(\operatorname{id}_M\).  It acts on connections by
+  \(\nabla^u=u^*\nabla u\).
+\end{definition}
+
+\begin{proposition}[Gauge covariance]
+\label{prop:AppendixGaugeCovariance}
+  In a local unitary frame,
+  \[
+    A^u=u^*Au+u^*du,
+    \qquad
+    F_{\nabla^u}=u^*F_\nabla u.
+  \]
+  Gauge transformation preserves Hermitian compatibility.
+\end{proposition}
+
+\begin{proof}
+  Expanding \(u^*(d+A)(us)\) gives the formula for \(A^u\).  Since
+  \(u^*u=I\), composition of the conjugated differential operators gives
+  \[
+    (u^*d_\nabla u)^2s
+      =u^*d_\nabla\bigl(uu^*d_\nabla(us)\bigr)
+      =u^*d_\nabla^2(us)
+      =u^*F_\nabla us.
+  \]
+  Finally, apply Hermitian compatibility of \(\nabla\) to \(us,ut\) and
+  use \(\langle us,ut\rangle=\langle s,t\rangle\).
+\end{proof}
+
+If \(\nabla_t=\nabla+ta\) is an affine variation, with
+\(a\in\Omega^1(M,\operatorname{End}E)\), then direct expansion gives
+\begin{equation}\label{eq:AppendixCurvatureVariation}
+  F_{\nabla_t}
+    =F_\nabla+t\,d_\nabla a+t^2a\wedge a.
+\end{equation}
+If \(\nabla\) is Hermitian and
+\(a\in\Omega^1(M,\mathfrak u(E))\), the whole path consists of Hermitian
+connections.  These elementary facts are the variational background needed
+for the Yang--Mills functional; the functional itself belongs to
+Chapter~\ref{chap:ClassicalGaugeTheoryProjectiveModules}, not to this general
+appendix.
+
 \begin{thebibliography}{99}
 
 \bibitem{Conway1990}
@@ -44955,6 +46137,25 @@ algebras is invoked.
   New York,
   1999,
   \url{https://www.wiley.com/en-us/Real+Analysis%3A+Modern+Techniques+and+Their+Applications%2C+2nd+Edition-p-9780471317166}.
+
+\bibitem{Lee2013SmoothManifolds}
+  J. M. Lee,
+  \textit{Introduction to Smooth Manifolds},
+  second edition,
+  Graduate Texts in Mathematics, vol.~218,
+  Springer,
+  New York,
+  2013,
+  \url{https://doi.org/10.1007/978-1-4419-9982-5}.
+
+\bibitem{KobayashiNomizu1963}
+  S. Kobayashi and K. Nomizu,
+  \textit{Foundations of Differential Geometry},
+  vol.~I,
+  Interscience Tracts in Pure and Applied Mathematics, vol.~15,
+  Interscience Publishers,
+  New York,
+  1963.
 
 \bibitem{MGJ90}
   G. J. Murphy,
@@ -45350,6 +46551,36 @@ algebras is invoked.
   Quantum Information \& Computation
   \textbf{11}, nos.~3--4 (2011), 215--225,
   \url{https://arxiv.org/abs/1008.1599}.
+
+\bibitem{AtiyahBott1983}
+  M. F. Atiyah and R. Bott,
+  \textit{The Yang--Mills equations over Riemann surfaces},
+  Philosophical Transactions of the Royal Society of London. Series A,
+  Mathematical and Physical Sciences
+  \textbf{308}, no.~1505 (1983), 523--615,
+  \url{https://doi.org/10.1098/rsta.1983.0017}.
+
+\bibitem{Swan1962}
+  R. G. Swan,
+  \textit{Vector bundles and projective modules},
+  Transactions of the American Mathematical Society
+  \textbf{105}, no.~2 (1962), 264--277,
+  \url{https://doi.org/10.2307/1993592}.
+
+\bibitem{ConnesRieffel1987}
+  A. Connes and M. A. Rieffel,
+  \textit{Yang--Mills for non-commutative two-tori},
+  in \textit{Operator Algebras and Mathematical Physics},
+  Contemporary Mathematics \textbf{62},
+  American Mathematical Society, Providence, RI,
+  1987, 237--266.
+
+\bibitem{Rieffel1990Critical}
+  M. A. Rieffel,
+  \textit{Critical points of Yang--Mills for noncommutative two-tori},
+  Journal of Differential Geometry
+  \textbf{31}, no.~2 (1990), 535--546,
+  \url{https://doi.org/10.4310/jdg/1214444326}.
 
 \bibitem{Connes1980Differential}
   A. Connes,

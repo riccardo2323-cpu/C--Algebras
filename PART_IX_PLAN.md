@@ -1,7 +1,15 @@
 # Part IX plan: Curvature, Yang--Mills Theory, and Finite Approximation
 
-Status: approved architectural plan, not a certification of the proposed new
-theorems.
+Status: Chapter 82 and the introduction to Part IX are written; later
+chapters remain an architectural plan, not a certification of the proposed
+new theorems.
+
+The general geometric prerequisites have been separated into Appendix B,
+**Differential-Geometric Background**.  That appendix is entirely classical
+and contains the proofs of the bundle-theoretic identities used in Part IX.
+Chapter 82 retains the Yang--Mills argument, the Serre--Swan bridge and the
+normalization dictionary, so it can be read continuously without repeated
+cross-references.
 
 Last updated: 22 December 2026.
 
@@ -75,8 +83,8 @@ noncommutative construction intelligible.
 
 Planned content:
 
-- Hermitian vector bundles, compatible connections and curvature;
-- gauge transformations and curvature covariance;
+- a concise recall of Hermitian connections, curvature and gauge covariance,
+  with the general theory proved in Appendix B;
 - the classical Yang--Mills functional on a compact oriented surface;
 - Bianchi identity and the Euler--Lagrange equation;
 - translation from sections of bundles to projective modules;

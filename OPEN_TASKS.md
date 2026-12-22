@@ -21,6 +21,17 @@ remains authoritative.
   in frame coordinates and prove qualitative finite modular convergence for
   every standard module of positive trace dimension.
 - Appendix A contains the functional-analytic background used by the book.
+- Appendix B contains the ordinary differential-geometric background used
+  in Part IX: forms and Hodge theory, partitions of unity, Stokes' theorem,
+  connections and curvature, parallel transport, holonomy and gauge
+  transformations.  Its statements are independent of the noncommutative
+  torus.
+- Part IX has been opened with its introduction and Chapter 82,
+  **From Classical Gauge Theory to Projective Modules**.  The chapter proves
+  the first-variation formula, the surface Yang--Mills equation, the smooth
+  Serre--Swan passage and the normalization dictionary with Chapters 41 and
+  72.  General bundle geometry is developed once in Appendix B rather than
+  duplicated throughout the chapter.
 
 ## Preserved open questions
 
@@ -54,14 +65,11 @@ The part has two blocks.
 
 ## Next concrete action
 
-Before writing Chapter 82:
-
-1. assemble and read the primary source packet listed in `PART_IX_PLAN.md`;
-2. fix a normalization table for derivations, curvature, traces and factors
-   of `2 pi`;
-3. compare every imported convention with Chapters 41 and 72;
-4. register each nontrivial dependency in `PROOF_OBLIGATIONS.md`;
-5. write only the introduction to Part IX and Chapter 82.
+Write Chapter 83, **The Connes--Rieffel Yang--Mills Functional**, from the
+primary source while retaining the right-module, curvature and trace
+normalizations fixed explicitly in Chapter 82. The chapter must prove gauge
+invariance and the first-variation equation internally, and end by identifying
+the functional exactly with the curvature energy of Chapter 72.
 
 The finite convergence block must not be announced as proved in advance.
 In particular, Gamma convergence and convergence of minimizers become
