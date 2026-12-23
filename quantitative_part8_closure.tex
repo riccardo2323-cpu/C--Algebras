@@ -293,7 +293,8 @@ Now \(K^{-2}\le Cs^{7/4}\), and the exponential term is bounded by
 \(C_Ns^N\) for every fixed \(N\).  Taking \(N=7/4\) proves (2.12).
 \end{proof}
 
-The Gaussian also satisfies the first-moment estimate
+In the regime \(h/\sigma\le s_0\), for a fixed sufficiently small
+\(s_0>0\), the Gaussian also satisfies the first-moment estimate
 
 \[
  \sup_x\sum_{g\in G}d(x,g)\mu_x(g)\le C\sigma.             \tag{2.15}
@@ -709,18 +710,22 @@ Combining (5.4)--(5.6), for any fixed smooth coefficient matrix
 
 The same estimate holds for columns and matrix amplifications.
 
-Let \(H_R^A\) and \(H_R^B\) denote gauge averaging against the same
-normalized Gaussian on \(\mathbb R^2\) of covariance \(R^{-2}I\), on
-\(A_{t_j}\) and \(B_j\), respectively.  Periodicity makes both maps
-well-defined and equivariance gives
-\(\rho_jH_R^A=H_R^B\rho_j\).  Put
+Let \(H_R^A\) denote averaging the continuous gauge action on
+\(A_{t_j}\) against the normalized Gaussian on \(\mathbb R^2\) of
+covariance \(R^{-2}I\).  This action does not descend through \(\rho_j\):
+the relation \(\rho_j(U^{K_j})=1\) is not preserved by arbitrary
+continuous gauge rotations.  We use only the continuous heat average and put
 
 \[
  Q_R=H_R^A\mathscr S_R:B_j^b\longrightarrow A_{t_j}^b,
  \qquad P_R=\rho_j^{(b)}H_R^A:A_{t_j}^b\longrightarrow B_j^b. \tag{5.8}
 \]
 
-Both maps are gauge equivariant Fourier multipliers.  We impose
+The maps \(\mathscr S_R,Q_R,P_R\) intertwine the actions of the finite
+gauge subgroup on their respective domains and codomains.  For
+\(\mathscr S_R\) this follows on each centered Weyl generator from (5.4);
+\(H_R^A\) commutes with the continuous gauge action, and \(\rho_j\)
+intertwines its restriction to the finite subgroup.  We impose
 \(16R<\min(K_j,L_j)\); this leaves enough room for the radius-\(2R\)
 Fourier window and both orders of multiplication by the radius-\(4R\)
 pivot used in the equivalent regular picture.
@@ -798,17 +803,63 @@ exact recovery identities from Part VIII give, uniformly in \(j\),
  \qquad \max_i\|\delta_ix\|\le C D_t(x).                    \tag{5.13}
 \]
 
-The first moment of \(H_R\) is \(C/R\), while (5.5) gives the same bound
-for \(I-J_R\), where \(J_R=\rho_j\mathscr S_R\).  Since \(H_R\) is
-contractive and commutes with \(J_R\),
+For clarity, the finite recovery identity is
+\[
+ \Delta_{j,i}^{\eta}y=\nabla_{j,i}^{\eta}y+
+ (\Delta_{j,i}^{\eta}e_j-\omega_{j,i}^{\eta})
+ \alpha_{j,i}^{\eta}(y).
+\]
+The differences of \(e_j=\rho_j^{(b)}(p_{t_j})\) are bounded by the
+uniform first derivatives of \(p_t\).  The potentials are uniformly
+bounded as well.  Since \(D_j\) controls both the connection terms and
+\(\|y\|\), this proves the first assertion of (5.13).  The continuous
+identity \(\delta_i x=\nabla_i x+(\delta_i p_t-\omega_{t,i})x\)
+proves its second assertion.  Neither argument uses (5.9).
 
+Put \(z=\mathscr S_Ry\) and
+\(C_{j,i}=(\Delta_{j,i}^++\Delta_{j,i}^-)/2\).  Finite-subgroup
+equivariance gives, with \(\varepsilon=\varepsilon_{j,i}\),
+\[
+ \frac{\alpha_{\varepsilon e_i}(z)-\alpha_{-\varepsilon e_i}(z)}
+ {2\varepsilon}=\mathscr S_R(C_{j,i}y).
+\]
+By (5.4), \(z\) has Fourier support in \(|u|_\infty<2R\).
+Taylor's formula with integral remainder and Bernstein's inequality give
+\[
+ \|\delta_i z-\mathscr S_R(C_{j,i}y)\|
+ \le \frac{\varepsilon^2}{6}\|\delta_i^3z\|
+ \le \frac23(R\varepsilon)^2\|\delta_i z\|.
+\]
+These estimates hold in the column norm: the Banach-valued Bernstein
+inequality follows by applying the scalar inequality to every continuous
+linear functional of norm at most one.  The UCP map \(\mathscr S_R\)
+is completely contractive and hence contractive on columns.  Since
+\(16R<\min(K_j,L_j)\), we have \(R\varepsilon<\pi/8\), and therefore
+\[
+ \|\delta_i z\|\le (1-\pi^2/96)^{-1}\|C_{j,i}y\|
+ \le C D_j(y).
+\]
+Integration of the continuous action estimate against the Gaussian now gives
+\[
+ \|z-H_R^Az\|\le \frac CR D_j(y).
+\]
+Let \(J_R=\rho_j\mathscr S_R\).  Its averaging kernel in (5.5) has
+first moment \(O(R^{-1})\).  The same estimate applies to columns:
+telescoping along minimal coordinate paths in the finite gauge group gives
+\[
+ \|\beta_g(y)-y\|\le (|g_1|+|g_2|)
+       \max_{i,\eta}\|\Delta_{j,i}^{\eta}y\|,
+\]
+where \(g_i\) are centered angular coordinates.  Since
+\(|g_1|+|g_2|\le\sqrt2|g|_2\), integration and (5.13) give
+\(\|y-J_Ry\|\le CR^{-1}D_j(y)\).  Consequently,
 \[
  \|y-\rho_jQ_Ry\|
- \le\|y-H_R^By\|+\|H_R^B(y-J_Ry)\|
- \le \frac CRD_j(y).
+ \le\|y-J_Ry\|+\|\rho_j^{(b)}(z-H_R^Az)\|
+ \le \frac CR D_j(y).
 \]
-
-The identical first-moment calculation gives
+This proves (5.9) without descending the heat average to the quotient.
+On the continuous side, the Gaussian first moment and (5.13) give
 
 \[
  \|\rho_jx-P_Rx\|=\|\rho_j(x-H_R^Ax)\|
