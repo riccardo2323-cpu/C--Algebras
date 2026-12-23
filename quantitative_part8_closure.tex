@@ -1,0 +1,1536 @@
+\section{A Quantitative Upper Bound for Modular Approximation}
+\label{sec:QuantitativePartVIIIUpperBound}
+
+This section makes the qualitative convergence theorem quantitative.  The
+argument does not assume the quadratic lifting estimate considered in an
+earlier approach; instead it constructs an almost isometric lift from a
+periodized discrete Gaussian and proves both directed graph-ball estimates.
+
+The proof uses only results already proved in Part VIII: exact frame
+transfer through \(\rho_j\), the two corrected twisted Leibniz identities,
+the ambient-difference recovery estimate, norm approximation inside the
+\(D\)-unit ball by projective mollification, and the left-regular Gaussian
+parameter-transport formula.
+Every additional quantitative assertion needed for the new exponent is
+proved below.
+
+Two points are essential:
+inner products are controlled from two opposite column-pivot estimates, and
+the continuous-parameter argument uses derivative bounds for smooth
+vectors rather than a finite-Fourier-support assertion.
+
+\subsection{Notation and statement}
+
+Let
+
+\[
+ t_j=\frac{p_j}{q_j},\qquad
+ d_j=|\theta-t_j|,
+ \qquad K_j=p_jq_j,\qquad L_j=q_j^2,
+\]
+
+and put
+
+\[
+ \varepsilon_{j,1}=\frac{2\pi}{K_j},\qquad
+ \varepsilon_{j,2}=\frac{2\pi}{L_j},\qquad
+ \varepsilon_j=\max_i\varepsilon_{j,i}.
+\]
+
+Fix \((m,\nu)\in\mathbb Z^2\) with \(m+\nu\theta>0\).  All constants
+below may depend on \(\theta,m,\nu\), on one compact parameter interval
+around \(\theta\), and on the fixed smooth frame, but not on \(j\).
+All assertions are for sufficiently large \(j\); in particular
+\(p_j>0\), \(m+\nu t_j>0\), and every no-wrap inequality imposed below
+holds.
+
+\begin{theorem}[Quantitative modular approximation]
+\label{thm:QuantitativePartVIIIUpperBound}
+There are \(C>0\) and \(j_0\) such that, for \(j\geq j_0\),
+
+\begin{equation}\label{eq:QuantitativePartVIIIMainUpper}
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left(\sqrt{d_j}+\varepsilon_j^{7/11}\right).
+\end{equation}
+Consequently,
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left((q_jq_{j+1})^{-1/2}+q_j^{-14/11}\right).
+\]
+If \(q_{j+1}\geq c_0q_j^{3/2}\) along a subsequence, then on that
+subsequence
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C_{c_0}q_j^{-5/4}.
+\]
+\end{theorem}
+
+Since \(\varepsilon_j\le C_\theta q_j^{-2}\) and
+\(d_j\le(q_jq_{j+1})^{-1}\), the two consequences follow immediately
+from the main estimate.  We now prove it.
+
+The letter \(\varepsilon_j\) is used for the rectangular gauge mesh; it is
+not the quantity denoted by \(h_j=(m+\nu t_j)/\nu\) in the construction of
+the sampled Heisenberg module.  The exponent \(7/11\) is not asserted to be optimal.  Its role is to give
+a fully proved exponent strictly larger than \(5/8\), which is precisely
+what is needed after substituting \(\varepsilon_j\asymp q_j^{-2}\).
+
+\subsection{A discrete-Gaussian Kantorovich estimate}
+
+Let
+
+\[
+ \Gamma=h_1\mathbb Z\times h_2\mathbb Z\subset\mathbb R^2,
+ \qquad c_\ast h\le h_i\le h,
+\]
+
+where \(c_\ast>0\) is fixed.  Let \(G\) be a rectangular finite quotient
+of \(\Gamma\), equipped with the quotient Euclidean distance.  For
+\(0<\sigma<1\) and \(x\in\mathbb R^2\), define the periodized discrete
+Gaussian
+
+\[
+ \mu_x(g)=\frac{1}{Z_x}
+ \sum_{\gamma\in\Gamma:\,[\gamma]=g}
+ \exp\left(-\frac{|\gamma-x|^2}{2\sigma^2}\right),
+ \qquad g\in G.                                           \tag{2.1}
+\]
+
+The denominator is the sum over all of \(\Gamma\).  Thus \(\mu_x\) is
+the push-forward to \(G\) of the corresponding probability on the
+infinite lattice.
+
+For a signed measure \(\eta\) of mass zero on \(G\), write
+
+\[
+ \|\eta\|_{\mathrm{KR}}
+ =\sup\left\{
+  \left|\sum_g f(g)\eta(g)\right|:
+  |f(g)-f(g')|\le d(g,g')
+ \right\}.                                                \tag{2.2}
+\]
+
+\begin{lemma}[Rational directions]\label{lem:QuantitativeRationalDirections}
+
+There are constants \(c,C>0\), depending only on \(c_\ast\), such that,
+for every nonzero lattice vector \(a\in\Gamma\), with
+\(|a|\le\sigma/2\), and \(e=a/|a|\),
+
+\[
+ \sup_x\|\partial_e\mu_x\|_{\mathrm{KR}}
+ \le 1+C\left(\frac\sigma{|a|}\right)^2
+           \exp\left(-c\frac{\sigma^2}{|a|^2}\right).    \tag{2.3}
+\]
+
+\end{lemma}
+\begin{proof}
+
+It is enough to work on the infinite lattice, since push-forward under the
+quotient map does not increase the Kantorovich norm.  Decompose \(\Gamma\)
+into cosets of \(\mathbb Za\).  On one coset, choose a point \(r\) and
+write its points as \(r+na\).  In coordinates parallel and perpendicular
+to \(e\), the Gaussian factor is
+
+\[
+ \exp\left(-\frac{|r_\perp-x_\perp|^2}{2\sigma^2}\right)
+ \exp\left(-\frac{(s_r+n|a|-x_\parallel)^2}{2\sigma^2}\right). \tag{2.4}
+\]
+
+The one-dimensional theta sum with spacing \(A=|a|\) is
+
+\[
+ Z_A(s)=\sum_{n\in\mathbb Z}
+ e^{-(nA-s)^2/(2\sigma^2)}.
+\]
+
+Poisson summation gives
+
+\[
+ Z_A(s)=\frac{\sqrt{2\pi}\sigma}{A}
+ \sum_{k\in\mathbb Z}
+ e^{-2\pi^2\sigma^2k^2/A^2}e^{2\pi iks/A}.                \tag{2.5}
+\]
+
+When \(A\le\sigma/2\), the nonzero terms form an absolutely convergent
+geometric majorant.  Differentiating (2.5) once and twice, and dividing by
+the zeroth-order sum, yields
+
+\[
+ |(\log Z_A)'(s)|
+ \le \frac CA e^{-c\sigma^2/A^2},
+ \qquad
+ |(\log Z_A)''(s)|
+ \le \frac C{A^2}e^{-c\sigma^2/A^2}.                       \tag{2.6}
+\]
+
+Let \(p_s\) be the conditional probability on the chosen coset.  It is a
+one-parameter exponential family, and
+
+\[
+ \partial_s p_s(n)
+ =\frac{nA-\overline y_s}{\sigma^2}p_s(n).                 \tag{2.7}
+\]
+
+The signed measure in (2.7) is negative to the left of its mean and
+positive to the right.  On the ordered line, its Kantorovich norm is
+therefore its first moment, namely the derivative of the mean.  Since
+
+\[
+ \overline y_s=s+\sigma^2(\log Z_A)'(s),
+\]
+
+(2.6) gives
+
+\[
+ \|\partial_s p_s\|_{\mathrm{KR}(\mathbb Za)}
+ =\overline y_s'
+ \le 1+C\frac{\sigma^2}{A^2}e^{-c\sigma^2/A^2}.            \tag{2.8}
+\]
+
+There remains the variation of the total masses of the cosets.  The
+logarithmic derivative of each such mass is the difference of a term
+\((\log Z_A)'\) and the logarithmic derivative of the full lattice
+normalization.  Applying Poisson summation to the full rectangular lattice
+and using (2.6) gives
+
+\[
+ \sum_{\text{cosets }C}|M_C'|
+ \le \frac CAe^{-c\sigma^2/A^2}.                            \tag{2.9}
+\]
+
+Here is the weighted estimate hidden in this last sentence.  If \((p_C)\) is
+the conditional probability on the coset \(C\), then Poisson summation gives
+pointwise
+
+\[
+ |M_C'|\le \frac CAe^{-c\sigma^2/A^2}M_C.                   \tag{2.10}
+\]
+
+The residual signed measure is \(\sum_CM_C'p_C\), has total mass zero, and
+may be transported through the fixed point \(x\).  Its transport cost is at
+most
+
+\[
+ \sum_C|M_C'|\int |y-x|\,dp_C(y)
+ \le \frac CAe^{-c\sigma^2/A^2}
+       \sum_CM_C\int|y-x|\,dp_C(y).
+\]
+
+The last sum is the first moment of the full lattice Gaussian and is at
+most \(C\sigma\), by annular decomposition (uniformly in the centre \(x\)).
+Consequently the residual cost is bounded by
+
+\[
+ C\frac\sigma A e^{-c\sigma^2/A^2}.                         \tag{2.11}
+\]
+
+Summing (2.8) with weights \(M_C\), then adding (2.11), proves (2.3).
+The argument is unchanged after rectangular rescaling because the aspect
+ratio is bounded.
+\end{proof}
+
+\begin{lemma}[All directions]\label{lem:QuantitativeAllDirections}
+
+Put \(s=h/\sigma\).  For all sufficiently small \(s\),
+
+\[
+ \sup_{x,\ |v|=1}\|\partial_v\mu_x\|_{\mathrm{KR}}
+ \le 1+Cs^{7/4}.                                          \tag{2.12}
+\]
+
+\end{lemma}
+\begin{proof}
+
+Let \(K=\lfloor s^{-7/8}\rfloor\).  The directions of the nonzero
+rectangular-lattice vectors
+
+\[
+ (h_1k_1,h_2k_2),\qquad |k_i|\le K,
+\]
+
+divide the unit circle into arcs of length at most \(C/K\).  Here is an
+elementary proof, so no Diophantine approximation result is hidden.  Given
+a unit vector \(v\), choose
+\[
+ k_i=\operatorname{round}\!\left(
+       \frac{K\,v_i/h_i}{\max_j|v_j|/h_j}\right).
+\]
+Then \(|k_i|\le K\), the vector \((h_1k_1,h_2k_2)\) is nonzero for large
+\(K\), and its normalized direction differs from \(v\) by at most \(C/K\);
+the constant depends only on the aspect-ratio bound.  Hence every point of
+the circle lies within \(C/K\) of one displayed direction, and every gap
+between consecutive directions is at most \(2C/K\).
+
+If \(e_1,e_2\) bound the gap containing a unit vector \(v\), then
+
+\[
+ v=\lambda_1e_1+\lambda_2e_2,\qquad \lambda_i\ge0,\qquad
+ \lambda_1+\lambda_2\le1+CK^{-2}.                           \tag{2.13}
+\]
+
+The last inequality follows by resolving \(v\) in the two unit directions;
+the reciprocal cosine of an arc of size \(O(K^{-1})\) is
+\(1+O(K^{-2})\).
+
+The corresponding lattice vectors have length at most
+
+\[
+ CK h=C\sigma s^{1/8}.
+\]
+
+Lemma 2.1 and linearity of \(v\mapsto\partial_v\mu_x\) therefore give
+
+\[
+ \|\partial_v\mu_x\|_{\mathrm{KR}}
+ \le (1+CK^{-2})
+ \left(1+C s^{-1/4}e^{-cs^{-1/4}}\right).                  \tag{2.14}
+\]
+
+Now \(K^{-2}\le Cs^{7/4}\), and the exponential term is bounded by
+\(C_Ns^N\) for every fixed \(N\).  Taking \(N=7/4\) proves (2.12).
+\end{proof}
+
+The Gaussian also satisfies the first-moment estimate
+
+\[
+ \sup_x\sum_{g\in G}d(x,g)\mu_x(g)\le C\sigma.             \tag{2.15}
+\]
+
+This follows by comparison of the lattice sum with the corresponding
+Gaussian integral, or directly from Poisson summation and annular
+decomposition.
+
+\subsection{The induced-algebra lift}
+
+Let \(t=p/q\) and let
+
+\[
+ \rho:A_t\longrightarrow B=C^*(\mathbb Z_K\times\mathbb Z_L,\sigma_t)
+\]
+
+be the rectangular quotient, where \(K t,Lt\in\mathbb Z\).  Let
+\(G\subset\mathbb T^2\) be the rectangular gauge subgroup with steps
+\(2\pi/K,2\pi/L\), and denote its action on \(B\) by \(\beta\).
+
+\begin{lemma}[Induced model]\label{lem:QuantitativeInducedModel}
+
+The map
+
+\[
+ \mathcal I(a)(x)=\rho(\alpha_x(a))                            \tag{3.1}
+\]
+
+is a unital *-isomorphism from \(A_t\) onto
+
+\[
+ \operatorname{Ind}_G^{\mathbb T^2}(B,\beta)
+ =\{F\in C(\mathbb T^2,B):F(x+g)=\beta_g(F(x))\}.            \tag{3.2}
+\]
+
+\end{lemma}
+\begin{proof}
+
+Equation (3.1) has the covariance in (3.2).  To prove injectivity without
+appealing to the continuous-field description, suppose that
+\(\rho(\alpha_x(a))=0\) for every \(x\).  Multiplication by the character
+of degree \(-u\) and Haar integration in \(x\) gives
+\(\rho(E_u(a))=0\), where \(E_u(a)\) is the \(u\)-th gauge coefficient.
+Now \(E_u(a)=\widehat a(u)W_t^u\), and \(\rho(W_t^u)\) is unitary, so every
+scalar coefficient \(\widehat a(u)\) is zero.  Fejér convergence for the
+gauge action gives \(a=0\).
+
+For surjectivity, take Fourier
+coefficients in (3.2).  Covariance forces the coefficient of frequency
+\(u\in\mathbb Z^2\) to lie in the one-dimensional \(u\)-spectral subspace
+of \(B\), hence it is a scalar multiple of the image of the Weyl word of
+degree \(u\).  Trigonometric polynomials in the induced algebra therefore
+belong to the range of \(\mathcal I\), and they are uniformly dense by
+Fejer convolution.  The range of a *-homomorphism is closed, so it is all
+of (3.2).
+\end{proof}
+
+Define \(S_\sigma:B\to A_t\) by requiring
+
+\[
+ \mathcal I(S_\sigma b)(x)
+ =\sum_{g\in G}\mu_x(g)\beta_g(b).                            \tag{3.3}
+\]
+
+The covariance of \(\mu\) makes the right-hand side an element of the
+induced algebra.  It is a pointwise convex combination of automorphisms;
+therefore \(S_\sigma\) is UCP, as are all its matrix amplifications.
+
+\begin{proposition}[Almost isometric Lip-lift]
+\label{prop:QuantitativeAlmostIsometricLift}
+
+Let \(L_B\) be the full finite gauge-action seminorm and \(L_t\) the
+continuous Euclidean action seminorm.  If \(s=h/\sigma\) is sufficiently
+small, then, at every matrix level,
+
+\[
+ L_t(S_\sigma b)\le(1+Cs^{7/4})L_B(b),                       \tag{3.4}
+\]
+
+and
+
+\[
+ \|\rho(S_\sigma b)-b\|\le C\sigma L_B(b).                  \tag{3.5}
+\]
+
+\end{proposition}
+\begin{proof}
+
+For a unit vector \(v\), differentiating (3.3) gives
+
+\[
+ \mathcal I(\delta_vS_\sigma b)(x)
+ =\sum_g(\partial_v\mu_x)(g)\beta_g(b).                      \tag{3.6}
+\]
+
+If \(\varphi\) is a norm-one functional, then
+\(g\mapsto\varphi(\beta_g(b))\) is a scalar
+\(L_B(b)\)-Lipschitz function.  Kantorovich duality and Lemma 2.2 yield
+
+\[
+ \left|\varphi\left(\sum_g(\partial_v\mu_x)(g)\beta_g(b)\right)\right|
+ \le(1+Cs^{7/4})L_B(b).
+\]
+
+Taking the supremum over \(\varphi,x,v\) proves (3.4).  At \(x=0\),
+(3.3), the action estimate, and (2.15) give
+
+\[
+ \|\rho(S_\sigma b)-b\|
+ \le L_B(b)\sum_gd(0,g)\mu_0(g)
+ \le C\sigma L_B(b),
+\]
+
+which proves (3.5).  Applying the same argument to matrix-valued
+functionals proves the amplified assertion.
+\end{proof}
+
+\subsection{Quantitative base bridge}
+
+Use the quotient bridge with a projection pivot.  Fix faithful unital
+representations \(\pi_A^0:A_t\to B(H_A)\) and
+\(\pi_B^0:B\to B(H_B)\), and a faithful universal representation
+\(\pi:B\to B(H)\).  Choose arbitrary unital representations
+\(\sigma_A:A_t\to B(H_B)\) and \(\sigma_B:B\to B(H_A)\).  On
+\(H\oplus H_A\oplus H_B\) put
+
+\[
+ \pi_A(a)=\pi(\rho(a))\oplus\pi_A^0(a)\oplus \sigma_A(a),
+ \qquad
+ \pi_B(b)=\pi(b)\oplus\sigma_B(b)\oplus\pi_B^0(b),
+\]
+
+and take the pivot \(\omega=1_H\oplus0\oplus0\).  Thus the
+bridge seminorm is exactly
+
+\[
+ \operatorname{bn}(a,b)=\|\rho(a)-b\|.                       \tag{4.1}
+\]
+
+The directed reach from \(A_t\) to \(B\) is zero, because
+\(b=\rho(a)\) has \(L_B(b)\le L_t(a)\).  We also need the height, rather
+than merely declaring it.  In the induced picture, for every \(a\in A_t\),
+
+\[
+ \|S_\sigma\rho(a)-a\|
+ \le C\sigma L_t(a).                                      \tag{4.2}
+\]
+
+Indeed, at \(x\) the covariance identity gives
+\(\beta_g(\rho(a))=\mathcal I(a)(g)\), and the right side of (3.3) is a
+probability average of values at mean distance at most \(C\sigma\) from
+\(x\), after translating to the fundamental rectangle.  Hence, for a state
+\(\varphi\) of \(A_t\), the state \(\psi=\varphi\circ S_\sigma\) of \(B\)
+satisfies
+
+\[
+ |\varphi(a)-\psi(\rho(a))|\le C\sigma L_t(a).
+\]
+
+Conversely a state of \(B\) already factors through the quotient.  Universal
+representations have weak-* dense normal state spaces, and the
+Monge--Kantorovich metric induces the weak-* topology; therefore the same
+bound holds for the restrictions of the one-level states of the projection
+pivot.  The height is at most \(C\sigma\).
+
+For the reverse reach take \(b=b^*\), \(L_B(b)\le1\), put
+\(c=\tau_B(b)1\), and set
+
+\[
+ a=c+\frac{S_\sigma b-c}{1+Cs^{7/4}}.                       \tag{4.3}
+\]
+
+Then \(a=a^*\) and \(L_t(a)\le1\).  The centered Lip-ball has radius at
+most \(\pi\sqrt2\), so (3.5) gives
+
+\[
+ \|\rho(a)-b\|
+ \le C\left(\sigma+s^{7/4}\right).                          \tag{4.4}
+\]
+
+With \(\sigma=R^{-1}\), \(s=Rh\), choose
+
+\[
+ R\asymp h^{-7/11}.                                         \tag{4.5}
+\]
+
+Then
+
+\[
+ \lambda(\gamma_{t,B})\le Ch^{7/11}.                        \tag{4.6}
+\]
+
+Indeed \(R^{-1}=h^{7/11}\) and
+\((Rh)^{7/4}=h^{7/11}\).  The height proved above is \(O(\sigma)\), hence
+of the same order \(O(h^{7/11})\); no stronger \(O(h)\) height estimate is
+being used.
+
+\subsection{The module estimates over the quotient bridge}
+
+Assume first \(\nu\ne0\).  Work in the frame coordinates
+
+\[
+ E_t^{m,\nu}=p_tA_t^b,\qquad
+ \widetilde E_j=e_jB_j^b,qquad e_j=\rho_j^{(b)}(p_{t_j}).
+\]
+
+In this section \(R\) is the module-smoothing radius.  It is independent of
+the base-lift radius used in (4.5); the two scales coexist in the same
+bridge, and its length is the maximum of their two error bounds.
+
+\begin{lemma}[Quantitative parameter regularity of the frame]
+\label{lem:QuantitativeFrameRegularity}
+
+For \(t\) in the compact interval \(J\) used in Chapter 81, define
+\[
+ p_t=(\langle g_i(t),g_k(t)\rangle_t)_{i,k},\qquad
+ (C_{t,a})_{ik}
+   =\langle\nabla_{a,t}^0g_i(t),g_k(t)\rangle_t,\qquad
+ \omega_{t,a}=-p_tC_{t,a}p_t .
+\]
+For every coefficient weight \(s\) there is \(C_s\) such that
+\[
+ \sup_{t\in J}
+ \left(
+  \|\partial_t\widehat p_t\|_{1,s}
+  +\sum_{a=1}^2\|\partial_t\widehat\omega_{t,a}\|_{1,s}
+ \right)\le C_s.                                             \tag{5.0a}
+\]
+Consequently,
+\[
+ \|p_t-p_r\|_{1,s}
+ +\sum_a\|\omega_{t,a}-\omega_{r,a}\|_{1,s}
+ \le C_s|t-r|.                                               \tag{5.0b}
+\]
+
+\end{lemma}
+\begin{proof}
+
+The explicit frame of Chapter 81 is
+\[
+ g_i(t)(x,\alpha)
+  =\mathbf1_{\{0\}}(\alpha)\psi_i(x/r_t),
+ \qquad r_t=m+\nu t.
+\]
+Since \(\inf_{t\in J}r_t>0\),
+\[
+ \partial_tg_i(t)(x,\alpha)
+ =-\mathbf1_{\{0\}}(\alpha)
+   \frac{\nu x}{r_t^2}\psi_i'(x/r_t),                        \tag{5.0c}
+\]
+and the family on the right is bounded in every Schwartz seminorm.  The
+same is true after any fixed number of \(x\)-derivatives and polynomial
+multiplications.  The varying canonical connections are
+\[
+ \nabla_{1,t}^0=\frac1{2\pi}\frac d{dx},\qquad
+ \nabla_{2,t}^0=\frac{i\nu}{r_t}x ,
+\]
+so \(t\mapsto\nabla_{a,t}^0g_i(t)\) is \(C^1\) with first derivative in a
+bounded Schwartz set.
+
+For two such \(C^1\) Schwartz fields \(f_t,g_t\), the \((k,l)\)-coefficient
+of their module inner product is
+\[
+ c_{f_t,g_t}^t(k,l)
+ =\sum_{\alpha\in\mathbb Z_{|\nu|}}\int_{\mathbb R}
+ e^{-2\pi ik(x-m\alpha/\nu)}
+ g_t(x+lh_t,\alpha+l)\overline{f_t(x,\alpha)}\,dx ,
+\]
+where \(h_t=t+m/\nu\).  Differentiation under the integral produces exactly
+three terms: \(\partial_tg_t\), \(l\,\partial_xg_t\), and
+\(\partial_t f_t\).  Repeated integration by parts in \(x\), followed by
+\[
+ (1+|l|)^b
+ \le C_b(1+|x|)^b(1+|x+lh_t|)^b ,
+\]
+therefore gives, for every \(a,b\),
+\[
+ |\partial_tc_{f_t,g_t}^t(k,l)|
+ \le C_{a,b}(1+|k|)^{-a}(1+|l|)^{-b}                       \tag{5.0d}
+\]
+uniformly in \(t\in J\).  Choosing \(a,b>s+2\) and summing proves the
+first estimate in (5.0a), and the same argument applies entrywise to
+\(C_{t,a}\).
+
+It remains only to check that multiplication in \(A_t\) does not destroy
+the derivative estimate.  In coefficient coordinates twisted convolution
+has the form
+\[
+ (a*_tb)(u)=\sum_v a(v)b(u-v)\sigma_t(v,u-v),
+\]
+and
+\[
+ |\partial_t\sigma_t(v,u-v)|
+ \le C(1+|v|)(1+|u-v|).
+\]
+The submultiplicativity of the polynomial weights consequently gives
+\[
+ \|\partial_t(a*_tb)\|_{1,s}
+ \le C_s\bigl(
+  \|\partial_ta\|_{1,s+2}\|b\|_{1,s+2}
+ +\|a\|_{1,s+2}\|\partial_tb\|_{1,s+2}
+ +\|a\|_{1,s+2}\|b\|_{1,s+2}\bigr).                         \tag{5.0e}
+\]
+Apply (5.0e) twice to \(-p_tC_{t,a}p_t\).  All higher weighted norms are
+uniformly bounded by (5.0d), proving the estimate for \(\omega_{t,a}\).
+The fundamental theorem of calculus in the weighted \(\ell^1\)-spaces gives
+(5.0b).
+\end{proof}
+
+For \(t=t_j\), coefficient periodization is contractive from \(\ell^1\) to
+the finite \(C^*\)-norm and agrees with \(\rho_j\) on \(A_{t_j}\).  Hence
+\[
+ \left\|
+  \mathcal P_j(\omega_{\theta,a})
+   -\rho_j^{(b)}(\omega_{t_j,a})
+ \right\|
+ \le C|\theta-t_j|.                                         \tag{5.0f}
+\]
+After the two corner contractions, the actual potential of Chapter 81 and
+the rational-parameter potential therefore differ by at most
+\(C|\theta-t_j|\).
+
+Use the corrected finite connections of Part VIII.  We first record the
+section used below, including its phases.  Write the ordered Weyl relation
+as
+
+\[
+ W^uW^l=\sigma(u,l)W^{u+l},
+\]
+
+and use the left regular convention
+
+\[
+ \lambda_B(W_B^u)e_l=\sigma(u,l)e_{u+l}.                     \tag{5.1}
+\]
+
+Choose a nonnegative \(f\in C_c^\infty((-1,1)^2)\) with \(f(0)>0\), and
+put
+
+\[
+ w_R(l)=c_Rf(l/R),\qquad \sum_lw_R(l)^2=1.                   \tag{5.2}
+\]
+
+All indices in (5.2) are centered representatives.  If
+\(4R<\min(K_j,L_j)\), the support does not wrap.  Define an isometry
+
+\[
+ V_R\xi=\sum_lw_R(l)e_l\otimes(W_{t_j}^l)^*\xi
+\]
+
+and
+
+\[
+ \mathscr S_R(b)=V_R^*(\lambda_B(b)\otimes1)V_R.             \tag{5.3}
+\]
+
+This map is UCP.  If \(u\) is centered, then (5.1) gives
+
+\[
+\begin{split}
+ \mathscr S_R(W_B^u)
+ &=\sum_lw_R(l+u)w_R(l)\sigma(u,l)
+       W_{t_j}^{u+l}(W_{t_j}^l)^*\\
+ &=a_R(u)W_{t_j}^u,
+ \qquad
+ a_R(u)=\sum_lw_R(l+u)w_R(l).
+\end{split}
+\tag{5.4}
+\]
+
+The second equality follows from
+\(\sigma(u,l)W^{u+l}(W^l)^*=W^u\).  Formula (5.4) also shows that the
+output is zero unless \(|u|_\infty<2R\).  No integer index outside the
+centered rectangle is identified with a low continuous frequency.
+
+Let \(J_R=\rho_j\mathscr S_R\).  The function \(a_R\) is the
+autocorrelation of \(w_R\), so \(J_R\) is the finite gauge average whose
+density is \(|\widehat w_R|^2\).  Poisson summation and the rapid decay of
+\(\widehat f\) give
+
+\[
+ \|b-J_Rb\|\le \frac CR L_j^{\mathrm E}(b),
+ \qquad
+ 1-a_R(u)\le C\min\left\{1,\frac{|u|^2}{R^2}\right\}.       \tag{5.5}
+\]
+
+The constants are uniform when \(R=o(\min(K_j,L_j))\).  The first estimate
+is the action estimate integrated against the first moment of
+\(|\widehat w_R|^2\).  For the second, use
+
+\[
+ 1-a_R(u)=\frac12\sum_l|w_R(l+u)-w_R(l)|^2
+\]
+
+and the mean-value theorem; the trivial bound is used outside the support.
+
+For every UCP map \(F\), every unitary \(W\), and every \(z\), Stinespring's
+formula gives
+
+\[
+ \|F(Wz)-F(W)F(z)\|
+ \le\|1-F(W)F(W)^*\|^{1/2}\|z\|.                            \tag{5.6}
+\]
+
+Combining (5.4)--(5.6), for any fixed smooth coefficient matrix
+\(c=\sum c_uW^u\),
+
+\[
+ \|\mathscr S_R(cz)-\mathscr S_R(c)\mathscr S_R(z)\|
+ \le\frac CR\left(\sum_u(1+|u|)\|c_u\|\right)\|z\|.        \tag{5.7}
+\]
+
+The same estimate holds for columns and matrix amplifications.
+
+Let \(H_R^A\) and \(H_R^B\) denote gauge averaging against the same
+normalized Gaussian on \(\mathbb R^2\) of covariance \(R^{-2}I\), on
+\(A_{t_j}\) and \(B_j\), respectively.  Periodicity makes both maps
+well-defined and equivariance gives
+\(\rho_jH_R^A=H_R^B\rho_j\).  Put
+
+\[
+ Q_R=H_R^A\mathscr S_R:B_j^b\longrightarrow A_{t_j}^b,
+ \qquad P_R=\rho_j^{(b)}H_R^A:A_{t_j}^b\longrightarrow B_j^b. \tag{5.8}
+\]
+
+Both maps are gauge equivariant Fourier multipliers.  We impose
+\(16R<\min(K_j,L_j)\); this leaves enough room for the radius-\(2R\)
+Fourier window and both orders of multiplication by the radius-\(4R\)
+pivot used in the equivalent regular picture.
+
+We shall also use the following consequence.  If \(c\) belongs to a family
+bounded in every weighted \(\ell^1\)-coefficient norm and \(z\) is arbitrary,
+then
+\[
+ \|Q_R(\rho_j(c)z)-cQ_R(z)\|
+ \le \frac{C_c}{R}\|z\|.                                   \tag{5.8a}
+\]
+This is not a consequence of (5.7) alone.  Formula (5.4), centered
+representatives, and \(16R<\min(K_j,L_j)\) give
+\[
+ \|\mathscr S_R(\rho_j(c))-c\|
+ \le \sum_{|u|_\infty<2R}|1-a_R(u)|\|c_u\|
+      +2\sum_{|u|_\infty\ge2R}\|c_u\|
+ \le \frac{C_c}{R}.                                        \tag{5.8b}
+\]
+The second sum also dominates all nontrivial aliases, whose indices have
+norm at least \(14R\); cocycle phases have modulus one.  Now decompose
+\[
+\begin{split}
+ Q_R(\rho_j(c)z)-cQ_R(z)
+ ={}&H_R^A\!\left(\mathscr S_R(\rho_j(c)z)
+       -\mathscr S_R(\rho_j(c))\mathscr S_R(z)\right)\\
+ &+H_R^A\!\left((\mathscr S_R(\rho_j(c))-c)\mathscr S_R(z)\right)\\
+ &+H_R^A(c\mathscr S_R(z))-cH_R^A(\mathscr S_R(z)).
+\end{split}
+\tag{5.8c}
+\]
+The first two lines are controlled by (5.7) and (5.8b).  For the last,
+write the difference under the Gaussian integral as
+\[
+ \int g_R(u)\bigl(\alpha_u(c)-c\bigr)
+                 \alpha_u(\mathscr S_Rz)\,du .
+\]
+The action estimate and the first moment
+\(\int |u|g_R(u)\,du=C/R\) give the additional \(C_c/R\).
+Thus (5.8a) holds at every matrix and column level, uniformly for the
+smooth coefficient families used below.  Equivariance gives the same
+estimate after a finite elementary translate.
+
+\begin{lemma}[Two directed graph-ball estimates]
+\label{lem:QuantitativeDirectedGraphBalls}
+
+There is a constant \(C\), independent of \(j,R\), such that
+
+\[
+ \|\rho_jQ_Ry-y\|\le C R^{-1}D_j(y),                          \tag{5.9}
+\]
+
+\[
+ \|P_Rx-\rho_jx\|\le C R^{-1}D_t(x),                         \tag{5.10}
+\]
+
+\[
+ D_j(e_jP_Rx)
+ \le D_t(x)+C\bigl(R^{-1}+\varepsilon_j+(R\varepsilon_j)^2\bigr)D_t(x), \tag{5.11}
+\]
+
+\[
+ D_t(p_tQ_Ry)
+ \le D_j(y)+C\bigl(R^{-1}+\varepsilon_j+(R\varepsilon_j)^2\bigr)D_j(y). \tag{5.12}
+\]
+
+\end{lemma}
+\begin{proof}
+
+The ambient gauge seminorms are controlled by the graph norms.  Indeed, the
+exact recovery identities from Part VIII give, uniformly in \(j\),
+
+\[
+ \max_{i,\eta}\|\Delta_{j,i}^\eta y\|\le C D_j(y),
+ \qquad \max_i\|\delta_ix\|\le C D_t(x).                    \tag{5.13}
+\]
+
+The first moment of \(H_R\) is \(C/R\), while (5.5) gives the same bound
+for \(I-J_R\), where \(J_R=\rho_j\mathscr S_R\).  Since \(H_R\) is
+contractive and commutes with \(J_R\),
+
+\[
+ \|y-\rho_jQ_Ry\|
+ \le\|y-H_R^By\|+\|H_R^B(y-J_Ry)\|
+ \le \frac CRD_j(y).
+\]
+
+The identical first-moment calculation gives
+
+\[
+ \|\rho_jx-P_Rx\|=\|\rho_j(x-H_R^Ax)\|
+ \le \frac CRD_t(x),
+\]
+
+which proves (5.9)--(5.10).
+
+It remains to prove (5.11)--(5.12).  The quadratic term in (5.11) is not an
+assumption.  If
+\(g_R\) is the normalized Gaussian and
+
+\[
+ k_i^\eta(u)=\int_0^1g_R(u-\eta s\varepsilon_{j,i}e_i)\,ds,
+\]
+
+then, for \(|v|_2=1\),
+
+\[
+ \int\left(\sum_i v_i^2k_i^\eta(u)^2\right)^{1/2}du
+ \le e^{(R\varepsilon_j)^2/2}.                              \tag{5.14}
+\]
+
+To prove (5.14), use Cauchy--Schwarz with reference measure
+\(g_R(u)du\) and the exact identity
+
+\[
+ \int\frac{g_R(u-sa)g_R(u-ta)}{g_R(u)}\,du
+ =e^{R^2st|a|^2}.                                            \tag{5.15}
+\]
+
+For the reverse comparison, equivariance gives
+
+\[
+ \left\|
+ \delta_iQ_Ry-
+ Q_R\left(\frac{\Delta_{j,i}^+y+\Delta_{j,i}^-y}{2}\right)
+ \right\|
+ \le C(R\varepsilon_j)^2D_j(y),                             \tag{5.16}
+\]
+
+because the centered symbol satisfies
+\(|u_i-\sin(\varepsilon_{j,i}u_i)/\varepsilon_{j,i}|
+ \le C\varepsilon_j^2|u_i|^3\), and on the
+radius-\(2R\) window Bernstein gives
+\(\|\delta_i^3Q_Ry\|\le CR^2\|\delta_iQ_Ry\|\).
+Before absorption the multiplier estimate gives
+\[
+ \|\delta_iQ_Ry-Q_RC_{j,i}y\|
+ \le C(R\varepsilon_j)^2\|\delta_iQ_Ry\|,
+ \qquad
+ C_{j,i}=\frac{\Delta_{j,i}^++\Delta_{j,i}^-}{2}.
+\]
+Since \(\|Q_RC_{j,i}y\|\le CD_j(y)\) and
+\(R\varepsilon_j\to0\), the last term is absorbed for sufficiently large
+\(j\).  Hence \(\|\delta_iQ_Ry\|\le CD_j(y)\), and substitution gives
+(5.16).
+We now write the two connection comparisons without differentiating a small
+norm error.  Put \(p=p_{t_j}\), \(e=\rho_j^{(b)}(p)\), and define the
+rational-parameter corner potential
+\[
+ \widetilde\omega_{j,i}^\eta
+ =e\,\rho_j^{(b)}(\omega_{t_j,i})\alpha_{j,i}^\eta(e).
+\]
+If \(\omega_{j,i}^\eta\) is the actual potential of Chapter 81, then (5.0f)
+and the two corner contractions give
+\[
+ r_{j,i}^\eta
+ =\omega_{j,i}^\eta-\widetilde\omega_{j,i}^\eta,
+ \qquad \|r_{j,i}^\eta\|\le Cd_j,\qquad d_j=|\theta-t_j|.     \tag{5.17}
+\]
+Since \(t_j\) is a convergent,
+\[
+ d_j\le\frac1{q_jq_{j+1}}\le\frac1{q_j^2}
+      \le\frac{\varepsilon_j}{2\pi}.                         \tag{5.17a}
+\]
+Thus every occurrence of \(d_j\) below is absorbed into
+\(C\varepsilon_j\).
+
+For \(x=px\), set \(z=P_Rx=\rho_j^{(b)}H_R^Ax\) and \(y=ez\).  The twisted
+product rule gives the exact identity
+\[
+\begin{split}
+ \nabla_{j,i}^\eta(y)
+ ={}&e\Delta_{j,i}^\eta z
+   +e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(z)\\
+  &+\widetilde\omega_{j,i}^\eta\alpha_{j,i}^\eta(z)
+   +r_{j,i}^\eta\alpha_{j,i}^\eta(z).
+\end{split}
+\tag{5.18}
+\]
+There is no derivative of \(ez-z\) in this formula.  Indeed,
+\[
+ e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(e)=0,              \tag{5.19}
+\]
+which follows by applying \(\Delta_{j,i}^\eta\) to \(e^2=e\) and
+multiplying on the left by \(e\).
+
+Let \(b_i=\delta_ip-\omega_{t_j,i}\).  The ambient recovery identity is
+\[
+ \delta_ix=\nabla_{t_j,i}x+b_ix.                             \tag{5.20}
+\]
+Differentiation under the Gaussian integral gives
+\[
+ \Delta_{j,i}^\eta z
+ =\rho_j^{(b)}\int_{\mathbb R^2}
+     k_i^\eta(u)\alpha_u(\delta_ix)\,du .                    \tag{5.21}
+\]
+Substituting (5.20) into (5.21) and then into (5.18) yields
+\[
+ \nabla_{j,v}^\eta(y)
+ =e\rho_j^{(b)}\int_{\mathbb R^2}
+   \sum_i v_i k_i^\eta(u)\alpha_u(\nabla_{t_j,i}x)\,du
+   +E_{j,v}^\eta(x),                                        \tag{5.22}
+\]
+where \(E_{j,v}^\eta=\sum_iv_iE_{j,i}^\eta\) and, exactly,
+\[
+\begin{split}
+ E_{j,i}^\eta(x)
+ ={}&e\rho_j^{(b)}\int k_i^\eta(u)\alpha_u(b_ix)\,du\\
+   &+e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(z)
+     +\widetilde\omega_{j,i}^\eta\alpha_{j,i}^\eta(z)
+     +r_{j,i}^\eta\alpha_{j,i}^\eta(z).
+\end{split}
+\tag{5.23}
+\]
+
+The four terms in (5.23) cancel at zero displacement.  This assertion is
+made first in the continuous algebra and is then carried through the
+quotient; in particular, no continuous element is multiplied by the
+finite projection.  More precisely,
+\[
+ p b_ix+p(\delta_ip)x+p\omega_{t_j,i}x=0,                  \tag{5.24}
+\]
+because \(x=px\), \(p(\delta_ip)p=0\), and
+\(\omega_{t_j,i}=p\omega_{t_j,i}p\).  Subtract (5.24) from (5.23).
+The fixed matrices \(p,\delta_ip,\omega_{t_j,i}\) have uniformly bounded
+weight-two coefficient norms.  The action displacement estimate, the first
+moment \(C/R\) of the Gaussian, and
+\[
+ \|z-\rho_j^{(b)}x\|\le \frac CRD_{t_j}(x),\qquad
+ \|\alpha_{j,i}^\eta(z)-z\|\le C\varepsilon_jD_{t_j}(x)
+\]
+then bound the first three differences by
+\(C(R^{-1}+\varepsilon_j)D_{t_j}(x)\).  The last term is bounded by
+\(Cd_jD_{t_j}(x)\) by (5.17).  Therefore, uniformly in the sign and unit
+direction \(v\),
+\[
+ \|E_{j,v}^\eta(x)\|
+ \le C(R^{-1}+\varepsilon_j+d_j)D_{t_j}(x).                  \tag{5.25}
+\]
+This estimate uses the cancellation (5.24), not a derivative of a vector
+known only to be small in norm.
+
+For fixed \(u\), normalize the scalar vector
+\((v_ik_i^\eta(u))_{i=1}^2\) and use the directional definition of
+\(D_{t_j}\).  Integration and (5.14) give
+\[
+ D_j(eP_Rx)
+ \le e^{(R\varepsilon_j)^2/2}D_{t_j}(x)
+     +C(R^{-1}+\varepsilon_j+d_j)D_{t_j}(x),                 \tag{5.26}
+\]
+which is the forward graph-ball estimate.
+
+Conversely let \(y=ey\), put \(z=Q_Ry\), and \(x=pz\).  The exact finite
+ambient recovery formula is
+\[
+ \Delta_{j,i}^\eta y
+ =\nabla_{j,i}^\eta y+
+   (\Delta_{j,i}^\eta e-\omega_{j,i}^\eta)
+       \alpha_{j,i}^\eta(y).                                \tag{5.27}
+\]
+Let \(C_{j,i}=(\Delta_{j,i}^++\Delta_{j,i}^-)/2\).  Equation (5.16) says
+\[
+ \delta_i z=Q_RC_{j,i}y+S_{j,i}(y),\qquad
+ \|S_{j,i}(y)\|\le C(R\varepsilon_j)^2D_j(y).                \tag{5.28}
+\]
+Using (5.27) in (5.28) and expanding
+\(\nabla_{t_j,i}(pz)=p\delta_i z+p(\delta_ip)z+\omega_{t_j,i}pz\)
+gives the exact decomposition
+\[
+ \nabla_{t_j,v}(x)
+ =\frac12pQ_R\sum_{\eta\in\{+,-\}}
+       \sum_i v_i\nabla_{j,i}^\eta y+F_{j,v}(y).             \tag{5.29}
+\]
+\[
+\begin{split}
+ F_{j,v}(y)
+ ={}&p\sum_i v_iS_{j,i}(y)\\
+ &+\frac12pQ_R\sum_{\eta,i}v_i
+   (\Delta_{j,i}^\eta e-\omega_{j,i}^\eta)
+       \alpha_{j,i}^\eta(y)\\
+ &+\sum_i v_i\bigl(p(\delta_ip)z+\omega_{t_j,i}pz\bigr).
+\end{split}
+\tag{5.30}
+\]
+
+We estimate the last two lines of (5.30) together.  Replace
+\(\omega_{j,i}^\eta\) by \(\widetilde\omega_{j,i}^\eta\), at cost
+\(Cd_jD_j(y)\) by (5.17).  Equivariance of \(Q_R\), the
+multiplicative-domain estimate (5.7), and
+\[
+ \left\|\Delta_{j,i}^\eta e-\rho_j^{(b)}(\delta_ip)\right\|
+ \le C\varepsilon_j
+\]
+show that
+\[
+ \left\|
+ Q_R\bigl((\Delta_{j,i}^\eta e-\widetilde\omega_{j,i}^\eta)
+          \alpha_{j,i}^\eta(y)\bigr)
+ -(\delta_ip-\omega_{t_j,i})z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).                         \tag{5.31}
+\]
+Put \(\epsilon=\varepsilon_{j,i}\),
+\(\alpha^\eta=\alpha_{\eta\epsilon e_i}\), and
+\[
+ d_{\epsilon,i}^+p=\frac{\alpha_{\epsilon e_i}(p)-p}{\epsilon},
+ \qquad
+ d_{\epsilon,i}^-p=\frac{p-\alpha_{-\epsilon e_i}(p)}{\epsilon}.
+\]
+Then, exactly,
+\[
+ \Delta_{j,i}^\eta e=\rho_j(d_{\epsilon,i}^\eta p),\qquad
+ \widetilde\omega_{j,i}^\eta
+ =\rho_j\!\left(p\omega_{t_j,i}\alpha^\eta(p)\right).        \tag{5.31a}
+\]
+All twisted-product phases are retained inside the quotient homomorphism.
+The integral formulas
+\[
+ d_{\epsilon,i}^+p=\int_0^1\alpha_{s\epsilon e_i}(\delta_ip)\,ds,
+ \qquad
+ d_{\epsilon,i}^-p=\int_0^1\alpha_{-s\epsilon e_i}(\delta_ip)\,ds
+\]
+give uniform weighted coefficient bounds and
+\[
+ \|d_{\epsilon,i}^\eta p-\delta_ip\|_{1,0}\le C\epsilon.     \tag{5.31d}
+\]
+Applying (5.8a) to \(p\) and \(y=ey\) gives
+\[
+ \|(1-p)z\|\le\frac CRD_j(y).                               \tag{5.31e}
+\]
+Equivariance and the derivative bound obtained above give
+\[
+ \|\alpha^\eta(z)-z\|\le C\epsilon D_j(y).                  \tag{5.31f}
+\]
+Apply (5.8a) to
+\(c_\epsilon=p\omega_{t_j,i}\alpha^\eta(p)\) and
+\(\alpha_{j,i}^\eta(y)\).  Since
+\(c_\epsilon\alpha^\eta(z)=\omega_{t_j,i}\alpha^\eta(pz)\),
+(5.31e)--(5.31f) give
+\[
+ \left\|
+ Q_R(\widetilde\omega_{j,i}^\eta
+          \alpha_{j,i}^\eta(y))-\omega_{t_j,i}z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).                        \tag{5.31b}
+\]
+Likewise, (5.8a) with \(d_{\epsilon,i}^\eta p\), followed by
+(5.31d)--(5.31f), gives
+\[
+ \left\|
+ Q_R((\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(y))
+       -(\delta_ip)z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).                        \tag{5.31c}
+\]
+Subtracting (5.31b) from (5.31c) proves (5.31).
+The estimate (5.31e) is precisely
+\[
+ \|(1-p)z\|\le \frac CRD_j(y).                               \tag{5.32}
+\]
+Since \(p(\delta_ip)p=0\) and \(\omega_{t_j,i}=p\omega_{t_j,i}p\), the
+sum of the limiting zero-order terms equals
+\[
+ p(\delta_ip-\omega_{t_j,i})z
+ +p(\delta_ip)z+\omega_{t_j,i}pz
+ =2p(\delta_ip)(1-p)z+\omega_{t_j,i}(p-1)z,                 \tag{5.33}
+\]
+whose norm is \(O(R^{-1})D_j(y)\) by (5.32).  Combining
+(5.28), (5.31), and (5.33) proves
+\[
+ \|F_{j,v}(y)\|
+ \le C\bigl(R^{-1}+\varepsilon_j+d_j+
+            (R\varepsilon_j)^2\bigr)D_j(y).                 \tag{5.34}
+\]
+The principal term in (5.29) has norm at most \(D_j(y)\), since it is the
+average of the two signed directional connections followed by the
+contraction \(pQ_R\).  This proves the reverse graph-ball estimate.
+
+The recovery identities used above are prior algebraic identities and do
+not use modular convergence.  The forward calculation is first made on the
+smooth core.  If \(D_{t_j}(x)\le1\), projective mollification supplies
+smooth \(x_n\) with
+\[
+ x_n\longrightarrow x\quad\text{in module norm},\qquad
+ D_{t_j}(x_n)\le1.                                           \tag{5.34a}
+\]
+Its proof applies uniformly on the compact parameter interval because
+\(m+\nu t\) stays uniformly positive and the frame coefficients are
+uniformly smooth.  For fixed \(j,R\), \(x\mapsto e_jP_Rx\) is norm
+continuous, while \(D_j\) is norm continuous on the finite-dimensional
+target module.  Passing to the limit proves the forward estimate for every
+vector in the graph ball.
+
+For the reverse estimate no density assertion is needed.  The vector
+\(Q_Ry\) has finite continuous Fourier support, and multiplication by the
+smooth \(p_{t_j}\) puts \(p_{t_j}Q_Ry\) in the common smooth connection
+domain.  Thus the reverse calculation applies directly to every finite
+module vector.
+\end{proof}
+
+Take
+
+\[
+ R\asymp \varepsilon_j^{-2/3}.                              \tag{5.35}
+\]
+
+Then the error in (5.9)--(5.12) is \(O(\varepsilon_j^{2/3})\).
+Normalize the two partners by the factors on the right of
+(5.11)--(5.12).  Compactness of the
+two graph balls permits finite nets.  Use a net from each side and adjoin
+the partners of both nets.  The imprint is \(O(\varepsilon_j^{2/3})\).
+
+Under the amplified quotient bridge, the column bridge seminorm is simply
+the quotient norm.  If paired columns satisfy the two directed bounds by
+\(\varepsilon\), then, since their norms are at most one,
+
+\[
+ \|\rho_j(\langle x,x'\rangle)-\langle y,y'\rangle\|
+ \le2\varepsilon.                                           \tag{5.36}
+\]
+
+Thus the modular reach is \(O(\varepsilon_j^{2/3})\).  Together with (4.6),
+
+\[
+ \lambda^\sharp(\gamma_{t_j,B_j})
+ \le C \varepsilon_j^{7/11}.                                \tag{5.37}
+\]
+
+We now treat the free case \(\nu=0\), rather than hiding it in the
+projective argument.  Here \(m>0\),
+\(E_t^{m,0}=A_t^m\), \(\widetilde E_j^{m,0}=B_j^m\), and the two D-norms
+are the maximum of the column norm and the full continuous, respectively
+finite, action seminorm.  Put
+\[
+ \eta=Cs^{7/4},\qquad Q=S_\sigma^{(m,1)}:B_j^m\longrightarrow A_{t_j}^m.
+\]
+Complete positivity makes \(Q\) a column contraction, and the
+matrix-level assertion of
+Proposition~\ref{prop:QuantitativeAlmostIsometricLift} gives
+\[
+ D_{t_j}^{m,0}(Q\xi)\le(1+\eta)D_j^{m,0}(\xi).
+\]
+Thus, for \(D_j^{m,0}(\xi)\le1\), the vector
+\[
+ z=\frac{Q\xi}{1+\eta}
+\]
+belongs to the continuous D-unit ball.  Equations (3.5) and
+\(\|Q\xi\|\le1\) yield
+\[
+\begin{split}
+ \|\rho_j^{(m,1)}(z)-\xi\|
+ &\le \|\rho_j^{(m,1)}Q\xi-\xi\|
+      +\frac{\eta}{1+\eta}\|\rho_j^{(m,1)}Q\xi\|\\
+ &\le C\sigma+\eta .
+\end{split}
+\]
+In the other direction, if \(D_{t_j}^{m,0}(x)\le1\), take
+\(\xi=\rho_j^{(m,1)}(x)\).  The quotient is a column contraction and a
+finite difference is an average of the corresponding continuous
+derivative, so \(D_j^{m,0}(\xi)\le1\), while the column bridge seminorm is
+zero.  Hence the two graph balls have imprint and directed column reach
+at most \(C(\sigma+\eta)\).  For two paired columns the identity
+\[
+\begin{split}
+ \rho_j(\langle x,x'\rangle)-\langle\xi,\xi'\rangle
+ ={}&\langle\rho_j^{(m,1)}x-\xi,\rho_j^{(m,1)}x'\rangle\\
+ &+\langle\xi,\rho_j^{(m,1)}x'-\xi'\rangle
+\end{split}
+\]
+and the unit norm bounds give twice the column error.  Thus the modular
+reach has the same order.  With the choice (4.5),
+\(\sigma+\eta=O(\varepsilon_j^{7/11})\), proving (5.37) also when
+\(\nu=0\).
+
+\subsection{Change of the rotation parameter}
+
+Put \(d=|t-\theta|\), and first suppose \(d>0\).  The two continuous
+modules are written in the common smooth frame of Part VIII as
+\(p_sA_s^b\), \(s\in\{t,\theta\}\).  Uniform smoothness of that frame on a
+compact parameter interval gives
+
+\[
+ \|p_t-p_\theta\|_{1,2}
+ +\sum_i\|\omega_{t,i}-\omega_{\theta,i}\|_{1,1}
+ \le C d.                                                    \tag{6.1}
+\]
+
+Use the gauge-equivariant Gaussian maps
+\(\Phi_{\theta,t}\) and \(\Phi_{t,\theta}\).  Smooth graph-ball vectors by a
+fixed \(C^\infty\) positive approximate identity \(\mathcal H_R\) for the
+gauge action, rescaled to spatial width \(R^{-1}\), with
+
+\[
+ R_d=d^{-1/2}.                                                \tag{6.2}
+\]
+
+The first moment of the kernel is \(O(R_d^{-1})\).  Differentiating the
+kernel, rather than the possibly nonsmooth graph-ball vector, also gives
+
+\[
+ \max_{i,k}\|\delta_i\delta_k\mathcal H_{R_d}x\|
+ \le C R_dD_s(x),\qquad
+ \max_i\|\delta_i\mathcal H_{R_d}x\|\le CD_s(x).              \tag{6.3}
+\]
+
+These are the elementary convolution estimates
+\(\delta_i\mathcal H_Rx=(\delta_i\varphi_R)*x\), followed once more by
+integration by parts and the gauge-displacement bound
+\(\|\alpha_u(x)-x\|\le C|u|D_s(x)\).  Multiplication by the fixed smooth
+projection \(p_s\) preserves the bounds, adding only uniform lower-order
+terms.  The projective mollification calculation, with the constants in
+(6.1) uniform in \(s\), therefore gives, for \(D_s(x)\le1\), a normalized
+smooth vector \(x_{R_d}\in p_sA_s^b\) with
+
+\[
+ D_s(x_{R_d})\le1,
+ \qquad \|x-x_{R_d}\|\le C R_d^{-1}=C\sqrt d.               \tag{6.4}
+\]
+
+We next compare the two smoothed vectors and include the multiplication
+errors.  On a Weyl mode \(u\), Stinespring's formula for the Gaussian
+transport gives
+
+\[
+ \|\Phi_{s,r}(W_s^uz)-\Phi_{s,r}(W_s^u)\Phi_{s,r}(z)\|
+ \le \sqrt{1-e^{-\pi d|u|^2}}\,\|z\|
+ \le\sqrt{\pi d}\,|u|\,\|z\|.                              \tag{6.5}
+\]
+
+Consequently, if \(c=\sum_uc_uW_s^u\) has finite weighted coefficient norm,
+
+\[
+ \|\Phi_{s,r}(cz)-\Phi_{s,r}(c)\Phi_{s,r}(z)\|
+ \le C\sqrt d\left(\sum_u|u|\|c_u\|\right)\|z\|.            \tag{6.6}
+\]
+
+Apply (6.6) to \(p_s,\delta_ip_s\), and \(\omega_{s,i}\), using (6.1).
+Because the Gaussian maps commute with the canonical derivations and are
+completely contractive, direct expansion of
+\(p_s\delta_i+\omega_{s,i}\) yields, uniformly for every unit direction
+\(v\),
+
+\[
+ \|\nabla_{r,v}(p_r\Phi_{s,r}^{(b)}x)\|
+ \le \|\nabla_{s,v}x\|+C\sqrt d\,D_s(x).                    \tag{6.7}
+\]
+For completeness, put \(F=\Phi_{s,r}^{(b)}\), \(p=p_s\), \(q=p_r\),
+\(z=F(x)\), and \(y=qz\).  From \(x=px\), (6.6), and (6.1),
+\[
+ \|(1-q)z\|\le C\sqrt d\,\|x\|.                              \tag{6.7a}
+\]
+The projection identity \(q(\delta_iq)q=0\) gives
+\[
+ \nabla_{r,i}y
+ =qF(\delta_ix)+q(\delta_iq)(1-q)z+\omega_{r,i}z.             \tag{6.7b}
+\]
+On the other hand,
+\[
+ F(\nabla_{s,i}x)=F(p\delta_ix)+F(\omega_{s,i}x).             \tag{6.7c}
+\]
+The ambient-difference recovery estimate bounds
+\(\|\delta_ix\|\le CD_s(x)\).  Apply (6.6) to the two products in
+(6.7c), and use
+\(\|F(p)-q\|+\|F(\omega_{s,i})-\omega_{r,i}\|\le Cd\).
+This proves
+\[
+ \|\nabla_{r,i}y-qF(\nabla_{s,i}x)\|
+ \le C\sqrt d\,D_s(x),                                      \tag{6.7d}
+\]
+and taking the same real directional combination before norms proves
+(6.7).
+
+The same calculation with \(s,r\) interchanged proves the reverse
+inequality.  Thus division by \(1+C\sqrt d\) produces partners in the two
+graph-unit balls, and (6.3)--(6.7) make the two directed module errors
+\(O(\sqrt d)\).
+
+For clarity, we now construct the bridge that measures those partners.
+Represent both rotation algebras by their faithful left regular
+representations on \(\ell^2(\mathbb Z^2)\).  Choose a diagonal smooth pivot
+\(\Omega_{R_d}\) which is one on the radius-\(2R_d\) block, is supported in
+the radius-\(4R_d\) block, and satisfies
+
+\[
+ \|[\Omega_{R_d},\lambda_s(a)]\|
+ \le C R_d^{-1}L_s(a).                                      \tag{6.8}
+\]
+
+Fourier inversion of the smooth cutoff proves (6.8): conjugation by
+\(e^{iy\cdot X/R_d}\) is the gauge action at \(y/R_d\), and integration of
+\(|y|\,|\widehat\psi(y)|\) gives the displayed constant.
+
+No finite Fourier support is used from this point on.  If
+\(a_R=\mathcal H_{R_d}a\), differentiation of the regular Weyl phases and
+of the Gaussian parameter transport gives
+\[
+ \frac d{dr}\bigl(\lambda_r(\Phi_{s,r}a_R)\Omega_{R_d}\bigr)
+ =\left[
+   \lambda_r\!\left(
+       \operatorname{sgn}(r-s)\frac\pi2
+          (\delta_1^2+\delta_2^2)a_r
+                    -i\pi\delta_1\delta_2a_r\right)
+   +2\pi\lambda_r(\delta_2a_r)X_1
+  \right]\Omega_{R_d},                                      \tag{6.9}
+\]
+where \(a_r=\Phi_{s,r}a_R\).  Formula (6.3), complete contractivity of
+\(\Phi_{s,r}\), and \(\|X_1\Omega_{R_d}\|\le4R_d\) bound the right-hand
+side by \(CR_dL_s(a)\).  Approximation by Fourier polynomials in the
+two-derivative graph norm justifies (6.9) for \(a_R\); hence integration in
+the parameter gives
+
+\[
+ \|\bigl(\lambda_s(a_R)-\lambda_r(\Phi_{s,r}a_R)\bigr)
+       \Omega_{R_d}\|
+ \le C dR_d L_s(a)=C\sqrt d\,L_s(a).                        \tag{6.10}
+\]
+The derivative is taken on the open segment between \(s\) and \(r\).
+There \(\operatorname{sgn}(r'-s)\) is constant; the possible
+nondifferentiability of \(|r'-s|\) at the initial endpoint has measure
+zero and does not affect the integral.  The sign is essential: it is the
+derivative of the heat factor
+\(\exp(-\pi|r'-s||u|^2/2)\).  Reversing the direction reverses precisely
+this heat term and leaves the norm estimate unchanged.
+
+The first-moment estimate changes \(a\) to \(a_R\) by at most \(C/R_d\)
+and preserves its Lip bound.  Thus (6.8)--(6.10), with the two smoothing
+errors included, apply to the entire Lip-unit balls in both directions.
+This also answers the support objection: multiplication by \(p_s\) may
+create an infinite Fourier tail, but the proof uses the derivative bounds
+(6.3), not a finite-support assertion.
+
+For a smoothed graph-ball vector \(x=p_sx\), put
+\(z=\Phi_{s,r}^{(b)}x\), \(y=p_rz\), and
+\(\Omega_b=I_b\otimes\Omega_{R_d}\).  The corner error is
+\[
+\begin{split}
+ (1-p_r)z
+ ={}&(1-p_r)\bigl(\Phi_{s,r}^{(b)}(p_sx)
+       -\Phi_{s,r}^{(b)}(p_s)\Phi_{s,r}^{(b)}(x)\bigr)\\
+ &+(1-p_r)\bigl(\Phi_{s,r}^{(b)}(p_s)-p_r\bigr)
+       \Phi_{s,r}^{(b)}(x),
+\end{split}
+\tag{6.10a}
+\]
+and is \(O(\sqrt d)\|x\|\) by (6.6) and weighted parameter regularity.
+The represented-column difference splits as
+\[
+\begin{split}
+ \lambda_s^{(b)}(x)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(y)
+ ={}&\bigl(\lambda_s^{(b)}(x)
+       -\lambda_r^{(b)}(z)\bigr)\Omega_{R_d}\\
+ &+\bigl(\lambda_r^{(b)}(z)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(z)\bigr)\\
+ &+\Omega_b\lambda_r^{(b)}((1-p_r)z).
+\end{split}
+\tag{6.10b}
+\]
+Equations (6.8), (6.10), and (6.10a) give
+
+\[
+ \|\lambda_s^{(b)}(x)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(y)\|
+ \le C\sqrt d\,D_s(x).                                      \tag{6.11}
+\]
+
+After division by \(1+C\sqrt d\), the additional bridge error is at most
+\(C\sqrt d\), because \(D_s(x)\le1\) also implies \(\|x\|\le1\).
+
+The opposite order is essential.  Write
+\[
+ X=\lambda_s^{(b)}(x),\qquad Y=\lambda_r^{(b)}(y),\qquad
+ \Omega_b=I_b\otimes\Omega_{R_d}.
+\]
+For a rectangular column, write
+\([\,\Omega_b,X\,]=\Omega_bX-X\Omega_{R_d}\).
+The ambient-difference recovery estimate gives
+\(\max_iL_s(x_i)\le CD_s(x)\), and (6.7) gives the same bound for \(y\).
+Applying (6.8) entrywise therefore yields
+\[
+ \|[\Omega_b,X]\|+\|[\Omega_b,Y]\|\le \frac C{R_d}.           \tag{6.12}
+\]
+Since
+\[
+ \Omega_bX-Y\Omega_{R_d}
+ =[\Omega_b,X]+(X\Omega_{R_d}-\Omega_bY)+[\Omega_b,Y],
+\]
+(6.11)--(6.12) prove the second directed column estimate
+\[
+ \|\Omega_bX-Y\Omega_{R_d}\|\le C\sqrt d\,D_s(x).             \tag{6.13}
+\]
+
+To verify height rather than assume it, use the same fixed profile as in
+(5.2).  For a real nonnegative
+\(f\in C_c^\infty((-1,1)^2)\), \(f(0)>0\), put
+\[
+ w_R(k)=c_Rf(k/R),\qquad
+ c_R^{-2}=\sum_{k\in\mathbb Z^2}f(k/R)^2.                   \tag{6.13a}
+\]
+Riemann sums give \(cR^{-1}\le c_R\le CR^{-1}\).  Its support lies in
+the radius-\(2R\) block where the pivot is one.  If
+\(a_R(u)=\sum_kw_R(k+u)w_R(k)\), then
+\[
+ 1-a_R(u)=\frac12\sum_k|w_R(k+u)-w_R(k)|^2,
+\]
+and the mean-value theorem gives
+\[
+ |1-a_R(u)|\le C\min\{1,|u|^2/R^2\}.                        \tag{6.13b}
+\]
+Poisson summation gives, for every \(N\),
+\[
+ |\widehat w_R(z)|
+ \le C_NR(1+R\,d_{\mathbb T^2}(z,0))^{-N}.
+\]
+Parseval and rescaling in polar coordinates therefore give
+\[
+ \int_{\mathbb T^2}d_{\mathbb T^2}(z,0)
+             |\widehat w_R(z)|^2\,dz\le\frac CR.             \tag{6.13c}
+\]
+
+Take \(R=R_d\).  On the standard right Hilbert \(A_s\)-module define
+\[
+ V_sa=\sum_lw_{R_d}(l)e_l\otimes(W_s^l)^*a
+\]
+and
+\[
+\begin{split}
+ \Psi_s(T)&=V_s^*(T\otimes1)V_s\\
+ &=\sum_{k,l}\overline{w_{R_d}(k)}w_{R_d}(l)
+  \langle Te_l,e_k\rangle\,W_s^k(W_s^l)^*.
+\end{split}
+\tag{6.14}
+\]
+Because scalar Hilbert-space inner products are linear in the first
+variable, (6.14) is linear in \(T\), and its Stinespring form makes it UCP.
+Normalization gives \(V_s^*V_s=1\), while support in the flat part gives
+\(\Psi_s(\Omega_{R_d})=\Psi_s(\Omega_{R_d}^2)=1\).  On a Weyl word,
+\[
+ \Psi_s(\lambda_s(W_s^u))=a_{R_d}(u)W_s^u,
+ \qquad |1-a_{R_d}(u)|\le C\min\{1,|u|^2/R_d^2\}.           \tag{6.15}
+\]
+The regular matrix coefficient vanishes unless \(k=l+u\), and the cocycle
+identity reduces the algebra factor to \(W_s^u\).  Equivalently,
+\(\Psi_s\lambda_s\) is gauge averaging against
+\(|\widehat w_{R_d}|^2\), so
+\[
+ \|\Psi_s(\lambda_s(a))-a\|\le\frac C{R_d}L_s(a).            \tag{6.15a}
+\]
+For every endpoint state \(\varphi\), the state
+\(\varphi\circ\Psi_s\) is a one-level state and its endpoint restriction
+is within \(C/R_d\) of \(\varphi\).
+Equations (6.8)--(6.10) and (6.14)--(6.15) prove that both base reach and
+height are
+\(O(\sqrt d)\).
+
+Finally use the finitely many normalized partners obtained above as anchors
+and co-anchors.  The product-inner-product estimate now uses both orders,
+not merely (6.11).  For two paired columns write \(X,Y\) and \(X',Y'\) as
+above.  If each of the four errors in (6.11) and (6.13) is at most
+\(\varepsilon\), then
+
+\[
+\begin{split}
+ X^*X'\Omega_{R_d}-\Omega_{R_d}Y^*Y'
+  ={}&X^*(X'\Omega_{R_d}-\Omega_bY')\\
+    &+(X^*\Omega_b-\Omega_{R_d}Y^*)Y'.
+\end{split}
+\tag{6.16}
+\]
+
+The second parenthesis is the adjoint of
+\(\Omega_bX-Y\Omega_{R_d}\).  Since \(D\)-unit vectors have norm at most
+one, (6.16) gives
+\[
+ \operatorname{bn}(\langle x,x'\rangle,
+                    \langle y,y'\rangle)\le2\varepsilon.    \tag{6.17}
+\]
+The \(M_2\)-counterexample to the one-sided assertion does not satisfy the
+second estimate (6.13), so it no longer applies.
+
+The graph-ball approximation (6.4) bounds the imprint, (6.7),
+(6.11)--(6.13), and (6.17) bound the modular reach, while
+(6.8)--(6.10) and (6.14)--(6.15) bound the base length.
+Thus
+
+\[
+ \lambda^\sharp(\gamma_{\theta,t}^{m,\nu})
+ \le C\sqrt{|t-\theta|}.                                    \tag{6.18}
+\]
+
+When \(d=0\) use the identity bridge.  Every estimate in this section is at
+a continuous parameter, so no finite-grid recovery lemma is being used in
+(6.18).
+
+\subsection{Assembly}
+
+Compose the bridge in (6.18) with the bridge in (5.37).  A two-bridge chain
+is a modular trek, and its length is the sum of its bridge lengths.  Hence
+
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left(\sqrt{d_j}+\varepsilon_j^{7/11}\right),
+\]
+
+which is \eqref{eq:QuantitativePartVIIIMainUpper}.  The arithmetic
+substitutions made after the statement of
+Theorem~\ref{thm:QuantitativePartVIIIUpperBound} prove its two consequences.
+
+\begin{remark}
+The theorem is an upper estimate.  It neither supplies a matching lower
+bound nor asserts that \(5/4\) is optimal.
+\end{remark}

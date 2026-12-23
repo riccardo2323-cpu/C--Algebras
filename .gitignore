@@ -1,6 +1,7 @@
 # Keep only the book source, its current PDF, and the bibliography.
 *.tex
 !C_-algebras.tex
+!quantitative_part8_closure.tex
 
 # LaTeX build products.
 *.aux

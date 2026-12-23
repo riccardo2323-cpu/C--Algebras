@@ -93,6 +93,31 @@ measuring the rescaling error.  The final generator-to-module-norm passage
 is now proved directly by the book's Schwartz coefficient estimates rather
 than by an unproved general assertion about the Feichtinger algebra.
 
+### P8-06: quantitative modular upper bound
+
+Status: `PROVED`.
+
+For every fixed pair `(m,nu)` with `m+nu theta>0`, the quantitative section
+constructs the modular tunnel and proves, for all sufficiently large
+convergents `p_j/q_j`,
+
+```text
+Lambda_mod <= C ( |theta-p_j/q_j|^(1/2) + epsilon_j^(7/11) ),
+epsilon_j = max{2 pi/(p_j q_j), 2 pi/q_j^2}.
+```
+
+The proof includes the discrete-Gaussian Kantorovich estimate, both directed
+graph-ball lifts, both orders of the column-pivot estimates, the inner-product
+control, and an explicit UCP state-height construction.  Consequently
+
+```text
+Lambda_mod <= C ((q_j q_{j+1})^(-1/2) + q_j^(-14/11)).
+```
+
+Along any subsequence satisfying `q_{j+1} >= c_0 q_j^(3/2)`, this gives the
+conditional rate `O(q_j^(-5/4))`.  No existence claim for such a subsequence,
+no matching lower bound and no optimality claim are made.
+
 ### P9-01: Connes--Rieffel functional and field equation
 
 Status: `PROVED`.
