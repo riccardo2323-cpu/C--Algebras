@@ -97,8 +97,9 @@ than by an unproved general assertion about the Feichtinger algebra.
 
 Status: `PROVED`.
 
-For every fixed pair `(m,nu)` with `m+nu theta>0`, the quantitative section
-constructs the modular tunnel and proves, for all sufficiently large
+For every fixed pair `(m,nu)` with `m+nu theta>0`, Chapter 82,
+**Quantitative Modular Approximation**, constructs a two-bridge modular
+trek and states the following bound for all sufficiently large
 convergents `p_j/q_j`,
 
 ```text
@@ -116,13 +117,23 @@ Lambda_mod <= C ((q_j q_{j+1})^(-1/2) + q_j^(-14/11)).
 
 Along any subsequence satisfying `q_{j+1} >= c_0 q_j^(3/2)`, this gives the
 conditional rate `O(q_j^(-5/4))`.  No existence claim for such a subsequence,
-no matching lower bound and no optimality claim are made.
+no matching lower bound and no optimality claim are made. The final section
+also contains the separate intrinsic lower bound of order `q_j^(-2)`.
+
+Local review of the former equation (5.16), now labelled
+`eq:QuantitativeP8-5-16`: the proof now uses the previously established
+derivative bound for `S_R y`, heat contraction and finite equivariance.
+Its constant is uniform under `16R < min(K_j,L_j)`; no limit
+`R epsilon_j -> 0` is invoked. The chapter's 109 manually tagged equations
+have been converted to automatic labels without changing their formulas.
+This local correction does not independently re-certify all dependencies
+of the global upper or lower bound.
 
 ### P9-01: Connes--Rieffel functional and field equation
 
 Status: `PROVED`.
 
-Chapter 83 constructs compatible connections and the endomorphism trace on a
+Chapter 84 constructs compatible connections and the endomorphism trace on a
 smooth projective right module, proves curvature covariance and gauge
 invariance, and derives the first-variation formula and the equation
 `d_nabla^* F_nabla = 0`.  The proof includes the nonabelian bracket term in
@@ -140,7 +151,7 @@ connection.
 
 Status: `PROVED`.
 
-Chapter 84 proves directly that the trace-curvature charge is independent of
+Chapter 85 proves directly that the trace-curvature charge is independent of
 the compatible connection in the two-dimensional abelian calculus.  It then
 establishes the exact identity
 
@@ -161,7 +172,7 @@ attainment on the whole module is separately known.
 
 Status: `PROVED IN THE EXPLICIT PRIMITIVE-BLOCK SCOPE`.
 
-Chapter 85 fixes a primitive nonfree pair `(m_0,n_0)` and proves
+Chapter 86 fixes a primitive nonfree pair `(m_0,n_0)` and proves
 
 ```text
 M_min((E_theta^{m_0,n_0})^{direct sum d}) ~= Sym^d(T^2).
@@ -180,13 +191,13 @@ This item does not claim that `E_theta^{d m_0,d n_0}` is the displayed direct
 sum merely because the K0 classes agree, and it does not yet include free or
 arbitrary projective modules.  Those extensions remain dependent on the
 tensor-product connection and Morita-equivariance proof planned for Chapter
-87.
+88.
 
 ### P9-04: critical-point decomposition and critical values
 
 Status: `PROVED`.
 
-Chapter 86 proves cancellation for smooth projective modules over the
+Chapter 87 proves cancellation for smooth projective modules over the
 irrational rotation algebra from its circle-algebra inductive-limit model.
 For a critical connection it sets `H=-iF` and uses the compact-resolvent
 operator `N=K^*K`, together with the exact ladder commutators, to prove that
@@ -199,7 +210,7 @@ local finiteness, and the nonflat critical-stratum moduli formula.
 
 Status: `PROVED`.
 
-Chapter 87 proves the balanced tensor-product connection, its curvature
+Chapter 88 proves the balanced tensor-product connection, its curvature
 formula, the dual connection and the inverse transport.  It checks gauge
 equivariance and traces the Morita-corresponding coefficient traces before
 deriving the energy transformation, so critical points and minimizers are

@@ -27,11 +27,11 @@ Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
-through Chapter 81, **General Finite Approximation of Standard Heisenberg
-Modules**. Part IX is written through Chapter 85, **The Moduli Space of
-Minimizers**, which proves the Connes--Rieffel symmetric-product
-classification for explicit finite multiples of a primitive nonfree
-Heisenberg module, including the quotient topology. Appendix A supplies the functional-
+through the qualitative theorem in Chapter 81, followed by Chapter 82,
+**Quantitative Modular Approximation**. Part IX is written through Chapter
+88, **Yang--Mills Theory and Morita Equivalence**; see the current updates
+below for the scope of the statements and their review status.
+Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
 spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
@@ -553,6 +553,10 @@ deferred to a later part rather than mixed into this spectral narrative.
     finite frames and connections, and the extension of corrected finite
     modular convergence to every standard module of positive trace dimension.
 
+82. **Quantitative modular approximation**: the discrete-Gaussian lift,
+    directed graph-ball estimates, parameter transport, and the dimensional
+    lower bound, formerly attached as a section to Chapter 81.
+
 Part VIII now replaces the abstract smooth projective modules of
 Chapters 40--41 by explicit Schwartz models while keeping right-module
 conventions and the coordinates
@@ -694,11 +698,11 @@ Part VII.
 
 ## Current Part IX update
 
-The classical Yang--Mills block is complete through Chapter 87.  Chapters
-82--85 construct the functional, field equation, topological minimum and
-the explicit primitive-block moduli space.  Chapter 86 classifies all
+The classical Yang--Mills block is complete through Chapter 88.  Chapters
+83--86 construct the functional, field equation, topological minimum and
+the explicit primitive-block moduli space.  Chapter 87 classifies all
 critical connections and values by arithmetic partitions of the ordered
-`K_0` class.  Chapter 87 proves differential Morita transport, including the
+`K_0` class.  Chapter 88 proves differential Morita transport, including the
 trace and energy formulas, and extends the symmetric-product description to
 arbitrary projective modules and every critical stratum.  The next chapter
 begins the finite/continuum block; no Gamma-convergence conclusion is assumed
@@ -719,3 +723,13 @@ reason for the problem, and a proposed correction. When edits are requested,
 perform them, compile, inspect the affected pages, and report only remaining
 issues.
 
+
+## Quantitative Part VIII: structure and local correction
+
+The quantitative block is Chapter 82, **Quantitative Modular Approximation**,
+with seven sections and automatic equation references. Part IX now starts
+at Chapter 83; its written classical block ends at Chapter 88.
+The centered-difference estimate uses the derivative bound for `S_R y`
+and heat contraction, uniformly under `16R < min(K_j,L_j)`, without
+assuming `R epsilon_j -> 0`. This local check is not a new certification
+of every dependency of the global quantitative theorem.

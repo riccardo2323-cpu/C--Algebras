@@ -1,13 +1,13 @@
 # Part IX plan: Curvature, Yang--Mills Theory, and Finite Approximation
 
-Status: Chapters 82--87 and the introduction to Part IX are written.  The
+Status: Chapters 83--88 and the introduction to Part IX are written.  The
 classical Block A is complete; Block B remains an architectural plan, not a
 certification of the proposed new theorems.
 
 The general geometric prerequisites have been separated into Appendix B,
 **Differential-Geometric Background**.  That appendix is entirely classical
 and contains the proofs of the bundle-theoretic identities used in Part IX.
-Chapter 82 retains the Yang--Mills argument, the Serre--Swan bridge and the
+Chapter 83 retains the Yang--Mills argument, the Serre--Swan bridge and the
 normalization dictionary, so it can be read continuously without repeated
 cross-references.
 
@@ -76,7 +76,7 @@ dictionary, but the final choice must be uniform throughout Part IX.
 
 ## 3. Block A: classical Yang--Mills theory
 
-### Chapter 82 -- From Classical Gauge Theory to Projective Modules
+### Chapter 83 -- From Classical Gauge Theory to Projective Modules
 
 Purpose: give the minimum commutative background needed to make the
 noncommutative construction intelligible.
@@ -93,7 +93,7 @@ Planned content:
 The chapter must remain mathematical and concise. It should not introduce
 path integrals, particles, temperature or quantum fields.
 
-### Chapter 83 -- The Connes--Rieffel Yang--Mills Functional
+### Chapter 84 -- The Connes--Rieffel Yang--Mills Functional
 
 Status: completed and internally proved.
 
@@ -113,7 +113,7 @@ exactly this functional in the book's normalization.  It also supplies the
 Euler--Lagrange derivation that the primary source deliberately omits, with
 the formal adjoint written explicitly for a possibly nonabelian Lie algebra.
 
-### Chapter 84 -- Constant Curvature and the Topological Minimum
+### Chapter 85 -- Constant Curvature and the Topological Minimum
 
 Status: completed and internally proved.
 
@@ -133,7 +133,7 @@ the topological defect of block-diagonal constant-curvature connections and
 carefully avoids inferring nonminimality when attainment on the direct-sum
 module has not separately been established.
 
-### Chapter 85 -- The Moduli Space of Minimizers
+### Chapter 86 -- The Moduli Space of Minimizers
 
 Status: completed and internally proved for the exact scope below.
 
@@ -167,9 +167,9 @@ endomorphism Fourier derivations, and constructs magnetic holonomies whose
 joint spectrum proves the symmetric-product parametrization is a
 homeomorphism.  The extension to arbitrary projective modules is deferred
 until tensor-product connections and their gauge equivariance have been
-proved in Chapter 87.
+proved in Chapter 88.
 
-### Chapter 86 -- Critical Yang--Mills Connections
+### Chapter 87 -- Critical Yang--Mills Connections
 
 Status: completed and internally proved.
 
@@ -194,7 +194,7 @@ curvature spectrum, and derives the complete arithmetic classification and
 local finiteness of critical values.  It then identifies every nonflat
 critical stratum as a product of symmetric products.
 
-### Chapter 87 -- Yang--Mills Theory and Morita Equivalence
+### Chapter 88 -- Yang--Mills Theory and Morita Equivalence
 
 Status: completed and internally proved.
 
@@ -220,7 +220,7 @@ formula for every critical stratum.
 
 ## 4. Block B: finite Yang--Mills theory and convergence
 
-### Chapter 88 -- First-Order Convergence Does Not Control Curvature
+### Chapter 89 -- First-Order Convergence Does Not Control Curvature
 
 Target theorem: construct smooth Hermitian connections whose zero-order
 potentials tend to zero in the topology detected by the first-order modular
@@ -239,7 +239,7 @@ The proof must specify:
 This obstruction motivates second-order control; it is not the final result
 of the part.
 
-### Chapter 89 -- Gauge Fields on Finite Noncommutative Tori
+### Chapter 90 -- Gauge Fields on Finite Noncommutative Tori
 
 Planned content:
 
@@ -257,7 +257,7 @@ curvature without proving module-linearity and covariance. The link-variable
 and plaquette construction is the default until a better intrinsic formula
 has been verified.
 
-### Chapter 90 -- Consistency of Finite Curvature
+### Chapter 91 -- Consistency of Finite Curvature
 
 First research gate. Prove, in increasing generality, the appropriate form of
 
@@ -274,7 +274,7 @@ Required stages:
 The continuum and finite gauge actions must intertwine under the actual maps
 of Chapters 80--81. Agreement of traces or K-theory classes is not enough.
 
-### Chapter 91 -- Second-Order Modular Control
+### Chapter 92 -- Second-Order Modular Control
 
 Candidate framework:
 
@@ -288,7 +288,7 @@ Candidate framework:
 No new propinquity is to be advertised before its coincidence and quotient
 properties have been proved or precisely sourced.
 
-### Chapter 92 -- Lower Semicontinuity of Yang--Mills Energy
+### Chapter 93 -- Lower Semicontinuity of Yang--Mills Energy
 
 Target statement:
 
@@ -300,7 +300,7 @@ under a completely stated second-order convergence and uniform energy bound.
 The configuration spaces, gauge representatives and trace normalizations must
 all be part of the theorem.
 
-### Chapter 93 -- Recovery Sequences
+### Chapter 94 -- Recovery Sequences
 
 Target statement: for every connection in the declared regularity class,
 construct finite connections satisfying
@@ -313,14 +313,14 @@ limsup_q YM_q(nabla_q) <= YM(nabla).
 The construction must preserve Hermitian compatibility and the relevant
 topological class.
 
-### Chapter 94 -- Gamma Convergence and Convergence of Minimizers
+### Chapter 95 -- Gamma Convergence and Convergence of Minimizers
 
-This chapter is conditional on Chapters 90--93. If all gates close, combine
+This chapter is conditional on Chapters 91--94. If all gates close, combine
 the liminf inequality and recovery sequences to prove Gamma convergence and
 then prove convergence of minimum energies and compactness, modulo gauge, of
 minimizers.
 
-If any gate remains open, Chapter 94 is not written as a theorem chapter. The
+If any gate remains open, Chapter 95 is not written as a theorem chapter. The
 part ends at the strongest proved result and states the remaining obstruction
 explicitly.
 
@@ -375,14 +375,14 @@ here.
 
 ## 7. Immediate source packet
 
-Before drafting Chapter 82, verify that `Biblio/` contains readable copies of:
+Before drafting Chapter 83, verify that `Biblio/` contains readable copies of:
 
 1. Atiyah--Bott on Yang--Mills over Riemann surfaces;
 2. Connes--Rieffel on Yang--Mills for noncommutative two-tori;
 3. Rieffel on critical points;
 4. at least one authoritative mathematical introduction to classical gauge
    theory fixing the bundle notation;
-5. the finite-matrix papers selected for Chapter 89.
+5. the finite-matrix papers selected for Chapter 90.
 
 Missing PDFs should be requested or downloaded into `Biblio/` before their
 results are used.

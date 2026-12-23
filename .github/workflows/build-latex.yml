@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "C_-algebras.tex"
+      - "quantitative_part8_closure.tex"
       - ".github/workflows/build-latex.yml"
   pull_request:
     paths:
       - "C_-algebras.tex"
+      - "quantitative_part8_closure.tex"
       - ".github/workflows/build-latex.yml"
   workflow_dispatch:
 

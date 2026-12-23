@@ -135,7 +135,7 @@ Chapter 41.  A scalar constant-curvature connection therefore has
 positive defect above the universal lower bound is nonminimizing unless
 attainment of that bound on the same module has been proved separately.
 
-For Chapter 85, if `(m_0,n_0)` is primitive and nonfree and
+For Chapter 86, if `(m_0,n_0)` is primitive and nonfree and
 `r_0=m_0+n_0 theta>0`, the diagonal constant-curvature parameters have the
 residual gauge periods
 
@@ -148,7 +148,7 @@ to `T^2`.  For a `d`-fold direct sum, simultaneous permutation of the `d`
 parameter pairs gives `Sym^d(T^2)`.  Do not replace an arbitrary module with
 this direct sum from K0 equality alone.
 
-For Chapter 86, an arithmetic partition of `(m,n)` is recorded as distinct
+For Chapter 87, an arithmetic partition of `(m,n)` is recorded as distinct
 primitive positive pairs `(m_k,n_k)` with multiplicities `d_k`; equal slopes
 are combined.  Its critical value is
 
@@ -156,7 +156,7 @@ are combined.  Its critical value is
 (1/(4 pi^2)) sum_k d_k n_k^2/(m_k+n_k theta).
 ```
 
-For Chapter 87, a differential imprimitivity bimodule `Omega` is oriented as
+For Chapter 88, a differential imprimitivity bimodule `Omega` is oriented as
 a `B`--`A` bimodule, and the transport of a right `B`-module is
 
 ```text
