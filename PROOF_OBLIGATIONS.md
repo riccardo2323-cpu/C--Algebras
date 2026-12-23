@@ -93,30 +93,6 @@ measuring the rescaling error.  The final generator-to-module-norm passage
 is now proved directly by the book's Schwartz coefficient estimates rather
 than by an unproved general assertion about the Feichtinger algebra.
 
-### P8-06: quantitative modular upper bound
-
-Status: PROVED.
-
-The final section of Chapter 81 proves
-
-    Lambda_mod(Omega_j^(m,n), Omega_theta^(m,n))
-     <= C(sqrt(|theta-t_j|) + epsilon_j^(7/11)).
-
-The proof constructs the reverse base lift from periodized discrete
-Gaussians, proves the Kantorovich estimate in every direction, verifies the
-height of the quotient bridge, and establishes both directed graph-ball
-estimates for the corrected finite connections.  The actual finite
-potentials use the periodization of the theta-parameter coefficients; their
-difference from the rational-parameter potentials is controlled by a
-separate weighted-ell-one parameter-regularity lemma.  Inner products use
-both orders of the column-pivot estimate, and the continuous parameter
-bridge uses derivative smoothing rather than finite Fourier support.
-
-The free-module case is proved separately at matrix level.  On every
-subsequence satisfying q_(j+1) >= c_0 q_j^(3/2), the theorem gives the
-upper rate C q_j^(-5/4).  No quantitative lower bound and no optimality
-claim are included.
-
 ### P9-01: Connes--Rieffel functional and field equation
 
 Status: `PROVED`.
