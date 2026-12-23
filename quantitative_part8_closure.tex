@@ -1530,7 +1530,262 @@ which is \eqref{eq:QuantitativePartVIIIMainUpper}.  The arithmetic
 substitutions made after the statement of
 Theorem~\ref{thm:QuantitativePartVIIIUpperBound} prove its two consequences.
 
+\subsection{An intrinsic dimensional lower bound}
+
+We now prove a lower estimate which is independent of the particular
+bridges used above.  It comes from the metric dimension of the Fourier
+Lip-ball and the finite real dimension of the approximating base algebra.
+The argument does not assert that either exponent obtained in this section
+is optimal.
+
+For a compact quantum metric space \((A,L)\), let \(r_A\) denote its radius
+and put
+\[
+ \mathcal D(A,L)
+ =\{a\in A_{\mathrm{sa}}:L(a)\leq1,\ \|a\|\leq r_A\}.
+\]
+This is the compact balanced set used in Li's order-unit quantum
+Gromov--Hausdorff distance
+\cite[Definition~4.2]{Li2006OrderUnit}.
+
+\begin{lemma}[Width of a finite-dimensional ball]
+\label{lem:PartVIIIFiniteDimensionalWidth}
+Let \(E\) be a real normed space of dimension \(M\), let
+\(\iota:E\to V\) be a linear isometry into a real normed space, and let
+\(F\subseteq V\) be a linear subspace of dimension strictly smaller than
+\(M\).  Then
+\[
+ \sup_{\|x\|\leq1}\operatorname{dist}(\iota(x),F)\geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that the displayed supremum is strictly smaller than one,
+and choose \(c<1\) larger than it.  For every \(x\) in the unit sphere
+\(S_E\), choose \(y_x\in F\) with
+\(\|\iota(x)-y_x\|<c\), choosing \(y_{-x}=-y_x\).  The open sets
+\[
+ U_x=\{z\in S_E:\|\iota(z)-y_x\|<c\}
+\]
+form an antipodally symmetric cover of \(S_E\).  Compactness gives a finite
+subcover indexed by pairs \(i,-i\), with
+\(U_{-i}=-U_i\) and \(y_{-i}=-y_i\).
+
+Choose a partition of unity \((\phi_i)_i\) subordinate to this finite
+cover and symmetrize it by
+\[
+ \rho_i(z)=\frac{\phi_i(z)+\phi_{-i}(-z)}2.
+\]
+Then \(\sum_i\rho_i=1\),
+\(\rho_{-i}(-z)=\rho_i(z)\), and
+\(\rho_i(z)>0\) implies \(z\in U_i\).  Hence
+\[
+ f(z)=\sum_i\rho_i(z)y_i
+\]
+is a continuous odd map from \(S_E\) to \(F\), and
+\[
+ \|\iota(z)-f(z)\|
+ \leq\sum_i\rho_i(z)\|\iota(z)-y_i\|<c<1.
+\]
+Since \(\|\iota(z)\|=1\), the map \(f\) never vanishes.  After choosing
+linear coordinates on \(E\) and \(F\), this gives a continuous odd map
+from \(S^{M-1}\) to \(\mathbb R^{\dim F}\setminus\{0\}\), contradicting
+the Borsuk--Ulam theorem because \(\dim F<M\); see
+\cite[Section~2.1]{Matousek2008BorsukUlam}.  Thus the claimed supremum is
+at least one.
+\end{proof}
+
+For \(R\in\mathbb N\), let
+\begin{equation}\label{eq:PartVIIIFourierWidthSpace}
+ E_R=\left\{
+  a\in(A_\theta)_{\mathrm{sa}}:
+  a=\sum_{|k_1|,|k_2|\leq R}a_kW^k,\quad \tau(a)=0
+ \right\}.
+\end{equation}
+The Fourier window in \eqref{eq:PartVIIIFourierWidthSpace} is
+\(*\)-stable and has complex dimension \((2R+1)^2\).  The self-adjoint
+part of a finite-dimensional \(*\)-stable complex vector space has real
+dimension equal to its complex dimension, and the trace-zero condition
+removes one real dimension.  Therefore
+\begin{equation}\label{eq:PartVIIIFourierWidthDimension}
+ \dim_{\mathbb R}E_R=(2R+1)^2-1.
+\end{equation}
+
+\begin{lemma}[A Fourier ball inside the order-unit ball]
+\label{lem:PartVIIIFourierBallInOrderUnitBall}
+For every \(R\geq1\),
+\[
+ \frac1{\sqrt2R}\{a\in E_R:\|a\|\leq1\}
+ \subseteq\mathcal D(A_\theta,L_\theta).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(a\in E_R\), the Banach-valued trigonometric polynomial
+\(t\mapsto\gamma_{e^{it},1}(a)\) has degree at most \(R\).  Applying
+Lemma~\ref{lem:ScalarBernsteinInequality} after an arbitrary norm-one
+functional gives
+\[
+ \|\delta_1(a)\|\leq R\|a\|.
+\]
+The same argument in the second coordinate gives
+\(\|\delta_2(a)\|\leq R\|a\|\).  Proposition
+\ref{prop:InfinitesimalActionLipNorm} now yields
+\[
+ L_\theta(a)
+ =\sup_{|v|_2=1}\|v_1\delta_1(a)+v_2\delta_2(a)\|
+ \leq\sqrt2R\|a\|.
+\]
+
+It remains to check the norm cutoff in \(\mathcal D(A_\theta,L_\theta)\).
+Put \(h=(U+U^*)/2\).  Proposition
+\ref{prop:RotationMonomialLipNorm} and the triangle inequality give
+\(L_\theta(h)\leq1\).  The gauge action rotates \(U\), so its nonempty
+spectrum is invariant under every rotation and hence equals \(\mathbb T\).
+Thus \(\sigma(h)=[-1,1]\), and
+\[
+ \inf_{c\in\mathbb R}\|h-c1\|=1.
+\]
+The quotient-norm characterization of the radius gives \(r_{A_\theta}\geq1\).
+Since \((\sqrt2R)^{-1}\leq1\), both defining inequalities of
+\(\mathcal D(A_\theta,L_\theta)\) hold.
+\end{proof}
+
+\begin{theorem}[Intrinsic dimensional lower bound]
+\label{thm:QuantitativePartVIIILowerBound}
+For every \(j\) such that \(0<p_j<q_j\) and \(q_j\geq2\),
+\begin{equation}\label{eq:QuantitativePartVIIILowerBound}
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \geq \frac1{6\sqrt2}\,q_j^{-2}.
+\end{equation}
+The constant is independent of \(m\) and \(\nu\).
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+ D_j=\dim_{\mathbb C}B_j=K_jL_j=p_jq_j^3.
+\]
+The equality follows either from the canonical basis of the finite twisted
+group algebra or from the faithful representation proved in
+Lemma~\ref{lem:GeneralFiniteSamplingGroup}.  Since a finite-dimensional
+complex \(C^*\)-algebra is the real direct sum of its self-adjoint part and
+\(i\) times that part,
+\[
+ \dim_{\mathbb R}(B_j)_{\mathrm{sa}}=D_j.
+\]
+Choose
+\begin{equation}\label{eq:PartVIIILowerWindowRadius}
+ R_j=\min\{R\geq1:(2R+1)^2-1>D_j\}.
+\end{equation}
+
+Consider any real normed space \(V\) and any linear isometric embeddings
+\[
+ h_\theta:(A_\theta)_{\mathrm{sa}}\longrightarrow V,
+ \qquad
+ h_j:(B_j)_{\mathrm{sa}}\longrightarrow V
+\]
+admissible in the definition of \(\operatorname{dist}_{\mathrm{oq}}\).
+By \eqref{eq:PartVIIIFourierWidthDimension}, the choice
+\eqref{eq:PartVIIILowerWindowRadius}, and
+Lemma~\ref{lem:PartVIIIFiniteDimensionalWidth},
+\[
+ \sup_{\substack{a\in E_{R_j}\\\|a\|\leq1}}
+ \operatorname{dist}\left(
+  h_\theta\left(\frac{a}{\sqrt2R_j}\right),
+  h_j((B_j)_{\mathrm{sa}})
+ \right)
+ \geq\frac1{\sqrt2R_j}.
+\]
+Lemma~\ref{lem:PartVIIIFourierBallInOrderUnitBall} puts all the displayed
+points in \(h_\theta(\mathcal D(A_\theta,L_\theta))\), whereas
+\(h_j(\mathcal D(B_j,L_j^{\mathrm E}))
+ \subseteq h_j((B_j)_{\mathrm{sa}})\).  Thus every
+admissible common embedding satisfies
+\[
+ \operatorname{Haus}_V\left(
+  h_\theta(\mathcal D(A_\theta,L_\theta)),
+  h_j(\mathcal D(B_j,L_j^{\mathrm E}))
+ \right)
+ \geq\frac1{\sqrt2R_j}.
+\]
+Taking the infimum in Li's definition gives
+\begin{equation}\label{eq:PartVIIILowerOrderUnitDistance}
+ \operatorname{dist}_{\mathrm{oq}}(A_\theta,B_j)
+ \geq\frac1{\sqrt2R_j}.
+\end{equation}
+
+Li's comparison
+\cite[Proposition~4.8]{Li2006OrderUnit} and the comparison between
+Rieffel's quantum Gromov--Hausdorff distance and the bridge propinquity
+\cite[Corollary~6.4]{Latremoliere2016Propinquity} give
+\[
+ \operatorname{dist}_{\mathrm{oq}}
+ \leq3\operatorname{dist}_{\mathrm q}
+ \leq6\Lambda.
+\]
+Moreover every modular trek has an underlying base trek, and
+\eqref{eq:RightModularBridgeLength} shows term by term that the latter has
+no greater length.  Hence
+\[
+ \Lambda(A_\theta,B_j)
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right).
+\]
+Together with \eqref{eq:PartVIIILowerOrderUnitDistance}, this proves
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \geq\frac1{6\sqrt2R_j}.
+\]
+
+Finally, \((2R+1)^2-1=4R(R+1)\), so minimality in
+\eqref{eq:PartVIIILowerWindowRadius} gives
+\[
+ R_j\leq\frac{\sqrt{D_j+1}+1}{2}.
+\]
+Since \(0<p_j<q_j\), one has
+\(D_j+1=p_jq_j^3+1\leq q_j^4\), and therefore
+\[
+ R_j\leq\frac{q_j^2+1}{2}\leq q_j^2.
+\]
+Substitution gives \eqref{eq:QuantitativePartVIIILowerBound}.
+\end{proof}
+
+\begin{corollary}[The proved quantitative range]
+\label{cor:QuantitativePartVIIITwoSidedRange}
+There are \(c,C>0\) and \(j_0\) such that, for \(j\geq j_0\),
+\begin{equation}\label{eq:QuantitativePartVIIITwoSidedRange}
+ c q_j^{-2}
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \leq
+ C\left((q_jq_{j+1})^{-1/2}+q_j^{-14/11}\right).
+\end{equation}
+If \(q_{j+1}\geq c_0q_j^{3/2}\) along a subsequence, then on that
+subsequence
+\begin{equation}\label{eq:QuantitativePartVIIIConditionalRange}
+ c q_j^{-2}
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \leq C_{c_0}q_j^{-5/4}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The lower estimate is
+Theorem~\ref{thm:QuantitativePartVIIILowerBound}; the two upper estimates
+are the corresponding assertions of
+Theorem~\ref{thm:QuantitativePartVIIIUpperBound}.
+\end{proof}
+
 \begin{remark}
-The theorem is an upper estimate.  It neither supplies a matching lower
-bound nor asserts that \(5/4\) is optimal.
+Equations \eqref{eq:QuantitativePartVIIITwoSidedRange} and
+\eqref{eq:QuantitativePartVIIIConditionalRange} are proved ranges, not
+matching asymptotics.  In particular, neither exponent is asserted to be
+optimal.
 \end{remark}
