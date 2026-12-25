@@ -28,8 +28,8 @@ Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
 through the qualitative theorem in Chapter 81, followed by Chapter 82,
-**Quantitative Modular Approximation**. Part IX is written through Chapter
-88, **Yang--Mills Theory and Morita Equivalence**; see the current updates
+**Quantitative Modular Approximation**. Part IX is complete through Chapter
+96, **Stability and Convergence of Quasi-Minimizers**; see the current updates
 below for the scope of the statements and their review status.
 Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
@@ -37,7 +37,7 @@ spaces, weak and weak-star topologies, Tychonoff and Banach--Alaoglu,
 Hahn--Banach, the Baire-category consequences,
 the two Riesz representation theorems, compact operators and operator
 topologies. Appendix B supplies the differential-geometric background used
-in Part IX. The current PDF has 770 pages.
+in Part IX. The current PDF page count is recorded in OPEN_TASKS.md after compilation.
 Part III culminates in the Elliott--Evans AT decomposition of the irrational
 rotation algebra. Part IV establishes convergence of fuzzy tori to the
 quantum torus for the quantum propinquity and completes the quantitative
@@ -733,3 +733,24 @@ The centered-difference estimate uses the derivative bound for `S_R y`
 and heat contraction, uniformly under `16R < min(K_j,L_j)`, without
 assuming `R epsilon_j -> 0`. This local check is not a new certification
 of every dependency of the global quantitative theorem.
+
+## Part IX completion: Chapters 89--96
+
+The finite variational block is complete. Its chain is: oscillatory
+first-order obstruction; finite links and polar chart; curvature consistency;
+charge and exact minima; strong L2 liminf; H1 recovery and H2 gauge quotient;
+fixed-multiplicity Weyl correction; distributed gauge and quasi-minimum
+compactness. The final statements and limitations are in PART_IX_PLAN.md.
+
+The uniform distance to exact finite minima is C E^(1/4) for every fixed
+positive class and C sqrt(E) in primitive classes. Every sequence with
+excess E_j -> 0 has a gauge-selected L2-convergent subsequence with a smooth
+minimizing limit. Conversely every smooth continuous minimum has exact
+finite minimum recovery. The proof does not assume a rate for E_j.
+
+Chapter 82 has been incorporated into C_-algebras.tex: the remote deletion
+of quantitative_part8_closure.tex no longer leaves an unresolved input.
+All new Part IX chapters are also in the single main source.
+The finite sources added to the bibliography are AMNS (2000),
+Griguolo--Seminara (2004), and Glebsky (2010); the last two PDFs are in Biblio.
+No assertion of worldwide novelty follows from the reference comparison.

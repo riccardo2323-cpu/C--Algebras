@@ -167,3 +167,31 @@ nabla^T = nabla^F tensor 1 + 1 tensor nabla^Omega.
 Never reverse this orientation silently.  The Morita-corresponding traces
 give equality of endomorphism traces; normalized canonical traces may differ
 by one explicitly declared positive scalar.
+
+## Part IX finite variational model
+
+K_j=p_j q_j, L_j=q_j^2, h_1=2pi/K_j, h_2=2pi/L_j.
+B_j has VU=exp(2pi i p_j/q_j)UV and periods K_j,L_j.
+The frame projection is e_j, the continuous projection Pi, and
+R_j=mq_j+nu p_j, r_j=R_j/q_j. The corner trace is
+(1/(p_j q_j^2)) sum Tr_(R_j); tr_(R_j) means normalized matrix trace.
+Coefficient convergence uses centered ordered Fourier arrays.
+
+The admissible link u_i has u_i* u_i=alpha_i(e_j), u_i u_i*=e_j.
+The physical plaquette is u_1 alpha_1(u_2) alpha_2(u_1*) u_2*.
+The action is tau(|plaquette-e_j|^2)/(h_1 h_2)^2, with no subtraction
+of the topological minimum in its definition. E_j denotes its excess.
+
+The book gauge is u_i^v=v* u_i alpha_i(v). Explicit lattice calculations
+use its inverse parametrization v u_i alpha_i(v*), stated in the text.
+Polar-chart potentials are A_i=(g_i-e_j)/h_i for u_i=g_i w_i.
+The chart preserves rescaled link L2 distances exactly.
+
+For a smooth rectangular partial isometry V from P to Pi, connection
+potentials transform to V a_i V*+V delta_i(V*) Pi, not just V a_i V*.
+Finite transport is u_i -> v_j u_i alpha_i(v_j*), with both supports exact.
+The frame construction uses only finite-subgroup equivariance of rho_j.
+
+Gamma convergence uses H1 potentials with relative L2 topology and H2
+corner-unitary gauges. The lower bound extends to distributional L2
+potentials, but recovery on that entire larger domain is not asserted.

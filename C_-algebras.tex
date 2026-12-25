@@ -44364,7 +44364,1880 @@ fixed but changes the sampled projective modules, exactly as required by
 their ordered \(K_0\)-classes.
 \end{remark}
 
-\input{quantitative_part8_closure}
+\chapter{Quantitative Modular Approximation}
+\label{chap:QuantitativeModularApproximation}
+\label{sec:QuantitativePartVIIIUpperBound}
+
+This chapter gives quantitative upper and lower bounds for the modular
+approximation of Heisenberg modules.  The upper bound combines an
+induced-algebra lift built from a discrete Gaussian, two directed
+graph-ball estimates over the rational quotient, and transport of the
+rotation parameter.  The lower bound uses the metric dimension of the
+Fourier Lipschitz ball of the base algebra.
+
+We retain the frame transfer, connection coordinates and module norms of
+Chapter~\ref{chap:GeneralFiniteHeisenbergApproximation}.
+Two features of the upper-bound argument require particular care:
+inner products are estimated using both orders of the column and pivot,
+and parameter transport uses derivative bounds on smooth vectors without
+assuming that projective mollification preserves finite Fourier support.
+
+\section{Notation and statement}
+
+Let
+
+\[
+ t_j=\frac{p_j}{q_j},\qquad
+ d_j=|\theta-t_j|,
+ \qquad K_j=p_jq_j,\qquad L_j=q_j^2,
+\]
+
+and put
+
+\[
+ \varepsilon_{j,1}=\frac{2\pi}{K_j},\qquad
+ \varepsilon_{j,2}=\frac{2\pi}{L_j},\qquad
+ \varepsilon_j=\max_i\varepsilon_{j,i}.
+\]
+
+Fix \((m,\nu)\in\mathbb Z^2\) with \(m+\nu\theta>0\).  All constants
+below may depend on \(\theta,m,\nu\), on one compact parameter interval
+around \(\theta\), and on the fixed smooth frame, but not on \(j\).
+All assertions are for sufficiently large \(j\); in particular
+\(p_j>0\), \(m+\nu t_j>0\), and every no-wrap inequality imposed below
+holds.
+
+\begin{theorem}[Quantitative modular approximation]
+\label{thm:QuantitativePartVIIIUpperBound}
+There are \(C>0\) and \(j_0\) such that, for \(j\geq j_0\),
+
+\begin{equation}\label{eq:QuantitativePartVIIIMainUpper}
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left(\sqrt{d_j}+\varepsilon_j^{7/11}\right).
+\end{equation}
+Consequently,
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left((q_jq_{j+1})^{-1/2}+q_j^{-14/11}\right).
+\]
+If \(q_{j+1}\geq c_0q_j^{3/2}\) along a subsequence, then on that
+subsequence
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C_{c_0}q_j^{-5/4}.
+\]
+\end{theorem}
+
+Since \(\varepsilon_j\le C_\theta q_j^{-2}\) and
+\(d_j\le(q_jq_{j+1})^{-1}\), the two consequences follow immediately
+from the main estimate.  We now prove it.
+
+The letter \(\varepsilon_j\) is used for the rectangular gauge mesh; it is
+not the quantity denoted by \(h_j=(m+\nu t_j)/\nu\) in the construction of
+the sampled Heisenberg module.  The exponent \(7/11\) is not asserted to be optimal.  Its role is to give
+an exponent strictly larger than \(5/8\), which is precisely
+what is needed after substituting \(\varepsilon_j\asymp q_j^{-2}\).
+
+\section{A discrete-Gaussian Kantorovich estimate}
+
+Let
+
+\[
+ \Gamma=h_1\mathbb Z\times h_2\mathbb Z\subset\mathbb R^2,
+ \qquad c_\ast h\le h_i\le h,
+\]
+
+where \(c_\ast>0\) is fixed.  Let \(G\) be a rectangular finite quotient
+of \(\Gamma\), equipped with the quotient Euclidean distance.  For
+\(0<\sigma<1\) and \(x\in\mathbb R^2\), define the periodized discrete
+Gaussian
+
+\begin{equation}\label{eq:QuantitativeP8-2-1}
+\mu_x(g)=\frac{1}{Z_x}
+ \sum_{\gamma\in\Gamma:\,[\gamma]=g}
+ \exp\left(-\frac{|\gamma-x|^2}{2\sigma^2}\right),
+ \qquad g\in G.
+\end{equation}
+
+The denominator is the sum over all of \(\Gamma\).  Thus \(\mu_x\) is
+the push-forward to \(G\) of the corresponding probability on the
+infinite lattice.
+
+For a signed measure \(\eta\) of mass zero on \(G\), write
+
+\begin{equation}\label{eq:QuantitativeP8-2-2}
+\|\eta\|_{\mathrm{KR}}
+ =\sup\left\{
+  \left|\sum_g f(g)\eta(g)\right|:
+  |f(g)-f(g')|\le d(g,g')
+ \right\}.
+\end{equation}
+
+\begin{lemma}[Rational directions]\label{lem:QuantitativeRationalDirections}
+
+There are constants \(c,C>0\), depending only on \(c_\ast\), such that,
+for every nonzero lattice vector \(a\in\Gamma\), with
+\(|a|\le\sigma/2\), and \(e=a/|a|\),
+
+\begin{equation}\label{eq:QuantitativeP8-2-3}
+\sup_x\|\partial_e\mu_x\|_{\mathrm{KR}}
+ \le 1+C\left(\frac\sigma{|a|}\right)^2
+           \exp\left(-c\frac{\sigma^2}{|a|^2}\right).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+It is enough to work on the infinite lattice, since push-forward under the
+quotient map does not increase the Kantorovich norm.  Decompose \(\Gamma\)
+into cosets of \(\mathbb Za\).  On one coset, choose a point \(r\) and
+write its points as \(r+na\).  In coordinates parallel and perpendicular
+to \(e\), the Gaussian factor is
+
+\begin{equation}\label{eq:QuantitativeP8-2-4}
+\exp\left(-\frac{|r_\perp-x_\perp|^2}{2\sigma^2}\right)
+ \exp\left(-\frac{(s_r+n|a|-x_\parallel)^2}{2\sigma^2}\right).
+\end{equation}
+
+The one-dimensional theta sum with spacing \(A=|a|\) is
+
+\[
+ Z_A(s)=\sum_{n\in\mathbb Z}
+ e^{-(nA-s)^2/(2\sigma^2)}.
+\]
+
+Poisson summation gives
+
+\begin{equation}\label{eq:QuantitativeP8-2-5}
+Z_A(s)=\frac{\sqrt{2\pi}\sigma}{A}
+ \sum_{k\in\mathbb Z}
+ e^{-2\pi^2\sigma^2k^2/A^2}e^{2\pi iks/A}.
+\end{equation}
+
+When \(A\le\sigma/2\), the nonzero terms form an absolutely convergent
+geometric majorant.  Differentiating \eqref{eq:QuantitativeP8-2-5} once and twice, and dividing by
+the zeroth-order sum, yields
+
+\begin{equation}\label{eq:QuantitativeP8-2-6}
+|(\log Z_A)'(s)|
+ \le \frac CA e^{-c\sigma^2/A^2},
+ \qquad
+ |(\log Z_A)''(s)|
+ \le \frac C{A^2}e^{-c\sigma^2/A^2}.
+\end{equation}
+
+Let \(p_s\) be the conditional probability on the chosen coset.  It is a
+one-parameter exponential family, and
+
+\begin{equation}\label{eq:QuantitativeP8-2-7}
+\partial_s p_s(n)
+ =\frac{nA-\overline y_s}{\sigma^2}p_s(n).
+\end{equation}
+
+The signed measure in \eqref{eq:QuantitativeP8-2-7} is negative to the left of its mean and
+positive to the right.  On the ordered line, its Kantorovich norm is
+therefore its first moment, namely the derivative of the mean.  Since
+
+\[
+ \overline y_s=s+\sigma^2(\log Z_A)'(s),
+\]
+
+\eqref{eq:QuantitativeP8-2-6} gives
+
+\begin{equation}\label{eq:QuantitativeP8-2-8}
+\|\partial_s p_s\|_{\mathrm{KR}(\mathbb Za)}
+ =\overline y_s'
+ \le 1+C\frac{\sigma^2}{A^2}e^{-c\sigma^2/A^2}.
+\end{equation}
+
+There remains the variation of the total masses of the cosets.  The
+logarithmic derivative of each such mass is the difference of a term
+\((\log Z_A)'\) and the logarithmic derivative of the full lattice
+normalization.  Applying Poisson summation to the full rectangular lattice
+and using \eqref{eq:QuantitativeP8-2-6} gives
+
+\begin{equation}\label{eq:QuantitativeP8-2-9}
+\sum_{\text{cosets }C}|M_C'|
+ \le \frac CAe^{-c\sigma^2/A^2}.
+\end{equation}
+
+Here is the weighted estimate hidden in this last sentence.  If \((p_C)\) is
+the conditional probability on the coset \(C\), then Poisson summation gives
+pointwise
+
+\begin{equation}\label{eq:QuantitativeP8-2-10}
+|M_C'|\le \frac CAe^{-c\sigma^2/A^2}M_C.
+\end{equation}
+
+The residual signed measure is \(\sum_CM_C'p_C\), has total mass zero, and
+may be transported through the fixed point \(x\).  Its transport cost is at
+most
+
+\[
+ \sum_C|M_C'|\int |y-x|\,dp_C(y)
+ \le \frac CAe^{-c\sigma^2/A^2}
+       \sum_CM_C\int|y-x|\,dp_C(y).
+\]
+
+The last sum is the first moment of the full lattice Gaussian and is at
+most \(C\sigma\), by annular decomposition (uniformly in the centre \(x\)).
+Consequently the residual cost is bounded by
+
+\begin{equation}\label{eq:QuantitativeP8-2-11}
+C\frac\sigma A e^{-c\sigma^2/A^2}.
+\end{equation}
+
+Summing \eqref{eq:QuantitativeP8-2-8} with weights \(M_C\), then adding \eqref{eq:QuantitativeP8-2-11}, proves \eqref{eq:QuantitativeP8-2-3}.
+The argument is unchanged after rectangular rescaling because the aspect
+ratio is bounded.
+\end{proof}
+
+\begin{lemma}[All directions]\label{lem:QuantitativeAllDirections}
+
+Put \(s=h/\sigma\).  For all sufficiently small \(s\),
+
+\begin{equation}\label{eq:QuantitativeP8-2-12}
+\sup_{x,\ |v|=1}\|\partial_v\mu_x\|_{\mathrm{KR}}
+ \le 1+Cs^{7/4}.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+Let \(K=\lfloor s^{-7/8}\rfloor\).  The directions of the nonzero
+rectangular-lattice vectors
+
+\[
+ (h_1k_1,h_2k_2),\qquad |k_i|\le K,
+\]
+
+divide the unit circle into arcs of length at most \(C/K\).  Here is an
+elementary proof, so no Diophantine approximation result is hidden.  Given
+a unit vector \(v\), choose
+\[
+ k_i=\operatorname{round}\!\left(
+       \frac{K\,v_i/h_i}{\max_j|v_j|/h_j}\right).
+\]
+Then \(|k_i|\le K\), the vector \((h_1k_1,h_2k_2)\) is nonzero for large
+\(K\), and its normalized direction differs from \(v\) by at most \(C/K\);
+the constant depends only on the aspect-ratio bound.  Hence every point of
+the circle lies within \(C/K\) of one displayed direction, and every gap
+between consecutive directions is at most \(2C/K\).
+
+If \(e_1,e_2\) bound the gap containing a unit vector \(v\), then
+
+\begin{equation}\label{eq:QuantitativeP8-2-13}
+v=\lambda_1e_1+\lambda_2e_2,\qquad \lambda_i\ge0,\qquad
+ \lambda_1+\lambda_2\le1+CK^{-2}.
+\end{equation}
+
+The last inequality follows by resolving \(v\) in the two unit directions;
+the reciprocal cosine of an arc of size \(O(K^{-1})\) is
+\(1+O(K^{-2})\).
+
+The corresponding lattice vectors have length at most
+
+\[
+ CK h=C\sigma s^{1/8}.
+\]
+
+Lemma~\ref{lem:QuantitativeRationalDirections} and linearity of \(v\mapsto\partial_v\mu_x\) therefore give
+
+\begin{equation}\label{eq:QuantitativeP8-2-14}
+\|\partial_v\mu_x\|_{\mathrm{KR}}
+ \le (1+CK^{-2})
+ \left(1+C s^{-1/4}e^{-cs^{-1/4}}\right).
+\end{equation}
+
+Now \(K^{-2}\le Cs^{7/4}\), and the exponential term is bounded by
+\(C_Ns^N\) for every fixed \(N\).  Taking \(N=7/4\) proves \eqref{eq:QuantitativeP8-2-12}.
+\end{proof}
+
+In the regime \(h/\sigma\le s_0\), for a fixed sufficiently small
+\(s_0>0\), the Gaussian also satisfies the first-moment estimate
+
+\begin{equation}\label{eq:QuantitativeP8-2-15}
+\sup_x\sum_{g\in G}d(x,g)\mu_x(g)\le C\sigma.
+\end{equation}
+
+This follows by comparison of the lattice sum with the corresponding
+Gaussian integral, or directly from Poisson summation and annular
+decomposition.
+
+\section{The induced-algebra lift}
+
+Let \(t=p/q\) and let
+
+\[
+ \rho:A_t\longrightarrow B=C^*(\mathbb Z_K\times\mathbb Z_L,\sigma_t)
+\]
+
+be the rectangular quotient, where \(K t,Lt\in\mathbb Z\).  Let
+\(G\subset\mathbb T^2\) be the rectangular gauge subgroup with steps
+\(2\pi/K,2\pi/L\), and denote its action on \(B\) by \(\beta\).
+
+\begin{lemma}[Induced model]\label{lem:QuantitativeInducedModel}
+
+The map
+
+\begin{equation}\label{eq:QuantitativeP8-3-1}
+\mathcal I(a)(x)=\rho(\alpha_x(a))
+\end{equation}
+
+is a unital *-isomorphism from \(A_t\) onto
+
+\begin{equation}\label{eq:QuantitativeP8-3-2}
+\operatorname{Ind}_G^{\mathbb T^2}(B,\beta)
+ =\{F\in C(\mathbb T^2,B):F(x+g)=\beta_g(F(x))\}.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+Equation \eqref{eq:QuantitativeP8-3-1} has the covariance in \eqref{eq:QuantitativeP8-3-2}.  To prove injectivity without
+appealing to the continuous-field description, suppose that
+\(\rho(\alpha_x(a))=0\) for every \(x\).  Multiplication by the character
+of degree \(-u\) and Haar integration in \(x\) gives
+\(\rho(E_u(a))=0\), where \(E_u(a)\) is the \(u\)-th gauge coefficient.
+Now \(E_u(a)=\widehat a(u)W_t^u\), and \(\rho(W_t^u)\) is unitary, so every
+scalar coefficient \(\widehat a(u)\) is zero.  Fej\'er convergence for the
+gauge action gives \(a=0\).
+
+For surjectivity, take Fourier
+coefficients in \eqref{eq:QuantitativeP8-3-2}.  Covariance forces the coefficient of frequency
+\(u\in\mathbb Z^2\) to lie in the one-dimensional \(u\)-spectral subspace
+of \(B\), hence it is a scalar multiple of the image of the Weyl word of
+degree \(u\).  Trigonometric polynomials in the induced algebra therefore
+belong to the range of \(\mathcal I\), and they are uniformly dense by
+Fejer convolution.  The range of a *-homomorphism is closed, so it is all
+of \eqref{eq:QuantitativeP8-3-2}.
+\end{proof}
+
+Define \(S_\sigma:B\to A_t\) by requiring
+
+\begin{equation}\label{eq:QuantitativeP8-3-3}
+\mathcal I(S_\sigma b)(x)
+ =\sum_{g\in G}\mu_x(g)\beta_g(b).
+\end{equation}
+
+The covariance of \(\mu\) makes the right-hand side an element of the
+induced algebra.  It is a pointwise convex combination of automorphisms;
+therefore \(S_\sigma\) is UCP, as are all its matrix amplifications.
+
+\begin{proposition}[Almost isometric Lip-lift]
+\label{prop:QuantitativeAlmostIsometricLift}
+
+Let \(L_B\) be the full finite gauge-action seminorm and \(L_t\) the
+continuous Euclidean action seminorm.  If \(s=h/\sigma\) is sufficiently
+small, then, at every matrix level,
+
+\begin{equation}\label{eq:QuantitativeP8-3-4}
+L_t(S_\sigma b)\le(1+Cs^{7/4})L_B(b),
+\end{equation}
+
+and
+
+\begin{equation}\label{eq:QuantitativeP8-3-5}
+\|\rho(S_\sigma b)-b\|\le C\sigma L_B(b).
+\end{equation}
+
+\end{proposition}
+\begin{proof}
+
+For a unit vector \(v\), differentiating \eqref{eq:QuantitativeP8-3-3} gives
+
+\begin{equation}\label{eq:QuantitativeP8-3-6}
+\mathcal I(\delta_vS_\sigma b)(x)
+ =\sum_g(\partial_v\mu_x)(g)\beta_g(b).
+\end{equation}
+
+If \(\varphi\) is a norm-one functional, then
+\(g\mapsto\varphi(\beta_g(b))\) is a scalar
+\(L_B(b)\)-Lipschitz function.  Kantorovich duality and Lemma~\ref{lem:QuantitativeAllDirections} yield
+
+\[
+ \left|\varphi\left(\sum_g(\partial_v\mu_x)(g)\beta_g(b)\right)\right|
+ \le(1+Cs^{7/4})L_B(b).
+\]
+
+Taking the supremum over \(\varphi,x,v\) proves \eqref{eq:QuantitativeP8-3-4}.  At \(x=0\),
+\eqref{eq:QuantitativeP8-3-3}, the action estimate, and \eqref{eq:QuantitativeP8-2-15} give
+
+\[
+ \|\rho(S_\sigma b)-b\|
+ \le L_B(b)\sum_gd(0,g)\mu_0(g)
+ \le C\sigma L_B(b),
+\]
+
+which proves \eqref{eq:QuantitativeP8-3-5}.  Applying the same argument to matrix-valued
+functionals proves the amplified assertion.
+\end{proof}
+
+\section{Quantitative base bridge}
+
+Use the quotient bridge with a projection pivot.  Fix faithful unital
+representations \(\pi_A^0:A_t\to B(H_A)\) and
+\(\pi_B^0:B\to B(H_B)\), and a faithful universal representation
+\(\pi:B\to B(H)\).  Choose arbitrary unital representations
+\(\sigma_A:A_t\to B(H_B)\) and \(\sigma_B:B\to B(H_A)\).  On
+\(H\oplus H_A\oplus H_B\) put
+
+\[
+ \pi_A(a)=\pi(\rho(a))\oplus\pi_A^0(a)\oplus \sigma_A(a),
+ \qquad
+ \pi_B(b)=\pi(b)\oplus\sigma_B(b)\oplus\pi_B^0(b),
+\]
+
+and take the pivot \(\omega=1_H\oplus0\oplus0\).  Thus the
+bridge seminorm is exactly
+
+\begin{equation}\label{eq:QuantitativeP8-4-1}
+\operatorname{bn}(a,b)=\|\rho(a)-b\|.
+\end{equation}
+
+The directed reach from \(A_t\) to \(B\) is zero, because
+\(b=\rho(a)\) has \(L_B(b)\le L_t(a)\).  We also need the height, rather
+than merely declaring it.  In the induced picture, for every \(a\in A_t\),
+
+\begin{equation}\label{eq:QuantitativeP8-4-2}
+\|S_\sigma\rho(a)-a\|
+ \le C\sigma L_t(a).
+\end{equation}
+
+Indeed, at \(x\) the covariance identity gives
+\(\beta_g(\rho(a))=\mathcal I(a)(g)\), and the right side of \eqref{eq:QuantitativeP8-3-3} is a
+probability average of values at mean distance at most \(C\sigma\) from
+\(x\), after translating to the fundamental rectangle.  Hence, for a state
+\(\varphi\) of \(A_t\), the state \(\psi=\varphi\circ S_\sigma\) of \(B\)
+satisfies
+
+\[
+ |\varphi(a)-\psi(\rho(a))|\le C\sigma L_t(a).
+\]
+
+Conversely a state of \(B\) already factors through the quotient.  Universal
+representations have weak-* dense normal state spaces, and the
+Monge--Kantorovich metric induces the weak-* topology; therefore the same
+bound holds for the restrictions of the one-level states of the projection
+pivot.  The height is at most \(C\sigma\).
+
+For the reverse reach take \(b=b^*\), \(L_B(b)\le1\), put
+\(c=\tau_B(b)1\), and set
+
+\begin{equation}\label{eq:QuantitativeP8-4-3}
+a=c+\frac{S_\sigma b-c}{1+Cs^{7/4}}.
+\end{equation}
+
+Then \(a=a^*\) and \(L_t(a)\le1\).  The centered Lip-ball has radius at
+most \(\pi\sqrt2\), so \eqref{eq:QuantitativeP8-3-5} gives
+
+\begin{equation}\label{eq:QuantitativeP8-4-4}
+\|\rho(a)-b\|
+ \le C\left(\sigma+s^{7/4}\right).
+\end{equation}
+
+With \(\sigma=R^{-1}\), \(s=Rh\), choose
+
+\begin{equation}\label{eq:QuantitativeP8-4-5}
+R\asymp h^{-7/11}.
+\end{equation}
+
+Then
+
+\begin{equation}\label{eq:QuantitativeP8-4-6}
+\lambda(\gamma_{t,B})\le Ch^{7/11}.
+\end{equation}
+
+Indeed \(R^{-1}=h^{7/11}\) and
+\((Rh)^{7/4}=h^{7/11}\).  The height proved above is \(O(\sigma)\), hence
+of the same order \(O(h^{7/11})\); no stronger \(O(h)\) height estimate is
+being used.
+
+\section{The module estimates over the quotient bridge}
+
+Assume first \(\nu\ne0\).  Work in the frame coordinates
+
+\[
+ E_t^{m,\nu}=p_tA_t^b,\qquad
+ \widetilde E_j=e_jB_j^b,\qquad e_j=\rho_j^{(b)}(p_{t_j}).
+\]
+
+In this section \(R\) is the module-smoothing radius.  It is independent of
+the base-lift radius used in \eqref{eq:QuantitativeP8-4-5}; the two scales coexist in the same
+bridge, and its length is the maximum of their two error bounds.
+
+\begin{lemma}[Quantitative parameter regularity of the frame]
+\label{lem:QuantitativeFrameRegularity}
+
+For \(t\) in the compact interval \(J\) used in Chapter 81, define
+\[
+ p_t=(\langle g_i(t),g_k(t)\rangle_t)_{i,k},\qquad
+ (C_{t,a})_{ik}
+   =\langle\nabla_{a,t}^0g_i(t),g_k(t)\rangle_t,\qquad
+ \omega_{t,a}=-p_tC_{t,a}p_t .
+\]
+For every coefficient weight \(s\) there is \(C_s\) such that
+\begin{equation}\label{eq:QuantitativeP8-5-0a}
+\sup_{t\in J}
+ \left(
+  \|\partial_t\widehat p_t\|_{1,s}
+  +\sum_{a=1}^2\|\partial_t\widehat\omega_{t,a}\|_{1,s}
+ \right)\le C_s.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:QuantitativeP8-5-0b}
+\|p_t-p_r\|_{1,s}
+ +\sum_a\|\omega_{t,a}-\omega_{r,a}\|_{1,s}
+ \le C_s|t-r|.
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+The explicit frame of Chapter 81 is
+\[
+ g_i(t)(x,\alpha)
+  =\mathbf1_{\{0\}}(\alpha)\psi_i(x/r_t),
+ \qquad r_t=m+\nu t.
+\]
+Since \(\inf_{t\in J}r_t>0\),
+\begin{equation}\label{eq:QuantitativeP8-5-0c}
+\partial_tg_i(t)(x,\alpha)
+ =-\mathbf1_{\{0\}}(\alpha)
+   \frac{\nu x}{r_t^2}\psi_i'(x/r_t),
+\end{equation}
+and the family on the right is bounded in every Schwartz seminorm.  The
+same is true after any fixed number of \(x\)-derivatives and polynomial
+multiplications.  The varying canonical connections are
+\[
+ \nabla_{1,t}^0=\frac1{2\pi}\frac d{dx},\qquad
+ \nabla_{2,t}^0=\frac{i\nu}{r_t}x ,
+\]
+so \(t\mapsto\nabla_{a,t}^0g_i(t)\) is \(C^1\) with first derivative in a
+bounded Schwartz set.
+
+For two such \(C^1\) Schwartz fields \(f_t,g_t\), the \((k,l)\)-coefficient
+of their module inner product is
+\[
+ c_{f_t,g_t}^t(k,l)
+ =\sum_{\alpha\in\mathbb Z_{|\nu|}}\int_{\mathbb R}
+ e^{-2\pi ik(x-m\alpha/\nu)}
+ g_t(x+lh_t,\alpha+l)\overline{f_t(x,\alpha)}\,dx ,
+\]
+where \(h_t=t+m/\nu\).  Differentiation under the integral produces exactly
+three terms: \(\partial_tg_t\), \(l\,\partial_xg_t\), and
+\(\partial_t f_t\).  Repeated integration by parts in \(x\), followed by
+\[
+ (1+|l|)^b
+ \le C_b(1+|x|)^b(1+|x+lh_t|)^b ,
+\]
+therefore gives, for every \(a,b\),
+\begin{equation}\label{eq:QuantitativeP8-5-0d}
+|\partial_tc_{f_t,g_t}^t(k,l)|
+ \le C_{a,b}(1+|k|)^{-a}(1+|l|)^{-b}
+\end{equation}
+uniformly in \(t\in J\).  Choosing \(a,b>s+2\) and summing proves the
+first estimate in \eqref{eq:QuantitativeP8-5-0a}, and the same argument applies entrywise to
+\(C_{t,a}\).
+
+It remains only to check that multiplication in \(A_t\) does not destroy
+the derivative estimate.  In coefficient coordinates twisted convolution
+has the form
+\[
+ (a*_tb)(u)=\sum_v a(v)b(u-v)\sigma_t(v,u-v),
+\]
+and
+\[
+ |\partial_t\sigma_t(v,u-v)|
+ \le C(1+|v|)(1+|u-v|).
+\]
+The submultiplicativity of the polynomial weights consequently gives
+\begin{equation}\label{eq:QuantitativeP8-5-0e}
+\|\partial_t(a*_tb)\|_{1,s}
+ \le C_s\bigl(
+  \|\partial_ta\|_{1,s+2}\|b\|_{1,s+2}
+ +\|a\|_{1,s+2}\|\partial_tb\|_{1,s+2}
+ +\|a\|_{1,s+2}\|b\|_{1,s+2}\bigr).
+\end{equation}
+Apply \eqref{eq:QuantitativeP8-5-0e} twice to \(-p_tC_{t,a}p_t\).  All higher weighted norms are
+uniformly bounded by \eqref{eq:QuantitativeP8-5-0d}, proving the estimate for \(\omega_{t,a}\).
+The fundamental theorem of calculus in the weighted \(\ell^1\)-spaces gives
+\eqref{eq:QuantitativeP8-5-0b}.
+\end{proof}
+
+For \(t=t_j\), coefficient periodization is contractive from \(\ell^1\) to
+the finite \(C^*\)-norm and agrees with \(\rho_j\) on \(A_{t_j}\).  Hence
+\begin{equation}\label{eq:QuantitativeP8-5-0f}
+\left\|
+  \mathcal P_j(\omega_{\theta,a})
+   -\rho_j^{(b)}(\omega_{t_j,a})
+ \right\|
+ \le C|\theta-t_j|.
+\end{equation}
+After the two corner contractions, the actual potential of Chapter 81 and
+the rational-parameter potential therefore differ by at most
+\(C|\theta-t_j|\).
+
+Use the corrected finite connections of Part VIII.  We first record the
+section used below, including its phases.  Write the ordered Weyl relation
+as
+
+\[
+ W^uW^l=\sigma(u,l)W^{u+l},
+\]
+
+and use the left regular convention
+
+\begin{equation}\label{eq:QuantitativeP8-5-1}
+\lambda_B(W_B^u)e_l=\sigma(u,l)e_{u+l}.
+\end{equation}
+
+Choose a nonnegative \(f\in C_c^\infty((-1,1)^2)\) with \(f(0)>0\), and
+put
+
+\begin{equation}\label{eq:QuantitativeP8-5-2}
+w_R(l)=c_Rf(l/R),\qquad \sum_lw_R(l)^2=1.
+\end{equation}
+
+All indices in \eqref{eq:QuantitativeP8-5-2} are centered representatives.  If
+\(4R<\min(K_j,L_j)\), the support does not wrap.  Define an isometry
+
+\[
+ V_R\xi=\sum_lw_R(l)e_l\otimes(W_{t_j}^l)^*\xi
+\]
+
+and
+
+\begin{equation}\label{eq:QuantitativeP8-5-3}
+\mathscr S_R(b)=V_R^*(\lambda_B(b)\otimes1)V_R.
+\end{equation}
+
+This map is UCP.  If \(u\) is centered, then \eqref{eq:QuantitativeP8-5-1} gives
+
+\begin{equation}\label{eq:QuantitativeP8-5-4}
+\begin{split}
+ \mathscr S_R(W_B^u)
+ &=\sum_lw_R(l+u)w_R(l)\sigma(u,l)
+       W_{t_j}^{u+l}(W_{t_j}^l)^*\\
+ &=a_R(u)W_{t_j}^u,
+ \qquad
+ a_R(u)=\sum_lw_R(l+u)w_R(l).
+\end{split}
+\end{equation}
+
+The second equality follows from
+\(\sigma(u,l)W^{u+l}(W^l)^*=W^u\).  Formula \eqref{eq:QuantitativeP8-5-4} also shows that the
+output is zero unless \(|u|_\infty<2R\).  No integer index outside the
+centered rectangle is identified with a low continuous frequency.
+
+Let \(J_R=\rho_j\mathscr S_R\).  The function \(a_R\) is the
+autocorrelation of \(w_R\), so \(J_R\) is the finite gauge average whose
+density is \(|\widehat w_R|^2\).  Poisson summation and the rapid decay of
+\(\widehat f\) give
+
+\begin{equation}\label{eq:QuantitativeP8-5-5}
+\|b-J_Rb\|\le \frac CR L_j^{\mathrm E}(b),
+ \qquad
+ 1-a_R(u)\le C\min\left\{1,\frac{|u|^2}{R^2}\right\}.
+\end{equation}
+
+The constants are uniform for \(R\ge R_0\) and
+\(16R<\min(K_j,L_j)\), where \(R_0\ge1\) depends only on \(f\).
+Indeed, Riemann sums give \(c_R\asymp R^{-1}\), and Poisson summation
+and rapid decay give, for every \(N\),
+\[
+ |\widehat w_R(g)|\le C_NR(1+R|g|_2)^{-N},
+ \qquad g\in G_j,
+\]
+where
+\(G_j=(\varepsilon_{j,1}\mathbb Z/2\pi\mathbb Z)
+\times(\varepsilon_{j,2}\mathbb Z/2\pi\mathbb Z)\),
+\(g\) is its centered angular representative, and the Fourier transform
+is the unnormalized sum.
+Its probability density is taken relative to normalized counting measure.
+The scaled grid has mesh \(R\varepsilon_{j,i}<\pi/8\) in each direction.
+Summing the displayed majorant over successive annuli, with \(N>3\), gives
+\[
+ \frac1{K_jL_j}\sum_{g\in G_j}|g|_2|\widehat w_R(g)|^2
+ \le \frac C R.
+\]
+The first estimate in \eqref{eq:QuantitativeP8-5-5} follows by integrating the action estimate
+against this probability density.  For the second, use
+
+\[
+ 1-a_R(u)=\frac12\sum_l|w_R(l+u)-w_R(l)|^2
+\]
+
+and the mean-value theorem; the trivial bound is used outside the support.
+
+For every UCP map \(F\), every unitary \(W\), and every \(z\), Stinespring's
+formula gives
+
+\begin{equation}\label{eq:QuantitativeP8-5-6}
+\|F(Wz)-F(W)F(z)\|
+ \le\|1-F(W)F(W)^*\|^{1/2}\|z\|.
+\end{equation}
+
+Combining \eqref{eq:QuantitativeP8-5-4}--\eqref{eq:QuantitativeP8-5-6}, for any fixed smooth coefficient matrix
+\(c=\sum c_uW^u\),
+
+\begin{equation}\label{eq:QuantitativeP8-5-7}
+\|\mathscr S_R(cz)-\mathscr S_R(c)\mathscr S_R(z)\|
+ \le\frac CR\left(\sum_u(1+|u|)\|c_u\|\right)\|z\|.
+\end{equation}
+
+The same estimate holds for columns and matrix amplifications.
+
+Let \(H_R^A\) denote averaging the continuous gauge action on
+\(A_{t_j}\) against the normalized Gaussian on \(\mathbb R^2\) of
+covariance \(R^{-2}I\).  This action does not descend through \(\rho_j\):
+the relation \(\rho_j(U^{K_j})=1\) is not preserved by arbitrary
+continuous gauge rotations.  We use only the continuous heat average and put
+
+\begin{equation}\label{eq:QuantitativeP8-5-8}
+Q_R=H_R^A\mathscr S_R:B_j^b\longrightarrow A_{t_j}^b,
+ \qquad P_R=\rho_j^{(b)}H_R^A:A_{t_j}^b\longrightarrow B_j^b.
+\end{equation}
+
+The maps \(\mathscr S_R,Q_R,P_R\) intertwine the actions of the finite
+gauge subgroup on their respective domains and codomains.  For
+\(\mathscr S_R\) this follows on each centered Weyl generator from \eqref{eq:QuantitativeP8-5-4};
+\(H_R^A\) commutes with the continuous gauge action, and \(\rho_j\)
+intertwines its restriction to the finite subgroup.  We impose
+\(16R<\min(K_j,L_j)\); this leaves enough room for the radius-\(2R\)
+Fourier window and both orders of multiplication by the radius-\(4R\)
+pivot used in the equivalent regular picture.
+
+We shall also use the following consequence.  If \(c\) belongs to a family
+bounded in every weighted \(\ell^1\)-coefficient norm and \(z\) is arbitrary,
+then
+\begin{equation}\label{eq:QuantitativeP8-5-8a}
+\|Q_R(\rho_j(c)z)-cQ_R(z)\|
+ \le \frac{C_c}{R}\|z\|.
+\end{equation}
+This is not a consequence of \eqref{eq:QuantitativeP8-5-7} alone.  Formula \eqref{eq:QuantitativeP8-5-4}, centered
+representatives, and \(16R<\min(K_j,L_j)\) give
+\begin{equation}\label{eq:QuantitativeP8-5-8b}
+\|\mathscr S_R(\rho_j(c))-c\|
+ \le \sum_{|u|_\infty<2R}|1-a_R(u)|\|c_u\|
+      +2\sum_{|u|_\infty\ge2R}\|c_u\|
+ \le \frac{C_c}{R}.
+\end{equation}
+The second sum also dominates all nontrivial aliases, whose indices have
+norm at least \(14R\); cocycle phases have modulus one.  Now decompose
+\begin{equation}\label{eq:QuantitativeP8-5-8c}
+\begin{split}
+ Q_R(\rho_j(c)z)-cQ_R(z)
+ ={}&H_R^A\!\left(\mathscr S_R(\rho_j(c)z)
+       -\mathscr S_R(\rho_j(c))\mathscr S_R(z)\right)\\
+ &+H_R^A\!\left((\mathscr S_R(\rho_j(c))-c)\mathscr S_R(z)\right)\\
+ &+H_R^A(c\mathscr S_R(z))-cH_R^A(\mathscr S_R(z)).
+\end{split}
+\end{equation}
+The first two lines are controlled by \eqref{eq:QuantitativeP8-5-7} and \eqref{eq:QuantitativeP8-5-8b}.  For the last,
+write the difference under the Gaussian integral as
+\[
+ \int g_R(u)\bigl(\alpha_u(c)-c\bigr)
+                 \alpha_u(\mathscr S_Rz)\,du .
+\]
+The action estimate and the first moment
+\(\int |u|g_R(u)\,du=C/R\) give the additional \(C_c/R\).
+Thus \eqref{eq:QuantitativeP8-5-8a} holds at every matrix and column level, uniformly for the
+smooth coefficient families used below.  Equivariance gives the same
+estimate after a finite elementary translate.
+
+\begin{lemma}[Two directed graph-ball estimates]
+\label{lem:QuantitativeDirectedGraphBalls}
+
+Put \(t=t_j\).  There are \(R_0\ge1\), \(j_0\), and \(C>0\) such
+that, whenever \(j\ge j_0\) and
+\(R_0\le R<\min(K_j,L_j)/16\), the following estimates hold for
+\(x\in\operatorname{dom}D_t\subseteq p_tA_t^b\) and
+\(y\in e_jB_j^b\).  The constant \(C\) is independent of \(j,R,x,y\).
+
+\begin{equation}\label{eq:QuantitativeP8-5-9}
+\|\rho_jQ_Ry-y\|\le C R^{-1}D_j(y),
+\end{equation}
+
+\begin{equation}\label{eq:QuantitativeP8-5-10}
+\|P_Rx-\rho_jx\|\le C R^{-1}D_t(x),
+\end{equation}
+
+\begin{equation}\label{eq:QuantitativeP8-5-11}
+D_j(e_jP_Rx)
+ \le D_t(x)+C\bigl(R^{-1}+\varepsilon_j+(R\varepsilon_j)^2\bigr)D_t(x),
+\end{equation}
+
+\begin{equation}\label{eq:QuantitativeP8-5-12}
+D_t(p_tQ_Ry)
+ \le D_j(y)+C\bigl(R^{-1}+\varepsilon_j+(R\varepsilon_j)^2\bigr)D_j(y).
+\end{equation}
+
+\end{lemma}
+\begin{proof}
+
+The ambient gauge seminorms are controlled by the graph norms.  Indeed, the
+exact recovery identities from Part VIII give, uniformly in \(j\),
+
+\begin{equation}\label{eq:QuantitativeP8-5-13}
+\max_{i,\eta}\|\Delta_{j,i}^\eta y\|\le C D_j(y),
+ \qquad \max_i\|\delta_ix\|\le C D_t(x).
+\end{equation}
+
+For clarity, the finite recovery identity is
+\[
+ \Delta_{j,i}^{\eta}y=\nabla_{j,i}^{\eta}y+
+ (\Delta_{j,i}^{\eta}e_j-\omega_{j,i}^{\eta})
+ \alpha_{j,i}^{\eta}(y).
+\]
+The differences of \(e_j=\rho_j^{(b)}(p_{t_j})\) are bounded by the
+uniform first derivatives of \(p_t\).  The potentials are uniformly
+bounded as well.  Since \(D_j\) controls both the connection terms and
+\(\|y\|\), this proves the first assertion of \eqref{eq:QuantitativeP8-5-13}.  The continuous
+identity \(\delta_i x=\nabla_i x+(\delta_i p_t-\omega_{t,i})x\)
+proves its second assertion.  Neither argument uses \eqref{eq:QuantitativeP8-5-9}.
+
+Put \(z=\mathscr S_Ry\) and
+\(C_{j,i}=(\Delta_{j,i}^++\Delta_{j,i}^-)/2\).  Finite-subgroup
+equivariance gives, with \(\varepsilon=\varepsilon_{j,i}\),
+\[
+ \frac{\alpha_{\varepsilon e_i}(z)-\alpha_{-\varepsilon e_i}(z)}
+ {2\varepsilon}=\mathscr S_R(C_{j,i}y).
+\]
+By \eqref{eq:QuantitativeP8-5-4}, \(z\) has Fourier support in \(|u|_\infty<2R\).
+Taylor's formula with integral remainder and Bernstein's inequality give
+\[
+ \|\delta_i z-\mathscr S_R(C_{j,i}y)\|
+ \le \frac{\varepsilon^2}{6}\|\delta_i^3z\|
+ \le \frac23(R\varepsilon)^2\|\delta_i z\|.
+\]
+These estimates hold in the column norm: the Banach-valued Bernstein
+inequality follows by applying the scalar inequality to every continuous
+linear functional of norm at most one.  The UCP map \(\mathscr S_R\)
+is completely contractive and hence contractive on columns.  Since
+\(16R<\min(K_j,L_j)\), we have \(R\varepsilon<\pi/8\), and therefore
+\[
+ \|\delta_i z\|\le (1-\pi^2/96)^{-1}\|C_{j,i}y\|
+ \le C D_j(y).
+\]
+Integration of the continuous action estimate against the Gaussian now gives
+\[
+ \|z-H_R^Az\|\le \frac CR D_j(y).
+\]
+Let \(J_R=\rho_j\mathscr S_R\).  Its averaging kernel in \eqref{eq:QuantitativeP8-5-5} has
+first moment \(O(R^{-1})\).  The same estimate applies to columns:
+telescoping along minimal coordinate paths in the finite gauge group gives
+\[
+ \|\beta_g(y)-y\|\le (|g_1|+|g_2|)
+       \max_{i,\eta}\|\Delta_{j,i}^{\eta}y\|,
+\]
+where \(g_i\) are centered angular coordinates.  Since
+\(|g_1|+|g_2|\le\sqrt2|g|_2\), integration and \eqref{eq:QuantitativeP8-5-13} give
+\(\|y-J_Ry\|\le CR^{-1}D_j(y)\).  Consequently,
+\[
+ \|y-\rho_jQ_Ry\|
+ \le\|y-J_Ry\|+\|\rho_j^{(b)}(z-H_R^Az)\|
+ \le \frac CR D_j(y).
+\]
+This proves \eqref{eq:QuantitativeP8-5-9} without descending the heat average to the quotient.
+On the continuous side, the Gaussian first moment and \eqref{eq:QuantitativeP8-5-13} give
+
+\[
+ \|\rho_jx-P_Rx\|=\|\rho_j(x-H_R^Ax)\|
+ \le \frac CRD_t(x),
+\]
+
+which proves \eqref{eq:QuantitativeP8-5-9}--\eqref{eq:QuantitativeP8-5-10}.
+
+It remains to prove \eqref{eq:QuantitativeP8-5-11}--\eqref{eq:QuantitativeP8-5-12}.  The quadratic term in \eqref{eq:QuantitativeP8-5-11} is not an
+assumption.  If
+\(g_R\) is the normalized Gaussian and
+
+\[
+ k_i^\eta(u)=\int_0^1g_R(u-\eta s\varepsilon_{j,i}e_i)\,ds,
+\]
+
+then, for \(|v|_2=1\),
+
+\begin{equation}\label{eq:QuantitativeP8-5-14}
+\int\left(\sum_i v_i^2k_i^\eta(u)^2\right)^{1/2}du
+ \le e^{(R\varepsilon_j)^2/2}.
+\end{equation}
+
+To prove \eqref{eq:QuantitativeP8-5-14}, use Cauchy--Schwarz with reference measure
+\(g_R(u)du\) and the exact identity
+
+\begin{equation}\label{eq:QuantitativeP8-5-15}
+\int\frac{g_R(u-sa)g_R(u-ta)}{g_R(u)}\,du
+ =e^{R^2st|a|^2}.
+\end{equation}
+
+For the reverse comparison, recall the bound
+\(\|\delta_i\mathscr S_Ry\|\le CD_j(y)\) just proved under the
+no-wrap condition.  The continuous heat average commutes with \(\delta_i\)
+and is contractive on columns, so
+\[
+ \|\delta_iQ_Ry\|
+ =\|H_R^A\delta_i\mathscr S_Ry\|
+ \le CD_j(y).
+\]
+It also preserves Fourier support.  Put
+\(C_{j,i}=(\Delta_{j,i}^++\Delta_{j,i}^-)/2\) and
+\(w=Q_Ry\).  Finite-subgroup equivariance gives the exact identity
+\[
+ Q_RC_{j,i}y
+ =\frac{\alpha_{\varepsilon_{j,i}e_i}(w)
+             -\alpha_{-\varepsilon_{j,i}e_i}(w)}{2\varepsilon_{j,i}}.
+\]
+Taylor's formula with integral remainder and the Banach-valued version of
+Lemma~\ref{lem:ScalarBernsteinInequality}, applied twice to
+\(\delta_iw\), therefore give
+\[
+ \|\delta_iw-Q_RC_{j,i}y\|
+ \le\frac{\varepsilon_{j,i}^2}{6}\|\delta_i^3w\|
+ \le\frac23(R\varepsilon_{j,i})^2\|\delta_iw\|
+ \le C(R\varepsilon_j)^2D_j(y).
+\]
+Thus
+
+\begin{equation}\label{eq:QuantitativeP8-5-16}
+\left\|
+ \delta_iQ_Ry-
+ Q_R\left(\frac{\Delta_{j,i}^+y+\Delta_{j,i}^-y}{2}\right)
+ \right\|
+ \le C(R\varepsilon_j)^2D_j(y),
+\end{equation}
+
+No additional absorption or limit \(R\varepsilon_j\to0\) is needed:
+the fixed bound \(R\varepsilon_j<\pi/8\) suffices for the earlier
+derivative estimate, and hence for \eqref{eq:QuantitativeP8-5-16} throughout the stated range.
+We now write the two connection comparisons without differentiating a small
+norm error.  Put \(p=p_{t_j}\), \(e=\rho_j^{(b)}(p)\), and define the
+rational-parameter corner potential
+\[
+ \widetilde\omega_{j,i}^\eta
+ =e\,\rho_j^{(b)}(\omega_{t_j,i})\alpha_{j,i}^\eta(e).
+\]
+If \(\omega_{j,i}^\eta\) is the actual potential of Chapter 81, then \eqref{eq:QuantitativeP8-5-0f}
+and the two corner contractions give
+\begin{equation}\label{eq:QuantitativeP8-5-17}
+r_{j,i}^\eta
+ =\omega_{j,i}^\eta-\widetilde\omega_{j,i}^\eta,
+ \qquad \|r_{j,i}^\eta\|\le Cd_j,\qquad d_j=|\theta-t_j|.
+\end{equation}
+Since \(t_j\) is a convergent,
+\begin{equation}\label{eq:QuantitativeP8-5-17a}
+d_j\le\frac1{q_jq_{j+1}}\le\frac1{q_j^2}
+      \le\frac{\varepsilon_j}{2\pi}.
+\end{equation}
+Thus every occurrence of \(d_j\) below is absorbed into
+\(C\varepsilon_j\).
+
+For \(x=px\), set \(z=P_Rx=\rho_j^{(b)}H_R^Ax\) and \(y=ez\).  The twisted
+product rule gives the exact identity
+\begin{equation}\label{eq:QuantitativeP8-5-18}
+\begin{split}
+ \nabla_{j,i}^\eta(y)
+ ={}&e\Delta_{j,i}^\eta z
+   +e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(z)\\
+  &+\widetilde\omega_{j,i}^\eta\alpha_{j,i}^\eta(z)
+   +r_{j,i}^\eta\alpha_{j,i}^\eta(z).
+\end{split}
+\end{equation}
+There is no derivative of \(ez-z\) in this formula.  Indeed,
+\begin{equation}\label{eq:QuantitativeP8-5-19}
+e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(e)=0,
+\end{equation}
+which follows by applying \(\Delta_{j,i}^\eta\) to \(e^2=e\) and
+multiplying on the left by \(e\).
+
+Let \(b_i=\delta_ip-\omega_{t_j,i}\).  The ambient recovery identity is
+\begin{equation}\label{eq:QuantitativeP8-5-20}
+\delta_ix=\nabla_{t_j,i}x+b_ix.
+\end{equation}
+Differentiation under the Gaussian integral gives
+\begin{equation}\label{eq:QuantitativeP8-5-21}
+\Delta_{j,i}^\eta z
+ =\rho_j^{(b)}\int_{\mathbb R^2}
+     k_i^\eta(u)\alpha_u(\delta_ix)\,du .
+\end{equation}
+Substituting \eqref{eq:QuantitativeP8-5-20} into \eqref{eq:QuantitativeP8-5-21} and then into \eqref{eq:QuantitativeP8-5-18} yields
+\begin{equation}\label{eq:QuantitativeP8-5-22}
+\nabla_{j,v}^\eta(y)
+ =e\rho_j^{(b)}\int_{\mathbb R^2}
+   \sum_i v_i k_i^\eta(u)\alpha_u(\nabla_{t_j,i}x)\,du
+   +E_{j,v}^\eta(x),
+\end{equation}
+where \(E_{j,v}^\eta=\sum_iv_iE_{j,i}^\eta\) and, exactly,
+\begin{equation}\label{eq:QuantitativeP8-5-23}
+\begin{split}
+ E_{j,i}^\eta(x)
+ ={}&e\rho_j^{(b)}\int k_i^\eta(u)\alpha_u(b_ix)\,du\\
+   &+e(\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(z)
+     +\widetilde\omega_{j,i}^\eta\alpha_{j,i}^\eta(z)
+     +r_{j,i}^\eta\alpha_{j,i}^\eta(z).
+\end{split}
+\end{equation}
+
+The four terms in \eqref{eq:QuantitativeP8-5-23} cancel at zero displacement.  This assertion is
+made first in the continuous algebra and is then carried through the
+quotient; in particular, no continuous element is multiplied by the
+finite projection.  More precisely,
+\begin{equation}\label{eq:QuantitativeP8-5-24}
+p b_ix+p(\delta_ip)x+p\omega_{t_j,i}x=0,
+\end{equation}
+because \(x=px\), \(p(\delta_ip)p=0\), and
+\(\omega_{t_j,i}=p\omega_{t_j,i}p\).  Subtract \eqref{eq:QuantitativeP8-5-24} from \eqref{eq:QuantitativeP8-5-23}.
+The fixed matrices \(p,\delta_ip,\omega_{t_j,i}\) have uniformly bounded
+weight-two coefficient norms.  The action displacement estimate, the first
+moment \(C/R\) of the Gaussian, and
+\[
+ \|z-\rho_j^{(b)}x\|\le \frac CRD_{t_j}(x),\qquad
+ \|\alpha_{j,i}^\eta(z)-z\|\le C\varepsilon_jD_{t_j}(x)
+\]
+then bound the first three differences by
+\(C(R^{-1}+\varepsilon_j)D_{t_j}(x)\).  The last term is bounded by
+\(Cd_jD_{t_j}(x)\) by \eqref{eq:QuantitativeP8-5-17}.  Therefore, uniformly in the sign and unit
+direction \(v\),
+\begin{equation}\label{eq:QuantitativeP8-5-25}
+\|E_{j,v}^\eta(x)\|
+ \le C(R^{-1}+\varepsilon_j+d_j)D_{t_j}(x).
+\end{equation}
+This estimate uses the cancellation \eqref{eq:QuantitativeP8-5-24}, not a derivative of a vector
+known only to be small in norm.
+
+For fixed \(u\), normalize the scalar vector
+\((v_ik_i^\eta(u))_{i=1}^2\) and use the directional definition of
+\(D_{t_j}\).  Integration and \eqref{eq:QuantitativeP8-5-14} give
+\begin{equation}\label{eq:QuantitativeP8-5-26}
+D_j(eP_Rx)
+ \le e^{(R\varepsilon_j)^2/2}D_{t_j}(x)
+     +C(R^{-1}+\varepsilon_j+d_j)D_{t_j}(x),
+\end{equation}
+Since \(R\varepsilon_j<\pi/8\), the elementary bound
+\(e^u\le 1+e^{\pi^2/128}u\) for \(0\le u\le\pi^2/128\)
+turns this into the forward graph-ball estimate, with a constant uniform
+throughout the stated no-wrap range.
+
+Conversely let \(y=ey\), put \(z=Q_Ry\), and \(x=pz\).  The exact finite
+ambient recovery formula is
+\begin{equation}\label{eq:QuantitativeP8-5-27}
+\Delta_{j,i}^\eta y
+ =\nabla_{j,i}^\eta y+
+   (\Delta_{j,i}^\eta e-\omega_{j,i}^\eta)
+       \alpha_{j,i}^\eta(y).
+\end{equation}
+Let \(C_{j,i}=(\Delta_{j,i}^++\Delta_{j,i}^-)/2\).  Equation \eqref{eq:QuantitativeP8-5-16} says
+\begin{equation}\label{eq:QuantitativeP8-5-28}
+\delta_i z=Q_RC_{j,i}y+S_{j,i}(y),\qquad
+ \|S_{j,i}(y)\|\le C(R\varepsilon_j)^2D_j(y).
+\end{equation}
+Using \eqref{eq:QuantitativeP8-5-27} in \eqref{eq:QuantitativeP8-5-28} and expanding
+\(\nabla_{t_j,i}(pz)=p\delta_i z+p(\delta_ip)z+\omega_{t_j,i}pz\)
+gives the exact decomposition
+\begin{equation}\label{eq:QuantitativeP8-5-29}
+\nabla_{t_j,v}(x)
+ =\frac12pQ_R\sum_{\eta\in\{+,-\}}
+       \sum_i v_i\nabla_{j,i}^\eta y+F_{j,v}(y).
+\end{equation}
+\begin{equation}\label{eq:QuantitativeP8-5-30}
+\begin{split}
+ F_{j,v}(y)
+ ={}&p\sum_i v_iS_{j,i}(y)\\
+ &+\frac12pQ_R\sum_{\eta,i}v_i
+   (\Delta_{j,i}^\eta e-\omega_{j,i}^\eta)
+       \alpha_{j,i}^\eta(y)\\
+ &+\sum_i v_i\bigl(p(\delta_ip)z+\omega_{t_j,i}pz\bigr).
+\end{split}
+\end{equation}
+
+We estimate the last two lines of \eqref{eq:QuantitativeP8-5-30} together.  Replace
+\(\omega_{j,i}^\eta\) by \(\widetilde\omega_{j,i}^\eta\), at cost
+\(Cd_jD_j(y)\) by \eqref{eq:QuantitativeP8-5-17}.  Equivariance of \(Q_R\), the
+multiplicative-domain estimate \eqref{eq:QuantitativeP8-5-7}, and
+\[
+ \left\|\Delta_{j,i}^\eta e-\rho_j^{(b)}(\delta_ip)\right\|
+ \le C\varepsilon_j
+\]
+show that
+\begin{equation}\label{eq:QuantitativeP8-5-31}
+\left\|
+ Q_R\bigl((\Delta_{j,i}^\eta e-\widetilde\omega_{j,i}^\eta)
+          \alpha_{j,i}^\eta(y)\bigr)
+ -(\delta_ip-\omega_{t_j,i})z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).
+\end{equation}
+Put \(\epsilon=\varepsilon_{j,i}\),
+\(\alpha^\eta=\alpha_{\eta\epsilon e_i}\), and
+\[
+ d_{\epsilon,i}^+p=\frac{\alpha_{\epsilon e_i}(p)-p}{\epsilon},
+ \qquad
+ d_{\epsilon,i}^-p=\frac{p-\alpha_{-\epsilon e_i}(p)}{\epsilon}.
+\]
+Then, exactly,
+\begin{equation}\label{eq:QuantitativeP8-5-31a}
+\Delta_{j,i}^\eta e=\rho_j(d_{\epsilon,i}^\eta p),\qquad
+ \widetilde\omega_{j,i}^\eta
+ =\rho_j\!\left(p\omega_{t_j,i}\alpha^\eta(p)\right).
+\end{equation}
+All twisted-product phases are retained inside the quotient homomorphism.
+The integral formulas
+\[
+ d_{\epsilon,i}^+p=\int_0^1\alpha_{s\epsilon e_i}(\delta_ip)\,ds,
+ \qquad
+ d_{\epsilon,i}^-p=\int_0^1\alpha_{-s\epsilon e_i}(\delta_ip)\,ds
+\]
+give uniform weighted coefficient bounds and
+\begin{equation}\label{eq:QuantitativeP8-5-31d}
+\|d_{\epsilon,i}^\eta p-\delta_ip\|_{1,0}\le C\epsilon.
+\end{equation}
+Applying \eqref{eq:QuantitativeP8-5-8a} to \(p\) and \(y=ey\) gives
+\begin{equation}\label{eq:QuantitativeP8-5-31e}
+\|(1-p)z\|\le\frac CRD_j(y).
+\end{equation}
+Equivariance and the derivative bound obtained above give
+\begin{equation}\label{eq:QuantitativeP8-5-31f}
+\|\alpha^\eta(z)-z\|\le C\epsilon D_j(y).
+\end{equation}
+Apply \eqref{eq:QuantitativeP8-5-8a} to
+\(c_\epsilon=p\omega_{t_j,i}\alpha^\eta(p)\) and
+\(\alpha_{j,i}^\eta(y)\).  Since
+\(c_\epsilon\alpha^\eta(z)=\omega_{t_j,i}\alpha^\eta(pz)\),
+\eqref{eq:QuantitativeP8-5-31e}--\eqref{eq:QuantitativeP8-5-31f} give
+\begin{equation}\label{eq:QuantitativeP8-5-31b}
+\left\|
+ Q_R(\widetilde\omega_{j,i}^\eta
+          \alpha_{j,i}^\eta(y))-\omega_{t_j,i}z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).
+\end{equation}
+Likewise, \eqref{eq:QuantitativeP8-5-8a} with \(d_{\epsilon,i}^\eta p\), followed by
+\eqref{eq:QuantitativeP8-5-31d}--\eqref{eq:QuantitativeP8-5-31f}, gives
+\begin{equation}\label{eq:QuantitativeP8-5-31c}
+\left\|
+ Q_R((\Delta_{j,i}^\eta e)\alpha_{j,i}^\eta(y))
+       -(\delta_ip)z
+ \right\|
+ \le C(R^{-1}+\varepsilon_j)D_j(y).
+\end{equation}
+Subtracting \eqref{eq:QuantitativeP8-5-31b} from \eqref{eq:QuantitativeP8-5-31c} proves \eqref{eq:QuantitativeP8-5-31}.
+The estimate \eqref{eq:QuantitativeP8-5-31e} is precisely
+\begin{equation}\label{eq:QuantitativeP8-5-32}
+\|(1-p)z\|\le \frac CRD_j(y).
+\end{equation}
+Since \(p(\delta_ip)p=0\) and \(\omega_{t_j,i}=p\omega_{t_j,i}p\), the
+sum of the limiting zero-order terms equals
+\begin{equation}\label{eq:QuantitativeP8-5-33}
+p(\delta_ip-\omega_{t_j,i})z
+ +p(\delta_ip)z+\omega_{t_j,i}pz
+ =2p(\delta_ip)(1-p)z+\omega_{t_j,i}(p-1)z,
+\end{equation}
+whose norm is \(O(R^{-1})D_j(y)\) by \eqref{eq:QuantitativeP8-5-32}.  Combining
+\eqref{eq:QuantitativeP8-5-28}, \eqref{eq:QuantitativeP8-5-31}, and \eqref{eq:QuantitativeP8-5-33} proves
+\begin{equation}\label{eq:QuantitativeP8-5-34}
+\|F_{j,v}(y)\|
+ \le C\bigl(R^{-1}+\varepsilon_j+d_j+
+            (R\varepsilon_j)^2\bigr)D_j(y).
+\end{equation}
+The principal term in \eqref{eq:QuantitativeP8-5-29} has norm at most \(D_j(y)\), since it is the
+average of the two signed directional connections followed by the
+contraction \(pQ_R\).  This proves the reverse graph-ball estimate.
+
+The recovery identities used above are prior algebraic identities and do
+not use modular convergence.  The forward calculation is first made on the
+smooth core.  If \(D_{t_j}(x)\le1\), projective mollification supplies
+smooth \(x_n\) with
+\begin{equation}\label{eq:QuantitativeP8-5-34a}
+x_n\longrightarrow x\quad\text{in module norm},\qquad
+ D_{t_j}(x_n)\le1.
+\end{equation}
+Its proof applies uniformly on the compact parameter interval because
+\(m+\nu t\) stays uniformly positive and the frame coefficients are
+uniformly smooth.  For fixed \(j,R\), \(x\mapsto e_jP_Rx\) is norm
+continuous, while \(D_j\) is norm continuous on the finite-dimensional
+target module.  Passing to the limit proves the forward estimate for every
+vector in the graph ball.
+
+For the reverse estimate no density assertion is needed.  The vector
+\(Q_Ry\) has finite continuous Fourier support, and multiplication by the
+smooth \(p_{t_j}\) puts \(p_{t_j}Q_Ry\) in the common smooth connection
+domain.  Thus the reverse calculation applies directly to every finite
+module vector.
+\end{proof}
+
+Take
+
+\begin{equation}\label{eq:QuantitativeP8-5-35}
+R\asymp \varepsilon_j^{-2/3}.
+\end{equation}
+
+Then the error in \eqref{eq:QuantitativeP8-5-9}--\eqref{eq:QuantitativeP8-5-12} is \(O(\varepsilon_j^{2/3})\).
+Normalize the two partners by the factors on the right of
+\eqref{eq:QuantitativeP8-5-11}--\eqref{eq:QuantitativeP8-5-12}.  Compactness of the
+two graph balls permits finite nets.  Use a net from each side and adjoin
+the partners of both nets.  The imprint is \(O(\varepsilon_j^{2/3})\).
+
+Under the amplified quotient bridge, the column bridge seminorm is simply
+the quotient norm.  If paired columns satisfy the two directed bounds by
+\(\varepsilon\), then, since their norms are at most one,
+
+\begin{equation}\label{eq:QuantitativeP8-5-36}
+\|\rho_j(\langle x,x'\rangle)-\langle y,y'\rangle\|
+ \le2\varepsilon.
+\end{equation}
+
+Thus the modular reach is \(O(\varepsilon_j^{2/3})\).  Together with \eqref{eq:QuantitativeP8-4-6},
+
+\begin{equation}\label{eq:QuantitativeP8-5-37}
+\lambda^\sharp(\gamma_{t_j,B_j})
+ \le C \varepsilon_j^{7/11}.
+\end{equation}
+
+We now treat the free case \(\nu=0\), rather than hiding it in the
+projective argument.  Here \(m>0\),
+\(E_t^{m,0}=A_t^m\), \(\widetilde E_j^{m,0}=B_j^m\), and the two D-norms
+are the maximum of the column norm and the full continuous, respectively
+finite, action seminorm.  Put
+\[
+ \eta=Cs^{7/4},\qquad Q=S_\sigma^{(m,1)}:B_j^m\longrightarrow A_{t_j}^m.
+\]
+Complete positivity makes \(Q\) a column contraction, and the
+matrix-level assertion of
+Proposition~\ref{prop:QuantitativeAlmostIsometricLift} gives
+\[
+ D_{t_j}^{m,0}(Q\xi)\le(1+\eta)D_j^{m,0}(\xi).
+\]
+Thus, for \(D_j^{m,0}(\xi)\le1\), the vector
+\[
+ z=\frac{Q\xi}{1+\eta}
+\]
+belongs to the continuous D-unit ball.  Equations \eqref{eq:QuantitativeP8-3-5} and
+\(\|Q\xi\|\le1\) yield
+\[
+\begin{split}
+ \|\rho_j^{(m,1)}(z)-\xi\|
+ &\le \|\rho_j^{(m,1)}Q\xi-\xi\|
+      +\frac{\eta}{1+\eta}\|\rho_j^{(m,1)}Q\xi\|\\
+ &\le C\sigma+\eta .
+\end{split}
+\]
+In the other direction, if \(D_{t_j}^{m,0}(x)\le1\), take
+\(\xi=\rho_j^{(m,1)}(x)\).  The quotient is a column contraction and a
+finite difference is an average of the corresponding continuous
+derivative, so \(D_j^{m,0}(\xi)\le1\), while the column bridge seminorm is
+zero.  Hence the two graph balls have imprint and directed column reach
+at most \(C(\sigma+\eta)\).  For two paired columns the identity
+\[
+\begin{split}
+ \rho_j(\langle x,x'\rangle)-\langle\xi,\xi'\rangle
+ ={}&\langle\rho_j^{(m,1)}x-\xi,\rho_j^{(m,1)}x'\rangle\\
+ &+\langle\xi,\rho_j^{(m,1)}x'-\xi'\rangle
+\end{split}
+\]
+and the unit norm bounds give twice the column error.  Thus the modular
+reach has the same order.  With the choice \eqref{eq:QuantitativeP8-4-5},
+\(\sigma+\eta=O(\varepsilon_j^{7/11})\), proving \eqref{eq:QuantitativeP8-5-37} also when
+\(\nu=0\).
+
+\section{Change of the rotation parameter}
+
+Put \(d=|t-\theta|\), and first suppose \(d>0\).  The two continuous
+modules are written in the common smooth frame of Part VIII as
+\(p_sA_s^b\), \(s\in\{t,\theta\}\).  Uniform smoothness of that frame on a
+compact parameter interval gives
+
+\begin{equation}\label{eq:QuantitativeP8-6-1}
+\|p_t-p_\theta\|_{1,2}
+ +\sum_i\|\omega_{t,i}-\omega_{\theta,i}\|_{1,1}
+ \le C d.
+\end{equation}
+
+Use the gauge-equivariant Gaussian maps
+\(\Phi_{\theta,t}\) and \(\Phi_{t,\theta}\).  Smooth graph-ball vectors by a
+fixed \(C^\infty\) positive approximate identity \(\mathcal H_R\) for the
+gauge action, rescaled to spatial width \(R^{-1}\), with
+
+\begin{equation}\label{eq:QuantitativeP8-6-2}
+R_d=d^{-1/2}.
+\end{equation}
+
+The first moment of the kernel is \(O(R_d^{-1})\).  Differentiating the
+kernel, rather than the possibly nonsmooth graph-ball vector, also gives
+
+\begin{equation}\label{eq:QuantitativeP8-6-3}
+\max_{i,k}\|\delta_i\delta_k\mathcal H_{R_d}x\|
+ \le C R_dD_s(x),\qquad
+ \max_i\|\delta_i\mathcal H_{R_d}x\|\le CD_s(x).
+\end{equation}
+
+These are the elementary convolution estimates
+\(\delta_i\mathcal H_Rx=(\delta_i\varphi_R)*x\), followed once more by
+integration by parts and the gauge-displacement bound
+\(\|\alpha_u(x)-x\|\le C|u|D_s(x)\).  Multiplication by the fixed smooth
+projection \(p_s\) preserves the bounds, adding only uniform lower-order
+terms.  The projective mollification calculation, with the constants in
+\eqref{eq:QuantitativeP8-6-1} uniform in \(s\), therefore gives, for \(D_s(x)\le1\), a normalized
+smooth vector \(x_{R_d}\in p_sA_s^b\) with
+
+\begin{equation}\label{eq:QuantitativeP8-6-4}
+D_s(x_{R_d})\le1,
+ \qquad \|x-x_{R_d}\|\le C R_d^{-1}=C\sqrt d.
+\end{equation}
+
+We next compare the two smoothed vectors and include the multiplication
+errors.  On a Weyl mode \(u\), Stinespring's formula for the Gaussian
+transport gives
+
+\begin{equation}\label{eq:QuantitativeP8-6-5}
+\|\Phi_{s,r}(W_s^uz)-\Phi_{s,r}(W_s^u)\Phi_{s,r}(z)\|
+ \le \sqrt{1-e^{-\pi d|u|^2}}\,\|z\|
+ \le\sqrt{\pi d}\,|u|\,\|z\|.
+\end{equation}
+
+Consequently, if \(c=\sum_uc_uW_s^u\) has finite weighted coefficient norm,
+
+\begin{equation}\label{eq:QuantitativeP8-6-6}
+\|\Phi_{s,r}(cz)-\Phi_{s,r}(c)\Phi_{s,r}(z)\|
+ \le C\sqrt d\left(\sum_u|u|\|c_u\|\right)\|z\|.
+\end{equation}
+
+Apply \eqref{eq:QuantitativeP8-6-6} to \(p_s,\delta_ip_s\), and \(\omega_{s,i}\), using \eqref{eq:QuantitativeP8-6-1}.
+Because the Gaussian maps commute with the canonical derivations and are
+completely contractive, direct expansion of
+\(p_s\delta_i+\omega_{s,i}\) yields, uniformly for every unit direction
+\(v\),
+
+\begin{equation}\label{eq:QuantitativeP8-6-7}
+\|\nabla_{r,v}(p_r\Phi_{s,r}^{(b)}x)\|
+ \le \|\nabla_{s,v}x\|+C\sqrt d\,D_s(x).
+\end{equation}
+For completeness, put \(F=\Phi_{s,r}^{(b)}\), \(p=p_s\), \(q=p_r\),
+\(z=F(x)\), and \(y=qz\).  From \(x=px\), \eqref{eq:QuantitativeP8-6-6}, and \eqref{eq:QuantitativeP8-6-1},
+\begin{equation}\label{eq:QuantitativeP8-6-7a}
+\|(1-q)z\|\le C\sqrt d\,\|x\|.
+\end{equation}
+The projection identity \(q(\delta_iq)q=0\) gives
+\begin{equation}\label{eq:QuantitativeP8-6-7b}
+\nabla_{r,i}y
+ =qF(\delta_ix)+q(\delta_iq)(1-q)z+\omega_{r,i}z.
+\end{equation}
+On the other hand,
+\begin{equation}\label{eq:QuantitativeP8-6-7c}
+F(\nabla_{s,i}x)=F(p\delta_ix)+F(\omega_{s,i}x).
+\end{equation}
+The ambient-difference recovery estimate bounds
+\(\|\delta_ix\|\le CD_s(x)\).  Apply \eqref{eq:QuantitativeP8-6-6} to the two products in
+\eqref{eq:QuantitativeP8-6-7c}, and use
+\(\|F(p)-q\|+\|F(\omega_{s,i})-\omega_{r,i}\|\le Cd\).
+This proves
+\begin{equation}\label{eq:QuantitativeP8-6-7d}
+\|\nabla_{r,i}y-qF(\nabla_{s,i}x)\|
+ \le C\sqrt d\,D_s(x),
+\end{equation}
+and taking the same real directional combination before norms proves
+\eqref{eq:QuantitativeP8-6-7}.
+
+The same calculation with \(s,r\) interchanged proves the reverse
+inequality.  Thus division by \(1+C\sqrt d\) produces partners in the two
+graph-unit balls, and \eqref{eq:QuantitativeP8-6-3}--\eqref{eq:QuantitativeP8-6-7} make the two directed module errors
+\(O(\sqrt d)\).
+
+For clarity, we now construct the bridge that measures those partners.
+Represent both rotation algebras by their faithful left regular
+representations on \(\ell^2(\mathbb Z^2)\).  Choose a diagonal smooth pivot
+\(\Omega_{R_d}\) which is one on the radius-\(2R_d\) block, is supported in
+the radius-\(4R_d\) block, and satisfies
+
+\begin{equation}\label{eq:QuantitativeP8-6-8}
+\|[\Omega_{R_d},\lambda_s(a)]\|
+ \le C R_d^{-1}L_s(a).
+\end{equation}
+
+Fourier inversion of the smooth cutoff proves \eqref{eq:QuantitativeP8-6-8}: conjugation by
+\(e^{iy\cdot X/R_d}\) is the gauge action at \(y/R_d\), and integration of
+\(|y|\,|\widehat\psi(y)|\) gives the displayed constant.
+
+No finite Fourier support is used from this point on.  If
+\(a_R=\mathcal H_{R_d}a\), differentiation of the regular Weyl phases and
+of the Gaussian parameter transport gives
+\begin{equation}\label{eq:QuantitativeP8-6-9}
+\frac d{dr}\bigl(\lambda_r(\Phi_{s,r}a_R)\Omega_{R_d}\bigr)
+ =\left[
+   \lambda_r\!\left(
+       \operatorname{sgn}(r-s)\frac\pi2
+          (\delta_1^2+\delta_2^2)a_r
+                    -i\pi\delta_1\delta_2a_r\right)
+   +2\pi\lambda_r(\delta_2a_r)X_1
+  \right]\Omega_{R_d},
+\end{equation}
+where \(a_r=\Phi_{s,r}a_R\).  Formula \eqref{eq:QuantitativeP8-6-3}, complete contractivity of
+\(\Phi_{s,r}\), and \(\|X_1\Omega_{R_d}\|\le4R_d\) bound the right-hand
+side by \(CR_dL_s(a)\).  Approximation by Fourier polynomials in the
+two-derivative graph norm justifies \eqref{eq:QuantitativeP8-6-9} for \(a_R\); hence integration in
+the parameter gives
+
+\begin{equation}\label{eq:QuantitativeP8-6-10}
+\|\bigl(\lambda_s(a_R)-\lambda_r(\Phi_{s,r}a_R)\bigr)
+       \Omega_{R_d}\|
+ \le C dR_d L_s(a)=C\sqrt d\,L_s(a).
+\end{equation}
+The derivative is taken on the open segment between \(s\) and \(r\).
+There \(\operatorname{sgn}(r'-s)\) is constant; the possible
+nondifferentiability of \(|r'-s|\) at the initial endpoint has measure
+zero and does not affect the integral.  The sign is essential: it is the
+derivative of the heat factor
+\(\exp(-\pi|r'-s||u|^2/2)\).  Reversing the direction reverses precisely
+this heat term and leaves the norm estimate unchanged.
+
+The first-moment estimate changes \(a\) to \(a_R\) by at most \(C/R_d\)
+and preserves its Lip bound.  Thus \eqref{eq:QuantitativeP8-6-8}--\eqref{eq:QuantitativeP8-6-10}, with the two smoothing
+errors included, apply to the entire Lip-unit balls in both directions.
+This also answers the support objection: multiplication by \(p_s\) may
+create an infinite Fourier tail, but the proof uses the derivative bounds
+\eqref{eq:QuantitativeP8-6-3}, not a finite-support assertion.
+
+For a smoothed graph-ball vector \(x=p_sx\), put
+\(z=\Phi_{s,r}^{(b)}x\), \(y=p_rz\), and
+\(\Omega_b=I_b\otimes\Omega_{R_d}\).  The corner error is
+\begin{equation}\label{eq:QuantitativeP8-6-10a}
+\begin{split}
+ (1-p_r)z
+ ={}&(1-p_r)\bigl(\Phi_{s,r}^{(b)}(p_sx)
+       -\Phi_{s,r}^{(b)}(p_s)\Phi_{s,r}^{(b)}(x)\bigr)\\
+ &+(1-p_r)\bigl(\Phi_{s,r}^{(b)}(p_s)-p_r\bigr)
+       \Phi_{s,r}^{(b)}(x),
+\end{split}
+\end{equation}
+and is \(O(\sqrt d)\|x\|\) by \eqref{eq:QuantitativeP8-6-6} and weighted parameter regularity.
+The represented-column difference splits as
+\begin{equation}\label{eq:QuantitativeP8-6-10b}
+\begin{split}
+ \lambda_s^{(b)}(x)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(y)
+ ={}&\bigl(\lambda_s^{(b)}(x)
+       -\lambda_r^{(b)}(z)\bigr)\Omega_{R_d}\\
+ &+\bigl(\lambda_r^{(b)}(z)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(z)\bigr)\\
+ &+\Omega_b\lambda_r^{(b)}((1-p_r)z).
+\end{split}
+\end{equation}
+Equations \eqref{eq:QuantitativeP8-6-8}, \eqref{eq:QuantitativeP8-6-10}, and \eqref{eq:QuantitativeP8-6-10a} give
+
+\begin{equation}\label{eq:QuantitativeP8-6-11}
+\|\lambda_s^{(b)}(x)\Omega_{R_d}
+       -\Omega_b\lambda_r^{(b)}(y)\|
+ \le C\sqrt d\,D_s(x).
+\end{equation}
+
+After division by \(1+C\sqrt d\), the additional bridge error is at most
+\(C\sqrt d\), because \(D_s(x)\le1\) also implies \(\|x\|\le1\).
+
+The opposite order is essential.  Write
+\[
+ X=\lambda_s^{(b)}(x),\qquad Y=\lambda_r^{(b)}(y),\qquad
+ \Omega_b=I_b\otimes\Omega_{R_d}.
+\]
+For a rectangular column, write
+\([\,\Omega_b,X\,]=\Omega_bX-X\Omega_{R_d}\).
+The ambient-difference recovery estimate gives
+\(\max_iL_s(x_i)\le CD_s(x)\), and \eqref{eq:QuantitativeP8-6-7} gives the same bound for \(y\).
+Applying \eqref{eq:QuantitativeP8-6-8} entrywise therefore yields
+\begin{equation}\label{eq:QuantitativeP8-6-12}
+\|[\Omega_b,X]\|+\|[\Omega_b,Y]\|\le \frac C{R_d}.
+\end{equation}
+Since
+\[
+ \Omega_bX-Y\Omega_{R_d}
+ =[\Omega_b,X]+(X\Omega_{R_d}-\Omega_bY)+[\Omega_b,Y],
+\]
+\eqref{eq:QuantitativeP8-6-11}--\eqref{eq:QuantitativeP8-6-12} prove the second directed column estimate
+\begin{equation}\label{eq:QuantitativeP8-6-13}
+\|\Omega_bX-Y\Omega_{R_d}\|\le C\sqrt d\,D_s(x).
+\end{equation}
+
+To verify height rather than assume it, use the same fixed profile as in
+\eqref{eq:QuantitativeP8-5-2}.  For a real nonnegative
+\(f\in C_c^\infty((-1,1)^2)\), \(f(0)>0\), put
+\begin{equation}\label{eq:QuantitativeP8-6-13a}
+w_R(k)=c_Rf(k/R),\qquad
+ c_R^{-2}=\sum_{k\in\mathbb Z^2}f(k/R)^2.
+\end{equation}
+Riemann sums give \(cR^{-1}\le c_R\le CR^{-1}\).  Its support lies in
+the radius-\(2R\) block where the pivot is one.  If
+\(a_R(u)=\sum_kw_R(k+u)w_R(k)\), then
+\[
+ 1-a_R(u)=\frac12\sum_k|w_R(k+u)-w_R(k)|^2,
+\]
+and the mean-value theorem gives
+\begin{equation}\label{eq:QuantitativeP8-6-13b}
+|1-a_R(u)|\le C\min\{1,|u|^2/R^2\}.
+\end{equation}
+Poisson summation gives, for every \(N\),
+\[
+ |\widehat w_R(z)|
+ \le C_NR(1+R\,d_{\mathbb T^2}(z,0))^{-N}.
+\]
+Parseval and rescaling in polar coordinates therefore give
+\begin{equation}\label{eq:QuantitativeP8-6-13c}
+\int_{\mathbb T^2}d_{\mathbb T^2}(z,0)
+             |\widehat w_R(z)|^2\,dz\le\frac CR.
+\end{equation}
+
+Take \(R=R_d\).  On the standard right Hilbert \(A_s\)-module define
+\[
+ V_sa=\sum_lw_{R_d}(l)e_l\otimes(W_s^l)^*a
+\]
+and
+\begin{equation}\label{eq:QuantitativeP8-6-14}
+\begin{split}
+ \Psi_s(T)&=V_s^*(T\otimes1)V_s\\
+ &=\sum_{k,l}\overline{w_{R_d}(k)}w_{R_d}(l)
+  \langle Te_l,e_k\rangle\,W_s^k(W_s^l)^*.
+\end{split}
+\end{equation}
+Because scalar Hilbert-space inner products are linear in the first
+variable, \eqref{eq:QuantitativeP8-6-14} is linear in \(T\), and its Stinespring form makes it UCP.
+Normalization gives \(V_s^*V_s=1\), while support in the flat part gives
+\(\Psi_s(\Omega_{R_d})=\Psi_s(\Omega_{R_d}^2)=1\).  On a Weyl word,
+\begin{equation}\label{eq:QuantitativeP8-6-15}
+\Psi_s(\lambda_s(W_s^u))=a_{R_d}(u)W_s^u,
+ \qquad |1-a_{R_d}(u)|\le C\min\{1,|u|^2/R_d^2\}.
+\end{equation}
+The regular matrix coefficient vanishes unless \(k=l+u\), and the cocycle
+identity reduces the algebra factor to \(W_s^u\).  Equivalently,
+\(\Psi_s\lambda_s\) is gauge averaging against
+\(|\widehat w_{R_d}|^2\), so
+\begin{equation}\label{eq:QuantitativeP8-6-15a}
+\|\Psi_s(\lambda_s(a))-a\|\le\frac C{R_d}L_s(a).
+\end{equation}
+For every endpoint state \(\varphi\), the state
+\(\varphi\circ\Psi_s\) is a one-level state and its endpoint restriction
+is within \(C/R_d\) of \(\varphi\).
+Equations \eqref{eq:QuantitativeP8-6-8}--\eqref{eq:QuantitativeP8-6-10} and \eqref{eq:QuantitativeP8-6-14}--\eqref{eq:QuantitativeP8-6-15} prove that both base reach and
+height are
+\(O(\sqrt d)\).
+
+Finally use the finitely many normalized partners obtained above as anchors
+and co-anchors.  The product-inner-product estimate now uses both orders,
+not merely \eqref{eq:QuantitativeP8-6-11}.  For two paired columns write \(X,Y\) and \(X',Y'\) as
+above.  If each of the four errors in \eqref{eq:QuantitativeP8-6-11} and \eqref{eq:QuantitativeP8-6-13} is at most
+\(\varepsilon\), then
+
+\begin{equation}\label{eq:QuantitativeP8-6-16}
+\begin{split}
+ X^*X'\Omega_{R_d}-\Omega_{R_d}Y^*Y'
+  ={}&X^*(X'\Omega_{R_d}-\Omega_bY')\\
+    &+(X^*\Omega_b-\Omega_{R_d}Y^*)Y'.
+\end{split}
+\end{equation}
+
+The second parenthesis is the adjoint of
+\(\Omega_bX-Y\Omega_{R_d}\).  Since \(D\)-unit vectors have norm at most
+one, \eqref{eq:QuantitativeP8-6-16} gives
+\begin{equation}\label{eq:QuantitativeP8-6-17}
+\operatorname{bn}(\langle x,x'\rangle,
+                    \langle y,y'\rangle)\le2\varepsilon.
+\end{equation}
+The \(M_2\)-counterexample to the one-sided assertion does not satisfy the
+second estimate \eqref{eq:QuantitativeP8-6-13}, so it no longer applies.
+
+The graph-ball approximation \eqref{eq:QuantitativeP8-6-4} bounds the imprint, \eqref{eq:QuantitativeP8-6-7},
+\eqref{eq:QuantitativeP8-6-11}--\eqref{eq:QuantitativeP8-6-13}, and \eqref{eq:QuantitativeP8-6-17} bound the modular reach, while
+\eqref{eq:QuantitativeP8-6-8}--\eqref{eq:QuantitativeP8-6-10} and \eqref{eq:QuantitativeP8-6-14}--\eqref{eq:QuantitativeP8-6-15} bound the base length.
+Thus
+
+\begin{equation}\label{eq:QuantitativeP8-6-18}
+\lambda^\sharp(\gamma_{\theta,t}^{m,\nu})
+ \le C\sqrt{|t-\theta|}.
+\end{equation}
+
+When \(d=0\) use the identity bridge.  Every estimate in this section is at
+a continuous parameter, so no finite-grid recovery lemma is being used in
+\eqref{eq:QuantitativeP8-6-18}.
+
+\section{The quantitative bounds}
+
+We first combine the two bridges to obtain the upper bound.  We then
+derive an intrinsic lower bound from the dimension of the finite base
+algebra and state the resulting two-sided estimate.
+
+\begin{proof}[Proof of Theorem~\ref{thm:QuantitativePartVIIIUpperBound}]
+
+Compose the bridge in \eqref{eq:QuantitativeP8-6-18} with the bridge in \eqref{eq:QuantitativeP8-5-37}.  A two-bridge chain
+is a modular trek, and its length is the sum of its bridge lengths.  Hence
+
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \le C\left(\sqrt{d_j}+\varepsilon_j^{7/11}\right),
+\]
+
+which is \eqref{eq:QuantitativePartVIIIMainUpper}.  The arithmetic
+substitutions made after the statement of
+Theorem~\ref{thm:QuantitativePartVIIIUpperBound} prove its two consequences.
+\end{proof}
+
+We now prove a lower estimate which is independent of the particular
+bridges used above.  It comes from the metric dimension of the Fourier
+Lip-ball and the finite real dimension of the approximating base algebra.
+The argument does not assert that either exponent obtained in this section
+is optimal.
+
+For a compact quantum metric space \((A,L)\), let \(r_A\) denote its radius
+and put
+\[
+ \mathcal D(A,L)
+ =\{a\in A_{\mathrm{sa}}:L(a)\leq1,\ \|a\|\leq r_A\}.
+\]
+This is the compact balanced set used in Li's order-unit quantum
+Gromov--Hausdorff distance
+\cite[Definition~4.2]{Li2006OrderUnit}.
+
+\begin{lemma}[Width of a finite-dimensional ball]
+\label{lem:PartVIIIFiniteDimensionalWidth}
+Let \(E\) be a real normed space of dimension \(M\), let
+\(\iota:E\to V\) be a linear isometry into a real normed space, and let
+\(F\subseteq V\) be a linear subspace of dimension strictly smaller than
+\(M\).  Then
+\[
+ \sup_{\|x\|\leq1}\operatorname{dist}(\iota(x),F)\geq1.
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose instead that the displayed supremum is strictly smaller than one,
+and choose \(c<1\) larger than it.  For every \(x\) in the unit sphere
+\(S_E\), choose \(y_x\in F\) with
+\(\|\iota(x)-y_x\|<c\), choosing \(y_{-x}=-y_x\).  The open sets
+\[
+ U_x=\{z\in S_E:\|\iota(z)-y_x\|<c\}
+\]
+form an antipodally symmetric cover of \(S_E\).  Compactness gives a finite
+subcover indexed by pairs \(i,-i\), with
+\(U_{-i}=-U_i\) and \(y_{-i}=-y_i\).
+
+Choose a partition of unity \((\phi_i)_i\) subordinate to this finite
+cover and symmetrize it by
+\[
+ \rho_i(z)=\frac{\phi_i(z)+\phi_{-i}(-z)}2.
+\]
+Then \(\sum_i\rho_i=1\),
+\(\rho_{-i}(-z)=\rho_i(z)\), and
+\(\rho_i(z)>0\) implies \(z\in U_i\).  Hence
+\[
+ f(z)=\sum_i\rho_i(z)y_i
+\]
+is a continuous odd map from \(S_E\) to \(F\), and
+\[
+ \|\iota(z)-f(z)\|
+ \leq\sum_i\rho_i(z)\|\iota(z)-y_i\|<c<1.
+\]
+Since \(\|\iota(z)\|=1\), the map \(f\) never vanishes.  After choosing
+linear coordinates on \(E\) and \(F\), this gives a continuous odd map
+from \(S^{M-1}\) to \(\mathbb R^{\dim F}\setminus\{0\}\), contradicting
+the Borsuk--Ulam theorem because \(\dim F<M\); see
+\cite[Section~2.1]{Matousek2008BorsukUlam}.  Thus the claimed supremum is
+at least one.
+\end{proof}
+
+For \(R\in\mathbb N\), let
+\begin{equation}\label{eq:PartVIIIFourierWidthSpace}
+ E_R=\left\{
+  a\in(A_\theta)_{\mathrm{sa}}:
+  a=\sum_{|k_1|,|k_2|\leq R}a_kW^k,\quad \tau(a)=0
+ \right\}.
+\end{equation}
+The Fourier window in \eqref{eq:PartVIIIFourierWidthSpace} is
+\(*\)-stable and has complex dimension \((2R+1)^2\).  The self-adjoint
+part of a finite-dimensional \(*\)-stable complex vector space has real
+dimension equal to its complex dimension, and the trace-zero condition
+removes one real dimension.  Therefore
+\begin{equation}\label{eq:PartVIIIFourierWidthDimension}
+ \dim_{\mathbb R}E_R=(2R+1)^2-1.
+\end{equation}
+
+\begin{lemma}[A Fourier ball inside the order-unit ball]
+\label{lem:PartVIIIFourierBallInOrderUnitBall}
+For every \(R\geq1\),
+\[
+ \frac1{\sqrt2R}\{a\in E_R:\|a\|\leq1\}
+ \subseteq\mathcal D(A_\theta,L_\theta).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(a\in E_R\), the Banach-valued trigonometric polynomial
+\(t\mapsto\gamma_{e^{it},1}(a)\) has degree at most \(R\).  Applying
+Lemma~\ref{lem:ScalarBernsteinInequality} after an arbitrary norm-one
+functional gives
+\[
+ \|\delta_1(a)\|\leq R\|a\|.
+\]
+The same argument in the second coordinate gives
+\(\|\delta_2(a)\|\leq R\|a\|\).  Proposition
+\ref{prop:InfinitesimalActionLipNorm} now yields
+\[
+ L_\theta(a)
+ =\sup_{|v|_2=1}\|v_1\delta_1(a)+v_2\delta_2(a)\|
+ \leq\sqrt2R\|a\|.
+\]
+
+It remains to check the norm cutoff in \(\mathcal D(A_\theta,L_\theta)\).
+Put \(h=(U+U^*)/2\).  Proposition
+\ref{prop:RotationMonomialLipNorm} and the triangle inequality give
+\(L_\theta(h)\leq1\).  The gauge action rotates \(U\), so its nonempty
+spectrum is invariant under every rotation and hence equals \(\mathbb T\).
+Thus \(\sigma(h)=[-1,1]\), and
+\[
+ \inf_{c\in\mathbb R}\|h-c1\|=1.
+\]
+The quotient-norm characterization of the radius gives \(r_{A_\theta}\geq1\).
+Since \((\sqrt2R)^{-1}\leq1\), both defining inequalities of
+\(\mathcal D(A_\theta,L_\theta)\) hold.
+\end{proof}
+
+\begin{theorem}[Intrinsic dimensional lower bound]
+\label{thm:QuantitativePartVIIILowerBound}
+For every \(j\) such that \(0<p_j<q_j\) and \(q_j\geq2\),
+\begin{equation}\label{eq:QuantitativePartVIIILowerBound}
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \geq \frac1{6\sqrt2}\,q_j^{-2}.
+\end{equation}
+The constant is independent of \(m\) and \(\nu\).
+\end{theorem}
+
+\begin{proof}
+Set
+\[
+ D_j=\dim_{\mathbb C}B_j=K_jL_j=p_jq_j^3.
+\]
+The equality follows either from the canonical basis of the finite twisted
+group algebra or from the faithful representation proved in
+Lemma~\ref{lem:GeneralFiniteSamplingGroup}.  Since a finite-dimensional
+complex \(C^*\)-algebra is the real direct sum of its self-adjoint part and
+\(i\) times that part,
+\[
+ \dim_{\mathbb R}(B_j)_{\mathrm{sa}}=D_j.
+\]
+Choose
+\begin{equation}\label{eq:PartVIIILowerWindowRadius}
+ R_j=\min\{R\geq1:(2R+1)^2-1>D_j\}.
+\end{equation}
+
+Consider any real normed space \(V\) and any linear isometric embeddings
+\[
+ h_\theta:(A_\theta)_{\mathrm{sa}}\longrightarrow V,
+ \qquad
+ h_j:(B_j)_{\mathrm{sa}}\longrightarrow V
+\]
+admissible in the definition of \(\operatorname{dist}_{\mathrm{oq}}\).
+By \eqref{eq:PartVIIIFourierWidthDimension}, the choice
+\eqref{eq:PartVIIILowerWindowRadius}, and
+Lemma~\ref{lem:PartVIIIFiniteDimensionalWidth},
+\[
+ \sup_{\substack{a\in E_{R_j}\\\|a\|\leq1}}
+ \operatorname{dist}\left(
+  h_\theta\left(\frac{a}{\sqrt2R_j}\right),
+  h_j((B_j)_{\mathrm{sa}})
+ \right)
+ \geq\frac1{\sqrt2R_j}.
+\]
+Lemma~\ref{lem:PartVIIIFourierBallInOrderUnitBall} puts all the displayed
+points in \(h_\theta(\mathcal D(A_\theta,L_\theta))\), whereas
+\(h_j(\mathcal D(B_j,L_j^{\mathrm E}))
+ \subseteq h_j((B_j)_{\mathrm{sa}})\).  Thus every
+admissible common embedding satisfies
+\[
+ \operatorname{Haus}_V\left(
+  h_\theta(\mathcal D(A_\theta,L_\theta)),
+  h_j(\mathcal D(B_j,L_j^{\mathrm E}))
+ \right)
+ \geq\frac1{\sqrt2R_j}.
+\]
+Taking the infimum in Li's definition gives
+\begin{equation}\label{eq:PartVIIILowerOrderUnitDistance}
+ \operatorname{dist}_{\mathrm{oq}}(A_\theta,B_j)
+ \geq\frac1{\sqrt2R_j}.
+\end{equation}
+
+Li's comparison
+\cite[Proposition~4.8]{Li2006OrderUnit} and the comparison between
+Rieffel's quantum Gromov--Hausdorff distance and the bridge propinquity
+\cite[Corollary~6.4]{Latremoliere2016Propinquity} give
+\[
+ \operatorname{dist}_{\mathrm{oq}}
+ \leq3\operatorname{dist}_{\mathrm q}
+ \leq6\Lambda.
+\]
+Moreover every modular trek has an underlying base trek, and
+\eqref{eq:RightModularBridgeLength} shows term by term that the latter has
+no greater length.  Hence
+\[
+ \Lambda(A_\theta,B_j)
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right).
+\]
+Together with \eqref{eq:PartVIIILowerOrderUnitDistance}, this proves
+\[
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \geq\frac1{6\sqrt2R_j}.
+\]
+
+Finally, \((2R+1)^2-1=4R(R+1)\), so minimality in
+\eqref{eq:PartVIIILowerWindowRadius} gives
+\[
+ R_j\leq\frac{\sqrt{D_j+1}+1}{2}.
+\]
+Since \(0<p_j<q_j\), one has
+\(D_j+1=p_jq_j^3+1\leq q_j^4\), and therefore
+\[
+ R_j\leq\frac{q_j^2+1}{2}\leq q_j^2.
+\]
+Substitution gives \eqref{eq:QuantitativePartVIIILowerBound}.
+\end{proof}
+
+\begin{corollary}[The proved quantitative range]
+\label{cor:QuantitativePartVIIITwoSidedRange}
+There are \(c,C>0\) and \(j_0\) such that, for \(j\geq j_0\),
+\begin{equation}\label{eq:QuantitativePartVIIITwoSidedRange}
+ c q_j^{-2}
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \leq
+ C\left((q_jq_{j+1})^{-1/2}+q_j^{-14/11}\right).
+\end{equation}
+If \(q_{j+1}\geq c_0q_j^{3/2}\) along a subsequence, then on that
+subsequence
+\begin{equation}\label{eq:QuantitativePartVIIIConditionalRange}
+ c q_j^{-2}
+ \leq
+ \Lambda^{\mathrm{mod}}
+ \left(\widetilde\Omega_j^{m,\nu},\Omega_\theta^{m,\nu}\right)
+ \leq C_{c_0}q_j^{-5/4}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The lower estimate is
+Theorem~\ref{thm:QuantitativePartVIIILowerBound}; the two upper estimates
+are the corresponding assertions of
+Theorem~\ref{thm:QuantitativePartVIIIUpperBound}.
+\end{proof}
+
+\begin{remark}
+Equations \eqref{eq:QuantitativePartVIIITwoSidedRange} and
+\eqref{eq:QuantitativePartVIIIConditionalRange} are proved ranges, not
+matching asymptotics.  In particular, neither exponent is asserted to be
+optimal.
+\end{remark}
 
 \part{Curvature, Yang--Mills Theory, and Finite Approximation}
 \label{part:YangMillsTheory}
@@ -44388,14 +46261,19 @@ Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum} will be reinterpreted as
 the constant-curvature minimum in a genuine Yang--Mills problem, rather than
 reproved under a new name.
 
-The second half will ask what survives under finite approximation.  That is
-a separate problem: convergence of modules and connections does not by
-itself imply convergence of curvature or of a quadratic energy.  Accordingly,
-no variational convergence statement will be used before its curvature,
-trace and compactness estimates have been proved.  This separation between
-the classical theory and the finite approximation problem is deliberate; it
-will make clear which conclusions come from the established theory and which
-require new arguments.
+The second half studies a finite plaquette action on the sampled projective
+modules. An oscillating example first separates control of graph norms from
+control of curvature. We then prove consistency, an exact finite minimum,
+and a lower bound under strong potential \(L^2\) convergence. Recovery on
+the \(H^1\) configuration space gives variational convergence modulo
+\(H^2\) gauge. A separate holonomy argument proves uniform stability of
+the finite minima and compactness of every quasi-minimizing sequence, for
+all fixed positive classes, including nonprimitive ones. Its two essential
+steps are correction of Weyl pairs with repeated central characters and
+distribution of that correction over the finite lattice. The concluding
+theorem also recovers every smooth continuous minimum by exact finite minima.
+These are statements about potentials, curvature and energy, rather than
+consequences asserted from the modular convergence of Part VIII.
 
 \chapter{From Classical Gauge Theory to Projective Modules}
 \label{chap:ClassicalGaugeTheoryProjectiveModules}
@@ -47097,6 +48975,1499 @@ decompositions and values, their moduli spaces, and their covariance under
 Morita equivalence.  The next block asks which portions of this second-order
 geometry survive finite approximation.
 
+% Finite Yang--Mills theory: the proved continuation of Part IX.
+\chapter{First-Order Control and Oscillating Curvature}
+\label{chap:YMFirstOrderObstruction}
+
+The metric of a connection detects the size of its action on sections.
+Curvature also differentiates its coefficients.  The following example
+separates these two operations before we introduce a finite action.
+Throughout this continuation the derivations are normalized by
+\(\delta_1(U)=iU\), \(\delta_2(V)=iV\), and
+\(\delta_1(V)=\delta_2(U)=0\).  All module inner products are linear in
+the second variable, and matrix traces are unnormalized.
+
+\section{An explicit oscillating family}
+
+\begin{proposition}\label{prop:YMGraphCurvatureObstruction}
+On the free rank-one module over \(A_\theta^\infty\), put, for
+\(N\geq1\) and \(\beta>0\),
+\[
+ a_{1,N}=0,\qquad
+ a_{2,N}=\frac{i}{2N^\beta}(U^N+U^{-N}),\qquad
+ \nabla_{i,N}=\delta_i+a_{i,N}.
+\]
+These are Hermitian connections. Their potentials tend to zero in norm,
+whereas
+\[
+ F_N=-\frac{N^{1-\beta}}2(U^N-U^{-N}),\qquad
+ \mathrm{YM}(\nabla_N)=\frac12N^{2-2\beta}.
+\]
+Let \(D_N(\xi)=\max\{\|\xi\|,\|\nabla_{1,N}\xi\|,
+\|\nabla_{2,N}\xi\|\}\), on the common closed first-order domain,
+and define \(D_0\) using \(\delta_1,\delta_2\). Then
+\[
+ (1+N^{-\beta})^{-1}D_0\leq D_N\leq(1+N^{-\beta})D_0.
+\]
+The unit balls converge in Hausdorff distance for the module norm.
+Nevertheless the energies stay equal to \(1/2\) when \(\beta=1\),
+and diverge when \(0<\beta<1\).
+\end{proposition}
+
+\begin{proof}
+The coefficient \(a_{2,N}\) is skew-adjoint and acts by bounded left
+multiplication; this proves compatibility with the right-module inner
+product. Its norm is at most \(N^{-\beta}\). Differentiating the two
+monomials gives the displayed curvature. Fourier orthogonality gives
+\(\|U^N-U^{-N}\|_2^2=2\), proving the energy formula.
+For every vector in the common domain, the difference between the two
+second covariant derivatives has norm at most
+\(N^{-\beta}\|\xi\|\). Applying the triangle inequality in both
+directions proves the graph estimates. Bounded perturbation also shows
+that the closed domains agree. If \(D_0(\xi)\leq1\), then
+\(\xi/(1+N^{-\beta})\) belongs to the \(D_N\)-unit ball and differs
+from \(\xi\) in norm by at most \(N^{-\beta}\). The reverse inclusion
+up to that distance follows by the same scaling. These estimates apply
+to the closed balls, not only to smooth vectors.
+\end{proof}
+
+\begin{remark}
+The underlying module and its inner product do not change in this
+example. Thus even uniform comparison of the first-order graph norms
+does not imply convergence of curvature energy. Gauge transformations
+cannot remove the energy defect: they conjugate curvature and preserve
+the trace. We do not infer convergence of energies from the modular
+convergence theorem of Part VIII.
+\end{remark}
+
+\section{Curvature requires a different comparison}
+
+\begin{example}
+On the ordinary two-torus the same construction is
+\(a_{2,N}(x,y)=iN^{-\beta}\cos(Nx)\).
+Its amplitude tends to zero while its derivative has amplitude
+\(N^{1-\beta}\). The noncommutative example above lies in the
+commutative subalgebra generated by \(U\); the obstruction therefore
+does not originate in the commutator term of the curvature.
+\end{example}
+
+The finite theory below compares potentials and the plaquette action.
+It proves a lower bound under strong \(L^2\) convergence, constructs
+recovery sequences, and then proves compactness for quasi-minimizers
+by a separate gauge argument. Compactness of all energy sublevels is
+not needed for that last conclusion.
+
+\chapter{Gauge Fields on Finite Noncommutative Tori}
+\label{chap:YMFiniteLinks}
+
+Link variables and plaquette actions are standard in noncommutative
+lattice gauge theory; see \cite[Section 4.2]{AMNS2000Lattice}.
+We specify their realization on the finite projective modules of this
+book. The choices of mesh, trace and projection below are part of the
+definition of the variational problem.
+
+\section{The coefficient algebras and their traces}
+
+Fix \(\theta\in(0,1)\setminus\mathbb Q\), positive coprime integers
+\(p_j,q_j\) with \(p_j/q_j\to\theta\) and \(q_j\to\infty\), and
+integers \((m,\nu)\) with \(r=m+\nu\theta>0\). Set
+\begin{equation}\label{eq:YMFiniteScales}
+ K_j=p_jq_j,\quad L_j=q_j^2,\quad
+ h_{1,j}=\frac{2\pi}{K_j},\quad h_{2,j}=\frac{2\pi}{L_j},\quad
+ H_j=h_{1,j}h_{2,j}.
+\end{equation}
+Write \(B_j\) for the finite torus with generators \(U_j,V_j\),
+relations \(V_jU_j=e^{2\pi ip_j/q_j}U_jV_j\),
+\(U_j^{K_j}=V_j^{L_j}=1\), and coefficient trace \(\tau_j\).
+The automorphisms \(\alpha_{1,j},\alpha_{2,j}\) multiply respectively
+\(U_j,V_j\) by \(e^{ih_{1,j}},e^{ih_{2,j}}\) and fix the other
+generator. They commute. Put
+\(\Delta_i=(\alpha_i-1)/h_i\) and
+\(\Delta_i^-=(1-\alpha_i^{-1})/h_i\), suppressing \(j\) when harmless.
+
+Let \(\Pi\in M_b(A_\theta^\infty)\) be the frame projection of the
+standard module and \(e_j\in M_b(B_j)\) its finite projections from
+Lemma~\ref{lem:GeneralFiniteWeightedProjectionConvergence}. In the free
+case take \(\Pi=e_j=1_m\). These satisfy
+\begin{equation}\label{eq:YMProjectionData}
+ \widehat e_j\longrightarrow\widehat\Pi\text{ in every weighted }
+ \ell^1_s,\qquad
+ \tau_j^{(b)}(e_j)=r_j=m+\nu p_j/q_j,
+ \qquad \tau_j^{(b)}=\operatorname{Tr}_b\otimes\tau_j.
+\end{equation}
+Here coefficients use the ordered monomials \(U^kV^l\); changing from
+the Weyl convention multiplies each coefficient by a scalar of modulus
+one, continuous in the parameter on every fixed window. Dominated
+convergence therefore preserves \eqref{eq:YMProjectionData}.
+
+\begin{lemma}\label{lem:YMFiniteBlocks}
+For all sufficiently large \(j\), the corner is a direct sum of
+\(p_jq_j\) copies of \(M_{R_j}(\mathbb C)\), where
+\(R_j=mq_j+\nu p_j\). Its trace is
+\[
+ \tau_{e,j}(x)=\frac1{p_jq_j^2}\sum_{a,b}\operatorname{Tr}_{R_j}(x_{ab})
+ =\frac{r_j}{p_jq_j}\sum_{a,b}\operatorname{tr}_{R_j}(x_{ab}).
+\]
+For any ambient matrix \(x\in M_b(B_j)\),
+\(\|x\|\leq\sqrt{p_jq_j^2}\|x\|_{2,j}\).
+\end{lemma}
+\begin{proof}
+Suppress \(j\), set \(\zeta=e^{2\pi i/q}\), and on \(\mathbb C^q\)
+take \(C e_k=e^{-2\pi ipk/q}e_k\), \(S e_k=e_{k+1}\).
+The representations
+\[
+ U_{ab}=e^{2\pi ia/(pq)}C,\qquad V_{ab}=e^{2\pi ib/q^2}S,
+ \quad 0\leq a<p,\quad0\leq b<q,
+\]
+have distinct joint central characters and each generates \(M_q\).
+Their direct sum has dimension \(pq\,q^2=KL\), the number of ordered
+monomials; the monomials are orthogonal for the average of these matrix
+traces, so they are independent. This proves the decomposition and
+the trace formula. The two automorphisms act transitively on its
+central blocks. By \eqref{eq:YMProjectionData},
+\(\|\alpha_i(e_j)-e_j\|\to0\). Projections at distance less than one
+have the same rank, so the ranks are equal on every block. The trace
+then forces that rank to be \(q r_j=R_j\).
+Finally, on each block the operator norm is at most the unnormalized
+Hilbert--Schmidt norm. Squaring and summing proves the last assertion.
+\end{proof}
+
+\section{Transport, curvature and gauge}
+
+\begin{definition}\label{def:YMFiniteAction}
+A finite gauge field is a pair of partial isometries
+\[
+ u_i\in e_jM_b(B_j)\alpha_i(e_j),\qquad
+ u_i^*u_i=\alpha_i(e_j),\quad u_iu_i^*=e_j.
+\]
+Its plaquette, rescaled curvature and action are
+\[
+ \mathcal P(u)=u_1\alpha_1(u_2)\alpha_2(u_1^*)u_2^*,\qquad
+ Q_j(u)=\frac{\mathcal P(u)-e_j}{H_j},\qquad
+ \mathrm{YM}_j(u)=\|Q_j(u)\|_{2,j}^2.
+\]
+For \(v\in U(e_jM_b(B_j)e_j)\) we use the book's gauge convention
+\(u_i^v=v^*u_i\alpha_i(v)\).
+\end{definition}
+
+\begin{proposition}\label{prop:YMFiniteGauge}
+The plaquette is unitary in the corner, and
+\(\mathcal P(u^v)=v^*\mathcal P(u)v\). Thus the action is gauge
+invariant. The space of fields is nonempty and compact for large \(j\).
+\end{proposition}
+\begin{proof}
+The operators \(T_i\xi=u_i\alpha_i(\xi)\) on \(e_jB_j^b\) are
+unitary for its scalar tracial inner product: the support relations
+and trace invariance show preservation of norm, and
+\(T_i^{-1}\xi=\alpha_i^{-1}(u_i^*\xi)\).
+Commutation of \(\alpha_1,\alpha_2\) gives
+\(T_1T_2T_1^{-1}T_2^{-1}=L_{\mathcal P(u)}\).
+Alternatively multiplying the support projections proves directly
+that \(\mathcal P(u)^*\mathcal P(u)=\mathcal P(u)\mathcal P(u)^*=e_j\).
+In the transformed product, the adjacent factors \(v v^*=e_j\)
+cancel in their translated corners, proving covariance.
+For nonemptiness put \(f_i=\alpha_i(e_j)\) and
+\begin{equation}\label{eq:YMPolarTransport}
+ z_i=e_j f_i+(1-e_j)(1-f_i),\qquad
+ w_i=z_i(z_i^*z_i)^{-1/2}.
+\end{equation}
+Since \(\|f_i-e_j\|<1\), \(z_i^*z_i=1-(f_i-e_j)^2\) is
+invertible, \(w_i\) is unitary and \(w_if_iw_i^*=e_j\).
+Thus \(u_i=e_jw_i\) is admissible. All admissible pairs form a closed
+bounded subset of a finite-dimensional vector space, hence a compact set.
+\end{proof}
+
+\begin{definition}\label{def:YMPolarChart}
+Every field has a unique expression
+\[
+ u_i=g_iw_i,\qquad g_i\in U(e_jM_b(B_j)e_j),\qquad
+ A_{i,j}=(g_i-e_j)/h_{i,j}.
+\]
+We call \(A_{i,j}\) its polar-chart potential. Set
+\(W_i=(1-e_j+g_i)w_i\), so \(u_i=e_jW_i\).
+Let \(I_j\) extend the centered Fourier coefficients by zero to
+\(\mathbb Z^2\). Strong convergence of potentials means
+\(I_j A_{i,j}\to a_i\) in \(\ell^2(\mathbb Z^2;M_b)\), with the
+Hilbert--Schmidt norm on matrix coefficients.
+\end{definition}
+
+For two fields in the same chart,
+\begin{equation}\label{eq:YMLinkChartIsometry}
+ \|(u_i-\widetilde u_i)/h_i\|_{2,j}
+ =\|A_{i,j}-\widetilde A_{i,j}\|_{2,j}.
+\end{equation}
+Indeed \(g_i-\widetilde g_i=(u_i-\widetilde u_i)w_i^*\) and \(w_i\)
+is unitary. This exact identity will connect the gauge estimates with
+convergence of potentials.
+
+\chapter{Consistency of the Plaquette Curvature}
+\label{chap:YMConsistency}
+
+\section{Fourier comparison and polar transport}
+
+For a coefficient array \(a\) write
+\(\|a\|_{1,s}=\sum_{k,l}(1+|k|+|l|)^s\|a_{kl}\|\).
+Finite arrays are indexed by centered representatives. Products use
+the finite group indices and their twisting phases.
+
+\begin{lemma}\label{lem:YMFourierComparison}
+Products and adjoints of arrays converging in \(\ell^1_s\) converge
+in \(\ell^1_s\) to the products and adjoints at parameter \(\theta\).
+Products of a convergent \(\ell^1\) family with a strongly convergent
+\(\ell^2\) family converge strongly in \(\ell^2\). Products of two
+strongly convergent \(\ell^2\) families converge against every fixed
+smooth Fourier test. First differences of families converging in
+\(\ell^1_{s+1}\) converge in \(\ell^1_s\) to the derivations.
+\end{lemma}
+\begin{proof}
+On a fixed Fourier rectangle there is eventually no wrap, and every
+twisting phase converges as \(p_j/q_j\to\theta\). For tails use
+\(1+|k+k'|+|l+l'|\leq(1+|k|+|l|)(1+|k'|+|l'|)\);
+passing to centered representatives only decreases the coordinate
+length. The convolution inequalities \(\ell^1*\ell^1\to\ell^1\)
+and \(\ell^1*\ell^2\to\ell^2\) are uniform on the finite groups.
+For two \(L^2\) factors, the trace estimate
+\(|\tau(zxy)|\leq\|z\|\|x\|_2\|y\|_2\) follows by
+Cauchy--Schwarz. Approximate both factors by fixed Fourier polynomials;
+this bounds the discarded terms uniformly and proves convergence
+against a fixed polynomial test. A smooth test is then approximated
+in \(\ell^1\). Finally
+\(|(e^{ikh_i}-1)/h_i|\leq|k|\), with convergence to \(ik\) on fixed
+windows. Dominated truncation proves the derivative assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:YMPolarExpansion}
+Let \(d_i=\Delta_i e_j\). The polar transport satisfies
+\[
+ z_i=1+h_i[e_j,d_i]-h_i^2d_i^2,\quad
+ z_i^*z_i=1-h_i^2d_i^2,\quad
+ w_i=1+h_i[e_j,d_i]+h_i^2R_i.
+\]
+If the first and mixed second differences of \(e_j\) are uniformly
+bounded in \(\ell^1_s\), then \(R_i\) and \(\Delta_k R_i\), for
+\(k\ne i\), are uniformly bounded in that norm.
+\end{lemma}
+\begin{proof}
+Writing \(f_i=e_j+h_id_i\), its projection identity gives
+\(e_jd_i+d_ie_j+h_id_i^2=d_i\). Substitution into
+\eqref{eq:YMPolarTransport} proves the two exact formulas.
+Expand \((1-h_i^2d_i^2)^{-1/2}\) by its binomial series in the weighted
+coefficient algebra. This algebra has a submultiplicative norm
+uniform in \(j\); the series and its remainders converge uniformly
+when \(h_i\|d_i\|_{1,s}\) is small. For the differentiated remainder use
+\[
+ \Delta_k(XY)=(\Delta_kX)\alpha_k(Y)+X\Delta_kY,
+ \qquad \|\Delta_k(X^n)\|_{1,s}
+ \leq n\|X\|_{1,s}^{n-1}\|\Delta_kX\|_{1,s}.
+\]
+The action preserves the weighted norm. Applying this bound term by
+term to the absolutely convergent binomial series proves the assertion.
+\end{proof}
+
+\section{The consistency calculation}
+
+\begin{proposition}\label{prop:YMSmoothConsistency}
+Let \(a_i=\Pi a_i\Pi\) be smooth and skew-adjoint. Periodize their
+ordered Fourier series at parameter \(p_j/q_j\), denoting this linear
+operation by \(\mathcal T_j\), and set
+\[
+ b_{i,j}=\tfrac12e_j(\mathcal T_j(a_i)-\mathcal T_j(a_i)^*)e_j,
+ \qquad g_{i,j}=\exp_{e_j}(h_i b_{i,j}).
+\]
+Then the polar-chart potentials converge to \(a_i\), and the
+curvatures converge in coefficients \(\ell^1\) to
+\begin{equation}\label{eq:YMContinuumCurvature}
+ F(a)=\Pi\bigl([\delta_1\Pi,\delta_2\Pi]
+       +\delta_1a_2-\delta_2a_1+[a_1,a_2]\bigr)\Pi.
+\end{equation}
+In particular \(\mathrm{YM}_j\to\|F(a)\|_2^2\).
+\end{proposition}
+\begin{proof}
+The Fourier lemma gives convergence of \(b_{i,j}\) with every fixed
+number of differences. Expanding its exponential proves
+\((g_{i,j}-e_j)/h_i\to a_i\). Put
+\(S_{i,j}=[e_j,\Delta_i e_j]+b_{i,j}\). By the preceding lemma,
+\[
+ W_i=1+h_i S_{i,j}+h_i^2R'_i,\qquad
+ \|R'_i\|_{1,0}+\|\Delta_kR'_i\|_{1,0}\leq C\quad(k\ne i).
+\]
+The exponential series obeys the same difference estimate, so these
+bounds include its product with \(w_i\). The principal logarithm
+\(X_i=h_i^{-1}\log W_i\) is skew-adjoint and satisfies
+\(X_i=S_{i,j}+h_i T_i\), with \(T_i,\Delta_kT_i\) bounded.
+To see this, expand \(\log(1+(W_i-1))\); after subtracting its linear
+term each monomial contains at least two factors \(W_i-1=O(h_i)\),
+and its difference has the same order because
+\(\Delta_k(W_i-1)=O(h_i)\).
+
+For \(V_i=e^{h_iX_i}\) the exact identity
+\[
+ V_1\alpha_1(V_2)-V_2\alpha_2(V_1)
+ =[V_1,V_2]+V_1(\alpha_1(V_2)-V_2)
+             -V_2(\alpha_2(V_1)-V_1)
+\]
+gives, after division by \(H_j\),
+\(\Delta_1X_2-\Delta_2X_1+[X_1,X_2]+O(h_1+h_2)\).
+Indeed the series for the first difference of an exponential, or its
+Duhamel integral, gives
+\[
+ \frac{\alpha_1(e^{h_2X_2})-e^{h_2X_2}}{h_1h_2}
+ =\Delta_1X_2+O(h_2),
+\]
+since the error is bounded by
+\(C h_2\|X_2\|_{1,0}\|\Delta_1X_2\|_{1,0}\).
+The other difference has error \(O(h_1)\). Expanding the commutator
+as a double exponential series leaves its term of bidegree \((1,1)\);
+the remaining terms divided by \(H_j\) are \(O(h_1+h_2)\).
+Multiplication by \((W_2\alpha_2(W_1))^*=1+O(h_1+h_2)\) and
+compression with \(e_j\) therefore show
+\[
+ Q_j=e_j(\Delta_1S_{2,j}-\Delta_2S_{1,j}
+                     +[S_{1,j},S_{2,j}])e_j+O_{\ell^1}(h_1+h_2).
+\]
+The transverse remainder estimates above justify replacing \(X_i\)
+by \(S_{i,j}\); there is no uncontrolled ratio \(h_1/h_2\).
+
+For completeness put \(K_i=[\Pi,\delta_i\Pi]\). In the decomposition
+\(\Pi\oplus(1-\Pi)\), \(\delta_i\Pi\) is off-diagonal and
+\(K_i\) has the same upper-right block and the negative lower-left
+block. Consequently
+\(\Pi[K_1,K_2]\Pi=-\Pi[\delta_1\Pi,\delta_2\Pi]\Pi\),
+whereas \(\delta_1K_2-\delta_2K_1=2[\delta_1\Pi,\delta_2\Pi]\).
+Mixed commutators with \(a_i=\Pi a_i\Pi\) vanish after compression.
+This computes the limiting expression as \eqref{eq:YMContinuumCurvature}.
+Coefficient \(\ell^1\) convergence implies \(\ell^2\) convergence;
+Parseval proves convergence of the actions.
+\end{proof}
+
+\begin{example}
+Taking \(a_i\) to be the frame coefficients of the canonical
+Heisenberg connection gives a finite recovery of curvature
+\(i\nu/(2\pi r)\). The Grassmann connection alone corresponds to
+\(a_i=0\); it must not be substituted for the canonical connection
+unless their frame coefficients actually agree.
+\end{example}
+
+\chapter{Topological Charge and Exact Finite Minima}
+\label{chap:YMExactFiniteMinima}
+
+The relation between twisted matrix solutions and constant-curvature
+connections was studied in \cite[Sections 4--5]{GriguoloSeminara2004}.
+Here we prove the minimum for the particular rectangular algebras and
+trace of Definition~\ref{def:YMFiniteAction}, including its exact
+finite-size value. No continuum limit is used to establish the charge.
+
+\section{The charge congruence}
+
+Suppress \(j\). A blockwise unitary change of frame sends \(e_j\)
+to the constant diagonal projection \(e\) of rank \(R=mq+\nu p\)
+in each \(M_{bq}\). It sends transports to
+\(v u_i\alpha_i(v^*)\) and preserves the action. This is the inverse
+parametrization of the book's gauge convention. We use it for the
+explicit lattice calculations below; the gauge orbits are identical.
+Choose integers \(t,k\) with \(pt-qk=1\), and retain \(C,S,\zeta\)
+from Lemma~\ref{lem:YMFiniteBlocks}.
+
+\begin{lemma}\label{lem:YMReferenceFlux}
+There are reference transports \(u_i^0\) whose induced automorphisms
+\(\beta_i(x)=u_i^0\alpha_i(x)(u_i^0)^*\) on the corner are pure
+translations of the \(p\) by \(q\) block array. Their plaquette is
+\(e\) except at \((p-1,q-1)\), where it is \(\zeta^t e\).
+\end{lemma}
+\begin{proof}
+Put \(R_1=I_b\otimes S^t\), \(R_2=I_b\otimes C^{-t}\).
+Checking \(U_{ab},V_{ab}\) shows that \(\alpha_1\) shifts \(a\)
+forward with conjugation by \(R_1\) at the wrap, while \(\alpha_2\)
+shifts \(b\) forward with conjugation by \(R_2\) at its wrap.
+Indeed \(S^t C S^{-t}=\zeta C\) and
+\(C^{-t}S C^t=\zeta S\). Take
+\[
+ u_1^0=e\ (a<p-1),\quad u_1^0=eR_1^*\ (a=p-1),\qquad
+ u_2^0=e\ (b<q-1),\quad u_2^0=eR_2^*\ (b=q-1).
+\]
+The projection \(e\) commutes with \(R_2\), which is diagonal;
+commutation with \(R_1\) is not required. These formulas cancel the
+wrap conjugations and give the required source and target projections.
+At a corner crossing the residual scalar is determined by
+\(R_2R_1R_2^*=\zeta^tR_1\). Multiplication of the four factors gives
+\(\zeta^t e\); away from that crossing the factors cancel exactly.
+\end{proof}
+
+\begin{proposition}\label{prop:YMChargeCongruence}
+If \(\|\mathcal P-e\|<2\), its principal corner logarithm defines
+\[
+ \kappa(\mathcal P)=\frac{KL}{2\pi i}\tau_e(\log\mathcal P)
+ \in\mathbb Z,\qquad \kappa(\mathcal P)\equiv\nu\pmod q.
+\]
+On each fixed action sublevel, \(\kappa(\mathcal P)=\nu\) for all
+sufficiently large \(j\), uniformly over its fields.
+\end{proposition}
+\begin{proof}
+On the complex vector space \(eB^b\), left multiplication has trace
+\(\operatorname{Tr}(L_x)=q\sum_{a,b}\operatorname{Tr}_R(x_{ab})
+=KL\tau_e(x)\). The semilinear commutator in
+Proposition~\ref{prop:YMFiniteGauge} has determinant one. Since
+\(\det(e^T)=e^{\operatorname{Tr}T}\), this proves integrality.
+
+Define the reduced determinant by
+\(\operatorname{Det}_{\rm red}x=\prod_{a,b}\det(x_{ab})\).
+Every corner automorphism preserves it: it permutes equal-size simple
+blocks and conjugates within them. Writing \(u_i=g_i u_i^0\) gives
+\[
+ \mathcal P=g_1\beta_1(g_2)\mathcal P^0\beta_2(g_1^*)g_2^*.
+\]
+Thus \(\operatorname{Det}_{\rm red}\mathcal P
+=\operatorname{Det}_{\rm red}\mathcal P^0
+=\zeta^{tR}=\zeta^\nu\). On the other hand this determinant is
+\(\exp(2\pi i\kappa/q)\), proving the congruence.
+
+Lemma~\ref{lem:YMFiniteBlocks} implies
+\(\|\mathcal P-e\|\leq H\sqrt{pq^2\mathrm{YM}_j}=O(q^{-5/2})\)
+on a fixed sublevel. On this shrinking arc,
+\(|\log z|\leq(1+o(1))|z-1|\) uniformly. Cauchy--Schwarz gives
+\[
+ |\kappa|\leq 2\pi\sqrt{r_j}(1+o(1))\sqrt{\mathrm{YM}_j}.
+\]
+The integer \(\kappa\) stays bounded and is congruent to the fixed
+integer \(\nu\) modulo \(q\to\infty\); hence it equals \(\nu\).
+\end{proof}
+
+\section{A scalar plaquette and the sharp minimum}
+
+Set
+\begin{equation}\label{eq:YMLambdaOmega}
+ \lambda_j=\exp\left(\frac{2\pi i\nu}{K_jL_jr_j}\right),\quad
+ s=\frac{tR-\nu}{q}=tm+k\nu,\quad
+ \omega=\lambda^{pq}\zeta^{-t}=e^{-2\pi i s/R}.
+\end{equation}
+The integer matrix with rows \((q,p),(t,k)\) has determinant \(-1\).
+Consequently \(\gcd(R,s)=g:=\gcd(|m|,|\nu|)\), and \(\omega\)
+has order \(d=R/g\).
+
+\begin{lemma}\label{lem:YMScalarPlaquette}
+There are admissible fields with \(\mathcal P=\lambda e\).
+\end{lemma}
+\begin{proof}
+Take unitaries \(X,Y\in M_R\) with \(XY=\omega YX\): on a basis
+indexed modulo \(R\), use \(Xe_n=\omega^n e_n\) and
+\(Ye_n=e_{n+1}\). Primitivity is unnecessary. Define links relative
+to the reference transports by
+\begin{equation}\label{eq:YMAxialModel}
+ \begin{aligned}
+ G_1(a,b)&=\lambda^{-b}I\quad(a<p-1),&
+ G_1(p-1,b)&=\lambda^{-b}X,\\
+ G_2(a,b)&=I\quad(b<q-1),&
+ G_2(a,q-1)&=\lambda^{qa}Y.
+ \end{aligned}
+\end{equation}
+The physical transports are \(u_i=G_i u_i^0\).
+For \(b<q-1\), the relative plaquette is
+\(G_1(a,b)G_1(a,b+1)^*=\lambda I\).
+On the upper edge with \(a<p-1\) it is
+\(\lambda^{-(q-1)}\lambda^{q(a+1)}\lambda^{-qa}I=\lambda I\).
+At the last corner its physical value is
+\(\zeta^t\lambda^{-(pq-1)}XYX^*Y^*=\lambda I\), by
+\eqref{eq:YMLambdaOmega}. This proves the assertion in every block.
+\end{proof}
+
+\begin{theorem}\label{thm:YMExactFiniteMinimum}
+For all sufficiently large \(j\),
+\begin{equation}\label{eq:YMExactMinimumValue}
+ \mu_j:=\min\mathrm{YM}_j
+ =\frac{4r_j}{H_j^2}\sin^2\left(\frac{\pi\nu}{K_jL_jr_j}\right).
+\end{equation}
+A field is minimizing exactly when \(\mathcal P=\lambda_j e_j\).
+Moreover \(\mu_j\to\nu^2/(4\pi^2r)\).
+\end{theorem}
+\begin{proof}
+Compactness gives a minimizer. The scalar candidate has value
+\eqref{eq:YMExactMinimumValue}, uniformly bounded and converging to
+the asserted limit. Therefore every minimizer lies in one fixed
+sublevel, where its charge is \(\nu\) and its logarithm
+\(\Phi=-i\log\mathcal P\) has spectrum in \((-\pi/2,\pi/2)\).
+The spectral probability measure for \(\tau_e/r_j\) has mean
+\(\phi_0=2\pi\nu/(KLr_j)\). The function
+\(f(x)=4\sin^2(x/2)\) has \(f''(x)=2\cos x>0\) there.
+Jensen gives \(\tau_e f(\Phi)\geq r_j f(\phi_0)\).
+The scalar candidate attains equality. Strict convexity and faithfulness
+give \(\Phi=\phi_0e\) for every minimizer. Conversely this identity
+gives the candidate value. Finally \(KLH=4\pi^2\) and
+\(\sin x/x\to1\), proving the limit, including \(\nu=0\).
+\end{proof}
+
+\begin{corollary}\label{cor:YMExcessControlsCurvature}
+On a fixed action sublevel and for large \(j\), if
+\(E_j=\mathrm{YM}_j-\mu_j\), then
+\[
+ F_j:=\| (\mathcal P-\lambda_j e_j)/H_j\|_{2,j}
+ \leq C\sqrt{E_j}.
+\]
+The constant is uniform on that sublevel; there is no additive error.
+\end{corollary}
+\begin{proof}
+The charge identity gives \(\tau_e(\Phi-\phi_0e)=0\).
+If both spectra lie in \([-\epsilon_j,\epsilon_j]\), with
+\(\epsilon_j\to0\), Taylor's formula with integral remainder yields
+\[
+ E_j\geq\cos(\epsilon_j)
+       \| (\Phi-\phi_0e)/H_j\|_2^2.
+\]
+The spectral inequality \(|e^{ix}-e^{iy}|\leq|x-y|\) for scalar
+\(y=\phi_0\) finishes the proof.
+\end{proof}
+
+\section{All finite minimizing gauge classes}
+
+\begin{proposition}\label{prop:YMFiniteMinModuli}
+The gauge classes of finite minima are parametrized by
+\(\operatorname{Sym}^g(\mathbb T^2)\). Repeated characters are allowed.
+\end{proposition}
+\begin{proof}
+Use the reference coordinates and choose a spanning tree consisting
+of all vertical edges with \(b<q-1\), and the horizontal bottom
+edges with \(a<p-1\). Starting at \((0,0)\), choose the gauge at
+each next vertex to make its tree edge the identity. There are
+\(pq-1\) edges and no cycles, so this is possible and unique after
+fixing the initial gauge. The remaining freedom is simultaneous
+conjugation. Set \(X=G_1(p-1,0)\), \(Y=G_2(0,q-1)\).
+The scalar plaquette equations successively force
+\eqref{eq:YMAxialModel}; the last corner forces \(XY=\omega YX\).
+
+Since \(\omega\) has order \(d\), the commuting unitaries
+\(X^d,Y^d\) commute also with \(X,Y\). Decompose into their joint
+eigenspaces. On one such space they equal \(aI,bI\). Choose an
+eigenvalue \(z\) of \(X\), and its eigenspace \(H_0\).
+The spaces \(Y^nH_0\), \(0\leq n<d\), are orthogonal, have equal
+dimension, and exhaust this joint eigenspace: their eigenvalues are
+all the roots of \(a\). For an orthonormal basis \(v_\ell\) of
+\(H_0\), each span of \(v_\ell,Yv_\ell,\ldots,Y^{d-1}v_\ell\)
+is invariant, because \(Y^d=bI\). These are mutually orthogonal
+irreducible blocks of dimension \(d\), determined by \((a,b)\).
+Thus a pair in dimension \(gd\) is a sum of precisely \(g\) such
+blocks, classified by the unordered central characters with multiplicity.
+Conversely the clock and cyclic shift with last entry \(b\) realize
+every character pair. This proves the parametrization.
+It is a homeomorphism: the solution set is compact, its quotient by
+the compact unitary group is Hausdorff, and the unordered joint
+spectrum of the central pair depends continuously on the pair.
+For the last assertion one may use local disjoint spectral circles
+and their Riesz projections; their ranks are locally constant and
+the enclosed eigenvalues remain in arbitrarily small neighborhoods.
+\end{proof}
+
+\begin{example}
+For \(\nu=0\) the minimum is exactly zero and \(g=m\), so the
+finite flat fields on a free rank-\(m\) module have moduli
+\(\operatorname{Sym}^m(\mathbb T^2)\). For a primitive nonfree
+class there is one character pair, although the matrices have
+dimension \(R_j\to\infty\).
+\end{example}
+
+\chapter{Lower Semicontinuity of the Curvature Energy}
+\label{chap:YMLowerSemicontinuity}
+
+\section{The distributional curvature}
+
+For skew-adjoint \(a_i\in\Pi L^2(M_b(A_\theta))\Pi\), formula
+\eqref{eq:YMContinuumCurvature} defines a distribution. In particular
+the product of two \(L^2\) factors is meaningful against smooth tests:
+\(|\tau(zxy)|\leq\|z\|\|x\|_2\|y\|_2\).
+We assign it energy \(\|F(a)\|_2^2\) if the distribution has an
+\(L^2\) representative, and energy \(+\infty\) otherwise.
+
+\begin{theorem}\label{thm:YML2Liminf}
+Suppose that the polar-chart potentials of finite fields satisfy
+\(I_jA_{i,j}\to a_i\) strongly in \(\ell^2\). Then
+\(a_i=\Pi a_i\Pi\), \(a_i^*=-a_i\), and
+\[
+ \|F(a)\|_2^2\leq\liminf_j\mathrm{YM}_j.
+\]
+No uniform operator-norm or Sobolev bound on \(A_{i,j}\) is assumed.
+\end{theorem}
+
+\begin{proof}
+The corner assertion follows from Lemma~\ref{lem:YMFourierComparison}
+and \eqref{eq:YMProjectionData}. Unitarity gives
+\(A_i+A_i^*=-h_iA_i^*A_i\). Pairing its right side with a fixed
+bounded test has absolute value at most
+\(h_i\|z\|\|A_i\|_2^2\to0\). The adjoints converge on fixed
+Fourier windows and in \(\ell^2\), so the limit is skew-adjoint.
+
+Pass to a subsequence realizing a finite liminf. By the block estimate,
+\[
+ h_1\|A_1\|\leq\frac{2\pi}{\sqrt p}\|A_1\|_2\to0,
+ \qquad
+ h_2\|A_2\|\leq\frac{2\pi\sqrt p}{q}\|A_2\|_2\to0.
+\]
+Thus \(W_i=(1+h_iA_i)w_i\to1\) in operator norm, despite possible
+growth of \(\|A_i\|\). Put \(B_i=(W_i-1)/h_i\).
+Lemma~\ref{lem:YMPolarExpansion} yields
+\[
+ I_jB_i\longrightarrow S_i:=a_i+[\Pi,\delta_i\Pi]
+ \quad\hbox{strongly in }\ell^2.
+\]
+Indeed \(B_i=A_iw_i+(w_i-1)/h_i\), and
+\(\|A_i(w_i-1)\|_2\leq\|A_i\|_2\|w_i-1\|\to0\).
+Uniformly small Fourier tails of a strongly convergent family imply
+\(\|\alpha_k(B_i)-B_i\|_2\to0\): first restrict to a fixed window,
+where the phase tends to one, and then bound the tails by twice their
+\(\ell^2\) norm.
+
+Set
+\[
+ D=\frac{W_1\alpha_1(W_2)-W_2\alpha_2(W_1)}{H_j},\qquad
+ T=(W_2\alpha_2(W_1))^*.
+\]
+Both products before subtraction transport \(\alpha_1\alpha_2(e_j)\)
+to \(e_j\). Consequently
+\[
+ Q_j=e_jDTe_j,\quad e_jD=e_jD\alpha_1\alpha_2(e_j),\quad
+ \|e_jD\|_2=\|Q_j\|_2.
+\]
+Since \(T\to1\) in norm, \(\|Q_j-e_jDe_j\|_2\to0\).
+Expansion of \(W_i=1+h_iB_i\) is exact and gives
+\begin{equation}\label{eq:YMLiminfExpansion}
+ \begin{split}
+ D={}&\Delta_1B_2-\Delta_2B_1+[B_1,B_2]\\
+ &+B_1(\alpha_1(B_2)-B_2)-B_2(\alpha_2(B_1)-B_1).
+ \end{split}
+\end{equation}
+The last line tends to zero against any uniformly bounded test by
+Cauchy--Schwarz. This is an \(L^1\) estimate, not an asserted
+\(L^2\) estimate on the remainder.
+
+For a fixed matrix Fourier polynomial \(x\), trace invariance gives
+the exact summation-by-parts identity
+\[
+ \tau_j^{(b)}(x_j^*e_j\Delta_iB_ke_j)
+ =-\tau_j^{(b)}\bigl(\Delta_i^-(e_jx_j^*e_j)B_k\bigr).
+\]
+The differentiated test converges in \(\ell^1\), by the weighted
+projection convergence. Hence this expression converges to the
+distributional pairing with \(\Pi\delta_iS_k\Pi\).
+Products \(B_1B_2\) converge against the same tests by the last
+product assertion of Lemma~\ref{lem:YMFourierComparison}; its proof
+uses only \(L^2\) tails, not operator bounds on the factors.
+The block computation in Proposition~\ref{prop:YMSmoothConsistency}
+therefore identifies the limiting coefficients as those of \(F(a)\).
+That computation remains valid distributionally: multiplication by
+\(\Pi\) and its derivatives is smooth, and the remaining products
+are products of two \(L^2\) elements.
+
+For any finite set of Fourier indices, Bessel's inequality bounds the
+sum of the squared limiting coefficients by
+\(\liminf\|Q_j\|_2^2\). Exhausting \(\mathbb Z^2\) proves that the
+distribution is in \(L^2\) and proves the inequality. If the original
+liminf was infinite, there was nothing to prove.
+\end{proof}
+
+\section{Sobolev tools for recovery and gauge}
+
+We use the Fourier Sobolev norms from Part V, with matrix coefficients.
+The following elementary estimates also explain the regularity of
+the gauge group used in the next chapter. Their broader setting is
+developed in \cite{XiongXuYin2018}.
+
+\begin{lemma}\label{lem:YMSobolevTools}
+In dimension two, \(\|x\|_4\leq C_s\|x\|_{H^s}\) for \(s>1/2\),
+and \(\|x\|\leq C\|x\|_{H^2}\). The space \(H^2\) is a Banach
+algebra after an equivalent rescaling of its norm. Multiplication by
+a smooth element preserves \(H^1\) and \(H^2\), and the embedding
+\(H^1\hookrightarrow L^2\) is compact.
+\end{lemma}
+\begin{proof}
+Let \(f(k,l)\) be the Hilbert--Schmidt norm of the coefficient of
+\(x\). Twisting phases have absolute value one, and
+\(\|AB\|_{\rm HS}\leq\|A\|_{\rm HS}\|B\|_{\rm HS}\). Thus
+Parseval bounds \(\|x\|_4^2=\|x^*x\|_2\) by
+\(\|f*\widetilde f\|_{\ell^2}\leq\|f\|_{\ell^{4/3}}^2\).
+Here is the convolution inequality in the needed case. For nonnegative
+\(f,g\), Cauchy--Schwarz gives
+\[
+ (f*g)(n)^2\leq
+ \left(\sum_k f(k)^{4/3}g(n-k)^{4/3}\right)
+ \left(\sum_k f(k)^{2/3}g(n-k)^{2/3}\right).
+\]
+The second factor is at most
+\((\sum f^{4/3})^{1/2}(\sum g^{4/3})^{1/2}\).
+Summing the first factor over \(n\) proves the stated inequality.
+Weighted H\"older gives
+\[
+ \|f\|_{4/3}\leq\|x\|_{H^s}
+ \left(\sum_{k,l}(1+k^2+l^2)^{-2s}\right)^{1/4}.
+\]
+The sum converges for \(s>1/2\), by grouping lattice points into
+annuli. The same coefficient argument with Cauchy--Schwarz proves
+\(\|x\|\leq\sum\|x_{kl}\|\leq C\|x\|_{H^2}\).
+For products in \(H^2\), the second derivatives contain bounded
+factors times second derivatives in \(L^2\), or two first derivatives
+in \(L^4\). Their product is in \(L^2\): indeed
+\(\|xy\|_2^2=\tau(x^*x yy^*)\leq\|x^*x\|_2\|yy^*\|_2\).
+Leibniz and these bounds prove the algebra estimate and the assertions
+about smooth multiplication. They extend from polynomials by completion.
+Finally an \(H^1\)-bounded family has \(L^2\) tail outside radius
+\(N\) bounded by \(C(1+N^2)^{-1/2}\). Finite-dimensional extraction
+on each window and a diagonal argument prove compactness.
+\end{proof}
+
+\chapter{Recovery Sequences and Variational Convergence}
+\label{chap:YMGammaConvergence}
+
+\section{Recovery on the Sobolev domain}
+
+Let \(\mathcal C\) be the space of pairs of skew-adjoint potentials
+in \(\Pi H^1(M_b(A_\theta))\Pi\), with the topology induced by
+\(L^2\), not by the \(H^1\) norm. Their curvature belongs to \(L^2\)
+by Lemma~\ref{lem:YMSobolevTools}.
+
+\begin{proposition}\label{prop:YMH1Recovery}
+Every \(a\in\mathcal C\) has admissible finite recovery fields whose
+potentials converge strongly in coefficients \(L^2\) to \(a\), and
+whose actions converge to \(\|F(a)\|_2^2\).
+\end{proposition}
+\begin{proof}
+Let \(H_t\) be the Fourier heat multiplier
+\(e^{-t(k^2+l^2)}\), and put \(a_i^{(t)}=\Pi H_t(a_i)\Pi\).
+These are smooth, skew-adjoint corner elements converging to \(a_i\)
+in \(H^1\). This follows by dominated convergence in the weighted
+Fourier sum and smooth multiplication. In particular they converge
+in \(L^4\); thus
+\[
+ \|[a_1^{(t)},a_2^{(t)}]-[a_1,a_2]\|_2
+ \leq2\|a_1^{(t)}-a_1\|_4\|a_2^{(t)}\|_4
+       +2\|a_1\|_4\|a_2^{(t)}-a_2\|_4\longrightarrow0.
+\]
+The derivative terms converge in \(L^2\), so the energies converge.
+For each fixed \(t>0\), Proposition~\ref{prop:YMSmoothConsistency}
+provides finite recovery. Choose \(t_n\downarrow0\) so that both
+the continuum potential and energy errors are at most \(1/n\).
+Choose increasing integers \(J_n\) so that for every \(j\geq J_n\)
+the recovery for \(a^{(t_n)}\) has both errors at most \(1/n\).
+Use this recovery for \(J_n\leq j<J_{n+1}\). The resulting diagonal
+sequence has exactly the required convergence and admissibility.
+\end{proof}
+
+\section{The gauge quotient}
+
+\begin{definition}
+Let \(\mathcal G^2=U(\Pi H^2(M_b(A_\theta))\Pi)\).
+We write its action in inverse gauge coordinates as
+\[
+ (v\cdot a)_i=v a_i v^*+v D_i(v^*),\qquad
+ D_i x=\Pi\delta_i(x)\Pi.
+\]
+Thus \(v\cdot a\) is the book's transformation with parameter
+\(v^*\). The unitary identities have unit \(\Pi\).
+\end{definition}
+
+\begin{proposition}\label{prop:YMGaugeClosedOrbits}
+This group acts on \(\mathcal C\), preserving energy and acting
+isometrically on differences in \(L^2\). Its orbits are closed in
+\(\mathcal C\) for that topology. Hence
+\[
+ d([a],[b])=\inf_{v\in\mathcal G^2}\|a-v\cdot b\|_{L^2\oplus L^2}
+\]
+is a metric on the continuous quotient.
+\end{proposition}
+\begin{proof}
+The Sobolev estimates show that \(H^2\) is an algebra, its elements
+are bounded, and their first derivatives lie in \(L^4\). Differentiating
+the displayed action therefore puts it in \(H^1\).
+Differences transform by unitary conjugation, proving the isometry.
+Smooth gauges are dense in \(\mathcal G^2\): apply heat smoothing to
+\(v\), compress with \(\Pi\), add \(1-\Pi\), and take the polar
+part. The inverse square root is given near the unit by the binomial
+series in the Banach algebra \(H^2\). The polar part is smooth by
+smooth functional calculus and converges in \(H^2\). Approximate
+potentials in \(H^1\) as in the preceding proof. The smooth curvature
+covariance then passes to \(L^2\), proving energy invariance.
+
+Suppose \(v_n\cdot a=b_n\to b\) in \(L^2\), with \(a,b\in\mathcal C\).
+The differentiated unitary identity gives
+\begin{equation}\label{eq:YMGaugeBootstrap}
+ D_i v_n=v_n a_i-b_{n,i}v_n.
+\end{equation}
+These derivatives are uniformly \(L^2\)-bounded, as are the
+\(v_n\). For a corner element,
+\(\delta_i v_n=(\delta_i\Pi)v_n+D_i v_n+v_n\delta_i\Pi\),
+so \(v_n\) is bounded in \(H^1\). Compactness gives a subsequence
+converging strongly in \(L^2\) and weakly in \(H^1\) to \(v\).
+Products converge in \(L^1\) by Cauchy--Schwarz, so
+\(v^*v=vv^*=\Pi\); equivalently the bounded unitary limit remains
+unitary in the tracial von Neumann algebra. Passing in
+\eqref{eq:YMGaugeBootstrap} against smooth tests gives
+\(D_iv=va_i-b_iv\). Since \(a_i,b_i\in L^4\) and \(v\) is bounded,
+all first derivatives of \(v\) lie in \(L^4\). Differentiating this
+identity gives products of the forms
+\((\delta v)a\), \(v\delta a\), \((\delta b)v\), \(b\delta v\),
+and smooth projection factors. Each belongs to \(L^2\), so
+\(v\in H^2\). These distributional Leibniz rules follow by heat
+regularization: the first derivatives converge in \(L^4\), and
+bounded factors multiplying an \(L^2\) derivative pass to the limit
+by approximating that derivative with bounded Fourier polynomials.
+Thus \(b=v\cdot a\), proving closedness. The distance is symmetric
+and satisfies the triangle inequality by the isometric action; if it
+vanishes, the just-proved closedness makes the two orbits equal.
+Images of balls are its metric balls, so it induces the quotient topology.
+\end{proof}
+
+\begin{lemma}\label{lem:YMGaugeLift}
+For each \(v\in\mathcal G^2\) there are finite gauges \(v_j\) such
+that whenever \(I_j A_j\to a\) in \(L^2\), the potentials of
+\(v_j u_i\alpha_i(v_j^*)\) converge to \(v\cdot a\).
+The assertion holds also for the inverse gauges.
+\end{lemma}
+\begin{proof}
+First suppose \(v\) smooth. Polarize
+\(e_j\mathcal T_j(v)e_j+1-e_j\) to obtain \(v_j+1-e_j\).
+The Fourier comparison and binomial series give convergence in every
+fixed weighted \(\ell^1\) norm. With
+\(\beta_i(x)=w_i\alpha_i(x)w_i^*\), the transformed potential is exactly
+\[
+ v_j A_{i,j}\beta_i(v_j^*)+
+       v_j\frac{\beta_i(v_j^*)-v_j^*}{h_i}.
+\]
+The first term converges by \(\ell^1\)-\(\ell^2\) multiplication.
+The quotient in the second tends to
+\(\delta_i(v^*)+[[\Pi,\delta_i\Pi],v^*]=\Pi\delta_i(v^*)\Pi\).
+This last identity follows by inserting \(v^*=\Pi v^*\Pi\) and
+\(\Pi\delta_i\Pi\Pi=0\). It proves the formula.
+For \(v\in\mathcal G^2\), choose smooth gauges converging in
+\(H^2\) by the preceding proposition. They converge in coefficient
+\(\ell^1\), since \(H^2\hookrightarrow\ell^1\), and their
+derivatives converge in \(L^2\). A diagonal choice of their finite
+lifts has these same two convergence properties. The displayed action
+then converges by \(\ell^1\)-\(\ell^2\) multiplication; its affine
+term uses derivative convergence in \(L^2\). The construction controls
+adjoints as well, proving the assertion for the inverses.
+\end{proof}
+
+\section{A common space and the variational theorem}
+
+Let \(X=\ell^2(\mathbb Z^2;M_b)^2\), and let \(\mathcal C_j\subset X\)
+consist of the centered arrays of polar-chart potentials. Give
+\[
+ \mathcal Z=(\{0\}\times\mathcal C)
+       \ \cup\ \bigcup_{j\geq1}(\{1/j\}\times\mathcal C_j)
+\]
+the subspace topology of \([0,1]\times X\). Quotient each finite
+fiber by its finite gauge group, and the zero fiber by \(\mathcal G^2\);
+denote the resulting quotient space by \(\mathcal Q\).
+
+\begin{lemma}\label{lem:YMQuotientSequences}
+The projection \(\mathcal Z\to\mathcal Q\) is open and
+\(\mathcal Q\) is first countable. Classes in fiber \(j\) converge
+to \([a]\) if and only if representatives can be chosen converging
+strongly in coefficients \(L^2\) to \(a\).
+\end{lemma}
+\begin{proof}
+Every continuous gauge has, by Lemma~\ref{lem:YMGaugeLift}, finite
+lifts defining a homeomorphism of \(\mathcal Z\) with continuous
+inverse. A gauge in one fixed finite fiber extends by the identity
+elsewhere to a homeomorphism, since that fiber is both open and
+closed. Saturations of open sets are unions of their images under
+these homeomorphisms, and hence are open. Images of a countable
+neighborhood base at a representative are a neighborhood base at
+its class: the preimage of any open quotient neighborhood contains
+one of those neighborhoods. This proves first countability.
+If the classes converge, the images of balls of radii \(1/n\) about
+\((0,a)\) eventually contain them. Choose representatives in these
+balls using an increasing diagonal sequence of indices. They converge
+to \(a\). The converse is continuity of the quotient projection.
+\end{proof}
+
+\begin{definition}
+On a first-countable space, sequential \(\Gamma\)-convergence of
+\(F_j\) to \(F\) means that for every convergent \(x_j\to x\),
+\(F(x)\leq\liminf F_j(x_j)\), and for each \(x\) there exists
+\(x_j\to x\) with \(\limsup F_j(x_j)\leq F(x)\).
+The latter is called a recovery sequence.
+\end{definition}
+
+\begin{theorem}\label{thm:YMGammaH1}
+Extend the finite actions to \(\mathcal Q\) by \(+\infty\) outside
+their respective fibers. They sequentially \(\Gamma\)-converge to
+the Yang--Mills action on \(\mathcal C/\mathcal G^2\), extended by
+\(+\infty\) outside the zero fiber.
+\end{theorem}
+\begin{proof}
+For a sequence converging to the zero fiber with finite liminf,
+pass to a subsequence realizing that liminf; its terms belong to
+their respective finite fibers. Lemma~\ref{lem:YMQuotientSequences}
+provides representatives converging strongly in \(L^2\).
+Finite gauge invariance and Theorem~\ref{thm:YML2Liminf} prove the
+lower bound. Proposition~\ref{prop:YMH1Recovery}, followed by the
+quotient map, provides recovery. At a fixed finite fiber, its open
+neighborhood forces any convergent sequence to lie eventually in
+that fiber; for the index tending to infinity the extended actions
+there are \(+\infty\). Recovery at such a point has no restriction
+beyond convergence, since its limiting value is infinite. These
+observations prove both conditions everywhere on \(\mathcal Q\).
+\end{proof}
+
+\begin{remark}
+The limiting configuration space is \(H^1\) with its relative
+\(L^2\) topology. The lower bound actually holds for arbitrary
+strong \(L^2\) limits with distributional curvature. Recovery on
+that entire larger domain has not been used or asserted. The
+continuous gauge quotient is metrizable by
+Proposition~\ref{prop:YMGaugeClosedOrbits}; no Hausdorff or metric
+claim about the entire varying-fiber space \(\mathcal Q\) is needed.
+The next two chapters prove compactness of quasi-minimizers directly,
+rather than assuming equicoercivity in this theorem.
+\end{remark}
+
+\chapter{Holonomy Stability with Fixed Multiplicity}
+\label{chap:YMHolonomyStability}
+
+We need a matrix correction whose constants remain controlled while
+the order of the commutation phase tends to infinity. Spectral
+grouping and polar correction are familiar tools for normalized
+Hilbert--Schmidt stability; compare \cite{Glebsky2010}. We prove the
+precise varying-phase statement required here, including repeated
+central characters, instead of invoking a fixed-parameter stability
+theorem.
+
+\section{A matching lemma}
+
+Write \(\|x\|_{2,N}=(N^{-1}\operatorname{Tr}(x^*x))^{1/2}\).
+
+\begin{lemma}\label{lem:YMSpectralMatching}
+If \(X,Y\in U(N)\), \(|\omega|=1\), and
+\(\delta=\|XY-\omega YX\|_{2,N}\), there is a permutation \(\pi\)
+of the eigenvalues \(\lambda_s\) of \(X\), counted with multiplicity,
+such that
+\[
+ \sum_s|\lambda_{\pi(s)}-\omega\lambda_s|^2\leq N\delta^2.
+\]
+\end{lemma}
+\begin{proof}
+Diagonalize \(X\). The matrix \(b_{rs}=|Y_{rs}|^2\) has each row
+and column sum equal to one, and
+\(N\delta^2=\sum_{rs}|\lambda_r-\omega\lambda_s|^2 b_{rs}\).
+Such a matrix is a convex combination of permutation matrices.
+Here is the finite matching argument. Choose a maximal matching in
+its positive support. If a column is unmatched, follow alternating
+paths from it. Unless a free row is reached, the reached columns
+have fewer neighboring rows than their own number. This is impossible:
+their mass equals their number, while each neighboring row has mass
+at most one. A free row gives an augmenting path and increases the
+matching. Thus a full permutation exists in the positive support.
+Subtract the smallest weight on it, and normalize the remainder by
+its remaining row sum. At least one positive entry disappears at
+each step; when that row sum is zero the process stops. This gives
+the asserted finite convex decomposition. At least one permutation
+has cost no greater than the average cost, proving the lemma.
+\end{proof}
+
+\newpage
+\section{Primitive phase and simple multiplicity}
+
+\begin{lemma}\label{lem:YMPrimitiveCorrection}
+If \(\omega\) is primitive of order \(N\geq2\) and
+\(\delta\leq1/(10N^2)\), there are unitaries \(X_0,Y_0\) with
+\(X_0Y_0=\omega Y_0X_0\) and
+\[
+ \|X-X_0\|\leq(\pi/2)N\delta,\qquad
+ \|Y-Y_0\|_{2,N}\leq(\sqrt2/3)N\delta.
+\]
+\end{lemma}
+\begin{proof}
+Use the permutation above and put
+\(\epsilon_s=\operatorname{Arg}(\lambda_{\pi(s)}/(\omega\lambda_s))\).
+The angle--chord inequality gives
+\(\sum\epsilon_s^2\leq(\pi^2/4)N\delta^2\).
+If a cycle has length \(k<N\), the product of its ratios is
+\(\omega^{-k}\), so \(|\sum\epsilon_s|\geq2\pi/N\).
+Cauchy--Schwarz instead bounds it by \((\pi/2)N\delta\), a
+contradiction. There is one cycle. Order the eigenvalues along it and
+replace them by \(\lambda_0\omega^n\), \(0\leq n<N\).
+Each angular displacement is a partial sum of the \(\epsilon_s\),
+of absolute value at most \((\pi/2)N\delta\). This proves the
+operator bound for \(X_0\).
+For \(r\ne\pi(s)\), the original spectral gap satisfies
+\[
+ |\lambda_r-\omega\lambda_s|
+ \geq 2\sin(\pi/N)-\pi N\delta>3/N.
+\]
+Hence the normalized Hilbert--Schmidt norm of the entries of \(Y\)
+outside that permutation is at most \(N\delta/3\).
+Replace every retained entry by a phase and every other entry by
+zero. The resulting weighted permutation \(Y_0\) is unitary and
+satisfies the exact relation. In each column the additional squared
+error is \((1-|Y_{\pi(s),s}|)^2\leq1-|Y_{\pi(s),s}|^2\).
+Summing shows total error at most \(\sqrt2\) times the discarded
+norm, proving the second bound. For \(N=1\) the pair already commutes.
+\end{proof}
+
+\section{The nonprimitive correction}
+
+\begin{theorem}\label{thm:YMMultiplicityCorrection}
+Fix \(g\geq1\). There are \(c_g,C_g>0\), independent of \(d\),
+such that for \(N=gd\), a primitive \(d\)-th root \(\omega\), and
+\(X,Y\in U(N)\), the condition
+\[
+ \delta=\|XY-\omega YX\|_{2,N}\leq c_g/d^2
+\]
+implies the existence of \(X_0,Y_0\in U(N)\) with
+\[
+ X_0Y_0=\omega Y_0X_0,\qquad
+ \|X-X_0\|\leq C_g\sqrt\delta,\qquad
+ \|Y-Y_0\|_{2,N}\leq C_g\sqrt\delta.
+\]
+One may take \(c_g=10^{-6}g^{-4}\). No separation of central
+characters is required.
+\end{theorem}
+\begin{proof}
+The case \(\delta=0\) needs no correction. Otherwise use the
+matching lemma and its angular errors. A cycle of length \(k\) not
+divisible by \(d\) would satisfy
+\[
+ 2\pi/d\leq\left|\sum_{\rm cycle}\epsilon_s\right|
+ \leq(\pi/2)\sqrt{kN}\delta\leq(\pi/2)N\delta<2\pi/d.
+\]
+Thus its cycles have lengths \(k_\ell d\), where
+\(\sum_\ell k_\ell=g\). There are at most \(g\) cycles.
+On each cycle round the eigenvalues to
+\(z_\ell\omega^n\) starting with one original eigenvalue.
+The maximum error is
+\(a=(\pi/2)gd\delta\); every one of the \(d\) levels occurs
+\(k_\ell\) times.
+
+Set \(\rho=d\sqrt\delta\). Form a graph on the central characters
+\(z_\ell^d\), joining two when their circular angular distance is
+at most \(\rho\). Different components have distance greater than
+\(\rho\). In one component every character is within
+\((g-1)\rho\) of a chosen representative, by a simple path with
+at most \(g-1\) edges. Reindexing each root grid by a power of
+\(\omega\), its initial root can be chosen within
+\((g-1)\rho/d\) of the representative root. Replace the grid by
+that representative grid. The resulting diagonal matrix \(X_0\)
+satisfies
+\[
+ \|X-X_0\|\leq a+g\rho/d\leq C_g\sqrt\delta.
+\]
+For each component \(c\), its level spaces \(H_{c,n}\),
+\(n\in\mathbb Z_d\), all have the same dimension
+\(\mu_c=\sum_{\ell\in c}k_\ell\), and \(\sum_c\mu_c=g\).
+
+Keep only entries of \(Y\) from \(H_{c,n}\) to \(H_{c,n+1}\),
+and call the resulting matrix \(Z\). For a discarded entry the
+ORIGINAL eigenvalues satisfy
+\begin{equation}\label{eq:YMOriginalSpectralGap}
+ |\lambda_r-\omega\lambda_s|\geq\rho/(2d).
+\end{equation}
+Indeed for different components the intermediate root grids have
+chord distance at least \((2/\pi)\rho/d\); subtracting the two
+errors \(a\) leaves the claimed gap. Within a component, wrong
+levels in the final grid have gap at least \(2\sin(\pi/d)\geq4/d\)
+when \(d\geq2\); subtract \(2(a+g\rho/d)\) and at least \(3/d\)
+remains. If \(d=1\) there are no wrong levels in one component.
+Both numerical inequalities follow from
+\(\rho\leq10^{-3}g^{-2}\) and
+\(a/(\rho/d)=(\pi/2)g\rho\).
+Applying \eqref{eq:YMOriginalSpectralGap} to the original weighted
+defect identity, not to the rounded matrix, gives
+\[
+ \|Y-Z\|_{2,N}\leq2d\delta/\rho=2\sqrt\delta.
+\]
+
+Each retained block is square and is a compression of a unitary;
+its singular values belong to \([0,1]\). Replace it by a unitary
+polar part, completing the partial isometry on its kernel. This is
+possible because its source and target both have dimension \(\mu_c\).
+The resulting \(Y_0\) is unitary. Since
+\((1-\sigma)^2\leq1-\sigma^2\), the sum of the squared correction
+errors on retained blocks is at most the squared discarded norm.
+Retained and discarded supports are orthogonal for the Hilbert--Schmidt
+inner product; therefore
+\(\|Y-Y_0\|_{2,N}^2\leq2\|Y-Z\|_{2,N}^2\leq8\delta\).
+Finally \(X_0\) acts by \(z_c\omega^n\) on \(H_{c,n}\) and
+\(Y_0\) maps that space onto \(H_{c,n+1}\), so the Weyl relation
+is exact. This proof includes all collisions and multiplicities.
+\end{proof}
+
+\begin{remark}\label{rem:YMCorrectionOperatorNorm}
+The second estimate is not an operator-norm estimate. What follows is
+\(\|Y-Y_0\|\leq\sqrt{gd}\|Y-Y_0\|_{2,gd}\).
+In our application \(d\asymp q\) and
+\(\delta\leq Cq^{-2}\sqrt E\), so the resulting operator error
+is \(O(q^{-1/2}E^{1/4})\). This tends to zero, which is exactly
+what the logarithms in the next chapter require.
+\end{remark}
+
+\chapter{Stability and Convergence of Quasi-Minimizers}
+\label{chap:YMQuasiMinimizers}
+
+The matrix correction alone is insufficient: changing one boundary
+link and dividing by its mesh size can amplify the error. We first
+spread the correction over the lattice and keep its corner mismatch
+at the smaller commutation-defect scale.
+
+\section{Quantitative axial reduction}
+
+\begin{lemma}\label{lem:YMAxialEstimates}
+In the reference coordinates of Lemma~\ref{lem:YMReferenceFlux}, any
+field can be put in tree gauge, with holonomies \(X,Y\). If
+\(F=\| (\mathcal P-\lambda e)/H\|_2\), then its distance in
+rescaled link \(L^2\) norm from the model \eqref{eq:YMAxialModel}
+with these holonomies is at most \(Cq^{-1/2}F\), and
+\[
+ \delta:=\|XY-\omega YX\|_{2,R}
+ \leq\frac{pqH}{\sqrt{r_j}}F\leq Cq^{-2}F.
+\]
+\end{lemma}
+\begin{proof}
+Use the spanning tree from Proposition~\ref{prop:YMFiniteMinModuli}.
+Write \(\eta_{ab}=\|\mathcal P_{ab}-\lambda I\|_{2,R}\).
+For \(b<q-1\), the plaquette equation reads
+\(C_{ab}=G_1(a,b)G_1(a,b+1)^*\), so successive multiplication
+and unitary invariance bound the horizontal model error at \((a,b)\)
+by \(\sum_{v<b}\eta_{av}\).
+On the upper edge, the next vertical boundary link is obtained from
+the preceding one using that plaquette and the horizontal link at
+height \(q-1\). Its model error at column \(a\) is consequently
+at most \(\sum_{u<a,v}\eta_{uv}\). The last corner equation adds
+the remaining column and corner, giving
+\(\delta\leq\sum_{a,b}\eta_{ab}\), with no repeated plaquette.
+Cauchy--Schwarz and the trace formula give
+\[
+ \sum\eta_{ab}\leq\sqrt{pq}\bigl(\sum\eta_{ab}^2\bigr)^{1/2}
+ =pqH F/\sqrt{r_j}.
+\]
+For the squared link errors, the same sums give bounds
+\(q^2\sum\eta_{ab}^2\) horizontally and
+\(p^2q\sum\eta_{ab}^2\) vertically; the latter links occur only
+on the upper edge. Multiplying by \(r_j/(pq)\) and dividing by
+the squared steps gives respectively
+\((2\pi F/q)^2\) and \((2\pi F/\sqrt q)^2\). This proves the lemma.
+\end{proof}
+
+\section{Distributing the holonomy correction}
+
+\begin{lemma}\label{lem:YMDistributedGauge}
+Let \(X,Y,X_0,Y_0\in U(N)\), with \(X_0Y_0=\omega Y_0X_0\),
+and assume \(\|X-X_0\|+\|Y-Y_0\|\leq1/100\). Put
+\[
+ t=\|X-X_0\|_{2,N}+\|Y-Y_0\|_{2,N},\qquad
+ \delta=\|XY-\omega YX\|_{2,N}.
+\]
+For their respective axial models \(G,F\) on a \(p\) by \(q\)
+grid, there is a vertex gauge \(h\) such that, with trace
+\(r_j(pq)^{-1}\sum\operatorname{tr}_N\),
+\[
+ \left(\sum_i\|(hG_i h_{+i}^*-F_i)/h_i\|_2^2\right)^{1/2}
+ \leq C\sqrt{r_j}\,(qt+q^{3/2}\delta).
+\]
+The constant is absolute and does not depend on \(N,p,q\).
+\end{lemma}
+\begin{proof}
+On the unit square define four unitary boundary paths
+\[
+ B(u)=e^{u\log(X_0X^*)},\quad L(v)=e^{v\log(Y_0Y^*)},\quad
+ R(v)=X_0L(v)X^*,\quad T(u)=Y_0B(u)Y^*.
+\]
+The three corners other than the upper right match. At that corner,
+\[
+ R(1)-T(1)=Y_0X_0(\omega Y^*X^*-X^*Y^*),
+ \qquad \|R(1)-T(1)\|_{2,N}=\delta.
+\]
+Let \(D=\log(T(1)^*R(1))\) and
+\(\widetilde T(u)=T(u)e^{uD}\). All logarithms are principal,
+skew-adjoint, and taken in a fixed operator-norm neighborhood of one.
+Now the four corners match and
+\(\|\widetilde T(u)-T(u)\|_{2,N}\leq C\delta\).
+This estimate retains \(\delta\), not merely its bound \(2t\).
+
+Let \(b,l,r,s\) be the logarithms of \(B,L,R,\widetilde T\), and
+write \(c_{10}=\log(X_0X^*)\), \(c_{01}=\log(Y_0Y^*)\),
+\(c_{11}=\log R(1)\). Define
+\[
+ \begin{split}
+ K(u,v)={}&(1-v)b(u)+v s(u)+(1-u)l(v)+u r(v)\\
+          &-u(1-v)c_{10}-(1-u)v c_{01}-uv c_{11},\qquad
+ Z(u,v)=e^{K(u,v)}.
+ \end{split}
+\]
+Substitution at each side shows that \(Z\) has the prescribed four
+boundary values. It is unitary, since \(K\) is skew-adjoint;
+commutation of the logarithms is not assumed.
+For \(\|A-1\|\leq\rho<1\), the logarithm series and its termwise
+derivative give
+\[
+ \|\log A\|_{2,N}\leq(1-\rho)^{-1}\|A-1\|_{2,N},\qquad
+ \|d\log A\|_{2,N}\leq(1-\rho)^{-1}\|dA\|_{2,N}.
+\]
+For the derivative, sum the \(n\) possible differentiated factors
+in the \(n\)-th power. All boundary paths lie in one such ball
+with \(\rho<1/2\); their logarithms and derivatives are bounded by
+\(Ct\), using \(\delta\leq2t\) for this step only.
+It follows that \(\|\partial_uK\|_{2,N}+\|\partial_vK\|_{2,N}\leq Ct\).
+Duhamel's integral for the exponential, whose factors are unitary,
+gives the same bound for the derivatives of \(Z\).
+
+Set \(h(a,b)=Z(a/p,b/q)\). Internal horizontal links have error
+at most \(Ct/p\). At the wrap use the exact identity
+\(Z(1,v)=X_0 Z(0,v)X^*\); the same estimate holds. Internal vertical
+links have error at most \(Ct/q\). At the upper wrap the ideal
+identity would use \(T(u)=Y_0Z(u,0)Y^*\); the actual boundary is
+\(\widetilde T(u)\). Thus the error there is at most
+\(Ct/q+C\delta\). The scalar phases of the axial links cancel
+in these norm comparisons.
+Only \(p\) out of \(pq\) blocks have the additional error. Hence
+\[
+ \|hG_1h_{+1}^*-F_1\|_2\leq C\sqrt{r_j}\,t/p,\qquad
+ \|hG_2h_{+2}^*-F_2\|_2
+ \leq C\sqrt{r_j}(t/q+\delta/\sqrt q).
+\]
+Division by \eqref{eq:YMFiniteScales} proves the assertion.
+\end{proof}
+
+\section{Uniform stability in every fixed class}
+
+Let \(\mathrm{Min}_j\) be the set of exact minimizing fields. We use
+the following distance modulo finite gauge transformations:
+\[
+ \operatorname{dist}_j(u,\mathrm{Min}_j)
+ =\inf_v\inf_{f\in\mathrm{Min}_j}
+ \left(\sum_i\|(v u_i\alpha_i(v^*)-f_i)/h_i\|_2^2\right)^{1/2},
+\]
+where \(v\) ranges over the finite gauge group.
+
+\begin{theorem}\label{thm:YMUniformStability}
+For each fixed class \((m,\nu)\) of positive trace dimension there
+are \(C,E_0>0\) and \(j_0\) such that, for \(j\geq j_0\) and
+\(E_j(u)=\mathrm{YM}_j(u)-\mu_j\leq E_0\),
+\begin{equation}\label{eq:YMUniformStability}
+ \operatorname{dist}_j(u,\mathrm{Min}_j)\leq C E_j(u)^{1/4}.
+\end{equation}
+For primitive \((m,\nu)\), the right side improves to
+\(C\sqrt{E_j(u)}\). Constants may depend on the class and on
+\(\theta\), but not on \(j\) or on separation of holonomy characters.
+\end{theorem}
+\begin{proof}
+The minima are uniformly bounded. Restrict first to \(E_j\leq1\)
+and increase \(j_0\) so that
+Corollary~\ref{cor:YMExcessControlsCurvature} applies throughout this
+sublevel. Then \(F_j\leq C\sqrt{E_j}\), and the axial lemma gives
+\(\delta_j\leq Cq_j^{-2}\sqrt{E_j}\).
+Here \(R_j=g d_j\) with \(g\) fixed and \(d_j\asymp q_j\).
+Choose \(E_0\leq1\) sufficiently small that
+\(\delta_j\leq c_g/d_j^2\) for every \(E_j\leq E_0\).
+The multiplicity correction gives
+\[
+ t_j\leq Cq_j^{-1}E_j^{1/4},\qquad
+ \|X_j-X_j^0\|+\|Y_j-Y_j^0\|
+       \leq Cq_j^{-1/2}E_j^{1/4}.
+\]
+Increasing \(j_0\) once makes the second bound at most \(1/100\)
+uniformly on the chosen sublevel. Apply the distributed gauge to the
+axial model and to the original links simultaneously. Their difference
+keeps its \(L^2\) norm. The model with corrected holonomies is an
+exact minimum by Lemma~\ref{lem:YMScalarPlaquette}. Thus
+\[
+ \operatorname{dist}_j\leq
+ C\bigl(q_j^{-1/2}\sqrt{E_j}+q_j t_j+q_j^{3/2}\delta_j\bigr)
+ \leq C' E_j^{1/4}.
+\]
+For \(g=1\), Lemma~\ref{lem:YMPrimitiveCorrection} instead gives
+\(t_j\leq Cq_j^{-1}\sqrt{E_j}\), with the same operator-norm
+smallness after increasing \(j_0\). Substitution gives the stronger
+bound. The field with zero excess needs no correction.
+\end{proof}
+
+\section{Transport between smooth frames}
+
+\begin{lemma}\label{lem:YMSmoothFrameTransport}
+Let \(P=\operatorname{diag}_g(\Pi_0)\) represent the sum of primitive
+modules in class \((m/g,\nu/g)\), and let \(\Pi\) be the original
+projection. There are a smooth rectangular partial isometry \(V\)
+and finite partial isometries \(v_j\) with
+\[
+ V^*V=P,\quad VV^*=\Pi,\qquad
+ v_j^*v_j=P_j,\quad v_jv_j^*=e_j,
+\]
+whose coefficients and every fixed number of differences converge
+to those of \(V\) and its derivatives. The map
+\(u_i\mapsto v_j u_i\alpha_i(v_j^*)\) preserves actions and
+rescaled \(L^2\) differences. On smooth limiting potentials it gives
+\begin{equation}\label{eq:YMFramePotentialTransport}
+ a_i\longmapsto V a_i V^*+V\delta_i(V^*)\Pi.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:YMIrrationalRotationCancellation} and the smooth
+representative theorem provide \(V\); its polar part makes it
+isometric. This uses cancellation, not merely equality of traces.
+For parameters \(t\) near \(\theta\), take the smooth frame
+families \(P_t,\Pi_t\) from Part VIII, and evaluate the Fourier
+coefficients of \(V\) in \(A_t\). Put \(Z_t=\Pi_t V(t)P_t\).
+Weighted Fourier comparison shows
+\(Z_t^*Z_t-P_t\to0\) and \(Z_t Z_t^*-\Pi_t\to0\) in every fixed
+weighted \(\ell^1\) norm. In the first corner set
+\(V_t=Z_t(Z_t^*Z_t)^{-1/2}\).
+Its inverse square root is given near \(P_t\) by the binomial series.
+It follows that \(V_t^*V_t=P_t\), with weighted convergence to \(V\).
+The second defect shows that \(Z_tZ_t^*\) is invertible in the
+\(\Pi_t\)-corner, hence \(V_tV_t^*=\Pi_t\) as well.
+The neighborhood needed for a weighted bound may depend on the
+weight, which is sufficient for convergence at each fixed order.
+
+Apply the exact rational quotient \(\rho_j:A_{p_j/q_j}\to B_j\)
+to obtain \(v_j\). Fourier periodization preserves these identities
+and converges with all fixed weighted orders. In particular its
+differences converge to \(\delta_iV\). We use equivariance only for
+the finite gauge subgroup, not for the full continuous gauge action.
+Multiplying the support identities shows that the new plaquette is
+\(v_j\mathcal P(u)v_j^*\). For a difference \(x=u_i-f_i\),
+\(x=e_P x\alpha_i(e_P)\); traciality gives
+\(\|v_jx\alpha_i(v_j^*)\|_2^2=\tau(x^*x)\).
+This also proves the statement for rectangular matrices.
+
+We verify the differential formula explicitly. Write \(w_P,w_e\)
+for the two polar transports, \(u_i=g_iw_P\), and put
+\[
+ K_i=v_jw_P\alpha_i(v_j^*)w_e^*,\qquad
+ g'_i=(v_jg_iv_j^*)K_i.
+\]
+Then \(K_i\) is a unitary in the \(e_j\)-corner, and exactly
+\[
+ A'_i=v_j A_i v_j^* K_i+(K_i-e_j)/h_i.
+\]
+The polar expansions and weighted difference convergence show that
+the last quotient tends to
+\[
+ V[P,\delta_iP]V^*+V\delta_i(V^*)-\Pi[\Pi,\delta_i\Pi]
+ =V\delta_i(V^*)\Pi.
+\]
+Here \(P[P,\delta_iP]P=0\), and differentiation of \(V^*=V^*\Pi\)
+gives \(V\delta_i(V^*)(1-\Pi)=\Pi\delta_i\Pi\).
+These identities prove the equality and \eqref{eq:YMFramePotentialTransport}.
+It is the potential of the transported connection
+\(V(P\delta_i+a_i)V^*\), including its derivative term.
+Only smooth comparison fields were differentiated; arbitrary nearby
+fields are compared by the exact \(L^2\) isometry already proved.
+\end{proof}
+
+\section{The convergence theorem}
+
+\begin{theorem}\label{thm:YMAllClassQuasiMinCompactness}
+For every fixed \((m,\nu)\) with \(m+\nu\theta>0\), every sequence
+of admissible finite fields satisfying
+\(\mathrm{YM}_j(u_j)-\mu_j\to0\) has a subsequence and finite
+gauges such that its polar-chart potentials converge strongly in
+coefficients \(L^2\) to a smooth minimizing connection.
+This includes all exact minimizers and all nonprimitive classes.
+Every smooth minimizing connection has a recovery sequence consisting
+of exact finite minimizers.
+\end{theorem}
+\begin{proof}
+First work in the primitive class \((m_0,\nu_0)=(m/g,\nu/g)\).
+Choose the smooth canonical connection, using the flat connection
+if \(\nu_0=0\). Its recovery \(c_j\) from
+Proposition~\ref{prop:YMSmoothConsistency} has energy tending to
+the canonical minimum. Theorem~\ref{thm:YMExactFiniteMinimum} shows
+its excess tends to zero. Primitive stability supplies exact minima
+\(f_j^0\) with
+\[
+ \left(\sum_i\|(f_{i,j}^0-c_{i,j})/h_i\|_2^2\right)^{1/2}\to0.
+\]
+The gauge furnished by stability can be absorbed inversely in the
+minimum, since the norm of the difference is gauge invariant.
+
+The direct sum of \(g\) copies of \(f_j^0\) has the general scalar
+plaquette, because \(\nu/r_j=\nu_0/r_{0,j}\), where
+\(r_{0,j}=r_j/g\). Transfer it by Lemma~\ref{lem:YMSmoothFrameTransport}
+to the original finite frame. Every other finite minimum is gauge
+equivalent to a member of this family with scalar phases on its
+individual summands:
+\[
+ f_{i,j}^{(a)}=e^{ih_i t_{i,a,j}}f_{i,j}^0,
+ \qquad |t_{i,a,j}|\leq\frac1{2r_{0,j}},\qquad1\leq a\leq g.
+\]
+Indeed the primitive holonomies traverse \(p_j\) and \(q_j\) links.
+Their \(d_j=R_j/g\)-th powers change respectively by
+\(e^{id_jp_jh_1t_1}=e^{2\pi i r_{0,j}t_1}\) and
+\(e^{id_jq_jh_2t_2}=e^{2\pi i r_{0,j}t_2}\).
+These intervals therefore sweep every central character. The full
+classification, including repeated characters, was proved in
+Proposition~\ref{prop:YMFiniteMinModuli}.
+
+For the given quasi-minimizing sequence, uniform stability first
+makes its rescaled distance from a minimum tend to zero. Gauge that
+minimum into the displayed family, applying the same gauge to the
+sequence. Replacing \(f_j^0\) by \(c_j\) costs \(o(1)\), uniformly
+in the phases, and smooth frame transport preserves this error.
+The \(2g\) parameters lie in one compact rectangle because
+\(r_{0,j}\to r/g>0\). Choose any ordering and extract a convergent
+subsequence \(t_{i,a,j}\to t_{i,a}\); no separation of characters
+or continuous ordering is needed. The comparison fields now have
+potentials converging to the connection
+\[
+ V\left[\bigoplus_{a=1}^g
+       (\nabla^0_1+i t_{1,a},\nabla^0_2+i t_{2,a})\right]V^*.
+\]
+This follows from \((e^{ih_it}-1)/h_i\to it\), the consistency of
+\(c_j\), and the explicit derivative formula
+\eqref{eq:YMFramePotentialTransport}. Equation
+\eqref{eq:YMLinkChartIsometry} makes the original potentials have
+the same \(L^2\) limit. Its curvature is the common scalar canonical
+curvature, so it is smooth and minimizing.
+
+Conversely every smooth minimum has this direct-sum form up to a
+smooth gauge, by Theorem~\ref{thm:YMArbitraryProjectiveModuli}.
+Choose its fixed phases in the same construction. The resulting exact
+finite minima converge to that representative; lift its smooth gauge
+by Lemma~\ref{lem:YMGaugeLift} to recover any other representative.
+The transferred direct sum is exact at every finite stage, so the
+recovery consists of exact minima, not only quasi-minima.
+\end{proof}
+
+\begin{corollary}\label{cor:YMVariationalConclusion}
+In the configuration space of Theorem~\ref{thm:YMGammaH1}, the
+finite actions \(\Gamma\)-converge to Yang--Mills, their minimum
+values converge to \(\nu^2/(4\pi^2r)\), and their quasi-minimizers
+are sequentially compact modulo gauge with minimizing limits.
+Every smooth minimizing class is a limit of exact finite minima.
+In addition,
+\[
+ \left|\mu_j-\frac{\nu^2}{4\pi^2r}\right|
+ \leq C\left(|\theta-p_j/q_j|+q_j^{-8}\right).
+\]
+\end{corollary}
+\begin{proof}
+The convergence assertions are the preceding theorems. The universal
+continuum lower bound extends from smooth potentials to the stated
+\(H^1\) domain by the energy-continuous smoothing in
+Proposition~\ref{prop:YMH1Recovery}; the smooth canonical connection
+attains it. Thus the limiting minimum is indeed the minimum on that
+domain. Recovery by exact finite minima is asserted here for smooth
+minimizing representatives; no additional regularity theorem for all
+weak minimizing connections is being invoked.
+For the final estimate write the exact minimum as
+\[
+ \mu_j=\frac{\nu^2}{4\pi^2r_j}
+ \operatorname{sinc}^2\left(\frac{\pi\nu}{K_jL_jr_j}\right),
+ \qquad \operatorname{sinc}(0)=1.
+\]
+On a fixed positive interval for \(r_j\), its reciprocal is Lipschitz.
+Also \(\operatorname{sinc}^2 x=1+O(x^2)\), as follows from the
+Taylor formula for sine with bounded third derivative, and
+\(K_jL_j\asymp q_j^4\). This proves the estimate; for \(\nu=0\)
+both minima are zero.
+\end{proof}
+
+\begin{remark}
+The class is fixed throughout: uniformity while its multiplicity
+diverges is not asserted. The stability modulus is \(E^{1/4}\)
+in general and \(\sqrt E\) in the primitive case; neither is
+claimed optimal here. The compactness conclusion concerns
+quasi-minimizers, not every bounded-energy sequence, and concerns
+strong potential \(L^2\) convergence, not \(H^1\) convergence or
+a second-order propinquity. These distinctions keep the variational
+conclusion separate from the metric approximation of Part VIII.
+\end{remark}
+
 \appendix
 
 \chapter{Functional-Analytic Background}\label{app:FunctionalAnalysis}
@@ -48924,6 +52295,24 @@ appendix.
   Abhandlungen aus dem Mathematischen Seminar der Universit\"at Hamburg
   \textbf{1} (1922), 77--98,
   \url{https://doi.org/10.1007/BF02940581}.
+
+\bibitem{AMNS2000Lattice}
+J.~Ambj\o rn, Y.~M.~Makeenko, J.~Nishimura and R.~J.~Szabo,
+\textit{Lattice Gauge Fields and Discrete Noncommutative Yang--Mills Theory},
+Journal of High Energy Physics \textbf{2000}, no.~5 (2000), 023.
+\href{https://doi.org/10.1088/1126-6708/2000/05/023}{doi:10.1088/1126-6708/2000/05/023}.
+
+\bibitem{GriguoloSeminara2004}
+L.~Griguolo and D.~Seminara,
+\textit{Classical Solutions of the TEK Model and Noncommutative Instantons
+in Two Dimensions}, Journal of High Energy Physics \textbf{2004},
+no.~3 (2004), 068.
+\href{https://doi.org/10.1088/1126-6708/2004/03/068}{doi:10.1088/1126-6708/2004/03/068}.
+
+\bibitem{Glebsky2010}
+L.~Glebsky, \textit{Almost commuting matrices with respect to normalized
+Hilbert--Schmidt norm}, preprint (2010),
+\href{https://arxiv.org/abs/1002.3082}{arXiv:1002.3082}.
 
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,9 @@
 # Part IX plan: Curvature, Yang--Mills Theory, and Finite Approximation
 
-Status: Chapters 83--88 and the introduction to Part IX are written.  The
-classical Block A is complete; Block B remains an architectural plan, not a
-certification of the proposed new theorems.
+Status: Part IX is complete through Chapter 96. Chapters 83--88 develop
+the classical theory; Chapters 89--96 prove the finite variational theory,
+uniform stability and convergence of quasi-minimizers in every fixed
+positive class. The precise regularity and topology are recorded below.
 
 The general geometric prerequisites have been separated into Appendix B,
 **Differential-Geometric Background**.  That appendix is entirely classical
@@ -218,111 +219,57 @@ an explicitly oriented Heisenberg equivalence to treat the free primitive
 block, obtaining `Sym^d(T^2)` for every projective module and the product
 formula for every critical stratum.
 
-## 4. Block B: finite Yang--Mills theory and convergence
+## 4. Block B: completed finite variational theory
 
-### Chapter 89 -- First-Order Convergence Does Not Control Curvature
+89. **First-Order Control and Oscillating Curvature.** Explicit smooth
+    skew-adjoint perturbations have convergent graph-norm balls but
+    nonconvergent energy. The defect is gauge invariant.
+90. **Gauge Fields on Finite Noncommutative Tori.** Exact rectangular
+    coefficient algebras, matrix blocks, trace, partial-isometry links,
+    gauge covariance, plaquette action and polar-chart potentials.
+91. **Consistency of the Plaquette Curvature.** Weighted coefficient
+    comparison, polar expansions with transverse difference bounds, and
+    full smooth curvature/action consistency.
+92. **Topological Charge and Exact Finite Minima.** Intrinsic charge
+    congruence, exact scalar plaquette, exact minimum, coercive excess
+    identity and all minimizing gauge classes, including repeated characters.
+93. **Lower Semicontinuity of the Curvature Energy.** Strong
+    L2 liminf without uniform operator or Sobolev bounds on the finite
+    potentials; elementary Sobolev estimates for recovery and gauge.
+94. **Recovery Sequences and Variational Convergence.** Recovery for H1
+    potentials, H2 gauge, closed continuous gauge orbits, finite gauge lifts,
+    the common first-countable quotient, and sequential Gamma convergence.
+95. **Holonomy Stability with Fixed Multiplicity.** Internal matching
+    proof, primitive correction, and spectral clustering/polar correction
+    in dimension gd, with constants depending on fixed g but not on d.
+96. **Stability and Convergence of Quasi-Minimizers.** Axial estimates,
+    distributed gauge, uniform C E^(1/4) stability (C sqrt(E) if primitive),
+    controlled smooth/finite change of frame, compactness of every
+    quasi-minimizing sequence, and exact-minimum recovery of every smooth
+    continuous minimum.
 
-Target theorem: construct smooth Hermitian connections whose zero-order
-potentials tend to zero in the topology detected by the first-order modular
-geometry while their derivatives, curvatures or Yang--Mills energies fail to
-converge as expected.
+The original prospective second-order modular chapter is not claimed or
+needed: the proof uses a specific plaquette action and potential topology,
+not an unconstructed second-order propinquity.
 
-The proof must specify:
+### Scope of the completed theorem
 
-- a fixed module and reference connection;
-- explicit skew-adjoint perturbation potentials;
-- the exact convergence of the associated graph norms or modular data;
-- the exact curvature formula;
-- the nonconvergence or energy defect;
-- why gauge equivalence does not remove the example.
-
-This obstruction motivates second-order control; it is not the final result
-of the part.
-
-### Chapter 90 -- Gauge Fields on Finite Noncommutative Tori
-
-Planned content:
-
-- covariant shift or link variables;
-- finite gauge transformations;
-- parallel transport along lattice paths;
-- plaquette holonomy;
-- a correctly normalized finite curvature;
-- finite Yang--Mills action and its gauge invariance;
-- canonical finite configurations associated with the corrected modules of
-  Chapters 80--81.
-
-An ordinary commutator of the finite twisted differences must not be called
-curvature without proving module-linearity and covariance. The link-variable
-and plaquette construction is the default until a better intrinsic formula
-has been verified.
-
-### Chapter 91 -- Consistency of Finite Curvature
-
-First research gate. Prove, in increasing generality, the appropriate form of
-
-```text
-h_q^(-2) (P_q - 1) -> F_12.
-```
-
-Required stages:
-
-1. canonical constant-curvature connections;
-2. fixed Fourier windows;
-3. smooth potentials with a uniform second-order bound.
-
-The continuum and finite gauge actions must intertwine under the actual maps
-of Chapters 80--81. Agreement of traces or K-theory classes is not enough.
-
-### Chapter 92 -- Second-Order Modular Control
-
-Candidate framework:
-
-- a second-order D-norm or equivalent curvature-controlled structure;
-- compactness of its unit ball;
-- compatibility with module actions and inner products;
-- stability under gauge transformations;
-- tunnels or bridges that retain both first- and second-order information;
-- comparison with the first-order convergence of Part VIII.
-
-No new propinquity is to be advertised before its coincidence and quotient
-properties have been proved or precisely sourced.
-
-### Chapter 93 -- Lower Semicontinuity of Yang--Mills Energy
-
-Target statement:
-
-```text
-YM(nabla) <= liminf_q YM_q(nabla_q)
-```
-
-under a completely stated second-order convergence and uniform energy bound.
-The configuration spaces, gauge representatives and trace normalizations must
-all be part of the theorem.
-
-### Chapter 94 -- Recovery Sequences
-
-Target statement: for every connection in the declared regularity class,
-construct finite connections satisfying
-
-```text
-nabla_q -> nabla,
-limsup_q YM_q(nabla_q) <= YM(nabla).
-```
-
-The construction must preserve Hermitian compatibility and the relevant
-topological class.
-
-### Chapter 95 -- Gamma Convergence and Convergence of Minimizers
-
-This chapter is conditional on Chapters 91--94. If all gates close, combine
-the liminf inequality and recovery sequences to prove Gamma convergence and
-then prove convergence of minimum energies and compactness, modulo gauge, of
-minimizers.
-
-If any gate remains open, Chapter 95 is not written as a theorem chapter. The
-part ends at the strongest proved result and states the remaining obstruction
-explicitly.
+- theta is irrational in (0,1), and the topological class (m,nu) is fixed
+  with m+nu theta>0; primitivity is not assumed.
+- The finite model uses coprime positive p_j,q_j with p_j/q_j -> theta,
+  q_j -> infinity, K_j=p_j q_j and L_j=q_j^2, and the frame projections
+  of Part VIII (the constant projection for a free module).
+- The limiting Gamma domain is H1 with the relative strong L2 topology;
+  the gauge group is the H2 unitary group of the corner.
+- The liminf is stronger: it also applies to arbitrary strong L2 limits
+  with distributional curvature. Recovery on that whole larger domain
+  is not asserted.
+- Every quasi-minimizing sequence, with no rate imposed on its excess,
+  has after gauge a subsequence converging strongly in potential L2 to
+  a smooth minimum. All exact minima are included.
+- Every smooth continuous minimum is recovered by exact finite minima.
+- No equicoercivity of all energy sublevels, H1 convergence, optimality
+  of E^(1/4), or uniformity over growing topological multiplicities is claimed.
 
 ## 5. Source map
 
@@ -337,15 +284,21 @@ Primary mathematical sources for Block A:
 - the original Morita-equivalence sources already used in Part II, together
   with the precise transport results in Connes--Rieffel.
 
-Sources to inspect for Block B:
+Sources for Block B (background constructions, with the proofs used here internal):
 
 - J. Ambjorn, Y. M. Makeenko, J. Nishimura and R. J. Szabo, *Finite N Matrix
   Models of Noncommutative Gauge Theory*;
 - G. Landi, F. Lizzi and R. J. Szabo, *From Large N Matrices to the
   Noncommutative Torus*;
 - D. Bigatti, *Gauge Theory on the Fuzzy Torus*;
-- rigorous lattice-gauge and variational sources to be identified before any
-  Gamma-convergence theorem is stated.
+- Griguolo--Seminara, *Classical Solutions of the TEK Model and Noncommutative
+  Instantons in Two Dimensions*, Sections 4--5, for the finite minimum/moduli
+  background;
+- Glebsky, *Almost commuting matrices with respect to normalized Hilbert--Schmidt
+  norm*, for spectral grouping/polar correction as a methodological antecedent.
+
+The varying-phase fixed-multiplicity lemma is proved directly, not attributed
+to Glebsky. No worldwide novelty claim is attached to these theorems.
 
 Review articles may guide terminology but do not replace the original source
 for a theorem.
@@ -373,9 +326,9 @@ The existence of a continuum limit in the physics literature does not by
 itself prove modular, second-order or Gamma convergence in the sense required
 here.
 
-## 7. Immediate source packet
+## 7. Source packet
 
-Before drafting Chapter 83, verify that `Biblio/` contains readable copies of:
+The source packet for this part consists of readable copies of:
 
 1. Atiyah--Bott on Yang--Mills over Riemann surfaces;
 2. Connes--Rieffel on Yang--Mills for noncommutative two-tori;
@@ -389,10 +342,10 @@ results are used.
 
 ## 8. Completion criterion
 
-Block A is complete only when the classical theory through Morita covariance
-is self-contained relative to the book's declared prerequisites.
-
-Block B is complete at the strongest level actually proved. Gamma convergence
-is the preferred destination, not a promised conclusion. The final
-introduction and title of Part IX should be revised after the finite research
-gates are resolved so that the part advertises exactly what it proves.
+Block A develops the classical theory through Morita covariance relative
+to the book's declared prerequisites. Block B now proves Gamma convergence
+on H1 configurations with relative L2 topology, uniform fixed-class
+stability, and compactness modulo gauge of all quasi-minimizing sequences.
+Exact finite minimum recovery is proved for every smooth continuous minimum.
+No classification of arbitrary weak H1 minima is added implicitly by this
+last assertion. The introduction and final corollary state these scopes.

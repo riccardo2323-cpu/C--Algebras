@@ -220,3 +220,55 @@ primitive case: an `A_theta`--`A_phi` Heisenberg bimodule sends
 `(m,n)` has minimizing moduli `Sym^gcd(|m|,|n|)(T^2)`, with the usual
 interpretation when `n=0`, and every critical stratum has the corresponding
 product form.
+
+## Part IX finite continuation (Chapters 89--96)
+
+### P9-06: finite interfaces and smooth consistency
+Status: `PROVED`.
+The finite blocks and trace are computed on the ordered generators.
+Polar transports have exact supports; their transverse remainders are
+bounded before division by h_1 h_2. Smooth curvature and action consistency
+are proved in prop:YMSmoothConsistency from weighted frame convergence.
+
+### P9-07: charge, minimum, and all minimizing classes
+Status: `PROVED`.
+The determinant of semilinear transport proves integer charge; a separate
+reduced determinant proves kappa=nu mod q. Scalar plaquettes attain the
+Jensen bound. The exact minimum and energy-excess coercivity are internal.
+The classification decomposes X^d,Y^d jointly before constructing cyclic
+irreducible blocks, including coincident characters and nonprimitive classes.
+
+### P9-08: strong L2 liminf and H1 Gamma recovery
+Status: `PROVED IN THE STATED DOMAIN`.
+thm:YML2Liminf needs no uniform operator or Sobolev bound on finite
+potentials. Its plaquette remainder is controlled against tests in L1,
+not incorrectly in L2. H1 recovery uses smoothing and H1 -> L4, proved
+internally. H2 gauge orbits are closed by an H1 compactness/H2 bootstrap;
+gauge lifts justify the first-countable varying-fiber quotient.
+Recovery for every L2 potential with L2 distributional curvature is not claimed.
+
+### P9-09: uniform Weyl correction and distributed gauge
+Status: `PROVED`.
+thm:YMMultiplicityCorrection has fixed g, N=gd and delta<=c_g/d^2.
+Cycle divisibility, clustering in central characters, original-eigenvalue
+gaps and square-block polar completion are explicit. The gauge square
+retains corner error delta, giving q t+q^(3/2)delta after mesh division.
+This proves C E^(1/4) stability, and C sqrt(E) for primitive classes.
+
+### P9-10: every quasi-minimizer and exact-minimum recovery
+Status: `PROVED`.
+thm:YMAllClassQuasiMinCompactness treats all fixed positive (m,nu).
+Smooth cancellation is an existing proved dependency. The rectangular
+partial isometry is transported to rational parameters by a controlled
+polar series, then to the finite quotient. Both supports, trace, L2
+isometry and the derivative term V delta(V*) Pi are checked.
+Compact central-character parameters and primitive smooth recovery then
+give L2 compactness modulo gauge for every E_j -> 0 and exact finite
+minimum recovery for every smooth continuous minimum.
+
+### Remaining stronger questions (not dependencies)
+Status: `OPEN`.
+Equicoercivity of all bounded-energy families, optimality of the E^(1/4)
+modulus, H1 convergence of arbitrary quasi-minimizers, uniformity for
+growing multiplicities, and recovery on the whole distributional L2 domain.
+None is used in the final variational corollary.

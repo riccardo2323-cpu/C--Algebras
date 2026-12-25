@@ -28,7 +28,8 @@ remains authoritative.
   connections and curvature, parallel transport, holonomy and gauge
   transformations.  Its statements are independent of the noncommutative
   torus.
-- Part IX has been opened with its introduction and Chapters 83--88.
+- Part IX is complete through Chapter 96. Chapters 83--88 form its classical block;
+  Chapters 89--96 prove the finite variational results described below.
   Chapter 83, **From Classical Gauge Theory to Projective Modules**, proves
   the first-variation formula, the surface Yang--Mills equation, the smooth
   Serre--Swan passage and the normalization dictionary with Chapters 41 and
@@ -77,41 +78,28 @@ These questions remain open but are not the immediate writing task.
 
 None of these questions is a dependency for Part IX.
 
-## Immediate work: Part IX
+## Part IX completed
 
-The next part is provisionally titled **Curvature, Yang--Mills Theory, and
-Finite Approximation**. Its detailed plan is in `PART_IX_PLAN.md`.
+Chapters 89--96 complete the finite variational block; consult PART_IX_PLAN.md
+for the exact chapter map. The final theorem includes nonprimitive fixed
+classes, all quasi-minimizing sequences, and exact finite recovery of every
+smooth continuous minimum. Gamma convergence is on H1 configurations with
+relative L2 topology, modulo H2 gauge. There is no claim of equicoercivity
+of all sublevels, H1 convergence, or an optimal stability exponent.
 
-The part has two blocks.
+The two nonprimitive interfaces are explicit: joint central-character
+decomposition before cyclic blocks, and controlled rectangular frame
+transport with the derivative term V delta(V*) Pi.
 
-1. Develop the classical Connes--Rieffel Yang--Mills theory on projective
-   modules: gauge symmetry, first variation, minima, moduli spaces, critical
-   points and Morita covariance. Chapter 72 is recalled and reinterpreted;
-   it is not moved or duplicated.
-2. Develop finite Yang--Mills theory and investigate convergence of
-   curvature and energy. First prove that the first-order modular convergence
-   of Part VIII does not by itself control curvature; then introduce the
-   additional second-order structure actually required.
-
-## Next concrete action
-
-Begin Chapter 89, **First-Order Convergence Does Not Control Curvature**.
-Construct and falsification-test the oscillatory family outside the book
-before inserting it.  The theorem must distinguish convergence of the
-zero-order/module data from the uncontrolled derivative which enters the
-curvature, and it must prove that gauge equivalence does not remove the
-energy defect.
-
-The finite convergence block must not be announced as proved in advance.
-In particular, Gamma convergence and convergence of minimizers become
-theorems only after the finite plaquette curvature, liminf inequality and
-recovery sequence have each been proved and independently falsification
-tested.
+The finite research notes are not copied wholesale: failed approaches and
+unproved stronger compactness assertions have not become book theorems.
 
 ## Compilation baseline
 
-The source and PDF currently have uncommitted changes through Chapter 88.
-Preserve them.
+The source now includes Chapters 89--96 and the quantitative Chapter 82
+inline. The source no longer depends on the deleted quantitative fragment.
+The verified local PDF has 838 pages, with stabilized references and no
+errors, undefined references/citations, overfull or underfull boxes.
 Before any later commit, compile to stabilized references, inspect the log for
 errors and box warnings, and inspect every affected page. Do not infer the
 present page count or warning baseline from an older planning document.
