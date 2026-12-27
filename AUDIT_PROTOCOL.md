@@ -85,10 +85,17 @@ A ogni aggiornamento confrontare integralmente il blocco con la versione auditat
 
 Le aggiunte anteriori al blocco possono spostare tutte le righe senza cambiare la matematica. I commit automatici che aggiornano soltanto il PDF non invalidano di per sé il controllo del sorgente: confrontare i blob, non dedurre modifiche matematiche dal solo hash del commit. La versione di riferimento del rapporto resta quella effettivamente controllata, anche se la pubblicazione del rapporto crea un commit successivo.
 
-## Avvio
+## Stato del primo ciclo
 
-Primo blocco: Appendice A, rapporto `AUDIT_APPENDIX_A.md`. Nessun altro capitolo è da considerare auditato in base a questa attività.
+L’Appendice A è stata corretta e ricontrollata nel commit
+`27b3c0eb555719b994ad8fc5a105f01146cae75d`. Sono stati rimossi i due schemi
+dimostrativi sulle misure, lasciando enunciati precisi e riferimenti a Folland;
+sono stati corretti gli altri rilievi, comprese le prove di separazione e del
+teorema spettrale e le definizioni mancanti. Il controllo include il raccordo
+dell’Esercizio 2.4.1. Il PDF verificato ha 838 pagine e il log finale non contiene
+errori, riferimenti indefiniti, overfull o underfull.
 
-## Stato di pubblicazione di questo ciclo
-
-Il blocco richiesto è l’**Appendice A**, documentata in [AUDIT_APPENDIX_A.md](AUDIT_APPENDIX_A.md). Il riferimento corrente è `e808997c5863f7f64802b51aa61278208348ca55`; il sorgente ha blob `fea29c8fe77d16fa6fc354dd6e208ef032167f09`. Il rapporto della Parte IX caricato per errore viene rimosso dal ramo corrente su richiesta dell’autore; non sostituisce questo audit e non estende il suo perimetro. Il TeX e il PDF non vengono modificati da questo aggiornamento.
+Su richiesta dell’autore, il rapporto dell’Appendice A è stato eliminato dopo
+le correzioni; il presente protocollo resta valido per i prossimi blocchi.
+La sua eliminazione non estende il controllo ad altre parti del libro e non
+costituisce una certificazione assoluta di assenza di errori.
