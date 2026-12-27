@@ -31,9 +31,15 @@ Verdetto: l'appendice è recuperabile con interventi locali. La sezione sulle mi
 
 Le undici immagini fornite di Folland sono state conservate, senza alterazioni, nella cartella locale `Biblio/Folland - Chapter 7 - supplied scans/`, con nomi `pp-204-205.png` fino a `pp-224-225.png`. Il confronto non dipende quindi dalla permanenza degli allegati nella cartella temporanea. Anche i quattro PDF aggiuntivi scaricati per questo audit sono conservati in `Biblio/`. La disponibilità locale delle fonti è distinta dalla pubblicazione di questo rapporto: i PDF aggiuntivi non vengono inclusi nel commit dei due documenti di audit.
 
+## Come ritrovare i punti nel PDF
+
+Ogni rilievo indica anzitutto il numero stampato nel libro (per esempio **Lemma A.5.2**), poi la pagina. La colonna «Nel PDF» dell’inventario copre anche i passaggi senza numero, identificati mediante sezione e posizione rispetto al risultato vicino. I numeri sono stati confrontati con il PDF corrente di 838 pagine e con i riferimenti della compilazione dello stesso identico sorgente. In questa versione l’Appendice A occupa le pagine **815–823**; qui pagina stampata e posizione nel visualizzatore coincidono. Le pagine valgono per questa versione; numero, titolo e contesto restano i riferimenti principali.
+
 ## Rilievi prioritari
 
 ### A-01 — Campo scalare del lemma positivo
+
+**Nel PDF:** Lemma A.5.2 (Positive representation lemma), p. 820: enunciato.
 
 **Categoria:** enunciato ambiguo/mal tipizzato. **Priorità:** alta. **Posizione:** riga [50854](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50854), `lem:AppendixPositiveRiesz`.
 
@@ -45,6 +51,8 @@ Se si tentasse di interpretare la mappa come reale-lineare sullo spazio delle fu
 
 ### A-02 — La costruzione della misura è uno schema, non la prova di Folland espansa
 
+**Nel PDF:** Lemma A.5.2, p. 820: dimostrazione.
+
 **Categoria:** prova incompleta e compressione sostanziale della fonte. **Priorità:** alta. **Posizione:** righe [50864](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50864)–[50894](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50894), prova di `lem:AppendixPositiveRiesz`.
 
 La definizione di mu sugli aperti e l'infimo mu* non bastano a produrre una misura. Il richiamo al «usual Caratheodory argument» omette proprio la verifica delle sue ipotesi. Folland 7.2, pp. 206–208, separa quattro passaggi: mu* è una misura esterna; gli aperti sono misurabili; la formula sui compatti; l'identificazione dell'integrale. La prova del libro non svolge questi passaggi e non indica un teorema preciso che li sostituisca. La frase sui «disjoint compact cores» non è una condizione matematica definita nel testo. Anche «uniform continuity of the scalar range» non descrive una prova dell'identità di integrazione.
@@ -52,6 +60,8 @@ La definizione di mu sugli aperti e l'infimo mu* non bastano a produrre una misu
 **Intervento proposto:** dato il permesso per le appendici, enunciare il risultato e citare precisamente Folland 7.2, con 7.5/7.6 per la regolarità su tutti i Borel nel caso finito. Se si conserva una prova, riprendere i quattro passaggi della fonte. Non aggiungere una diversa costruzione della misura senza necessità.
 
 ### A-03 — Prova complessa: addendi, unicità e isometria
+
+**Nel PDF:** Teorema A.5.3 (Riesz–Markov–Kakutani), p. 821: dimostrazione.
 
 **Categoria:** errore locale e passaggi mancanti. **Priorità:** alta. **Posizione:** riga [50897](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50897), `thm:AppendixRieszMarkov`, soprattutto [50917](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50917)–[50931](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50931).
 
@@ -67,6 +77,8 @@ L'unicità della misura complessa richiede ridurre una differenza di misure segn
 
 ### A-04 — Passaggio non giustificato a C_0(X)
 
+**Nel PDF:** § A.5, p. 821: paragrafo «For a locally compact Hausdorff space» dopo la prova del Teorema A.5.3.
+
 **Categoria:** rinvio dimostrativo non valido. **Priorità:** alta. **Posizione:** righe [50934](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50934)–[50937](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50937).
 
 Il risultato è vero, ma non segue dalla «same proof»: la prova compatta usa 1 e L(1), che non esistono in C_0(X) quando X non è compatto. Folland procede direttamente sul localmente compatto: 7.15, 7.17 e poi 7.18 come conseguenza compatta. L'inversione dell'ordine nel libro ha perso questo raccordo.
@@ -74,6 +86,8 @@ Il risultato è vero, ma non segue dalla «same proof»: la prova compatta usa 1
 **Intervento proposto:** enunciare precisamente l'isomorfismo isometrico C_0(X)^* = M(X), con M(X) spazio delle misure complesse di Radon di variazione totale finita, e citare 7.17. È inutile introdurre una prova nuova. Per misure positive finite la regolarità su tutti i Borel segue da 7.5/7.6; non trasferire questa conclusione indistintamente alle misure localmente finite infinite.
 
 ### A-05 — Continuità presupposta nel teorema del grafico chiuso
+
+**Nel PDF:** Introduzione all’Appendice A, p. 815, e Teorema A.4.5 (Closed graph theorem), p. 819.
 
 **Categoria:** conflitto di ipotesi/convenzioni. **Priorità:** media. **Posizione:** riga [50482](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50482) e riga [50806](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50806), `thm:AppendixClosedGraph`.
 
@@ -83,6 +97,8 @@ La convenzione iniziale assume continui tutti gli operatori lineari fra normati 
 
 ### A-06 — WOT e topologia debole: eccezione finito-dimensionale
 
+**Nel PDF:** § A.7, p. 823: paragrafo finale «The weak-operator topology», dopo la Proposizione A.7.1.
+
 **Categoria:** sovraaffermazione. **Priorità:** media. **Posizione:** righe [51097](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51097)–[51098](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51098).
 
 La frase «is not the Banach-space weak topology» è assoluta; in dimensione finita le topologie coincidono. La relazione sempre valida è WOT <= sigma(B(H),B(H)^*), poiché i coefficienti matriciali sono funzionali normo-continui. Scrivere che in generale l'inclusione è stretta, senza negare l'uguaglianza in tutti i casi. Una verifica dell'eccezione non richiede alcuna fonte controversa: su uno spazio vettoriale finito-dimensionale tutte queste topologie vettoriali Hausdorff coincidono. In dimensione infinita la distinzione è reale: le proiezioni sui sottospazi finito-dimensionali convergono fortemente a I, ma un funzionale continuo che annulla K(H) e vale 1 su I impedisce la convergenza debole di Banach. Tale funzionale esiste per Hahn–Banach sul quoziente B(H)/K(H).
@@ -90,6 +106,8 @@ La frase «is not the Banach-space weak topology» è assoluta; in dimensione fi
 La proposizione precedente parla correttamente di SUCCESSIONI convergenti per dedurre limitatezza uniforme, e la proposizione sulle reti fortemente convergenti assume già limitatezza uniforme. Non esiste qui l'errore di estendere automaticamente Banach–Steinhaus a una rete convergente arbitraria.
 
 ### A-07 — Teorema spettrale: ricostruire il passaggio della fonte
+
+**Nel PDF:** Teorema A.6.4 (Spectral theorem for compact self-adjoint operators), p. 822.
 
 **Categoria:** prova da espandere e casi degeneri. **Priorità:** media. **Posizione:** riga [51013](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51013), `thm:AppendixCompactSpectral`.
 
@@ -103,6 +121,8 @@ Questa formula chiarisce contemporaneamente esaurimento e convergenza in norma o
 
 ### A-08 — Definizioni e prerequisiti da rendere espliciti
 
+**Nel PDF:** Definizioni A.1.1 e A.1.4 (pp. 815–816); Teorema A.3.1 (p. 817); Teorema A.5.1 e Lemma A.5.2 (p. 820); § A.6 (pp. 821–822). I singoli punti sotto precisano quale nozione manca.
+
 **Categoria:** definizioni/dipendenze. **Priorità:** media.
 
 - Riga [50546](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50546): «absorbs B» non è spiegato; aggiungere la condizione di scala per gli intorni (Conway IV.2.5, p. 106). La caratterizzazione tramite seminorme è corretta.
@@ -114,6 +134,8 @@ Questa formula chiarisce contemporaneamente esaurimento e convergenza in norma o
 
 ### A-09 — Due espansioni brevi, senza problema strutturale
 
+**Nel PDF:** Corollario A.3.4 (Separation and distance), p. 818; Teorema A.4.2 (Uniform boundedness principle), p. 819.
+
 **Categoria:** giustificazione locale. **Priorità:** bassa.
 
 Separazione, riga [50703](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50703): la prova mostra ||g||<=1, ma deve giustificare l'uguaglianza richiesta. Con d=dist(x,M)>0 e ||x-m_n||->d, si ha g(x-m_n)=d e ||g||>=d/||x-m_n||->1. Conway III.6.8, pp. 79–80, usa invece il quoziente X/M e controlla esplicitamente la norma. Per fedeltà si può tornare alla prova della fonte; mantenere l'estensione sulla retta è una variante da motivare, non una trascrizione identica.
@@ -121,6 +143,8 @@ Separazione, riga [50703](https://github.com/riccardo2323-cpu/C--Algebras/blob/e
 Uniforme limitatezza, riga [50752](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50752): E_n è già dichiarato chiuso. Il punto x_0+rx con ||x||=1 può stare sul bordo della palla aperta, ma appartiene a E_n per chiusura. Basta dirlo o usare r/2. Non è un errore della prova. Inoltre questa prova via Baire è proposta in Conway III.14, esercizio 1; il precedente audit aveva confrontato soltanto la diversa prova principale di III.14.1.
 
 ### A-10 — Attribuzione, notazione e struttura
+
+**Nel PDF:** Introduzione, p. 815; Lemma A.1.2 e Definizione A.1.3, pp. 815–816; § A.7 e Proposizione A.7.1, p. 823; struttura complessiva §§ A.1–A.7.
 
 **Categoria:** provenienza/editoria. **Priorità:** bassa o bibliografica.
 
@@ -138,40 +162,40 @@ Le sette sezioni dell'appendice hanno funzioni riconoscibili. L'assenza di sotto
 
 Le righe sono quelle della versione dichiarata. «Corretto» indica l'esito del controllo effettuato, non una garanzia assoluta. I dettagli dei rilievi sono scritti una sola volta sopra.
 
-| Riga | Unità | Esito e confronto effettivo |
-|---|---|---|
-| [50475](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50475) | Introduzione e convenzioni | A-05, A-10. |
-| [50488](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50488) | Seminorme e famiglia separante | Corretto; confronto completato con Conway IV.1.1–1.4, pp. 99–101. A-08 per la nozione generale di localmente convesso. |
-| [50506](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50506) | Metrizzazione — `lem:FrechetMetrizationCriterion` | Corretto; confronto Conway IV.2.1, pp. 105–106. A-10. Il confronto delle basi di intorni può essere reso esplicito, non occorre cambiare la metrica. |
-| [50536](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50536) | Fréchet, algebra, *-algebra | Definizioni coerenti; Conway IV.2.4, p. 106; Bruce–Ibarguengoytia–Poncin B.5, p. 42; confronto terminologico con Fragoulopoulou §2. A-10. |
-| [50544](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50544) | Limitatezza e duale forte — `def:StrongDualTopology` | Corretto; Conway IV.2.5; Trèves 19.2 ed Esempio IV, pp. 197–198. A-08 per la parola absorbs. |
-| [50561](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50561) | Debole e debole-* | Corretto; confronto completato con Conway IV.1.7–1.8 e V.1.1, pp. 124–125. Non è identificato tacitamente un duale con un preduale diverso. |
-| [50580](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50580) | Prerequisiti topologici e di misura | Ammessi in appendice; Zorn, Urysohn, Caratheodory e decomposizione polare sono dichiarati. A-08 per le altre nozioni presupposte; A-02 impedisce di scambiare il richiamo a Caratheodory per la verifica delle sue ipotesi. La decomposizione polare è confrontata anche con Conway C.9. |
-| [50586](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50586) | Tychonoff — `thm:AppendixTychonoff` | Corretto; enunciato confrontato visivamente con Munkres §5-1, Theorem 1.1, p. 232. Prova assente legittimamente. |
-| [50591](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50591) | Banach–Alaoglu — `thm:AppendixBanachAlaoglu` | Prova corretta; confronto Conway V.3.1, pp. 130–131. Indicizzazione su tutto X invece che sulla palla: variante esplicita e valida, evita l'estensione omogenea necessaria nella fonte. |
-| [50618](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50618) | Altre palle duali e compattezza | Corretto per palle normiche chiuse, anche traslate. «Compactness for nets» va sostituito dalla caratterizzazione per sottoreti; non è una confutazione del teorema. |
-| [50630](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50630) | Hahn–Banach reale — `thm:AppendixHahnBanachReal` | Argomento corretto di estensione unidimensionale e Zorn; confronto III.6.2 e III.6.9–6.11. A-08 per sublinearità. |
-| [50662](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50662) | Hahn–Banach normato — `thm:AppendixHahnBanach` | Corretto; confronto III.6.3–6.5, pp. 78–79. La norma della parte reale non supera \|\|f\|\|, sufficiente per la fase usata. |
-| [50689](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50689) | Funzionale normante — `cor:AppendixNormingFunctional` | Corretto; III.6.7. Per x=0 l'identità del supremo è immediata; l'enunciato di esistenza è già limitato a x diverso da zero. Nessun errore sostanziale. |
-| [50703](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50703) | Separazione e distanza — `cor:AppendixSeparation` | Risultato vero; A-09. |
-| [50728](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50728) | Baire — `thm:AppendixBaire` | Corretto; stessa struttura di Munkres §7-7, Theorem 7.2 e Lemma 7.3, pp. 294–295. Il libro specializza al caso metrico e incorpora il lemma nella prova; ragione precisa della variazione: non occorre il caso compatto Hausdorff generale. La prova funziona anche con punti isolati. |
-| [50752](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50752) | Uniforme limitatezza — `thm:AppendixUniformBoundedness` | Prova corretta con esplicitazione del bordo; fonte via Baire individuata nell'esercizio III.14.1. A-09. |
-| [50774](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50774) | Applicazione aperta — `thm:AppendixOpenMapping` | Prova valida; struttura confrontata con III.12.1–12.4, pp. 90–91. Somma delle norme strettamente <1: il primo addendo è strettamente <1/2 e la coda <=1/2. Riscalature sintetiche ma giustificabili senza lemma nuovo. |
-| [50798](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50798) | Inversa limitata — `cor:AppendixBoundedInverse` | Corretto; III.12.5. |
-| [50806](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50806) | Grafico chiuso — `thm:AppendixClosedGraph` | Prova corretta; conflitto di convenzioni A-05. III.12.6. |
-| [50825](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50825) | Riesz-Hilbert — `thm:AppendixRieszHilbert` | Formula del vettore corretta per linearità nel primo argomento; confronto I.3.4, p. 13. Se f non nullo, z in ker(f)^perp non nullo implica f(z) non nullo. Caso f=0 già trattato. A-08 per proiezione. |
-| [50849](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50849) | Regolarità della misura positiva finita | Definizione corretta sul compatto; Folland p. 205 e 7.5/7.6. |
-| [50854](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50854) | Rappresentazione positiva — `lem:AppendixPositiveRiesz` | A-01 e A-02; confronto diretto Folland 7.2, pp. 205–208. |
-| [50897](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50897) | Riesz–Markov complesso — `thm:AppendixRieszMarkov` | Enunciato standard corretto; prova A-03. Folland 7.15–7.18, pp. 215–217. |
-| [50934](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50934) | Versione C_0(X) | A-04. |
-| [50941](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50941) | Definizione di compatto | Coerente; immagine della palla chiusa relativamente compatta. |
-| [50946](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50946) | Proprietà dei compatti — `prop:AppendixCompactBasic` | Corretto; Conway II.4.4, pp. 41–42. La fonte usa una base del range chiuso, il libro una rete finita: variante valida, da dichiarare. Proprietà dell'aggiunto in II.2.6–2.7. Per rango finito: se ran(T) è contenuto in un sottospazio finito E con proiezione P, T=PT e T*=T*P, quindi anche T* ha rango finito. |
-| [50970](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50970) | Compatti e successioni deboli — `prop:AppendixCompactWeakNorm` | Enunciato corretto per Hilbert; confronto VI.3.2–3.3, p. 173. La fonte usa riflessività, il libro diagonalizzazione: variante da rendere esplicita. Espandere Bessel e passaggio dalla base a tutti i vettori se si mantiene questa prova. |
-| [50992](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50992) | Convergenza forte su compatti — `prop:AppendixStrongCompact` | Corretto; Trèves 32.5, pp. 340–341, dà esattamente il principio generale e il medesimo argomento per coperture finite. Applicarlo alla famiglia {T_i,T}, equicontinua perché uniformemente limitata. Seconda conclusione corretta via aggiunti. |
-| [51013](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51013) | Spettrale compatto — `thm:AppendixCompactSpectral` | A-07; confronto II.5.1 e II.5.9, pp. 46–49. |
-| [51054](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51054) | Definizione WOT/SOT | Corretta; confronto IX.1.2–1.3. |
-| [51066](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51066) | Proprietà topologie operatoriali — `prop:AppendixOperatorTopologies` | Corretto; Conway IX.1.3 per convergenza e insiemi totali, III.14 per uniforme limitatezza; II.2.10, pp. 32–33, per shift e aggiunto. Moltiplicazione e aggiunto sono conseguenze dirette delle identità già scritte, verificate con entrambe le convenzioni di linearità. Non è una trascrizione di un singolo teorema: A-10. Lo shift è già definito nel libro a riga [8183](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L8183); basta un richiamo se si vuole autonomia dell'appendice. |
-| [51097](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51097) | WOT contro debole di Banach | A-06. |
+| Nel PDF | Riga TeX | Unità | Esito e confronto effettivo |
+|---|---|---|---|
+| Introduzione all’Appendice A, p. 815 | [50475](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50475) | Introduzione e convenzioni | A-05, A-10. |
+| Definizione A.1.1, p. 815 | [50488](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50488) | Seminorme e famiglia separante | Corretto; confronto completato con Conway IV.1.1–1.4, pp. 99–101. A-08 per la nozione generale di localmente convesso. |
+| Lemma A.1.2, pp. 815–816 | [50506](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50506) | Metrizzazione — `lem:FrechetMetrizationCriterion` | Corretto; confronto Conway IV.2.1, pp. 105–106. A-10. Il confronto delle basi di intorni può essere reso esplicito, non occorre cambiare la metrica. |
+| Definizione A.1.3, p. 816 | [50536](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50536) | Fréchet, algebra, *-algebra | Definizioni coerenti; Conway IV.2.4, p. 106; Bruce–Ibarguengoytia–Poncin B.5, p. 42; confronto terminologico con Fragoulopoulou §2. A-10. |
+| Definizione A.1.4, p. 816 | [50544](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50544) | Limitatezza e duale forte — `def:StrongDualTopology` | Corretto; Conway IV.2.5; Trèves 19.2 ed Esempio IV, pp. 197–198. A-08 per la parola absorbs. |
+| § A.2, apertura, p. 816 | [50561](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50561) | Debole e debole-* | Corretto; confronto completato con Conway IV.1.7–1.8 e V.1.1, pp. 124–125. Non è identificato tacitamente un duale con un preduale diverso. |
+| § A.2, paragrafo prima del Teorema A.2.1, p. 816 | [50580](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50580) | Prerequisiti topologici e di misura | Ammessi in appendice; Zorn, Urysohn, Caratheodory e decomposizione polare sono dichiarati. A-08 per le altre nozioni presupposte; A-02 impedisce di scambiare il richiamo a Caratheodory per la verifica delle sue ipotesi. La decomposizione polare è confrontata anche con Conway C.9. |
+| Teorema A.2.1, p. 816 | [50586](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50586) | Tychonoff — `thm:AppendixTychonoff` | Corretto; enunciato confrontato visivamente con Munkres §5-1, Theorem 1.1, p. 232. Prova assente legittimamente. |
+| Teorema A.2.2, pp. 816–817 | [50591](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50591) | Banach–Alaoglu — `thm:AppendixBanachAlaoglu` | Prova corretta; confronto Conway V.3.1, pp. 130–131. Indicizzazione su tutto X invece che sulla palla: variante esplicita e valida, evita l'estensione omogenea necessaria nella fonte. |
+| § A.2, dopo la prova del Teorema A.2.2, p. 817 | [50618](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50618) | Altre palle duali e compattezza | Corretto per palle normiche chiuse, anche traslate. «Compactness for nets» va sostituito dalla caratterizzazione per sottoreti; non è una confutazione del teorema. |
+| Teorema A.3.1, p. 817 | [50630](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50630) | Hahn–Banach reale — `thm:AppendixHahnBanachReal` | Argomento corretto di estensione unidimensionale e Zorn; confronto III.6.2 e III.6.9–6.11. A-08 per sublinearità. |
+| Teorema A.3.2, pp. 817–818 | [50662](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50662) | Hahn–Banach normato — `thm:AppendixHahnBanach` | Corretto; confronto III.6.3–6.5, pp. 78–79. La norma della parte reale non supera \|\|f\|\|, sufficiente per la fase usata. |
+| Corollario A.3.3, p. 818 | [50689](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50689) | Funzionale normante — `cor:AppendixNormingFunctional` | Corretto; III.6.7. Per x=0 l'identità del supremo è immediata; l'enunciato di esistenza è già limitato a x diverso da zero. Nessun errore sostanziale. |
+| Corollario A.3.4, p. 818 | [50703](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50703) | Separazione e distanza — `cor:AppendixSeparation` | Risultato vero; A-09. |
+| Teorema A.4.1, p. 818 | [50728](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50728) | Baire — `thm:AppendixBaire` | Corretto; stessa struttura di Munkres §7-7, Theorem 7.2 e Lemma 7.3, pp. 294–295. Il libro specializza al caso metrico e incorpora il lemma nella prova; ragione precisa della variazione: non occorre il caso compatto Hausdorff generale. La prova funziona anche con punti isolati. |
+| Teorema A.4.2, p. 819 | [50752](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50752) | Uniforme limitatezza — `thm:AppendixUniformBoundedness` | Prova corretta con esplicitazione del bordo; fonte via Baire individuata nell'esercizio III.14.1. A-09. |
+| Teorema A.4.3, p. 819 | [50774](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50774) | Applicazione aperta — `thm:AppendixOpenMapping` | Prova valida; struttura confrontata con III.12.1–12.4, pp. 90–91. Somma delle norme strettamente <1: il primo addendo è strettamente <1/2 e la coda <=1/2. Riscalature sintetiche ma giustificabili senza lemma nuovo. |
+| Corollario A.4.4, p. 819 | [50798](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50798) | Inversa limitata — `cor:AppendixBoundedInverse` | Corretto; III.12.5. |
+| Teorema A.4.5, p. 819 | [50806](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50806) | Grafico chiuso — `thm:AppendixClosedGraph` | Prova corretta; conflitto di convenzioni A-05. III.12.6. |
+| Teorema A.5.1, p. 820 | [50825](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50825) | Riesz-Hilbert — `thm:AppendixRieszHilbert` | Formula del vettore corretta per linearità nel primo argomento; confronto I.3.4, p. 13. Se f non nullo, z in ker(f)^perp non nullo implica f(z) non nullo. Caso f=0 già trattato. A-08 per proiezione. |
+| § A.5, paragrafo prima del Lemma A.5.2, p. 820 | [50849](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50849) | Regolarità della misura positiva finita | Definizione corretta sul compatto; Folland p. 205 e 7.5/7.6. |
+| Lemma A.5.2, p. 820 | [50854](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50854) | Rappresentazione positiva — `lem:AppendixPositiveRiesz` | A-01 e A-02; confronto diretto Folland 7.2, pp. 205–208. |
+| Teorema A.5.3, p. 821 | [50897](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50897) | Riesz–Markov complesso — `thm:AppendixRieszMarkov` | Enunciato standard corretto; prova A-03. Folland 7.15–7.18, pp. 215–217. |
+| § A.5, paragrafo dopo il Teorema A.5.3, p. 821 | [50934](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50934) | Versione C_0(X) | A-04. |
+| § A.6, apertura, p. 821 | [50941](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50941) | Definizione di compatto | Coerente; immagine della palla chiusa relativamente compatta. |
+| Proposizione A.6.1, p. 821 | [50946](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50946) | Proprietà dei compatti — `prop:AppendixCompactBasic` | Corretto; Conway II.4.4, pp. 41–42. La fonte usa una base del range chiuso, il libro una rete finita: variante valida, da dichiarare. Proprietà dell'aggiunto in II.2.6–2.7. Per rango finito: se ran(T) è contenuto in un sottospazio finito E con proiezione P, T=PT e T*=T*P, quindi anche T* ha rango finito. |
+| Proposizione A.6.2, p. 822 | [50970](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50970) | Compatti e successioni deboli — `prop:AppendixCompactWeakNorm` | Enunciato corretto per Hilbert; confronto VI.3.2–3.3, p. 173. La fonte usa riflessività, il libro diagonalizzazione: variante da rendere esplicita. Espandere Bessel e passaggio dalla base a tutti i vettori se si mantiene questa prova. |
+| Proposizione A.6.3, p. 822 | [50992](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L50992) | Convergenza forte su compatti — `prop:AppendixStrongCompact` | Corretto; Trèves 32.5, pp. 340–341, dà esattamente il principio generale e il medesimo argomento per coperture finite. Applicarlo alla famiglia {T_i,T}, equicontinua perché uniformemente limitata. Seconda conclusione corretta via aggiunti. |
+| Teorema A.6.4, p. 822 | [51013](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51013) | Spettrale compatto — `thm:AppendixCompactSpectral` | A-07; confronto II.5.1 e II.5.9, pp. 46–49. |
+| § A.7, apertura, p. 823 | [51054](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51054) | Definizione WOT/SOT | Corretta; confronto IX.1.2–1.3. |
+| Proposizione A.7.1, p. 823 | [51066](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51066) | Proprietà topologie operatoriali — `prop:AppendixOperatorTopologies` | Corretto; Conway IX.1.3 per convergenza e insiemi totali, III.14 per uniforme limitatezza; II.2.10, pp. 32–33, per shift e aggiunto. Moltiplicazione e aggiunto sono conseguenze dirette delle identità già scritte, verificate con entrambe le convenzioni di linearità. Non è una trascrizione di un singolo teorema: A-10. Lo shift è già definito nel libro a riga [8183](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L8183); basta un richiamo se si vuole autonomia dell'appendice. |
+| § A.7, paragrafo finale dopo la Proposizione A.7.1, p. 823 | [51097](https://github.com/riccardo2323-cpu/C--Algebras/blob/e808997c5863f7f64802b51aa61278208348ca55/C_-algebras.tex#L51097) | WOT contro debole di Banach | A-06. |
 
 ## Richiami, notazione e controllo editoriale conclusivo
 
