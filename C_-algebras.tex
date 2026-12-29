@@ -59,7 +59,7 @@
 \makeatletter
 \def\fps@figure{htbp}
 \makeatother
-\usepackage[normalem]{ulem}
+\IfFileExists{ulem.sty}{\usepackage[normalem]{ulem}}{}
 \setlength{\emergencystretch}{3em} % prevent overfull lines
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
@@ -100,6 +100,9 @@
 \begin{document}
 \maketitle
 
+\makeatletter
+\patchcmd{\l@chapter}{1.5em}{2.25em}{}{\PackageWarning{IX}{Chapter width unchanged}}
+\makeatother
 \tableofcontents
 \part{\texorpdfstring{Foundations of \(C^*\)-Algebras and Dynamics}
                      {Foundations of C*-Algebras and Dynamics}}
@@ -46239,41 +46242,33 @@ matching asymptotics.  In particular, neither exponent is asserted to be
 optimal.
 \end{remark}
 
-\part{Curvature, Yang--Mills Theory, and Finite Approximation}
+\part{Yang--Mills Theory and its Approximation}
 \label{part:YangMillsTheory}
 
-The preceding parts have produced two structures that have so far been
-studied mainly in parallel.  On the one hand, smooth projective modules over
-the noncommutative torus carry connections, curvature and characteristic
-numbers.  On the other hand, those modules and their finite models can be
-compared by modular metric methods.  Yang--Mills theory is the natural place
-where these two lines meet: curvature is no longer only a topological
-quantity, but the variable of a variational problem.
+Two limits lead to the same question about connections. In the first,
+the parameter \(t\) of the rotation algebra tends to \(\theta\).
+Even for \(t=p/q\), the two central unitaries \(U^q,V^q\) still vary.
+In the second, we take a finite quotient and replace the two derivatives
+by transports. The relation \(U^K=1\) alone precludes descending the
+derivation \(\delta_1(U)=iU\) to that quotient.
 
-The first half of this part develops the established theory.  We begin with
-Hermitian vector bundles over an ordinary compact surface, derive the
-Yang--Mills equation and translate every object into the language of
-projective modules.  We shall subsequently return to the noncommutative
-two-torus, where Connes and Rieffel established the basic variational theory
-\cite{ConnesRieffel1987} and Rieffel described its critical points
-\cite{Rieffel1990Critical}.  In particular, the sharp inequality of
-Theorem~\ref{thm:HeisenbergCurvatureEnergyMinimum} will be reinterpreted as
-the constant-curvature minimum in a genuine Yang--Mills problem, rather than
-reproved under a new name.
+We first identify the curvature equation, its smooth critical strata and
+the metric on the minimum stratum. We then compare curvatures in ordered
+Fourier coordinates. The lower bound tests products against smooth fields,
+whereas recovery requires approximation in the graph of curvature.
+For the evolution a single comparison inequality controls both the
+distance between orbits and the loss of one derivative. Compactness of
+entire energy sublevels requires a separate argument about holonomies.
 
-The second half studies a finite plaquette action on the sampled projective
-modules. An oscillating example first separates control of graph norms from
-control of curvature. We then prove consistency, an exact finite minimum,
-and a lower bound under strong potential \(L^2\) convergence. Recovery on
-the \(H^1\) configuration space gives variational convergence modulo
-\(H^2\) gauge. A separate holonomy argument proves uniform stability of
-the finite minima and compactness of every quasi-minimizing sequence, for
-all fixed positive classes, including nonprimitive ones. Its two essential
-steps are correction of Weyl pairs with repeated central characters and
-distribution of that correction over the finite lattice. The concluding
-theorem also recovers every smooth continuous minimum by exact finite minima.
-These are statements about potentials, curvature and energy, rather than
-consequences asserted from the modular convergence of Part VIII.
+\begin{quote}\small
+\textit{Research edition.} The new arguments in this part are presented
+for mathematical review. In particular the global compactness conclusion
+depends on the uniform matrix estimates in
+Chapter~\ref{ch:IXcompact}, while the flow comparison depends on
+Chapters~\ref{ch:IXcompare} and~\ref{ch:IXheat}. Neither conclusion
+follows from the metric convergence of the underlying algebras.
+\end{quote}
+
 
 \chapter{From Classical Gauge Theory to Projective Modules}
 \label{chap:ClassicalGaugeTheoryProjectiveModules}
@@ -47710,550 +47705,210 @@ contained in the square-completion is the classification of all connections
 having the prescribed scalar curvature.  That quotient by the gauge group
 is the subject of the next chapter.
 
-\chapter{The Moduli Space of Minimizers}
+\chapter{The Metric on the Moduli Space of Minima}
 \label{chap:YangMillsModuliMinimizers}
 
-The preceding chapter identifies the curvature of every Yang--Mills
-minimizer but does not classify the connections having that curvature.  We
-now perform this quotient for finite multiples of a primitive nonfree
-Heisenberg module.  The answer is a symmetric product of the ordinary
-two-torus.
+\section{Primitive summands}
 
-Connes and Rieffel obtain this result by integrating the perturbed
-infinitesimal Heisenberg relations and invoking Stone--von Neumann
-uniqueness \cite[Sections~3--4]{ConnesRieffel1987}.  Since neither step is
-otherwise needed in the book, we prove below the exact smooth,
-finite-multiplicity version required here.  This makes explicit why the
-classification concerns unordered points of a torus rather than merely the
-two-parameter affine family exhibited in Chapter~72.
+We give one argument for rational and irrational parameters. The
+topological classification is due to Connes and Rieffel
+\cite[Theorem~5.7]{ConnesRieffel1987}. We also compute the distance
+induced by the ambient tracial norm, allowing every gauge in the
+infimum. Compare the spectral and matching arguments of
+\cite[Section~3]{IXNest}.
 
-\section{The primitive block and its multiples}
-
-Fix \(\theta\in(0,1)\setminus\mathbb Q\) and a primitive pair
-\((m_0,n_0)\in\mathbb Z^2\) such that
-\begin{equation}\label{eq:YMPrimitiveBlockData}
-  n_0\neq0,
-  \qquad
-  r_0=m_0+n_0\theta>0.
+Let \(0<t<1\). Use ordered Fourier series \(W_k=U^{k_1}V^{k_2}\)
+and write \(P\) for a smooth projection, with unnormalized matrix
+trace over the canonical trace. Two identities will also govern the
+subsequent change of parameter:
+\begin{equation}\label{eq:IXphase}
+ W_kW_l=e^{2\pi i t k_2l_1}W_{k+l},\qquad
+ W_k^*=e^{2\pi i t k_1k_2}W_{-k}.
 \end{equation}
-Write
-\[
-  \mathcal E_0=\mathcal E_\theta^{m_0,n_0},
-  \qquad
-  \mathcal E=\mathcal E_0^{\oplus d},
-  \qquad d\geq1,
-\]
-and let \(\nabla^0\) denote the componentwise canonical connection.
-Theorem~\ref{thm:ExplicitHeisenbergMoritaEquivalence} identifies
-\begin{equation}\label{eq:YMPrimitiveEndomorphismAlgebra}
-  \operatorname{End}_{A_\theta^\infty}(\mathcal E)
-    \cong M_d(B^\infty),
-  \qquad
-  B=A_{g\theta},
-\end{equation}
-where \(g\in SL_2(\mathbb Z)\) is the matrix fixed in
-\eqref{eq:HeisenbergBezoutMatrix}.  Let \(L_U,L_V\in B^\infty\) be the
-left generators from
-Proposition~\ref{prop:HeisenbergCommutingLeftAction}.  The induced
-derivations
-\[
-  D_j(T)=[\nabla_j^0,T]
-\]
-satisfy
-\begin{equation}\label{eq:YMEndomorphismFourierDerivations}
-  D_1(L_U)=\frac i{r_0}L_U,
-  \quad D_1(L_V)=0,
-  \qquad
-  D_2(L_U)=0,
-  \quad D_2(L_V)=\frac i{r_0}L_V.
-\end{equation}
+In every polynomially weighted \(\ell^1_s\) algebra, \(s\ge0\), the
+products of convergent arrays converge as the parameter varies.
+Indeed truncate the arrays, use continuity of the finitely many phases,
+and estimate tails by submultiplicativity of the weights. For fixed
+arrays the product difference between \(t\) and \(\theta\) has norm
+at most \(2\pi|t-\theta|\|f\|_{1,s+1}\|g\|_{1,s+1}\), where the
+subscripts here denote weighted coefficient norms.
 
-The trace dimension and Chern charge of \(\mathcal E\) are \(dr_0\) and
-\(dn_0\).  Hence Chapter~\ref{chap:YangMillsTopologicalMinimum} shows that a compatible connection on
-\(\mathcal E\) minimizes Yang--Mills exactly when
-\begin{equation}\label{eq:YMMinimizerFixedCurvature}
-  [\nabla_1,\nabla_2]
-    =\frac{in_0}{2\pi r_0}I_{\mathcal E}.
-\end{equation}
-
-For real diagonal matrices
-\[
-  S_j=\operatorname{diag}(s_j^1,\ldots,s_j^d),
-  \qquad j=1,2,
-\]
-put
-\begin{equation}\label{eq:YMDiagonalConstantCurvatureSlice}
-  \nabla_j^{\boldsymbol s}=\nabla_j^0+iS_j.
-\end{equation}
-These connections have the curvature
-\eqref{eq:YMMinimizerFixedCurvature}.  The main issue is to prove that every
-minimizer is gauge equivalent to one of them.
-
-\section{A smooth finite-multiplicity CCR lemma}
-
-The following lemma replaces the two external representation-theoretic
-steps in the original proof.  Its hypotheses are tailored to the smooth
-endomorphism perturbations occurring above.
-
-\begin{lemma}[Smooth bounded CCR normal form]
-\label{lem:YMSmoothBoundedCCRNormalForm}
-  Let \(K\) be a finite-dimensional Hilbert space and let \(P_1,P_2\) be
-  skew-adjoint operators on \(L^2(\mathbb R,K)\) with common invariant core
-  \(\mathcal S(\mathbb R,K)\), such that
-  \begin{equation}\label{eq:YMCanonicalCCRPair}
-    [P_1,P_2]=i\kappa I,
-    \qquad \kappa\in\mathbb R\setminus\{0\}.
-  \end{equation}
-  Assume that, after a linear rescaling of the real variable, this pair is
-  the standard differentiation--multiplication pair.  Let
-  \(A_j=P_j+\omega_j\), where \(\omega_j\) is bounded and skew-adjoint,
-  preserves the Schwartz core, and has bounded iterated commutators of all
-  orders with \(P_1,P_2\).  If
-  \begin{equation}\label{eq:YMPerturbedCCRPair}
-    [A_1,A_2]=i\kappa I
-  \end{equation}
-  on the Schwartz core, then there is a unitary \(Q\) on
-  \(L^2(\mathbb R,K)\) such that
-  \begin{equation}\label{eq:YMCCRIntertwiner}
-    Q\mathcal S(\mathbb R,K)=\mathcal S(\mathbb R,K),
-    \qquad
-    QP_jQ^*=A_j
-    \quad(j=1,2).
-  \end{equation}
-  The commutant of \(P_1,P_2\) is
-  \(I_{L^2(\mathbb R)}\otimes\mathcal B(K)\).
+\begin{lemma}\label{lem:IXcoordinate}
+The two numbers \(n=c_\tau(P)\) and \(m=\tau(P)-tn\) are integers.
+Every smooth projection continues locally in the parameter with
+convergence in all fixed weighted orders.
 \end{lemma}
-
 \begin{proof}
-  Put \(X_j=-iP_j\), \(Y_j=-iA_j\),
-  \(\varepsilon=\operatorname{sgn}(\kappa)\), and define the closed
-  annihilation operators
-  \[
-    a_0=\frac{X_1-i\varepsilon X_2}{\sqrt{2|\kappa|}},
-    \qquad
-    a=\frac{Y_1-i\varepsilon Y_2}{\sqrt{2|\kappa|}}.
-  \]
-  Their domains agree and \(a-a_0\) is bounded.  Equations
-  \eqref{eq:YMCanonicalCCRPair} and
-  \eqref{eq:YMPerturbedCCRPair} give
-  \begin{equation}\label{eq:YMAnnihilationCommutator}
-    [a_0,a_0^*]=I,
-    \qquad
-    [a,a^*]=I.
-  \end{equation}
-
-  We first record the finite multiplicity.  The graph norm of the standard
-  annihilation operator controls both the weak derivative and multiplication
-  by the real variable.  The inclusion of its graph domain into
-  \(L^2(\mathbb R,K)\) is compact: on a fixed bounded interval this is the
-  Rellich compactness argument, while the multiplication term makes the
-  tails uniformly small.  A bounded perturbation has an equivalent graph
-  norm, so the same is true for
-  \(a_t=a_0+t(a-a_0)\), \(0\leq t\leq1\).  Since \(a_t\) is a bounded
-  perturbation of the closed operator \(a_0\), it is closed on the same
-  domain.  The compact graph inclusion implies that
-  \((1+a_t^*a_t)^{-1}\) is compact.  Hence \(\ker a_t\) is finite
-  dimensional and, on its orthogonal complement, \(a_t^*a_t\) is bounded
-  below by its first positive eigenvalue; in particular
-  \(\operatorname{ran}a_t\) is closed.  The same argument for \(a_t^*\)
-  proves that every \(a_t\) is Fredholm.  The family is continuous in the
-  gap topology because its domain is fixed and \(a_t-a_0\) is
-  norm-continuous and bounded.  Equivalently, its bounded transforms vary
-  continuously in norm.  Its Fredholm index is therefore constant.  Since
-  the standard annihilation operator is onto, has kernel the Gaussian
-  vectors \(e^{-x^2/2}\otimes K\), and has adjoint with zero kernel,
-  \begin{equation}\label{eq:YMAnnihilationIndex}
-    \operatorname{ind}(a)=\operatorname{ind}(a_0)=\dim K.
-  \end{equation}
-  On the common Schwartz core, the second identity in
-  \eqref{eq:YMAnnihilationCommutator} gives
-  \[
-    \|a^*\xi\|^2=\|a\xi\|^2+\|\xi\|^2.
-  \]
-  The core is a core for both sides because the perturbation is bounded, so
-  this quadratic-form identity extends to the closed operators.  Thus
-  \(a^*\) is bounded below, \(\ker a^*=0\), and its range is closed.  Since
-  \(\operatorname{ran}a=(\ker a^*)^\perp\) and \(\operatorname{ran}a\) is
-  already closed, \(a\) is onto.
-  Therefore \(\dim\ker a=\dim K\).
-
-  Let \(N=a^*a\).  Its resolvent is compact by the graph compactness just
-  proved.  Moreover,
-  \begin{equation}\label{eq:YMLadderRelations}
-    [N,a]=-a,
-    \qquad
-    [N,a^*]=a^*.
-  \end{equation}
-  An eigenvector of \(N\) belongs to the domain of every power of \(N\).
-  The bounded-commutator hypothesis and the graph-norm equivalence proved
-  below then put it in the common Schwartz core, so the ladder identities
-  may be applied without a domain ambiguity.  If
-  \(N\xi=\lambda\xi\) with \(\lambda>0\), then
-  \(a\xi\neq0\) and is an eigenvector with eigenvalue \(\lambda-1\).
-  Repetition and positivity force \(\lambda\in\mathbb N\).  Conversely,
-  \((a^*)^n\ker a\) is the eigenspace for \(n\), and
-  \eqref{eq:YMLadderRelations} shows that these spaces exhaust the spectral
-  decomposition of \(N\).  After the usual normalization by \(\sqrt{n!}\),
-  they give a unitary identification
-  \[
-    L^2(\mathbb R,K)
-       \cong \ell^2(\mathbb N_0)\otimes\ker a
-  \]
-  under which \(a\) is the standard lowering operator.  The identical
-  construction for \(a_0\), together with
-  \(\dim\ker a=\dim K\), produces a unitary \(Q\) intertwining \(a_0\)
-  and \(a\).  Taking real and imaginary parts gives
-  \(QP_jQ^*=A_j\).
-
-  It remains to check the smooth domain.  For the standard harmonic
-  oscillator,
-  \[
-    \mathcal S(\mathbb R,K)
-      =\bigcap_{k\geq0}\operatorname{Dom}((a_0^*a_0)^k);
-  \]
-  this follows inductively from the formulas expressing differentiation and
-  multiplication as linear combinations of \(a_0,a_0^*\).  Expanding powers
-  of \(a^*a\) and commuting the bounded perturbations past \(a_0,a_0^*\)
-  shows, by induction on \(k\), that the corresponding graph norms are
-  equivalent because all the iterated commutators in the hypothesis are
-  bounded.  Hence
-  \[
-    \bigcap_{k\geq0}\operatorname{Dom}((a^*a)^k)
-      =\mathcal S(\mathbb R,K).
-  \]
-  Since \(Q\) intertwines the two number operators, it preserves this
-  intersection and therefore the Schwartz core.
-
-  Finally, an operator commuting with \(P_1,P_2\) commutes with
-  \(a_0,a_0^*\).  In the decomposition into the standard ladder basis it
-  acts identically on the \(\ell^2(\mathbb N_0)\)-factor and arbitrarily on
-  the multiplicity space \(K\).  This proves the commutant statement.
+At a neighboring parameter symmetrize the array of \(P\), obtaining
+\(d=d^*\). Use
+\[
+ P'=\tfrac12\bigl(1+(2d-1)(1+4(d^2-d))^{-1/2}\bigr).
+\]
+The term added to the identity is a self-adjoint involution. The
+binomial series converges near the base parameter in each fixed
+weight since \(d^2-d\to0\). On a common neighborhood with unweighted
+defect \(4\|d^2-d\|_{1,0}<1\), differentiating products of order \(k\)
+in the series costs at most a polynomial in \(k\) times a geometric
+tail for every fixed derivative order. This also proves smoothness.
+At irrational parameters the assertion follows from
+Theorem~\ref{thm:ChernCoordinatesRotationAlgebra}. Approach each
+rational parameter through irrational ones. The trace and the Chern
+number computed with the Grassmann connection converge by
+\eqref{eq:IXphase}, so both limits are integers.
 \end{proof}
 
-\begin{remark}
-  The preceding proof is the finite-multiplicity Stone--von Neumann argument
-  specialized to bounded smooth perturbations of the Schrödinger pair.  The
-  index calculation prevents the multiplicity from changing.  Thus no
-  general exponentiation theorem for unbounded Lie-algebra representations
-  is being assumed.
-\end{remark}
+For a smooth connection on \(P(A_t^\infty)^b\), write \(D_i\)
+for its induced derivations on endomorphisms. The parallel algebra is
+finite dimensional. Indeed \(D_iX=0\) expresses \(P\delta_i(X)P\)
+as a commutator with a smooth coefficient. The remaining terms of
+\(\delta_iX\) are \((\delta_iP)X+X\delta_iP\). Thus the tracial
+\(L^2\) unit ball of parallel endomorphisms is bounded in \(H^1\),
+hence precompact by Fourier truncation. This argument also applies
+to any smooth projection representing a summand.
 
-\section{Normal form for minimizing connections}
+Fix a primitive pair \((m_0,n_0)\), \(r_0=m_0+n_0t>0\). Let \(E_0\)
+denote its canonical module, with connection \(\nabla^0\), using
+the free rank-one module for \(n_0=0\). A parallel projection on
+\(E_0\) defines a summand with the same scalar curvature. Its
+coordinates \((a,b)\) satisfy \(bm_0=n_0a\). By
+Lemma~\ref{lem:IXcoordinate} they are an integral multiple of the
+primitive pair. Positivity and additivity of dimensions force every
+nonzero such projection to be the identity. Applying spectral
+decomposition in the finite-dimensional parallel algebra shows that
+its elements are scalar.
 
-\begin{proposition}[Diagonal normal form]
-\label{prop:YMDiagonalNormalForm}
-  Every Yang--Mills minimizing compatible connection on
-  \(\mathcal E_0^{\oplus d}\) is gauge equivalent to a connection
-  \(\nabla^{\boldsymbol s}\) of the form
-  \eqref{eq:YMDiagonalConstantCurvatureSlice}.
+\begin{proposition}[Extraction of a primitive summand]\label{prop:IXextract}
+On a module of coordinates \(d(m_0,n_0)\), every compatible
+connection of scalar curvature is unitarily equivalent to a sum of
+\(d\) connections \(\nabla^0+i s_a\), \(s_a\in\mathbb R^2\).
 \end{proposition}
-
 \begin{proof}
-  Write \(\nabla=\nabla^0+\omega\).  The entries of
-  \(\omega_j\in M_d(B^\infty)\) are bounded skew-adjoint operators on the
-  Hilbert completion
-  \[
-    \mathcal H
-      =L^2(\mathbb R\times\mathbb Z/|n_0|\mathbb Z)\otimes\mathbb C^d
-      \cong L^2(\mathbb R,K),
-    \qquad
-    K=\mathbb C^{|n_0|}\otimes\mathbb C^d.
-  \]
-  Smooth Fourier decay in \(B^\infty\), together with
-  \eqref{eq:YMEndomorphismFourierDerivations}, implies that every iterated
-  commutator with \(\nabla_1^0,\nabla_2^0\) is bounded.  Since \(\nabla\)
-  is minimizing, \eqref{eq:YMMinimizerFixedCurvature} holds.  Lemma
-  \ref{lem:YMSmoothBoundedCCRNormalForm} therefore supplies a unitary
-  \(Q\) preserving the Schwartz space and satisfying
-  \begin{equation}\label{eq:YMHilbertCCRIntertwiner}
-    Q\nabla_j^0Q^*=\nabla_j^0+\omega_j.
-  \end{equation}
+Denote the target module by \(E\). There is a nonzero smooth module
+map \(E_0\to E\). At an irrational parameter this follows from
+simplicity by compressing rectangular matrices between the two
+nonzero projections and using smooth density. At \(t=p/q\) reduced,
+use the representations \(U=zC,V=wS\) with \(z,w\in\mathbb T\),
+\(Ce_k=e^{-2\pi ipk/q}e_k,\ Se_k=e_{k+1}\) cyclically.
+They satisfy \(SC=e^{2\pi ip/q}CS\) and generate \(M_q\) by the simple
+spectrum of \(C\) and the cyclic shift. Ranks of the two projections
+are constant on this connected parameter space and positive because
+averaging normalized matrix traces gives the coefficient trace on
+monomials. Lift a matrix with nonzero compression in one representation
+by polynomials and compress it.
 
-  The unitary \(Q\) need not yet commute with the right
-  \(A_\theta^\infty\)-action.  Let \(R_U,R_V\) denote right multiplication
-  by the two generators.  The Leibniz rule gives
-  \begin{equation}\label{eq:YMRightGeneratorConnectionShift}
-    R_U^*\nabla_1^0R_U=\nabla_1^0+iI,
-    \quad
-    R_V^*\nabla_2^0R_V=\nabla_2^0+iI,
-  \end{equation}
-  with the two crossed conjugations unchanged.  Applying
-  \eqref{eq:YMHilbertCCRIntertwiner} before and after these conjugations
-  shows that
-  \[
-    Q^*R_UQR_U^*,
-    \qquad
-    Q^*R_VQR_V^*
-  \]
-  commute with both canonical covariant derivatives.  By the commutant
-  statement of Lemma~\ref{lem:YMSmoothBoundedCCRNormalForm}, they have the
-  form \(I\otimes u_1\) and \(I\otimes u_2\) on the finite-dimensional
-  multiplicity space \(K\).
+On these rectangular maps set \(L_iT=\nabla_i^E T-T\nabla_i^0\).
+The \(L_i\) are skew-symmetric by the covariant trace identity and
+commute because the curvatures agree. In the tracial completion the
+form \(\|T\|_2^2+\sum_i\|L_iT\|_2^2\) has domain the compressed
+\(H^1\) space and norm equivalent to its usual norm, by the external
+derivative formula above with the two different support projections.
+Its operator has compact resolvent by Rellich. To see smoothness of
+the eigenvectors, put \(\mathsf P(T)=P_E T P_0\). Add the compression
+of \(1-\Delta\) on the complementary range, where
+\(\Delta=\delta_1^2+\delta_2^2\). The resulting operator differs
+from \(1-\Delta\) only in first and zeroth orders: the off-diagonal
+terms contain a derivative of \(\mathsf P\). Applying
+\((1-\Delta)^{-1}\) in the weak eigenvalue equation gains one
+order at a time. Thus each finite-dimensional eigenspace in the
+original range is smooth and invariant under both \(L_i\).
+Simultaneous diagonalization there gives \(T\ne0\) with
+\(L_iT=i s_iT\).
 
-  The finite parts of \(R_U,R_V\) are the clock--shift representation on
-  \(\mathbb C^{|n_0|}\), repeated \(d\) times.  Its irreducibility follows
-  directly because the spectral projections of the clock matrix and their
-  translates by the shift matrix generate all matrix units.  The two
-  modified finite operators \(u_1w_1,u_2w_2\) satisfy the same clock--shift
-  relation as \(w_1,w_2\).  Decomposing this finite representation into
-  irreducibles and using the matrix-unit observation, there are a finite
-  unitary change of multiplicity basis and phases
-  \(\beta_j^k\in\mathbb T\), \(1\leq k\leq d\), such that on the \(k\)-th
-  irreducible summand the modified pair is unitarily equivalent to
-  \(\beta_1^kw_1,\beta_2^kw_2\).
-
-  On each Schrödinger summand, translation and modulation conjugate the two
-  right generators by arbitrary prescribed phases.  Choose such shifts for
-  the phases \(\beta_j^k\), and denote by \(s_1^k,s_2^k\) the resulting real
-  scalar changes of the two covariant derivatives.  Their precise periods
-  will be computed intrinsically from
-  \eqref{eq:YMEndomorphismFourierDerivations} in
-  Proposition~\ref{prop:YMResidualGaugeRelation}; no phase normalization is
-  being assumed here.  Let \(N\) be the direct sum of these time--frequency
-  shifts and include the preceding finite change of basis in its
-  definition.  The
-  operator
-  \[
-    u=QN
-  \]
-  then commutes with \(R_U,R_V\).  Both \(Q\) and \(N\), as well as their
-  inverses, act continuously on the Schwartz Fr\'echet space.  Under the
-  identification \eqref{eq:YMPrimitiveEndomorphismAlgebra}, this says
-  precisely that \(u\) and \(u^*\) belong to \(M_d(B^\infty)\); thus \(u\)
-  is a smooth gauge transformation.  Their infinitesimal conjugation
-  formulas
-  give
-  \[
-    N^*\nabla_j^0N=\nabla_j^0+iS_j,
-    \qquad
-    S_j=\operatorname{diag}(s_j^1,\ldots,s_j^d).
-  \]
-  Combining this identity with
-  \eqref{eq:YMHilbertCCRIntertwiner} yields
-  \[
-    u^*\nabla_ju=\nabla_j^0+iS_j.
-  \]
-  Thus \(\nabla\) is gauge equivalent to
-  \(\nabla^{\boldsymbol s}\).
+Now \(T^*T\) is parallel on \(E_0\), so rescale it to the identity.
+Then \(TT^*\) is parallel and
+\(\nabla_i^E T=T(\nabla_i^0+i s_i)\). The complementary block has
+coordinates \((d-1)(m_0,n_0)\). Iterate until its trace vanishes.
 \end{proof}
 
-Every step in the last finite-dimensional reduction is constructive.  The
-nonuniqueness of the irreducible decomposition is exactly what produces the
-permutation symmetry below.
+\section{Periods and the orbit metric}
 
-\section{Residual gauge equivalence}
+For \(n_0\ne0\), put \(n=n_0,m=m_0,r=r_0\). The standard
+realization of Part VIII has
+\[
+\begin{aligned}
+ R_Uf(x,\alpha)&=e^{2\pi i(x-m\alpha/n)}f(x,\alpha),&
+ R_Vf(x,\alpha)&=f(x-r/n,\alpha-1),\\
+ \nabla_1^0&=(2\pi)^{-1}\partial_x,&
+ \nabla_2^0&=inx/r .
+\end{aligned}
+\]
+The two rows of commutators with \(R_U,R_V\) are
+\((iR_U,0),(0,iR_V)\), and the curvature is \(in/(2\pi r)\).
+For \([\nabla_i^0,T]=i\lambda_iT\), conjugate by the one-parameter
+groups on the Schwartz space. The identities
+\[
+ e^{-2\pi r\nabla_1^0}=R_V^n,\qquad
+ e^{2\pi r\nabla_2^0}=R_U^n
+\]
+follow by translation by \(-r\) and multiplication by
+\(e^{2\pi inx}\), respectively, also for negative \(n\).
+Module linearity then forces \(r\lambda_i\in\mathbb Z\) for \(T\ne0\).
+The differentiation is legitimate since analysis and synthesis by the
+smooth frame act continuously on Schwartz vectors.
 
-Define the rescaled parameter torus
-\begin{equation}\label{eq:YMParameterTorus}
-  \mathbb T_{r_0}^2
-    =\left(\mathbb R/(r_0^{-1}\mathbb Z)\right)^2.
+Conversely choose \(a,b\) with \(am-bn=1\). Multiplication by
+\(e^{2\pi i(x/r-\alpha/n)}\) and translation to
+\((x-1/n,\alpha-a)\) commute with the right generators. The like
+operations commute, and the two mixed phase differences are zero
+and \((am-1)/n=b\). They preserve the scalar tracial product by
+translation invariance and unimodularity, hence preserve all coefficients
+of the module product by commuting with right monomials. The two
+commutator frequency pairs are \((1/r,0),(0,1/r)\). Their powers
+realize every period. In the free case the left Fourier monomials give
+the assertion with \(r_0=1\).
+
+\begin{theorem}[Minimizers and their distance]\label{thm:YMConnesRieffelModuliSpace}
+On \(E_0^{\oplus d}\) the minimum moduli space is
+\(\operatorname{Sym}^d(\mathbb T^2)\). In the normalized coordinates
+\(x_a=r_0s_a\bmod\mathbb Z^2\), the extrinsic quotient distance
+induced by the tracial \(L^2\) norm is
+\begin{equation}\label{eq:IXmetric}
+ d_t(x,z)^2=\frac1{r_0}\min_{\sigma\in S_d}
+ \sum_{a=1}^d\operatorname{dist}_{\mathbb T^2}
+ (x_a,z_{\sigma(a)})^2 ,
 \end{equation}
-It is canonically homeomorphic to \(\mathbb T^2\) by
-\((s,t)\mapsto(e^{2\pi ir_0s},e^{2\pi ir_0t})\).
-
-\begin{proposition}[Residual gauge relation]
-\label{prop:YMResidualGaugeRelation}
-  Two diagonal connections
-  \(\nabla^{\boldsymbol s}\) and \(\nabla^{\boldsymbol t}\) are gauge
-  equivalent if and only if there are a permutation
-  \(\rho\in\Sigma_d\) and integers \(a_k,b_k\) such that
-  \begin{equation}\label{eq:YMResidualGaugeRelation}
-    t_1^{\rho(k)}=s_1^k+\frac{a_k}{r_0},
-    \qquad
-    t_2^{\rho(k)}=s_2^k+\frac{b_k}{r_0}
-    \qquad(1\leq k\leq d).
-  \end{equation}
-\end{proposition}
-
-\begin{proof}
-  Suppose first that a unitary \(u=(u_{k\ell})\in M_d(B^\infty)\)
-  satisfies
-  \((\nabla^{\boldsymbol s})^u=\nabla^{\boldsymbol t}\).  Multiplying the
-  intertwining equation by \(u\) gives, entrywise,
-  \begin{equation}\label{eq:YMGaugeEntryEigenvalueEquation}
-    D_j(u_{k\ell})
-      =i(t_j^\ell-s_j^k)u_{k\ell},
-    \qquad j=1,2.
-  \end{equation}
-  Expand an entry in its rapidly decreasing Fourier series
-  \[
-    u_{k\ell}
-      =\sum_{a,b\in\mathbb Z}c_{ab}^{k\ell}L_U^aL_V^b.
-  \]
-  By \eqref{eq:YMEndomorphismFourierDerivations}, a nonzero coefficient in
-  \eqref{eq:YMGaugeEntryEigenvalueEquation} forces
-  \begin{equation}\label{eq:YMGaugeEntryLatticeDifference}
-    t_1^\ell-s_1^k=\frac a{r_0},
-    \qquad
-    t_2^\ell-s_2^k=\frac b{r_0}.
-  \end{equation}
-
-  The bipartite graph whose edge \((k,\ell)\) means
-  \(u_{k\ell}\neq0\) has a perfect matching.  Indeed, if a set of rows
-  \(S\) had fewer neighbouring columns \(N(S)\), and \(P_S,Q_{N(S)}\)
-  denoted the corresponding diagonal projections, then
-  \(P_Su=P_SuQ_{N(S)}\).  Hence \(P_S\) would be Murray--von Neumann
-  subequivalent to \(Q_{N(S)}\).  The faithful matrix trace would give
-  \(|S|\leq|N(S)|\), a contradiction.  Hall's finite matching argument
-  therefore supplies a permutation \(\rho\) with
-  \(u_{k,\rho(k)}\neq0\).  Equation
-  \eqref{eq:YMGaugeEntryLatticeDifference} gives
-  \eqref{eq:YMResidualGaugeRelation}.
-
-  Conversely, permutation matrices implement the simultaneous permutation
-  of the diagonal entries.  By
-  \eqref{eq:YMEndomorphismFourierDerivations}, the diagonal gauge unitary
-  with \(k\)-th entry \(L_U^{a_k}L_V^{b_k}\) adds
-  \((a_k/r_0,b_k/r_0)\) to that component.  These two operations implement
-  every relation in \eqref{eq:YMResidualGaugeRelation}.
-\end{proof}
-
-\section{The symmetric-product theorem}
-
-Let \(\mathcal C_{\min}(\mathcal E)\) be the space of minimizing compatible
-connections, with the Fr\'echet topology inherited from
-\(M_d(B^\infty)_{\mathrm{sk}}^2\), and let
-\begin{equation}\label{eq:YMModuliDefinition}
-  \mathcal M_{\min}(\mathcal E)
-    =\mathcal C_{\min}(\mathcal E)/\mathcal G(\mathcal E)
-\end{equation}
-carry the quotient topology.
-
-\begin{lemma}[Topology of the normal-form quotient]
-\label{lem:YMNormalFormQuotientTopology}
-  The bijection induced by the diagonal slice,
-  \[
-    (\mathbb T_{r_0}^2)^d/\Sigma_d
-       \longrightarrow \mathcal M_{\min}(\mathcal E),
-  \]
-  is a homeomorphism.
-\end{lemma}
-
-\begin{proof}
-  Surjectivity is Proposition~\ref{prop:YMDiagonalNormalForm}, and
-  injectivity is Proposition~\ref{prop:YMResidualGaugeRelation}.  It remains
-  to verify the topology rather than infer it from the set-theoretic normal
-  form.
-
-  Put
-  \[
-    \kappa=\frac{n_0}{2\pi r_0},
-    \qquad q=|n_0|.
-  \]
-  For a minimizing connection \(\nabla\), define its two magnetic
-  holonomies on the Hilbert completion by
-  \begin{equation}\label{eq:YMMagneticHolonomies}
-    H_U(\nabla)=e^{-\nabla_2/\kappa}R_U,
-    \qquad
-    H_V(\nabla)=e^{\nabla_1/\kappa}R_V.
-  \end{equation}
-  The Leibniz identities
-  \([\nabla_1,R_U]=iR_U\), \([\nabla_2,R_U]=0\),
-  \([\nabla_1,R_V]=0\), and \([\nabla_2,R_V]=iR_V\), together with
-  \([\nabla_1,\nabla_2]=i\kappa I\), give directly
-  \[
-    [\nabla_j,H_U(\nabla)]=[\nabla_j,H_V(\nabla)]=0
-    \qquad(j=1,2).
-  \]
-  The Weyl commutation formula applies because all commutators occurring
-  here are scalar.  It shows that \(H_U(\nabla)\) and \(H_V(\nabla)\)
-  satisfy the same order-\(q\) clock--shift relation as the finite
-  right-action factors.  Consequently their \(q\)-th powers commute and,
-  under the CCR normal form, act only on the \(d\)-dimensional multiplicity
-  space.  Dividing by the fixed scalar \(q\)-th powers belonging to
-  \(\nabla^0\) gives a commuting pair
-  \[
-    (Z_U(\nabla),Z_V(\nabla))\in U(d)^2.
-  \]
-  A smooth gauge transformation commutes with \(R_U,R_V\), so functional
-  calculus in \eqref{eq:YMMagneticHolonomies} shows that it simultaneously
-  conjugates this pair.  Its simultaneous conjugacy class is therefore a
-  well-defined invariant of the gauge class.
-
-  This invariant is continuous.  Indeed, for a skew-adjoint \(A\) and a
-  bounded skew-adjoint perturbation \(B\), the strong Duhamel identity
-  \[
-    e^{t(A+B)}-e^{tA}
-      =\int_0^t e^{(t-s)(A+B)}B e^{sA}\,ds
-  \]
-  implies the norm estimate \(\|e^{t(A+B)}-e^{tA}\|\leq|t|\|B\|\).
-  Applied to \eqref{eq:YMMagneticHolonomies}, it gives norm continuity of
-  the two finite holonomies and hence of their joint conjugacy class.
-  A commuting pair of finite-dimensional unitaries is simultaneously
-  diagonalizable.  Its simultaneous conjugacy class is therefore the
-  unordered list of its \(d\) joint eigenvalue pairs.  This gives a
-  homeomorphism
-  \begin{equation}\label{eq:YMCommutingUnitaryPairQuotient}
-    \{(z,w)\in U(d)^2:zw=wz\}/U(d)
-       \cong (\mathbb T^2)^d/\Sigma_d.
-  \end{equation}
-  To see the topological assertion directly, the simultaneous
-  diagonalization map is a continuous surjection from the compact space
-  \(U(d)\times(\mathbb T^2)^d\); its fibers are exactly simultaneous
-  conjugacy and permutation, and the target orbit space is Hausdorff because
-  compact-group orbits are closed.  Hence the induced continuous bijection
-  from the compact symmetric product is a homeomorphism.
-
-  For the diagonal connection \(\nabla^{\boldsymbol s}\), the scalar
-  matrices \(S_j\) commute with the canonical covariant derivatives.
-  Therefore \eqref{eq:YMMagneticHolonomies} and
-  \(q/\kappa=2\pi r_0\operatorname{sgn}(n_0)\) show that the normalized
-  joint eigenvalue pairs are
-  \[
-    \bigl(e^{-2\pi i r_0\operatorname{sgn}(n_0)s_2^k},
-          e^{ 2\pi i r_0\operatorname{sgn}(n_0)s_1^k}\bigr),
-    \qquad 1\leq k\leq d.
-  \]
-  The displayed rotation and sign change is a fixed automorphism of
-  \(\mathbb T^2\).  Hence the holonomy invariant is a continuous inverse to
-  the bijection induced by the diagonal slice.  This proves the lemma.
-\end{proof}
-
-\begin{theorem}[Connes--Rieffel moduli space]
-\label{thm:YMConnesRieffelModuliSpace}
-  Let \(\theta\in(0,1)\setminus\mathbb Q\), let
-  \((m_0,n_0)\) be primitive with \(n_0\neq0\) and
-  \(m_0+n_0\theta>0\), and put
-  \(\mathcal E=(\mathcal E_\theta^{m_0,n_0})^{\oplus d}\).  Then
-  \begin{equation}\label{eq:YMConnesRieffelModuliSpace}
-    \boxed{
-      \mathcal M_{\min}(\mathcal E)
-        \cong \operatorname{Sym}^d(\mathbb T^2)
-        =\frac{(\mathbb T^2)^d}{\Sigma_d}.}
-  \end{equation}
+where the torus has unit periods and the Euclidean quotient metric.
 \end{theorem}
-
 \begin{proof}
-  Combine Lemma~\ref{lem:YMNormalFormQuotientTopology} with the canonical
-  rescaling \(\mathbb T_{r_0}^2\cong\mathbb T^2\).
+The diagonal connections attain the topological bound. Every minimizer
+has scalar curvature and hence the indicated form by
+Proposition~\ref{prop:IXextract}. Multiplying a difference after gauge
+by the unitary \(v\) on the right, one measures at entry \(a,b\)
+\[
+ [\nabla_i^0,v_{ab}]+i(x_{a,i}-z_{b,i})v_{ab}/r_0
+\]
+for chosen real lifts. The compact-resolvent proof above applied to
+\(\operatorname{End}(E_0)\) supplies a complete joint eigenbasis.
+Parseval bounds the squared contribution below by
+\(\|v_{ab}\|_2^2\operatorname{dist}(x_a,z_b)^2/r_0^2\).
+The matrix \((\|v_{ab}\|_2^2/r_0)\) is bistochastic by unitarity.
+Decomposition into permutations, proved in
+Lemma~\ref{lem:YMSpectralMatching}, gives the lower bound.
+Place a period unitary realizing the closest lift in each active
+entry of an optimal permutation to attain equality.
+
+Thus distance zero identifies exactly equal multisets, including repeated
+characters. Local real lifts give a continuous parametrization for the
+smooth quotient topology. The distance separates its points and its
+open balls pull back to open sets, so compactness of the parameter
+space gives the asserted homeomorphism.
 \end{proof}
 
-\begin{example}[The primitive case]
-  For \(d=1\), every minimizing connection is gauge equivalent to
-  \[
-    \nabla_1^0+isI,
-    \qquad
-    \nabla_2^0+itI,
-  \]
-  and the periods are \((s,t)\sim(s+k/r_0,t+l/r_0)\).  Hence the moduli
-  space is an ordinary two-torus.  This proves that the affine family of
-  Proposition~\ref{prop:AffineCanonicalHeisenbergConnections} exhausts all
-  minimizers in the primitive nonfree case; that proposition alone proved
-  only that the displayed family consisted of minimizers.
-\end{example}
+\begin{corollary}\label{cor:IXGH}
+For a fixed primitive pair and multiplicity \(d\), the ordinary
+Gromov--Hausdorff distance between minimum strata at \(t,\theta\) is
+\[
+ \tfrac12\sqrt{d/2}\,
+ |r_0(t)^{-1/2}-r_0(\theta)^{-1/2}|.
+\]
+\end{corollary}
+\begin{proof}
+The unscaled matching distance has diameter \(\sqrt{d/2}\), attained
+by constant configurations at opposite corners of a half-unit square.
+The identity correspondence has distortion equal to the difference
+of the diameters, which bounds every distortion from below.
+\end{proof}
 
-\begin{remark}[Exact scope]
-  Theorem~\ref{thm:YMConnesRieffelModuliSpace} concerns an explicit
-  \(d\)-fold direct sum of a primitive nonfree Heisenberg module.  It does
-  not identify \(\mathcal E_\theta^{dm_0,dn_0}\) with that direct sum merely
-  from equality of their \(K_0\)-classes, and it does not yet include free
-  modules.  Connes and Rieffel pass from this theorem to arbitrary projective
-  modules by tensoring connections through a full Morita equivalence
-  \cite[Section~5]{ConnesRieffel1987}.  We postpone that extension until the
-  tensor-product connection and its gauge equivariance have been proved in
-  the Morita chapter.  No unproved cancellation or transport statement is
-  being used here.
-\end{remark}
 
 \chapter{Critical Yang--Mills Connections}
 \label{chap:CriticalYangMillsConnections}
@@ -48263,8 +47918,7 @@ but its other critical points contain additional arithmetic information.
 Rieffel proved that every critical connection on an irrational
 noncommutative two-torus is a finite direct sum of constant-curvature
 connections \cite{Rieffel1990Critical}.  We give the proof in the conventions
-of this book.  The compact-resolvent argument below replaces the external
-exponentiation theorem used in the original article.
+of this book.  The parallel algebra gives a short proof of finiteness.
 
 Throughout this chapter, \(\theta\in(0,1)\setminus\mathbb Q\),
 \(\mathcal B=A_\theta^\infty\), and \(\mathcal E\) is a nonzero smooth
@@ -48392,66 +48046,9 @@ The following is the analytic heart of the classification.
   \[
     [\nabla_1,F]=[\nabla_2,F]=0.
   \]
-  Thus \(H=H^*\) commutes with \(\nabla_1\) and \(\nabla_2\).  On the
-  tracial Hilbert-space completion define
-  \[
-    K=\nabla_1-i\nabla_2,
-    \qquad N=K^*K.
-  \]
-  Relative to a projection realization of \(\mathcal E\), the operator
-  \(K\) has the same principal symbol as the compression of
-  \(\delta_1-i\delta_2\); the remaining connection coefficients have order
-  zero.  Elliptic regularity from Chapter~45 and the Rellich theorem from
-  Chapter~38 imply that \((1+N)^{-1}\) is compact.  Smooth vectors form a
-  common core for all operators below.
-
-  Since \(F=iH\), direct multiplication gives
-  \begin{equation}\label{eq:YMCriticalLadderCommutator}
-    K^*K-KK^*=-2H,
-    \qquad
-    [N,K]=-2HK,
-    \qquad
-    [N,K^*]=2HK^*.
-  \end{equation}
-  The compact resolvent of \(N\) decomposes the Hilbert space into
-  finite-dimensional eigenspaces.  Because \(H\) commutes with \(N\), each
-  of these eigenspaces has an orthonormal basis of \(H\)-eigenvectors.
-
-  Let \(H\xi=h\xi\) and \(N\xi=\lambda\xi\).  If \(h>0\), then
-  \[
-    N(K^j\xi)=(\lambda-2jh)K^j\xi
-  \]
-  as long as \(K^j\xi\neq0\).  Positivity of \(N\) therefore forces a first
-  integer \(j\geq1\) for which \(K^j\xi=0\); the vector
-  \(K^{j-1}\xi\) is nonzero, belongs to \(\ker K\), and still has
-  \(H\)-eigenvalue \(h\).  More explicitly, at every preceding step
-  \(\|K\eta\|^2=\langle N\eta,\eta\rangle>0\), so the ladder cannot stop
-  before its \(N\)-eigenvalue reaches zero.  If \(h<0\), then
-  \[
-    N((K^*)^j\xi)=(\lambda+2jh)(K^*)^j\xi,
-  \]
-  and
-  \(\|K^*\eta\|^2=\langle(N+2H)\eta,\eta\rangle\); hence the same reasoning
-  embeds that eigenvalue into \(\ker K^*\).
-  Both kernels are finite dimensional because \(K\) is Fredholm.  Distinct
-  eigenvalues of the self-adjoint operator \(H\) give orthogonal vectors;
-  hence only finitely many positive and negative joint eigenvalues occur.
-
-  It remains to exclude hidden spectral values.  The bounded operator \(H\)
-  preserves every finite-dimensional eigenspace of the compact-resolvent
-  operator \(N\), and the algebraic direct sum of those eigenspaces is
-  dense.  Diagonalizing \(H\) on every such eigenspace therefore gives a
-  complete orthonormal family of joint eigenvectors.  The spectrum of \(H\)
-  is the closure of their eigenvalues.  The preceding paragraph shows that
-  this set is finite (with zero possibly added), so it is already closed.
-
-  For a spectral value \(h\), its projection is the polynomial
-  \[
-    e_h=\prod_{h'\in\operatorname{sp}(H),\ h'\neq h}
-      \frac{H-h'I}{h-h'}.
-  \]
-  Thus \(e_h\) is a smooth endomorphism.  Since \(H\) commutes with both
-  covariant derivatives, so does \(e_h\).
+  Hence \(H\) belongs to the finite-dimensional parallel algebra of
+  Chapter~\ref{chap:YangMillsModuliMinimizers}. Its spectral projections
+  are polynomials in \(H\), so they are smooth and parallel.
 \end{proof}
 
 \begin{theorem}[Rieffel's critical-point decomposition]
@@ -48603,38 +48200,83 @@ Fix an arithmetic partition \(\pi\).  Let
 \(\mathcal C_{\mathrm{crit}}(\pi)\) be the critical connections whose
 curvature decomposition has type \(\pi\).
 
-\begin{theorem}[Nonflat critical strata]
-\label{thm:YMNonflatCriticalStratum}
-  Suppose \(n_k\neq0\) for every entry of \(\pi\).  Then
-  \[
-    \mathcal C_{\mathrm{crit}}(\pi)/\mathcal G(\mathcal E)
-      \cong
-      \prod_{k=1}^N\operatorname{Sym}^{d_k}(\mathbb T^2).
-  \]
+\begin{theorem}[Critical strata]\label{cor:YMAllCriticalStrata}
+For every partition realized on a smooth module at parameter
+\(0<t<1\), the corresponding smooth stratum modulo gauge is homeomorphic to
+\[
+ \prod_k\operatorname{Sym}^{d_k}(\mathbb T^2).
+\]
 \end{theorem}
-
 \begin{proof}
-  By Lemma~\ref{lem:YMIrrationalRotationCancellation}, all orthogonal
-  decompositions of type \(\pi\) are carried into one another by a smooth
-  unitary module automorphism: choose smooth isomorphisms on the summands and
-  take their polar parts in the spectrally invariant smooth endomorphism
-  algebra.  We may therefore fix one decomposition.
-
-  The scalar curvatures of distinct primitive types are distinct.  A gauge
-  transformation intertwining two critical connections of type \(\pi\)
-  must consequently preserve every curvature spectral projection.  The
-  quotient is therefore the Cartesian product of the minimizing moduli
-  spaces of the blocks.  Each block is a \(d_k\)-fold sum of a primitive
-  nonfree Heisenberg module, so Theorem~
-  \ref{thm:YMConnesRieffelModuliSpace} identifies its quotient with
-  \(\operatorname{Sym}^{d_k}(\mathbb T^2)\).  The same spectral-projection
-  argument gives the product topology.
+The parallel-algebra argument and the critical decomposition apply at
+rational parameters as well. Group equal slopes. By
+Lemma~\ref{lem:IXcoordinate} the coordinates of each resulting projection
+are integral, and equality of slopes is the parameter-independent
+identity \(n_i m_j=n_j m_i\). Apply Proposition~\ref{prop:IXextract}
+to each block. Intertwiners preserve the spectral projections, so
+the period computation gives exactly the displayed product. Local
+lifts of parameters yield a continuous bijection from a compact space.
+The quotient is Hausdorff: if smooth connections are at orbit distance
+zero, the equation for approximating gauges \(v\),
+\(P\delta_i(v)P=va_i-b_i'v\) with \(b'\to b\) in \(L^2\),
+bounds \(v\) in \(H^1\). Rellich gives a strong \(L^2\) limit,
+unitary by passage of products in \(L^1\). The limiting equation with
+smooth coefficients implies smoothness by iteration.
 \end{proof}
 
-The exclusion of flat primitive blocks in the last theorem is temporary.
-Chapter~\ref{chap:YMMoritaEquivalence} will transport the free module to a
-nonfree Heisenberg module and remove it without assuming a classification
-not yet proved.
+\section{Moving the arithmetic partition}
+
+Fix the standard family of class \((m,\nu)\) about an irrational
+\(\theta\). We use the notation of
+\cite[Sections~4 and~9]{IXPaniak} with their dimension \(p-q t\)
+written \(m+\nu t\). Their background subtraction replaces the value by
+its excess, up to scale, since for block dimensions \(r_k\) and charges
+\(n_k\) counted with repetitions,
+\[
+ \sum_k r_k(n_k/r_k-\nu/r)^2=\sum_k n_k^2/r_k-\nu^2/r.
+\]
+Compare also \cite[Section~3]{IXGSS} for bounds on the block charges.
+
+\begin{proposition}\label{prop:IXmoving}
+For \(t\to\theta\), including rational \(t\), only finitely many
+types occur below a fixed energy. Every fixed limiting type has
+smooth recovery by critical connections of that type. Bounded-energy
+smooth critical sequences have smoothly convergent subsequences after
+gauge. Their values are given by \eqref{eq:YMCriticalValueOfPartition}
+with parameter \(t\).
+\end{proposition}
+\begin{proof}
+At energy at most \(M\), Cauchy--Schwarz gives
+\(\sum d_k|n_k|\le2\pi\sqrt{Mr(t)}\).
+The only flat primitive pair is \((1,0)\), of multiplicity at most
+\(r(t)\). Positivity and the total dimension now bound the remaining
+integer coordinates. None of the finitely many possible primitive
+dimensions vanishes at the irrational limit.
+
+For each type use the sum \(Q_t\) of its standard frames and the total
+frame \(P_t\) of Proposition~\ref{prop:GeneralExplicitParsevalFrame}.
+At \(\theta\) cancellation gives a smooth partial isometry \(V\)
+with initial support \(Q_\theta\) and final support \(P_\theta\).
+Compress its array as \(Z_t=P_t V(t) Q_t\). Both support defects tend
+to zero in all fixed weights by \eqref{eq:IXphase}. Put
+\(V_t=Z_t(Z_t^*Z_t)^{-1/2}\) in the initial corner. Invertibility
+of \(Z_tZ_t^*\) in the final corner gives surjectivity. This
+isometry intertwines both right generator actions by associativity,
+preserves inner products by \(V_t^*V_t=Q_t\), and transports the two
+potentials to
+\[
+ V_t a_{i,t} V_t^*+V_t\delta_i(V_t^*)P_t,\qquad i=1,2,
+\]
+by Leibniz. The canonical potentials in the analysis frame have entries
+\(\langle g_h,\nabla_i^0g_k\rangle\) followed by right compression by
+the Gram projection, by differentiating synthesis. Thus they vary
+continuously in all weights by the frame proposition. Apply this
+transport to the normal forms, using converging real lifts of the
+normalized characters after extraction. Conversely keep these
+characters fixed and lift any prescribed smooth gauge by the same
+two-support construction. All convergences are in every fixed weight.
+\end{proof}
+
 
 \chapter{Yang--Mills Theory and Morita Equivalence}
 \label{chap:YMMoritaEquivalence}
@@ -48906,74 +48548,6 @@ If the induced derivations on a Morita partner are
 calculi, multiplies curvature by \(\alpha^{-2}\), and multiplies the
 Yang--Mills functional by \(\alpha^{-4}\).  This positive rescaling changes
 neither critical points nor their gauge-orbit topology.
-
-\section{All projective modules over the irrational torus}
-
-\begin{theorem}[Minimizing moduli for an arbitrary projective module]
-\label{thm:YMArbitraryProjectiveModuli}
-  Let \(\mathcal E\) have class \((m,n)\), put
-  \(d=\gcd(|m|,|n|)\), with \(d=|m|\) when \(n=0\), and assume
-  \(m+n\theta>0\).  Then
-  \[
-    \mathcal M_{\min}(\mathcal E)
-      \cong\operatorname{Sym}^{d}(\mathbb T^2).
-  \]
-\end{theorem}
-
-\begin{proof}
-  Write \((m,n)=d(m_0,n_0)\) with \((m_0,n_0)\) primitive.  By
-  Lemma~\ref{lem:YMIrrationalRotationCancellation},
-  \(\mathcal E\cong\Lambda^{\oplus d}\), where \(\Lambda\) is the unique
-  module of class \((m_0,n_0)\).
-
-  If \(n_0\neq0\), this is exactly Theorem~
-  \ref{thm:YMConnesRieffelModuliSpace}.  If \(n_0=0\), positivity and
-  primitivity give \((m_0,n_0)=(1,0)\), so \(\Lambda\cong A_\theta^\infty\).
-  Choose a nontrivial modular Morita equivalence
-  \(A_\theta\sim_M A_\varphi\) from Chapter~14 and orient its smooth
-  Heisenberg bimodule \(X\) as an
-  \(A_\theta^\infty\)-\(A_\varphi^\infty\) equivalence.  Thus, in the
-  notation of this chapter, \(B=A_\theta^\infty\),
-  \(A=A_\varphi^\infty\), and \(\Omega=X\).  The transport is therefore
-  \[
-    (A_\theta^\infty)^{\oplus d}
-      \longmapsto
-    (A_\theta^\infty)^{\oplus d}
-      \otimes_{A_\theta^\infty}X
-      \cong X^{\oplus d},
-  \]
-  a \(d\)-fold sum of a primitive nonfree Heisenberg module over
-  \(A_\varphi^\infty\).  Chapters~71--72 provide the scalar-curvature
-  differential connection on \(X\) and compute the induced derivations.
-  Theorems~\ref{thm:YMMoritaCovariance} and
-  \ref{thm:YMConnesRieffelModuliSpace} now give the required symmetric
-  product.  The rescaling of the induced derivations noted above does not
-  change the moduli space.
-\end{proof}
-
-\begin{corollary}[Critical-stratum moduli]
-\label{cor:YMAllCriticalStrata}
-  For every arithmetic partition
-  \(\pi=\{(d_k,m_k,n_k)\}_{k=1}^N\) of the class of \(\mathcal E\),
-  \[
-    \mathcal C_{\mathrm{crit}}(\pi)/\mathcal G(\mathcal E)
-      \cong
-      \prod_{k=1}^N\operatorname{Sym}^{d_k}(\mathbb T^2).
-  \]
-\end{corollary}
-
-\begin{proof}
-  Repeat the spectral-projection reduction from Theorem~
-  \ref{thm:YMNonflatCriticalStratum}.  Theorem~
-  \ref{thm:YMArbitraryProjectiveModuli} now supplies the minimizing moduli
-  space of every block, including the flat free type.
-\end{proof}
-
-The classical block of Part IX is now complete.  The theory has identified
-the field equation, the sharp topological minimum, all critical
-decompositions and values, their moduli spaces, and their covariance under
-Morita equivalence.  The next block asks which portions of this second-order
-geometry survive finite approximation.
 
 % Finite Yang--Mills theory: the proved continuation of Part IX.
 \chapter{First-Order Control and Oscillating Curvature}
@@ -50415,7 +49989,7 @@ the same \(L^2\) limit. Its curvature is the common scalar canonical
 curvature, so it is smooth and minimizing.
 
 Conversely every smooth minimum has this direct-sum form up to a
-smooth gauge, by Theorem~\ref{thm:YMArbitraryProjectiveModuli}.
+smooth gauge, by cancellation and Theorem~\ref{thm:YMConnesRieffelModuliSpace}.
 Choose its fixed phases in the same construction. The resulting exact
 finite minima converge to that representative; lift its smooth gauge
 by Lemma~\ref{lem:YMGaugeLift} to recover any other representative.
@@ -50457,16 +50031,1339 @@ Taylor formula for sine with bounded third derivative, and
 both minima are zero.
 \end{proof}
 
-\begin{remark}
-The class is fixed throughout: uniformity while its multiplicity
-diverges is not asserted. The stability modulus is \(E^{1/4}\)
-in general and \(\sqrt E\) in the primitive case; neither is
-claimed optimal here. The compactness conclusion concerns
-quasi-minimizers, not every bounded-energy sequence, and concerns
-strong potential \(L^2\) convergence, not \(H^1\) convergence or
-a second-order propinquity. These distinctions keep the variational
-conclusion separate from the metric approximation of Part VIII.
-\end{remark}
+\chapter{Critical Links and a Uniform Comparison Inequality}
+\label{ch:IXcompare}
+
+\section{First variation and exact critical blocks}
+
+We use the inverse gauge parametrization \(u_i\mapsto vu_i\alpha_i(v^*)\)
+and real tracial inner products throughout the remaining chapters.
+For a field \(u\) put
+\[
+ \beta_i^u x=u_i\alpha_i(x)u_i^*,\quad
+ D_i^u=(\beta_i^u-I)/h_i,\quad S(u)=(Q(u)-Q(u)^*)/2 .
+\]
+The tangent vector \(X\) means \(\dot u_i=h_i X_i u_i\) with
+\(X_i^*=-X_i\). Its norm is \(\|X\|_2\). Write \(P=\mathcal P(u)\).
+Differentiating its four factors gives
+\[
+ \dot P=h_1(X_1P-P\beta_2^u X_1)+h_2(\beta_1^u X_2P-PX_2).
+\]
+Since the energy is \(2\tau(e-\operatorname{Re}P)/H^2\), cyclicity gives
+\begin{equation}\label{eq:IXgrad}
+ \langle G(u),X\rangle
+ =2\langle S(u),D_1^uX_2-D_2^uX_1\rangle .
+\end{equation}
+The negative gradient flow is complete at each finite stage by compactness.
+Its energy derivative is \(-\|G\|_2^2\).
+
+\begin{theorem}\label{thm:IXblocks}
+On each fixed sublevel and for large \(j\), every critical field
+is a direct sum of scalar-plaquette blocks in vertex coordinates.
+The types belong to a fixed finite set of arithmetic partitions.
+For a block of total class \((a_l,n_l)\), put
+\(r_l=a_l+n_l p/q,\ d_l=\gcd(|a_l|,|n_l|)\). The moduli and value are
+\[
+ \prod_l\operatorname{Sym}^{d_l}(\mathbb T^2),\qquad
+ \sum_l\frac{4r_l}{H^2}\sin^2\!\left(\frac{H n_l}{4\pi r_l}\right).
+\]
+Every fixed limiting type is realized eventually and has the expected
+limiting value. Every smooth critical connection admits exact critical
+recovery in coefficients \(L^2\), and every bounded-energy sequence
+of exact critical fields has such a smoothly represented limit after
+gauge and extraction.
+\end{theorem}
+\begin{proof}
+Equation~\eqref{eq:IXgrad} says that both translations fix \(S\).
+On bounded sublevels the plaquette lies in the open right semicircle
+by Lemma~\ref{lem:YMFiniteBlocks}. Sine is injective there, so \(P\)
+and all its spectral projections are parallel. Conversely this implies
+criticality. In the coordinates of Lemma~\ref{lem:YMReferenceFlux}
+the spectral ranks \(R_l\) are constant by transitivity. Choose bases
+at each vertex adapted to the spectral projections. Relative links
+are now block diagonal. Write \(e^{i\phi_l}\) for the corresponding
+phase. Multiplication of determinants over the vertices cancels all
+relative links, leaving the background factor \(\zeta^{tR_l}\),
+where \(pt-qk=1\). Consequently
+\[
+ n_l=\frac{pq^2 R_l\phi_l}{2\pi}\in tR_l+q\mathbb Z,\qquad
+ a_l=(R_l-pn_l)/q\in\mathbb Z,\qquad
+ \phi_l/H=n_l/(2\pi r_l).
+\]
+The total charge gives \(\sum n_l=\nu\), and \(\sum a_l=m\).
+The trace weight is \(R_l/q=r_l\). The displayed value follows,
+and \(\sum n_l^2/r_l\le\pi^4 M\) at energy at most \(M\), by the
+chord bound on the principal branch. The finiteness argument of
+Proposition~\ref{prop:IXmoving} applies to these grouped pairs.
+
+Conversely use \eqref{eq:YMAxialModel} on each block with its own
+phase. The order of the relative phase is \(R_l/d_l\) by
+\eqref{eq:YMLambdaOmega}. Proposition~\ref{prop:YMFiniteMinModuli}
+on each block proves the moduli assertion, as distinct phases forbid
+mixing. For each of the finitely many types use
+Theorem~\ref{thm:YMAllClassQuasiMinCompactness} on the individual
+blocks, which are exact minima there. Transport the sum by
+Lemma~\ref{lem:YMSmoothFrameTransport} with the source frame the
+sum in Proposition~\ref{prop:IXmoving}. Its proof uses only the
+two supports and the weighted frame bounds, preserved by finite
+sums. This realizes the comparison in the original chart, with
+the derivative term of \eqref{eq:YMFramePotentialTransport}. For
+a prescribed target use its spectral summands for the limiting
+isometry. The trace formula gives convergence of energies.
+\end{proof}
+
+This should be compared with the finite-action solutions and symmetric
+products of the twisted Eguchi--Kawai model in
+\cite[Section~5.1]{GriguoloSeminara2004}. There the action includes
+a background subtraction. Here the block determinant uses all \(pq\)
+vertices. A threshold equal to a limiting critical value requires
+checking the actual finite value.
+
+\section{Sharpness of stability}
+
+\begin{proposition}
+Both exponents of Theorem~\ref{thm:YMUniformStability} are optimal.
+\end{proposition}
+\begin{proof}
+For \(g\ge2\) take a minimum \(f\) with identical primitive copies.
+The translations fix the constant multiplicity matrices. Choose two
+skew-adjoint such matrices \(A_1,A_2\) with \(B=[A_1,A_2]\ne0\).
+For \(u_i(s)=\exp_e(sh_iA_i)f_i\) the plaquette divided by its
+minimum phase \(\lambda\) is the group commutator. Its logarithm
+has trace zero by the determinant and continuity at zero, and equals
+\(s^2HB+O_j(s^3)\) by multiplication of the series. Thus the excess
+is \(s^4\operatorname{Re}(\lambda)\|B\|_2^2+O_j(s^5)\).
+If the distance were \(o(s)\) along positive \(s\to0\), absorb
+the gauge into an exact minimum \((e+h_i z_i)f_i\). Then
+\(z_i/s\to A_i\). Equality of the two scalar plaquettes gives
+\[
+ D_1^f z_2-D_2^f z_1+z_1\beta_1^f z_2-z_2\beta_2^f z_1=0.
+\]
+Pair with \(B\), which kills the linear part, divide by \(s^2\)
+and pass to the limit to obtain \(\|B\|_2^2=0\).
+For \(g=1\) perturb only the first link by a skew generator not
+fixed by \(\beta_2^f\), for example an imaginary scalar varying
+along the vertical vertices. The derivative of the plaquette is
+nonzero. At fixed large \(j\) the plaquette map is Lipschitz and
+constant on minima, so the distance is at least \(c_j|s|\), whereas
+stationarity gives excess \(O_j(s^2)\). A failure at fixed \(j\)
+already rules out a stronger uniform exponent.
+\end{proof}
+
+\section{One comparison for static fields and trajectories}
+
+The next estimate involves only the energy of the reference. Write
+\(c_i=C_i\alpha_i(e)\) with ambient unitaries \(C_i=1+h_i T_i\),
+as in the polar chart, and suppress the superscript \(c\) on
+translations and differences. Set
+\[
+ R=\|Q(c)\|_2,\quad B=\sum_i\|T_i\|_4,\quad A=1+B^2+R,\qquad
+ \eta=\max_i h_i\sqrt{pq^2}.
+\]
+Minimize the scaled link distance over gauges of \(u\). In a
+minimizing gauge put
+\[
+ g_i=u_i c_i^*=e+h_i z_i,\quad k_i=(z_i-z_i^*)/2,\quad
+ x=\|z\|_2,\quad y=\|D_1 k_2-D_2 k_1\|_2 .
+\]
+Vector norms sum squares of component norms. The finite \(H^1\)
+norm uses centered indices with squared weight \(1+|k|^2\).
+
+\begin{lemma}\label{lem:IXcomparison}
+For \(x\le\delta\) with \(\delta>0\) uniform and \(j\) large,
+\begin{align}
+ \|Dz\|_2+\|\Delta z\|_2+\|k\|_{1,u}&\le C(y+Ax),\label{eq:IXD}\\
+ \|Q(u)-Q(c)-\operatorname{curl}_c k\|_2&\le C(xy+Ax),\label{eq:IXQ}\\
+ \langle G(u)-G(c),k\rangle&\ge y^2-CA^2x^2.\label{eq:IXmono}
+\end{align}
+Here \(\Delta z\) denotes the array of first ordinary differences,
+\(\operatorname{curl}_c k=D_1k_2-D_2k_1\) and
+\(\|k\|_{1,u}^2=\|k\|_2^2+\sum_{i,l}\|D_i^u k_l\|_2^2\).
+\end{lemma}
+\begin{proof}
+For finite and infinite arrays one has
+\[
+ \|f\|_4^2\le C\|f\|_2(\|f\|_2+\||k|\widehat f\|_2).
+\]
+Indeed \(\|f\|_4\le\|\widehat f\|_{4/3}\) by the convolution proof
+of Lemma~\ref{lem:YMSobolevTools}, valid on finite groups as well.
+Splitting at radius \(L\ge1\) bounds the rightmost coefficient
+norm by \(C(L^{1/2}\|f\|_2+L^{-1/2}\||k|\widehat f\|_2)\).
+Optimize in \(L\). The finite difference symbol has modulus between
+\(2|k_i|/\pi\) and \(|k_i|\).
+
+Write \(J=\|Dz\|_2,\ Z_4=\|z\|_4\).
+Expanding \(C_i\alpha_i(z)C_i^*-\alpha_i(z)\) in two terms costs
+at most \(2h_i\|T_i\|_4\|z\|_4\) in \(L^2\). Absorbing the resulting
+term \(CBxZ_4\) gives
+\(Z_4^2\le Cx(J+(1+B^2)x)\).
+Differentiating the minimum of
+\(\sum h_i^{-2}\|v g_i\beta_i(v^*)-e\|_2^2\)
+at the identity against skew generators gives \(\sum D_i^\dagger k_i=0\),
+where \(D_i^\dagger=(\beta_i^{-1}-I)/h_i\).
+Expand the squares of curl and divergence, using
+\(\|D_i^\dagger f\|_2=\|D_i f\|_2\). The only mixed error is twice
+a pairing with
+\[
+ [D_1^\dagger,D_2]=-\beta_1^{-1}[D_1,D_2]\beta_1^{-1},\qquad
+ [D_1,D_2]=H^{-1}(\operatorname{Ad}\mathcal P(c)-I)\beta_2\beta_1 .
+\]
+Splitting the conjugation difference and using exponents \(2,4,4\)
+gives \(\|Dk\|_2^2\le y^2+CRZ_4^2\).
+Since \(z_i-k_i=-h_i z_i^*z_i/2\), the difference product rule
+and Lemma~\ref{lem:YMFiniteBlocks} yield
+\(\|D(z-k)\|_2\le C\eta xJ\).
+Absorb this term, then use Young's inequality on \(RxJ\). We obtain
+\[
+ J+\|\Delta z\|_2\le C(y+Ax),\qquad Z_4^2\le Cx(y+Ax).
+\]
+
+Put \(Z=g_1\beta_1(g_2)\), \(W=g_2\beta_2(g_1)\). The two paths give
+\(\mathcal P(u)W=Z\mathcal P(c)\), hence
+\[
+ Q(u)W-ZQ(c)=D_1z_2-D_2z_1+z_1\beta_1(z_2)-z_2\beta_2(z_1).
+\]
+Multiply first on the right by \(W^*\). Both \(W,Z\) are within
+\(C\eta x\) of the corner identity in operator norm. The error in
+\eqref{eq:IXQ} is bounded by \(C(\eta xR+\eta xJ+Z_4^2)\).
+Also \(\|(D_i^u-D_i)k_l\|_2\le C Z_4^2\) by expanding conjugation
+by \(g_i\). This finishes \eqref{eq:IXD}. In
+\eqref{eq:IXgrad} pair \(S(u)-S(c)\) with \(\operatorname{curl}_c k\)
+and \(S(u)\) with the difference of curls. Since
+\(\|S(u)\|_2\le C(y+A)\), the lower bound is
+\(2y^2-C(xy^2+Axy+A^2x^2)\). Reduce \(\delta\) and apply Young.
+\end{proof}
+
+\begin{corollary}\label{cor:IXlocal}
+Fields of bounded energy within \(\delta\) of a fixed smooth recovery
+have bounded polar \(H^1\) potentials in minimizing gauges. If \(x\to0\)
+and the energies tend to the energy of that smooth target, convergence
+is strong in \(H^1\).
+\end{corollary}
+\begin{proof}
+Absorb \(Cxy\) in \eqref{eq:IXQ}. For the second assertion the
+coefficient identification in Theorem~\ref{thm:YML2Liminf} and
+convergence of norms give strong curvature convergence, hence
+\(y\to0\). In the polar chart the potential difference is
+\(z_i+h_i z_i b_i\), with \(b_i\) the reference potential. Its
+first differences are controlled by \eqref{eq:IXD} and the uniform
+bounds on \(b_i,\Delta_l b_i\).
+\end{proof}
+
+In particular the exact critical recovery and compactness conclusions
+of Theorem~\ref{thm:IXblocks}, and both conclusions of
+Theorem~\ref{thm:YMAllClassQuasiMinCompactness}, hold in strong
+coefficient \(H^1\). For each smooth limiting representative minimize
+against its own smooth recovery. Moreover, on some fixed sublevel of
+small excess, representatives have uniformly bounded \(H^1\) norms.
+Otherwise choose excess at most \(1/n\) and \(j\ge n\) with every
+representative of norm greater than \(n\), contradicting the preceding
+strong compactness.
+
+
+\chapter{The Heat Equation and the Energy Domain}
+\label{ch:IXheat}
+
+\section{A parabolic representative}
+
+We now work on a fixed smooth corner \(P M_b(A_t)P\). The parameter
+is \(t\), and time is \(s\). Use \(D_i^0 X=P\delta_i(X)P\),
+\(D_i=D_i^0+[b_i,\cdot]\), and \(F=F(b)\) from
+\eqref{eq:YMContinuumCurvature}. All products below retain their
+indicated order. Write
+\[
+ Y(b)=(-2D_2F,2D_1F),\qquad d=\sum_i D_i^0 b_i .
+\]
+The negative gradient equation is \(a'=Y(a)\). Following the
+parabolic gauge method, compare \cite{IXSong} for classical surfaces,
+we first solve
+\begin{equation}\label{eq:IXdeturck}
+ b'=Y(b)+2Dd .
+\end{equation}
+For a smooth solution the transformation
+\(a_i=vb_iv^*+vD_i^0(v^*)\), \(v'=2vd\), cancels the last term:
+the time-dependent gauge contributes \(-D_i^a(v'v^*)\).
+The ODE preserves unitarity since \(d^*=-d\).
+
+\begin{proposition}\label{prop:IXmild}
+Every skew-adjoint \(L^2\) pair in the corner has a local mild
+solution of \eqref{eq:IXdeturck}, continuous in \(L^2\) up to zero
+and smooth for positive time. It is unique in the class with
+\[
+ s^{1/4}\|b(s)\|_4+s^{1/2}\|b(s)\|_{H^1}\longrightarrow0 .
+\]
+On a short common interval for converging initial data and smoothly
+converging projections, one has
+\begin{equation}\label{eq:IXint}
+ \int_0^{s_0}\big(\|b\|_{H^1}^2+\|b\|_4^4+\|F(b)\|_2^2\big)\,ds<\infty
+\end{equation}
+with uniformly vanishing integrals at the initial endpoint.
+\end{proposition}
+\begin{proof}
+Set \(\mathsf P X=PXP\). The leading part is twice the compression
+of \(\Delta\), since mixed derivatives cancel up to
+\([D_1^0,D_2^0]\), an order-zero operator. On the ambient space
+use
+\(\mathsf P\Delta\mathsf P+(1-\mathsf P)\Delta(1-\mathsf P)\).
+It differs from \(\Delta\) by first and zeroth orders. Compress both
+the input and output of the remaining corner terms. The source \(N\)
+relative to \(2\Delta\) consists of smooth coefficients, linear terms
+of order at most one, and ordered products of types
+\(b\partial b,b^2,b^3\). Projection onto the complementary range
+in the distributional equation gives a homogeneous linear equation
+there with zero initial data. Uniqueness by the estimate below
+preserves the corner. Negative adjunction preserves the equation.
+
+Let \(S(s)=e^{2s\Delta}\). Fourier multiplication gives
+\(\|\partial^k S(s)\|_{2\to2}\le C_k s^{-k/2}\) for \(0<s\le1\).
+The interpolation estimate in Lemma~\ref{lem:IXcomparison},
+duality and splitting the time give
+\(\|\partial^k S(s)\|_{4/3\to2}\le C_k s^{-1/4-k/2}\).
+In the supremum norm of the three quantities
+\(\|b\|_2,s^{1/4}\|b\|_4,s^{1/2}\|b\|_{H^1}\), impose continuity
+at zero in the first component and vanishing of the weighted terms.
+The heat extension satisfies these conditions by polynomial density.
+When the weighted sum is at most \(\eta\), the nonlinear source in
+\(L^{4/3}\) costs at most
+\[
+ C(\eta^2+\eta^3)s^{-3/4}+C(1+\eta+\eta^2)s^{-1/2}.
+\]
+The three Duhamel kernels have exponents \(1/4,1/2,3/4\).
+Integration against these powers gives a Lipschitz constant
+\(C(\eta+\eta^2)+Cs_0^{1/4}(1+\eta)\) by replacing one factor
+at a time by a difference. Choose \(\eta\) small and then \(s_0\)
+small. The integral maps the ball of radius \(\eta/2\) about the
+free extension into itself and contracts there. Restricting the
+estimate to shorter intervals proves vanishing of the weighted
+terms and uniqueness in the stated class. All constants are uniform
+on convergent families by a common finite Fourier truncation.
+
+Here are details of the regularity step. Smooth initial data have a
+local \(H^2\) solution by the \(H^1\)-to-\(H^2\) kernel of order
+\(1/2\). At every integer \(k\ge2\),
+\[
+ \|N(b)\|_{H^{k-1}}\le C_k(1+\|b\|_{H^2})^2(1+\|b\|_{H^k}).
+\]
+Indeed put the output weight and the one derivative on the largest
+input frequency and use \(\ell^1\) on the other factors.
+The same estimates on short subintervals propagate higher orders
+as long as \(H^2\) stays bounded.
+
+For smooth approximations of the \(L^2\) data put
+\(M_k(s)=\sup_{0<r\le s} r^{k/2}\|b(r)\|_{H^k}\).
+Restart at \(r/2\) to estimate the solution at \(r\).
+Apply one derivative to the free term from order \(k-1\).
+Put \(k-1\) derivatives on the source, leaving the integrable
+kernel of exponent \(3/4\). For \(b\partial b\) put the higher
+derivative in \(L^2\), the lower in \(L^4\), and for cubics put all
+three in \(L^4\). Use
+\(\|\partial^l b\|_4\le C\|b\|_{H^l}^{1/2}\|b\|_{H^{l+1}}^{1/2}\).
+The largest source power is \(r^{-k/2-1/4}\). The only top-order
+linear contribution without a positive power of time is
+\(C_k\sup_{\rho\le s}\rho^{1/4}\|b(\rho)\|_4 M_k(s)\).
+The split \(1+1\) at order two costs
+\(C M_1^{3/2}M_2^{1/2}\); in cubics at most one factor involves
+\(M_k^{1/2}\). All lower coefficients vanish by induction.
+Absorption for small time yields \(M_k(s)\to0\) uniformly for
+convergent approximations. On intervals away from zero the \(H^1\)
+bound permits restarting with uniformly small weighted norms.
+Thus no smooth approximation loses regularity before the common
+existence time. Interior compactness in every order follows by
+Fourier truncation and the time derivative bounds from the equation.
+Passing to the mild solution gives the asserted smoothing.
+
+Finally choose a fixed smooth approximation \(f\) to the initial
+datum and write \(w=b-f\). Test the ambient equation against \(w\)
+at positive times. Apart from the leading dissipation
+\(2\|\delta w\|_2^2\), the highest contributions are bounded by
+\[
+ C\|w\|_4^2\|\delta w\|_2+C\|w\|_4^4.
+\]
+Terms containing \(f\) or lower orders cost at most
+\(\varepsilon\|\delta w\|_2^2+C_{f,\varepsilon}\) for
+\(\|w\|_2\le1\), using \(\|w\|_3^3\le\|w\|_2\|w\|_4^2\).
+Interpolation absorbs the highest terms when \(\|w\|_2\) is small
+independently of \(f\). The contraction estimates give uniform
+continuity at zero for converging data. For changing projections
+use the compressed skew parts of the array of \(f\).
+Integrating from positive time and passing to zero gives
+\[
+ \int_0^s\|\delta w\|_2^2\,dr\le C\|w(0)\|_2^2+C_f s .
+\]
+Apply interpolation again and the curvature formula, then let the
+initial approximation error go to zero. This proves \eqref{eq:IXint}.
+\end{proof}
+
+\section{Continuation in temporal gauge}
+
+\begin{theorem}\label{thm:IXglobal}
+For \(H^1\) initial potentials the negative gradient equation has a
+unique global solution in \(C H^1\) with time derivative locally
+square integrable in \(L^2\). Smooth initial data give smooth
+solutions. At positive times the solution is smooth modulo \(H^2\)
+gauge, and the energy drop equals the integral of the squared speed.
+\end{theorem}
+\begin{proof}
+First take smooth data. The local \(H^2\) construction above and the
+unitary ODE give a smooth temporal solution on a time interval
+depending only on the initial \(H^2\) norm. Write
+\(C=-iF,\ J_i=D_iC,\ K_{ij}=D_iJ_j\).
+Direct differentiation gives \(C'=2\sum D_l^2C\). Integration
+by parts in the derivative of \(\tau(C^{2n})\) gives
+\(-4n\sum_i\tau(D_i(C^{2n-1})D_i C)\le0\).
+Indeed the divided difference of \(x^{2n-1}\) is nonnegative
+on the joint spectrum of the commuting left and right multiplications
+by \(C\) on tracial \(L^2\). Thus \(\|C\|_\infty\le M=\|C(0)\|_\infty\).
+
+With \(\epsilon_{12}=1\) and \(\epsilon\) antisymmetric, use
+\([D_i,D_l]=i\epsilon_{il}\operatorname{ad} C\) and
+\([\partial_s,D_i]=-2i\sum_l\epsilon_{il}\operatorname{ad}J_l\).
+Writing \(L=\partial_s-2\sum_l D_l^2\), one obtains
+\[
+\begin{aligned}
+ LJ_i&=4i\sum_l\epsilon_{il}[C,J_l],\\
+ LK_{ij}&=4i\sum_l\bigl(\epsilon_{il}[C,K_{lj}]
+   +\epsilon_{jl}[C,K_{il}]+\epsilon_{jl}[J_i,J_l]\bigr).
+\end{aligned}
+\]
+The terms in \(\epsilon_{il}[J_l,J_j]\) cancel between the time
+and Laplacian commutators. Also
+\(\tau(J_i^4)=-\tau(CD_i(J_i^3))\) gives
+\(\|J_i\|_4^2\le3M\|K_{ii}\|_2\). Pairing the two equations with
+\(J,K\) respectively gives for either array \(Z\)
+\[
+ (\|Z\|_2^2)'+4\|DZ\|_2^2\le C_0M\|Z\|_2^2 .
+\]
+Thus \(J,K\) are bounded in spatial \(L^2\), \(J\) in \(L^4\),
+and \(DK\) is square integrable in space and time on finite intervals.
+Use \(D^0=D-\operatorname{ad}a\) to estimate the derivatives of
+\(a'=Y(a)\). At order one the products \(aJ\) are controlled in
+\(L^4 L^4\) by spatial H\"older. At order two the terms are \(DK\),
+\(aK,(D^0a)J,a^2J\) in both multiplication orders. Use respectively
+the spatial exponents \(2\), \(\infty,2\), \(4,4\), and \(\infty,4,4\).
+In the equivalent norms defined by \(D^0\) this gives successively
+\[
+ (\|a\|_{H^1})'\le C_T(1+\|a\|_{H^1}),\qquad
+ (\|a\|_{H^2})'\le C_T(1+\|a\|_{H^2})+C\|DK\|_2 .
+\]
+Gronwall's inequality and restarting exclude a finite endpoint.
+
+For \(H^1\) data, \(N:H^1\to L^{4/3}\) is locally Lipschitz, giving
+the local solution in \(C H^1\) by the kernel of exponent \(3/4\).
+The preceding induction now gives
+\(\|b(s)\|_{H^k}\le C_k s^{-(k-1)/2}\) for \(k\ge1\):
+an \(L^4\) factor of order \(l\ge1\) costs
+\(s^{-(l-1)/2-1/4}\), and order zero is bounded.
+After \(k-1\) derivatives the source costs at most
+\(s^{-(k-1)/2}\) in \(L^{4/3}\), gaining \(s^{1/4}\) on integration.
+Also \(b\in L^2 H^2\), since
+\(\|b\|_\infty\le C\|b\|_{H^{3/2}}\le Cs^{-1/4}\)
+puts \(b\partial b\) in \(L^2 L^2\), and \(H^1\subset L^6\)
+by summing Fourier annuli. Test the forced heat equation with
+\(-\Delta b\) and integrate.
+
+To recover the temporal gauge without integrating an \(s^{-1}\)
+bound, observe that \(d\in C L^2\cap L^2 H^1\) and
+\(\|d\|_\infty+\|D^0d\|_4\le Cs^{-3/4}\).
+Thus \(v'=2vd,\ v(0)=P\) gives norm-continuous unitaries with
+\(D^0v\) continuous in \(L^4\), by the differentiated integral
+equation. Since \(\sum D_iY_i=0\), with
+\(\Delta_0=\sum(D_i^0)^2\) we obtain
+\[
+ d'=2\Delta_0 d+R,\qquad
+ R=\sum_i [b_i,2D_i^0d-Y_i]\in L^1 L^2 .
+\]
+Here \(\sum[D_i^0 b_i,d]=0\). The combination \(Z=\Delta_0v-vd\)
+satisfies
+\[
+ Z'=2Zd+4\sum_i(D_i^0v)(D_i^0d)-vR,\qquad Z(0)=-d(0).
+\]
+Solve first from time \(\varepsilon\) with initial unit \(P\).
+The forcing terms converge in \(L^1 L^2\) by the preceding integrable
+bounds, and the initial values tend to \(-d(0)\). Hence the integral
+equations converge uniformly in \(L^2\) on the truncated intervals.
+The estimate
+\(\|v\|_{H^2}\le C(\|\Delta_0v\|_2+\|v\|_2)\)
+follows by expanding the ambient Laplacian and absorbing the lower
+orders. Closedness now gives \(v\in C H^2\).
+Thus \(a=v\cdot b\in C H^1,\ a'=\operatorname{Ad}(v)Y(b)\in L^2 L^2\).
+Restart at a positive time with the smooth representative and keep
+its gauge fixed. The energy identity follows first away from zero
+and then by continuity.
+
+For uniqueness let \(b\) now denote the constructed temporal solution,
+\(z=a-b,\ U=D_1^b z_2-D_2^b z_1,\ V=[z_1,z_2]\).
+Testing the two weak equations with \(z\), by density, gives
+\[
+ \tfrac12(\|z\|_2^2)'=-2\|U\|_2^2-6\langle U,V\rangle
+ -4\|V\|_2^2-4\langle F(b),V\rangle .
+\]
+The curvature operator norm is integrable near zero by the
+\(s^{-3/4}\) bound on the first derivatives before gauge.
+Moreover \(\|V\|_2^2\le C\|z\|_2^2\|z\|_{H^1}^2\) and
+\(\|V\|_1\le C\|z\|_2^2\). Young and Gronwall prove uniqueness.
+\end{proof}
+
+\section{Graph density at the endpoint}
+
+\begin{theorem}\label{thm:IXgraph}
+Every skew corner pair \(a\in L^2\) with distributional \(F(a)\in L^2\)
+is a limit of smooth pairs with both potentials and curvatures
+converging strongly in \(L^2\).
+\end{theorem}
+\begin{proof}
+Heat smooth and compress \(a\) to \(a_n\). The ambient linear curl
+belongs to \(L^1\): its compression is \(F(a)-F^0-[a_1,a_2]\)
+and the external terms involve only \(a\) and derivatives of \(P\).
+The heat multiplier commutes with the ordinary derivatives. The
+additional compressed derivative terms from differentiating the
+outer projections tend to zero since \(P\delta_i(P)P=0\).
+Thus \(F(a_n)=F(a)+r_n\) with \(\|r_n\|_1\to0\).
+
+Evolve \(a_n\) by \eqref{eq:IXdeturck} on the common interval.
+For fixed smooth evolving coefficients the curvature equation
+\[
+ Z'=2\sum_iD_i^2 Z+2[Z,d]
+\]
+has a propagator contractive in \(L^2\) and \(L^1\) on skew fields.
+Existence for smooth data follows by the same diagonal heat construction
+with linear lower orders. For the second contraction differentiate
+\(\tau\phi(-iZ)\), \(\phi(x)=\sqrt{x^2+\varepsilon^2}\).
+The commutator drops out and the divided difference of \(\phi'\)
+is nonnegative, as in the maximum principle. Approximate \(\phi''\)
+uniformly by polynomials on the spectral interval and integrate twice
+to justify differentiation. Let \(\varepsilon\downarrow0\).
+Extend both contractions consistently by density. The propagated
+\(r_n\) therefore vanishes in \(L^1\), and the other part has
+\(L^2\) norm at most \(\|F(a)\|_2\). Interior smooth convergence gives
+\(\|F(b(s))\|_2\le\|F(a)\|_2\) for the solution starting at \(a\).
+As \(s\downarrow0\), \(L^2\) convergence of potentials identifies
+the distributional limit of curvature by H\"older. Weak convergence
+and the norm bound give strong convergence. Take \(s_n\downarrow0\).
+\end{proof}
+
+
+\chapter{Compactness on Arbitrary Energy Sublevels}
+\label{ch:IXcompact}
+
+\section{A uniform inequality for holonomies}
+
+We return to the rectangular model with fixed class and irrational
+limit. The next steps isolate the matrix estimates needed when the
+energy excess is not small. In this section use normalized Schatten
+norms on \(M_N\), and write \(\mathrm{HS}\) for the unnormalized norm.
+Let \(N\asymp q\), let \(\omega\) have order \(d=N/g\) with \(g\)
+fixed, and suppose
+\[
+ \|XY-\omega YX\|_2\le C q^{-2},\qquad X,Y\in U(N).
+\]
+Put \(U_1=\operatorname{Ad}X,\ U_2=\operatorname{Ad}Y\),
+\(D_i=q(U_i-I)\), \(L=\sum D_i^\dagger D_i\),
+\(\mathcal E(f)=\sum\|D_i f\|_2^2\).
+
+\begin{lemma}\label{lem:IXnash}
+Uniformly in the dimension,
+\[
+ \|f\|_2^4\le C'(\mathcal E(f)+\|f\|_2^2)\|f\|_1^2 .
+\]
+\end{lemma}
+\begin{proof}
+In the matching of Lemma~\ref{lem:YMSpectralMatching} the sum of
+absolute angular errors is at most \(\pi N\|XY-\omega YX\|_2/2\).
+Every cycle of length not divisible by \(d\) consumes at least
+\(2\pi/d\) of this sum. The other cycles number at most \(g\).
+Along each cycle the eigenvalues \(\lambda_r\) of \(X\) are
+within \(C_1/q\) of a progression \(\lambda\omega^b\).
+Thus arcs of length \(1/q\) contain boundedly many eigenvalues
+with multiplicity, since each progression repeats at most \(g\) times.
+
+Let \(e_r\) be a unit eigenvector and \(v_b=Y^b e_r\),
+\(0\le b<m\le cq\), with \(c\) small. Let \(B\) be the squared
+operator norm of the matrix with these columns. For \(A=XY-\omega YX\)
+telescoping gives
+\[
+ \|(X-\lambda_r\omega^b)v_b\|^2
+ \le m\sum_{l<m}\|A v_l\|^2
+ \le mB\|A\|_{\mathrm{HS}}^2\le C_2 mB/q^3 .
+\]
+In each row \(s\) apply weighted Cauchy--Schwarz to
+\(\sum_b (v_b)_s\xi_b\) with weights
+\(1+q^2|\lambda_s-\lambda_r\omega^b|^2\).
+Their reciprocal sum is bounded by the spacing of the roots for
+\(cq\le d\). Summing over \(s\) yields
+\(B\le C_3(1+C_2 mB/q)\). Choose \(c\) to absorb. This also applies
+to \(Y^{-b}e_r\) by inverting the phase.
+
+For scalars \(z_r\) one has
+\[
+ \sum_{a<m}\left|\sum_r z_r\lambda_r^a\right|^2
+ \le Cq\sum_r|z_r|^2 .
+\]
+Majorize the window by twice the triangular weights
+\((1-|a|/(2m))_+\). The resulting kernel is bounded by
+\(Cm/(1+m^2|\lambda_r-\lambda_s|^2)\). The arc count gives
+row sums \(O(q)\), so Schur's estimate applies. Using the components
+of \(w,Y^b v\) in the eigenbasis and the bound for \(Y^{-b}e_r\)
+now gives
+\[
+ \sum_{0\le a,b<m}|\langle w,X^aY^b v\rangle|^2
+ \le Cq\|w\|^2\|v\|^2.
+\]
+By singular value decomposition and Cauchy--Schwarz on rank-one
+terms, the average \(M_m\) of the conjugations by \(X^aY^b\)
+maps normalized \(L^1\) to operator norm with bound \(C(q/m)^2\).
+Telescoping gives
+\(\|f-M_m f\|_2\le2(m/q)\sqrt{\mathcal E(f)}\).
+Pair \(f\) with the two terms, taking \(m\) the integer part of
+\(cq\|f\|_2/(\|f\|_2+\sqrt{\mathcal E(f)})\) for \(f\ne0\).
+Absorb the difference term. If the argument is below two, use
+\(\|f\|_2\le\sqrt N\|f\|_1\) and
+\(\|f\|_2+\sqrt{\mathcal E(f)}\ge cq\|f\|_2/2\) directly.
+\end{proof}
+
+\begin{lemma}\label{lem:IXsplit}
+If \(T=T^*\), \(\|T\|_2\) is bounded and \(\mathcal E(T)\to0\),
+there are, after extraction, distinct real \(t_l\) and partitions
+of the identity by projections \(P_l\) such that
+\[
+ \left\|T-\sum_l t_lP_l\right\|_2=o(1),\qquad
+ \liminf\operatorname{tr}_N P_l>0,\qquad
+ \sum_i\|D_iP_l\|_4=o(1).
+\]
+\end{lemma}
+\begin{proof}
+The exponential series for \(e^{-sL}\) expresses it as an average
+of automorphisms, since \(L=q^2\sum(2I-U_i-U_i^{-1})\).
+Apply Lemma~\ref{lem:IXnash} to \(f_s=e^{-s(1+L)}f\).
+Then \((\|f_s\|_2^2)'\le-c\|f_s\|_2^4/\|f\|_1^2\).
+Integrate and dualize to obtain
+\(\|e^{-sL}\|_{2\to\infty}\le Cs^{-1/2}\) for \(0<s\le1\).
+Consequently
+\begin{equation}\label{eq:IXsmoothing}
+ \|Z\|_\infty\le C(s^{-1/2}\|Z\|_2+\sqrt s\,\|LZ\|_2)
+\end{equation}
+by integrating the derivative. Put \(B=e^{-L}T\).
+Then \(B\) is bounded in operator norm and
+\(\|B-T\|_2+\sqrt{\mathcal E(B)}+\|LB\|_2=o(1)\)
+by scalar spectral calculus.
+
+Put \(Y_2^2=\sum\|D_iD_kB\|_2^2\), \(W_4^2=\sum\|D_iB\|_4^2\).
+For \(f=D_i B\), pairing \(B\) with \(D_i^\dagger(f^3)\) gives
+\(\|f\|_4^4\le3\|B\|_\infty\|f\|_4^2\|D_i^\dagger f\|_2\)
+by the backward product rule. Hence \(W_4^2\le C\|B\|_\infty Y_2\).
+Expand \(\|LB\|_2^2\) as a sum of
+\(\langle D_k D_i^\dagger D_iB,D_k B\rangle\).
+Commute \(D_k\) past \(D_i^\dagger\), move the adjoint, then
+commute \(D_k\) past \(D_i\). Each commutator is \(q^2\) times
+a difference of conjugations with implementing unitaries within
+\(Cq^{-2}\) in normalized \(L^2\) after a phase adjustment, also
+for inverse generators. The first cost uses exponents \(4,2,4\)
+and the second uses \(\infty,2,2\). Thus
+\[
+ Y_2^2\le\|LB\|_2^2+C W_4^2+C\|B\|_\infty Y_2 .
+\]
+Both \(Y_2,W_4\) are bounded.
+
+Take a weak limit of the tracial spectral measures of \(B\) on a
+common compact interval. For every polynomial \(p\),
+\(\mathcal E(p(B))\to0\) by the product rule. In the limit
+\(\|p\|_2\le C\|p\|_1\) by the preceding lemma. Approximation of
+indicators by continuous functions and then polynomials implies
+that every positive mass set has mass at least \(C^{-2}\). The
+support is finite, say \(\{t_l\}\). For \(p(x)=\prod_l(x-t_l)\)
+we have \(\|p(B)\|_2\to0\) and \(\|Lp(B)\|_2\) bounded by the
+second difference estimates: two derivatives on one factor cost
+\(Y_2\), and on separate factors \(W_4^2\).
+Equation~\eqref{eq:IXsmoothing} first at fixed \(s\), then as
+\(s\downarrow0\), excludes every outlying eigenvalue.
+
+Take the Riesz projections around disjoint fixed circles enclosing
+the clusters. For \(R=(z-B)^{-1}\),
+\(D_iR=(U_i R)(D_iB)R\), giving \(\mathcal E(P_l)\to0\).
+Second differences are bounded in \(L^2\) by the same product
+estimates. In differentiating the shifted inverse use
+\(D_k(U_i B)=D_kB+q^{-1}D_kD_iB\), bounded in \(L^4\) since
+\(\|x\|_4\le N^{1/4}\|x\|_2\).
+Finally \(\|e^{-sL}\|_{2\to4}\le Cs^{-1/4}\) by interpolation.
+Split the semigroup in half inside the derivative integral and use
+\(\|Le^{-sL/2}f\|_2\le Cs^{-1/2}\sqrt{\mathcal E(f)}\). Then
+\[
+ \|f\|_4\le Cs^{-1/4}\|f\|_2+Cs^{1/4}\sqrt{\mathcal E(f)} .
+\]
+Apply this to \(D_iP_l\), first at fixed \(s\), then at small \(s\).
+The approximation of \(T\) follows from that of \(B\).
+\end{proof}
+
+\section{Almost stationary fields}
+
+\begin{theorem}\label{thm:IXps}
+If \(\mathrm{YM}_j(u_j)\le M\) and \(\|G(u_j)\|_2\to0\), then,
+after extraction, the fields are at scaled orbit distance \(o(1)\)
+from exact critical fields of one fixed type, with energy error \(o(1)\).
+\end{theorem}
+\begin{proof}
+In the tree gauge of Lemma~\ref{lem:YMAxialEstimates} put
+\(C_{ab}=\operatorname{Im}P_{ab}/H\) for the physical plaquette.
+Use normalized matrix norms at each vertex, with \(N=mq+\nu p\).
+The mean of \(\|C_{ab}\|_2^2\) is bounded. By \eqref{eq:IXgrad}
+the sum over edges of squared covariant increments without mesh
+division is \(o(q^{-2})\), since \(pq=O(q^2)\) and
+\(h_i=O(q^{-2})\). Furthermore
+\[
+ \sum_{ab}\|P_{ab}-1\|_2=O(q^{-2}),\qquad
+ \sum_{ab}\|P_{ab}-1\|_\infty=O(q^{-3/2}).
+\]
+The first follows by Cauchy--Schwarz, the second by the factor
+\(\sqrt N\). In comparison with the model having only the two wrap
+links \(X,Y\), the sum of horizontal operator errors along any row
+is \(O(q^{-3/2})\), and likewise along every column vertically.
+Indeed the horizontal recursion uses the strip below the row, while
+the sole vertical wrap error uses a rectangle. This is the tree
+recursion with interior phase one and the physical corner flux retained.
+
+Choose one row and one column with respective sums of squared
+covariant increments \(o(q^{-3})\) by averaging. Their total costs
+are \(o(q^{-1})\). Any two vertices can be joined in \(O(q)\)
+steps of total cost \(o(q^{-1/2})\). Thus all the vertex norms
+are bounded. Put \(T\) equal to the value at the selected intersection.
+The two good loops have holonomies \(X,Y\) to operator error
+\(O(q^{-3/2})\) up to scalar phases, giving
+\(\|[X,T]\|_2+\|[Y,T]\|_2=o(q^{-1})\).
+Interior paths without wraps give
+\(\sup_{ab}\|C_{ab}-T\|_2=o(1)\).
+
+With \(pt-qk=1,\ \zeta=e^{2\pi i/q},\ h=pqH=4\pi^2/q^2\), we claim
+\begin{equation}\label{eq:IXloop}
+ \zeta^t XYX^*Y^*=1+ihT+o_{L^2}(q^{-2}).
+\end{equation}
+In the relative links of Chapter~\ref{chap:YMExactFiniteMinima}
+put \(B_a=G_1(a,0), A_a=G_1(a,q-1), V_a=G_2(a,q-1)\).
+Then
+\[
+ A_a=P_{a,q-2}^*\cdots P_{a,0}^* B_a,\qquad
+ A_a V_{a+1}=P_{a,q-1}V_a B_a\quad(a<p-1).
+\]
+Here \(B_a=1\) except \(B_{p-1}=X\), \(V_0=Y\), and
+\(\zeta^t A_{p-1}Y=P_{p-1,q-1}V_{p-1}X\).
+Substitution gives the left side of \eqref{eq:IXloop} as a product
+of all physical plaquettes once with positive orientation.
+Terms beyond linear order cost at most the product of the two error
+sums above by telescoping. The real part of \(P-1\) is
+\(-(P-1)^*(P-1)/2\) and costs the same after summation.
+This proves the claim.
+
+The hypotheses of Lemma~\ref{lem:IXsplit} hold for the phase
+\(\omega\) in \eqref{eq:YMLambdaOmega}, since it differs from
+\(\zeta^{-t}\) by \(O(q^{-2})\). Off-diagonal blocks of \(X,Y\)
+relative to the resulting projections have \(L^4\) norm \(o(q^{-1})\).
+Their diagonal compressions can be corrected to unitaries \(X_l,Y_l\)
+with \(L^2\) error \(o(q^{-2})\): the squared modulus defect is a
+sum of products of two off-diagonal entries, and invertibility follows
+from the \(N^{1/4}\) bound above. Every term leaving and returning
+to a block in \eqref{eq:IXloop} has at least two such factors.
+The block weights stay positive, so in each normalized block norm
+\[
+ \|\zeta^t X_lY_lX_l^*Y_l^*-e^{iht_l}I\|_2=o(q^{-2}).
+\]
+Writing \(N_l\) for its rank, the sum of the principal error angles
+is \(o(N_l/q^2)\) by the chord inequality. The determinant therefore
+gives integers
+\[
+ n_l\equiv tN_l\pmod q,\qquad
+ n_l-2\pi(N_l/q)t_l=o(1),\qquad a_l=(N_l-pn_l)/q .
+\]
+Extract constant values of the bounded integers \(n_l,a_l\).
+Their sums are \(\nu,m\), since the charge sum is bounded and
+congruent to \(\nu\) modulo \(q\). Thus
+\(t_l=n_l/(2\pi(a_l+n_l\theta))\).
+
+Replace \(t_l\) in the exponential by \(n_l/(2\pi(N_l/q))\)
+at cost \(o(q^{-2})\). The phase order is
+\(N_l/\gcd(|a_l|,|n_l|)\). Theorem~\ref{thm:YMMultiplicityCorrection}
+gives exact pairs whose direct sum \(X_0,Y_0\) differs from
+\(X,Y\) by \(o(q^{-1})\) in \(L^2\) and \(o(1)\) in operator norm.
+In the boundary construction of Lemma~\ref{lem:YMDistributedGauge}
+one now uses the actual corner error
+\[
+ \|X_0Y_0Y^*X^*-Y_0X_0X^*Y^*\|_2=O(q^{-2}).
+\]
+Indeed the two group commutators are within \(O(q^{-2})\) of
+\(\zeta^{-t}I\). The four paths and their logarithms in that proof
+use only the pair distances and this corner error. Apply them to
+wrap-only links. The scaled cost is
+\(q\,o(q^{-1})+O(q^{3/2}q^{-2})=o(1)\).
+The original field differs from its wrap-only model by
+\(O(q^{-1/2})\) by the tree estimate. The exact block field differs
+from its own wrap-only model by the same bound, since the interior
+phase angles are \(O(q^{-3})\) and the upper boundary angles
+\(O(q^{-2})\). Theorem~\ref{thm:IXblocks} gives criticality.
+Finally the energy equals \(r_j\operatorname{tr}_N(T^2)+o(1)\),
+by the vertex estimate and the shrinking plaquette arc.
+Lemma~\ref{lem:IXsplit} gives the claimed equality of limiting values.
+\end{proof}
+
+\section{From stationarity to sublevels}
+
+\begin{theorem}\label{thm:IXcompact}
+Every bounded-energy family in the rectangular model admits gauges
+with uniformly bounded coefficient \(H^1\) potentials. Subsequences
+converge strongly in \(H^\sigma\) for \(\sigma<1\) and weakly in \(H^1\).
+\end{theorem}
+\begin{proof}
+First suppose the gradient tends to zero in \(L^2\). By
+Theorems~\ref{thm:IXps} and~\ref{thm:IXblocks} we have compactness
+in \(L^2\) and convergence of energies. Corollary~\ref{cor:IXlocal}
+gives strong \(H^1\) convergence.
+
+Fix \(M>0\). There is \(\varepsilon>0\) such that, for large \(j\),
+energy at most \(M\) and gradient norm at most \(\varepsilon\) imply
+distance less than \(\delta/4\) from a critical field of energy at
+most \(M+1\). Otherwise a sequence contradicts Theorem~\ref{thm:IXps}.
+Run the finite flow in intervals of length \(\tau\) with
+\(\sqrt{M\tau}<\delta/4\). Its length on each interval is bounded
+by this number by dissipation. Unless the gradient reaches the
+threshold, the energy drops by at least \(\tau\varepsilon^2\).
+Thus one of a fixed finite number of intervals reaches the threshold.
+Extract a common first such interval. At its start the fields are
+within \(\delta/2\) of exact critical fields, hence after extraction
+within \(\delta\) of one smooth recovery. Apply
+Corollary~\ref{cor:IXlocal} and Rellich. To step back one interval
+choose a smooth field within \(\delta/4\) of the resulting \(L^2\)
+limit. Its recovery is eventually within \(\delta/2\) at the later
+endpoint and within \(\delta\) at the earlier one. Iterate finitely
+many times. Uniform boundedness follows by contradiction, selecting
+fields with the infimum of their gauged norms diverging.
+\end{proof}
+
+
+\chapter{Two Limits of Yang--Mills Theory}
+\label{ch:IXlimits}
+
+\section{The complete orbit space}
+
+Let \(V_t\) be the skew-adjoint \(L^2\) pairs in the smooth frame
+corner, where \(L^2\) is formed in the tracial completion. Let
+\(\mathcal G_t^1\) consist of corner unitaries in the tracial von
+Neumann algebra with first derivatives in \(L^2\). The action is
+\(v\cdot a_i=va_iv^*+vD_i^0(v^*)\). Define
+\[
+ X_t=V_t/\mathcal G_t^1,\qquad
+ d_t([a],[b])=\inf_v\|v\cdot a-b\|_2 .
+\]
+Use the extended energy \(\|F(a)\|_2^2\) when the distribution
+\eqref{eq:YMContinuumCurvature} is in \(L^2\), and \(+\infty\)
+otherwise. We first verify that this is well defined.
+
+\begin{lemma}\label{lem:IXdensity}
+Smooth gauges are dense in \(\mathcal G_t^1\) in \(H^1\).
+The action is continuous in the gauge for each \(L^2\) potential,
+and preserves the energy. The space \(X_t\) is complete.
+\end{lemma}
+\begin{proof}
+Extend \(v\) by \(1-P\) to \(u\). Write \(S_s=e^{s\Delta}\).
+The variance identity is
+\[
+ S_s(u^*u)-(S_su)^*S_su
+ =2\int_0^s S_{s-r}\sum_i(\delta_iS_ru)^*\delta_iS_ru\,dr .
+\]
+Differentiate the product under the semigroup first for smooth
+elements and pass by \(H^1\) density in \(L^1\).
+For any input \(x\in H^1\) the right side is bounded in operator
+norm by \(C\|\delta x\|_2^2\) for \(s\le1\).
+Use \(L^1\to L^\infty\) norm \(C/(s-r)\) on the first half and
+\(\|\delta S_r x\|_\infty\le Cr^{-1/2}\|\delta x\|_2\) on the second.
+Both follow by Fourier summation; the heat operator is a contraction
+in operator norm as an average of torus translations. The variance
+vanishes in norm as \(s\downarrow0\) for smooth inputs and hence
+for \(u,u^*\) by splitting off a smooth approximation and using
+\((a+b)^*(a+b)\le2a^*a+2b^*b\).
+Also \([P,S_su]\to0\) in norm, since \([P,u]=0\) and the translated
+\(P\)'s converge in norm to \(P\).
+
+Thus \(P(S_su)P\) has both defects small in norm and converges
+to \(v\) in \(H^1\). The defects tend to zero in \(H^1\) as well:
+uniformly bounded factors converging in \(L^2\) act strongly on
+each \(L^2\) element by bounded approximation. Apply Leibniz and
+differentiate the polar binomial series, whose power of degree \(n\)
+costs at most \(n\) times the derivative norm times the uniform defect
+to power \(n-1\). This proves density and the same multiplication
+argument gives continuity of the action. Curvature covariance follows
+first for smooth gauges by Theorem~\ref{thm:IXgraph}, then for these
+gauges by distributional passage and strong multiplication on \(L^2\).
+Apply the result also to the inverse to preserve the infinite value.
+Orbits are closed by the argument of
+Theorem~\ref{cor:YMAllCriticalStrata} through the \(H^1\) step,
+which only uses \(L^2\) endpoints. From a Cauchy sequence extract
+a subsequence with summable successive distances, then choose
+representatives successively with summable errors. Their \(L^2\)
+limit proves completeness.
+\end{proof}
+
+We use the following convention in both approximations. The parameter
+\(t_j\to\theta\) may define the full fiber \(A_{t_j}\), or we use the
+finite quotients of Chapter~\ref{chap:YMFiniteLinks} with
+\(t_j=p_j/q_j\). Smooth projections converge in every fixed weighted
+coefficient norm. We use centered zero extension in the finite
+case and the full array otherwise. Orbit convergence means strong
+coefficient \(L^2\) convergence of some representatives to a representative
+of the limiting orbit.
+
+\begin{lemma}\label{lem:IXorbit}
+For any two converging sequences of potentials the within-fiber
+orbit distances converge to the distance of the two limits.
+In particular the limiting orbit is unique. If one pair of
+representatives is related by gauge at every stage and both limits
+are \(H^1\), they are related by an \(H^2\) gauge.
+\end{lemma}
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:IXdensity} and the
+polar lift of Lemma~\ref{lem:YMGaugeLift}, omitting periodization
+in a full fiber. For the lower bound choose nearly optimal gauges
+\(v_j\) on the first sequence \(A_j\), giving transformed potentials
+\(B_j\) bounded in \(L^2\). In the finite chart write
+\(\beta_i^w x=w_i\alpha_i(x)w_i^*\). Multiplying the transformation
+law by \(\beta_i^w(v_j)\) gives
+\[
+ (\beta_i^w(v_j)-v_j)/h_i=v_j A_{i,j}-B_{i,j}\beta_i^w(v_j).
+\]
+In the full fiber the equation reads \(D_i^0v_j=v_jA_{i,j}-B_{i,j}v_j\).
+The polar expansion or the external derivative formula gives uniform
+\(H^1\) bounds on the gauges. Extract a strong \(L^2\) limit \(v\)
+and a weak \(L^2\) limit \(B\). Testing products of two strongly
+converging arrays against polynomials gives their limiting products
+by truncation and Cauchy--Schwarz. This gives both unitary identities.
+Testing a weak factor against a strongly convergent one works as well:
+multiplication by a fixed polynomial is a finite sum of shifts with
+converging phases, and the shifted tails are uniformly small.
+Since \(\beta_i^w(v_j)-v_j\to0\) in \(L^2\), moving the differences
+to smooth tests gives \(D_i^0v=va_i-B_i v\). The polar correction
+is \(\operatorname{ad}[P,\delta_i P]\) on the ambient derivative,
+which gives precisely compression on the corner. Thus \(B=v\cdot a\).
+Weak lower semicontinuity against the second sequence proves the claim.
+For \(H^1\) endpoints use \eqref{eq:YMGaugeBootstrap}.
+\end{proof}
+
+\section{The variational limit}
+
+\begin{theorem}\label{thm:IXGamma}
+In both approximations the energies sequentially \(\Gamma\)-converge
+for strong coefficient \(L^2\) convergence and for orbit convergence
+on the entire extended domain. Recovery at finite energy may be
+chosen with strongly convergent curvatures.
+\end{theorem}
+\begin{proof}
+The finite lower bound is Theorem~\ref{thm:YML2Liminf}.
+In a full fiber each fixed coefficient of a quadratic product is
+bounded by the product of the two \(L^2\) norms. Truncate both
+arrays, pass by \eqref{eq:IXphase}, then discard the tails uniformly
+by strong convergence. The linear part passes by moving derivatives
+to smooth tests. Thus on a bounded-energy subsequence the weak
+curvature limit is exactly \(F(a)\). This proves the lower bound
+and also strong curvature convergence whenever the norms converge.
+
+Use Theorem~\ref{thm:IXgraph} at the target. For each fixed smooth
+approximant take Proposition~\ref{prop:YMSmoothConsistency} or
+compress its skew-symmetrized array in the full fiber. In the latter
+case both the potential and its derivatives converge in every fixed
+weight by \eqref{eq:IXphase}. Choose increasing thresholds making
+both errors at most \(1/n\) for the \(n\)-th approximant. This gives
+recovery. At infinite energy use ordinary smooth density for the
+potential. Gauge invariance and Lemma~\ref{lem:IXorbit} give the
+quotient result. For \(H^1\) targets smoothing may be taken in \(H^1\)
+by Proposition~\ref{prop:YMH1Recovery}, with strong \(H^1\) recovery
+by the same diagonal using one additional weight.
+\end{proof}
+
+\begin{proposition}\label{prop:IXweak}
+At an irrational parameter in a fixed positive class, every stationary
+\(H^1\) connection for smooth variations is \(H^2\)-gauge equivalent
+to a smooth critical connection. Every such representative has strong
+\(H^1\) recovery by exact critical fields in both approximations.
+\end{proposition}
+\begin{proof}
+First take a minimum. Its finite recovery is quasi-minimizing.
+Apply Theorem~\ref{thm:YMAllClassQuasiMinCompactness} and
+Lemma~\ref{lem:IXorbit} to the original and gauged recovery.
+This yields the asserted regularity for minima without using
+Palais--Smale compactness.
+
+For a general stationary potential \(a\), extend \(T=-iF(a)\) by
+zero on the complement. Testing the first variation gives
+\[
+ \delta_iT=[B_i,T],\qquad B_i=[\delta_i P,P]-a_i\in H^1 .
+\]
+Indeed the compressed derivative is \(-[a_i,T]\) and the outer
+terms come from \(T=PTP\). The right side belongs to \(L^{4/3}\).
+In the tracial von Neumann algebra put \(R=(T-i1)^{-1}\).
+For translations \(\sigma_s\) in direction \(i\) the difference
+quotient of \(T\) tends in \(L^{4/3}\) to the indicated derivative,
+by integrating its translates after heat smoothing. The resolvent
+identity for measurable operators gives
+\[
+ \frac{\sigma_s R-R}{s}
+ =-(\sigma_s R)\frac{\sigma_s T-T}{s}R .
+\]
+Both resolvents are contractions. For a fixed \(L^{4/3}\) factor
+approximate by bounded elements to pass in the left multiplier.
+Using \(TR=RT=1+iR\) gives \(\delta_iR=[B_i,R]\).
+
+Every bounded solution \(X\) of these parallel equations has first
+derivatives in \(L^4\), then second derivatives in \(L^2\) by
+Leibniz as in \eqref{eq:YMGaugeBootstrap}. These solutions form
+a unital involutive algebra. Its \(L^2\) unit ball is bounded in
+\(H^1\) by \(\|\delta X\|_2\le C\|B\|_4\|X\|_4\) and interpolation
+from Lemma~\ref{lem:IXcomparison}. Hence the algebra is finite
+dimensional by Rellich. The resolvent has zero kernel, so is
+invertible in this algebra by its finite spectral decomposition.
+Thus \(T=i1+R^{-1}\) and its spectral projections inside \(P\)
+are bounded parallel \(H^2\) elements, since \(P\) itself is parallel.
+
+Write these projections as \(P_l\). Smooth a sum with distinct
+real weights in \(H^2\), compress and symmetrize. Disjoint spectral
+circles give smooth projections \(Q_l\) approaching \(P_l\) in
+\(H^2\) by the Neumann series on the contours. They sum to \(P\).
+The polar unitary of \(\sum Q_l P_l\) intertwines the families
+since its squared modulus commutes with every \(P_l\). The transformed
+connection preserves each smooth summand. Its restriction has
+\(H^1\) potential and scalar curvature by the product rule and
+parallelism. The trace identity extends by \(H^1\) approximation,
+so every restriction minimizes on its own module. Use smooth
+cancellation on the summands and the first paragraph, and sum
+the resulting \(H^2\) gauges. This gives a smooth representative.
+
+For recovery use Proposition~\ref{prop:IXmoving} and
+Theorem~\ref{thm:IXblocks} with Corollary~\ref{cor:IXlocal}.
+Approximate a prescribed \(H^2\) gauge by smooth gauges and
+diagonalize, using continuity of the action \(H^2\times H^1\to H^1\).
+\end{proof}
+
+\begin{proposition}\label{prop:IXdual}
+Consider a bounded-energy sequence as in Theorem~\ref{thm:IXcompact}.
+If the first variation tends to zero in the dual of the norm in
+\eqref{eq:IXD}, convergence can be taken strong in \(H^1\) to a smooth
+critical representative, with strong \(L^2\) convergence of curvatures.
+\end{proposition}
+\begin{proof}
+Let \(\gamma_j\) be the dual norm.
+In the bounded gauges just obtained the weak \(H^1\) limit \(b\)
+is critical. Indeed test \eqref{eq:IXgrad} with compressed smooth
+arrays. Their covariant differences converge strongly in \(L^2\)
+by the polar expansion: the linear terms converge by strong \(L^2\)
+against smooth factors and the quadratic error costs
+\(O(h_i\|A_i\|_4^2)\). Curvature converges weakly by
+Theorem~\ref{thm:YML2Liminf}, and the symmetric part of \(Q\)
+vanishes since \(Q+Q^*=-HQ^*Q\).
+By the independent weak regularity argument of
+Proposition~\ref{prop:IXweak}, lift a gauge to obtain distance
+\(x\to0\) from the smooth critical recovery \(c\).
+Equations~\eqref{eq:IXD} and~\eqref{eq:IXmono} give
+\[
+ y^2\le CA^2x^2+C\gamma_j(y+Ax)+\|G(c)\|_2x.
+\]
+For a smooth recovery, each transported difference of its
+plaquette curvature is bounded by the differentiated Taylor expansion
+of the links in the weighted Fourier norms. Thus \eqref{eq:IXgrad}
+gives \(\|G(c)\|_2=O(1)\). Hence \(y\to0\), and
+\eqref{eq:IXD}--\eqref{eq:IXQ} finish the proof.
+\end{proof}
+
+\section{Passing compactness through two scales}
+
+\begin{theorem}\label{thm:IXfullcompact}
+For the standard family near an irrational \(\theta\), every fixed
+energy sublevel admits representatives bounded uniformly in \(H^1\)
+also on the full tori \(A_t\). In particular the finite-energy
+quotient by \(\mathcal G_t^1\) is isometric to the \(H^1\) quotient
+by \(\mathcal G_t^2\). The compactness and strong convergence
+conclusions of Theorem~\ref{thm:IXcompact} and Proposition~\ref{prop:IXdual} hold on the full fibers
+for \(H^1\) potentials, with the continuous dual norm defined by
+\(\|h\|_{1,a}^2=\|h\|_2^2+\sum_{i,k}\|D_i^a h_k\|_2^2\).
+\end{theorem}
+\begin{proof}
+If the first assertion fails, take \(t_n\to\theta\) and fields of
+energy at most \(M\) with no representative of \(H^1\) norm at
+most \(n\). At each fixed \(n\) choose reduced rationals
+\(s_{nk}\to t_n\) with denominators tending to infinity. Use
+Theorem~\ref{thm:IXGamma} on the inner sequence to recover the
+given field by finite ones with energy at most \(M+1\) eventually.
+The Fourier proof of that theorem needs no irrationality at the
+inner limit. If infinitely many inner fields had gauged potentials
+of norm at most \(n\) in \(H^1\), Rellich, weak semicontinuity
+and Lemma~\ref{lem:IXorbit} would give just such a representative
+at \(t_n\). Choose \(k(n)\) so the denominator exceeds \(n\),
+\(|s_{nk(n)}-t_n|<1/n\) and all gauged norms exceed \(n\).
+The resulting diagonal contradicts Theorem~\ref{thm:IXcompact}.
+Surjectivity of the quotient map follows, injectivity by the gauge
+bootstrap, and equality of distances by Lemma~\ref{lem:IXdensity}.
+
+Now suppose the dual norms tend to zero. Use bounded \(H^1\)
+representatives and extract a weak limit with strong convergence
+in \(H^\sigma\), \(1/2<\sigma<1\). The curvature sequence \(F_j\)
+is weakly convergent by Theorem~\ref{thm:IXGamma}. Testing its
+first variation on compressed ambient \(H^1\) pairs shows that
+\(P_j\delta_i F_j P_j+[a_{i,j},F_j]\to0\) in ambient \(H^{-1}\),
+since the covariant test norms are uniformly bounded on the unit
+ball. The commutators are bounded in \(H^{-\sigma}\) by H\"older
+with exponents \(4,2,4\). External derivatives are bounded in
+\(L^2\). Thus \(\delta_iF_j\) and \(F_j\) are precompact in
+\(H^{-1}\). The Fourier identity
+\(\|f\|_2^2=\|f\|_{H^{-1}}^2+\sum_i\|\delta_i f\|_{H^{-1}}^2\)
+gives strong \(L^2\) curvature convergence. Testing against compressed
+polynomials proves stationarity of the limit.
+Proposition~\ref{prop:IXweak} and gauge lifting now give vanishing
+distance to smooth references \(c_j\) converging in all weights.
+
+For each fixed \(j\) use the same inner finite recovery simultaneously
+for the field and the smooth reference. Minimize their finite distance.
+By Corollary~\ref{cor:IXlocal} the transformed potentials have
+uniform \(H^1\) bounds since the references are bounded in all weights.
+Taking the inner limit gives representatives \(b_j\) by
+Lemma~\ref{lem:IXorbit}, with
+\[
+ \|b_j-c_j\|_2\to0,\qquad \sum_i D_i^{c_j}(b_{i,j}-c_{i,j})=0 .
+\]
+Indeed the relative potential equals the polar potential difference
+times the adjoint of the reference chart unitary, tending to the
+identity in the inner limit. Move the finite divergence onto smooth
+tests in the minimizing equation. The limiting difference is skew,
+giving the displayed identity. Curvatures again converge strongly by
+the norm criterion in Theorem~\ref{thm:IXGamma}. For \(z=b_j-c_j\)
+the curl tends to zero by subtracting \([z_1,z_2]\), which vanishes
+by interpolation. Integration by parts leaves only the mixed error
+\(C\|F(c_j)\|_\infty\|z\|_2^2\) in the squared curl and divergence
+identity since \([D_1^{c_j},D_2^{c_j}]=\operatorname{ad} F(c_j)\).
+This proves strong \(H^1\) convergence.
+\end{proof}
+
+\begin{corollary}
+At a threshold \(M\) above the limiting minimum and outside the
+limiting critical values, the closed energy sublevels modulo gauge
+converge in ordinary Gromov--Hausdorff distance in both approximations.
+\end{corollary}
+\begin{proof}
+They are compact by finite dimensionality or
+Theorem~\ref{thm:IXfullcompact} and the lower bound.
+Every sequence admits a convergent subsequence in the stated sense.
+Conversely recover each point below \(M\). At equality take an
+\(H^1\) representative. Some smooth variation has negative first
+derivative, since otherwise Proposition~\ref{prop:IXweak} would give
+a smooth critical point of value \(M\). Approximate from below and
+diagonalize. Recover a finite \(\varepsilon\)-net of the limiting
+sublevel. Its distances converge by Lemma~\ref{lem:IXorbit}.
+It is eventually a \(2\varepsilon\)-net, since a sequence of missing
+points would have a limit within \(\varepsilon\) of a center.
+The resulting correspondence has distortion at most
+\(6\varepsilon+o(1)\). At a fixed threshold equal to the limiting
+minimum a nearby sublevel can even be empty, by the formula for
+the minimum when \(\nu\ne0\).
+\end{proof}
+
+\section{Convergence of the gradient flows}
+
+The flow argument uses the comparison inequality, the heat construction
+and the orbit lemma. It is independent of the matrix compactness
+theorem. Recall that \(s\) denotes time.
+
+\begin{theorem}\label{thm:IXflow}
+The smooth Yang--Mills flow extends uniquely to a continuous semiflow
+on \(X_\theta\). Its orbits have smooth representatives at every
+positive time. On compact time intervals the map from the initial
+orbit to the orbit trajectory is locally Lipschitz.
+For either approximation, initial orbit convergence in coefficient
+\(L^2\) implies uniform orbit convergence on \([0,T]\) for every
+finite \(T\). Energies converge in \(L^1(0,T)\) and uniformly on
+compact positive time intervals. On the latter intervals one can
+choose gauges giving uniform strong \(H^1\) potential convergence and
+strong \(L^2\) curvature convergence to smooth representatives.
+No uniform initial energy bound is required.
+\end{theorem}
+\begin{proof}
+For initial representative \(a_0\) take the modified solution \(b(s)\)
+of Proposition~\ref{prop:IXmild} on a short interval, then continue
+from its final value by the smooth temporal flow of
+Theorem~\ref{thm:IXglobal}. On positive overlaps the smooth gauge
+ODE identifies the orbits. We first prove comparison with this
+chosen path in finite dimensions.
+
+\smallskip\noindent\textit{Consistency of velocity.}
+On \([\sigma,s_0]\), \(\sigma>0\), use the smooth recovery \(c_j(s)\)
+of Proposition~\ref{prop:YMSmoothConsistency}. With \(C_i=1+h_iT_i\)
+as in Lemma~\ref{lem:IXcomparison} we have
+\(T_i\to[P,\delta_iP]+b_i\) in every fixed weight, uniformly there.
+The same proof with one more weight gives \(S(c_j)\to F(b)\)
+with one weight. Indeed subtract the two products
+\(C_1\alpha_1(C_2)\) and \(C_2\alpha_2(C_1)\), divide by \(H\)
+and multiply by the adjoint of the second, compressing by \(e\).
+The divided difference before multiplication is
+\(\Delta_1T_2-\Delta_2T_1+T_1\alpha_1T_2-T_2\alpha_2T_1\).
+Thus, writing \(S=S(c_j)\),
+\begin{equation}\label{eq:IXresidual}
+ (D_i^c)^\dagger S
+ =\frac{\alpha_i^{-1}S-S}{h_i}
+ +\alpha_i^{-1}(T_i^*S+ST_i+h_iT_i^*ST_i)
+ \longrightarrow -D_i^b F(b).
+\end{equation}
+Here \(\delta_i+\operatorname{ad}[P,\delta_iP]\) acts by
+compression on corner elements. Differentiating the exponential
+by its integral formula gives \(\dot c_i c_i^*/h_i\to b_i'\).
+The residual \(\dot c_i c_i^*/h_i+G_i(c)\) therefore tends to
+\(2D_i^b d\). Subtract a tangent to the gauge orbit
+\(-D_i^c\xi_j\) with \(\xi_j\) the compressed skew recovery of
+\(-2d\). Denote the norm of the remainder by \(\rho_j\); it tends
+uniformly to zero. On the temporal segment use \(\xi_j=0\).
+
+\smallskip\noindent\textit{The initial endpoint.}
+Let \(u_j\) be a finite negative gradient flow and minimize its
+distance \(x\) to \(c_j\) at each time. The minimum distance is
+locally Lipschitz by the triangle inequality. Freeze any minimizing
+gauge at a differentiability time. Differentiating
+\(\sum_i h_i^{-2}\tau(e-\operatorname{Re}g_i)\) pairs the difference
+of the left velocities divided by the steps with \(k\).
+The reference gauge tangent pairs to zero since simultaneous
+gauge change is isometric. Hence \eqref{eq:IXmono} gives
+\begin{equation}\label{eq:IXdiff}
+ \tfrac12(x^2)' +y^2\le CA^2 x^2+\rho_j x,\qquad x\le\delta .
+\end{equation}
+For an integral estimate one may take the least \(y^2\) among
+minimizers, a lower semicontinuous function by compactness.
+
+Start with a static smooth reference \(f\) and its finite recovery.
+Both \(A\) and \(\rho_j=\|G(c)\|_2\) are bounded uniformly in \(j\).
+If \(x(0)\le\delta/4\), then on a common short interval
+\[
+ x(s)\le e^{C_f s}(x(0)+C_f s),\qquad
+ \int_0^s\mathrm{YM}_j(u_j(r))\,dr\le C x(0)^2+C_f s .
+\]
+The first follows by applying Gronwall to \(\sqrt{x^2+\varepsilon^2}\)
+and excluding exit. For the second integrate \eqref{eq:IXdiff} and
+use \eqref{eq:IXQ}, which gives \(\|Q(u)\|_2\le C(y+A)\).
+Crucially the coefficient of \(x(0)^2\) is independent of \(f\).
+Write \(d_j(u,a)\) for the infimum of coefficient distances to
+a fixed array \(a\) over finite gauges. Approximate \(a_0\) within
+\(\epsilon\) by \(f\), first let \(j\to\infty\), then \(s\downarrow0\),
+then \(\epsilon\downarrow0\). This proves
+\begin{equation}\label{eq:IXedge}
+ \lim_{s\downarrow0}\limsup_j
+ \left(\sup_{r\le s}d_j(u_j(r),a_0)
+       +\int_0^s\mathrm{YM}_j(u_j(r))\,dr\right)=0 .
+\end{equation}
+
+\smallskip\noindent\textit{Finite convergence.}
+For the moving reference, \(A\) converges uniformly on
+\([\sigma,s_0]\) to
+\[
+ A_b=1+\Big(\sum_i\|[P,\delta_iP]+b_i\|_4\Big)^2+\|F(b)\|_2
+\]
+by convergence of the tracial products. Its square is integrable
+down to zero by \eqref{eq:IXint}. Until first exit,
+\[
+ \sup_{\sigma\le s\le s_0}x(s)\le
+ \exp\left(C\int_\sigma^{s_0}A^2\right)
+ \left(x(\sigma)+\int_\sigma^{s_0}\rho_j\right).
+\]
+The limiting exponential bound is independent of \(\sigma\).
+By \eqref{eq:IXedge} and continuity of \(b\) at zero,
+\(\lim_{\sigma\downarrow0}\limsup_j x(\sigma)=0\).
+Choose \(\sigma\) small and then \(j\) large to preclude exit.
+The same initial estimate covers \([0,\sigma]\); on the smooth
+continuation the comparison restarts with a bounded coefficient.
+
+On interior intervals \eqref{eq:IXdiff} gives \(\int y^2\to0\)
+and \eqref{eq:IXQ} yields convergence of energies in \(L^1\).
+Equations~\eqref{eq:IXedge} and~\eqref{eq:IXint} cover the endpoint.
+Monotonicity and continuity of the limiting energy at positive times
+give uniform convergence there by left and right averages and a
+finite partition, extending beyond \(T\) if necessary.
+Along any times \(s_j\to s>0\) in a smooth segment the curvature
+identification and equality of limiting norms give strong curvature
+convergence. Absorb \(Cxy\) in \eqref{eq:IXQ} to obtain \(y\to0\).
+Equation~\eqref{eq:IXD} gives the claimed \(H^1\) conclusion by
+the polar formula. The sequential criterion gives uniformity.
+
+\smallskip\noindent\textit{The orbit semiflow.}
+Every initial array admits finite approximations by smooth truncation
+and a diagonal choice. By Lemma~\ref{lem:IXdensity} and smooth gauge
+lifting these same orbits approximate every representative. Two
+applications of finite convergence and Lemma~\ref{lem:IXorbit}
+therefore give the same limiting orbit for all initial gauges.
+Restarting at a positive time gives the semiflow law. For another
+initial orbit use the first trajectory as reference in
+\eqref{eq:IXdiff}. At \(\sigma>0\) the limiting distance is that
+of the two trajectories by Lemma~\ref{lem:IXorbit}. Letting
+\(\sigma\downarrow0\) gives the Lipschitz bound with factor
+\(\exp(C\int_0^T A_b^2)\) whenever the initial distance times this
+factor is smaller than \(\delta/2\). This factor is uniformly
+bounded on a neighborhood: choose representatives near \(a_0\),
+use the common heat contraction and the same \(f\) in the proof
+of \eqref{eq:IXint}, then the uniform interior derivative estimates
+at restart and the temporal continuation bounds. Shrink the
+neighborhood for pairwise comparison. Density of smooth orbits
+now proves uniqueness of the continuous extension.
+
+\smallskip\noindent\textit{The full tori.}
+At each fixed \(t_j\) approximate its initial representative by an
+inner finite sequence with parameters tending to \(t_j\).
+The preceding comparison works also at rational inner limits:
+it uses the polar expansions, Fourier estimates, trace bounds and
+smooth projections only. For arbitrary smooth projections continue
+them by Lemma~\ref{lem:IXcoordinate} and periodize at the inner
+rationals. Choose a diagonal with denominator at least \(j\),
+initial array and parameter errors below \(1/j\), and projection
+errors below \(1/j\) in the first \(j\) weights. Require also
+inner energy errors below \(1/j\) in \(L^1(0,T)\) and uniformly on
+\([1/j,T]\). Applying finite convergence to the outer diagonal
+proves energy convergence.
+
+For potential convergence suppose instead there are times \(s_j\)
+with orbit error at least \(\epsilon\) against the reference
+\(b(s_j)\). At fixed \(j\), the lower limit of the inner finite
+orbit errors against this fixed array is at least the full-fiber
+error. Indeed first gauge the inner solutions to converge to the
+solution at \(t_j\). Any competing gauges of bounded error have
+weakly convergent potentials after extraction and the weak--strong
+argument of Lemma~\ref{lem:IXorbit} puts the weak limit in that
+full-fiber orbit. Apply weak semicontinuity against the fixed array.
+The same argument for bounded \(H^1\) errors at positive times
+uses weak \(H^1\) compactness and the \(H^2\) gauge bootstrap
+between smooth representatives. Hence one can choose the diagonal
+also with error at least \(\epsilon/2\), contradicting the outer
+finite convergence. The curvature assertion follows from
+Theorem~\ref{thm:IXGamma} along convergent times on smooth segments.
+\end{proof}
+
+\section{Scope of the approximation}
+
+The variational and dynamical limits agree for both routes. The
+first concerns all sequences of bounded lower limiting energy and
+recovery in the graph of curvature. The second permits arbitrary
+initial \(L^2\) data and identifies their trajectories modulo gauge.
+The initial energy need not converge. For instance on the free
+rank-one module take \(u_1=1\),
+\(u_2=\exp(ih_2 N^{-1/2}(U^N+U^{-N})/2)\), with \(N\to\infty\),
+\(Nh_1\to0\) and \(2N<K\). The potential tends to zero, while
+orthogonality of the two monomials and the small-angle expansion
+give energy asymptotic to \(N/2\). Replacing \(N^{-1/2}\) by
+\(\epsilon/N\) gives limiting energy \(\epsilon^2/2\).
+Consequently strong \(H^1\) compactness of every bounded sublevel
+fails even modulo gauge: the orbit lemma forces any such limit to
+be flat, contrary to strong curvature convergence.
+
+The comparison proof also applies to periods \(K=qM,L=qN\) tending
+to infinity if \(\max(M/N,N/M)/q\) is bounded. Indeed the block
+representations of Lemma~\ref{lem:YMFiniteBlocks} now have scalar
+factors \(e^{2\pi ia/K},e^{2\pi ib/L}\) with \(0\le a<M,0\le b<N\).
+The central characters isolate the \(MN\) blocks and averaging their
+normalized traces annihilates each nonconstant monomial. The ambient
+operator bound is \(\sqrt{MNq}\|x\|_2\), so the constant replacing
+\(\eta\) is \(2\pi\sqrt{\max(M/N,N/M)/q}\). Boundedness suffices
+for absorption. Centered Fourier counts only decrease on rectangles.
+The same heat, comparison and recovery proofs thus allow arbitrary
+smooth projections and rational or commutative limits as well,
+using the local projection construction at the endpoint in a real
+parameter neighborhood. The holonomy compactness proof retains its
+original scales and fixed positive class. No statement of uniformity
+on unbounded time intervals is implicit here.
+
 
 \appendix
 
@@ -52436,6 +53333,24 @@ Hilbert--Schmidt norm}, preprint (2010),
   ``Automatic continuity of *-morphisms between non-normed topological *-algebras'',
   \textit{Pacific Journal of Mathematics} \textbf{147} (1991), no.~1, 57--70,
   \url{https://msp.org/pjm/1991/147-1/p05.xhtml}.
+
+\bibitem{IXNest}
+R.~Nest and R.~Svegstrup,
+\textit{Classification of connections on higher-dimensional
+non-commutative tori}, arXiv:0712.1472.
+\bibitem{IXPaniak}
+L.~D.~Paniak and R.~J.~Szabo,
+\textit{Instanton expansion of noncommutative gauge theory in two
+dimensions}, arXiv:hep-th/0203166.
+\bibitem{IXGSS}
+L.~Griguolo, D.~Seminara and R.~J.~Szabo,
+\textit{Instantons, fluxons and open gauge string theory},
+arXiv:hep-th/0411277.
+\bibitem{IXSong}
+C.~Song and C.~Wang,
+\textit{Heat flow of Yang--Mills--Higgs functionals in dimension two},
+arXiv:1608.05463.
+
 
 \end{thebibliography}
 \end{document}
