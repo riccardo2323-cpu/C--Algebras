@@ -4,6 +4,14 @@ This file is a mandatory source of truth for concrete realizations used in
 the book.  It records operator formulas, not merely abstract isomorphism
 classes.  Update it whenever a new realization or convention is introduced.
 
+## Interval notation
+
+Use round parentheses for open endpoints: `(a,b)`, `[a,b)`, `(a,b]`.
+Closed intervals remain `[a,b]`; infinite endpoints are always open.
+Do not use the alternative notation `]a,b[`, `[a,b[` or `]a,b]`.
+This applies throughout the book and its appendices. Brackets used for
+commutators, equivalence classes and continued fractions are unaffected.
+
 ## Noncommutative torus
 
 The abstract generators satisfy

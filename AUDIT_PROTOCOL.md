@@ -71,10 +71,21 @@ protocollo non sono una proposta di sottosezioni per il TeX.
   la correttezza. Non introdurre notazioni ambigue per abbreviare ipotesi
   (per esempio confondere positività e positività invertibile).
 - Trattare le formule come parti delle frasi, con punteggiatura coerente.
+  Se una formula conclude una frase, mettere il punto prima della chiusura
+  dell'ambiente matematico, anche alla fine di una dimostrazione. Se la
+  frase prosegue dopo la formula, usare la virgola quando richiesta dalla
+  sintassi; non separare con un punto il soggetto dal suo verbo. Controllare
+  anche l'ultima riga degli ambienti allineati. La nuova riga tipografica
+  non sostituisce la punteggiatura e non implica da sola una nuova frase.
   Uniformare delimitatori e notazioni alla convenzione già adottata, per
   esempio `\langle\cdot,\cdot\rangle` per i prodotti interni; non sostituire
   indiscriminatamente i segni di disuguaglianza. Non cambiare convenzioni
   di linearità o introdurre nuove macro e pacchetti per semplici ritocchi.
+- Usare sempre parentesi tonde agli estremi aperti degli intervalli:
+  `(a,b)`, `[a,b)`, `(a,b]`; gli intervalli chiusi restano `[a,b]`.
+  Questa è la notazione prevalente nel libro, ora fissata come convenzione.
+  Non confondere gli intervalli con commutatori, classi di equivalenza,
+  frazioni continue o argomenti LaTeX delimitati da parentesi quadre.
 - Preferire riferimenti identificabili («Lemma ...», «Theorem ...», con
   eventuale punto) a numeri isolati o a «the preceding result» quando
   ambiguo. Verificare che il riferimento giustifichi davvero l'affermazione.

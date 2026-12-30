@@ -376,13 +376,13 @@ Its elementary properties are the starting point for functional calculus.
   tail from \(n=N\) onward has norm at most
   \(\|1-a\|^N/(1-\|1-a\|)\).
   \[
-    ab=a\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n=(1-(1-a))\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n
+    ab=a\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n=(1-(1-a))\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n.
   \]
-  Applying the finite geometric-series identity, for any \(N\),
+  For every \(N\), the finite geometric-series identity gives
   \[
-    (1-r)\sum_{n=0}^{N}r^n=1-r^{N+1}
+    (1-r)\sum_{n=0}^{N}r^n=1-r^{N+1}.
   \]
-  substituting \(1-a=r\) we obtain
+  Substituting \(r=1-a\) and taking the limit, we obtain
   \[
     ab=\lim_{N\rightarrow\infty}1-{(1-a)}^{N+1}=1.
   \]
@@ -394,11 +394,11 @@ Its elementary properties are the starting point for functional calculus.
 \begin{definition}\label{ch1:unit010}
   Let \(A\) be a unital algebra and let \(a\) be an element of \(A\). The \textnormal{spectrum} of \(a\) is 
   \[
-    \operatorname{spec}(a) = \{\lambda\in\mathbb{C}\mid\lambda 1-a\text{ is not invertible}\}
+    \operatorname{spec}(a) = \{\lambda\in\mathbb{C}\mid\lambda 1-a\text{ is not invertible}\}.
   \]
   The \textnormal{spectral radius} of \(a\) is
   \[
-    r(a)=\sup\{\left\lvert \lambda\right\rvert \mid\lambda\in \operatorname{spec}(a)\}
+    r(a)=\sup\{\left\lvert \lambda\right\rvert \mid\lambda\in \operatorname{spec}(a)\},
   \]
   which is defined provided the spectrum is nonempty, allowing the possibility of \(r(a)=\infty\).
 \end{definition}
@@ -545,7 +545,7 @@ For a nonempty compact Hausdorff space \(X\),
   By induction, for every integer \(k\geq0\), \(\|a\|^{2^k}=\|a^{2^k}\|\).
   Since the limit exists by Theorem~\ref{theorem:135}, it agrees with the limit of every subsequence.
   \[
-    r(a)=\lim_{n\rightarrow\infty}\|a^n\|^{1/n}=\lim_{k\rightarrow\infty}\|a^{2^k}\|^{2^{-k}}=\|a\|
+    r(a)=\lim_{n\rightarrow\infty}\|a^n\|^{1/n}=\lim_{k\rightarrow\infty}\|a^{2^k}\|^{2^{-k}}=\|a\|.
   \]
 \end{proof}
 \begin{corollary}\label{cor:137}
@@ -600,7 +600,7 @@ For \(N\ge M\),
   \|s_N-s_M\|&=\Vert\sum_{n=1}^{N}{(1-a)}^n-\sum_{n=1}^{M}{(1-a)}^n\Vert \\
   &=\|\sum_{n=M+1}^{N}{(1-a)}^n\|\\
   &\leq\sum_{n=M+1}^{N}\|(1-a)\|^n\\
-  &\leq\frac{\|1-a\|^{M+1}}{1-\|1-a\|}\rightarrow 0\mbox{ as } M\rightarrow \infty 
+  &\leq\frac{\|1-a\|^{M+1}}{1-\|1-a\|}\rightarrow 0\quad\text{as }M\rightarrow\infty.
 \end{align*}
 \end{exercise}
 \begin{example}[Spectral radius and norm]\label{ch1:unit019}
@@ -689,7 +689,8 @@ chapters will be compared.
 \end{lemma}
 \begin{proof}
   Continuity is a direct consequence of the definition of the weak-*
-  topology. Secondly, for any \(\varphi\) in \(\mathcal{M}(A)\), \(\varphi(a)\) is in \(\operatorname{spec}(a)\) from Lemma~\ref{lemma:142}.\par
+  topology. By Lemma~\ref{lemma:142}, \(\varphi(a)\in\operatorname{spec}(a)\)
+  for every \(\varphi\in\mathcal M(A)\).\par
   To prove surjectivity, let \(\lambda\in\operatorname{spec}(a)\).
   Zorn's lemma gives a maximal proper ideal \(I\) containing
   \((\lambda1-a)A\): this ideal is proper because \(\lambda1-a\) is
@@ -821,7 +822,7 @@ chapters will be compared.
   By the Stone-Weierstrass theorem there is a complex polynomial \(g\) such that \(|f(z)-g(z)|\leq\epsilon/3\) for every \(z\) in \(K\).
   Find \(\delta>0\) such that \(\|g(a)-g(b)\|\leq\epsilon/3\) whenever \(b\) is an element in \(A\) with \(\|a-b\|\leq\delta\). Since
   \[
-    \|f(c)-g(c)\|=\|(f-g)(c)\|=\sup\{|(f-g)(z)| | z\in \operatorname{spec}(c)\}\leq\epsilon/3
+    \|f(c)-g(c)\|=\|(f-g)(c)\|=\sup\{|(f-g)(z)| | z\in \operatorname{spec}(c)\}\leq\epsilon/3,
   \]
   for all \(c\) in \(\Omega_K\), it follows that \(\|f(a)-f(b)\|\leq\epsilon\) for all \(b\) in \(\Omega_K\) with \(\|a-b\|\leq\delta\).
 \end{proof}
@@ -942,7 +943,7 @@ In the non-unital case, if \(x\) is a normal element of \(A\) and
   \begin{enumerate}
     \item Let \(f(x) = x-x^2\). Prove that
     \[
-      |f(x)| \geq \min\{ \frac{|x|}{2},\frac{|1-x|}{2}\}
+      |f(x)| \geq \min\{ \frac{|x|}{2},\frac{|1-x|}{2}\},
     \]
     for all \(x\) in \(\mathbb{R}\).
     \item Prove that \(\operatorname{spec}(a) \subseteq [-2 \epsilon,2\epsilon ] \bigcup  [1-2\epsilon ,1+2\epsilon ]\).
@@ -970,7 +971,7 @@ actually isometric.
   Then we may find a nonzero continuous function \(f\) defined on \(\operatorname{spec}(a)\) whose
   restriction to \(\operatorname{spec}(\rho(a))\) is zero. Then we have \(f(a)\neq 0\) while, using Corollary~\ref{cor:FunctionalCalculusNaturality}, we have
   \[
-    \rho(f(a)) = f(\rho(a)) = 0
+    \rho(f(a)) = f(\rho(a)) = 0,
   \]
   since \(f|_{\operatorname{spec}(\rho(a))} = 0\). This contradicts the hypothesis that \(\rho\) is injective.
 \end{proof}
@@ -1270,17 +1271,17 @@ Theorem~\ref{Petersen:133}. Nonnegative scalar multiples preserve this order.
 \end{definition}
 
 \begin{proposition}\label{Petersen:137}
-  For each \(\alpha>0\), define \(f_\alpha\) on \(]-1/\alpha,\infty[\) by
+  For each \(\alpha>0\), define \(f_\alpha\) on \((-1/\alpha,\infty)\) by
   \[
     f_\alpha(t)={(1+\alpha t)}^{-1}t={[1-{(1+\alpha t)}^{-1}]}/\alpha.
   \]
   Since the process of taking inverses is operator monotone decreasing by Proposition~\ref{Petersen:136},
-  it is easy to see that \(f_\alpha\) is operator monotone increasing on \(]-1/\alpha,\infty[\).
-  The family of functions \(\{f_\alpha\}\) is further used repeatedly. Note that \(f_\alpha(t)\leq\min\{t,1/\alpha\}\),
+  \(f_\alpha\) is operator monotone increasing on \((-1/\alpha,\infty)\).
+  We shall use this family to construct approximate units. Note that \(f_\alpha(t)\leq\min\{t,1/\alpha\}\),
   with strict inequality when \(t\neq0\),
   and that \(\lim f_\alpha(t)=t\) uniformly on compact subsets of \(\mathbb{R}\) as \(\alpha\rightarrow 0\).
-  Moreover, \(f_\alpha\geq f_\beta\) when \(\alpha\leq\beta\), and \(f_\alpha\circ f_\beta=f_{\alpha+\beta}\) on \(]-{(\alpha+\beta)}^{-1},\infty[\).
-  Finally, if \(t>0\), then \(\lim\alpha f_\alpha(t)=1\) uniformly on compact subsets of \(]0,\infty[\) as \(\alpha\rightarrow \infty\).
+  Moreover, \(f_\alpha\geq f_\beta\) when \(\alpha\leq\beta\), and \(f_\alpha\circ f_\beta=f_{\alpha+\beta}\) on \((-{(\alpha+\beta)}^{-1},\infty)\).
+  Finally, if \(t>0\), then \(\lim\alpha f_\alpha(t)=1\) uniformly on compact subsets of \((0,\infty)\) as \(\alpha\rightarrow \infty\).
 \end{proposition}
 \begin{proof}
   If \(x\le y\) have spectra in the stated interval, then
@@ -1441,7 +1442,7 @@ systems considered later.
   \end{enumerate}
   Moreover, if \(\xi_1,\xi_2,\ldots,\xi_n\) is an orthonormal basis for \(\mathcal{H}\), then
   \[
-    \sum_{i=1}^{n} a\xi_i \otimes {\xi_i}^*=a
+    \sum_{i=1}^{n} a\xi_i \otimes {\xi_i}^*=a,
   \]
   for any \(a\) in \(\mathcal{B}(\mathcal{H})\). In particular, the linear span of 
   \(\{\xi_i \otimes \xi^*_j | 1 \leq i,j \leq n\}\) is \(\mathcal{B}(\mathcal{H})\) and
@@ -1540,16 +1541,26 @@ systems considered later.
   which is clearly a unit for this algebra. If it is finite-dimensional, then it is
   closed and hence is a \(C^*\)-subalgebra. We claim that if a self-adjoint element
   of \(pAp\), say \(a\), has only one point in its spectrum, then that element is a scalar
-  multiple of \(p\). Let \(\operatorname{spec}(a) = \{\lambda\}\). Then functions \(f(z) = z\) and \(g(z) = \lambda\) are
+  multiple of \(p\). Here spectra are computed in \(pAp\), whose identity is \(p\).
+  Let \(\operatorname{spec}(a) = \{\lambda\}\). The functions \(f(z) = z\) and \(g(z) = \lambda\) are
   equal on \(\operatorname{spec}(a)\). So by Corollary~\ref{corollary:149}, \(f(a) = g(a)\). On the other hand,
-  Corollary~\ref{corollary:149} also asserts that \(f(a) = a\) while \(g(a) = \lambda p\). Our claim follows
-  and this means that if every self-adjoint element of \(pAp\) has only one point
-  in its spectrum that \(pAp\) is spanned by \(p\) and one dimensional. So if \(pAp\) has
-  dimension greater than one, we must have a self-adjoint element, \(a\), in \(pAp\)
-  with at least two points in its spectrum. Choose a surjective function, \(f\),
-  from \(\operatorname{spec}(a)\) to \(\{0,1\}\). It is automatically continuous on \(\operatorname{spec}(a)\), \(q = f(a)\)
-  is a projection with \(q\ne0,p\), since \(f\) takes both values and
-  functional calculus is injective. As \(q\in pAp\), we have \(pq=q\).\par
+  Corollary~\ref{corollary:149} also gives \(f(a)=a\) and \(g(a)=\lambda p\), proving the claim.
+  Consequently, if every self-adjoint element of \(pAp\) has singleton
+  spectrum, then every such element is a scalar multiple of \(p\).
+  These elements span \(pAp\) over \(\mathbb C\): for \(b\in pAp\), write
+  \[
+    b=\frac{b+b^*}{2}+i\frac{b-b^*}{2i}.
+  \]
+  Both \((b+b^*)/2\) and \((b-b^*)/(2i)\) are self-adjoint elements
+  of \(pAp\), so the singleton-spectrum assumption would imply
+  \(pAp=\mathbb Cp\).
+  If \(\dim(pAp)>1\), there is therefore a self-adjoint element
+  \(a\in pAp\) whose spectrum contains at least two points.
+  Choose a surjection \(f:\operatorname{spec}(a)\to\{0,1\}\).
+  By Lemma~\ref{ch1:unit062}, this spectrum is finite, so \(f\) is continuous.
+  Functional calculus gives a projection \(q=f(a)\) with \(q\ne0,p\),
+  since \(f\) takes both values and the calculus is injective.
+  Moreover, \(q\in pAp\) implies \(pq=q\), hence \(0<q<p\).\par
   For the last statement, choose \(x\ne0\) in \(A\) and put \(a=x^*x\).
   The external unitization \(\tilde A\) is finite-dimensional, so the
   preceding spectral lemma applies to \(a\) in \(\tilde A\).
@@ -1599,8 +1610,11 @@ projections and it will be finite.
     \item For each \(1 \leq k \leq K\), \(Ap_k A\) (meaning the linear span of elements of
     the form \(ap_k a'\) with \(a,a'\) in \(A\)) is a unital \(C^*\)-subalgebra of \(A\).
     \item \(\bigoplus_{k=1}^K Ap_k A = A\),
-    \item For each \(1 \leq k \leq K\), define the map \(\pi_k : A \rightarrow \mathcal{B}(Ap_k)\) defined by
-    \(\pi_k(a)b = ab\), for a in \(A\) and \(b\) in \(Ap_k\). Then \(\pi_k\) is a *-homomorphism
+    \item For each \(1\leq k\leq K\), define
+    \[
+      \pi_k:A\longrightarrow\mathcal B(Ap_k),\qquad \pi_k(a)b=ab,
+    \]
+    for \(a\in A\) and \(b\in Ap_k\). Then \(\pi_k\) is a *-homomorphism
     and its restriction to \(Ap_l A\) is zero for \(l\neq k\) and an isomorphism for
     \(l = k\).
   \end{enumerate}
@@ -1618,16 +1632,16 @@ projections and it will be finite.
   \(\|p_k\|=1\). Thus this inner-product norm is the original norm;
   finite-dimensionality gives completeness.\par
   Choose \(B_k\) to be an orthonormal basis for \(Ap_k\) which means that for any
-  a in \(Ap_k\), we have
+  \(a\in Ap_k\), we have
   \[
-  \sum_{b\in B_k}bb^*a =\sum_{b\in B_k}b \langle a,b \rangle  p_k = \sum_{b\in B_k}\langle a,b \rangle  b p_k=\sum_{b\in B_k}\langle a,b \rangle  b=a
+  \sum_{b\in B_k}bb^*a =\sum_{b\in B_k}b \langle a,b \rangle  p_k = \sum_{b\in B_k}\langle a,b \rangle  b p_k=\sum_{b\in B_k}\langle a,b \rangle  b=a.
   \]
   Next, we define
   \[
-  q_k=\sum_{b\in B_k}bb^*=\sum_{b\in B_k}bp_k b^*
+  q_k=\sum_{b\in B_k}bb^*=\sum_{b\in B_k}bp_k b^*.
   \]
   It is clear that \(q_k\) is self-adjoint, in \(Ap_k A\) and, from above, \(q_k a = a\), for any
-  a in \(Ap_k\).\par
+  \(a\in Ap_k\).\par
   Now if \(a,a'\) are in \(A\), we have
   \[
   q_k (ap_k a') = (q_k ap_k)a'= ap_k a'
@@ -1660,14 +1674,14 @@ projections and it will be finite.
   It is also minimal in \(A\): for \(r\le p\), \(qr=qpr=0\), so
   every smaller projection lies in \(q^\perp\).
   For any \(k=1,\ldots,K\), we have
-  \[pq_k=pqq_k=0\]
+  \[pq_k=pqq_k=0,\]
   and so \(pq_k = 0\). It then follows that
   \[pAp_k \subseteq pAp_k A = pq_k Ap_k A = 0.\]
   The set of projections \(p,p_1,\ldots,p_K\) is an independent set of nonzero minimal
   projections, contradicting the maximality of \(p_1,\ldots,p_K\). We conclude that \(q\)
   is the identity of \(A\), as desired. In consequence, we have
   \[
-  A= \left( \sum_k q_k \right)A = \bigoplus_{k=1}^K q_k A =\bigoplus_{k=1}^K Ap_k A
+  A= \left( \sum_k q_k \right)A = \bigoplus_{k=1}^K q_k A =\bigoplus_{k=1}^K Ap_k A.
   \]
   Now, we must establish the last part. We know already that \(Aq_l A\) acts
   trivially on \(Ap_k\), if \(l\neq k\). It remains to verify that \(\pi_k\) is an
@@ -1725,10 +1739,10 @@ projections and it will be finite.
   It follows that, for every vector \(\xi\) there is a scalar \(r\) such that \(a\xi = r\xi\). If \(\xi\)
   and \(\eta\) are two linearly independent vectors we know that there are scalars,
   \(r, s, t\), such that
-  \[r(\xi +\eta) = a(\xi +\eta) = a\xi +a\eta = s\xi+t\eta\]
+  \[r(\xi +\eta) = a(\xi +\eta) = a\xi +a\eta = s\xi+t\eta.\]
   By linear independence, we see that \(r = s = t\). We have shown that for every
   vector \(\xi\), \(a\xi\) is a scalar multiple of \(\xi\). Moreover, the scalar is independent of
-  \(\xi\). Thus a is a multiple of the identity.\par
+  \(\xi\). Thus \(a\) is a multiple of the identity.\par
   The second statement follows immediately from the first.
 \end{proof}
 \begin{proof}[Proof of Theorem~\ref{theorem:171}]
@@ -1849,9 +1863,13 @@ x_0) = 0\} \cong  C_0(X \setminus \{x_0\})\) which simply restricts the function
 \end{proof}
 
 \begin{exercise}\label{ch1:unit073}
-  If \(A\) is a unital \cstar, then \(\tilde{A}\cong \mathbb{C}\oplus A\) as \cstars\ (see Example~\ref{example:125}). 
-  Write the isomorphism explicitly, since it isn't the
-  obvious one.
+  Let \(A\) be a unital \cstar. Use the isomorphism
+  \(F:\tilde A\to\mathbb C\oplus A\) introduced after
+  Definition~\ref{ch1:unit010} to determine \(F(\iota_A(1_A))\) and
+  \((F\circ\sigma_A)(\lambda)\), for \(\lambda\in\mathbb C\).
+  Which element of \(\mathbb C\oplus A\) corresponds to the identity
+  of \(\tilde A\)? The maps \(\iota_A\) and \(\sigma_A\) are defined
+  in Section~\ref{sec:adjoiningUnit}.
 \end{exercise}
 \begin{exercise}\label{ch1:unit074}
   Let \(X\) be a locally compact Hausdorff space and let \(A = C_0(X)\). 
@@ -2034,7 +2052,7 @@ It is not cyclic: for the standard matrix units,
   \(\mathcal B(\mathcal H)\). This is its only trace. If
   we identify \(\mathcal{B}(\mathcal{H})\) with \(M_n(\mathbb{C})\), then this trace is expressed as
   \[
-  \tau(a) =n^{-1}\sum_{i=1}^n a_{i,i}
+  \tau(a) =n^{-1}\sum_{i=1}^n a_{i,i},
   \]
   for any \(a\) in \(M_n(\mathbb{C})\).
 \end{theorem}
@@ -2054,7 +2072,7 @@ It is not cyclic: for the standard matrix units,
     \tau(\xi \otimes \eta^*) &= n^{-1}\sum_{i=1}^n \langle (\xi \otimes \eta^*)\xi_i,\xi_i \rangle \\
     &= n^{-1}\sum_{i=1}^n\langle \xi_i,\eta \rangle \langle  \xi,\xi_i \rangle \\
     &= n^{-1}\langle \sum_{i=1}^n\langle \xi,\xi_i\rangle \xi_i,\eta\rangle \\
-    &=n^{-1}\langle \xi,\eta\rangle
+    &=n^{-1}\langle \xi,\eta\rangle.
   \end{align*}
   Now let \(\xi,\eta,\zeta,\omega\) be in \(\mathcal{H}\) and \(a = \xi \otimes\eta^*,b = \zeta \otimes\omega^*\). 
   We have \(ab =\langle  \zeta,\eta\rangle  \xi \otimes\omega^*\)
