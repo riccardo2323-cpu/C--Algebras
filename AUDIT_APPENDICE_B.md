@@ -4,27 +4,29 @@
 
 **CORRETTA E RICONTROLLATA — nessun rilievo aperto fra B-01–B-08 e B-R01.**
 
-- Sorgente: commit [7faa77f0b647f08ac0b292a1a60f59a37e9e10e5](https://github.com/riccardo2323-cpu/C--Algebras/commit/7faa77f0b647f08ac0b292a1a60f59a37e9e10e5), blob `dab56e2d85cbc559b64be0efaa916e48f1b7db64`.
+- Sorgente: commit [e0e0e60d96aad26fc706e3f83b17f5ce121225bc](https://github.com/riccardo2323-cpu/C--Algebras/commit/e0e0e60d96aad26fc706e3f83b17f5ce121225bc), blob `37669a26102a5410289f885637ddc0da384956c2`.
 - Perimetro integrale: `app:DifferentialGeometry`, sezioni B.1–B.7, 18 ambienti numerati e tutti i paragrafi intermedi. Controllato anche il raccordo nella prova di Theorem 83.3.1.
-- PDF ricompilato: 863 pagine. Appendice B: **pp. 847–855**. I numeri sono quelli stampati nel PDF; le etichette sono rimaste stabili.
-- Compilazione stabilizzata: nessun errore, warning LaTeX, riferimento indefinito, overfull o underfull. Ispezionate le nove pagine dell’appendice e la pagina 744 del raccordo Serre–Swan.
+- PDF ricompilato: 869 pagine. Appendice B: **pp. 853–861**. I numeri sono quelli stampati nel PDF; le etichette sono rimaste stabili.
+- Compilazione stabilizzata: nessun errore, warning LaTeX, riferimento indefinito, overfull o underfull. Ispezionate le nove pagine dell’appendice e la pagina 748 del raccordo Serre–Swan.
 - La diagnosi precedente è conservata nella storia Git. Questo è il rapporto sul testo corretto, non una seconda lista di problemi già risolti.
 
 Il ricontrollo ha coperto enunciati, prove, convenzioni, campi scalari, domini e dipendenze. Non sono emersi ulteriori errori nei passaggi esaminati. Il verdetto non pretende una garanzia assoluta di infallibilità.
+
+Nota di aggiornamento: la verifica matematica di B resta quella effettuata su `7faa77f`. Il suo testo e il raccordo Serre–Swan non sono cambiati nella correzione del capitolo 1; qui sono aggiornati soltanto commit, blob, righe e pagine.
 
 ## Chiusura dei rilievi
 
 | ID | Posizione riconoscibile nel PDF | Correzione e verifica |
 |---|---|---|
-| B-01 | Corollary B.6.4, p. 854 | Aggiunta M connessa. La propagazione del multiplo scalare per trasporto ora copre esattamente il dominio dell’enunciato. |
-| B-02 | §B.6 e Theorem B.6.1, pp. 853–854 | Cammini e sezioni continui, lisci sui pezzi di una suddivisione finita. ODE imposta su ciascun pezzo; suddivisione raffinata nei punti angolosi e nelle carte. Esistenza globale sul pezzo e dipendenza liscia precisate. |
-| B-03 | Prodotto L² in §B.2, p. 849 | Dominio delle forme lisce quadrato-integrabili; incluse quelle a supporto compatto. Su M compatta sono ammesse tutte le forme lisce. |
-| B-04 | Ipotesi iniziali, B.1–B.2, pp. 847–849 | E complesso, TM e T*M reali, u(E) reale; derivazioni su funzioni reali, estensione complessa esplicita; convenzione hermitiana seconda-variabile e traduzione da Kobayashi–Nomizu dichiarate. |
-| B-05 | B.1.1 e B.4.2, pp. 847–848, 851 | Definiti pr₁, mappe lisce/diffeomorfismi e parentesi dei campi. Forma locale A su U, cambio di frame esplicito, verifica dell’incollamento dell’estensione covariante. |
-| B-06 | Proposition B.4.5, p. 852 | Provata la non-vuotezza con connessioni piatte nei frame unitari e partizione localmente finita. Provata localmente la rappresentazione delle differenze mediante 1-forme a valori in End(E). Nessun uso circolare di Serre–Swan. |
-| B-07 | Orientazione, B.3.2 e B.5.1, pp. 849–853 | Dimensione n≥1 nel discorso orientazione/integrazione e in Stokes; formula dell’aggiunto per 1≤r≤n e aggiunto nullo in grado zero. Atlante orientato distinto dall’intero atlante liscio. |
+| B-01 | Corollary B.6.4, p. 860 | Aggiunta M connessa. La propagazione del multiplo scalare per trasporto ora copre esattamente il dominio dell’enunciato. |
+| B-02 | §B.6 e Theorem B.6.1, pp. 859–860 | Cammini e sezioni continui, lisci sui pezzi di una suddivisione finita. ODE imposta su ciascun pezzo; suddivisione raffinata nei punti angolosi e nelle carte. Esistenza globale sul pezzo e dipendenza liscia precisate. |
+| B-03 | Prodotto L² in §B.2, p. 855 | Dominio delle forme lisce quadrato-integrabili; incluse quelle a supporto compatto. Su M compatta sono ammesse tutte le forme lisce. |
+| B-04 | Ipotesi iniziali, B.1–B.2, pp. 853–855 | E complesso, TM e T*M reali, u(E) reale; derivazioni su funzioni reali, estensione complessa esplicita; convenzione hermitiana seconda-variabile e traduzione da Kobayashi–Nomizu dichiarate. |
+| B-05 | B.1.1 e B.4.2, pp. 853–854, 857 | Definiti pr₁, mappe lisce/diffeomorfismi e parentesi dei campi. Forma locale A su U, cambio di frame esplicito, verifica dell’incollamento dell’estensione covariante. |
+| B-06 | Proposition B.4.5, p. 858 | Provata la non-vuotezza con connessioni piatte nei frame unitari e partizione localmente finita. Provata localmente la rappresentazione delle differenze mediante 1-forme a valori in End(E). Nessun uso circolare di Serre–Swan. |
+| B-07 | Orientazione, B.3.2 e B.5.1, pp. 855–859 | Dimensione n≥1 nel discorso orientazione/integrazione e in Stokes; formula dell’aggiunto per 1≤r≤n e aggiunto nullo in grado zero. Atlante orientato distinto dall’intero atlante liscio. |
 | B-08 | Introduzione e citazioni locali | Precisati fonte, localizzatori e adattamenti: Lee per forme e partizioni, Kobayashi–Nomizu per connessioni/trasporto, Atiyah–Bott per l’aggiunto covariante. Esplicitata la normalizzazione del wedge. |
-| B-R01 | Theorem 83.3.1, p. 744, righe 46554–46570 | La trivializzazione φⱼ non viene più moltiplicata come un vettore. Si usa vⱼ=pr₂∘φⱼ e si conserva la coordinata di base nell’immersione ι. Esplicitata la ripetizione del ricoprimento richiesta dalla partizione quadratica. |
+| B-R01 | Theorem 83.3.1, p. 748, righe 46947–46963 | La trivializzazione φⱼ non viene più moltiplicata come un vettore. Si usa vⱼ=pr₂∘φⱼ e si conserva la coordinata di base nell’immersione ι. Esplicitata la ripetizione del ricoprimento richiesta dalla partizione quadratica. |
 
 ## Secondo controllo matematico delle prove
 
@@ -43,26 +45,26 @@ Il ricontrollo ha coperto enunciati, prove, convenzioni, campi scalari, domini e
 
 | Unità PDF | Pagina | Prima riga TeX | Esito |
 |---|---:|---:|---|
-| Definition B.1.1 — smooth complex vector bundle | 847–848 | 52655 | Verificata |
-| Definition B.1.2 — Hermitian metric | 848 | 52694 | Verificata |
-| Definition B.2.1 — Hodge star | 849 | 52765 | Verificata |
-| Proposition B.2.2 — Elementary Hodge identities | 849 | 52779 | Enunciato e prova verificati |
-| Lemma B.3.1 — Squared partitions of unity | 850 | 52833 | Enunciato e prova verificati |
-| Theorem B.3.2 — Stokes for a closed manifold | 850 | 52881 | Enunciato e prova verificati |
-| Definition B.4.1 — Connection | 851 | 52918 | Verificata |
-| Proposition B.4.2 — Extension and local form | 851 | 52938 | Enunciato e prova verificati |
-| Definition B.4.3 — Curvature | 851 | 52978 | Verificata |
-| Proposition B.4.4 — Local curvature and Bianchi | 851–852 | 52988 | Enunciato e prova verificati |
-| Proposition B.4.5 — Affine Hermitian connections | 852 | 53039 | Esistenza e struttura affine verificate |
-| Theorem B.5.1 — Covariant Hodge-adjoint formula | 852–853 | 53076 | Enunciato e prova verificati |
-| Theorem B.6.1 — Parallel transport | 853–854 | 53136 | Enunciato e prova verificati |
-| Definition B.6.2 — Holonomy and irreducibility | 854 | 53179 | Verificata |
-| Proposition B.6.3 — Parallel endomorphisms and holonomy | 854 | 53191 | Enunciato e prova verificati |
-| Corollary B.6.4 — Irreducible holonomy | 854 | 53227 | Enunciato corretto e prova verificati |
-| Definition B.7.1 — Gauge group | 854 | 53245 | Verificata |
-| Proposition B.7.2 — Gauge covariance | 855 | 53255 | Enunciato e prova verificati |
+| Definition B.1.1 — smooth complex vector bundle | 853–854 | 53128 | Verificata |
+| Definition B.1.2 — Hermitian metric | 854 | 53167 | Verificata |
+| Definition B.2.1 — Hodge star | 855 | 53238 | Verificata |
+| Proposition B.2.2 — Elementary Hodge identities | 855 | 53252 | Enunciato e prova verificati |
+| Lemma B.3.1 — Squared partitions of unity | 856 | 53306 | Enunciato e prova verificati |
+| Theorem B.3.2 — Stokes for a closed manifold | 856 | 53354 | Enunciato e prova verificati |
+| Definition B.4.1 — Connection | 857 | 53391 | Verificata |
+| Proposition B.4.2 — Extension and local form | 857 | 53411 | Enunciato e prova verificati |
+| Definition B.4.3 — Curvature | 857 | 53451 | Verificata |
+| Proposition B.4.4 — Local curvature and Bianchi | 857–858 | 53461 | Enunciato e prova verificati |
+| Proposition B.4.5 — Affine Hermitian connections | 858 | 53512 | Esistenza e struttura affine verificate |
+| Theorem B.5.1 — Covariant Hodge-adjoint formula | 858–859 | 53549 | Enunciato e prova verificati |
+| Theorem B.6.1 — Parallel transport | 859–860 | 53609 | Enunciato e prova verificati |
+| Definition B.6.2 — Holonomy and irreducibility | 860 | 53652 | Verificata |
+| Proposition B.6.3 — Parallel endomorphisms and holonomy | 860 | 53664 | Enunciato e prova verificati |
+| Corollary B.6.4 — Irreducible holonomy | 860 | 53700 | Enunciato corretto e prova verificati |
+| Definition B.7.1 — Gauge group | 860 | 53718 | Verificata |
+| Proposition B.7.2 — Gauge covariance | 861 | 53728 | Enunciato e prova verificati |
 
-Controllati anche tutti i paragrafi fuori dagli ambienti: varietà e derivazioni; frame e fibrati indotti; U(r) e u(r); algebra esterna e orientazione; integrazione e prodotto L²; esistenza delle metriche; connessione indotta sugli endomorfismi; riduzione dell’aggiunto alle superfici; sezioni lungo cammini; cambiamento del punto base; variazione della curvatura. Le sette sezioni conservano una progressione coerente e non richiedono sottosezioni aggiuntive per ragioni di simmetria.
+Controllati anche tutti i paragrafi fuori dagli ambienti: varietà e derivazioni; frame e fibrati indotti; U(r) e u(r); algebra esterna e orientazione; integrazione e prodotto L²; esistenza delle metriche; connessione indotta sugli endomorfismi; riduzione dell’aggiunto alle superfici; sezioni lungo cammini; cambiamento del punto base; variazione della curvatura. Le sette sezioni conservano una progressione coerente. Il protocollo ora vieta ogni sottosezione nel libro.
 
 ## Fonti effettivamente confrontate
 

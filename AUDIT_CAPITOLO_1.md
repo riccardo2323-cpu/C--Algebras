@@ -1,248 +1,144 @@
-# Audit completo del capitolo 1
+# Capitolo 1 — correzioni e ricontrollo completo
 
-## Versione, copertura e verdetto
+## Versione, copertura e risultato
 
-**AUDIT COMPLETO CON RILIEVI. Il capitolo non è ancora autosufficiente nel senso richiesto per il corpo principale.**
+**C1-01–C1-07 corretti e ricontrollati. Nessun rilievo aperto nel perimetro di questo audit.**
 
-- Sorgente: commit [`7faa77f0b647f08ac0b292a1a60f59a37e9e10e5`](https://github.com/riccardo2323-cpu/C--Algebras/commit/7faa77f0b647f08ac0b292a1a60f59a37e9e10e5), blob `dab56e2d85cbc559b64be0efaa916e48f1b7db64`.
-- Perimetro: capitolo 1 integralmente, righe 109–1666; dieci sezioni, una sottosezione, 82 ambienti numerati, inclusi gli esercizi e tutti i paragrafi intermedi. PDF: pp. 21–48. I numeri indicati sono quelli stampati nel PDF, non quelli della fonte.
-- Letti e confrontati Putnam §§1.1–1.10, Pedersen nei passaggi importati, Murphy per i fondamenti spettrali, Rørdam–Larsen–Laustsen per il calcolo funzionale e Marcoux per l'unitizzazione. L'inventario finale copre ogni ambiente; gli esiti locali non eliminano le dipendenze aperte elencate qui.
-- La sola modifica al capitolo effettuata in questo turno è l'attribuzione a Putnam e Pedersen nell'introduzione, richiesta dall'autore. Le correzioni matematiche qui proposte **non sono ancora applicate**.
-- La compilazione dell'intero libro produce 863 pagine, senza errori, warning LaTeX, riferimenti indefiniti, overfull o underfull. Questo è un controllo tipografico, non la prova della correttezza matematica.
+- Sorgente: commit [`e0e0e60`](https://github.com/riccardo2323-cpu/C--Algebras/commit/e0e0e60d96aad26fc706e3f83b17f5ce121225bc); blob `37669a26102a5410289f885637ddc0da384956c2`.
+- Letto il capitolo integralmente: **85 ambienti numerati**, esercizi compresi, tutte le prove e i paragrafi intermedi. Ora comprende **11 sezioni, nessuna sottosezione**, pp. **21–51** del PDF. La tabella finale identifica ciascuna unità con numero PDF, pagina, etichetta e riga del sorgente verificato.
+- Compilazione completa stabilizzata: **869 pagine**, nessun errore, warning LaTeX, riferimento indefinito, overfull o underfull. Ispezionate le pagine 21–52 e 850–852; le ultime includono i nuovi prerequisiti dell'Appendice A e la pagina bianca prima di B.
+- La diagnosi precedente, relativa a `7faa77f`, resta nella storia Git. Questo rapporto la sostituisce per il testo corrente.
 
-I problemi principali sono una dipendenza circolare nella costruzione dell'unitizzazione, dimostrazioni fondamentali assenti e alcune formule/enunciati realmente errati. Non è giustificato chiamare falso l'intero capitolo: molti argomenti sono corretti, e diverse correzioni pregresse migliorano effettivamente le fonti.
+Il controllo distingue la validità dei singoli argomenti dalle loro dipendenze: non basta che ogni riga sia plausibile se usa un teorema che dipende a sua volta dalla conclusione. La catena fondativa ora parte dalla costruzione della norma nell'unitizzazione, indipendente dalle unità approssimate. Non si estende questo verdetto ai capitoli successivi non riesaminati in questo intervento.
 
-## C1-01 — Unitizzazione e unità approssimate: dipendenza circolare
+## Chiusura dei rilievi
 
-**PDF:** Theorem 1.8.1, pp. 41–42; Theorem 1.6.14, pp. 34–35; Lemma 1.6.7 e Theorem 1.6.8, pp. 32–33. Etichette `theorem:181`, `Petersen:142`, `Petersen:131`, `Petersen:133`. Sorgente: 763–822, 866–890, 1246–1326, in particolare 1298–1304.
+| ID | Risultati riconoscibili nel PDF | Correzione e controllo |
+|---|---|---|
+| C1-01 | Theorem 1.3.1, pp. 23–24; Proposition 1.4.9, p. 27; Theorem 1.7.14, p. 39 | Unitizzazione anticipata, norma mediante moltiplicazione sinistra e componente scalare. Provate equivalenza con la norma somma, completezza, isometria dell'involuzione e identità C*. Non usa unità approssimate. Unicità dimostrata separatamente dopo la contrattività, senza rinvio circolare all'isometria degli omomorfismi iniettivi. |
+| C1-02 | Theorems 1.4.4–1.4.5, p. 26; Corollaries 1.4.7–1.4.8, p. 27; Lemma 1.5.5 e Proposition 1.5.7, pp. 30–31 | Inserite integralmente le prove di spettro non vuoto/compatto, formula del raggio spettrale, contrattività generale, unicità della norma, omeomorfismo di valutazione e permanenza commutativa. Nessuna di queste prove è sostituita da una citazione. |
+| C1-03 | §1.1, pp. 21–22; Examples 1.2.1–1.2.3, pp. 22–23; §1.7, pp. 35–38; A.8.1–A.8.4, pp. 850–851 | Esplicitati algebra di Banach, involuzione, unità non nulla, invertibile, ideale, *-omomorfismo e sottoalgebra generata. Ripristinati C₀(X), B(H), Mₙ(C) e completezza della somma c₀. Definiti A₊, parti positive/negative e ordine. Enunciati in appendice i prerequisiti generali mancanti; prove di quoziente Banach e Dini incluse. |
+| C1-04 | Exercise 1.5.2, p. 33; Corollary 1.7.6, p. 37; Theorem 1.7.14, p. 39; Theorem 1.8.8, pp. 43–45; Exercise 1.8.3, p. 46; §1.10, p. 47 | Span dyadico dichiarato *-algebra, non C*-algebra; limite sinistro escluso in zero; aggiunta continuità di f; ripristinato u nella formula dell'unità approssimata; corretta la fattorizzazione apₖa′=(apₖ)((a′)*pₖ)*; richiesta proiezione comune non nulla; esempi non chiusi formulati su ℓ²(N) e R. |
+| C1-05 | Lemma 1.7.15, pp. 39–40; Lemma 1.8.6 e Theorem 1.8.8, pp. 42–45 | Specificati α,β>0 nella fattorizzazione, sufficienti per le applicazioni presenti. Provata esistenza di proiezioni minimali anche senza unità, tramite unitizzazione e spettro finito. Esplicitati centralità dell'unità di un ideale, minimalità in A di una proiezione minimale dell'ideale ortogonale, positività del prodotto scalare e compatibilità di πₖ con l'aggiunto. Esclusa A=0 dagli enunciati che richiedono K>0. |
+| C1-06 | Corollaries 1.5.9, 1.5.11–1.5.12, pp. 31–32; Theorem 1.5.13, p. 32; Lemmas 1.8.3 e 1.8.5, pp. 41–42; Theorem 1.9.1 e Corollary 1.9.2, pp. 46–47; Theorem 1.11.4, p. 51 | Completati calcolo funzionale e naturalità, caso non unitale, sei identità dei ranghi uno, ordine sulle proiezioni, Gelfand non unitale e formula rango/traccia. Espansa anche la dimostrazione di tutte le proprietà di fα. Nel quoziente esplicitate entrambe le disuguaglianze C* e i polinomi senza termine costante. |
+| C1-07 | Exercise 1.4.2, p. 28; §1.3, p. 23; Exercise 1.5.3, p. 33; Lemma 1.6.1, p. 34; Theorem 1.6.2, p. 34 | Eliminata formula ripetuta; corretta citazione RLL 1.1.6; sostituito rinvio residuo all'appendice di Pedersen con Lemma 1.7.4; ripristinato valore assoluto; rinvio alla naturalità effettiva; isometria degli omomorfismi iniettivi provata anche senza unità. Uniformato lo spazio dei caratteri a 𝓜. |
 
-La prova del C*-assioma nella unitizzazione usa un'unità approssimata per dimostrare l'uguaglianza delle norme delle moltiplicazioni a destra e a sinistra. Ma l'esistenza dell'unità approssimata viene provata tramite ordine, inverse di `1+a` e calcolo funzionale nel caso non unitale; questi sono introdotti proprio mediante la unitizzazione ancora da costruire. Non è un semplice rinvio in avanti: le due prove dipendono l'una dall'altra.
+Ulteriori precisazioni emerse nel ricontrollo: il caso I=A nell'esercizio sugli ideali di C(X); il punto aggiunto isolato quando X è già compatto nell'esercizio sull'unitizzazione; N≥M nella coda della serie geometrica; dimensione positiva nei risultati sulla traccia normalizzata; due `\cstar\.` che producevano un accento invece del punto. Il teorema di classificazione ha ora anche un ambiente di prova conclusivo esplicito, dopo i lemmi preparatori.
 
-**Confronto:** Pedersen costruisce l'unitizzazione in 1.1.3, pp. 1–2, prima del calcolo funzionale e di §1.4. Marcoux, Theorem 9.31 e Observation 9.32, p. 167, usa la rappresentazione per moltiplicazione sinistra senza unità approssimate. Putnam, pp. 36–38, non contiene l'attuale argomento con l'unità approssimata. La circolarità appartiene al raccordo del libro, non a quelle costruzioni.
+## Fedeltà alle fonti e verifiche indipendenti
 
-**Riparazione proposta:** costruire prima l'unitizzazione con un argomento indipendente dalle unità approssimate, verificando internamente il C*-assioma, e solo dopo sviluppare il caso non unitale del calcolo funzionale, l'ordine e le unità approssimate. Conservare la convenzione del libro dell'unitizzazione esterna anche per A unitale: la convenzione di Marcoux non coincide automaticamente con essa. Riordinare senza sostituire la prova circolare non basta.
+| Blocco | Fonte della costruzione nel libro | Riscontro indipendente e differenze motivate |
+|---|---|---|
+| Assiomi, esempi, contrattività | Putnam §§1.1–1.3 | Murphy §§2.1.1–2.1.7, pp. 36–40. La prova generale passa alle unitizzazioni; non si applica direttamente l'argomento unitale a mappe non unitali. |
+| Unitizzazione | Marcoux 9.31 e 9.32, p. 167; mappe di RLL 1.1.6, pp. 4–5 | Murphy Lemma 2.1.3 e §§2.1.4–2.1.6, pp. 38–40; Pedersen 1.1.3. La componente scalare resta nella norma perché il libro usa l'unitizzazione esterna anche per A unitale. Il cambio di prova elimina un ciclo reale; non è una riscrittura per preferenza stilistica. |
+| Spettro e raggio spettrale | Murphy 1.2.3–1.2.7, pp. 7–10 | Conway VII.3, soprattutto 3.6 e la discussione analitica precedente, p. 196. Usati soltanto risolventi scalari dopo composizione con funzionali; Hahn–Banach e uniforme limitatezza sono interni all'Appendice A. |
+| Gelfand, permanenza, calcolo funzionale | Putnam §1.4; RLL 1.2.5 per continuità | Murphy 2.1.8–2.1.15, pp. 40–44. Conservato l'argomento commutativo di Putnam per la permanenza, senza usare il teorema generale successivo. Il caso non unitale usa funzioni nulle in zero e polinomi senza termine costante. |
+| Positività, ordine e unità approssimate | Putnam §1.6; Pedersen 1.3.1–1.3.7 e 1.4.1–1.4.5 | Murphy 2.2.1–2.2.5, pp. 45–47, e 3.1.1, pp. 78–79. Conservato il fattore 2 corretto nella prova della positività di b*b. La continuità di f è necessaria anche se omessa in Putnam. |
+| Classificazione finito-dimensionale | Putnam §1.7, con prove dei passaggi omessi | Davidson Lemma I.10.1 e Theorem III.1.1, pp. 36–37 e 74; letto anche il contesto I.10.2–I.10.8, pp. 37–39. Il libro conserva la costruzione con Apₖ: non importa la catena rappresentativa di Davidson. La proiezione spettrale non nulla e la discesa nei corner sono verificate direttamente prima del loro uso. |
+| Ideali, quozienti e traccia | Putnam §§1.9–1.10 | Murphy 3.1.3–3.1.5, pp. 79–80, per autoaggiuntezza, quoziente e isometria; identità della traccia controllate direttamente sulle unità matriciali. Non è attribuita a Murphy una prova diversa da quella effettivamente seguita. |
+| Prerequisiti generali | Conway III.4.2, pp. 70–71; V.8.1, p. 145; VII.3, p. 196 | Completezza del quoziente espansa seguendo la sottosuccessione di rappresentanti; Stone–Weierstrass e analisi complessa enunciati come prerequisiti ammessi in appendice. Dini ha una prova interna mediante ricoprimento aperto crescente. |
 
-## C1-02 — Prove fondamentali mancanti
+Sono stati consultati i passaggi indicati, non dichiarata una lettura integrale di tutti i trattati. Putnam resta citato come fonte principale dell'esposizione. Gli errori della fattorizzazione finito-dimensionale e delle ipotesi su f e sulle unità matriciali sono presenti anche nelle dispense: la coincidenza con esse non è stata usata come argomento di correttezza. Le verifiche nelle scansioni di Murphy, RLL e Davidson sono state effettuate sulle immagini delle pagine.
 
-**PDF:** Theorems 1.3.4–1.3.5, p. 23; Corollaries 1.3.7–1.3.8, p. 24; Lemma 1.4.5 e Proposition 1.4.7, p. 27. Sorgente: 237–267, 417–421, 456–461.
+## Controllo delle dipendenze e dei casi limite
 
-1. Compattezza e non-vuotezza dello spettro sono soltanto enunciate. Murphy, Theorems 1.2.3–1.2.5, pp. 7–9, fornisce i passaggi: apertura degli invertibili, limitatezza dello spettro e argomento con risolvente e Liouville. Putnam 1.3.4 omette la prova: questa scelta delle dispense non soddisfa la regola del libro.
-2. La formula del raggio spettrale rinvia soltanto a Murphy 1.2.7. La prova della fonte, p. 10, usa funzioni analitiche scalari e uniforme limitatezza. Va riportata e vanno esplicitati i prerequisiti di analisi complessa che utilizza.
-3. Contrattività dei *-omomorfismi e unicità della norma non hanno prova. Putnam dimostra entrambi, pp. 13–14, ma nell'argomento per la contrattività tratta direttamente mappe unitali: per la formulazione generale occorre il raccordo alle unitizzazioni, dopo aver risolto C1-01. Non copiare quella prova come se già coprisse il caso non unitale.
-4. L'omeomorfismo fra spazio dei caratteri dell'algebra generata e spettro non ha prova. Putnam 1.4.5, pp. 17–18, la dà: continuità e suriettività già note, iniettività sui generatori e compattezza/Hausdorff.
-5. La permanenza spettrale della sottoalgebra commutativa non ha prova. Putnam 1.4.7, pp. 19–20, contiene l'argomento necessario. È usata per definire il calcolo funzionale. Richiamare il successivo Theorem 1.5.3 creerebbe un ulteriore circolo, perché quel teorema usa il calcolo funzionale.
+1. **Nessun ciclo unitizzazione/unità approssimate.** La norma N usa solo la norma di A, il suo C*-assioma e moltiplicazione sinistra. Dalla disuguaglianza N(x)²≤N(x*x) e dalla submoltiplicatività si ricava l'isometria dell'involuzione; solo dopo si conclude il C*-assioma. L'unicità è collocata dopo la contrattività, che usa soltanto l'esistenza già dimostrata.
+2. **Permanenza non circolare.** Prima del calcolo funzionale si usa Gelfand e una funzione continua concentrata dove â si annulla. La permanenza generale compare dopo naturalità e isometria iniettiva.
+3. **Caso non unitale.** La funzione continua nulla in zero viene approssimata da polinomi senza termine costante. Ciò garantisce appartenenza ad A e, nella prova sui quozienti, all'ideale I prima di sapere che I è autoaggiunto.
+4. **Caso finito non unitale.** Si parte da x*x≠0, con spettro finito nell'unitizzazione. Una funzione indicatrice spettrale nulla in zero produce una proiezione in A; non si assume già la conclusione che A abbia un'unità. La proiezione nell'ideale ortogonale è minimale anche in A per compressione.
+5. **Falsificazione locale.** Il vecchio span dyadico non completo approssima uniformemente la coordinata; la vecchia formula dell'unità approssimata fallisce per u=1/2; la vecchia fattorizzazione fallisce già con a=p=1, a′=i. Le nuove formule superano questi controlli e hanno le prove generali scritte. Il caso nullo è distinto dove si divide per una norma o si normalizza una traccia.
+6. **Quozienti e ordine.** Verificati entrambi gli ordini nell'inversa di λ−ba; entrambe le disuguaglianze nel C*-assioma del quoziente; compatibilità dell'ordine pq=q con l'ordine positivo; prodotti scalari lineari nella prima variabile nelle formule dei ranghi uno e nella rappresentazione di Apₖ.
 
-Questi sono risultati specialistici centrali: non vanno trasferiti in appendice per evitare le prove.
+Gli esercizi non sono teoremi lasciati senza prova: sono compiti al lettore, i cui enunciati sono stati controllati. Nessun passaggio necessario delle prove del capitolo è affidato soltanto a un esercizio. I risultati specialistici sono dimostrati nel capitolo; l'Appendice A raccoglie soltanto i prerequisiti generali dichiarati.
 
-## C1-03 — Fondamenti e convenzioni non introdotti
+## Inventario completo del testo corretto
 
-**PDF:** Definition 1.1.1, p. 21; §1.2, p. 22; §1.4, pp. 25–28; §1.6, pp. 32–35; §1.7, p. 36; §1.9, p. 44. Sorgente: 123–183, 347–348, 445, 495, 792–821, 906, 930, 960–986, 1454–1462.
+Le etichette `ch1:unit...` sono ancore stabili aggiunte agli ambienti prima privi di etichetta: non vanno rigenerate quando cambia la numerazione. Numeri e pagine della tabella provengono dal file ausiliario della compilazione verificata, non da una numerazione ricostruita a mano.
 
-- La definizione usa «complex Banach *-algebra» senza definirne gli assiomi. Ripristinare gli assiomi di algebra normata, completezza e involuzione, come in Putnam Definition 1.1.1, p. 7, oppure dare immediatamente la definizione preliminare. Precisare *-omomorfismo, unità e sottoalgebra C* prima del loro uso. Per i risultati sullo spettro va fissata la convenzione `1≠0`.
-- Mancano gli esempi fondamentali che introducono le operazioni/norme di `M_n(C)`, `B(H)`, `C(X)` e `C_0(X)`. Putnam li dà in §1.2, pp. 9–10; il libro li usa come già presentati. In particolare, la frase sullo spettro di una funzione in C(X), nella prova di Corollary 1.5.4, non rimanda a un calcolo svolto: occorre mostrare che f−λ è invertibile esattamente quando non si annulla.
-- `A_+`, la relazione `x≤y` e le parti `x_+,x_-` entrano nella sezione di positività senza definizioni esplicite adeguate. In Pedersen queste stanno in 1.1.10, 1.3.2 e 1.3.4. Importarle con la convenzione già adottata per la positività, senza ridefinizioni incompatibili.
-- Il capitolo usa Stone–Weierstrass e Dini senza enunciato interno; la completezza del quoziente Banach è rinviata a un testo qualunque. Non ho trovato questi enunciati nell'Appendice A corrente. Sono prerequisiti generali appropriati per l'appendice, dove è ammessa la citazione; occorrono formulazioni e rimandi precisi. La completezza del quoziente è già usata nella prova di Lemma 1.4.4, prima di §1.9.
-- Le formule dei ranghi uno usano il prodotto scalare lineare nella prima variabile: va dichiarato qui. La convenzione diversa per i prodotti hermitiani dell'Appendice B non è di per sé un errore, purché siano distinte.
-
-Queste omissioni non invalidano automaticamente identità standard; impediscono però di leggere il capitolo come sviluppo autonomo dei propri strumenti.
-
-## C1-04 — Errori verificabili nelle formule e negli enunciati
-
-### a. Algebra di funzioni a gradini
-
-**PDF:** Exercise 1.4.2, p. 29; righe 540–555.
-
-Lo span algebrico delle funzioni indicatrici dyadiche non è una C*-algebra: non è completo. Le approssimazioni a gradini della funzione x convergono uniformemente a x, che non è una combinazione finita di quelle indicatrici. Sostituire «C*-algebra» con «*-algebra» al punto 1; la chiusura del punto 2 è la C*-algebra. Putnam Exercise 1.4.3, p. 22, dice correttamente *-algebra: è un errore di trascrizione del libro.
-
-Al punto 3, Q contiene 0 e il limite sinistro in 0 non è definito sul dominio [0,1]. Chiedere entrambi i limiti per s>0 e solo quello destro in 0. Questa imprecisione è già nella fonte.
-
-### b. Continuità di f
-
-**PDF:** Corollary 1.6.6, p. 32; righe 751–758.
-
-Manca «continuous». Il calcolo funzionale continuo non definisce f(a) per una funzione reale arbitraria. Per A=C([0,1]), a(x)=x e f indicatrice di un sottointervallo, la funzione risultante non appartiene ad A. Anche Putnam Corollary 1.6.6, p. 27, omette l'aggettivo; l'ipotesi va comunque aggiunta.
-
-### c. Formula dell'unità approssimata
-
-**PDF:** Theorem 1.6.14, p. 34, formula per f₁(a); righe 872–878.
-
-Nel primo fattore manca u. La formula corretta è
-
-`[1+(1-u)^(-1)u]^(-1)[(1-u)^(-1)u]=u`.
-
-La formula stampata senza quell'u dà 1/3 per u=1/2, anziché 1/2. Pedersen 1.4.2, p. 16, contiene la formula corretta: trascrizione errata nel libro. La correzione locale non risolve da sola C1-01.
-
-### d. Fattorizzazione nel teorema finito-dimensionale
-
-**PDF:** Theorem 1.7.8, p. 39; riga 1144.
-
-`ap_k a'=(ap_k)(a'p_k)*` è falso: in C, p_k=a=1 e a'=i danno i=−i. Scrivere `(ap_k)((a')*p_k)*`. L'errore è presente anche in Putnam p. 34. La conclusione sullo span dei prodotti bc* resta corretta con questa riparazione.
-
-### e. Unità matriciali nulle
-
-**PDF:** Exercise 1.7.3, p. 41; righe 1231–1239.
-
-Le ipotesi ammettono tutti gli a_i nulli, mentre l'esercizio precedente richiede un sistema non nullo di unità matriciali. Aggiungere che la proiezione comune a_i*a_i sia non nulla. Il caso nullo è ammesso anche dall'enunciato di Putnam Exercise 1.7.3, p. 36; non è una nuova trascrizione sbagliata.
-
-### f. Esempi di ideali non chiusi
-
-**PDF:** inizio §1.9, p. 44; righe 1450–1453.
-
-Gli operatori di rango finito sono un ideale non chiuso solo se H è infinito-dimensionale. Inoltre «X localmente compatto e non compatto» non basta a rendere C_C(X) non chiuso in C_0(X). Controesempio: X=[0,ω₁), con topologia d'ordine. Ogni compatto è limitato da un ordinale numerabile; per f∈C_0(X), i compatti {|f|≥1/n} sono tutti contenuti in un unico segmento compatto, perché il sup di una successione di ordinali numerabili è numerabile. Quindi supp f è compatto e C_C(X)=C_0(X).
-
-Correzione semplice, senza aggiungere questa digressione al libro: usare H infinito-dimensionale e l'esempio specifico X=R. Il paragrafo attuale generalizza indebitamente l'esempio.
-
-## C1-05 — Esponenti nella fattorizzazione e caso finito-dimensionale
-
-**PDF:** Lemma 1.6.15, p. 35; Theorem 1.7.8, pp. 38–39. Righe 892–912, 1076–1165.
-
-Il lemma di fattorizzazione dichiara solo α+β>1, ma usa a^α e a^β per a≥0 eventualmente non invertibile. Per α<0 tali potenze possono non essere definite. Esplicitare α,β>0, sufficienti per l'applicazione successiva, oppure formulare separatamente il caso invertibile e le convenzioni per l'esponente zero. Pedersen 1.4.4, pp. 16–17, ha la stessa ipotesi abbreviata: non è sufficiente conservarla senza una convenzione. Con α,β>0 il passaggio con Dini e la maggiorazione della norma sono corretti.
-
-Nel teorema finito-dimensionale, il passaggio «q⊥ non nullo implica che contiene una proiezione minimale non nulla» applica a un'algebra non dichiarata unitaria un'esistenza fin lì dimostrata solo nel caso unitale (Lemma 1.7.6(3)). Occorre dimostrare l'esistenza per ogni C*-algebra finito-dimensionale non nulla, prima di usarla. Una via, dopo aver costruito correttamente l'unitizzazione, usa un elemento positivo non nullo, lo spettro finito e un polinomio che vale 0 in 0 e 1 in un punto spettrale non nullo; quindi discesa dimensionale nei corner. Non basta dire che l'algebra finito-dimensionale è unitaria: è parte della conclusione da ottenere. Putnam presenta lo stesso salto, pp. 32–34.
-
-Esplicitare inoltre che q è centrale, essendo l'unità di un ideale bilatero, e che una proiezione minimale del suo ideale ortogonale è minimale in A. Sono raccordi brevi, distinti dall'esistenza precedente. La costruzione di π_k è corretta; aggiungere la verifica dell'aggiunto rispetto al prodotto scalare definito e della positività di quel prodotto. Il caso A=0 va escluso dall'enunciato con K positivo oppure ammesso mediante somma vuota.
-
-## C1-06 — Completamenti brevi, distinti dalle lacune strutturali
-
-**PDF:** Corollaries 1.4.9, 1.4.11–1.4.12, p. 28; Lemmas 1.7.3 e 1.7.5, pp. 36–37; Corollary 1.8.3, p. 43; Theorem 1.10.4, p. 48.
-
-- Il primo corollario sul calcolo funzionale è in gran parte la conclusione della definizione tramite Gelfand: bastano il raccordo esplicito e le proprietà del generatore. Non richiede una nuova teoria.
-- I corollari «autoaggiunto se e solo se spettro reale» e «naturalità» non hanno prova. Putnam pp. 20–21 le contiene: coniugazione della funzione coordinata e approssimazione polinomiale, rispettivamente.
-- I sei calcoli del lemma sui ranghi uno e la verifica dell'ordine sulle proiezioni sono omessi; nella fonte sono lasciati al lettore. Per la richiesta attuale del corpo principale vanno scritti, ma sono completamenti elementari, non risultati dubbi.
-- Il corollario non unitale di Gelfand segue dal teorema precedente e dall'estensione per zero nel punto rimosso; esplicitare anche l'equivalenza compattezza/unità. Le prove chiamate «Sketch» in Theorems 1.8.2 e 1.8.4 contengono già il nucleo dell'argomento: completare i raccordi, non classificarle arbitrariamente come prove assenti.
-- In Theorem 1.10.4 «We omit the remaining computation» si chiude con `τ(p)=n⁻¹ Σ_i〈pξ_i,ξ_i〉=k/n`. Precisare n≥1 anche in Theorem 1.10.3. L'omissione è ereditata da Putnam p. 46.
-- Per la somma c₀ di Example 1.2.1 esplicitare che è chiusa nel prodotto con norma sup, quindi completa; nel quoziente di Theorem 1.9.2 esplicitare anche l'altra disuguaglianza del C*-assioma. Non sono controesempi agli enunciati.
-
-Gli esercizi non sono trattati come teoremi privi di prova: ne sono stati controllati gli enunciati. Un esercizio usato nella catena dimostrativa del corpo principale richiede invece una soluzione interna o un lemma provato.
-
-## C1-07 — Riferimenti, trascrizioni e provenienza
-
-- **Exercise 1.3.2, p. 24, righe 307–310:** il primo passaggio della formula per la norma è ripetuto identico; la notazione del sup va resa come sup di un insieme. Il calcolo sostanziale è corretto e dà `(t+sqrt(t²+4))/2` per t≥0. Anche la soluzione di Exercise 1.3.1 è corretta, leggendo N≥M nella stima della coda.
-- **Inizio §1.8, p. 41, riga 1245:** «Paragraph A.1.2» di Rørdam–Larsen–Laustsen è un localizzatore errato. La costruzione richiamata è **Paragraph 1.1.6, Adjoining a unit, pp. 4–5**, verificato sul PDF; contiene le mappe scalari, la successione scissa e la funtorialità, ma rinvia a Murphy per la costruzione della norma.
-- **Theorem 1.6.8, p. 33, riga 816:** il rinvio letterale «(A.1, Appendix)» è residuo di Pedersen e non identifica il risultato necessario nella nostra Appendice A. Il risultato sugli spettri di ab e ba è Lemma 1.6.4: usare l'etichetta interna.
-- **Lemma 1.5.1, p. 30:** la naturalità deve rinviare a Corollary 1.4.12, non alla sola esistenza del calcolo funzionale in Corollary 1.4.9. Analogamente i rinvii al calcolo unitalizzato in §1.6 vanno fatti al risultato non unitale effettivamente provato, dopo C1-01.
-- **Exercise 1.4.3, p. 29, riga 563:** ripristinare `|1-x|/2`. La disuguaglianza attuale non è falsa, ma perde il controllo voluto per x>1. Putnam Exercise 1.4.4, p. 22, contiene il valore assoluto.
-- **Exercise 1.9.3, p. 46:** il suggerimento rimanda a un teorema di isometria formulato per mappe unitali. Esplicitare l'estensione alle unitizzazioni per l'iniettiva A/kerρ→B. La conclusione è vera.
-- **§1.8 e Exercise 1.8.2:** mantenere `\mathcal M` per lo spazio dei caratteri, anche dove compare `M`. L'amplificazione matriciale della mappa scalare è algebricamente corretta, ma non anticipare proprietà C* di M_n(A) non ancora costruite.
-- **Lemma 1.4.2:** «ideals do not contain invertible elements» vale per ideali propri. Specificare che kerφ è proprio e che φ(1)=1 per φ non nullo; correggere le parentesi nella verifica dell'involuzione.
-
-La fonte principale è Putnam, non una raccolta indifferenziata di riferimenti. L'attribuzione è ora presente nell'introduzione. Pedersen fornisce gli innesti su ordine, unità approssimate, fattorizzazione e sottalgebre ereditarie; Rørdam–Larsen–Laustsen fornisce il lemma di continuità del calcolo funzionale. Queste provenienze vanno mantenute riconoscibili anche nella futura revisione.
-
-## Controlli positivi e correzioni da conservare
-
-- La prova del raggio spettrale per un autoaggiunto usa correttamente le potenze dyadiche, una volta disponibile Theorem 1.3.5.
-- La prova di Gelfand è corretta sotto i prerequisiti identificati. Banach–Alaoglu è disponibile nell'Appendice A; il problema non è quello.
-- Il lemma di continuità del calcolo funzionale segue effettivamente Rørdam–Larsen–Laustsen 1.2.5; la successiva continuità per normali si ottiene con polinomi in z e z̄ su un compatto comune.
-- Nella prova di Theorem 1.6.5 il fattore 2 davanti a f(a)² è corretto: non ripristinare il coefficiente errato che si legge nelle note di Putnam.
-- Le prove dell'inversione dell'ordine e della monotonia di f_α sono corrette; non reintrodurre una disuguaglianza stretta nel punto zero.
-- Nella fattorizzazione il fattore y ora compare correttamente nella successione. Resta da precisare solo l'ipotesi sugli esponenti, oltre alle dipendenze.
-- Theorem 1.8.4 usa correttamente polinomi privati del termine costante. La correzione già presente è necessaria.
-- Lemma 1.9.1 usa correttamente una soglia quadratica in ε per il controllo in norma; non tornare al valore insufficiente della fonte.
-- La formula per gli elementi del centro in Theorem 1.7.9 e i calcoli della traccia sono coerenti con il prodotto scalare lineare nella prima variabile; non copiare il relativo asterisco errato di Putnam.
-
-## Struttura
-
-Le dieci sezioni hanno un contenuto pertinente. La sottosezione isolata sul caso commutativo non unitale non costituisce di per sé un errore. La priorità strutturale è risolvere la sequenza logica unitizzazione/calcolo funzionale/ordine, non aggiungere sottosezioni per simmetria. La sezione di esempi è troppo ridotta rispetto agli oggetti usati subito dopo: recuperare gli esempi fondativi dalla fonte ha una funzione matematica precisa.
-
-## Fonti controllate
-
-| Fonte | Passaggi letti e uso nel controllo |
-|---|---|
-| I. F. Putnam, *Lecture Notes on C*-Algebras*, 3 gennaio 2019, PDF locale `Biblio/C_-algebras.pdf` | §§1.1–1.10, pp. 7–46 integralmente; confronto di definizioni, enunciati, prove, esercizi e passaggi omessi. Immagini controllate per le formule e le trascrizioni contestate. |
-| G. K. Pedersen, *C*-Algebras and Their Automorphism Groups*, edizione estesa 2018 disponibile localmente | §§1.1.1–1.1.10, 1.3.1–1.3.7, 1.4.1–1.4.5, 1.5.1; pp. 1–4, 8–10, 15–17, 20. La numerazione qui usata corrisponde ai passaggi classici citati dal libro; non si attribuiscono al 1979 le aggiunte editoriali del 2018. |
-| G. J. Murphy, *C*-Algebras and Operator Theory*, 1990 | §§1.2.1–1.2.7, pp. 7–10, lette sulle immagini: risultati spettrali e loro dipendenze. |
-| M. Rørdam, F. Larsen, N. J. Laustsen, *An Introduction to K-Theory for C*-Algebras*, 2000 | §§1.1–1.2, in particolare 1.1.6, pp. 4–5, e 1.2.4–1.2.5, pp. 8–9; unitizzazione, mappe e prova del lemma di continuità controllati sulle immagini. |
-| L. W. Marcoux, *An introduction to Banach algebras and operator algebras*, 2021 | Theorem 9.31 e Observation 9.32, p. 167; confronto della costruzione dell'unitizzazione. PDF pubblico scaricato in Biblio, già citato nel libro. |
-
-Non manca una fonte per documentare i rilievi. «Audit completo» indica che il perimetro è stato letto e controllato integralmente; non significa che le correzioni proposte siano già inserite o che il capitolo sia privo di errori.
-
-## Inventario di tutte le unità
-
-Le pagine sono localizzatori nel PDF del libro. «Locale OK» significa che non è emerso un ulteriore errore nell'argomento, **subordinatamente alle dipendenze C1-01–C1-03**. Gli ambienti con lo stesso numero ma tipo diverso sono distinti: gli esercizi hanno un contatore proprio.
-
-| Unità PDF | Pagina | Riga | Esito |
-|---|---:|---:|---|
-| Definition 1.1.1 | 21 | 123 | C1-03: assiomi e convenzioni |
-| Proposition 1.1.2 | 21 | 127 | Locale OK |
-| Definition 1.1.3 | 21 | 135 | Locale OK |
-| Example 1.2.1 | 22 | 154 | C1-06: completezza da esplicitare |
-| Example 1.2.2 | 22 | 172 | Locale OK |
-| Lemma 1.3.1 | 22 | 185 | Locale OK |
-| Definition 1.3.2 | 23 | 209 | Locale OK |
-| Remark 1.3.3 | 23 | 220 | Locale OK |
-| Theorem 1.3.4 | 23 | 237 | C1-02: prova assente |
-| Theorem 1.3.5 | 23 | 240 | C1-02: solo rinvio a Murphy |
-| Theorem 1.3.6 | 23 | 248 | Locale OK |
-| Corollary 1.3.7 | 24 | 259 | C1-02: prova generale assente |
-| Corollary 1.3.8 | 24 | 264 | C1-02: prova assente |
-| Exercise 1.3.1 | 24 | 268 | Enunciato e soluzione verificati |
-| Exercise 1.3.2 | 24 | 281 | Soluzione corretta; refuso C1-07 |
-| Definition 1.4.1 | 25 | 347 | Locale OK |
-| Lemma 1.4.2 | 25 | 350 | C1-07: ideale proprio e parentesi |
-| Lemma 1.4.3 | 26 | 381 | Locale OK |
-| Lemma 1.4.4 | 26 | 396 | C1-03: quoziente Banach |
-| Lemma 1.4.5 | 27 | 417 | C1-02: prova assente |
-| Theorem 1.4.6 | 27 | 422 | Locale OK; Stone–Weierstrass C1-03 |
-| Proposition 1.4.7 | 27 | 456 | C1-02: prova assente |
-| Definition 1.4.8 | 27 | 464 | Locale OK |
-| Corollary 1.4.9 | 28 | 473 | C1-06: raccordo breve |
-| Lemma 1.4.10 | 28 | 484 | Locale OK |
-| Corollary 1.4.11 | 28 | 502 | C1-06: prova assente |
-| Corollary 1.4.12 | 28 | 506 | C1-06: prova assente |
-| Corollary 1.4.13 | 28 | 516 | Locale OK; caso non unitale C1-01 |
-| Exercise 1.4.1 | 29 | 529 | Enunciato verificato |
-| Exercise 1.4.2 | 29 | 540 | C1-04a: enunciato falso e bordo 0 |
-| Exercise 1.4.3 | 29 | 557 | C1-07: valore assoluto |
-| Lemma 1.5.1 | 30 | 579 | Locale OK; rimando C1-07 |
-| Theorem 1.5.2 | 30 | 595 | Locale OK |
-| Theorem 1.5.3 | 30 | 608 | Locale OK |
-| Corollary 1.5.4 | 30 | 623 | Locale OK; spettro in C(X), C1-03 |
-| Exercise 1.5.1 | 30 | 637 | Enunciato verificato |
-| Lemma 1.6.1 | 31 | 649 | Locale OK |
-| Lemma 1.6.2 | 31 | 674 | Locale OK |
-| Proposition 1.6.3 | 31 | 695 | Locale OK |
-| Lemma 1.6.4 | 32 | 710 | Locale OK |
-| Theorem 1.6.5 | 32 | 728 | Locale OK |
-| Corollary 1.6.6 | 32 | 751 | C1-04b: continuità mancante |
-| Lemma 1.6.7 | 32 | 763 | Locale OK; unitizzazione C1-01 |
-| Theorem 1.6.8 | 33 | 792 | C1-03 e C1-07: definizioni e rinvio |
-| Proposition 1.6.9 | 33 | 823 | Locale OK |
-| Proposition 1.6.10 | 34 | 831 | Locale OK |
-| Definition 1.6.11 | 34 | 840 | Locale OK |
-| Proposition 1.6.12 | 34 | 846 | Locale OK |
-| Definition 1.6.13 | 34 | 860 | Locale OK |
-| Theorem 1.6.14 | 34 | 866 | C1-01 e C1-04c |
-| Lemma 1.6.15 | 35 | 892 | C1-05: esponenti |
-| Proposition 1.6.16 | 35 | 914 | Locale OK; Dini C1-03 |
-| Exercise 1.6.1 | 35 | 934 | Enunciato verificato |
-| Theorem 1.7.1 | 36 | 952 | Dimostrato tramite 1.7.8: C1-05 |
-| Definition 1.7.2 | 36 | 960 | C1-03: linearità del prodotto scalare |
-| Lemma 1.7.3 | 36 | 967 | C1-06: calcoli omessi |
-| Lemma 1.7.4 | 36 | 988 | Locale OK |
-| Lemma 1.7.5 | 37 | 1011 | C1-06: verifica omessa |
-| Lemma 1.7.6 | 37 | 1016 | Locale OK |
-| Lemma 1.7.7 | 38 | 1057 | Locale OK |
-| Theorem 1.7.8 | 38 | 1076 | C1-04d e C1-05 |
-| Theorem 1.7.9 | 40 | 1167 | Locale OK |
-| Exercise 1.7.1 | 40 | 1207 | Enunciato verificato |
-| Exercise 1.7.2 | 40 | 1215 | Enunciato verificato |
-| Exercise 1.7.3 | 41 | 1231 | C1-04e: caso nullo |
-| Theorem 1.8.1 | 41 | 1246 | C1-01: circolarità |
-| Theorem 1.8.2 | 43 | 1387 | C1-06: raccordi brevi |
-| Corollary 1.8.3 | 43 | 1401 | C1-06: prova breve mancante |
-| Theorem 1.8.4 | 43 | 1406 | C1-06: completare raccordi dello sketch |
-| Exercise 1.8.1 | 44 | 1435 | Enunciato verificato |
-| Exercise 1.8.2 | 44 | 1440 | C1-07: notazione caratteri |
-| Lemma 1.9.1 | 44 | 1468 | Locale OK |
-| Theorem 1.9.2 | 45 | 1495 | C1-06: esplicitare seconda disuguaglianza |
-| Definition 1.9.3 | 46 | 1532 | Locale OK |
-| Exercise 1.9.1 | 46 | 1541 | Enunciato verificato |
-| Exercise 1.9.2 | 46 | 1553 | Enunciato verificato |
-| Exercise 1.9.3 | 46 | 1565 | C1-07: suggerimento non unitale |
-| Definition 1.10.1 | 46 | 1576 | Locale OK |
-| Example 1.10.2 | 47 | 1588 | Locale OK |
-| Theorem 1.10.3 | 47 | 1592 | Locale OK; n≥1 esplicito C1-06 |
-| Theorem 1.10.4 | 48 | 1653 | C1-06: calcolo finale omesso |
-| Exercise 1.10.1 | 48 | 1661 | Enunciato verificato |
-
-**Testo fuori dagli ambienti:** controllati la premessa e l’attribuzione (pp. 21–22), le definizioni di spettro/raggio e invertibilità (pp. 22–25), la costruzione del calcolo funzionale (pp. 27–28), la definizione di positività e l’ordine (pp. 31–35), la costruzione dei corner e delle rappresentazioni finite (pp. 36–40), le mappe scalari e la funtorialità dell’unitizzazione (pp. 42–43), gli ideali e la norma quoziente (pp. 44–46), la normalizzazione delle tracce (pp. 46–48). I rilievi pertinenti sono C1-01–C1-07; non restano sezioni del capitolo da leggere.
+| Unità nel PDF | Pagina | Etichetta stabile | Riga TeX | Esito |
+|---|---:|---|---:|---|
+| Definition 1.1.1 | 21 | `ch1:unit001` | 139 | Definizione verificata |
+| Proposition 1.1.2 | 22 | `ch1:unit002` | 152 | Enunciato e prova verificati |
+| Definition 1.1.3 | 22 | `ch1:unit003` | 161 | Definizione verificata |
+| Example 1.2.1 | 22 | `ex:BasicFunctionAlgebras` | 180 | Esempio e giustificazione verificati |
+| Example 1.2.2 | 22 | `ex:BasicOperatorAlgebras` | 195 | Esempio e giustificazione verificati |
+| Example 1.2.3 | 23 | `example:125` | 214 | Esempio e giustificazione verificati |
+| Example 1.2.4 | 23 | `ch1:unit007` | 241 | Esempio e giustificazione verificati |
+| Theorem 1.3.1 | 23 | `theorem:181` | 257 | Enunciato e prova verificati |
+| Lemma 1.4.1 | 25 | `ch1:unit009` | 365 | Enunciato e prova verificati |
+| Definition 1.4.2 | 25 | `ch1:unit010` | 391 | Definizione verificata |
+| Remark 1.4.3 | 25 | `ch1:unit011` | 414 | Affermazioni verificate |
+| Theorem 1.4.4 | 26 | `theorem:134` | 431 | Enunciato e prova verificati |
+| Theorem 1.4.5 | 26 | `theorem:135` | 457 | Enunciato e prova verificati |
+| Theorem 1.4.6 | 27 | `theorem:136` | 492 | Enunciato e prova verificati |
+| Corollary 1.4.7 | 27 | `cor:137` | 503 | Enunciato e prova verificati |
+| Corollary 1.4.8 | 27 | `corollary:138` | 519 | Enunciato e prova verificati |
+| Proposition 1.4.9 | 27 | `prop:UnitizationUnique` | 527 | Enunciato e prova verificati |
+| Exercise 1.4.1 | 27 | `ch1:unit018` | 544 | Enunciato verificato |
+| Exercise 1.4.2 | 28 | `ch1:unit019` | 558 | Enunciato verificato |
+| Definition 1.5.1 | 29 | `ch1:unit020` | 624 | Definizione verificata |
+| Lemma 1.5.2 | 29 | `lemma:142` | 627 | Enunciato e prova verificati |
+| Lemma 1.5.3 | 29 | `ch1:unit022` | 657 | Enunciato e prova verificati |
+| Lemma 1.5.4 | 29 | `lemma:144` | 672 | Enunciato e prova verificati |
+| Lemma 1.5.5 | 30 | `ch1:unit024` | 697 | Enunciato e prova verificati |
+| Theorem 1.5.6 | 30 | `theorem:146` | 710 | Enunciato e prova verificati |
+| Proposition 1.5.7 | 30 | `ch1:unit026` | 745 | Enunciato e prova verificati |
+| Definition 1.5.8 | 31 | `Petersen:118` | 767 | Definizione verificata |
+| Corollary 1.5.9 | 31 | `corollary:149` | 776 | Enunciato e prova verificati |
+| Lemma 1.5.10 | 31 | `lemma:125` | 798 | Enunciato e prova verificati |
+| Corollary 1.5.11 | 32 | `corollary:1410` | 816 | Enunciato e prova verificati |
+| Corollary 1.5.12 | 32 | `cor:FunctionalCalculusNaturality` | 828 | Enunciato e prova verificati |
+| Theorem 1.5.13 | 32 | `theorem:184` | 845 | Enunciato e prova verificati |
+| Corollary 1.5.14 | 32 | `Petersen:119` | 875 | Enunciato e prova verificati |
+| Exercise 1.5.1 | 33 | `ex:142` | 899 | Enunciato verificato |
+| Exercise 1.5.2 | 33 | `ch1:unit035` | 910 | Enunciato verificato |
+| Exercise 1.5.3 | 33 | `ch1:unit036` | 927 | Enunciato verificato |
+| Lemma 1.6.1 | 34 | `lemma:151` | 949 | Enunciato e prova verificati |
+| Theorem 1.6.2 | 34 | `theorem:152` | 965 | Enunciato e prova verificati |
+| Theorem 1.6.3 | 34 | `theorem:153` | 983 | Enunciato e prova verificati |
+| Corollary 1.6.4 | 34 | `corollary:154` | 998 | Enunciato e prova verificati |
+| Exercise 1.6.1 | 35 | `ch1:unit041` | 1012 | Enunciato verificato |
+| Lemma 1.7.1 | 35 | `lemma:161` | 1024 | Enunciato e prova verificati |
+| Lemma 1.7.2 | 35 | `lemma:162` | 1054 | Enunciato e prova verificati |
+| Proposition 1.7.3 | 36 | `prop:163` | 1075 | Enunciato e prova verificati |
+| Lemma 1.7.4 | 36 | `lemma:164` | 1090 | Enunciato e prova verificati |
+| Theorem 1.7.5 | 36 | `theorem:165` | 1112 | Enunciato e prova verificati |
+| Corollary 1.7.6 | 37 | `ch1:unit047` | 1135 | Enunciato e prova verificati |
+| Lemma 1.7.7 | 37 | `Petersen:131` | 1152 | Enunciato e prova verificati |
+| Theorem 1.7.8 | 37 | `Petersen:133` | 1182 | Enunciato e prova verificati |
+| Proposition 1.7.9 | 38 | `Petersen:135` | 1221 | Enunciato e prova verificati |
+| Proposition 1.7.10 | 38 | `Petersen:136` | 1233 | Enunciato e prova verificati |
+| Definition 1.7.11 | 38 | `ch1:unit052` | 1242 | Definizione verificata |
+| Proposition 1.7.12 | 38 | `Petersen:137` | 1248 | Enunciato e prova verificati |
+| Definition 1.7.13 | 39 | `ch1:unit054` | 1288 | Definizione verificata |
+| Theorem 1.7.14 | 39 | `Petersen:142` | 1294 | Enunciato e prova verificati |
+| Lemma 1.7.15 | 39 | `Petersen:144` | 1325 | Enunciato e prova verificati |
+| Proposition 1.7.16 | 40 | `Petersen:145` | 1347 | Enunciato e prova verificati |
+| Exercise 1.7.1 | 40 | `ch1:unit058` | 1367 | Enunciato verificato |
+| Theorem 1.8.1 | 41 | `theorem:171` | 1390 | Enunciato verificato; prova conclusa dopo Theorem 1.8.9 |
+| Definition 1.8.2 | 41 | `ch1:unit060` | 1398 | Definizione verificata |
+| Lemma 1.8.3 | 41 | `ch1:unit061` | 1406 | Enunciato e prova verificati |
+| Lemma 1.8.4 | 42 | `ch1:unit062` | 1455 | Enunciato e prova verificati |
+| Lemma 1.8.5 | 42 | `lemma:175` | 1481 | Enunciato e prova verificati |
+| Lemma 1.8.6 | 42 | `lemma:176` | 1497 | Enunciato e prova verificati |
+| Lemma 1.8.7 | 43 | `lemma:177` | 1545 | Enunciato e prova verificati |
+| Theorem 1.8.8 | 43 | `theorem:178` | 1564 | Enunciato e prova verificati |
+| Theorem 1.8.9 | 45 | `theorem:179` | 1679 | Enunciato e prova verificati |
+| Exercise 1.8.1 | 46 | `ch1:unit068` | 1721 | Enunciato verificato |
+| Exercise 1.8.2 | 46 | `ch1:unit069` | 1729 | Enunciato verificato |
+| Exercise 1.8.3 | 46 | `ch1:unit070` | 1745 | Enunciato verificato |
+| Theorem 1.9.1 | 46 | `thm:NonunitalGelfand` | 1763 | Enunciato e prova verificati |
+| Corollary 1.9.2 | 47 | `cor:NonunitalGelfand` | 1785 | Enunciato e prova verificati |
+| Exercise 1.9.1 | 47 | `ch1:unit073` | 1805 | Enunciato verificato |
+| Exercise 1.9.2 | 47 | `ch1:unit074` | 1810 | Enunciato verificato |
+| Lemma 1.10.1 | 48 | `ch1:unit075` | 1847 | Enunciato e prova verificati |
+| Theorem 1.10.2 | 48 | `theorem:191` | 1874 | Enunciato e prova verificati |
+| Definition 1.10.3 | 49 | `ch1:unit077` | 1915 | Definizione verificata |
+| Exercise 1.10.1 | 49 | `ch1:unit078` | 1924 | Enunciato verificato |
+| Exercise 1.10.2 | 49 | `ex:192` | 1937 | Enunciato verificato |
+| Exercise 1.10.3 | 49 | `ch1:unit080` | 1949 | Enunciato verificato |
+| Definition 1.11.1 | 50 | `ch1:unit081` | 1960 | Definizione verificata |
+| Example 1.11.2 | 50 | `ch1:unit082` | 1972 | Esempio e giustificazione verificati |
+| Theorem 1.11.3 | 50 | `theorem:1103` | 1976 | Enunciato e prova verificati |
+| Theorem 1.11.4 | 51 | `ch1:unit084` | 2037 | Enunciato e prova verificati |
+| Exercise 1.11.1 | 51 | `ch1:unit085` | 2054 | Enunciato verificato |

@@ -9,18 +9,21 @@ remains authoritative.
 
 ## Current audit status
 
-- Source `7faa77f`: Appendix B corrected against the checked sources and
-  rechecked in full; B-01--B-08 and the Chapter 83 raccordo B-R01 are closed.
-  See `AUDIT_APPENDICE_B.md`. The book compiles to 863 pages without LaTeX
-  warnings or box diagnostics.
-- Chapter 1 audit completed: see `AUDIT_CAPITOLO_1.md` (all 82 numbered
-  units and intervening text). The unitization/approximate-unit dependency
-  is circular, several foundational proofs are absent, and local errors
-  remain. These findings are not yet corrected. Putnam's contribution is
-  now explicitly attributed in the chapter introduction.
+- Source `e0e0e60`: Chapter 1 findings C1-01--C1-07 corrected and rechecked
+  throughout all 85 numbered units and intervening text. The unitization
+  cycle is removed and the missing proofs are supplied. Putnam remains
+  attributed; independent checks use Murphy, Pedersen, Davidson, Conway,
+  Rordam--Larsen--Laustsen and Marcoux. See `AUDIT_CAPITOLO_1.md`.
+- Chapter 1 now has 11 sections and no subsections. Subsections and
+  subsubsections are prohibited throughout the book by the audit protocol.
+  Appendix A.8 supplies the general prerequisites used in these proofs.
+- Appendix B corrections remain unchanged from `7faa77f`; its report's
+  source and PDF pointers have been refreshed for `e0e0e60`.
+- The complete build has 869 pages without LaTeX warnings, undefined
+  references or box diagnostics. Chapter 1 and the new appendix pages
+  have also been visually checked.
 - The historical word "complete" below records writing progress, not a
-  certification overriding these audit findings. The next scoped repair is
-  Chapter 1; it requires authorization beyond the completed audit.
+  new verification of chapters outside the scope of this intervention.
 
 ## Completed
 

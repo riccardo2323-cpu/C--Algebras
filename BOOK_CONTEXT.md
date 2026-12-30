@@ -23,6 +23,12 @@ must not become a collection of speculative claims.
 
 ## Current state
 
+Chapter 1 was corrected and rechecked in source `e0e0e60`: all C1-01--C1-07
+findings are closed, including the unitization dependency cycle and missing
+proofs. Appendix A.8 supplies general prerequisites. The detailed record is
+`AUDIT_CAPITOLO_1.md`. The book must never use subsections or subsubsections;
+this rule is recorded in AGENTS.md and AUDIT_PROTOCOL.md.
+
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
 through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete

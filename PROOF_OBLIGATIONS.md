@@ -12,13 +12,17 @@ and the uniform comparison, Nash and spectral-splitting arguments spell out
 their absorptions, normalizations and order of limits. These are local
 proof revisions, not a claim of formal verification of the whole book.
 
-## Part VIII
+## Chapter 1 foundations
 
-Before relying on this historical status list, see the foundational Chapter 1
-audit in `AUDIT_CAPITOLO_1.md`, source `7faa77f`. Its unitization/approximate-unit
-cycle is `OPEN`, and the omitted proofs listed in C1-02 are `NEEDS EXPANSION`.
-The audit does not refute all later theorems, but their foundational chain
-must be repaired before the whole book is called internally complete.
+Status: `PROVED / SOURCE VERIFIED`, source `e0e0e60`.
+The unitization construction no longer uses approximate units; uniqueness
+follows separately from contractivity. The spectral, functional-calculus,
+finite-dimensional and quotient arguments identified in C1-01--C1-07 are
+expanded and rechecked. General prerequisites are supplied in Appendix A.8.
+See `AUDIT_CAPITOLO_1.md` for all 85 units and independent source checks.
+This scoped review does not certify the later chapters afresh.
+
+## Part VIII
 
 ### P8-01: smooth Parseval frame for nonprimitive standard modules
 
