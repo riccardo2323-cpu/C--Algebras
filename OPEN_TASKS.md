@@ -9,6 +9,15 @@ remains authoritative.
 
 ## Completed
 
+- Part IX audit follow-up (source basis `480ed48`): corrected the scalar-mean
+  curvature terminology and Swan DOI; expanded cancellation, parallel
+  endomorphisms, the dual-connection identity, the nonprimitive polar
+  correction, uniform comparison, Nash and spectral-splitting arguments.
+  The critical-point proof is explicitly identified as an adaptation of
+  Rieffel's argument. The theorem statements and hypotheses are unchanged.
+  The revised book compiles to 861 pages without warnings or box diagnostics;
+  all 29 affected or adjacent PDF pages were inspected.
+
 - Parts I--VII are complete through Chapter 69.
 - Part VIII, **Heisenberg Modules and Modular Geometry**, is complete through
   Chapter 81, **General Finite Approximation of Standard Heisenberg Modules**.

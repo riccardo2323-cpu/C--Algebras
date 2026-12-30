@@ -47478,7 +47478,9 @@ This is the curvature slope in the normalization of the book.
 
 The decomposition is an equality, not merely an application of an
 unspecified Cauchy--Schwarz inequality.  It identifies the entire excess
-energy with the squared trace norm of the noncentral part of the curvature.
+energy with the squared tracial \(L^2\)-norm of the deviation of the
+curvature from its scalar mean. This need not be its noncentral part:
+even a central curvature can vary and have a nonzero deviation from that mean.
 
 \begin{corollary}[Connes--Rieffel minimum theorem]
 \label{cor:YMConnesRieffelMinimum}
@@ -47760,13 +47762,29 @@ number computed with the Grassmann connection converge by
 \end{proof}
 
 For a smooth connection on \(P(A_t^\infty)^b\), write \(D_i\)
-for its induced derivations on endomorphisms. The parallel algebra is
-finite dimensional. Indeed \(D_iX=0\) expresses \(P\delta_i(X)P\)
-as a commutator with a smooth coefficient. The remaining terms of
-\(\delta_iX\) are \((\delta_iP)X+X\delta_iP\). Thus the tracial
-\(L^2\) unit ball of parallel endomorphisms is bounded in \(H^1\),
-hence precompact by Fourier truncation. This argument also applies
-to any smooth projection representing a summand.
+for its induced derivations on endomorphisms. Its algebra of smooth
+parallel endomorphisms is finite dimensional, without any assumption
+on the curvature. To prove this, write the connection as
+\(P\delta_i+a_i\), with \(a_i=Pa_iP\) smooth. If \(X=PXP\), then
+\[
+ D_iX=P\delta_i(X)P+[a_i,X],\qquad
+ \delta_iX=(\delta_iP)X+P\delta_i(X)P+X\delta_iP.
+\]
+The second identity follows by differentiating \(X=PXP\) and using
+\(P\delta_i(P)P=0\). Consequently, for \(D_iX=0\),
+\[
+ \|\delta_iX\|_2
+ \le \bigl(2\|\delta_iP\|+2\|a_i\|\bigr)\|X\|_2.
+\]
+The tracial \(L^2\) unit ball of parallel endomorphisms is therefore
+bounded in \(H^1\). Its Fourier tail outside radius \(N\) has
+\(L^2\)-norm at most \(C/N\); the remaining coefficients belong to
+a bounded set in a fixed finite-dimensional space. Hence this unit
+ball is totally bounded in \(L^2\). An infinite-dimensional normed
+inner-product space cannot have a totally bounded unit ball: repeated
+Gram--Schmidt would give an orthonormal sequence whose distinct terms
+have distance \(\sqrt2\). The parallel algebra is
+thus finite dimensional. This also applies to every smooth summand.
 
 Fix a primitive pair \((m_0,n_0)\), \(r_0=m_0+n_0t>0\). Let \(E_0\)
 denote its canonical module, with connection \(\nabla^0\), using
@@ -47962,13 +47980,29 @@ the ordered \(K_0\)-class into actual module decompositions.
 \begin{proof}
   Chapter~23 writes \(A_\theta\) as a unital inductive limit of finite direct
   sums of circle algebras.  We first verify cancellation in that model.
-  Invertible elements are dense in \(C(\mathbb T,M_k(\mathbb C))\): approximate
-  a matrix-valued function by a polygonal loop and perturb its finitely many
-  vertices slightly so that every segment avoids the singular matrices.
-  This is possible because the zero set of the complex determinant has real
-  codimension two; a generic real one-dimensional segment misses it.  The
-  perturbation may be made cyclic at the common endpoint.  The same argument
-  applies to finite direct sums and every matrix amplification.
+  Invertible elements are dense in \(C(\mathbb T,M_k(\mathbb C))\).
+  Here is an explicit approximation argument avoiding a general-position
+  assertion. Approximate a matrix-valued function uniformly by a polygonal
+  loop. Each vertex can be perturbed to an invertible matrix: for a matrix
+  \(A\), the polynomial \(\det(A+zI)\) has only finitely many zeros, so
+  arbitrarily small scalar perturbations suffice. Use the same perturbation
+  at the common initial and final vertex.
+
+  For two consecutive perturbed vertices \(A,B\), the polynomial
+  \(p(z)=\det(A+z(B-A))\) is nonzero at \(0\) and \(1\), hence has
+  only finitely many zeros. There is a continuous path
+  \(\gamma:[0,1]\to\mathbb C\), with \(\gamma(0)=0\) and
+  \(\gamma(1)=1\), arbitrarily uniformly close to \(t\mapsto t\)
+  and avoiding those zeros. Indeed use small disjoint semicircular
+  detours around the finitely many zeros on \((0,1)\), choosing the
+  disks to contain no other zero. The path
+  \(A+\gamma(t)(B-A)\) consists of invertible matrices and differs
+  from the original segment by at most
+  \(\sup_t|\gamma(t)-t|\,\|B-A\|\). There are finitely many
+  segments, so the detours can be chosen to give any prescribed uniform
+  error. They agree at their endpoints and form an invertible loop.
+  This proves density, also for finite direct sums and every matrix
+  amplification.
 
   Density of invertibles passes to a unital inductive limit.  Indeed, an
   element of the limit is approximated by the image of an element \(a\) at
@@ -48046,7 +48080,12 @@ decomposition of \(\mathcal E\).
 
 \section{Finite spectrum of the curvature}
 
-The following is the analytic heart of the classification.
+The following is the analytic heart of the classification. We use an
+adaptation of Rieffel's argument: the parallel-algebra estimate already
+proved in Chapter~\ref{chap:YangMillsModuliMinimizers} supplies finite
+spectrum directly. This reuses the same compactness argument for rational
+and irrational parameters; it is not the original proof of
+\cite[Theorem~2.1]{Rieffel1990Critical}.
 
 \begin{lemma}[Finite-spectrum curvature]
 \label{lem:YMCriticalCurvatureFiniteSpectrum}
@@ -48431,8 +48470,20 @@ with actions
       +\langle\omega,\nabla_j^\Omega\zeta\rangle_A
       =\delta_j^A\langle\omega,\zeta\rangle_A.
   \]
-  The left-inner-product compatibility identity gives the second assertion
-  in the same way.
+  For completeness, left-inner-product compatibility follows from the
+  right compatibility and the left Leibniz rule; it is not an extra
+  assumption. Differentiate the imprimitivity identity
+  \({}_B\langle x,y\rangle z=x\langle y,z\rangle_A\). After cancelling
+  the two terms containing \(\nabla_j^\Omega z\), one obtains
+  \[
+    \delta_j^B({}_B\langle x,y\rangle)z
+      =\bigl({}_B\langle\nabla_j^\Omega x,y\rangle
+         +{}_B\langle x,\nabla_j^\Omega y\rangle\bigr)z.
+  \]
+  The left action on an imprimitivity bimodule is faithful, so this is
+  the required identity in \(B^\infty\). Applied to the image of
+  \(\omega\otimes\widetilde\zeta\), it proves that the second tensor
+  connection is \(\delta^B\).
 \end{proof}
 
 \begin{theorem}[Invertibility and gauge equivariance of transport]
@@ -49744,6 +49795,17 @@ remains. If \(d=1\) there are no wrong levels in one component.
 Both numerical inequalities follow from
 \(\rho\leq10^{-3}g^{-2}\) and
 \(a/(\rho/d)=(\pi/2)g\rho\).
+More explicitly, for different components the remaining gap is at least
+\[
+ \left(\frac2\pi-\pi g\rho\right)\frac\rho d
+ \ge\frac\rho{2d}.
+\]
+For wrong levels in one component it is at least
+\[
+ \frac{4-\pi g\rho^2-2g\rho}{d}\ge\frac3d.
+\]
+Both estimates use only the displayed bound on \(\rho\), and remain
+valid when several central characters in one component coincide.
 Applying \eqref{eq:YMOriginalSpectralGap} to the original weighted
 defect identity, not to the rounded matrix, gives
 \[
@@ -49757,6 +49819,18 @@ possible because its source and target both have dimension \(\mu_c\).
 The resulting \(Y_0\) is unitary. Since
 \((1-\sigma)^2\leq1-\sigma^2\), the sum of the squared correction
 errors on retained blocks is at most the squared discarded norm.
+Indeed, if \(s_{c,n,l}\) are their singular values, orthogonality of
+the retained matrix blocks and unitarity of \(Y\) give
+\[
+ \|Y-Z\|_{2,N}^2
+   =1-\|Z\|_{2,N}^2
+   =\frac1N\sum_{c,n,l}(1-s_{c,n,l}^2),
+ \qquad
+ \|Z-Y_0\|_{2,N}^2
+   =\frac1N\sum_{c,n,l}(1-s_{c,n,l})^2.
+\]
+The formulas include zero singular values: the unitary completion
+costs exactly one squared unit on each missing direction.
 Retained and discarded supports are orthogonal for the Hilbert--Schmidt
 inner product; therefore
 \(\|Y-Y_0\|_{2,N}^2\leq2\|Y-Z\|_{2,N}^2\leq8\delta\).
@@ -50299,13 +50373,23 @@ Indeed \(\|f\|_4\le\|\widehat f\|_{4/3}\) by the convolution proof
 of Lemma~\ref{lem:YMSobolevTools}, valid on finite groups as well.
 Splitting at radius \(L\ge1\) bounds the rightmost coefficient
 norm by \(C(L^{1/2}\|f\|_2+L^{-1/2}\||k|\widehat f\|_2)\).
-Optimize in \(L\). The finite difference symbol has modulus between
+If \(f\ne0\), take
+\(L=\max\{1,\||k|\widehat f\|_2/\|f\|_2\}\) and square the
+resulting estimate. The case \(f=0\) is immediate.
+The finite difference symbol has modulus between
 \(2|k_i|/\pi\) and \(|k_i|\).
 
 Write \(J=\|Dz\|_2,\ Z_4=\|z\|_4\).
 Expanding \(C_i\alpha_i(z)C_i^*-\alpha_i(z)\) in two terms costs
-at most \(2h_i\|T_i\|_4\|z\|_4\) in \(L^2\). Absorbing the resulting
-term \(CBxZ_4\) gives
+at most \(2h_i\|T_i\|_4\|z\|_4\) in \(L^2\). The derivatives of
+the support projection contribute at most \(Cx\), uniformly in \(j\).
+Thus \(\|\Delta z\|_2\le C(J+BZ_4+x)\), and the preceding
+interpolation estimate gives
+\[
+ Z_4^2\le Cx(J+x)+CBxZ_4
+ \le Cx(J+x)+\tfrac12Z_4^2+CB^2x^2.
+\]
+Moving the half to the left proves
 \(Z_4^2\le Cx(J+(1+B^2)x)\).
 Differentiating the minimum of
 \(\sum h_i^{-2}\|v g_i\beta_i(v^*)-e\|_2^2\)
@@ -50323,7 +50407,17 @@ gives \(\|Dk\|_2^2\le y^2+CRZ_4^2\).
 Since \(z_i-k_i=-h_i z_i^*z_i/2\), the difference product rule
 and Lemma~\ref{lem:YMFiniteBlocks} yield
 \(\|D(z-k)\|_2\le C\eta xJ\).
-Absorb this term, then use Young's inequality on \(RxJ\). We obtain
+Choose \(\delta\) so that \(C\eta_0\delta\le1/2\).
+Then \(J\le2\|Dk\|_2\), and the preceding estimates give
+\[
+ J^2\le C y^2+CRxJ+CR(1+B^2)x^2
+ \le C y^2+\tfrac12J^2+CA^2x^2.
+\]
+Here \(R^2+R(1+B^2)\le2A^2\); no smallness of \(R\) or \(B\)
+was imposed. It follows that \(J\le C(y+Ax)\) and then
+\(Z_4^2\le Cx(y+Ax)\). Finally
+\(BZ_4\le C(y+(A+B^2)x)\le C(y+Ax)\) by Young's inequality.
+The ordinary derivative bound therefore gives
 \[
  J+\|\Delta z\|_2\le C(y+Ax),\qquad Z_4^2\le Cx(y+Ax).
 \]
@@ -50338,10 +50432,27 @@ Multiply first on the right by \(W^*\). Both \(W,Z\) are within
 \eqref{eq:IXQ} is bounded by \(C(\eta xR+\eta xJ+Z_4^2)\).
 Also \(\|(D_i^u-D_i)k_l\|_2\le C Z_4^2\) by expanding conjugation
 by \(g_i\). This finishes \eqref{eq:IXD}. In
-\eqref{eq:IXgrad} pair \(S(u)-S(c)\) with \(\operatorname{curl}_c k\)
-and \(S(u)\) with the difference of curls. Since
-\(\|S(u)\|_2\le C(y+A)\), the lower bound is
-\(2y^2-C(xy^2+Axy+A^2x^2)\). Reduce \(\delta\) and apply Young.
+\eqref{eq:IXgrad} gives the exact decomposition
+\[
+ \begin{split}
+ \langle G(u)-G(c),k\rangle
+ ={}&2\langle S(u)-S(c),\operatorname{curl}_c k\rangle\\
+ &+2\langle S(u),
+       (\operatorname{curl}_u-\operatorname{curl}_c)k\rangle.
+ \end{split}
+\]
+The curl of \(k\) is skew-adjoint. Taking skew parts in
+\eqref{eq:IXQ} therefore bounds the first term below by
+\(2y^2-C(xy+Ax)y\). The difference of curls has norm at most
+\(CZ_4^2\), and \(\|S(u)\|_2\le C(y+A)\) for \(x\le1\).
+Thus the total is at least
+\[
+ 2y^2-C(xy^2+Axy+A^2x^2).
+\]
+Reduce \(\delta\) once more to absorb \(Cxy^2\); use
+\(CAxy\le y^2/2+C'A^2x^2\) for the mixed term, adjusting the
+small radius if necessary. This proves \eqref{eq:IXmono} with a
+radius depending on the fixed mesh bound and projection family only.
 \end{proof}
 
 \begin{corollary}\label{cor:IXlocal}
@@ -50858,8 +50969,21 @@ In each row \(s\) apply weighted Cauchy--Schwarz to
 \(\sum_b (v_b)_s\xi_b\) with weights
 \(1+q^2|\lambda_s-\lambda_r\omega^b|^2\).
 Their reciprocal sum is bounded by the spacing of the roots for
-\(cq\le d\). Summing over \(s\) yields
-\(B\le C_3(1+C_2 mB/q)\). Choose \(c\) to absorb. This also applies
+\(cq\le d\). To make the absorption explicit, write
+\(w_{sb}=1+q^2|\lambda_s-\lambda_r\omega^b|^2\). For a unit
+coefficient vector \(\xi\), weighted Cauchy--Schwarz gives
+\[
+ \begin{split}
+ \left\|\sum_{b<m}\xi_bv_b\right\|^2
+ &\le C\sum_{b<m}|\xi_b|^2\sum_s w_{sb}|(v_b)_s|^2\\
+ &=C\sum_{b<m}|\xi_b|^2
+   \bigl(1+q^2\|(X-\lambda_r\omega^b)v_b\|^2\bigr)\\
+ &\le C_3(1+C_2mB/q).
+ \end{split}
+\]
+Taking the supremum yields \(B\le C_3(1+C_2mB/q)\).
+Choose \(c\) with \(C_2C_3c\le1/2\), giving \(B\le2C_3\).
+This also applies
 to \(Y^{-b}e_r\) by inverting the phase.
 
 For scalars \(z_r\) one has
@@ -50877,16 +51001,42 @@ now gives
  \sum_{0\le a,b<m}|\langle w,X^aY^b v\rangle|^2
  \le Cq\|w\|^2\|v\|^2.
 \]
-By singular value decomposition and Cauchy--Schwarz on rank-one
-terms, the average \(M_m\) of the conjugations by \(X^aY^b\)
-maps normalized \(L^1\) to operator norm with bound \(C(q/m)^2\).
+Let \(M_m=m^{-2}\sum_{0\le a,b<m}\operatorname{Ad}(X^aY^b)\).
+For a rank-one operator \(v w^*\), its matrix coefficient between
+unit vectors \(\xi,\zeta\) is an average of products of two
+coefficients of \(X^aY^b\). Cauchy--Schwarz and the preceding
+bound give
+\[
+ |\langle \xi,M_m(vw^*)\zeta\rangle|
+ \le \frac{Cq}{m^2}\|v\|\,\|w\|.
+\]
+Apply this to a singular value decomposition of an arbitrary matrix.
+Its unnormalized trace norm is \(N\|f\|_1\), so \(N\asymp q\)
+gives
+\[
+ \|M_m f\|_\infty\le C(q/m)^2\|f\|_1.
+\]
 Telescoping gives
 \(\|f-M_m f\|_2\le2(m/q)\sqrt{\mathcal E(f)}\).
-Pair \(f\) with the two terms, taking \(m\) the integer part of
-\(cq\|f\|_2/(\|f\|_2+\sqrt{\mathcal E(f)})\) for \(f\ne0\).
-Absorb the difference term. If the argument is below two, use
-\(\|f\|_2\le\sqrt N\|f\|_1\) and
-\(\|f\|_2+\sqrt{\mathcal E(f)}\ge cq\|f\|_2/2\) directly.
+Put \(u=\|f\|_2\), \(v=\|f\|_1\) and
+\(e_0=\sqrt{\mathcal E(f)}\), with \(u>0\). Pairing \(f\)
+with \(f-M_m f\) and \(M_m f\) gives
+\[
+ u^2\le 2(m/q)u e_0+C(q/m)^2v^2.
+\]
+If \(t=cqu/(u+e_0)\ge2\), take \(m=\lfloor t\rfloor\), so
+\(t/2\le m\le t\). Reduce \(c\) so that \(2c\le1/2\).
+The first term is at most \(u^2/2\), and hence
+\[
+ u^4\le C(u+e_0)^2v^2\le C'(u^2+e_0^2)v^2.
+\]
+If \(t<2\), then \(u+e_0>cqu/2\). Since
+\(u^2\le Nv^2\) and \(N\asymp q\),
+\[
+ u^4\le Nu^2v^2\le C(u^2+e_0^2)v^2,
+\]
+where the constant is uniform for \(q\ge1\). This proves the
+same estimate without choosing an averaging window in that case.
 \end{proof}
 
 \begin{lemma}\label{lem:IXsplit}
@@ -50969,8 +51119,15 @@ support is finite, say \(\{t_l\}\). For \(p(x)=\prod_l(x-t_l)\)
 we have \(\|p(B)\|_2\to0\) and \(\|Lp(B)\|_2\) bounded by the
 second difference estimates: two derivatives on one factor cost
 \(Y_2\), and on separate factors \(W_4^2\).
-Equation~\eqref{eq:IXsmoothing} first at fixed \(s\), then as
-\(s\downarrow0\), excludes every outlying eigenvalue.
+For each fixed \(s>0\), equation~\eqref{eq:IXsmoothing} implies
+\(\limsup\|p(B)\|_\infty\le C\sqrt s\), because
+\(\|Lp(B)\|_2\) is uniformly bounded. Letting \(s\downarrow0\)
+gives \(\|p(B)\|_\infty\to0\). All spectra of \(B\) lie in
+a common compact interval; outside any fixed neighborhoods of the
+finitely many zeros \(t_l\), \(|p|\) has a positive minimum.
+Spectral mapping therefore excludes eigenvalues there. This is stronger
+than weak convergence of spectral measures, which alone would allow
+outlying eigenvalues of vanishing normalized multiplicity.
 
 Take the Riesz projections around disjoint fixed circles enclosing
 the clusters. For \(R=(z-B)^{-1}\),
@@ -50991,7 +51148,10 @@ Thus the integrand has \(L^4\) norm at most
 \[
  \|f\|_4\le Cs^{-1/4}\|f\|_2+Cs^{1/4}\sqrt{\mathcal E(f)} .
 \]
-Apply this to \(D_iP_l\), first at fixed \(s\), then at small \(s\).
+Apply this to \(f=D_iP_l\). Its \(L^2\)-norm tends to zero and
+\(\mathcal E(f)\) is bounded by the second-difference estimates.
+Thus \(\limsup\|D_iP_l\|_4\le Cs^{1/4}\) for each fixed \(s>0\);
+letting \(s\downarrow0\) proves the asserted \(L^4\) convergence.
 The approximation of \(T\) follows from that of \(B\).
 \end{proof}
 
@@ -53495,7 +53655,7 @@ appendix.
   \textit{Vector bundles and projective modules},
   Transactions of the American Mathematical Society
   \textbf{105}, no.~2 (1962), 264--277,
-  \url{https://doi.org/10.2307/1993592}.
+  \url{https://doi.org/10.2307/1993627}.
 
 \bibitem{ConnesRieffel1987}
   A. Connes and M. A. Rieffel,

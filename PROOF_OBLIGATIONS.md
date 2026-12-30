@@ -4,6 +4,14 @@ Statuses are `PROVED`, `SOURCE VERIFIED`, `NEEDS EXPANSION`, `OPEN`, and
 `FALSE / COUNTEREXAMPLE`.  No later result may use an item marked `OPEN`,
 `NEEDS EXPANSION`, or `FALSE / COUNTEREXAMPLE` as though it were proved.
 
+Editorial record: the Part IX audit follow-up to source `480ed48` expands
+the proofs without changing theorem hypotheses. In particular cancellation
+now uses explicit complex detours around the finitely many determinant
+zeros; the nonprimitive polar correction includes zero singular values;
+and the uniform comparison, Nash and spectral-splitting arguments spell out
+their absorptions, normalizations and order of limits. These are local
+proof revisions, not a claim of formal verification of the whole book.
+
 ## Part VIII
 
 ### P8-01: smooth Parseval frame for nonprimitive standard modules
