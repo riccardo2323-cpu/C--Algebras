@@ -2134,8 +2134,8 @@ It is not cyclic: for the standard matrix units,
 The preceding chapter studied a \cstar\ through its elements.  We now pass to
 the linear functionals and operator representations that detect those
 elements.  Positive functionals lead naturally to the GNS construction,
-while multiplier algebras allow non-unital algebras to be handled without
-artificially discarding their ambient symmetries.  Together these ideas form
+while multiplier algebras describe operators acting by multiplication on
+non-unital algebras. Together these ideas form
 the representation-theoretic language used later for group algebras and
 crossed products.
 
@@ -2177,8 +2177,9 @@ The reverse norm inequality follows by restriction.
 \end{definition}
 We write \(A^1=\{x\in A:\|x\|\leq1\}\),
 \(A_+^1=A_+\cap A^1\) and \(A_{sa}^1=A_{sa}\cap A^1\).
-A positive functional is self-adjoint, because every self-adjoint element
-is a difference of two positive elements. Positivity also forces continuity.
+A positive functional is real-valued on self-adjoint elements, because
+each such element is a difference of two positive elements.
+Positivity also forces continuity.
 If \(\phi\) were unbounded on \(A_+^1\), choose \(x_k\in A_+^1\) with
 \(\phi(x_k)>2^k\). The norm-convergent series
 \(x=\sum_{k\geq1}2^{-k}x_k\) is positive, as is each remainder, so
@@ -2189,7 +2190,8 @@ If \(\phi\) were unbounded on \(A_+^1\), choose \(x_k\in A_+^1\) with
 a contradiction. This argument uses positivity on the remainder, not
 continuity of \(\phi\). If \(M=\sup_{A_+^1}\phi<\infty\), the decomposition
 \(x=a_+-a_-+i(b_+-b_-)\), with all four positive parts of norm at most
-\(\|x\|\), gives \(|\phi(x)|\leq4M\|x\|\). Thus \(\phi\in A^*\).
+\(\|x\|\), gives \(|\phi(x)|\leq4M\|x\|\). Thus \(\phi\in A^*\), and
+the preceding real-valuedness proves that \(\phi^*=\phi\).
 The next inequality will provide the inner product in the GNS construction.
 \begin{theorem}\label{Petersen:313}
   If \(\phi\) is a positive functional on a \cstar\ \(A\), then for all \(x,y\) in \(A\),
@@ -2199,15 +2201,21 @@ The next inequality will provide the inner product in the GNS construction.
 \end{theorem}
 \begin{proof}
   For each complex \(\lambda\), we have \(\phi((\lambda x+y)^*(\lambda x+y))\geq 0\).
-  With \(\lambda=t\phi(x^* y)|\phi(y^* x)|^{-1}\)\footnote{If \(\phi(y^*x)=0\), the theorem follows immediately.} (note that \(\overline{\phi(y^* x)}=\phi(x^* y)\)) and \(t\) in \(\mathbb{R}\), this gives
+  If \(\phi(y^*x)=0\), the desired inequality is immediate. Otherwise,
+  use \(\overline{\phi(y^*x)}=\phi(x^*y)\) and set
+  \(\lambda=t\phi(x^*y)/|\phi(y^*x)|\), with \(t\in\mathbb R\). This gives
   \[
     t^2\phi(x^* x)+2t|\phi(y^* x)|+\phi(y^* y)\geq 0,
   \]
-  from which the theorem follows.
+  for every real \(t\). If \(\phi(x^*x)=0\), this affine function has a
+  nonzero linear coefficient and cannot be nonnegative for every \(t\).
+  Hence \(\phi(x^*x)>0\), and the quadratic polynomial has nonpositive
+  discriminant. This is precisely the asserted inequality.
 \end{proof}
 \begin{proposition}\label{Petersen:314}
   An element \(\phi\) in \(A^*\) is positive if and only if \(\lim\phi(u_\lambda)=\|\phi\|\)
   for some approximate unit \(\{u_\lambda\}\) in \(A\).
+  In that case the limit equals \(\|\phi\|\) for every approximate unit.
 \end{proposition}
 \begin{proof}
   If \(\phi\geq0\), then \(\{\phi(u_\lambda)\}\) is an increasing net in \(\mathbb{R}_+\) with limit \(\alpha\leq\|\phi\|\).
@@ -2345,8 +2353,21 @@ If \(1\in A\), then by Proposition~\ref{Petersen:314}
   S(A)=\{\phi\in A^*| \|\phi\|\leq1, \phi(1)=1\},
 \]
 which shows that \(S(A)\) is weak-* closed in \(Q(A)\) and thus weak-* compact.
-In general, this is not true, and that is the reason why we have to use the space \(Q(A)\)
-(the quasistates) although our real interest lies with the state spaces \(S(A)\).
+For a non-unital algebra, the state space need not be weak-* closed.
+The quasistate space retains the limits illustrated by the following example.
+
+\begin{example}\label{ex:StatesOnCZero}
+  Let \(c_0(\mathbb N)\) be the \cstar\ of complex sequences converging to
+  zero, with coordinatewise operations and the supremum norm. The coordinate
+  evaluations \(\phi_n(x)=x_n\) are states: they are positive, have norm at
+  most one, and take the value one on the sequence supported at \(n\) with
+  value one there. For every \(x\in c_0(\mathbb N)\),
+  \[
+    \phi_n(x)=x_n\longrightarrow0.
+  \]
+  Thus \(\phi_n\to0\) weak-* in \(c_0(\mathbb N)^*\), although zero is not
+  a state. It belongs to the compact quasistate space \(Q(c_0(\mathbb N))\).
+\end{example}
 
 \begin{lemma}\label{Petersen:322}
   If \(A\neq\{0\}\), the unit ball of \((A_{sa})^*\) is the convex span of \(S(A)\) and \(-S(A)\).
@@ -2376,7 +2397,7 @@ In general, this is not true, and that is the reason why we have to use the spac
   \begin{equation}\label{Petersen:eq322}
     \|x\|=\sup\{|\phi(x)|| \phi\in S(A)\}.
   \end{equation}\par
-  Suppose now that \(\psi\) was an element in the unit ball of \((A_{sa})^*\) not belonging to \(K\).
+  Suppose now that \(\psi\) belongs to the unit ball of \((A_{sa})^*\) but not to \(K\).
   The separation theorem (Theorem~\ref{thm:AppendixConvexSeparation}) and
   the description of weak-* continuous linear functionals in
   Lemma~\ref{lemma:AppendixWeakStarDual} give an element \(x\) in \(A_{sa}\) and \(\alpha\) in \(\mathbb{R}\)
@@ -2422,7 +2443,7 @@ In general, this is not true, and that is the reason why we have to use the spac
   separation condition by positive contractions.
 \end{definition}
 
-\begin{theorem}\label{Petersen:325}
+\begin{theorem}[Jordan decomposition]\label{Petersen:325}
   For each self-adjoint functional \(\phi\) on a \cstar\ \(A\), there is a unique pair
   \(\phi_+\) and \(\phi_-\) of positive functionals such that \(\phi=\phi_+-\phi_-\) and \(\phi_+\perp\phi_-\).
 \end{theorem}
@@ -2508,15 +2529,17 @@ In general, this is not true, and that is the reason why we have to use the spac
 
 \section{Representations}
 The motivating examples of \cstars\ are norm-closed *-algebras of operators
-on Hilbert space.  A representation realizes an abstract \cstar\ in this
-concrete form and allows its algebraic properties to be studied by operator
-theory. We follow \cite[Section~1.11]{IP19}, with the conventions and
+on Hilbert space. A representation lets an abstract \cstar\ act by
+operators; a faithful representation identifies it isometrically with an
+operator algebra. We construct such representations in the next section.
+We follow \cite[Section~1.11]{IP19}, with the conventions and
 criteria checked against \cite[Sections~3.3 and 3.13]{PGK79}.
 \begin{definition}\label{ch2:unit015}
-  Let \(A\) be a *-algebra. A \textnormal{representation} of \(A\) is a pair,
-  \((\pi, \mathcal{H})\), where \(\mathcal{H}\) is a Hilbert space and \(\pi : A \rightarrow \mathcal{B}(\mathcal{H})\)
+  Let \(A\) be a *-algebra. A \textnormal{representation} of \(A\) consists of
+  a Hilbert space \(\mathcal H\) and a map \(\pi : A \rightarrow \mathcal{B}(\mathcal{H})\) that
   is a *-homomorphism.
   We also say that \(\pi\) is a representation of \(A\) on \(\mathcal{H}\).
+  It is \textnormal{faithful} if \(\pi\) is injective.
 \end{definition}
 \begin{definition}\label{ch2:unit016}
   Let \(A\) be a *-algebra. Two representations of \(A\),
@@ -2556,9 +2579,8 @@ adjoints are verified componentwise, so this is a representation.
   since \(\pi(a^*)\mathcal{N} \subset \mathcal{N}\).\par
   The ``if'' direction follows since \({(\mathcal{N}^\bot)}^\bot = \mathcal{N}\).
 \end{proof}
-In the case of the Proposition above, it is possible to define two
-representations of \(A\) by simply restricting the operators to either \(\mathcal{N}\) or \(\mathcal{N}^\bot\). That is,
-we define
+If \(\mathcal N\) is closed and invariant, restriction gives representations
+on both \(\mathcal N\) and \(\mathcal N^\bot\). We write
 \[\pi\!\restriction_{\mathcal N}(a) = \pi(a)\!\restriction_{\mathcal N},\qquad a\in A.\]
 Moreover, the direct sum of these two representations is unitarily equivalent
 to the original. That is, we have
@@ -2611,7 +2633,7 @@ Both projections commute with \(\pi(a)\), since both subspaces are invariant.
 Notice that every cyclic representation is non-degenerate as follows. Let
 \(\xi\) be the cyclic vector. If \(\pi(a)\eta = 0\), for all \(a\) in \(A\), then we have
 \[\langle \pi(a)\xi,\eta\rangle=\langle \xi,\pi(a^*)\eta\rangle=\langle \xi,0\rangle= 0.\]
-As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
+As \(\pi(A)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
 \begin{definition}\label{ch2:unit024}
   A nonzero representation of a *-algebra is \textnormal{irreducible} if the only
   closed invariant subspaces are \(0\) and \(\mathcal{H}\). It is \textnormal{reducible} otherwise.
@@ -2625,8 +2647,8 @@ one-dimensional space.
   A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if every non-zero vector is cyclic.
 \end{proposition}
 \begin{proof}
-  First assume that \((\pi,\mathcal{H})\) is irreducible. Let \(\xi\) be a non-zero vector,
-  then \(\pi(A)\xi\) is evidently an invariant subspace and its closure is a closed
+  First assume that \((\pi,\mathcal{H})\) is irreducible. Let \(\xi\neq0\).
+  The subspace \(\pi(A)\xi\) is invariant, and its closure is a closed
   invariant subspace. If it is \(0\), then the representation is degenerate, which is
   impossible. Otherwise, it must be \(\mathcal{H}\), meaning that \(\xi\) is a cyclic vector for \(\pi\).
   Conversely, suppose that \(\pi\) is non-degenerate, but reducible. Let \(\mathcal{N}\) be
@@ -2666,7 +2688,8 @@ one-dimensional space.
   Next, we claim that, as \(h\) commutes with \(\pi(A)\), so does \(f(h)\). Let \(a\) be
   in \(A\). For any \(\epsilon> 0\), we may find a polynomial \(p(x)\) such that \(\|p-f\|_\infty <\epsilon\)
   in \(C(\operatorname{spec}(h))\) and this means that \(\|p(h) - f(h)\| < \epsilon\). On the other hand,
-  it is clear that \(p(h)\) will commute with \(\pi(a)\), since \(h\) does. Finally, we claim
+  \(p(h)\) commutes with \(\pi(a)\), since \(h\) does. Passing to the norm
+  limit gives \(\pi(a)f(h)=f(h)\pi(a)\). Finally, we claim
   that \(\mathcal{N}\) is invariant under \(\pi(a)\). In fact, it suffices to check that the range of
   \(f(h)\) is invariant. But if \(\xi\) is in \(\mathcal{H}\), we have
   \[\pi(a)(f(h)\xi) = \pi(a)f(h)\xi = f(h)\pi(a)\xi \in f(h)\mathcal{H},\]
@@ -2692,8 +2715,8 @@ one-dimensional space.
   \end{enumerate}
 \end{exercise}
 \begin{exercise}\label{ch2:unit028}
-  Fix \(n \geq 1\) and let \(A = M_n(\mathbb{C})\). There is an obvious
-  representation which we call \(\rho\) of \(A\) on \(\mathbb{C}^n\):
+  Fix \(n \geq 1\) and let \(A = M_n(\mathbb{C})\). Let \(\rho\) denote
+  the standard representation of \(A\) on \(\mathbb{C}^n\):
   \[\rho(a)\xi = a\xi,a \in A,\xi \in \mathbb{C}^n.\]
   We are using the usual multiplication of matrices (or matrix and vector).
   Now let \((\pi,\mathcal{H})\) be a non-degenerate representation of \(A\)
@@ -2720,13 +2743,12 @@ one-dimensional space.
 \begin{exercise}\label{ch2:unit030}
   Let \(A = C[0,1]\). Consider the representation
   \((\pi, L^2([0,1],\lambda))\), where \(\lambda\) is Lebesgue measure and \((\pi(f)\xi)(x) = f(x)\xi(x)\),
-  for \(f\) in \(A\), \(\xi\) in \(L^2([0,1],\lambda)\) and \(x\) in \([0,1]\). (If you like, you may assume
-  that \(\xi\) actually lies in \(C[0,1]\), although we regard it as a vector in \(L^2([0,1],\lambda)\).
-  This makes things somewhat easier.)
+  for \(f\in A\), \(\xi\in L^2([0,1],\lambda)\) and almost every
+  \(x\in[0,1]\).
   \begin{enumerate}
     \item Give a necessary and sufficient condition on a vector \(\xi\) in \(L^2([0,1],\lambda)\)
-    to be a cyclic vector.
-    \item Prove that \(\pi\) is faithful; that is, it is injective.
+    to be a cyclic vector. (Hint: consider the measure \(|\xi|^2\,d\lambda\).)
+    \item Prove that \(\pi\) is faithful.
     \item Prove that this representation is not the direct sum of a collection of
     irreducible representations.
     \item Find a countable collection of irreducible representations of \(A\) whose
@@ -2740,7 +2762,8 @@ one-dimensional space.
 \end{exercise}
 
 \section{The GNS construction}
-The GNS construction turns a state into a cyclic operator representation.
+The Gelfand--Naimark--Segal (GNS) construction turns a state into a cyclic
+operator representation.
 We use the quotient construction of \cite[Section~1.12]{IP19}, also given
 in \cite[Section~3.3]{PGK79} and \cite[Section~3.4]{MGJ90}.
 All inner products are linear in the first variable.
@@ -2751,8 +2774,8 @@ All inner products are linear in the first variable.
   \item The set
     \[N_\phi =\{a\in A|\phi(a^*a) = 0\}\]
     is a closed left ideal in \(A\).
-    \item The sesquilinear form \(\langle a+N_\phi,b+N_\phi\rangle= \phi(b^*a)\) is well-defined and non
-    degenerate on \(A/N_\phi\) and the completion of \(A/N_\phi\) is a Hilbert space,
+    \item The formula \(\langle a+N_\phi,b+N_\phi\rangle= \phi(b^*a)\) defines
+    an inner product on \(A/N_\phi\), whose completion is a Hilbert space,
     denoted \(\mathcal{H}_\phi\).
     \item The formula
     \[\pi_\phi(a)(b + N_\phi) = ab+N_\phi,\]
@@ -2760,7 +2783,11 @@ All inner products are linear in the first variable.
     \(\mathcal{H}_\phi\).
     \item The function \(\pi_\phi\) is a representation of \(A\) on \(\mathcal{H}_\phi\).
     \item The vector \(\xi_\phi = 1 + N_\phi \in A/N_\phi \subset \mathcal{H}_\phi\) is a cyclic vector for \(\pi_\phi\) with
-    norm one.
+    norm one, and
+    \[
+      \phi(a)=\langle\pi_\phi(a)\xi_\phi,\xi_\phi\rangle
+      \qquad(a\in A).
+    \]
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -2840,11 +2867,9 @@ The next theorem identifies this convex-geometric property with
 irreducibility; compare \cite[Theorem~1.12.7]{IP19} and
 \cite[Theorem~3.13.2]{PGK79}.
 
-\begin{theorem}\label{theorem:1127}
-  Let \(\phi\) be a state on the unital \cstar\ \(A\). The GNS
-  representation \((\pi_\phi,\mathcal{H}_\phi)\) is irreducible if and only if \(\phi\) is not a non-trivial
-  convex combination of two other states. That is, if there are states \(\phi_0\) and
-  \(\phi_1\) and \(0 < t <1\) such that \(\phi = t\phi_0 +(1 -t)\phi_1\), then \(\phi_0 = \phi_1 = \phi\).
+\begin{theorem}[Pure states and irreducibility]\label{theorem:1127}
+  Let \(\phi\) be a state on a unital \cstar\ \(A\). Then \(\phi\) is pure
+  if and only if its GNS representation is irreducible.
 \end{theorem}
 \begin{proof}
   First, we suppose that \(\phi = t\phi_0+(1-t)\phi_1\) with \(\phi_0\neq \phi_1\) and \(0 < t < 1\)
@@ -2891,7 +2916,7 @@ irreducibility; compare \cite[Theorem~1.12.7]{IP19} and
   As this equality holds on a dense set of pairs of vectors \(b + N_\phi,c + N_\phi\), we
   conclude that \(\pi_\phi(a)h = h\pi_\phi(a)\). This proves the first implication.\par
   In the other direction, suppose that \(\pi_\phi\) is reducible. That is, we may find
-  a non-trivial invariant subspace \(\mathcal{N} \subset \mathcal{H}_\phi\). Write \(\xi_\phi = \xi_0 + \xi_1\), where \(\xi_0\) is in
+  a nonzero proper closed invariant subspace \(\mathcal{N} \subset \mathcal{H}_\phi\). Write \(\xi_\phi = \xi_0 + \xi_1\), where \(\xi_0\) is in
   \(\mathcal{N}\) and \(\xi_1\) is orthogonal to \(\mathcal{N}\). We claim that neither is zero, for if \(\xi_1 = 0\),
   then \(\xi_\phi = \xi_0\) is in \(\mathcal{N}\). As this subspace is invariant, we see that \(\pi_\phi(A)\xi_\phi\) is
   contained in \(\mathcal{N}\). On the other hand, since \(\xi_\phi\) is cyclic, this subspace must be
@@ -3002,7 +3027,7 @@ irreducibility; compare \cite[Theorem~1.12.7]{IP19} and
 \end{exercise}
 \begin{exercise}\label{ch2:unit041}
   Let \(A = M_N(\mathbb{C})\) and let \(\tau\) be the trace of Theorem~\ref{theorem:1103}.
-  Let \(\pi\) be the obvious representation of \(A\) on \(\mathbb{C}^N\), given by \(\pi(a)\xi=a\xi\). Describe the
+  Let \(\pi\) be the standard representation of \(A\) on \(\mathbb{C}^N\), given by \(\pi(a)\xi=a\xi\). Describe the
   relationship between \(\pi\) and \(\pi_\tau\). (More explicitly, describe \(\pi_\tau\) in terms of \(\pi\),
   up to unitary equivalence. Hint: let \(\{\xi_1,\xi_2,\ldots,\xi_N\}\) be an orthonormal basis
   for \(\mathbb{C}^N\). First observing that \(\tau\) is faithful, what is \(N_\tau\)? Then use the fact
@@ -3164,6 +3189,35 @@ To remove dependence on the concrete representation we use centralizers.
   to multiplication by that same element. This is the intrinsic multiplier
   algebra of \cite[Sections~3.12.3--3.12.4]{PGK79}.
 \end{proof}
+
+\begin{example}\label{ex:MultipliersOfCZero}
+  Represent \(c_0(\mathbb N)\) on the Hilbert space \(\ell^2(\mathbb N)\)
+  of square-summable sequences by diagonal multiplication. This
+  representation is faithful and non-degenerate: the coordinate
+  projections \(p_n\) have ranges spanning a dense subspace.
+  We compute its multiplier algebra directly from
+  Proposition~\ref{prop:MultiplierAlgebra}, following the multiplier
+  description in \cite[Section~3.12]{PGK79}.
+
+  If \(T\in M(c_0(\mathbb N))\), then \(Tp_n\) is diagonal for every
+  \(n\), so \(Te_n=t_ne_n\) for the standard basis vectors \(e_n\).
+  Moreover, \(|t_n|\leq\|T\|\). Conversely, every bounded sequence
+  \((t_n)\) defines a bounded diagonal operator whose product, on either
+  side, with a sequence tending to zero again tends to zero. Consequently,
+  \[
+    M(c_0(\mathbb N))\cong\ell^\infty(\mathbb N),
+  \]
+  where \(\ell^\infty(\mathbb N)\) denotes the algebra of bounded complex
+  sequences. In contrast, the unitization is the algebra \(c\) of
+  convergent sequences: the unital *-isomorphism is
+  \[
+    \widetilde{c_0(\mathbb N)}\longrightarrow c,
+    \qquad (x,\lambda)\longmapsto(x_n+\lambda)_{n\geq1}.
+  \]
+  Indeed, any convergent sequence has this unique decomposition, with
+  \(\lambda\) its limit. The bounded sequence \(((-1)^n)_{n\geq1}\)
+  therefore defines a multiplier that does not belong to the unitization.
+\end{example}
 
 \chapter{Group \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
 Group \cstars\ translate the algebraic structure of a group into operator
