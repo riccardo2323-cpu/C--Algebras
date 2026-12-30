@@ -10,6 +10,14 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `73b6bdc`: completed the Chapter 1 editorial follow-up on the
+  finite-dimensional corner proof, representation maps, approximate-unit
+  introduction, character lemma and unitization exercise. Uniformed open
+  interval endpoints to round parentheses; checked display punctuation
+  and sized the outer brackets of the tall inner product. Rules recorded
+  in AUDIT_PROTOCOL.md and MATHEMATICAL_CONVENTIONS.md. Build: 869 pages,
+  no diagnostics; Chapter 1 audit locators refreshed.
+
 - Source `bb08ee2`: selective Chapter 1 English/style revision completed.
   Expanded the existing Gelfand, spectral-mapping, inverse-order and
   classification explanations; converted the solved matrix exercise into

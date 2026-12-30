@@ -2,13 +2,43 @@
 
 ## Versione e portata
 
-Sorgente: commit [`bb08ee2`](https://github.com/riccardo2323-cpu/C--Algebras/commit/bb08ee2d6ac14a69c69384612e93f7582ab51df3), blob `e1a1860d1a02e06cfe4d44e60e5d981ac29e7101`.
+Sorgente: commit [`73b6bdc`](https://github.com/riccardo2323-cpu/C--Algebras/commit/73b6bdc3f217c0803ea675e0f54fdbf1e2029899), blob `aa2d1a595e5de56ec7c5a0831865c4e46eb4a792`.
 
 Il capitolo contiene ora **87 ambienti numerati**, in **11 sezioni senza sottosezioni**, pp. **21–51** (p. 52 bianca prima del capitolo 2). L'audit integrale precedente e le correzioni C1-01–C1-07 sono documentati nella storia Git (`20f26f9`, sorgente `e0e0e60`). Le correzioni successive e la revisione editoriale verificano i rilievi dell'autore, i passaggi modificati e i loro raccordi: non è una nuova certificazione integrale dell'intero libro.
 
 La precedente conclusione «nessun rilievo aperto» non aveva individuato la duplicazione della positività, l'uso ingiustificato del corner scalare nel lemma generale e il commento fuorviante sulla traccia. Questi rilievi sono fondati e ora corretti. Nessuno dei rilievi elencati sotto resta aperto.
 
 Compilazione completa stabilizzata: **869 pagine**, senza errori, warning LaTeX, riferimenti indefiniti, overfull o underfull. Ispezionate le pagine 21–52 del PDF aggiornato. I localizzatori dell'inventario finale provengono dal sorgente e dal file AUX di questa compilazione.
+
+## Ulteriori correzioni editoriali e convenzioni
+
+- **Lemma 1.8.6, pp. 42–43**, `lemma:176`: corretta la sintassi sul corner;
+  esplicitata la decomposizione di b in due autoaggiunti e precisato che
+  lo spettro è in pAp, con unità p. La finitezza dello spettro richiama
+  Lemma 1.8.4; l'iniettività del calcolo funzionale prova q diverso da 0 e p.
+- **Theorem 1.8.8, p. 43**, `theorem:178`: eliminata la ripetizione
+  «define ... defined by»; variabili a riportate in ambiente matematico.
+- **Proposition 1.7.12, p. 38**, `Petersen:137`: raccordo esplicito alla
+  costruzione delle unità approssimate. Uniformati i quattro intervalli
+  con parentesi rovesciate alla notazione tonda prevalente nel libro.
+- **Lemma 1.5.4, p. 29**, `lemma:144`: frase sul richiamo a Lemma 1.5.2
+  riscritta in inglese diretto.
+- **Exercise 1.9.1, p. 47**, `ch1:unit073`: sostituita la richiesta
+  ridondante della formula dell'isomorfismo con le immagini di iota_A(1_A),
+  della sezione scalare e dell'unità dell'unitizzazione. Verificate le
+  risposte: (0,1_A), (lambda,lambda 1_A) e (1,1_A), rispettivamente.
+- Controllata la punteggiatura delle formule in display del capitolo 1:
+  punti terminali e virgole seguono la sintassi, non il semplice a capo.
+  **Theorem 1.11.3, p. 51**, `theorem:1103`: adattati alla somma i
+  delimitatori esterni del prodotto interno annidato, senza cambiare
+  quelli interni. Regole registrate nel protocollo; convenzione degli
+  intervalli registrata anche in MATHEMATICAL_CONVENTIONS.md.
+
+Verificati direttamente i raccordi matematici modificati; nessun nuovo
+teorema o nuova attribuzione bibliografica. Sorgente dal capitolo 2 in poi
+invariato. Compilazione completa: 869 pagine, senza warning LaTeX, overfull,
+underfull o riferimenti indefiniti. Controllate visivamente le pagine
+modificate; inventario aggiornato dagli ausiliari della stessa compilazione.
 
 ## Revisione editoriale autorizzata del capitolo 1
 
@@ -110,66 +140,66 @@ Le etichette sono ancore stabili; i numeri e le pagine possono cambiare dopo ult
 | Lemma 1.5.2 | 29 | `lemma:142` | 641 | Enunciato e prova verificati |
 | Lemma 1.5.3 | 29 | `ch1:unit022` | 671 | Enunciato e prova verificati |
 | Lemma 1.5.4 | 29 | `lemma:144` | 686 | Ricontrollato in questa revisione |
-| Lemma 1.5.5 | 30 | `ch1:unit024` | 711 | Enunciato e prova verificati |
-| Theorem 1.5.6 | 30 | `theorem:146` | 724 | Enunciato e prova verificati |
-| Proposition 1.5.7 | 30 | `ch1:unit026` | 757 | Enunciato e prova verificati |
-| Definition 1.5.8 | 31 | `Petersen:118` | 779 | Definizione verificata |
-| Corollary 1.5.9 | 31 | `corollary:149` | 788 | Ricontrollato in questa revisione |
-| Lemma 1.5.10 | 31 | `lemma:125` | 810 | Enunciato e prova verificati |
-| Corollary 1.5.11 | 31 | `corollary:1410` | 828 | Enunciato e prova verificati |
-| Corollary 1.5.12 | 32 | `cor:FunctionalCalculusNaturality` | 840 | Enunciato e prova verificati |
-| Theorem 1.5.13 | 32 | `theorem:184` | 857 | Enunciato e prova verificati |
-| Corollary 1.5.14 | 32 | `Petersen:119` | 887 | Enunciato e prova verificati |
-| Exercise 1.5.1 | 32 | `ex:142` | 911 | Enunciato verificato |
-| Exercise 1.5.2 | 33 | `ch1:unit035` | 922 | Enunciato verificato |
-| Exercise 1.5.3 | 33 | `ch1:unit036` | 939 | Enunciato verificato |
-| Lemma 1.6.1 | 33 | `lemma:151` | 961 | Enunciato e prova verificati |
-| Theorem 1.6.2 | 34 | `theorem:152` | 977 | Enunciato e prova verificati |
-| Theorem 1.6.3 | 34 | `theorem:153` | 995 | Enunciato e prova verificati |
-| Corollary 1.6.4 | 34 | `corollary:154` | 1010 | Enunciato e prova verificati |
-| Exercise 1.6.1 | 34 | `ch1:unit041` | 1029 | Enunciato verificato |
-| Lemma 1.7.1 | 35 | `lemma:161` | 1041 | Enunciato e prova verificati |
-| Lemma 1.7.2 | 35 | `lemma:162` | 1071 | Enunciato e prova verificati |
-| Proposition 1.7.3 | 35 | `prop:163` | 1092 | Enunciato e prova verificati |
-| Lemma 1.7.4 | 36 | `lemma:164` | 1107 | Enunciato e prova verificati |
-| Theorem 1.7.5 | 36 | `theorem:165` | 1129 | Enunciato e prova verificati |
-| Corollary 1.7.6 | 36 | `ch1:unit047` | 1151 | Enunciato e prova verificati |
-| Lemma 1.7.7 | 37 | `Petersen:131` | 1168 | Ricontrollato in questa revisione |
-| Theorem 1.7.8 | 37 | `Petersen:133` | 1202 | Ricontrollato in questa revisione |
-| Proposition 1.7.9 | 38 | `Petersen:135` | 1233 | Ricontrollato in questa revisione |
-| Proposition 1.7.10 | 38 | `Petersen:136` | 1246 | Enunciato e prova verificati |
-| Definition 1.7.11 | 38 | `ch1:unit052` | 1266 | Definizione verificata |
-| Proposition 1.7.12 | 38 | `Petersen:137` | 1272 | Enunciato e prova verificati |
-| Definition 1.7.13 | 39 | `ch1:unit054` | 1312 | Definizione verificata |
-| Theorem 1.7.14 | 39 | `Petersen:142` | 1318 | Enunciato e prova verificati |
-| Lemma 1.7.15 | 39 | `Petersen:144` | 1349 | Enunciato e prova verificati |
-| Proposition 1.7.16 | 40 | `Petersen:145` | 1371 | Enunciato e prova verificati |
-| Exercise 1.7.1 | 40 | `ch1:unit058` | 1391 | Enunciato verificato |
-| Theorem 1.8.1 | 40 | `theorem:171` | 1414 | Enunciato verificato; prova conclusa dopo Theorem 1.8.9 |
-| Definition 1.8.2 | 41 | `ch1:unit060` | 1422 | Definizione verificata |
-| Lemma 1.8.3 | 41 | `ch1:unit061` | 1431 | Enunciato e prova verificati |
-| Lemma 1.8.4 | 41 | `ch1:unit062` | 1480 | Enunciato e prova verificati |
-| Lemma 1.8.5 | 42 | `lemma:175` | 1506 | Enunciato e prova verificati |
-| Lemma 1.8.6 | 42 | `lemma:176` | 1522 | Enunciato e prova verificati |
-| Lemma 1.8.7 | 43 | `lemma:177` | 1570 | Ricontrollato in questa revisione |
-| Theorem 1.8.8 | 43 | `theorem:178` | 1592 | Enunciato e prova verificati |
-| Theorem 1.8.9 | 45 | `theorem:179` | 1707 | Enunciato e prova verificati |
-| Exercise 1.8.1 | 46 | `ch1:unit068` | 1754 | Enunciato verificato |
-| Exercise 1.8.2 | 46 | `ch1:unit069` | 1762 | Enunciato verificato |
-| Exercise 1.8.3 | 46 | `ch1:unit070` | 1778 | Enunciato verificato |
-| Theorem 1.9.1 | 46 | `thm:NonunitalGelfand` | 1796 | Enunciato e prova verificati |
-| Corollary 1.9.2 | 47 | `cor:NonunitalGelfand` | 1818 | Enunciato e prova verificati |
-| Corollary 1.9.3 | 47 | `cor:NonunitalRealSpectrum` | 1838 | Ricontrollato in questa revisione |
-| Exercise 1.9.1 | 47 | `ch1:unit073` | 1851 | Enunciato verificato |
-| Exercise 1.9.2 | 47 | `ch1:unit074` | 1856 | Enunciato verificato |
-| Lemma 1.10.1 | 48 | `ch1:unit075` | 1890 | Enunciato e prova verificati |
-| Theorem 1.10.2 | 48 | `theorem:191` | 1918 | Enunciato e prova verificati |
-| Definition 1.10.3 | 49 | `ch1:unit077` | 1960 | Definizione verificata |
-| Exercise 1.10.1 | 49 | `ch1:unit078` | 1969 | Enunciato verificato |
-| Exercise 1.10.2 | 49 | `ex:192` | 1982 | Enunciato verificato |
-| Exercise 1.10.3 | 49 | `ch1:unit080` | 1994 | Enunciato verificato |
-| Definition 1.11.1 | 50 | `ch1:unit081` | 2005 | Ricontrollato in questa revisione |
-| Example 1.11.2 | 50 | `ch1:unit082` | 2023 | Esempio e giustificazione verificati |
-| Theorem 1.11.3 | 50 | `theorem:1103` | 2027 | Enunciato e prova verificati |
-| Theorem 1.11.4 | 51 | `ch1:unit084` | 2089 | Enunciato e prova verificati |
-| Exercise 1.11.1 | 51 | `ch1:unit085` | 2106 | Ricontrollato in questa revisione |
+| Lemma 1.5.5 | 30 | `ch1:unit024` | 712 | Enunciato e prova verificati |
+| Theorem 1.5.6 | 30 | `theorem:146` | 725 | Enunciato e prova verificati |
+| Proposition 1.5.7 | 30 | `ch1:unit026` | 758 | Enunciato e prova verificati |
+| Definition 1.5.8 | 31 | `Petersen:118` | 780 | Definizione verificata |
+| Corollary 1.5.9 | 31 | `corollary:149` | 789 | Ricontrollato in questa revisione |
+| Lemma 1.5.10 | 31 | `lemma:125` | 811 | Enunciato e prova verificati |
+| Corollary 1.5.11 | 31 | `corollary:1410` | 829 | Enunciato e prova verificati |
+| Corollary 1.5.12 | 32 | `cor:FunctionalCalculusNaturality` | 841 | Enunciato e prova verificati |
+| Theorem 1.5.13 | 32 | `theorem:184` | 858 | Enunciato e prova verificati |
+| Corollary 1.5.14 | 32 | `Petersen:119` | 888 | Enunciato e prova verificati |
+| Exercise 1.5.1 | 32 | `ex:142` | 912 | Enunciato verificato |
+| Exercise 1.5.2 | 33 | `ch1:unit035` | 923 | Enunciato verificato |
+| Exercise 1.5.3 | 33 | `ch1:unit036` | 940 | Enunciato verificato |
+| Lemma 1.6.1 | 33 | `lemma:151` | 962 | Enunciato e prova verificati |
+| Theorem 1.6.2 | 34 | `theorem:152` | 978 | Enunciato e prova verificati |
+| Theorem 1.6.3 | 34 | `theorem:153` | 996 | Enunciato e prova verificati |
+| Corollary 1.6.4 | 34 | `corollary:154` | 1011 | Enunciato e prova verificati |
+| Exercise 1.6.1 | 34 | `ch1:unit041` | 1030 | Enunciato verificato |
+| Lemma 1.7.1 | 35 | `lemma:161` | 1042 | Enunciato e prova verificati |
+| Lemma 1.7.2 | 35 | `lemma:162` | 1072 | Enunciato e prova verificati |
+| Proposition 1.7.3 | 35 | `prop:163` | 1093 | Enunciato e prova verificati |
+| Lemma 1.7.4 | 36 | `lemma:164` | 1108 | Enunciato e prova verificati |
+| Theorem 1.7.5 | 36 | `theorem:165` | 1130 | Enunciato e prova verificati |
+| Corollary 1.7.6 | 36 | `ch1:unit047` | 1152 | Enunciato e prova verificati |
+| Lemma 1.7.7 | 37 | `Petersen:131` | 1169 | Ricontrollato in questa revisione |
+| Theorem 1.7.8 | 37 | `Petersen:133` | 1203 | Ricontrollato in questa revisione |
+| Proposition 1.7.9 | 38 | `Petersen:135` | 1234 | Ricontrollato in questa revisione |
+| Proposition 1.7.10 | 38 | `Petersen:136` | 1247 | Enunciato e prova verificati |
+| Definition 1.7.11 | 38 | `ch1:unit052` | 1267 | Definizione verificata |
+| Proposition 1.7.12 | 38 | `Petersen:137` | 1273 | Enunciato e prova verificati |
+| Definition 1.7.13 | 39 | `ch1:unit054` | 1313 | Definizione verificata |
+| Theorem 1.7.14 | 39 | `Petersen:142` | 1319 | Enunciato e prova verificati |
+| Lemma 1.7.15 | 39 | `Petersen:144` | 1350 | Enunciato e prova verificati |
+| Proposition 1.7.16 | 40 | `Petersen:145` | 1372 | Enunciato e prova verificati |
+| Exercise 1.7.1 | 40 | `ch1:unit058` | 1392 | Enunciato verificato |
+| Theorem 1.8.1 | 40 | `theorem:171` | 1415 | Enunciato verificato; prova conclusa dopo Theorem 1.8.9 |
+| Definition 1.8.2 | 41 | `ch1:unit060` | 1423 | Definizione verificata |
+| Lemma 1.8.3 | 41 | `ch1:unit061` | 1432 | Enunciato e prova verificati |
+| Lemma 1.8.4 | 41 | `ch1:unit062` | 1481 | Enunciato e prova verificati |
+| Lemma 1.8.5 | 42 | `lemma:175` | 1507 | Enunciato e prova verificati |
+| Lemma 1.8.6 | 42 | `lemma:176` | 1523 | Enunciato e prova verificati |
+| Lemma 1.8.7 | 43 | `lemma:177` | 1581 | Ricontrollato in questa revisione |
+| Theorem 1.8.8 | 43 | `theorem:178` | 1603 | Enunciato e prova verificati |
+| Theorem 1.8.9 | 45 | `theorem:179` | 1721 | Enunciato e prova verificati |
+| Exercise 1.8.1 | 46 | `ch1:unit068` | 1768 | Enunciato verificato |
+| Exercise 1.8.2 | 46 | `ch1:unit069` | 1776 | Enunciato verificato |
+| Exercise 1.8.3 | 46 | `ch1:unit070` | 1792 | Enunciato verificato |
+| Theorem 1.9.1 | 46 | `thm:NonunitalGelfand` | 1810 | Enunciato e prova verificati |
+| Corollary 1.9.2 | 47 | `cor:NonunitalGelfand` | 1832 | Enunciato e prova verificati |
+| Corollary 1.9.3 | 47 | `cor:NonunitalRealSpectrum` | 1852 | Ricontrollato in questa revisione |
+| Exercise 1.9.1 | 47 | `ch1:unit073` | 1865 | Enunciato verificato |
+| Exercise 1.9.2 | 47 | `ch1:unit074` | 1874 | Enunciato verificato |
+| Lemma 1.10.1 | 48 | `ch1:unit075` | 1908 | Enunciato e prova verificati |
+| Theorem 1.10.2 | 48 | `theorem:191` | 1936 | Enunciato e prova verificati |
+| Definition 1.10.3 | 49 | `ch1:unit077` | 1978 | Definizione verificata |
+| Exercise 1.10.1 | 49 | `ch1:unit078` | 1987 | Enunciato verificato |
+| Exercise 1.10.2 | 49 | `ex:192` | 2000 | Enunciato verificato |
+| Exercise 1.10.3 | 49 | `ch1:unit080` | 2012 | Enunciato verificato |
+| Definition 1.11.1 | 50 | `ch1:unit081` | 2023 | Ricontrollato in questa revisione |
+| Example 1.11.2 | 50 | `ch1:unit082` | 2041 | Esempio e giustificazione verificati |
+| Theorem 1.11.3 | 50 | `theorem:1103` | 2045 | Enunciato e prova verificati |
+| Theorem 1.11.4 | 51 | `ch1:unit084` | 2107 | Enunciato e prova verificati |
+| Exercise 1.11.1 | 51 | `ch1:unit085` | 2124 | Ricontrollato in questa revisione |
