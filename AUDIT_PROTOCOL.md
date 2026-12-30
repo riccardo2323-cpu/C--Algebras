@@ -99,3 +99,21 @@ Su richiesta dell’autore, il rapporto dell’Appendice A è stato eliminato do
 le correzioni; il presente protocollo resta valido per i prossimi blocchi.
 La sua eliminazione non estende il controllo ad altre parti del libro e non
 costituisce una certificazione assoluta di assenza di errori.
+
+## Stato del ricontrollo delle appendici
+
+L’Appendice A è stata nuovamente controllata integralmente. I tre rilievi
+residui sono stati corretti nel commit
+`86118ba45ca6e60b31d6768f8aee8f373c18f13a`: qualifica del riferimento a
+Conway IV.2.1, riferimento a Munkres per la compattezza sequenziale metrica,
+e formulazione della topologia debole-star senza il termine «predual» non
+definito. Stato: **RICONTROLLATO**. La compilazione locale finale è pulita;
+il libro ha 861 pagine. L’action GitHub è riuscita e ha aggiornato il PDF
+nel commit `2009615`.
+
+L’Appendice B è stata esaminata integralmente sul medesimo sorgente:
+18 unità numerate, paragrafi non numerati, fonti e richiami esterni.
+Stato: **AUDIT COMPLETO CON RILIEVI**. Il rapporto unico è
+[AUDIT_APPENDICE_B.md](AUDIT_APPENDICE_B.md), con localizzatori PDF,
+etichette e puntamenti fissati alla versione controllata. L’appendice non
+è stata modificata: le correzioni proposte sono una fase successiva.
