@@ -19,13 +19,27 @@ The unitization construction no longer uses approximate units; uniqueness
 follows separately from contractivity. The spectral, functional-calculus,
 finite-dimensional and quotient arguments identified in C1-01--C1-07 are
 expanded and rechecked. General prerequisites are supplied in Appendix A.8.
-See `AUDIT_CAPITOLO_1.md` for all 85 units and independent source checks.
+The former Chapter 1 report is preserved in Git history at `eaeebef`
+(the final inventory contained 87 units); it was removed at the author's request.
 This scoped review does not certify the later chapters afresh.
 Follow-up `6712d42` removes a duplicated positivity argument and repairs
 the general projection-independence proof without invoking scalar corners.
 The stronger cross-corner hypothesis remains explicit in the subsequent
 classification. The shift example and nonunital real-spectrum corollary
 are proved internally; the audit records the corrected trace commentary.
+
+## Chapter 2 audit
+
+Status: `NEEDS EXPANSION / LOCAL CORRECTIONS`, source `141e857`.
+AUDIT_CAPITOLO_2.md covers all 44 units and intervening text. The main
+theorems are standard, but the current proof of Proposition 2.4.7 has a
+sign error; Lemma 2.4.8 reverses two real/imaginary-part explanations.
+Proposition 2.2.7 and Theorems 2.2.8 and 2.4.11 lack proofs. The multiplier
+argument needs its operator-topology/commutant context; convex separation
+and Krein--Milman are not supplied by the existing Appendix A statements.
+Irreducibility conventions, the Jordan corollary and the smaller proof
+expansions are itemized in the report. No Chapter 2 correction was made
+as part of the audit, and the chapter is not marked closed.
 
 ## Part VIII
 

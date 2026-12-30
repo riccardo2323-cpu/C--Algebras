@@ -25,15 +25,22 @@ must not become a collection of speculative claims.
 
 Chapter 1 was corrected and rechecked in source `e0e0e60`: all C1-01--C1-07
 findings are closed, including the unitization dependency cycle and missing
-proofs. Appendix A.8 supplies general prerequisites. The detailed record is
-`AUDIT_CAPITOLO_1.md`. The book must never use subsections or subsubsections;
+proofs. Appendix A.8 supplies general prerequisites. The Chapter 1 audit was
+removed at the author's request after the final editorial fixes in `141e857`;
+its last version remains in Git history at `eaeebef`. The book must never use subsections or subsubsections;
 this rule is recorded in AGENTS.md and AUDIT_PROTOCOL.md.
 Follow-up `6712d42` corrects further issues raised by the author: redundant
 positivity, projection independence outside finite dimension, the relation
 between cyclicity and positivity, and local references. It adds the full
 unilateral-shift example and the nonunital real-spectrum criterion.
-The current audit inventory has 87 units; the earlier clean verdict had
+The final Chapter 1 audit inventory had 87 units; the earlier clean verdict had
 not identified these remaining issues.
+
+Chapter 2 has now received a complete 44-unit audit against source
+`141e857`, recorded in `AUDIT_CAPITOLO_2.md`. It is not yet corrected:
+local proof errors, three omitted proofs, multiplier-context dependencies,
+convexity prerequisites and editorial/source issues remain open. The
+Chapter 2 TeX was not changed during that audit.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete

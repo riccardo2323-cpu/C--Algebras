@@ -10,6 +10,16 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `141e857`: applied the three final Chapter 1 corrections requested
+  by the author (centre theorem wording, repeated projection equality,
+  Stone--Weierstrass dash). Removed AUDIT_CAPITOLO_1.md as requested;
+  its final version is preserved at `eaeebef`. Full local build: 869 pages,
+  no LaTeX warnings or box diagnostics; affected pages inspected.
+- Complete Chapter 2 audit: all 44 numbered units and intervening text,
+  pp. 53--67, checked against Pedersen, Putnam, Murphy and Conway.
+  See AUDIT_CAPITOLO_2.md for findings C2-01--C2-13 and PDF locators.
+  Chapter 2 remains unchanged; correction requires the author's request.
+
 - Source `73b6bdc`: completed the Chapter 1 editorial follow-up on the
   finite-dimensional corner proof, representation maps, approximate-unit
   introduction, character lemma and unitization exercise. Uniformed open
@@ -39,7 +49,8 @@ remains authoritative.
   throughout all 85 numbered units and intervening text. The unitization
   cycle is removed and the missing proofs are supplied. Putnam remains
   attributed; independent checks use Murphy, Pedersen, Davidson, Conway,
-  Rordam--Larsen--Laustsen and Marcoux. See `AUDIT_CAPITOLO_1.md`.
+  Rordam--Larsen--Laustsen and Marcoux. The former Chapter 1 report is
+  preserved in Git history (final version at `eaeebef`).
 - Chapter 1 now has 11 sections and no subsections. Subsections and
   subsubsections are prohibited throughout the book by the audit protocol.
   Appendix A.8 supplies the general prerequisites used in these proofs.
