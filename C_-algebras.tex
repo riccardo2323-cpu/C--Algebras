@@ -107,12 +107,17 @@
 \part{\texorpdfstring{Foundations of \(C^*\)-Algebras and Dynamics}
                      {Foundations of C*-Algebras and Dynamics}}
 \chapter{Basics of \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
-This chapter introduces the structural language used throughout the book.
-Starting from the \(C^*\)-identity, we develop the spectrum, functional
-calculus, positivity, ideals, quotients and traces.  The point is not merely
-to collect basic definitions: these notions provide the order-theoretic and
-spectral tools on which representations, \(K\)-theory and the later study of
-the noncommutative torus will depend.
+Can the multiplication and involution of a \(C^*\)-algebra determine its
+norm? We shall prove that
+\[
+  \|a\|^2=r(a^*a),
+\]
+where \(r\) is the spectral radius. In the commutative case, the same
+spectral ideas recover a space of points from the algebra itself.
+The passage from spectrum to continuous functional calculus then gives
+an order on self-adjoint elements. Ideals, quotients and traces complete
+the structural language needed for representations, \(K\)-theory and
+the noncommutative torus.
 
 The main exposition follows Putnam's lecture notes
 \cite[Sections~1.1--1.10]{IP19}, with notation adapted to this book.
@@ -423,10 +428,12 @@ For a nonempty compact Hausdorff space \(X\),
   \end{enumerate}
   This fact allows us to compute the spectrum of the element \(a\) simply by finding
   the zeros of \(\det(\lambda-a)\), which (conveniently) is a polynomial of degree \(n\).\\
-  The remark we make now is that in the \(C^*\)-algebra \(\mathcal{B}(\mathcal{H})\), such a result fails
-  in general when \(\mathcal{H}\) is not finite-dimensional. First of all, the determinant
-  function simply fails to exist and while the first condition implies the next
-  two, any other implication between the first three doesn't hold.
+  For \(\mathcal B(\mathcal H)\) with \(\mathcal H\) infinite-dimensional,
+  this finite-dimensional determinant criterion is no longer available
+  for arbitrary bounded operators. Invertibility still implies injectivity
+  and surjectivity, and the two together imply a bounded inverse by
+  Theorem~\ref{thm:AppendixOpenMapping}. Neither condition alone suffices.
+  Example~\ref{ex:UnilateralShiftSpectrum} will exhibit both failures.
 \end{remark}
 \begin{theorem}\label{theorem:134}
   Let \(A\) be a unital Banach algebra. The spectrum of any element is non-empty and compact.
@@ -452,6 +459,49 @@ For a nonempty compact Hausdorff space \(X\),
   \(\phi(R(z))=0\) everywhere. Bounded linear functionals separate points
   by Hahn--Banach, so \(R(z)=0\), contradicting
   \((z1-a)R(z)=1\ne0\). The spectrum is therefore nonempty.
+\end{proof}
+
+\begin{example}[The unilateral shift]\label{ex:UnilateralShiftSpectrum}
+  On \(\ell^2(\mathbb N_0)\), with standard orthonormal basis
+  \((e_n)_{n\geq0}\), define
+  \[
+    S(x_0,x_1,\ldots)=(0,x_0,x_1,\ldots).
+  \]
+  Then \(S\) is an isometry but is not invertible, and
+  \[
+    \operatorname{spec}(S)=\operatorname{spec}(S^*)
+      =\{\lambda\in\mathbb C:|\lambda|\leq1\}.
+  \]
+  Nevertheless \(S\) has no eigenvalues, whereas the eigenvalues of
+  \(S^*\) are exactly the open unit disk. These facts distinguish
+  spectrum from eigenvalues even for a very concrete operator; see
+  \cite[Proposition~VII.6.5 and Corollary~VII.6.6]{Conway1990}.
+\end{example}
+\begin{proof}
+  The coordinate formula gives \(\|Sx\|=\|x\|\) and, by the
+  defining identity of the adjoint,
+  \(S^*(x_0,x_1,\ldots)=(x_1,x_2,\ldots)\).
+  Thus \(S^*S=1\), while \(SS^*=1-P_0\), where
+  \(P_0x=x_0e_0\). In particular \(S\) is injective but not
+  surjective; \(S^*\) is surjective but not injective. Neither is
+  invertible, and \(S\) is not normal.
+
+  If \(Sx=\lambda x\) with \(\lambda\ne0\), comparison of the
+  zeroth coordinate gives \(x_0=0\), and then
+  \(x_{n-1}=\lambda x_n\) successively forces every coordinate
+  to vanish. For \(\lambda=0\), injectivity gives the same conclusion.
+  In contrast, \(S^*x=\lambda x\) is equivalent to
+  \(x_n=\lambda^nx_0\). A nonzero such sequence belongs to
+  \(\ell^2\) exactly when \(|\lambda|<1\).
+
+  Both operators have norm one, so their spectra lie in the closed
+  unit disk by Theorem~\ref{theorem:134}. If \(|\lambda|<1\),
+  the nonzero vector \((1,\overline\lambda,\overline\lambda^2,\ldots)\)
+  lies in the kernel of \(S^*-\overline\lambda1\).
+  Hence \(S-\lambda1\) cannot be invertible: taking adjoints of
+  an inverse would give an inverse for \(S^*-\overline\lambda1\).
+  Thus both spectra contain the open disk. They are closed by
+  Theorem~\ref{theorem:134}, so both equal the closed disk.
 \end{proof}
 
 \begin{theorem}\label{theorem:135}
@@ -494,7 +544,7 @@ For a nonempty compact Hausdorff space \(X\),
 \end{theorem}
 \begin{proof}
   As \(a\) is self-adjoint, we have that \(\|a^2\|=\|a^*a\|=\|a\|^2\). 
-  By induction, we have that for every integer \(k\), \(\|a\|^{2^k}=\|a^{2^k}\|\). 
+  By induction, for every integer \(k\geq0\), \(\|a\|^{2^k}=\|a^{2^k}\|\).
   Since the limit exists by Theorem \ref{theorem:135}, it agrees with the limit of every subsequence.
   \[
     r(a)=\lim_{n\rightarrow\infty}\|a^n\|^{1/n}=\lim_{k\rightarrow\infty}\|a^{2^k}\|^{2^{-k}}=\|a\|
@@ -674,9 +724,9 @@ chapters will be compared.
   Evaluation at \(a\) is a continuous map from \(\mathcal{M}(A)\) onto \(\operatorname{spec}(a)\).
 \end{lemma}
 \begin{proof}
-  Continuity is direct consequence of the definition of the weak-* 
+  Continuity is a direct consequence of the definition of the weak-*
   topology. Secondly, for any \(\varphi\) in \(\mathcal{M}(A)\), \(\varphi(a)\) is in \(\operatorname{spec}(a)\) from Lemma \ref{lemma:142}.\par
-  Finally, we need to see that the map is onto. That is, let \(\lambda\) be in \(\operatorname{spec}(a)\). A
+  To prove surjectivity, let \(\lambda\in\operatorname{spec}(a)\).
   Zorn's lemma gives a maximal proper ideal \(I\) containing
   \((\lambda1-a)A\): this ideal is proper because \(\lambda1-a\) is
   not invertible and \(A\) is commutative, and the union of a chain
@@ -786,8 +836,8 @@ chapters will be compared.
 \end{corollary}
 \begin{proof}
   Evaluation at \(a\) identifies \(\mathcal M(C^*(1,a))\) homeomorphically
-  with \(\operatorname{spec}(a)\), by the preceding lemma and spectral
-  permanence. Pullback by this homeomorphism, followed by the inverse
+  with \(\operatorname{spec}(a)\), by Lemma~\ref{ch1:unit024} and
+  Proposition~\ref{ch1:unit026}. Pullback by this homeomorphism, followed by the inverse
   Gelfand transform, is an isometric *-isomorphism. It is exactly the
   map specified in Definition~\ref{Petersen:118}. The coordinate function
   \(z\) maps to \(a\), its conjugate to \(a^*\), and the constant
@@ -1165,7 +1215,11 @@ at zero; thus \(x=(x^{1/2})^*x^{1/2}\).
     \item \((1)\Rightarrow(2)\). Using functional calculus and
       Theorem~\ref{theorem:184} in the non-unital case, we set \(y=x^{1/2}\) and have \(y^2=x\).
     \item \((2)\Rightarrow(1)\). Embedding \(x\) and \(y\) in a commutative \(C^*\)-subalgebra, we see that \(x=x^*\) and \(\operatorname{spec}(x)\subset\mathbb{R}_+\).
-    \item \((1)\Rightarrow(3)\). From \ref{Petersen:116} we have \(\|z\|=\sup\{|\lambda| | \lambda\in \operatorname{spec}(z)\}\) for each normal element \(z\) of \(\tilde{A}\).
+    \item \((1)\Rightarrow(3)\). The isometry of the continuous functional
+      calculus (Corollary~\ref{corollary:149}), applied to the coordinate
+      function, gives
+      \(\|z\|=\sup\{|\lambda|:\lambda\in\operatorname{spec}(z)\}\)
+      for each normal element \(z\) of \(\tilde A\).
       Applying this to \(t1-x\) with \(t\geq\|x\|\), we have
       \[
         \|t1-x\|=\sup\{|t-\lambda| | \lambda\in \operatorname{spec}(x)\}\leq t.
@@ -1180,11 +1234,12 @@ at zero; thus \(x=(x^{1/2})^*x^{1/2}\).
 \end{proof}
 
 \begin{theorem}\label{Petersen:133}
-  The set \(A_+\) is a closed real cone in \(A_{sa}\), and \(x \in A_+\) if and only if \(x =y^* y\) for
-  some \(y\) in \(A\).
+  The set \(A_+\) is a closed convex cone in the real Banach space
+  \(A_{sa}\), and it is proper: \(A_+\cap(-A_+)=\{0\}\).
 \end{theorem}
 \begin{proof}
-  If \(x_n\in A_+\) and \(x_n\to x\), choose \(t\) bounding all
+  If \(x_n\in A_+\) and \(x_n\to x\), continuity of the involution gives
+  \(x=x^*\). Choose \(t\) bounding all
   \(\|x_n\|\) and \(\|x\|\). Passing to the limit in
   \(\|t1-x_n\|\le t\) proves \(x\in A_+\), by
   Lemma~\ref{Petersen:131}. Stability under nonnegative scalar
@@ -1195,34 +1250,26 @@ at zero; thus \(x=(x^{1/2})^*x^{1/2}\).
     &\leq\|\|x\|1-x\|+\|\|y\|1-y\|\leq\|x\|+\|y\|,
   \end{align*}
   whence \(x +y \in A_+\) by \ref{Petersen:131} (4) since \(\|x\|+\|y\|\geq\|x +y\|\).\par
-  Assume now that \(x = y^* y\). Then \(x = x^*\), so that \(x = x_+ - x_-\) by \ref{Petersen:118}.
-  Moreover,
-  \[
-  (yx_-^{1/2})^*(y x^{1/2}_-)=x^{1/2}_- (x_+-x_-)x^{1/2}_-=-x_-^2\in -A_+.
-  \]
-  Put \(yx^{1/2}_-=a+ib\) with \(a\) and \(b\) in \(A_{sa}\). Then
-  \[
-    (yx^{1/2}_- )(yx^{1/2}_- )^*=
-    2(a^2+b^2)-(yx^{1/2}_-)^*(yx_-^{1/2}) \in A_+.
-  \]
-  since \(A_+\) was a cone. But, zero apart, the spectrum of a product does not depend
-  on the order of the factors (Lemma~\ref{lemma:164}), whence
-  \[
-    \operatorname{spec}(x^2_-) \subset \mathbb{R}_+ \cap -\mathbb{R}_+ =\{0\},
-  \]
-  so that \(x_- =0\) and \(x \geq 0\).
+  Consequently \(sx+(1-s)y\in A_+\) for \(0\leq s\leq1\), proving
+  convexity. Finally, if \(x\) and \(-x\) belong to \(A_+\), their
+  spectra are nonnegative by Theorem~\ref{theorem:165} and its
+  non-unital extension above. Since
+  \(\operatorname{spec}(-x)=-\operatorname{spec}(x)\), the spectrum
+  of \(x\) is contained in \(\{0\}\). The self-adjoint norm formula
+  (Theorem~\ref{theorem:136}, in a unitization if necessary) gives
+  \(\|x\|=0\). Thus the cone is proper.
 \end{proof}
 
 For \(x,y\in A_{sa}\), we write \(x\le y\) when \(y-x\in A_+\).
 This is a partial order: reflexivity and transitivity follow from the cone
-properties, while \(x\in A_+\cap(-A_+)\) has spectrum contained in
-\(\{0\}\), hence norm zero by Theorem~\ref{theorem:136}, applied in a
-unitization. Positive scalar multiples preserve this order.
+properties, while antisymmetry follows from properness in
+Theorem~\ref{Petersen:133}. Nonnegative scalar multiples preserve this order.
 \begin{proposition}\label{Petersen:135}
   If \(0\leq x\leq y\), then \(a^* x a\leq a^* ya\) for each \(a\) in \(A\). Further, \(\|x\|\leq\|y\|\).
 \end{proposition}
 \begin{proof}
-  Since \(y-x=b^* b\), from \ref{Petersen:133} we have \(a^* ya-a^* xa={(ba)}^*(ba)\in A_+\).\par
+  Write \(y-x=b^*b\). Then \(a^*ya-a^*xa=(ba)^*(ba)\in A_+\)
+  by the definition of positivity.\par
   In a unitization, functional calculus gives \(y\le\|y\|1\),
   hence \(x\le\|y\|1\). Positivity of \(x\) and \(\|y\|1-x\),
   and spectral mapping, imply
@@ -1543,19 +1590,22 @@ We will consider non-zero projections \(p\) which are minimal with respect
 to the relation \(\geq\). In the finite-dimensional case, the last result gives \(pAp = \mathbb{C}p\) for any such
 projection.
 \begin{lemma}\label{lemma:177}
-  Suppose that \(p_1,p_2,\ldots,p_K\) are minimal, non-zero projections
-  in \(A\) with \(p_i Ap_j = 0\), for \(i\neq j\). Then \(p_1,\ldots,p_K\) are linearly independent.
-  A finite set of minimal projections satisfying the hypothesis will be called
-  independent.
+  Any finite family of nonzero, pairwise orthogonal projections
+  \(p_1,\ldots,p_K\) in a \(C^*\)-algebra \(A\), meaning
+  \(p_ip_j=0\) for \(i\ne j\), is linearly independent.
 \end{lemma}
 \begin{proof}
-  If some \(p_i\) can be written as a linear combination of the others, then
-  we would have
-  \[
-    \mathbb{C}p_i = p_i Ap_i = p_i A(\sum_{j\neq i} \alpha_j p_j) \subseteq \sum_{j\neq i} p_i Ap_j = 0,
-  \]
-  a contradiction.
+  Suppose \(\sum_{j=1}^K\alpha_jp_j=0\). Multiplication on the left
+  by \(p_i\) gives \(\alpha_ip_i=0\), because \(p_i^2=p_i\) and
+  \(p_ip_j=0\) for \(i\ne j\). Since \(p_i\ne0\), \(\alpha_i=0\)
+  for every \(i\).
 \end{proof}
+For the classification argument, a finite family of nonzero minimal
+projections will be called \textnormal{independent} when
+\(p_iAp_j=\{0\}\) for \(i\ne j\). This is stronger than orthogonality:
+the condition implies \(p_ip_j=p_ip_ip_j=0\), since \(p_i\in A\).
+Thus Lemma~\ref{lemma:177} applies to every such family, without any
+assumption about the corners \(p_iAp_i\).
 Lemma~\ref{lemma:176} guarantees the existence of minimal, non-zero projections
 in a nonzero finite-dimensional \cstar\ \(A\). Lemma~\ref{lemma:177} shows that an
 independent set of these cannot contain more than \(\dim(A)\) elements and it
@@ -1753,10 +1803,10 @@ the square root of the dimension of \(q_k A\).
 \end{exercise}
 
 \section{Commutative non-unital \texorpdfstring{\(C^*\)}{C*}-algebras}
-We conclude with a few remarks concerning the spectral theorem in the
-case of non-unital \cstars. Particularly, we would like generalizations of
-Theorem~\ref{theorem:146} and Corollary~\ref{corollary:1410}. To generalize Theorem~\ref{theorem:146}, we would
-simply like to drop the hypothesis that the algebra be unital.\par
+The unitization now lets us recover the underlying locally compact space
+of a commutative algebra without assuming an identity. We then record
+explicitly the non-unital form of the real-spectrum criterion for normal
+elements.\par
 Before beginning, let us make a small remark. If \(x_0\) is a point in some
 compact Hausdorff space X, there is a natural isomorphism \(\{f \in C(X) | f(
 x_0) = 0\} \cong  C_0(X \setminus \{x_0\})\) which simply restricts the function to \(X \setminus \{x_0\}\).
@@ -1801,6 +1851,19 @@ x_0) = 0\} \cong  C_0(X \setminus \{x_0\})\) which simply restricts the function
   separately to \(X=\varnothing\).
 \end{proof}
 
+
+\begin{corollary}\label{cor:NonunitalRealSpectrum}
+  A normal element \(a\) of a \(C^*\)-algebra \(A\), not necessarily
+  unital, is self-adjoint if and only if
+  \(\operatorname{spec}(a)\subseteq\mathbb R\).
+\end{corollary}
+\begin{proof}
+  In a unital algebra this is Corollary~\ref{corollary:1410}.
+  Otherwise embed \(A\) in \(\tilde A\). This embedding preserves
+  products and involution, so normality and self-adjointness are
+  unchanged. By definition the spectrum is computed in \(\tilde A\);
+  the same corollary therefore proves both implications.
+\end{proof}
 
 \begin{exercise}\label{ch1:unit073}
   If \(A\) is a unital \cstar, then \(\tilde{A}\cong \mathbb{C}\oplus A\) as \cstars\ (see Example~\ref{example:125}). 
@@ -1959,16 +2022,22 @@ determine the order on its \(K_0\)-group.
 
 \begin{definition}\label{ch1:unit081}
   Let \(A\) be a unital \cstar. A linear functional \(\phi\) on
-  \(A\) is said to be positive if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\). A trace on \(A\) is a
+  \(A\) is said to be positive if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\).
+  In this section, a \textnormal{trace} means a \textnormal{tracial state}: a
   positive linear functional \(\tau : A \rightarrow \mathbb{C}\) with \(\tau(1) = 1\) satisfying
   \[\tau(ab) = \tau(ba),\]
   for all \(a,b\) in \(A\). This last condition is usually called the trace property. The
   trace is said to be faithful if \(\tau(a^*a) = 0\) occurs only for \(a = 0\).
 \end{definition}
-Notice that the trace property is satisfied by any homomorphism, but we
-will see that it is strictly weaker. For the moment, it is convenient to regard
-it as something stronger than mere linearity (or even positivity) but weaker
-than being a homomorphism.
+Cyclicity and positivity are separate conditions. On \(M_2(\mathbb C)\),
+the functional \(a\mapsto-\operatorname{Tr}(a)\), where
+\(\operatorname{Tr}(a)=a_{11}+a_{22}\), is cyclic because
+\(\sum_{i,j}a_{ij}b_{ji}=\sum_{i,j}b_{ij}a_{ji}\), but it is not
+positive: its value on the identity is \(-2\).
+Conversely, \(\phi(a)=a_{11}\) is positive and normalized, since
+\(\phi(a^*a)=|a_{11}|^2+|a_{21}|^2\) and \(\phi(1)=1\).
+It is not cyclic: for the standard matrix units,
+\(\phi(e_{12}e_{21})=1\) whereas \(\phi(e_{21}e_{12})=0\).
 \begin{example}\label{ch1:unit082}
   If \(A\) is commutative, every positive linear functional, \(\phi\),
   with \(\phi(1) = 1\), is a trace.
@@ -2054,7 +2123,8 @@ than being a homomorphism.
 \begin{exercise}\label{ch1:unit085}
   Prove that, for \(n > 1\), there is no non-zero
   *-homomorphism from \(M_n(\mathbb{C})\) to \(\mathbb{C}\). In fact, give two different proofs, one
-  using~\ref{theorem:1103} above, and one using~\ref{ex:192}.
+  using the uniqueness in Theorem~\ref{theorem:1103}, and one using
+  the simplicity established in Exercise~\ref{ex:192}(3).
 \end{exercise}
 
 \chapter{Functionals and representations}\label{Petersen:chapter3}

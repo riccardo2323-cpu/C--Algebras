@@ -115,9 +115,8 @@ definito. Stato: **RICONTROLLATO**. La compilazione locale finale è pulita;
 il libro ha 861 pagine. L’action GitHub è riuscita e ha aggiornato il PDF
 nel commit `2009615`.
 
-L’Appendice B è stata esaminata integralmente sul medesimo sorgente:
-18 unità numerate, paragrafi non numerati, fonti e richiami esterni.
-Stato: **AUDIT COMPLETO CON RILIEVI**. Il rapporto unico è
-[AUDIT_APPENDICE_B.md](AUDIT_APPENDICE_B.md), con localizzatori PDF,
-etichette e puntamenti fissati alla versione controllata. L’appendice non
-è stata modificata: le correzioni proposte sono una fase successiva.
+L’Appendice B è stata successivamente corretta e ricontrollata nel
+sorgente `7faa77f`: chiusi B-01–B-08 e B-R01. L’autore ha poi rimosso
+il rapporto dalla cartella; la versione aggiornata dei suoi puntamenti
+resta nella storia Git, al commit `20f26f9`. Non ricreare automaticamente
+un rapporto eliminato dall’autore.

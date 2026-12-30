@@ -10,7 +10,9 @@ Before doing any work in this repository:
 2. Read `BOOK_CONTEXT.md` completely.
 3. Read `OPEN_TASKS.md` completely.
 4. Read `MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md` completely.
-5. Before working on Part IX, read `PART_IX_PLAN.md` completely.
+5. Before working on Part IX, read its current scope in `OPEN_TASKS.md`
+   and `PROOF_OBLIGATIONS.md`; the former research-plan files were removed
+   by the author and remain available in Git history.
 6. Inspect the current version of `C_-algebras.tex`; the source file is the
    authority whenever an older chat summary disagrees with it.
 

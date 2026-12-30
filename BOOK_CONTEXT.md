@@ -717,7 +717,8 @@ module rather than the earlier CCR normal-form argument.
 
 The certified interface and the repaired convention issues are recorded in
 `MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md`. The continuation is
-governed by `PART_IX_PLAN.md`.
+recorded in `OPEN_TASKS.md`; the author removed the former plan and
+research-note files, which remain in Git history.
 
 Riccardo expects exact mathematical criticism, not automatic agreement. State
 clearly when a proof has a genuine gap and identify the precise hypothesis or
@@ -749,7 +750,7 @@ charge and exact minima; strong L2 liminf; H1 recovery and H2 gauge quotient;
 fixed-multiplicity Weyl correction; distributed gauge and quasi-minimum
 compactness. Chapters 97--101 extend this chain to all fixed energy
 sublevels, the full curvature graph domain, and trajectories. The precise
-statements and limitations are in PART_IX_PLAN.md.
+statements and limitations are in the source and PROOF_OBLIGATIONS.md.
 
 The uniform distance to exact finite minima is C E^(1/4) for every fixed
 positive class and C sqrt(E) in primitive classes. Every sequence with

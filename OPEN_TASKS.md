@@ -4,7 +4,8 @@ Revision basis: `8bc8c50`, followed by the Part IX research-note review and rewr
 
 This file is the short operational ledger. `BOOK_CONTEXT.md` records the
 history and mathematical architecture; `PROOF_OBLIGATIONS.md` records proved
-and open interfaces; `PART_IX_PLAN.md` governs the next part. The TeX source
+and open interfaces. The former Part IX plan and research notes were removed
+by the author and remain in Git history. The TeX source
 remains authoritative.
 
 ## Current audit status
@@ -109,7 +110,8 @@ curvature liminf, H1 recovery, uniform fixed-class stability and exact-minimum
 recovery. Chapters 97--101 add critical recovery, sharpness of the stability
 exponents, uniform comparison, heat construction and graph density, matrix
 Nash/splitting, global fixed-sublevel gauge compactness, full-domain Gamma
-convergence and convergence of flows. See PART_IX_PLAN.md for precise scopes.
+convergence and convergence of flows. See PROOF_OBLIGATIONS.md and the
+theorem statements in the source for precise scopes.
 
 The review read all seven new notes. The rewrite repairs two interfaces:
 weighted frame convergence for arbitrary reduced rationals, and small-step
@@ -147,8 +149,8 @@ present page count or warning baseline from an older planning document.
 ## Instructions for a fresh chat
 
 A fresh chat must read `AGENTS.md`, `BOOK_CONTEXT.md`, this file,
-`MATHEMATICAL_CONVENTIONS.md`, `PROOF_OBLIGATIONS.md` and, for Part IX,
-`PART_IX_PLAN.md`. It must inspect the current TeX and Git state before using
+`MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md`.
+It must inspect the current TeX and Git state before using
 chapter numbers or asserting that a dependency is available.
 
 ## Quantitative Part VIII: structure and local correction
