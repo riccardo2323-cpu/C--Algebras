@@ -117,8 +117,9 @@ Gli esercizi non sono trattati come teoremi privi di prova: ne sono stati contro
 
 ## C1-07 — Riferimenti, trascrizioni e provenienza
 
+- **Exercise 1.3.2, p. 24, righe 307–310:** il primo passaggio della formula per la norma è ripetuto identico; la notazione del sup va resa come sup di un insieme. Il calcolo sostanziale è corretto e dà `(t+sqrt(t²+4))/2` per t≥0. Anche la soluzione di Exercise 1.3.1 è corretta, leggendo N≥M nella stima della coda.
 - **Inizio §1.8, p. 41, riga 1245:** «Paragraph A.1.2» di Rørdam–Larsen–Laustsen è un localizzatore errato. La costruzione richiamata è **Paragraph 1.1.6, Adjoining a unit, pp. 4–5**, verificato sul PDF; contiene le mappe scalari, la successione scissa e la funtorialità, ma rinvia a Murphy per la costruzione della norma.
-- **Theorem 1.6.8, p. 33, riga 809 circa:** il rinvio letterale «(A.1, Appendix)» è residuo di Pedersen e non identifica il risultato necessario nella nostra Appendice A. Il risultato sugli spettri di ab e ba è Lemma 1.6.4: usare l'etichetta interna.
+- **Theorem 1.6.8, p. 33, riga 816:** il rinvio letterale «(A.1, Appendix)» è residuo di Pedersen e non identifica il risultato necessario nella nostra Appendice A. Il risultato sugli spettri di ab e ba è Lemma 1.6.4: usare l'etichetta interna.
 - **Lemma 1.5.1, p. 30:** la naturalità deve rinviare a Corollary 1.4.12, non alla sola esistenza del calcolo funzionale in Corollary 1.4.9. Analogamente i rinvii al calcolo unitalizzato in §1.6 vanno fatti al risultato non unitale effettivamente provato, dopo C1-01.
 - **Exercise 1.4.3, p. 29, riga 563:** ripristinare `|1-x|/2`. La disuguaglianza attuale non è falsa, ma perde il controllo voluto per x>1. Putnam Exercise 1.4.4, p. 22, contiene il valore assoluto.
 - **Exercise 1.9.3, p. 46:** il suggerimento rimanda a un teorema di isometria formulato per mappe unitali. Esplicitare l'estensione alle unitizzazioni per l'iniettiva A/kerρ→B. La conclusione è vera.
@@ -174,8 +175,8 @@ Le pagine sono localizzatori nel PDF del libro. «Locale OK» significa che non 
 | Theorem 1.3.6 | 23 | 248 | Locale OK |
 | Corollary 1.3.7 | 24 | 259 | C1-02: prova generale assente |
 | Corollary 1.3.8 | 24 | 264 | C1-02: prova assente |
-| Exercise 1.3.1 | 24 | 268 | Enunciato verificato |
-| Exercise 1.3.2 | 24 | 281 | Enunciato verificato |
+| Exercise 1.3.1 | 24 | 268 | Enunciato e soluzione verificati |
+| Exercise 1.3.2 | 24 | 281 | Soluzione corretta; refuso C1-07 |
 | Definition 1.4.1 | 25 | 347 | Locale OK |
 | Lemma 1.4.2 | 25 | 350 | C1-07: ideale proprio e parentesi |
 | Lemma 1.4.3 | 26 | 381 | Locale OK |
