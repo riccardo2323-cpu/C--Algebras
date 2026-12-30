@@ -10,6 +10,15 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `bb08ee2`: selective Chapter 1 English/style revision completed.
+  Expanded the existing Gelfand, spectral-mapping, inverse-order and
+  classification explanations; converted the solved matrix exercise into
+  Example 1.4.11; standardized references and inner-product delimiters.
+  No changes to the preamble or Chapters 2 onward. The 87-unit inventory
+  now has current PDF/AUX locators (pp. 21--51, blank p. 52).
+  Full build: 869 pages, no LaTeX or box warnings. Editorial rules are in
+  AUDIT_PROTOCOL.md; historical audit conclusions retain their scope.
+
 - Source `6712d42`: the author's follow-up identified remaining local
   issues in Chapter 1. Removed the duplicated positivity proof, generalized
   projection independence without scalar corners, corrected the trace
