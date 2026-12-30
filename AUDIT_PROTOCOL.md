@@ -81,6 +81,9 @@ protocollo non sono una proposta di sottosezioni per il TeX.
   esempio `\langle\cdot,\cdot\rangle` per i prodotti interni; non sostituire
   indiscriminatamente i segni di disuguaglianza. Non cambiare convenzioni
   di linearità o introdurre nuove macro e pacchetti per semplici ritocchi.
+  Per prodotti interni con espressioni alte, come somme in display, adattare
+  le parentesi esterne con `\left\langle ... \right\rangle`, lasciando normali
+  i delimitatori dei prodotti interni annidati quando non occorre ingrandirli.
 - Usare sempre parentesi tonde agli estremi aperti degli intervalli:
   `(a,b)`, `[a,b)`, `(a,b]`; gli intervalli chiusi restano `[a,b]`.
   Questa è la notazione prevalente nel libro, ora fissata come convenzione.
