@@ -60,7 +60,9 @@ L’integrale viene presentato come prodotto interno sulle forme a valori negli 
 
 `TM`, `T*M` e `u(E)` sono fibrati reali. In particolare gli endomorfismi skew-adjoint non costituiscono un sottospazio complesso. Inoltre la definizione `D:C∞(M)→R` presuppone funzioni reali, mentre il corpo del libro usa anche `C∞(M)` per l’algebra complessa delle sezioni e delle matrici di proiezioni.
 
-**Correzione:** riservare la convenzione complessa al fibrato ausiliario `E`; dichiarare reali tangente, cotangente e `u(E)`. Scrivere `C∞(M,R)` nella definizione di derivazione, e precisare quando si passa a `C∞(M,C)` e alle forme complesse. Per `E⊗Λ^kT*M` dichiarare l’interpretazione reale del secondo fattore, o usare la sua complessificazione. Lee distingue esplicitamente funzioni reali, fibrati reali e variante complessa; Kobayashi–Nomizu, I, III §1, considera separatamente i due campi. La linearità nella seconda variabile del prodotto hermitiano coincide con quella di Kobayashi–Nomizu, p. 117.
+**Correzione:** riservare la convenzione complessa al fibrato ausiliario `E`; dichiarare reali tangente, cotangente e `u(E)`. Scrivere `C∞(M,R)` nella definizione di derivazione, e precisare quando si passa a `C∞(M,C)` e alle forme complesse. Per `E⊗Λ^kT*M` dichiarare l’interpretazione reale del secondo fattore, o usare la sua complessificazione. Lee distingue esplicitamente funzioni reali, fibrati reali e variante complessa; Kobayashi–Nomizu, I, III §1, considera separatamente i due campi.
+
+**Rettifica del precedente rapporto:** Kobayashi–Nomizu, p. 117, usa il prodotto hermitiano **lineare nella prima variabile**, come mostra la formula `Σ ξⁱ overline(ηⁱ)`. Il libro lo vuole lineare nella seconda. La precedente affermazione di coincidenza era un errore dell’audit, non un errore del libro. La traduzione è `h_libro(v,w)=h_KN(w,v)`. Scambiando gli argomenti nella compatibilità metrica si ottiene esattamente la compatibilità adottata nel libro. L’aggiunto di un endomorfismo, il gruppo unitario e la condizione locale `A*+A=0` restano gli stessi: in un frame unitario del libro `h(v,w)=v*w`, e la regola di compatibilità equivale direttamente a tale condizione. Non occorre cambiare i segni delle formule per questo motivo; occorre dichiarare la convenzione e non attribuirla erroneamente alla fonte.
 
 ### B-05 — Definizioni e localizzazioni da completare, senza cambiare la teoria
 
@@ -68,7 +70,7 @@ L’integrale viene presentato come prodotto interno sulle forme a valori negli 
 
 **Categoria:** definizioni omesse e notazione locale; confermato.
 
-- `pr₁` è standard, ma non viene definita: aggiungere `pr₁(y,v)=y`. Lee la esplicita nella definizione di fibrato, p. 249. Non occorre inventare una notazione alternativa.
+- `pr₁` è standard, ma non viene definita: aggiungere `pr₁(y,v)=y`. Lee esplicita la proiezione sul primo fattore a p. 250, denotandola `π_U`. Non occorre inventare una notazione alternativa.
 - La parentesi di Lie dei campi vettoriali in B.4.3 non è introdotta geometricamente. Aggiungere `[X,Y]f=X(Yf)−Y(Xf)` e il fatto che definisce un campo liscio; Lee, p. 186, Lemma 8.25. Le parentesi astratte di una Lie algebra usate altrove non sostituiscono questo raccordo.
 - In B.4.2 la matrice locale è dichiarata `A∈Ω¹(M,M_r(C))`. In generale vive su **U**, dominio del frame, non su tutto `M`. Sostituire con `Ω¹(U,M_r(C))` e leggere le formule locali su `U`.
 - In B.6 si invoca «the transformation law for A» senza averla scritta. Se il frame cambia da `e` a `e'=eg`, i coefficienti delle sezioni cambiano in `s'=g⁻¹s` e `A'=g⁻¹Ag+g⁻¹dg`. Scrivere questo calcolo in B.4.2: rende esplicita l’indipendenza del frame e l’incollamento dell’estensione. La formula di gauge B.7.2 arriva dopo e riguarda un automorfismo unitario; non è un sostituto testuale del cambio di frame generale. Confronto: Kobayashi–Nomizu, I, II Proposition 1.4, p. 66.
@@ -105,7 +107,9 @@ Per l’aggiunto di Hodge specificare `1≤r≤n`, e `d∇* = 0` sulle 0-forme. 
 
 Lee e Kobayashi–Nomizu sono citati, ma solo globalmente, salvo il rinvio a Chapter 10 per B.1.1. Le prove sulle connessioni non sono trascrizioni quasi letterali di Kobayashi–Nomizu: quella fonte sviluppa prima connessioni su fibrati principali e poi la covariazione sui fibrati associati; il libro lavora direttamente con matrici locali e forme a valori negli endomorfismi. È una riorganizzazione significativa, con un motivo valido — evitare una lunga teoria dei fibrati principali — che va dichiarato e controllato come tale.
 
-**Correzione proposta:** localizzare i riferimenti secondo la tabella delle fonti sotto; dichiarare che si usa il formalismo dei fibrati vettoriali, con le convenzioni per forme differenziali di Lee. Non sostituire automaticamente i coefficienti delle formule con quelli del formalismo originario di Kobayashi–Nomizu. Per B.5.1 distinguere la formula scalare di Lee dalla sua estensione covariante, effettivamente dimostrata nel libro. Per B.6.3 indicare che si presenta direttamente il consueto argomento di trasporto, senza attribuirgli un numero di proposizione della fonte che non è stato identificato.
+**Correzione proposta:** localizzare i riferimenti secondo la tabella delle fonti sotto; dichiarare che si usa il formalismo dei fibrati vettoriali, con le convenzioni per forme differenziali di Lee. Non sostituire automaticamente i coefficienti delle formule con quelli del formalismo originario di Kobayashi–Nomizu. In particolare, per forme di gradi `k,l`, Lee, p. 355, usa `α∧β=((k+l)!/(k!l!)) Alt(α⊗β)`, mentre Kobayashi–Nomizu, I, p. 28, usa `Alt(α⊗β)`. Qui `Alt` è l’alternazione normalizzata. La normalizzazione del libro va esplicitata, per esempio indicando che `dx¹∧dx²(∂₁,∂₂)=1`. Il fattore `1/2` nell’equazione di struttura di Kobayashi–Nomizu, II Theorem 5.2, p. 77, non è un coefficiente da trasferire isolatamente nel libro.
+
+Per B.5.1 distinguere la formula scalare di Lee dalla sua estensione covariante. Quest’ultima ha anche un controllo esterno diretto: Atiyah–Bott, §4, formula (4.9), p. 552, scrive e dimostra `d_A*=(-1)^{m+mp+1} * d_A *` sulle `p`-forme. Ponendo `m=n` e `p=r` si ottiene il segno del libro. L’argomento usa il prodotto invariante reale sulla fibra, la regola di derivazione covariante e l’integrazione per parti; si applica qui a `u(E)` con il prodotto `−tr(XY)`. La prova interna è stata controllata anche direttamente. Per B.6.3 indicare invece che si presenta il consueto argomento di trasporto, senza attribuirgli un numero di proposizione della fonte che non è stato identificato.
 
 Le dimostrazioni presenti non sono state accettate perché «standard»: i calcoli locali sono stati verificati direttamente. Le dipendenze esterne dalle ODE e dalle partizioni sono ammesse in appendice, ma vanno localizzate. Lee, Theorem D.6, p. 672, fornisce esistenza, unicità e dipendenza liscia per le ODE non autonome. Per la dipendenza da parametri aggiuntivi si aggiungono equazioni con derivata nulla per quei parametri; per prolungare la soluzione lineare su un tratto compatto si usa il controllo esponenziale della norma con il coefficiente limitato. Sono i raccordi elementari necessari al suo uso qui.
 
@@ -175,27 +179,35 @@ Le righe sono quelle del commit indicato. «Verificato» significa che non è em
 
 ## Fonti effettivamente confrontate
 
-Consultati i passaggi pertinenti, non l’interezza dei due trattati. La scansione di Kobayashi–Nomizu è stata letta sulle immagini delle pagine, senza usare un OCR come autorità. Verificati frontespizio e anno 1963. Per Lee verificata la seconda edizione del 2013. Le due voci bibliografiche del libro sono corrette.
+Consultati i passaggi pertinenti, non l’interezza dei trattati. Le scansioni di Kobayashi–Nomizu e Atiyah–Bott sono state lette sulle immagini delle pagine, senza usare un OCR come autorità. Verificati frontespizio e anno 1963 per Kobayashi–Nomizu; per Lee verificata la seconda edizione del 2013. Le due voci bibliografiche del libro sono corrette. Il secondo controllo aggiunge Atiyah–Bott come riscontro diretto per il formalismo covariante, usando il PDF già presente in Biblio.
 
 | Fonte e localizzazione | Confronto effettuato |
 |---|---|
-| Lee, *Introduction to Smooth Manifolds*, 2nd ed., pp. 3–5, 32–33, 54 | Varietà, mappe lisce, funzioni reali e derivazioni tangenti |
+| Lee, *Introduction to Smooth Manifolds*, 2nd ed., pp. 3–5, 12–14, 32–33, 54 | Varietà, atlante liscio massimale, mappe lisce, funzioni reali e derivazioni tangenti |
 | Lee, pp. 42–44, Lemmas 2.21–2.22 e Theorem 2.23 | Cutoff e partizioni; B.3.1 è la variante finita normalizzata con somma dei quadrati |
 | Lee, p. 186, Lemma 8.25 | Definizione e proprietà elementare della parentesi dei campi |
-| Lee, pp. 249–253, Chapter 10 | Definizione e trivializzazioni di fibrato, variante complessa e cambi di frame |
-| Lee, pp. 352, 362–364; pp. 377–379, 382–383 | Convenzioni sulle forme, derivata esterna, orientazione e suo caso di dimensione zero |
+| Lee, pp. 249–258, Chapter 10 | Definizione e trivializzazioni di fibrato, variante complessa, sezioni e frame; proiezione sul primo fattore a p. 250 |
+| Lee, pp. 352, 354–355, 363–366, Theorem 14.24; pp. 377–379, 382–383 | Normalizzazione del prodotto esterno, caratterizzazione della derivata esterna, orientazione e suo caso di dimensione zero |
 | Lee, Theorem 16.11 e Corollary 16.13, pp. 411–415 | Stokes e caso senza bordo: confronto della riduzione locale e dell’integrazione per parti |
 | Lee, Problems 16-18 e 16-22, pp. 437–439 | Hodge star, quadrato, prodotto integrale e aggiunto scalare; non attribuita alla fonte una prova covariante che il libro sviluppa da sé |
 | Lee, Theorems D.1 e D.6, pp. 664 e 672 | Esistenza, unicità e dipendenza liscia per ODE; letto anche il passaggio dal sistema non autonomo a quello autonomo |
 | Kobayashi–Nomizu I, II §§1–2, pp. 64–68, Proposition 1.4 e Theorem 2.1 | Cambi locali delle forme di connessione ed esistenza |
+| Kobayashi–Nomizu I, I §3, pp. 24–28 e 33–35 | Tensori, alternazione normalizzata e convenzioni di algebra esterna; non identificate senza traduzione con quelle di Lee |
 | Kobayashi–Nomizu I, II §§3–4, pp. 68–73 | Trasporto parallelo, concatenazione/inversione e coniugio dell’olonomia |
 | Kobayashi–Nomizu I, II §5, pp. 75–78, Theorems 5.2 e 5.4 | Equazione di struttura e Bianchi, distinguendo il formalismo della fonte dai calcoli matriciali del libro |
 | Kobayashi–Nomizu I, II §7, pp. 83–85 | Costruzioni locali mediante cammini e trasporto; confronto per la regolarità dell’argomento di B.6.3 |
-| Kobayashi–Nomizu I, III §1, pp. 113–117 | Fibrati vettoriali, covariazione, metrica hermitiana e trasporto compatibile |
+| Kobayashi–Nomizu I, III §1, pp. 113–117 | Fibrati vettoriali, covariazione, metrica hermitiana lineare nella prima variabile e trasporto compatibile; traduzione esplicita in B-04 |
+| Atiyah–Bott, *The Yang–Mills Equations over Riemann Surfaces*, §§3–4, pp. 545–552, in particolare (4.9) | Prodotto integrale, esistenza e struttura affine delle connessioni; formula e prova dell’aggiunto covariante. Le convenzioni di curvatura su fibrati principali non sono state assunte identiche per semplice confronto dei simboli |
 
 Copie consultate: [Lee, PDF](https://julianchaidez.net/materials/reu/lee_smooth_manifolds.pdf); [Kobayashi–Nomizu, volume I, PDF](https://rexresearch1.com/GeometryLibrary/FoundationsDifferentialGeometry1Kobayashi.pdf). Per i dati editoriali di Lee: [pagina dell’autore](https://sites.math.washington.edu/~lee/Books/ISM/) e [DOI dell’edizione](https://doi.org/10.1007/978-1-4419-9982-5).
 
 Non tutte le formule matriciali dell’appendice sono presenti in queste fonti nello stesso identico ordine e linguaggio. Dove il libro offre una deduzione diretta, ho verificato quella deduzione; non l’ho trasformata in una presunta citazione letterale.
+
+Per Atiyah–Bott: PDF locale `Biblio/Atiyah Bott - The Yang-Mills Equations over Riemann Surfaces.pdf`; [DOI dell’articolo](https://doi.org/10.1098/rsta.1983.0017).
+
+### Esito del secondo controllo sulle fonti
+
+Ricontrollati tutti i 18 ambienti numerati e i passaggi non numerati dell’inventario, includendo quelli già giudicati corretti. Il confronto conferma i rilievi B-01–B-08 e B-R01, con le precisazioni sopra. Il rapporto precedente conteneva però un’attribuzione sbagliata della convenzione hermitiana di Kobayashi–Nomizu e un localizzatore impreciso per la proiezione in Lee: entrambi sono corretti in questa versione. Sono stati esplicitati il cambio di convenzione hermitiana, la diversa normalizzazione del prodotto esterno e il riscontro covariante di Atiyah–Bott. Non sono emersi ulteriori errori nelle identità centrali dell’appendice. Questo aggiornamento riguarda soltanto l’audit: il sorgente matematico resta invariato e i rilievi sul libro restano da correggere.
 
 ## Dipendenze, struttura e conclusione operativa
 
