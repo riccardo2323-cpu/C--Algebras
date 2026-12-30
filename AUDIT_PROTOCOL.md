@@ -43,6 +43,55 @@ Quando la fonte principale è Putnam, confrontare i passaggi sostanziali anche c
 
 Valutare le sezioni «What has been established» e analoghe: distinguere ripetizione, sintesi matematica utile e raccordo. Non eliminarle né convertirle in teoremi automaticamente. Evitare resoconti del lavoro svolto, promesse di certificazione e metacommenti privi di funzione matematica. Conservare il susseguirsi di definizioni, lemmi, teoremi ed esempi; evitare riempitivi. Gli esempi commutativi/non commutativi sono utili quando chiariscono un punto preciso.
 
+### Inglese matematico e revisione editoriale
+
+Queste indicazioni si applicano alla prosa del libro; i titoli del presente
+protocollo non sono una proposta di sottosezioni per il TeX.
+
+- Correggere grammatica, articoli, concordanze, preposizioni e punteggiatura.
+  Non unire proposizioni indipendenti con una sola virgola (*comma splice*).
+  Usare normalmente «Let» per introdurre oggetti e «Suppose/Assume» per
+  introdurre ipotesi, senza trasformare questa preferenza in una sostituzione
+  automatica. Conservare una variante coerente dell'inglese, attualmente
+  britannico, senza alterare titoli bibliografici e citazioni.
+- Preferire frasi dirette e precise. «We», «recall», «it follows» e «observe»
+  non sono parole vietate: conservarle quando orientano il ragionamento.
+  Eliminare formule introduttive vuote e ripetizioni, non la voce dell'autore.
+  «Clearly», «obviously» e «it is easy to see» non sostituiscono un passaggio
+  concettuale: espandere il passaggio o indicarne la ragione concreta.
+- Dare al lettore un orientamento matematico breve all'inizio di un capitolo
+  o di una prova articolata, quando utile. Evitare riempitivi, motivazioni
+  generiche e riscritture promozionali. Conservare il ritmo di definizioni,
+  lemmi, teoremi ed esempi voluto dall'autore.
+- La revisione stilistica deve preservare ipotesi, quantificatori, ordine
+  logico e architettura della fonte. Esplicitare algebre ambienti, mappe e
+  passaggi intermedi quando eliminano un'ambiguità. Ogni modifica che incida
+  sull'argomento matematico richiede un ricontrollo completo del tratto
+  modificato e delle sue dipendenze; la maggiore scorrevolezza non ne prova
+  la correttezza. Non introdurre notazioni ambigue per abbreviare ipotesi
+  (per esempio confondere positività e positività invertibile).
+- Trattare le formule come parti delle frasi, con punteggiatura coerente.
+  Uniformare delimitatori e notazioni alla convenzione già adottata, per
+  esempio `\langle\cdot,\cdot\rangle` per i prodotti interni; non sostituire
+  indiscriminatamente i segni di disuguaglianza. Non cambiare convenzioni
+  di linearità o introdurre nuove macro e pacchetti per semplici ritocchi.
+- Preferire riferimenti identificabili («Lemma ...», «Theorem ...», con
+  eventuale punto) a numeri isolati o a «the preceding result» quando
+  ambiguo. Verificare che il riferimento giustifichi davvero l'affermazione.
+- Distinguere gli ambienti per funzione: un esempio svolge un caso concreto;
+  un remark chiarisce o confronta; un esercizio assegna un compito. Valutare
+  la conversione di esercizi interamente svolti in esempi quando non vi sia
+  una ragione didattica per mantenerli come esercizi con soluzione. Non
+  aggiungere automaticamente nuovi esercizi o un ambiente «Worked example».
+- Per ogni critica editoriale controllare la frase nel sorgente corrente e
+  il suo contesto. Separare errore d'inglese, ambiguità matematica e semplice
+  preferenza stilistica. Non applicare in blocco una revisione esterna,
+  soprattutto se cita una versione superata.
+- Dopo le modifiche, verificare anche impaginazione, riferimenti e numeri
+  degli ambienti nel PDF; aggiornare i localizzatori dell'audit. Registrare
+  il perimetro effettivamente rivisto: una revisione del capitolo 1 non
+  autorizza né certifica una riscrittura del resto del libro.
+
 ## 6. Metodo di verifica
 
 Fissare commit e stato del sorgente, includendo eventuali modifiche non committate. Usare etichette stabili e righe di quella versione. Il TeX corrente prevale sui vecchi rapporti. Rapporti e risposte precedenti sono indizi da verificare, non autorità.
