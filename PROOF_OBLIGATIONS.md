@@ -21,6 +21,11 @@ finite-dimensional and quotient arguments identified in C1-01--C1-07 are
 expanded and rechecked. General prerequisites are supplied in Appendix A.8.
 See `AUDIT_CAPITOLO_1.md` for all 85 units and independent source checks.
 This scoped review does not certify the later chapters afresh.
+Follow-up `6712d42` removes a duplicated positivity argument and repairs
+the general projection-independence proof without invoking scalar corners.
+The stronger cross-corner hypothesis remains explicit in the subsequent
+classification. The shift example and nonunital real-spectrum corollary
+are proved internally; the audit records the corrected trace commentary.
 
 ## Part VIII
 

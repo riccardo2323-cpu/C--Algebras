@@ -10,6 +10,14 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `6712d42`: the author's follow-up identified remaining local
+  issues in Chapter 1. Removed the duplicated positivity proof, generalized
+  projection independence without scalar corners, corrected the trace
+  commentary and cross-references, and added the proved shift example
+  (Conway VII.6.5--6.6) and explicit nonunital real-spectrum corollary.
+  The updated inventory has 87 units, pp. 21--52; the complete build still
+  has 869 pages and no diagnostics. This is a follow-up to the earlier
+  audit, whose clean verdict had missed these issues.
 - Source `e0e0e60`: Chapter 1 findings C1-01--C1-07 corrected and rechecked
   throughout all 85 numbered units and intervening text. The unitization
   cycle is removed and the missing proofs are supplied. Putnam remains
@@ -18,8 +26,8 @@ remains authoritative.
 - Chapter 1 now has 11 sections and no subsections. Subsections and
   subsubsections are prohibited throughout the book by the audit protocol.
   Appendix A.8 supplies the general prerequisites used in these proofs.
-- Appendix B corrections remain unchanged from `7faa77f`; its report's
-  source and PDF pointers have been refreshed for `e0e0e60`.
+- Appendix B corrections remain unchanged from `7faa77f`. The author
+  removed its report; its last version is retained in Git at `20f26f9`.
 - The complete build has 869 pages without LaTeX warnings, undefined
   references or box diagnostics. Chapter 1 and the new appendix pages
   have also been visually checked.

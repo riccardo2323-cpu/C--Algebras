@@ -28,6 +28,12 @@ findings are closed, including the unitization dependency cycle and missing
 proofs. Appendix A.8 supplies general prerequisites. The detailed record is
 `AUDIT_CAPITOLO_1.md`. The book must never use subsections or subsubsections;
 this rule is recorded in AGENTS.md and AUDIT_PROTOCOL.md.
+Follow-up `6712d42` corrects further issues raised by the author: redundant
+positivity, projection independence outside finite dimension, the relation
+between cyclicity and positivity, and local references. It adds the full
+unilateral-shift example and the nonunital real-spectrum criterion.
+The current audit inventory has 87 units; the earlier clean verdict had
+not identified these remaining issues.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
