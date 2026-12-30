@@ -51924,7 +51924,7 @@ base of convex sets; see \cite[Section~IV.1]{Conway1990}.
 \end{lemma}
 
 \begin{proof}
-  We use the seminorm construction of \cite[Theorem~IV.2.1]{Conway1990}.
+  We use the seminorm construction of \cite[Proposition~IV.2.1]{Conway1990}.
   The summands are bounded by \(2^{-n-1}\), so the series converges.  The
   separating property gives \(d(x,y)=0\) only when \(x=y\), and the triangle
   inequality follows from that of the seminorms and the subadditivity of
@@ -52360,7 +52360,7 @@ A subset of a metric space is \emph{totally bounded} if, for every
 \(\varepsilon>0\), it is covered by finitely many balls of radius
 \(\varepsilon\).  In a complete metric space this is equivalent to having
 compact closure.  We use this criterion below; compare
-\cite[Appendix~A, Section~1]{Conway1990}.
+\cite[Section~7-3, Theorem~3.1]{Munkres1975}.
 
 Let \(H\) and \(K\) be Hilbert spaces.  An operator \(T\in\mathcal B(H,K)\)
 is \emph{compact} if \(T(H_1)\) has compact closure, where \(H_1\) is the
@@ -52594,9 +52594,10 @@ The weak-operator topology on \(\mathcal B(H)\) is no stronger than the
 Banach-space weak topology \(\sigma(\mathcal B(H),\mathcal B(H)^*)\),
 because every matrix coefficient is a bounded linear functional.
 They coincide when \(H\) is finite-dimensional; in general they differ.
-Likewise, weak-star topology always depends on a specified predual.  These
-distinctions are essential when compactness of state spaces or multiplier
-algebras is invoked.
+Likewise, the weak-star topology on \(X^*\) is defined relative to the
+specified space \(X\), by pointwise convergence on \(X\).  These distinctions
+are essential when compactness of state spaces or multiplier algebras is
+invoked.
 
 \chapter{Differential-Geometric Background}
 \label{app:DifferentialGeometry}
