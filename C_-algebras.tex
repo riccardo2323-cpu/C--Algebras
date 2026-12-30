@@ -118,21 +118,47 @@ The main exposition follows Putnam's lecture notes
 \cite[Sections~1.1--1.10]{IP19}, with notation adapted to this book.
 Additional results on positivity, approximate units and hereditary
 subalgebras follow Pedersen \cite[Sections~1.3--1.5]{PGK79}.
+For spectral theory, the \(C^*\)-norm and positivity we also use the independent
+treatment in Murphy \cite[Sections~1.2--1.3 and 2.1--2.2]{MGJ90}.
+The proofs below include the intermediate steps required by these sources.
 
 \section{Definition}
-\begin{definition}
+A complex algebra is a complex vector space with an associative bilinear
+product. It is a Banach algebra if it carries a complete norm with
+\(\|ab\|\le\|a\|\|b\|\). An involution is a conjugate-linear map
+\(a\mapsto a^*\) satisfying \((ab)^*=b^*a^*\) and \((a^*)^*=a\).
+A Banach *-algebra is a Banach algebra with a continuous involution.
+An identity is an element \(1\) with \(1a=a1=a\) for all \(a\).
+When we speak of a unital algebra, we require \(1\ne0\); the zero
+\(C^*\)-algebra is nevertheless allowed. In a unital algebra, \(a\) is
+invertible if some \(b\) satisfies \(ab=ba=1\); this \(b\) is unique and is
+denoted by \(a^{-1}\).
+A two-sided ideal is a linear subspace \(I\) with \(AI\subseteq I\)
+and \(IA\subseteq I\); left and right ideals require only the respective
+one of these inclusions. An ideal is proper when it is not the whole algebra.
+\begin{definition}\label{ch1:unit001}
   A \textnormal{\(C^*\)-algebra} \(A\) is a complex Banach *-algebra satisfying
   \(\|a^*a\| = \|a\|^2\) for every \(a\in A\).
 \end{definition}
-\begin{proposition}
+A *-homomorphism is a complex-linear, multiplicative map preserving the
+involution; it need not preserve identities. A *-isomorphism is a bijective
+*-homomorphism. A \(C^*\)-subalgebra is a norm-closed *-subalgebra with the
+inherited operations and norm. We write \(C^*(S)\) for the smallest such
+subalgebra containing a set \(S\), without adjoining an identity, and
+\(C^*(1,S)\) when the ambient identity is included among the generators.
+These are the closures of the corresponding algebraic *-algebras.
+In a unital \cstar, \(1^*=1\) because \(1^*\) is also an identity, and
+\(\|1\|^2=\|1\|\), so \(\|1\|=1\).
+\begin{proposition}\label{ch1:unit002}
   If \(a\) is an element of a \(C^*\)-algebra \(A\), then \(\|a\|=\|a^*\|\).
 \end{proposition}
 \begin{proof}
+  The assertion is immediate for \(a=0\). Otherwise,
   \(\|a\|^2=\|a^*a\|\leq\|a^*\|\|a\|\) so \(\|a\|\leq\|a^*\|\).\\
   \(\|a^*\|^2=\|aa^*\|\leq\|a\|\|a^*\|\) so \(\|a^*\|\leq\|a\|\).
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{ch1:unit003}
   Let \(A\) be a \(C^*\)-algebra.  
   \begin{enumerate}
     \item An element \(a\) is \textnormal{self-adjoint} if \(a^*=a\). We denote the subset of self-adjoint elements of \(A\) by \(A_{sa}\). 
@@ -151,6 +177,40 @@ operator algebras and finite-dimensional matrix algebras.  The following
 examples provide the concrete models to which the general theory will
 repeatedly return.
 
+\begin{example}\label{ex:BasicFunctionAlgebras}
+  If \(X\) is locally compact Hausdorff, \(C_0(X)\) denotes the continuous
+  complex functions vanishing at infinity: for every \(\epsilon>0\),
+  \(\{x:|f(x)|\ge\epsilon\}\) is compact. Pointwise operations, complex
+  conjugation and \(\|f\|_\infty=\sup_x|f(x)|\) make it a \cstar.
+  Indeed these functions are bounded; sums and products again vanish at
+  infinity, and the same is true of conjugates. A uniformly Cauchy sequence
+  converges uniformly to a continuous function. Its limit vanishes at
+  infinity, because if \(\|f-f_n\|_\infty<\epsilon/2\), its
+  \(\epsilon\)-level set is a closed subset of the compact
+  \(\epsilon/2\)-level set of \(f_n\). Thus the space is complete.
+  Finally \(\|\overline f f\|_\infty=\|f\|_\infty^2\).
+  If \(X\) is compact, this is \(C(X)\); for \(X\ne\varnothing\), its
+  identity is the constant function \(1\).
+\end{example}
+\begin{example}\label{ex:BasicOperatorAlgebras}
+  For a complex Hilbert space \(\mathcal H\), the bounded operators
+  \(\mathcal B(\mathcal H)\), with composition, the adjoint and the operator
+  norm, form a \cstar. We use inner products linear in the first variable.
+  The Hilbert-space representation theorem
+  (Theorem~\ref{thm:AppendixRieszHilbert}) gives the adjoint through
+  \(\langle T\xi,\eta\rangle=\langle\xi,T^*\eta\rangle\).
+  It implies \((ST)^*=T^*S^*\), \(T^{**}=T\), and
+  \(\|T^*\|=\|T\|\), by taking the supremum of
+  \(|\langle T\xi,\eta\rangle|\) over unit vectors.
+  Hence \(\|T^*T\|\le\|T\|^2\), while
+  \(\|T\xi\|^2=\langle T^*T\xi,\xi\rangle\le\|T^*T\|\)
+  for \(\|\xi\|\le1\) proves the reverse inequality.
+  An operator-norm Cauchy sequence \(T_n\) has pointwise limits
+  \(T\xi=\lim_nT_n\xi\); these define a bounded linear operator, and
+  \(\|T_n-T\|\le\sup_{m\ge n}\|T_n-T_m\|\to0\).
+  This proves completeness. For \(\mathcal H=\mathbb C^n\), \(n\ge1\),
+  this gives \(M_n(\mathbb C)\) with conjugate transpose and its operator norm.
+\end{example}
 \begin{example}\label{example:125}
   Suppose that \(A\) and \(B\) are \cstars, we form their direct
   sum
@@ -168,8 +228,17 @@ repeatedly return.
   \[
     \|(a_n)\|=\sup_n\|a_n\|.
   \]
+  Sums, products and adjoints preserve the condition \(\|a_n\|\to0\),
+  by the triangle inequality, boundedness of convergent sequences and
+  isometry of the involution. A Cauchy sequence in the supremum norm
+  converges coordinatewise, and the Cauchy estimate gives uniform
+  convergence to the resulting sequence. Its tail tends to zero by
+  comparison with the tail of one approximant. This proves completeness.
+  Finally \(\sup_n\|a_n^*a_n\|=(\sup_n\|a_n\|)^2\).
+  The same coordinatewise arguments prove all these assertions for
+  finite direct sums.
 \end{example}
-\begin{example}
+\begin{example}\label{ch1:unit007}
 The algebra \(\mathbb C^2\), equipped with coordinatewise operations and the norm
 \[
 \|(z,w)\|=\max\{|z|,|w|\},
@@ -177,1153 +246,64 @@ The algebra \(\mathbb C^2\), equipped with coordinatewise operations and the nor
 is a unital \cstar.
 \end{example}
 
-\section{Spectrum}
-The spectrum replaces the set of eigenvalues when an operator acts on an
-infinite-dimensional space or when no representation has yet been chosen.
-Its elementary properties are the starting point for functional calculus.
 
-\begin{lemma}
-  \begin{enumerate}
-    \item If \(a\) is an element of a unital Banach algebra \(A\) and \(\|a-1\|<1\), then \(a\) is invertible.
-    \item The set of invertible elements of \(A\) is open.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  Let \(b=\sum_{n=0}^{\infty}{(1-a)}^n\). The series is Cauchy (proof in the exercise) thus it converges to some element.
-  \[
-    ab=a\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n=(1-(1-a))\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n
-  \]
-  Applying the finite geometric-series identity, for any \(N\),
-  \[
-    (1-r)\sum_{n=0}^{N}r^n=1-r^{N+1}
-  \]
-  substituting \(1-a=r\) we obtain
-  \[
-    ab=\lim_{N\rightarrow\infty}1-{(1-a)}^{N+1}=1.
-  \]
-  A similar argument shows \(ba = 1\) and so \(a\) is invertible.\par
-  If \(a\) is invertible, the map \(b \mapsto ab\) is a homeomorphism of \(A\), which
-  preserves the set of invertibles. It also maps the unit to \(a\), so the conclusion
-  follows from the first part.
-\end{proof}
-\begin{definition}
-  Let \(A\) be a unital algebra and let \(a\) be an element of \(A\). The \textnormal{spectrum} of \(a\) is 
-  \[
-    \operatorname{spec}(a) = \{\lambda\in\mathbb{C}\mid\lambda 1-a\text{ is not invertible}\}
-  \]
-  The \textnormal{spectral radius} of \(a\) is
-  \[
-    r(a)=\sup\{\left\lvert \lambda\right\rvert \mid\lambda\in \operatorname{spec}(a)\}
-  \]
-  which is defined provided the spectrum is non-empty, allowing the possibility of \(r(a)=\infty\).
-\end{definition}
-\begin{remark}
-  Let us consider for the moment the \(C^*\)-algebra \(M_n(\mathbb{C})\), where
-  \(n\) is some fixed positive integer. Recall the following classical result from linear algebra,
-  that the following four conditions on an element \(a\) of \(M_n(\mathbb{C})\) are equivalent:
-  \begin{enumerate}
-    \item \(a\) is invertible,
-    \item \(a: \mathbb{C}^n\rightarrow\mathbb{C}^n\) is injective,
-    \item \(a: \mathbb{C}^n\rightarrow\mathbb{C}^n\) is surjective,
-    \item \(\det(a)\neq 0\).
-  \end{enumerate}
-  This fact allows us to compute the spectrum of the element \(a\) simply by finding
-  the zeros of \(\det(\lambda-a)\), which (conveniently) is a polynomial of degree \(n\).\\
-  The remark we make now is that in the \(C^*\)-algebra \(\mathcal{B}(\mathcal{H})\), such a result fails
-  in general when \(\mathcal{H}\) is not finite-dimensional. First of all, the determinant
-  function simply fails to exist and while the first condition implies the next
-  two, any other implication between the first three doesn't hold.
-\end{remark}
-\begin{theorem}\label{theorem:134}
-  Let \(A\) be a unital Banach algebra. The spectrum of any element is non-empty and compact.
-\end{theorem}
-\begin{theorem}\label{theorem:135}
-  Let \(a\) be an element of a unital Banach algebra \(A\). The sequence \(\|a^n\|^{1/n}\)
-  is bounded by \(\|a\|\) and has limit \(r(a)\). In particular,
-  \(r(a)\) is finite and \(r(a) \leq \|a\|\).
-\end{theorem}
-\begin{proof}
-  See \cite[Theorem 1.2.7]{MGJ90}.
-\end{proof}
-\begin{theorem}\label{theorem:136}
-   Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\). Then \(\|a\| =r(a)\).
-\end{theorem}
-\begin{proof}
-  As \(a\) is self-adjoint, we have that \(\|a^2\|=\|a^*a\|=\|a\|^2\). 
-  By induction, we have that for every integer \(k\), \(\|a\|^{2^k}=\|a^{2^k}\|\). 
-  Since the limit exists by Theorem \ref{theorem:135}, it agrees with the limit of every subsequence.
-  \[
-    r(a)=\lim_{n\rightarrow\infty}\|a^n\|^{1/n}=\lim_{k\rightarrow\infty}\|a^{2^k}\|^{2^{-k}}=\|a\|
-  \]
-\end{proof}
-\begin{corollary}\label{cor:137}
-  Let \(A\) and \(B\) be \(C^*\)-algebras and suppose that \(\rho: A \rightarrow B\)
-  is a \(*\)-homomorphism. Then \(\rho\) is contractive; that is, \(\|\rho(a)\| \leq \|a\|\), for all
-  \(a\) in \(A\). In particular, we have \(\|\rho\|\leq 1\).
-\end{corollary}
-\begin{corollary}\label{corollary:138}
-  If \(A\) is a \cstar, then its norm is unique. That is, if
-  a *-algebra possesses a norm in which it is a \cstar, then it possesses only one such norm.
-\end{corollary}
-\begin{exercise}
-Let \(a\in A\) such that \(\|a-1\|<1\). Consider the sequence
-\[
-  s_N=\sum_{n=1}^{N}{(1-a)}^n
-\]
-and prove that it is a Cauchy sequence.
-\begin{align*}
-  \|s_N-s_M\|&=\Vert\sum_{n=1}^{N}{(1-a)}^n-\sum_{n=1}^{M}{(1-a)}^n\Vert \\
-  &=\|\sum_{n=M+1}^{N}{(1-a)}^n\|\\
-  &\leq\sum_{n=M+1}^{N}\|(1-a)\|^n\\
-  &\leq\frac{\|1-a\|^{M+1}}{1-\|1-a\|}\rightarrow 0\mbox{ as } M\rightarrow \infty 
-\end{align*}
-\end{exercise}
-\begin{exercise}
-For any real number \(t\geq0\), consider the following element of \(M_2(\mathbb{C})\):
-\[
-a =
-\left[\begin{pmatrix}
-  1&t \\ 0&1
-\end{pmatrix}\right] 
-\]
-Find the spectrum of \(a\), the spectral radius of \(a\) and the norm of \(a\).
-\[
-  \operatorname{spec}(a)=\{\lambda\in\mathbb{C}| \lambda1-a \mbox{ is not invertible}\}
-\] 
-\[
-  M=\lambda1-a = 
-  \left[\begin{pmatrix}
-    \lambda-1&-t \\ 0&\lambda-1
-  \end{pmatrix}\right] 
-\]
-\begin{align*} 
-  \det(M)&={(\lambda-1)}^2-0
-\end{align*}
-\[\operatorname{spec}(a)=\{1\}\]
-\[r(a)=1\]
-\begin{align*}
-  \|a\|&=\sqrt{\sup(|\lambda||\lambda1-a^*a\mbox{ is not invertible})}\\
-  &=\sqrt{\sup(|\lambda||\lambda1-a^*a\mbox{ is not invertible})}
-\end{align*}
-\begin{align*}
-  \lambda1-a^*a&=
-  \begin{pmatrix}
-    \lambda&0\\0&\lambda
-  \end{pmatrix}-
-  \begin{pmatrix}
-    1&0\\t&1
-  \end{pmatrix}
-  \begin{pmatrix}
-  1&t \\ 0&1
-\end{pmatrix}\\
-&=
-  \begin{pmatrix}
-    \lambda-1&-t\\-t&\lambda-t^2-1
-  \end{pmatrix}
-\end{align*}
-\begin{align*}
-  \det(\lambda1-a^*a)&=(\lambda-1)(\lambda-t^2-1)-t^2\\
-  &=\lambda^2-\lambda(t^2+2)+1
-\end{align*}
-\begin{align*}
-  \lambda_{1,2}=\frac{t^2+2\pm \sqrt{(t^2+2)^2-4}}{2}
-\end{align*}
-\begin{align*}
-  \|a\|&=\sqrt{\frac{t^2+2+ t\sqrt{t^2+4}}{2}}\\
-  &=\frac{t+\sqrt{t^2+4}}{2},
-\end{align*}
-where the last equality holds observing that:
-\[
-  \left(\frac{t+\sqrt{t^2+4}}{2}\right)^2=\frac{t^2+2+t\sqrt{t^2+4}}{2}.
-\]
-\end{exercise}
-
-\section{Commutative \texorpdfstring{\(C^*\)}{C*}-algebras}
-The Gelfand transform turns a commutative \cstar\ into an algebra of
-continuous functions on its character space.  This correspondence is the
-commutative model against which the noncommutative examples in later
-chapters will be compared.
-
-\begin{definition}
-  Let \(A\) be an algebra over \(\mathbb{C}\). We define \(\mathcal{M}(A)\) to be the set of non-zero homomorphisms to \(\mathbb{C}\).
-\end{definition}
-\begin{lemma}\label{lemma:142}
-  Let \(A\) be a unital commutative \(C^*\)-algebra and let \(\phi \) be in \(\mathcal{M} (A)\).
-\begin{enumerate}
-  \item \(\forall a\in A\), \(\phi(a)\in \operatorname{spec}(a)\).
-  \item \(\phi\) is bounded and \(\|\phi\|=1\).
-  \item \(\forall a\in A\), \(\phi(a^*)=\overline{\phi(a)}\).
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-  \(\ker(\phi)=\{\alpha\in A|\phi(\alpha)=0\}\) is an ideal:\\
-  \(\beta\in A\), \(\alpha\in\ker(\phi)\), \(\beta\alpha\in\ker(\phi)\Leftrightarrow \phi(\alpha\beta)=0\Leftrightarrow\phi(\alpha\beta)=\phi(\alpha)\phi(\beta)=0\).\\
-  Ideals do not contain invertible elements.\\
-  \(\phi(\phi(a)1_A-a)=\phi(a)\phi(1)-\phi(a)=0\), so \(\phi(a)1-a\in\ker(\phi)\). So it is not invertible.\\
-  So \(\phi(a)\in \operatorname{spec}(a)\) and \(|\phi(a)|\leq r(a)\leq\|a\|\), so \(\phi\) is bounded by \(1\). (Norm defined as \(\|\phi\|=\sup\limits_{\|a\|\leq1}(|\phi(a)|)\)).\\
-  \(\phi(1)=1\) so \(\|\phi\|\geq1\) and we conclude that \(\|\phi\|=1\).\par
-  Let \(a=b+ic\), where \(b=(a+a^*)/2\) and \(c=(ia^*-ia)/2\).\\
-  \(b^*=(a^*+a)/2=b\) and \(c^*=(-ia+ia^*)/2=c\) so \(b\) and \(c\) are self-adjoint.\\
-  Now we prove that \(\phi(b)\in\mathbb{R}\), \(\forall b\in A\) self-adjoint.\\
-  Let \(u_t=e^{ibt}\).\ \(u_t^*=e^{-ibt}=u_{-t}\). \(\|u_t u_t^*\|=\|e^{ibt}e^{-ibt}\|=\|1\|=1\). \(\|u_t\|=\|u_t^*u_t\|^{1/2}=1\).\\
-  \(\phi(u_t)=\phi(e^{ibt})=e^{it\phi(b)}\).\\
-  \(|e^{it\phi(b)}|=|\phi(u_t)|\leq\|\phi\|\|u_t\|=1\).\\
-  The inequality \(|e^{it\phi(b)}|\leq1\) \(\forall t\in\mathbb{R}\) means that \(\phi(b)\in\mathbb{R}\) because, letting \(\phi(b)=x+iy\), we have
-  \(|e^{itx}e^{-ty}|\leq1\). So we have \(e^{-ty}\leq1\).
-  \begin{itemize}
-    \item If \(y>0\) we choose \(t<0\) and \(e^{-ty}\leq1\) is false.
-    \item If \(y<0\) we choose \(t>0\) and \(e^{-ty}\leq1\) is false.
-    \item We conclude that \(y=0\) and \(\phi(b)=x\in\mathbb{R}\).
-  \end{itemize}
-  Now we have \({\phi(a^*)}={\phi{(b+ic)}^*}=\phi(b^*)-i\phi(c^*)=\overline{\phi(a)}\).
-
-\end{proof}
-\begin{lemma}
-  Let \(A\) be a unital commutative \(C^*\)-algebra. The set \(\mathcal{M}(A)\) is a weak-\(*\) compact subset of the unit ball of the dual space \(A^*\).
-\end{lemma}
-\begin{proof}  
-  \(\forall\phi\in\mathcal{M}(A)\) \(\|\phi\|=1\) so \(\mathcal{M}(A)\) is contained in the unit ball.\\
-  We need to prove that it is closed, so consider \(\phi_\alpha\rightarrow\phi\) a net in \(\mathcal{M}(A)\). We need to prove that \(\phi\) is multiplicative:\\
-  \(\phi(ab)=\lim_{\alpha}\phi_\alpha(ab)=\lim_{\alpha}\phi_\alpha(a)\phi_\alpha(b)=\lim_{\alpha}\phi_\alpha(a)\lim_{\alpha}\phi_\alpha(b)=\phi(a)\phi(b)\).\par
-  Since
-  \[
-    \phi(1)=\lim_\alpha \phi_\alpha(1)=1,
-  \]
-  we conclude that \(\phi\in\mathcal{M}(A)\). It follows that \(\mathcal{M}(A)\) is closed in the unit ball,
-  which is weak-* compact by the Banach--Alaoglu theorem
-  (Theorem~\ref{thm:AppendixBanachAlaoglu}).
-\end{proof}
-\begin{lemma}\label{lemma:144}
-  Let \(a\) be an element in a unital commutative \cstar\ \(A\).
-  Evaluation at \(a\) is a continuous map from \(\mathcal{M}(A)\) onto \(\operatorname{spec}(a)\).
-\end{lemma}
-\begin{proof}
-  Continuity is direct consequence of the definition of the weak-* 
-  topology. Secondly, for any \(\varphi\) in \(\mathcal{M}(A)\), \(\varphi(a)\) is in \(\operatorname{spec}(a)\) from Lemma \ref{lemma:142}.\par
-  Finally, we need to see that the map is onto. That is, let \(\lambda\) be in \(\operatorname{spec}(a)\). A
-  Zorn's Lemma argument shows that \(\lambda1-a\) is contained in a maximal
-  proper ideal of \(A\), say \(I\). We claim that \(I\) is closed. Its closure is clearly
-  an ideal. Moreover, it cannot contain the unit since it is invertible, the
-  invertibles are open and \(I\) contains no invertible. Thus, the closure of \(I\) is
-  also a proper ideal and hence by maximality, it is equal to \(I\). The quotient
-  \(A/I\) is then a field and also a Banach algebra, using the quotient norm. Let \(b\)
-  be any element of this Banach algebra. As its spectrum is non-empty (\ref{theorem:134}),
-  we have a complex number \(\lambda\) such that \(\lambda1 - b\) is not invertible. As we are
-  in a field, we have \(\lambda1-b = 0\). Hence, we see that every element of \(A/I\) is a
-  scalar multiple of the unit. That is, \(A/I \cong \mathbb C\). The quotient map from \(A\) to
-  \(\mathbb{C}\) is then a non-zero homomorphism which sends \(a\) to \(\lambda\), since \(\lambda1 - a\) is in
-  \(I\).  
-\end{proof}
-\begin{lemma}
-  Let \(a\) be an element in a unital, commutative \cstar,
-  \(A\), and assume that \(A\) is the Banach algebra generated by \(a\), \(a^*\) and \(1\). Then
-  evaluation at \(a\) is homeomorphism from \(\mathcal{M}(A)\) to \(\operatorname{spec}(a)\).
-\end{lemma}
-\begin{theorem}\label{theorem:146}\label{Petersen:116}
-  Let \(A\) be a commutative, unital \cstar. The function
-  sending \(a\) in \(A\) to \(\hat{a}\) in \(C(\mathcal{M}(A))\) defined by
-  \[
-    \hat{a}(\phi) = \phi(a)\text{, }\phi\in\mathcal{M}(A),
-  \]
-  is an isometric *-isomorphism from \(A\) to \(C(\mathcal{M}(A))\).
-\end{theorem}
-\begin{proof}
-  The fact that $\hat a$ is a continuous function is a simple 
-  consequence of the definition of the weak-$*$ topology. 
-  It is easy to see that the map $a \mapsto \hat a$ is a 
-  homomorphism. That it is a $*$-homomorphism is a 
-  consequence of Lemma~\ref{lemma:142}. Our next aim is 
-  to see that it is isometric. First, suppose that $a$ 
-  is self-adjoint. From Theorem~\ref{theorem:136}, we 
-  have 
-  \[ \|a\| = r(a) = \sup\{ |\phi(a)| \mid \phi \in \mathcal{M}(A)\} = \sup\{ |\hat a(\phi)| \mid \phi \in \mathcal{M}(A)\} = \|\hat a\|. \] 
-  For an arbitrary element, we then have 
-  \[ \|a\| = \|a^*a\|^{1/2} = \|\hat{a^*a}\|^{1/2} = \|\hat a^* \hat a\|^{1/2} = \|\hat a\|. \]\par 
-  We must finally show that $\hat{\cdot}$ is onto. 
-  The range is clearly a unital $*$-subalgebra. 
-  We will prove that the range separates the points of $\mathcal{M}(A)$. 
-  Assuming this for the moment, we can apply the Stone--Weierstrass Theorem, 
-  which states that a unital $*$-subalgebra of $C(\mathcal{M}(A))$ which separates points is dense. 
-  Moreover, since $\hat{\cdot}$ is isometric and $A$ is complete, 
-  the range is also closed, and we are done.\par 
-  As for the claim that the range separates the points, 
-  let $\phi \neq \psi$ be two elements of $\mathcal{M}(A)$. 
-  The fact that they are unequal means that there exists 
-  an $a$ in $A$ such that $\phi(a) \neq \psi(a)$. 
-  In other words, \[ \hat a(\phi) \neq \hat a(\psi), \] 
-  and so $\hat a$ separates $\phi$ and $\psi$.
-\end{proof}
-\begin{proposition}
-  Let \(B\) be a unital \cstar\ and let \(A\) be a commutative
-  \(C^*\)-subalgebra of \(B\) which contains the unit of \(B\). An element \(a\) of \(A\) has an
-  inverse in \(A\) if and only if it has an inverse in \(B\). In consequence, we have
-  \[
-    \operatorname{spec}_A(a) = \operatorname{spec}_B(a).
-  \]
-\end{proposition}
-\begin{definition}\label{Petersen:118}
-  Let \(B\) be a unital \cstar\ and let \(a\) be a normal element
-  of \(B\). Let \(A\) be the \(C^*\)-subalgebra of \(B\) generated by \(a\) and the unit. For each
-  \(f\) in \(C(\operatorname{spec}(a))\), we let \(f(a)\) be the unique element of \(A\) such that
-  \[
-    \phi(f(a)) = f(\phi(a)),
-  \]
-  for all \(\phi\) in \(\mathcal{M}(A)\).
-\end{definition}
-\begin{corollary}[Continuous functional calculus]\label{corollary:149}
-  Let \(B\) be a unital \cstar\ and let \(a\) be a normal element of \(B\). The map sending \(f\) to \(f(a)\) is an isometric *-isomorphism from
-  \(C(\operatorname{spec}(a))\) to the \(C^*\)-subalgebra of \(B\) generated by \(a\) and the unit. Moreover, if 
-  \[
-    f(z) = \sum_{k,l} a_{k,l}z^k\overline{z}^l
-  \]
-  is any polynomial in \(z\) and \(\overline{z}\), then
-  \[
-   f(a) =\sum_{k,l}a_{k,l}a^k{(a^*)}^l.
-  \]
-\end{corollary}
-\begin{lemma}\label{lemma:125}
-  Let \(K\) be a non-empty compact subset of \(\mathbb{R}\), and let \(f:K\rightarrow\mathbb{C}\) be a continuous function.
-  Let \(A\) be a unital \cstar, and let \(\Omega_K\) be the set of self-adjoint elements in \(A\) with spectrum contained in \(K\).
-  The function
-  \[f:\Omega_K\rightarrow A\qquad a\mapsto f(a),\]
-  is continuous.
-\end{lemma}
-\begin{proof}
-  The map \(A \rightarrow A\) given by \(a\mapsto a^n\) is continuous for every integer \(n\geq 0\) (because multiplication is continuous).
-  It follows that every complex polynomial \(f\) induces a continuous map \(A\rightarrow A\) given by \(a\mapsto f(a)\).\par
-  Now, let \(f:K\rightarrow\mathbb{C}\) be any continuous function, let \(a\) be an element in \(\Omega_K\), and let \(\epsilon>0\).
-  By the Stone-Weierstrass theorem there is a complex polynomial \(g\) such that \(|f(z)-g(z)|\leq\epsilon/3\) for every \(z\) in \(K\).
-  Find \(\delta>0\) such that \(\|g(a)-g(b)\|\leq\epsilon/3\) whenever \(b\) is an element in \(A\) with \(\|a-b\|\leq\delta\). Since
-  \[
-    \|f(c)-g(c)\|=\|(f-g)(c)\|=\sup\{|(f-g)(z)| | z\in \operatorname{spec}(c)\}\leq\epsilon/3
-  \]
-  for all \(c\) in \(\Omega_K\), it follows that \(\|f(a)-f(b)\|\leq\epsilon\) for all \(b\) in \(\Omega_K\) with \(\|a-b\|\leq\delta\).
-\end{proof}
-\begin{corollary}\label{corollary:1410}
-  Let \(a\) be a normal element of the unital \cstar\ \(B\).
-  Then \(a\) is self-adjoint if and only if \(\operatorname{spec}(a) \subseteq\mathbb{R}\).
-\end{corollary}
-\begin{corollary}
-  Let \(A\) and \(B\) be unital \cstars\ and let \(\rho:A\rightarrow B\) be a
-  unital \(C^*\)-homomorphism. If \(a\) is a normal element of \(A\), then \(\operatorname{spec}(\rho(a)) \subseteq
-  \operatorname{spec}(a)\) and \(f(\rho(a)) = \rho(f(a))\), for any \(f\) in \(C(\operatorname{spec}(a))\).
-\end{corollary}
-
-In the non-unital case, if \(x\) is a normal element of \(A\) and
-\(f\in C_0(\operatorname{spec}(x)\setminus\{0\})\), then we denote by
-\(f(x)\) the element of \(A\) corresponding to \(f\) via the embedding of
-\(C_0(\operatorname{spec}(x)\setminus\{0\})\) into \(A\) given by \ref{Petersen:118}.
-\begin{corollary}\label{Petersen:119}
-  Let \(f\) be a continuous complex-valued function on \(\mathbb C\) vanishing at \(0\).
-  If \(\{x_n\}\) is a sequence of normal elements converging to \(x\), then
-  \[
-    f(x_n)\longrightarrow f(x).
-  \]
-\end{corollary}
-\begin{proof}
-  By the Stone--Weierstrass theorem, \(f\) can be approximated uniformly on every compact subset of \(\mathbb C\) 
-  by polynomials in \(z\) and \(\overline z\). 
-  Since such polynomials are continuous with respect to the norm topology on normal elements, 
-  the conclusion follows by approximation.
-\end{proof}
-\begin{exercise}\label{ex:142}
-  Suppose that \(X\) and \(Y\) are compact Hausdorff spaces and
-  \(\rho : C(X) \rightarrow C(Y)\) is a unital *-homomorphism.    
-  \begin{enumerate}
-    \item Prove that there exists a continuous function \(h : Y \rightarrow X\) such that
-    \(\rho(f) = f \circ h\), for all \(f\) in \(C(X)\).
-    \item Prove that this statement may be false if \(\rho\) is not unital.
-    \item Give a necessary and sufficient condition on \(h\) for \(\rho\) to be injective.
-    \item Give a necessary and sufficient condition on \(h\) for \(\rho\) to be surjective.
-  \end{enumerate}
-\end{exercise}
-\begin{exercise}
-  Let \(B\) be the \cstar\ of bounded functions on \([0,1]\) (with the supremum norm). 
-  Let \(Q = \{k2^{-n} | k \in \mathbb{Z},n \geq 0\}\cap [0,1)\).
-  \begin{enumerate}
-    \item Let \(\mathcal{A}\) be the linear span of all functions of the form \(\chi_{[s,t)},\chi_{[t,1]}\), where
-    \(s, t\) are in \(Q\). Prove that \(\mathcal{A}\) is a \cstar.
-    \item Let \(A\) be the closure of \(\mathcal{A}\) in the supremum norm, which is a \cstar.
-    Prove that \(A\) contains \(C[0,1]\).
-    \item Prove that for all \(f\) in \(A\) and \(s\) in \(Q\),
-    \[
-      \lim_{x\rightarrow s^+}f(x)\mbox{, }\lim_{x\rightarrow s^-}f(x)
-    \]
-    both exist.
-    \item Let \(h : \mathcal{M}(A) \rightarrow [0,1]\) be the map given in the last exercise and the
-    inclusion \(C[0,1] \subseteq A\). Describe \(\mathcal{M}(A)\) and \(h\).
-  \end{enumerate}
-\end{exercise}
-\begin{exercise}
-  Let \(B\) be a unital \cstar\ and suppose \(a\) is a self-adjoint
-  element and \(\frac{1}{4}>\epsilon > 0\) such that \(\|a-a^2\| < \epsilon\).
-  \begin{enumerate}
-    \item Let \(f(x) = x-x^2\). Prove that
-    \[
-      |f(x)| \geq \min\{ \frac{|x|}{2},\frac{1-x}{2}\}
-    \]
-    for all \(x\) in \(\mathbb{R}\).
-    \item Prove that \(\operatorname{spec}(a) \subseteq [-2 \epsilon,2\epsilon ] \bigcup  [1-2\epsilon ,1+2\epsilon ]\).
-    \item Find a continuous function \(g\) on \(\operatorname{spec}(a)\) with values in \(\{0,1\}\) such that
-    \(|g(x) -x| < 2\epsilon\), for all x in \(\operatorname{spec}(a)\). Also explain why there is no such
-    function if \(\operatorname{spec}(a)\) is replaced by \([0,1]\).
-    \item Prove that there is a projection \(p\) in \(B\) such that \(\|a-p\| < 2\epsilon\).
-  \end{enumerate}
-\end{exercise}
-
-\section{Further consequences of the \texorpdfstring{\(C^*\)}{C*}-condition}
-We now collect three structural consequences of the \(C^*\)-identity.  The
-first strengthens the fact that every *-homomorphism between \cstars\ is a
-contraction (Corollary~\ref{cor:137}): if the map is injective, then it is
-actually isometric.
-\begin{lemma}\label{lemma:151}
-  Let \(A\) and \(B\) be unital \cstars\ and \(\rho: A \rightarrow B\) be an
-  injective, unital *-homomorphism. Then for any normal element \(a\) in \(A\), we
-  have \(\operatorname{spec}(a) = \operatorname{spec}(\rho(a))\).
-\end{lemma}
-\begin{proof}
-  As \(\rho\) maps invertible elements to invertible elements, it is clear that
-  \(\operatorname{spec}(\rho(a)) \subseteq \operatorname{spec}(a)\).\\
-  Let us suppose that the containment \(\operatorname{spec}(\rho(a)) \subseteq \operatorname{spec}(a)\) is proper.
-  Then we may find a non-zero continuous function \(f\) defined on \(\operatorname{spec}(a)\) whose
-  restriction to \(\operatorname{spec}(\rho(a))\) is zero. Then we have \(f(a)\neq 0\) while, using Corollary \ref{corollary:149}, we have
-  \[
-    \rho(f(a)) = f(\rho(a)) = 0
-  \]
-  since \(f|_{\operatorname{spec}(\rho(a))} = 0\). This contradicts the hypothesis that \(\rho\) is injective.
-\end{proof}
-\begin{theorem}\label{theorem:152}
-  If \(A\) and \(B\) are unital \cstars\ and \(\rho : A \rightarrow B\) is an
-  injective, unital *-homomorphism, then \(\rho\) is an isometry; that is, \(\|\rho(a)\| = \|a\|\), for
-  all \(a\) in \(A\).
-\end{theorem}
-\begin{proof}
-  The equality \(\|\rho(a)\| = \|a\|\) for a self-adjoint element \(a\) follows from
-  Theorem \ref{theorem:136} and Lemma \ref{lemma:151}. For arbitrary \(a\), we have
-  \[
-    \|a\|^2 = \|a^*a\| = \|\rho(a^*a)\| = \|{\rho(a)}^*\rho(a)\| = \|\rho(a)\|^2
-  \]
-  and we are done.
-\end{proof}
-\begin{theorem}\label{theorem:153}
-  Let \(B\) be a unital \cstar\ and let \(A\) be a \(C^*\)-subalgebra
-  of \(B\) containing its unit. If \(a\) is any element of \(A\), then its spectrum in \(B\)
-  coincides with its spectrum in \(A\).
-\end{theorem}
-\begin{proof}
-  It suffices to show that if \(a\) is any element of \(A\) which has an inverse
-  in \(B\), then that inverse actually lies in \(A\). In the case that \(a\) is normal, this
-  follows from Lemma \ref{lemma:151} applied to the inclusion map of \(A\) in \(B\).\\
-  For arbitrary \(a\), if \(a\) is invertible, then so is \(a^*\) (its inverse is \({(a^{-1})}^*)\) and
-  hence \(a^*a\) is also invertible. As \(a^*a\) is self-adjoint and hence normal and
-  since it clearly lies in \(A\), \({(a^*a)}^{-1}\) also lies in \(A\). Then we observe 
-  \(a^{-1} = {(a^*a)}^{-1}(a^*a)a^{-1} = {(a^*a)}^{-1}a^*\) 
-  which obviously lies in \(A\).
-\end{proof}
-\begin{corollary}\label{corollary:154}
-  Let \(a\) be a normal element of a unital \cstar\ \(B\). For
-  any continuous function \(f\) on \(\operatorname{spec}(a)\), we have \(\operatorname{spec}(f(a)) = f(\operatorname{spec}(a))\).
-  That is, the spectrum of \(f(a)\) is simply the range of \(f\).
-\end{corollary}
-\begin{proof}
-  We have already noted the fact that for any compact Hausdorff space
-  \(X\) and for any \(f\) in \(C(X)\), the spectrum of \(f\) is simply the range of \(f\), \(f(X)\).
-  We apply this to the special case of \(f\) in \(C(\operatorname{spec}(a))\) to see that the spectrum of
-  \(f\) is \(f(\operatorname{spec}(a))\). Since the map from \(C(\operatorname{spec}(a))\) to the \cstar\ generated
-  by \(a\) is an isomorphism and it carries \(f\) to \(f(a)\) (by definition), we see that
-  \(\operatorname{spec}(f) = \operatorname{spec}(f(a))\). The conclusion follows from the fact that the spectrum
-  of \(a\) is the same in the \cstar\ \(B\) as it is in the \(C^*\)-subalgebra.
-\end{proof}
-\begin{exercise}
-  Show that Theorem \ref{theorem:153} is false if \(A\) and \(B\) are simply
-  algebras over \(\mathbb{C}\). In fact, find a maximal counter-example: \(A \subseteq B\) such
-  that for every element \(a\) of \(A\) (which is not a multiple of the identity), its
-  spectrum in \(A\) is \textit{as different as possible} from its spectrum in \(B\).
-\end{exercise}
-
-\section{Positivity}
-Positivity equips the self-adjoint part of a \cstar\ with an order compatible
-with its algebraic and spectral structure.  The positive and negative parts
-of a self-adjoint element will also underlie positive functionals and traces.
-
-\begin{lemma}\label{lemma:161}
-  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\).
-  \begin{enumerate}
-    \item  Let \(f(x) = \max{\{x,0\}}\) and \(g(x) = \max{\{-x,0\}}\), for \(x \in \mathbb{R}\). Then
-    \(f(a),g(a)\) are both positive. We have
-    \begin{align*}
-      a &= f(a)-g(a),\\
-      af(a) &= f(a)^2,\\
-      ag(a) &= -g(a)^2,\\
-      f(a)g(a) &= 0.
-    \end{align*}
-    \item If \(\operatorname{spec}(a) \subseteq [0,\infty)\), then \(a\) is positive.
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  It is clear that \(f\) and \(g\) are continuous functions on the spectrum of
-  \(a\), each is real-valued, 
-  \(f(x) - g(x) = x\mbox{, }xf(x) = {f(x)}^2\mbox{, }xg(x) = -{g(x)}^2\mbox{ and }f(x)g(x) = 0\), 
-  for all \(x\) in \(\mathbb{R}\). Corollary \ref{corollary:149} then implies that \(f(a),g(a)\)
-  are self-adjoint elements of \(A\), satisfying the desired equations. Since \(f(x)\)
-  is positive, it has a square root and it follows that \(f(a) = {(\sqrt{f(a)})}^2 =
-  {(\sqrt{f(a)})}^*(\sqrt{f(a)})\) is positive. The same argument shows \(g(a)\) is positive.
-  For the second statement, it suffices to notice in the proof above that if
-  \(\operatorname{spec}(a) \subseteq [0,\infty)\), then \(g(a) = 0\).
-\end{proof}
-\begin{lemma}\label{lemma:162}
-  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\). The
-  following are equivalent.
-  \begin{enumerate}
-    \item \(\operatorname{spec}(a) \subseteq [0,\infty)\).
-    \item For all \(t \geq \|a\|\), we have \(\|t-a\| \leq t\).
-    \item For some \(t \geq \|a\|\), we have \(\|t-a\| \leq t\).
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  Since the spectrum of \(a\) is a subset of the reals and the spectral radius
-  of \(a\) is its norm, \(\operatorname{spec}(a) \subseteq [-\|a\| , \|a\| ]\). We consider the function \(f_t(x) = t-x\),
-  for values of \(t \geq \|a\|\). The function is positive and monotone decreasing on
-  \([-\|a\| , \|a\| ]\). Hence, the norm of the restriction of \(f_t\) to the spectrum of \(a\) is
-  just its value at the infimum of \(\operatorname{spec}(a)\). In view of Corollary \ref{corollary:149}, \(\|t-a\|\) is
-  also the value of \(f_t\) at the infimum of \(\operatorname{spec}(a)\). Finally, notice that \(f_t(x) \leq t\)
-  if and only if \(x \geq 0\). Putting this together, we see that the minimum of
-  \(\operatorname{spec}(a)\) is negative if and only if \(\|t - a\| > t\). Taking the negations of both
-  statements, \(\operatorname{spec}(a) \subseteq [0,\infty)\) if and only if \(\|t - a\| \leq t\). This holds for all
-  \(t \geq \|a\|\).
-\end{proof}
-\begin{proposition}\label{prop:163}
-  If \(a\) and \(b\) are self-adjoint elements of the unital \cstar\ \(A\) and \(\operatorname{spec}(a),\operatorname{spec}(b) \subseteq [0,\infty)\), 
-  then \(\operatorname{spec}(a + b) \subseteq [0,\infty)\).
-\end{proposition}
-\begin{proof}
-  Let \(t = \|a\| + \|b\|\) which is evidently at least \(\|a+b\|\). Then we have
-  \begin{align*}
-    \|t -(a+b)\| &= \|( \|a\| -a)+( \|b\| -b)\|\\
-    &\leq \|( \|a\| -a)\| + \|( \|b\| -b)\|\\
-    &\leq \|a\| + \|b\|\\
-    &= t,
-  \end{align*}
-  where we have used the last lemma in moving from the second line to the
-  third. The conclusion follows from another application of the last lemma.
-\end{proof}
-\begin{lemma}\label{lemma:164}
-  Let \(a,b\) be two elements of a unital algebra \(A\). Then we have
-  \(\operatorname{spec}(ab) \setminus \{0\} = \operatorname{spec}(ba) \setminus \{0\}\).
-\end{lemma}
-\begin{proof}
-  It clearly suffices to prove that if \(\lambda\) is a non-zero complex number
-  such that \(\lambda - ab\) is invertible, then \(\lambda - ba\) is invertible also. 
-  Consider \(x = \lambda^{-1} +\lambda^{-1}b(\lambda-ab)^{-1}a\). We see that
-  \begin{align*}
-    x(\lambda -ba) &= (\lambda^{-1}+\lambda^{-1}b(\lambda-ab)^{-1}a)(\lambda-ba)\\
-    &= 1-\lambda^{-1}ba+\lambda^{-1}b(\lambda-ab)^{-1}(\lambda a-aba)\\
-    &= 1-\lambda^{-1}ba+\lambda^{-1}b(\lambda-ab)^{-1}(\lambda-ab)a\\
-    &= 1-\lambda^{-1}ba+\lambda^{-1}ba\\
-    &= 1.
-  \end{align*}
-  A similar computation which we omit shows that \((\lambda - ba)x = 1\) and we are
-  done.
-\end{proof}
-\begin{theorem}\label{theorem:165}
-  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\).
-  Then \(a\) is positive if and only if \(\operatorname{spec}(a) \subseteq [0,\infty)\).
-\end{theorem}
-\begin{proof}
-  The \textit{if} direction has already been done in Lemma~\ref{lemma:161}. Let us now
-  assume that \(a = b^*b\), for some \(b\) in \(A\). Using the notation of \ref{lemma:161}, consider
-  \(c = bg(a)\). Then we have \(c^*c = g(a)b^*bg(a) = g(a)ag(a) = -{g(a)}^3\). Write
-  \(c = d+ie\), where \(d,e\) are self-adjoint elements of \(A\). A simple computation
-  shows that
-  \[
-    cc^* = d^2 +e^2 +i(ed - de) = 2d^2 +2e^2 +{g(a)}^3.
-  \]
-  because \(c^*c=d^2+e^2+i(de-ed)\).\\
-  As the functions \(x^2\) and \({g(x)}^3\) are positive, it follows from Corollary~\ref{corollary:154}
-  that each of \(d^2,e^2\) and \({g(a)}^3\) has spectrum contained in \([0,\infty)\). By Proposition~\ref{prop:163}, 
-  so does \(cc^*\). On the other hand, again using Corollary~\ref{corollary:154}, we have
-  \(\operatorname{spec}(c^*c) = \operatorname{spec}(-{g(a)}^3) \subseteq (-\infty,0]\).
-  We now appeal to Lemma \ref{lemma:164} (using \(a = c,b = c^*\)) to conclude that
-  \(\operatorname{spec}(c^*c) = \operatorname{spec}(cc^*) = \{0\}\). But this means that \(-{g(a)}^3 = c^*c = 0\) and it
-  follows that \(g(a) = 0\). This implies that the restriction of \(g\) to the spectrum
-  of \(a\) is zero, which means \(\operatorname{spec}(a) \subseteq [0,\infty)\) and we are done.
-\end{proof}
-\begin{corollary}
-  If \(a\) is a normal element in a unital \cstar\ \(B\) and \(f\)
-  is a real-valued function on \(\operatorname{spec}(a)\), then \(f(a)\) is self-adjoint. Similarly, if \(f\)
-  is positive, then \(f(a)\) is positive.
-\end{corollary}
-\begin{proof}
-  We know that \(\operatorname{spec}(f(a)) = f(\operatorname{spec}(a))\) from Corollary~\ref{corollary:154}. Moreover,
-  since \(f(a)\) lies in the \cstar\ generated by \(a\) and the unit, which
-  is commutative, it itself is normal. The two statements now follow from Corollary~\ref{corollary:1410}
-  and Theorem~\ref{theorem:165}.
-\end{proof}
-
-\begin{lemma}\label{Petersen:131}
-  In the following conditions, when \(A\) is non-unital, \(1\) denotes the identity of the unitization \(\tilde A\),
-  whose construction is given in Section~\ref{sec:adjoiningUnit}.
-  The following four conditions on an element \(x\) in \(A\) are equivalent:
-  \begin{enumerate}
-    \item \(x\) is normal and \(\operatorname{spec}(x)\subset\mathbb{R}_+\);
-    \item \(x=y^2\) with \(y\) in \(A_{sa}\);
-    \item \(x=x^*\) and \(\|t1-x\|\leq t\) for any \(t\geq\|x\|\);
-    \item \(x=x^*\) and \(\|t1-x\|\leq t\) for some \(t\geq\|x\|\).
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \begin{itemize}
-    \item \((1)\Rightarrow(2)\). Using \ref{Petersen:118}, we set \(y=x^{1/2}\) and have \(y^2=x\).
-    \item \((2)\Rightarrow(1)\). Embedding \(x\) and \(y\) in a commutative \(C^*\)-subalgebra, we see that \(x=x^*\) and \(\operatorname{spec}(x)\subset\mathbb{R}_+\).
-    \item \((1)\Rightarrow(3)\). From \ref{Petersen:116} we have \(\|z\|=\sup\{|\lambda| | \lambda\in \operatorname{spec}(z)\}\) for each normal element \(z\) of \(\tilde{A}\).
-      Applying this to \(t1-x\) with \(t\geq\|x\|\), we have
-      \[
-        \|t1-x\|=\sup\{|t-\lambda| | \lambda\in \operatorname{spec}(x)\}\leq t.
-      \] 
-    \item \((3)\Rightarrow(4)\). It is immediate.
-    \item \((4)\Rightarrow(1)\). If \(\lambda\in \operatorname{spec}(x)\), then \(t-\lambda\in \operatorname{spec}(t1-x)\), whence
-      \[
-        |t-\lambda|\leq\|t1-x\|\leq t.
-      \]
-      Therefore \(\lambda\geq 0\).
-  \end{itemize}
-\end{proof}
-
-\begin{theorem}\label{Petersen:133}
-  The set \(A_+\) is a closed real cone in \(A_{sa}\), and \(x \in A_+\) if and only if \(x =y^* y\) for
-  some \(y\) in \(A\).
-\end{theorem}
-\begin{proof}
-  From \ref{Petersen:131} (3) it is clear that \(A_+\) is a closed subset of \(A_{sa}\) stable under
-  multiplication with positive scalars. To prove that \(A_+\) is a cone, take \(x\) and \(y\) in
-  \(A_+\). By \ref{Petersen:131} (3) we have
-  \begin{align*}
-    \|(\|x\|+\|y\|)1-(x +y)\|&=\|(\|x\|1-x)+(\|y\|1-y)\|\\
-    &\leq\|\|x\|1-x\|+\|\|y\|1-y\|\leq\|x\|+\|y\|,
-  \end{align*}
-  whence \(x +y \in A_+\) by \ref{Petersen:131} (4) since \(\|x\|+\|y\|\geq\|x +y\|\).\par
-  Assume now that \(x = y^* y\). Then \(x = x^*\), so that \(x = x_+ - x_-\) by \ref{Petersen:118}.
-  Moreover,
-  \[
-  (yx_-^{1/2})^*(y x^{1/2}_-)=x^{1/2}_- (x_+-x_-)x^{1/2}_-=-x_-^2\in -A_+.
-  \]
-  Put \(yx^{1/2}_-=a+ib\) with \(a\) and \(b\) in \(A_{sa}\). Then
-  \[
-    (yx^{1/2}_- )(yx^{1/2}_- )^*=
-    2(a^2+b^2)-(yx^{1/2}_-)^*(yx_-^{1/2}) \in A_+.
-  \]
-  since \(A_+\) was a cone. But, zero apart, the spectrum of a product does not depend
-  on the order of the factors (A.1, Appendix), whence
-  \[
-    \operatorname{spec}(x^2_-) \subset \mathbb{R}_+ \cap -\mathbb{R}_+ =\{0\},
-  \]
-  so that \(x_- =0\) and \(x \geq 0\).
-\end{proof}
-
-\begin{proposition}\label{Petersen:135}
-  If \(0\leq x\leq y\), then \(a^* x a\leq a^* ya\) for each \(a\) in \(A\). Further, \(\|x\|\leq\|y\|\).
-\end{proposition}
-\begin{proof}
-  Since \(y-x=b^* b\), from \ref{Petersen:133} we have \(a^* ya-a^* xa={(ba)}^*(ba)\in A_+\).\par
-  Adjoining a unit to \(A\), we have \(y\leq\|y\|1\) from spectral theory. Then \(x\leq\|y\|1\), whence \(\|x\|\leq\|y\|\).
-\end{proof}
-
-\begin{proposition}\label{Petersen:136}
-  If \(1 \in A\) and \(x\) and \(y\) are invertible elements in \(A_+\) with \(x \leq y\), then \(y^{-1} \leq x^{-1}\).
-\end{proposition}
-\begin{proof}
-  From \ref{Petersen:135} we have \(y^{-1/2}x y^{-1/2} \leq 1\), whence \(\|x^{1/2} y^{-1/2}\| \leq 1\), and
-  thus \(\|x^{1/2}y^{-1} x^{1/2}\| \leq 1\), which implies that \(x^{1/2}y^{-1} x^{1/2} \leq 1\). By \ref{Petersen:135} 
-  \(y^{-1} \leq x^{-1/2} 1 x^{-1/2} = x^{-1}\).
-\end{proof}
-
-\begin{definition}
-  We say that a continuous real function \(f\) on an interval in \(\mathbb{R}\) is
-  \textnormal{operator monotone (increasing)} if \(x\leq y\) implies \(f(x)\leq f(y)\)
-  whenever the spectra of \(x\) and \(y\) belong to the interval of definition for \(f\).
-\end{definition}
- 
-\begin{proposition}\label{Petersen:137}
-  For each \(\alpha>0\), define \(f_\alpha\) on \(]-1/\alpha,\infty[\) by
-  \[
-    f_\alpha(t)={(1+\alpha t)}^{-1}t={[1-{(1+\alpha t)}^{-1}]}/\alpha.
-  \]
-  Since the process of taking inverses is operator monotone decreasing by \ref{Petersen:136},
-  it is easy to see that \(f_\alpha\) is operator monotone increasing on \(]-1/\alpha,\infty[\).
-  The family of functions \(\{f_\alpha\}\) is further used repeatedly. Note that \(f_\alpha(t)\leq\min\{t,1/\alpha\}\),
-  with strict inequality when \(t\neq0\),
-  and that \(\lim f_\alpha(t)=t\) uniformly on compact subsets of \(\mathbb{R}\) as \(\alpha\rightarrow 0\).
-  Moreover, \(f_\alpha\geq f_\beta\) when \(\alpha\leq\beta\), and \(f_\alpha\circ f_\beta=f_{\alpha+\beta}\) on \(]-{(\alpha+\beta)}^{-1},\infty[\).
-  Finally, if \(t>0\), then \(\lim\alpha f_\alpha(t)=1\) uniformly on compact subsets of \(]0,\infty[\) as \(\alpha\rightarrow \infty\).
-\end{proposition}
-
-\begin{definition}
-  Let \(A\) be a \cstar\. A net \(\{u_\lambda| \lambda\in \Lambda\}\) in \(A_+\) with \(\|u_\lambda\|\leq 1\) for all \(\lambda\)
-  is called an \textnormal{approximate unit} for \(A\) if \(\lambda<\mu\) implies \(u_\lambda\leq u_\mu\)
-  and if \(\lim\|x(1-u_\lambda)\|=0\) for each \(x\) in \(A\).
-  Then, of course, \(\lim\|(1-u_\lambda)x\|=0\) as well.
-\end{definition}
-\begin{theorem}\label{Petersen:142}
-  Each \cstar\ contains an approximate unit.
-\end{theorem}
-\begin{proof}
-  Consider the set \(\Lambda\) of elements \(u\) in \(A_+\) such that \(\|u\|< 1\).
-  we claim that \(\Lambda\) is an increasing net in the partial ordering on \(A_{sa}\).
-  To see this, take \(u\) and \(v\) in \(\Lambda\).
-  Then the elements \(a={(1-u)}^{-1}u\) and \(b={(1-v)}^{-1}v\)
-  belong to \(A_+\) by \ref{Petersen:119}.
-  Set \(w={(1+a+b)}^{-1}(a+b)\). Then \(w\in \Lambda\). By \ref{Petersen:137} we have
-  \[
-    w=f_1(a+b)\geq f_1(a)={[1+{(1-u)}^{-1}]}^{-1}[{(1-u)}^{-1}u]=u,
-  \]
-  and similarly \(w\geq v\), which proves that \(\Lambda\) is an increasing net in \(A_+\).\par
-  To show that \(\Lambda\) is an approximate unit, it suffices to prove that the net 
-  \(\{\|x(1-u)x\| | u\in\Lambda\}\), which is decreasing by \ref{Petersen:135}, converges to zero for each \(x\) in \(A_+\), since
-  \[
-    \|(1-u)x\|^2=\|x(1-u)^2 x\|\leq\|x(1-u)x\|,
-  \]
-  and \(A\) is linearly spanned by \(A_+\).\par
-  With \(f_\alpha\) as in \ref{Petersen:137}, note that \(\alpha f_\alpha(x)\in\Lambda\) and that
-  \[
-    x(1-\alpha f_\alpha(x))x=(1+\alpha x)^{-1}x^2\leq \alpha^{-1}x,
-  \]
-  whence \(\|x(1-\alpha f_\alpha(x))x\|\leq\alpha^{-1}\|x\|\), which tends to zero as \(\alpha\rightarrow\infty\).
-\end{proof}
-\begin{lemma}\label{Petersen:144}
-  Let \(x,y\) and \(a\) be elements of a \cstar\ \(A\) such that \(a\geq 0\) and \(x^* x\leq a^\alpha\), \(y y^*\leq a^\beta\)
-  with \(\alpha+\beta>1\). Then the sequence with elements \(u_n=x{[(1/n)+a]}^{-1/2}y\) is norm
-  convergent to an element \(u\) in \(A\) with \(\|u\|\leq\|a^{(\alpha+\beta-1)/2}\|\).
-\end{lemma}
-\begin{proof} 
-  Put \(d_{nm}={[(1/n)+a]}^{-1/2}-{[(1/m)+a]}^{-1/2}\). Then
-  \begin{align*}
-    \|u_n-u_m\|^2&=\|xd_{nm}y\|^2= \|y^* d_{nm}x^* x d_{nm}y\|\\
-    &\leq\|y^* d_{nm}a^\alpha d_{nm}y\|=\|a^{\alpha/2}d_{nm}y\|^2\\ 
-    &=\|a^{\alpha/2}d_{nm}yy^* d_{nm}a^{\alpha/2}\|\\
-    &\leq \|a^{\alpha/2}d_{nm}a^\beta d_{nm}a^{\alpha/2}\|=\|d_{nm}a^{(\alpha+\beta)/2}\|^2.
-  \end{align*}
-  From spectral theory we see that the sequence \(\{{[(1/n)+a]}^{-1/2}a^{(\alpha+\beta)/2}\}\)
-  is increasing and thus by Dini's theorem uniformly convergent to \(a^{(\alpha+\beta-1)/2}\).
-  Consequently, \(\|d_{nm}a^{(\alpha+\beta)/2}\|\rightarrow 0\), so that \(\{u_n\}\)
-  is norm convergent to an element \(u\) in \(A\). Reasoning as above, we have
-  \[
-    \|u_n\|=\|x{[(1/n)+a]}^{-1/2}y\|\leq\|a^{\alpha/2}{[(1/n)+a]}^{-1/2}a^{\beta/2}\|\leq\|a^{(\alpha+\beta-1)/2}\|,
-  \]
-  which shows that \(\|u\|\leq\|a^{(\alpha+\beta-1)/2}\|\).
-\end{proof}
-\begin{proposition}\label{Petersen:145}
-  Let \(x\) and \(a\) be elements in a \cstar\ \(A\) such that \(a\geq 0\) and \(x^* x\leq a\).
-  If \(0<\alpha<\frac{1}{2}\), then there is an element \(u\) in \(A\) with \(\|u\|\leq\|a^{1/2-\alpha}\|\)
-  such that \(x=u a^\alpha\).
-\end{proposition}
-\begin{proof}
-  Define \(u_n=x{[(1/n)+a]}^{-1/2}a^{1/2-\alpha}\). From \ref{Petersen:144}
-  we see that \(\{u_n\}\) is convergent to an element \(u\) in \(A\) with
-  \[
-    \|u\|\leq\|a^{\frac{1}{2}(1+1-2\alpha-1)}\|=\|a^{\frac{1}{2}-\alpha}\|.
-  \]
-  Furthermore,
-  \begin{align*}
-    \|x-u_n a^\alpha\|^2&=\|x(1-{[(1/n)+a]}^{-1/2}a^{1/2})\|^2\\
-    &\leq\|a^{1/2}(1-{[(1/n)+a]}^{-1/2}a^{1/2})\|^2\rightarrow 0
-  \end{align*}
-  as \(n\rightarrow\infty\) by spectral theory (Dini's theorem).
-  It follows that \(x=ua^\alpha\).
-\end{proof}
-
-\begin{exercise}
-  Let \(A\) be a unital \cstar\ and suppose \(a\) is in \(A\). Let
-  \(f(x) = \sqrt{x},x \geq 0\) and define \(|a| = f(a^*a)\).
-  \begin{enumerate}
-    \item Show that if \(a\) is invertible, so is \(|a|\).
-    \item Show that if \(a\) is invertible, then \(u = a|a|^{-1}\) is unitary.
-    \item Prove that if \(a\) is invertible, \(u\) and \(|a|\) commute if and only if \(a\) is
-      normal.
-  \end{enumerate}
-  The expression \(a = u|a|\) is usually called the polar decomposition of \(a\).
-\end{exercise}
-
-\section{Finite-dimensional \texorpdfstring{\(C^*\)}{C*}-algebras}\label{sec:17}
-Finite-dimensional \cstars\ admit a complete structure theorem: they are
-finite direct sums of full matrix algebras.  Besides providing the basic
-examples, these algebras will form the building blocks of the inductive
-systems considered later.
-
-\begin{theorem}\label{theorem:171}
-  Let \(A\) be a unital, finite-dimensional \cstar. Then
-  there exist positive integers \(K\) and \(N_1,\ldots,N_K\) such that
-  \[
-    A\cong\oplus_{k=1}^K M_{N_k}(\mathbb{C}).
-  \]
-  Moreover, \(K\) is unique and \(N_1,\ldots,N_K\) are unique, up to a permutation.
-\end{theorem}
-\begin{definition}
-  If \(\mathcal{H}\) is a Hilbert space and \(\xi,\eta\) are vectors in \(\mathcal{H}\), then we
-  define \(\xi \otimes\eta^* : \mathcal{H}\rightarrow\mathcal{H}\) by
-  \[
-    \xi \otimes \eta^*(\zeta) = < \zeta,\eta > \xi,\zeta \in \mathcal{H}.
-  \]
-\end{definition}
-\begin{lemma}
-  Let \(\xi,\eta,\zeta,\omega\) be vectors in the Hilbert space \(\mathcal{H}\) and let \(a\) be in
-  \(\mathcal{B}(\mathcal{H})\). We have
-  \begin{enumerate}
-    \item \(\xi \otimes \eta^*\) is a bounded linear operator on \(\mathcal{H}\) and \(\|\xi \otimes \eta^*\|\) = \(\|\xi\|\|\eta\|\),
-    \item \((\xi \otimes \eta^*)\mathcal{H} = span\{\xi\}\), provided \(\eta\neq 0\),
-    \item \({(\xi \otimes \eta^*)}^* = \eta \otimes \xi^*\),
-    \item \((\xi \otimes \eta^*)(\zeta \otimes\omega^*) =< \zeta,\eta > \xi \otimes \omega^*\),
-    \item \(a(\xi \otimes \eta^*) = (a\xi)\otimes \eta^*\),
-    \item \((\xi \otimes \eta^*)a = \xi \otimes{(a^*\eta)}^*\).
-  \end{enumerate}
-  Moreover, if \(\xi_1,\xi_2,\ldots,\xi_n\) is an orthonormal basis for \(\mathcal{H}\), then
-  \[
-    \sum_{i=1}^{n} a\xi_i \otimes {\xi_i}^*=a
-  \]
-  for any \(a\) in \(\mathcal{B}(\mathcal{H})\). In particular, the linear span of 
-  \(\{\xi_i \otimes \xi^*_j | 1 \leq i,j \leq n\}\) is \(\mathcal{B}(\mathcal{H})\) and
-  \[
-    \sum_{i=1}^{n}\xi_i \otimes\xi_i^* = 1.
-  \]
-\end{lemma}
-\begin{lemma}
-  Let \(A\) be a unital finite-dimensional \cstar.
-\begin{enumerate}
-  \item Every normal element in \(A\) has finite spectrum.
-  \item Every normal element of \(A\) is a linear combination of projections.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-  For \(a\) normal, from \ref{corollary:149}, we know that \(C(\operatorname{spec}(a))\) is isomorphic to
-  a \(C^*\)-subalgebra of \(A\), which must also be finite-dimensional. It follows that
-  \(\operatorname{spec}(a)\) is finite.\\
-  For each \(\lambda\) in \(\operatorname{spec}(a)\), let \(p_\lambda\) be the element of \(C(\operatorname{spec}(a))\) which is 1 on
-  \(\lambda\) and zero elsewhere. As \(\operatorname{spec}(a)\) is finite, this function is continuous. As
-  a function, this is clearly a self-adjoint idempotent, so the same is true of
-  \(p_\lambda(a)\). Moreover, it follows that
-  \[
-    \sum_{\lambda\in \operatorname{spec}(a)}\lambda p_\lambda(z) = z,
-  \]
-  for all \(z\) in \(\operatorname{spec}(a)\). It follows from \ref{corollary:149} that
-  \[
-    \sum_{\lambda\in \operatorname{spec}(a)}\lambda p_\lambda(a) = a.
-  \]
-\end{proof}
-\begin{lemma}\label{lemma:175}
-  Let \(A\) be a \cstar\. The relation defined on projections
-  by \(p \geq q\) if \(pq = q\) (and hence after taking adjoints \(qp = q\) also) is a partial
-  order.
-\end{lemma}
-\begin{lemma}\label{lemma:176}
-  Let \(A\) be a \cstar.
-\begin{enumerate}
-  \item For projections \(p,q\) in \(A\), \(p \geq q\) if and only if \(pAp \supset  qAq\). In particular,
-    if \(pAp = qAq\), then \(p = q\)
-  \item If \(pAp\) has finite dimension greater than \(1\), then there exists \(q\neq 0\) with
-    \(p > q\).
-  \item If \(A\) is unital and finite-dimensional, then it has minimal non-zero
-    projections in the order \(\geq\).
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-  First, suppose that \(p \geq q\). Then we have \(qAq = pqAqp \subseteq pAp\).
-  Conversely, suppose that \(pAp \supset qAq\). Hence, we have \(q = qqq \in qAq \subseteq pAp\),
-  so \(q = pap\), for some \(a\) in \(A\). Then \(pq = ppap = pap = q\). For the last
-  statement, if \(pAp = qAq\), then it follows from the first part that \(p \geq q\) and
-  \(q \geq p\), hence \(p = qp = q\).\par
-  It is easily verified that \(pAp\) is a *-algebra. It contains \(ppp = p\)
-  which is clearly a unit for this algebra. If it is finite-dimensional, then it is
-  closed and hence is a \(C^*\)-subalgebra. We claim that if a self-adjoint element
-  of \(pAp\), say \(a\), has only one point in its spectrum, then that element is a scalar
-  multiple of \(p\). Let \(\operatorname{spec}(a) = \{\lambda\}\). Then functions \(f(z) = z\) and \(g(z) = \lambda\) are
-  equal on \(\operatorname{spec}(a)\). So by Corollary \ref{corollary:149}, \(f(a) = g(a)\). On the other hand,
-  Corollary \ref{corollary:149} also asserts that \(f(a) = a\) while \(g(a) = \lambda p\). Our claim follows
-  and this means that if every self-adjoint element of \(pAp\) has only one point
-  in its spectrum that \(pAp\) is spanned by \(p\) and one dimensional. So if \(pAp\) has
-  dimension greater than one, we must have a self-adjoint element, \(a\), in \(pAp\)
-  with at least two points in its spectrum. Choose a surjective function, \(f\),
-  from \(\operatorname{spec}(a)\) to \(\{0,1\}\). It is automatically continuous on \(\operatorname{spec}(a)\), \(q = f(a)\)
-  is a projection which is non-zero. As \(q\) is in \(pAp\), we have \(pq = q\).\par
-  For the last statement, we first notice that since \(A\) is unital, it contains
-  non-zero projections. Suppose that \(p\) is any non-zero projection in \(A\), so
-  \(pAp\) has dimension at least one. If this dimension is strictly greater than
-  one, we may find \(q\) as in part 2. So \(q\) is non-zero and since \(q\neq p\), \(qAq\) is
-  a proper linear subspace of \(pAp\), so \(\dim(qAq) < \dim(pAp)\). Continuing in
-  this fashion, we may eventually find \(q\) such that \(\dim(qAq) = 1\). Hence, \(q\) is
-  minimal in the order \(\leq\) among non-zero projections.
-\end{proof}
-We will consider non-zero projections \(p\) which are minimal with respect
-to the relation \(\geq\). From the last result, we have \(pAp = \mathbb{C}p\), for any such
-projection.
-\begin{lemma}\label{lemma:177}
-  Suppose that \(p_1,p_2,\ldots,p_K\) are minimal, non-zero projections
-  in \(A\) with \(p_i Ap_j = 0\), for \(i\neq j\). Then \(p_1,\ldots,p_K\) are linearly independent.
-  A finite set of minimal projections satisfying the hypothesis will be called
-  independent.
-\end{lemma}
-\begin{proof}
-  If some \(p_i\) can be written as a linear combination of the others, then
-  we would have
-  \[
-    \mathbb{C}p_i = p_i Ap_i = p_i A(\sum_{j\neq i} \alpha_j p_j) \subseteq \sum_{j\neq i} p_i Ap_j = 0,
-  \]
-  a contradiction.
-\end{proof}
-Lemma~\ref{lemma:176} guarantees the existence of minimal, non-zero projections
-in a unital, finite-dimensional \cstar\ \(A\). Lemma~\ref{lemma:177} shows that an
-independent set of these cannot contain more than \(\dim(A)\) elements and it
-follows that we may take a maximal independent set of minimal, non-zero
-projections and it will be finite.
-\begin{theorem}\label{theorem:178}
-  Let \(A\) be a finite-dimensional \cstar\ and let
-  \(p_1, p_2,\ldots,p_K\) be a maximal set of independent minimal non-zero projections
-  in \(A\).
-  \begin{enumerate}
-    \item For each \(1 \leq k \leq K\), \(Ap_k\) is a finite-dimensional Hilbert space with
-    inner product \(< a,b > p_k = b^*a\), for all \(a,b \in Ap_k\).
-    \item For each \(1 \leq k \leq K\), \(Ap_k A\) (meaning the linear span of elements of
-    the form \(ap_k a'\) with \(a,a'\) in \(A\)) is a unital \(C^*\)-subalgebra of \(A\).
-    \item \(\bigoplus_{k=1}^K Ap_k A = A\),
-    \item For each \(1 \leq k \leq K\), define the map \(\pi_k : A \rightarrow \mathcal{B}(Ap_k)\) defined by
-    \(\pi_k(a)b = ab\), for a in \(A\) and \(b\) in \(Ap_k\). Then \(\pi_k\) is a *-homomorphism
-    and its restriction to \(Ap_l A\) is zero for \(l\neq k\) and an isomorphism for
-    \(l = k\).
-  \end{enumerate}
-\end{theorem}
-\begin{proof}
-  For the first statement, if \(a,b\) are in \(Ap_k\), then \(a = ap_k,b = bp_k\) and
-  so \(b^*a = {(bp_k)}^*ap_k = p_k b^*ap_k \in p_k Ap_k = \mathbb{C}p_k\), so the scalar \(< a,b >\) as
-  described exists. This is clearly linear in \(a\) and conjugate linear in \(b\). It is
-  clearly non-degenerate, for if \(< a,a >= 0\), then \(a^*a = 0\) which implies \(a = 0\).\par
-  Choose \(B_k\) to be an orthonormal basis for \(Ap_k\) which means that for any
-  a in \(Ap_k\), we have
-  \[
-  \sum_{b\in B_k}bb^*a =\sum_{b\in B_k}b <a,b > p_k = \sum_{b\in B_k}<a,b > b p_k=\sum_{b\in B_k}<a,b > b=a
-  \]
-  Next, we define
-  \[
-  q_k=\sum_{b\in B_k}bb^*=\sum_{b\in B_k}bp_k b^*
-  \]
-  It is clear that \(q_k\) is self-adjoint, in \(Ap_k A\) and, from above, \(q_k a = a\), for any
-  a in \(Ap_k\).\par
-  Now if \(a,a'\) are in \(A\), we have
-  \[
-  q_k (ap_k a') = (q_k ap_k)a'= ap_k a'
-  \]
-  and
-  \[
-  (ap_k a')q_k = {(q_k {(a')}^*p_k a^*)}^* = {({(a')}^* p_k a^*)}^* = ap_k a',
-  \]
-  so that \(q_k\) is a unit for \(Ap_k A\). This completes the proof of part 2. In particular,
-  we note that \(q_k p_k = p_k\).\par
-  Since \(p_k Ap_l = 0\) for all \(k\neq l\), we see that \(Ap_k A\cdot Ap_l A = 0\) as well. From
-  this, we also see that \(q_k Ap_l = 0\) and \(q_k Ap_l A = 0\) for \(k\neq l\). In particular, the
-  projections \(q_k\) are pairwise orthogonal.\par
-  Consider \(q = \sum^K_{k=1} q_k\)
-  which is clearly a central projection. We claim
-  that it is the identity for \(A\). If not, there is an element \(b\) in \(A\) with \(bq\ne b\)
-  and so \(b- bq\) is a non-zero element in the set
-  \[
-    q^{\perp } =\{a \in A|qa=0\}.
-  \]
-  It is a simple matter to verify that \(q^\perp\) is a \(C^*\)-subalgebra of \(A\) and is obviously
-  finite-dimensional. If it contains a non-zero element, then it contains a non
-  zero minimal projection, say \(p\). Then for any \(k = 1,2,\ldots,K\), we have
-  \[pq_k=pqq_k=0\]
-  and so \(pq_k = 0\). It then follows that
-  \[pAp_k \subseteq pAp_k A = pq_k Ap_k A = 0.\]
-  The set of projections \(p,p_1,\ldots,p_K\) is an independent set of non-zero minimal
-  projections, contradicting the maximality of \(p_1,\ldots,p_K\). We conclude that \(q\)
-  is the identity of \(A\), as desired. In consequence, we have
-  \[
-  A= \left( \sum_k q_k \right)A = \bigoplus_{k=1}^K q_k A =\bigoplus_{k=1}^K Ap_k A
-  \]
-  Now, we must establish the last part. We know already that \(Aq_l A\) acts
-  trivially on \(Ap_k\), if \(l\neq k\). It remains to verify that \(\pi_k\) is an
-  isomorphism from \(Ap_k A\) to \(\mathcal{B}(Ap_k)\). Every element of \(Ap_k\) is in the span of
-  \(B_k\). It follows that every element of \(p_k A = {(Ap_k)}^*\) is a linear combination of
-  the adjoints of elements of \(B_k\). Therefore \(ap_k a'= (ap_k){(a'p_k)}^*\) is in the span
-  of \(bc^*,b,c \in B_k\). For any scalars \(\alpha_{b,c},b,c \in B_k\) and \(b_0,c_0 \in B_k\), we compute
-  \[
-    <\pi_k\left(\sum_{b,c} \alpha_{b,c}bc^*\right) c_0,b_0 > p_k = 
-    \sum_{b,c} \alpha_{b,c} < bc^*c_0,b_0 > p_k = 
-    \sum_{b,c} \alpha_{b,c}b^*_0bc^*c_0.
-  \]
-  Since \(B_k\) is an orthonormal basis, \(b^*_0 b\) is zero unless \(b = b_0\), in which case it
-  is \(p_k\). Similarly, \(c^*c_0\) is zero unless \(c = c_0\), in which case it is also \(p_k\). We
-  conclude that
-  \[
-  <\pi_k \left(\sum_{b,c} \alpha_{b,c}bc^*\right) c_0,b_0 > p_k = \alpha_{b_0,c_0}  p_k.
-  \]
-  If \(\pi_k\left(\sum_{b,c}  \alpha _{b,c}bc^*\right) = 0\), it follows that each coefficient \(\alpha_{b,c}\) is zero and from
-  this it follows that the restriction of \(\pi_k\) to \(Ap_k A\) is injective.\par
-  We now show \(\pi_k\) is onto. Let \(a,b\) be in \(Ap_k\). We claim that \(\pi_k(ab^*) =
-  a \otimes b^*\). For any \(c\) in \(Ap_k\), we have
-  \[
-  (a \otimes b^*)c =< c,b > a =< c,b > ap_k = a(< c,b > p_k) = a(b^*c) = \pi_k(ab^*)c.
-  \]
-  We have shown that the rank one operator \(a \otimes b^*\) is in the range of \(\pi_k\) and
-  since the span of such operators is all of \(\mathcal{B}(Ap_k)\), we are done.
-\end{proof}
-\begin{theorem}\label{theorem:179}
-  If \(N\) is a positive integer, then the centre of \(M_N(\mathbb{C})\) is the
-  scalar multiples of the identity. If \(N_1,N_2,\ldots,N_K\) are positive integers, then
-  the centre \(\bigoplus ^K_{k=1}M_{N_k}(\mathbb{C})\) is isomorphic to \(\mathbb{C}^K\) and is spanned by the identity
-  elements of the summands.
-\end{theorem}
-\begin{proof}
-  We may assume that \(N \geq 2\), since the other case is trivial. We identify
-  \(M_N(\mathbb{C})\) and \(\mathcal{B}(\mathbb{C}^N)\). Suppose that \(a\) is in the centre of \(\mathcal{B}(\mathbb{C}^N)\) and let \(\xi\) be
-  any vector in \(\mathbb{C}^N\). Then we have
-  \[
-  (a\xi \otimes \xi^*) = a(\xi \otimes\xi^*) = (\xi \otimes\xi^*)a = \xi \otimes{(a^*\xi)}^*.
-  \]
-  Applying both sides to the vector \(\xi\), we see that
-  \[
-    a\xi\langle\xi,\xi\rangle
-    =\langle a\xi,\xi\rangle\xi.
-  \]
-  It follows that, for every vector \(\xi\) there is a scalar \(r\) such that \(a\xi = r\xi\). If \(\xi\)
-  and \(\eta\) are two linearly independent vectors we know that there are scalars,
-  \(r, s, t\), such that
-  \[r(\xi +\eta) = a(\xi +\eta) = a\xi +a\eta = s\xi+t\eta\]
-  By linear independence, we see that \(r = s = t\). We have shown that for every
-  vector \(\xi\), \(a\xi\) is a scalar multiple of \(\xi\). Moreover, the scalar is independent of
-  \(\xi\). Thus a is a multiple of the identity.\par
-  The second statement follows immediately from the first.
-\end{proof}
-Let us complete the proof of Theorem~\ref{theorem:171}. In fact, almost everything
-is done. We know that from part 3 of Theorem~\ref{theorem:178} that \(A = \bigoplus_k Ap_k A\) and
-from part 4 of the same theorem that, for each \(k\), \(\pi_k : Ap_k A \rightarrow \mathcal{B}(Ap_k)\) is an
-isomorphism. Therefore, we have
-\[
-\bigoplus^K_{k=1} \pi_k : A = \bigoplus^K_{k=1}Ap_k A \rightarrow \bigoplus^K_{k=1} \mathcal{B}(Ap_k)
-\]
-is an isomorphism.\par
-It only remains for us to prove the uniqueness of \(K\) and \(N_1,N_2,\ldots,N_K\).
-We see from the last result that \(K\) is equal to the dimension of the centre of
-\(A\). Next, the units of the summands of \(A\) are exactly the minimal non-zero
-projections in the centre and if \(q_k\) is the unit of summand \(M_{N_k}\), then \(N_k\) is
-the square root of the dimension of \(q_k A\).
-\begin{exercise}
-  Let \(A\) be a \cstar. Let \(e\) be in \(A\) and satisfy \(e^*e\) is a
-  projection. Prove that
-  \begin{enumerate}
-    \item \(ee^*e = e\). (Hint: compute \({(ee^*e - e)}^*(ee^*e - e)\).)
-    \item \(ee^*\) is also a projection.
-  \end{enumerate}
-\end{exercise}
-\begin{exercise}
-  Let \(A\) be a \cstar\ and let \(n \geq 1\). Suppose that we have
-  elements of \(A\), \(e_{i,j},1 \leq i,j \leq n\) which satisfy
-  \begin{equation*}
-  e_{i,j}e_{k,l} =
-  \begin{cases}    
-  e_{i,l} &\text{ if }j =k\\
-  0 &\text{ if }j\neq k
-  \end{cases}    
-  \end{equation*}
-  and \(e^*_{i,j} = e_{j,i}\), for all \(i,j,k,l\). Assuming that at least one \(e_{i,j}\) is non-zero,
-  prove that the span of the \(e_{i,j}\), \(1 \leq i,j\leq n\), is a \(C^*\)-subalgebra of \(A\) and is
-  isomorphic to \(M_n(\mathbb{C})\). (Hint: first show that all \(e_{i,j}\) are non-zero, then show
-  they are linearly independent.) Such a collection of elements is usually called
-  a set of matrix units.
-\end{exercise}
-\begin{exercise}
-  Suppose that \(a_1,a_2,\ldots,a_N\) are elements in a \cstar\ \(A\)
-  and satisfy:
-  \begin{enumerate}
-    \item \(a^*_1 a_1 = a^*_2 a_2 = \cdots = a^*_N a_N\) is a projection,
-    \item \(a_i a^*_i a_j a^*_j = 0\) for all \(1 \leq i\ne j \leq N\).
-  \end{enumerate}
-  Prove that \(e_{i,j} = a_i a^*_j\), \(1 \leq i,j \leq N\) is a set of matrix units.
-\end{exercise}
-
-\section{Unitization and non-unital
-\texorpdfstring{\(C^*\)}{C*}-algebras}
-\label{sec:adjoiningUnit}
-We recall the standard construction of the unitization; compare
-\cite[Paragraph~A.1.2]{RordamLarsenLaustsen2000}.
+\section{Unitization}\label{sec:adjoiningUnit}
+We use the external unitization, which retains a scalar quotient even when
+the original algebra is unital; see \cite[Paragraph~1.1.6]{RordamLarsenLaustsen2000}.
+The norm construction below uses left multiplication, as in
+\cite[Theorem~9.31 and Observation~9.32]{Marcoux2021}, together with the
+norm criterion in \cite[Lemma~2.1.3]{MGJ90}. The scalar component is retained
+to obtain the external, rather than the minimal, unitization.
 \begin{theorem}\label{theorem:181}
-  Let \(A\) be a \cstar. There exists a \cstar\ \(\tilde{A} \) which
-  is unital, contains \(A\) as a closed two-sided ideal and \(\tilde{A}/A \cong \mathbb{C}\). Moreover,
-  this \cstar\ is unique up to a unique *-isomorphism that restricts to the identity on \(A\).
+  Every \cstar\ \(A\) embeds isometrically as a closed two-sided ideal in a
+  unital \cstar\ \(\tilde A\), with \(\tilde A/A\cong\mathbb C\).
 \end{theorem}
 \begin{proof}
-  Let \(\tilde{A} = \mathbb{C}\oplus A\), as a vector space. We define the product on \(\tilde{A}\) by
-  \[(\lambda, a)(\mu,b) = (\lambda\mu,\lambda b + \mu a +ab),\]
-  for \(a,b\) in \(A\) and \(\lambda,\mu\) in \(\mathbb{C}\). We also define
-  \[{(\lambda, a)}^* = (\overline{\lambda},a^*),\]
-  for \(a\) in \(A\) and \(\lambda\) in \(\mathbb{C}\). It is clear that \((1,0)\) is a unit for this algebra. The
-  map sending \(a\) in \(A\) to \((0,a)\) is obviously an injective *-homomorphism of
-  \(A\) into \(\tilde{A}\), whose image is an ideal. We will usually suppress this map in
-  our notation; this means that, for \(a\) in \(A\), we can identify \((0,a)\) and \(a\).
-  Moreover, the quotient of \(\tilde{A}\) by A is obviously isomorphic to \(\mathbb{C}\).\par
-  We turn now to the issue of a norm. In fact, it is quite easy to see that
-  by defining
-  \[\|(\lambda, a)\|_1 = |\lambda|+ \|a\| ,\]
-  for \((\lambda,a)\) in \(\tilde{A}\), we obtain a Banach algebra with isometric involution. Getting
-  the \(C^*\)-condition (which does not hold for this norm) is rather trickier.\par
-  Toward a definition of a good \(C^*\)-norm, let us make a nice little observation. 
-  If we recall only the fact that A is a Banach space, we can study \(\mathcal{B}(A)\),
-  the algebra of bounded linear operators on it. Recalling now the product on
-  A, the formula \(\pi(a)b = ab\), for a,b in A, defines \(\pi(a)\) as an operator on A.
-  The Banach algebra inequality \(\|ab\| \leq \|a\| \|b\|\), simultaneously shows that
-  \(\pi(a)\) is in \(\mathcal{B}(A)\) and \(\|\pi(a)\| \leq \|a\|\). It is easy to see that \(\pi : A \rightarrow \mathcal{B}(A)\) is a
-  homomorphism. Finally, we consider
-  \[\|\pi(a)a^*\| = \|aa^*\| = {\|a\|}^2 = \|a\| \|a^*\|,\]
-  which implies that \(\|\pi(a)\| = \|a\|\). In short, the norm on A can be seen as
-  the operator norm of \(A\) acting on itself.\par
-  We are going to use a minor variation of that: since A is an ideal in \(\tilde{A}\),
-  we can think of \(\tilde{A}\) as acting on A.\par
-  We define a norm by
-  \[\|(\lambda, a)\| = \sup\{|\lambda|, \|(\lambda,a)b\| , \|b(\lambda,a)\|\mid b \in A, \|b\| \leq 1\},\]
-  for all \((\lambda,a)\) in \(\tilde{A}\). Notice that \((\lambda,a)b = \lambda b+ab\) is in A so the norm involved
-  on the right is that of \(A\). It is easy to see the set on the right is bounded
-  (by \(\|(\lambda,a)\|_1\)), so the supremum exists. We claim that \(\|(0,a)\| = \|a\|\), for
-  all \(a\) in \(A\). The inequality \(\leq\) follows from the fact that the norm on A is a
-  Banach algebra norm. Letting \(b = \|a\|^{-1} a^*\) yields the inequality \(\geq\) (at least
-  for non-zero a).\par
-  We next observe that \(\|(\lambda,a)\| = 0\) implies that \(|\lambda|=0\) and, given that \(\lambda=0\), we use \(\|(0,a)\|=\|a\|\) to
-  conclude that \(a=0\). It is easy to see
-  that * is isometric. Next, it is trivial that \(\|(\lambda,a)\| \leq |\lambda|+\|a\|\) and since both
-  \(\mathbb{C}\) and \(A\) are complete, so is \(\tilde{A}\) in this norm\footnote{To this goal, we note that \(|\lambda|\leq \|(\lambda,a)\|,\qquad\|a\|=\|(0,a)\|\leq \|(\lambda,a)\|+\|(\lambda,0)\|\leq 2\|(\lambda,a)\|\),
-  hence \(\|(\lambda,a)\|_1\leq 3\|(\lambda,a)\|\)}. We leave the details that the
-  norm satisfies the Banach space conditions to the reader.\par
-  This leaves us to verify the \(C^*\)-condition. Put \(x=(\lambda,a)\), and set
+  On the vector space \(\mathbb C\oplus A\), put
   \[
-    R(x)=\sup_{\|b\|\leq1}\|xb\|,
-    \qquad
-    L(x)=\sup_{\|b\|\leq1}\|bx\|.
+    (\lambda,a)(\mu,b)=(\lambda\mu,\lambda b+\mu a+ab),
+    \qquad(\lambda,a)^*=(\overline\lambda,a^*).
   \]
-  These two quantities are equal. Indeed, let \(\{u_\mu\}\) be a contractive approximate unit for \(A\), whose existence is guaranteed by
-  Theorem~\ref{Petersen:142}. If \(b\) belongs to the unit ball of \(A\), then
+  Expanding either association of a product of three pairs gives the same
+  result, by associativity in \(A\); conjugating this formula reverses the
+  two factors. Thus these operations define a unital *-algebra with unit
+  \((1,0)\). The map \(a\mapsto(0,a)\) identifies \(A\) with a two-sided
+  *-ideal. For \(x=(\lambda,a)\), let \(L_xb=\lambda b+ab\), for \(b\in A\), and set
   \[
-    \|bx\|=\lim_\mu\|bxu_\mu\|\leq R(x),
-    \qquad
-    \|xb\|=\lim_\mu\|u_\mu xb\|\leq L(x).
+    N(x)=\max\{|\lambda|,\|L_x\|\}.
   \]
-  Hence \(L(x)=R(x)\), and therefore \(\|x\|=\max\{|\lambda|,R(x)\}\). The inequality
-  \(\|x^*x\|\leq\|x\|^2\) follows from submultiplicativity and the fact that the involution is isometric. Conversely,
-  \(\|x^*x\|\geq|\lambda|^2\), and, for every \(b\) in the unit ball of \(A\),
-  \begin{align*}
-    \|x^*x\|&\geq\|x^*xb\|\\
-    &\geq\|b^*x^*xb\|\\
-    &=\|xb\|^2.
-  \end{align*}
-  Taking the supremum over \(b\) gives \(\|x^*x\|\geq R(x)^2\), so \(\|x^*x\|\geq\|x\|^2\). Thus \(\|x^*x\|=\|x\|^2\);
-  compare \cite[Theorem 9.31 and Observation 9.32]{Marcoux2021}.\par
-  The last item is to prove the uniqueness of \(\tilde{A}\). Suppose that B satisfies
-  the desired conditions. We define a map from \(\tilde{A}\) as above to B by \(\rho(\lambda,a) =
-  \lambda 1_B + a\), for all \(\lambda \in \mathbb{C}\) and \(a \in A\). It is a simple computation to see
-  that \(\rho\) is a *-homomorphism. Let \(q : B \rightarrow B/A\) be the quotient map.
-  Since A is an ideal and is not all of B, it cannot contain the unit of B.
-  Thus \(q(1_B)\neq 0\). Let us prove that \(\rho\) is injective. If \(\rho(\lambda,a) = 0\), then
-  \(0 = q\circ \rho(\lambda,a) = q(\lambda 1_B + a) = \lambda q(1_B)\) and we conclude that \(\lambda = 0\). It
-  follows immediately that \(a = 0\) as well and so \(\rho\) is injective. It is clear that
-  A is contained in the image of \(\rho\) and that \(q \circ \rho\) is surjective as well. Since
-  \(B/A\) is one-dimensional, we conclude that \(\rho\) is surjective. The fact that \(\rho\) is
-  isometric follows from Theorem~\ref{theorem:152}.
+  Here \(L_x\) is a bounded operator on the Banach space \(A\), since
+  \(\|L_xb\|\le(|\lambda|+\|a\|)\|b\|\). Moreover \(\|L_{(0,a)}\|=\|a\|\):
+  the upper bound is submultiplicativity, and for \(a\ne0\) the vector
+  \(b=a^*/\|a\|\) gives the reverse inequality by the \(C^*\)-identity.
+  Consequently \(N\) is positive definite. Homogeneity and the triangle
+  inequality follow from those of the scalar and operator norms.
+  Since \(L_{xy}=L_xL_y\), it is also submultiplicative.
+  The inequalities
+  \[
+    N(\lambda,a)\le |\lambda|+\|a\|\le3N(\lambda,a)
+  \]
+  follow from \(\|a\|=N(0,a)\le N(\lambda,a)+|\lambda|\).
+  They imply completeness, because the sum norm on \(\mathbb C\oplus A\)
+  is complete.
+
+  We verify the \(C^*\)-identity without using an approximate unit.
+  Certainly \(N(x^*x)\ge|\lambda|^2\). For \(b\in A\), \(\|b\|\le1\),
+  \[
+    N(x^*x)\ge\|x^*xb\|\ge\|b^*x^*xb\|=\|xb\|^2,
+  \]
+  where the last equality is the \(C^*\)-identity in \(A\), since \(xb\in A\).
+  Taking the supremum gives \(N(x)^2\le N(x^*x)\le N(x^*)N(x)\).
+  For \(x\ne0\), division and then the same argument for \(x^*\) give
+  \(N(x)=N(x^*)\). The two inequalities therefore give
+  \(N(x^*x)=N(x)^2\), also when \(x=0\).
+  Thus \(N\) is a \(C^*\)-norm extending the original norm on \(A\).
+  The scalar map \((\lambda,a)\mapsto\lambda\) is a surjective
+  *-homomorphism with kernel \(A\). Its quotient norm is \(|\lambda|\),
+  since every representative has norm at least \(|\lambda|\), and
+  \((\lambda,0)\) attains it. This proves the asserted quotient identification.
 \end{proof}
+
 The algebra \(\tilde{A}\) is called the \textnormal{unitization} of \(A\). We use the canonical maps
 \[
   \iota_A:A\to\tilde{A},\qquad \iota_A(a)=(0,a),
@@ -1376,7 +356,1403 @@ Moreover, unitization is functorial:
 We use this external unitization also when \(A\) is already unital; in that
 case \(\tilde{A}\cong\mathbb{C}\oplus A\), rather than \(\tilde{A}=A\).
 
-\subsection{The commutative non-unital case}
+
+\section{Spectrum}
+The spectrum replaces the set of eigenvalues when an operator acts on an
+infinite-dimensional space or when no representation has yet been chosen.
+Its elementary properties are the starting point for functional calculus.
+
+\begin{lemma}\label{ch1:unit009}
+  \begin{enumerate}
+    \item If \(a\) is an element of a unital Banach algebra \(A\) and \(\|a-1\|<1\), then \(a\) is invertible.
+    \item The set of invertible elements of \(A\) is open.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  The series \(b=\sum_{n=0}^{\infty}(1-a)^n\) converges in norm: its
+  tail from \(n=N\) onward has norm at most
+  \(\|1-a\|^N/(1-\|1-a\|)\).
+  \[
+    ab=a\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n=(1-(1-a))\lim_{N\rightarrow\infty}\sum_{n=0}^{N}{(1-a)}^n
+  \]
+  Applying the finite geometric-series identity, for any \(N\),
+  \[
+    (1-r)\sum_{n=0}^{N}r^n=1-r^{N+1}
+  \]
+  substituting \(1-a=r\) we obtain
+  \[
+    ab=\lim_{N\rightarrow\infty}1-{(1-a)}^{N+1}=1.
+  \]
+  Each summand commutes with \(a\), so \(ba=ab=1\) and \(a\) is invertible.\par
+  If \(a\) is invertible, the map \(b \mapsto ab\) is a homeomorphism of \(A\), which
+  preserves the set of invertibles. It also maps the unit to \(a\), so the conclusion
+  follows from the first part.
+\end{proof}
+\begin{definition}\label{ch1:unit010}
+  Let \(A\) be a unital algebra and let \(a\) be an element of \(A\). The \textnormal{spectrum} of \(a\) is 
+  \[
+    \operatorname{spec}(a) = \{\lambda\in\mathbb{C}\mid\lambda 1-a\text{ is not invertible}\}
+  \]
+  The \textnormal{spectral radius} of \(a\) is
+  \[
+    r(a)=\sup\{\left\lvert \lambda\right\rvert \mid\lambda\in \operatorname{spec}(a)\}
+  \]
+  which is defined provided the spectrum is non-empty, allowing the possibility of \(r(a)=\infty\).
+\end{definition}
+For a non-unital \cstar\ \(A\), we define the spectrum of \(a\in A\)
+in \(\tilde A\). If \(A\) already has an identity, its spectrum in \(A\)
+is the convention used unless another ambient algebra is indicated.
+The external unitization then adds only the possible spectral point zero:
+\((\lambda,a)\mapsto(\lambda,\lambda1_A+a)\) is an algebraic
+*-isomorphism \(\tilde A\to\mathbb C\oplus A\), so
+\(\operatorname{spec}_{\tilde A}(a)=\operatorname{spec}_A(a)\cup\{0\}\).
+
+For a nonempty compact Hausdorff space \(X\),
+\(\operatorname{spec}_{C(X)}(f)=f(X)\): if \(\lambda\notin f(X)\),
+\((\lambda-f)^{-1}\) is continuous and gives the inverse; if
+\(f(x)=\lambda\), evaluation at \(x\) rules out an inverse.
+\begin{remark}\label{ch1:unit011}
+  Let us consider for the moment the \(C^*\)-algebra \(M_n(\mathbb{C})\), where
+  \(n\) is some fixed positive integer. Recall the following classical result from linear algebra,
+  that the following four conditions on an element \(a\) of \(M_n(\mathbb{C})\) are equivalent:
+  \begin{enumerate}
+    \item \(a\) is invertible,
+    \item \(a: \mathbb{C}^n\rightarrow\mathbb{C}^n\) is injective,
+    \item \(a: \mathbb{C}^n\rightarrow\mathbb{C}^n\) is surjective,
+    \item \(\det(a)\neq 0\).
+  \end{enumerate}
+  This fact allows us to compute the spectrum of the element \(a\) simply by finding
+  the zeros of \(\det(\lambda-a)\), which (conveniently) is a polynomial of degree \(n\).\\
+  The remark we make now is that in the \(C^*\)-algebra \(\mathcal{B}(\mathcal{H})\), such a result fails
+  in general when \(\mathcal{H}\) is not finite-dimensional. First of all, the determinant
+  function simply fails to exist and while the first condition implies the next
+  two, any other implication between the first three doesn't hold.
+\end{remark}
+\begin{theorem}\label{theorem:134}
+  Let \(A\) be a unital Banach algebra. The spectrum of any element is non-empty and compact.
+\end{theorem}
+\begin{proof}
+  We follow \cite[Theorems~1.2.3--1.2.5]{MGJ90}. Invertibility is open,
+  so the spectrum is closed. If \(|z|>\|a\|\), the Neumann series gives
+  \[
+    (z1-a)^{-1}=\sum_{n=0}^\infty z^{-n-1}a^n,
+  \]
+  so the spectrum lies in the disk of radius \(\|a\|\), and is compact.
+  Suppose that it were empty. The resolvent \(R(z)=(z1-a)^{-1}\)
+  would then be defined on all of \(\mathbb C\). Near any \(z_0\),
+  \[
+    R(z_0+w)=\sum_{n=0}^\infty(-w)^nR(z_0)^{n+1}
+    \quad\text{if }|w|\|R(z_0)\|<1.
+  \]
+  Thus, for each bounded linear functional \(\phi\in A^*\),
+  \(\phi(R(z))\) is entire. The series at infinity shows that
+  \(\|R(z)\|\to0\) as \(|z|\to\infty\); on every compact disk it is
+  bounded by continuity. Liouville's theorem
+  (Theorem~\ref{thm:AppendixComplexAnalysis}) implies
+  \(\phi(R(z))=0\) everywhere. Bounded linear functionals separate points
+  by Hahn--Banach, so \(R(z)=0\), contradicting
+  \((z1-a)R(z)=1\ne0\). The spectrum is therefore nonempty.
+\end{proof}
+
+\begin{theorem}\label{theorem:135}
+  Let \(a\) be an element of a unital Banach algebra \(A\). The sequence \(\|a^n\|^{1/n}\)
+  is bounded by \(\|a\|\) and has limit \(r(a)\). In particular,
+  \(r(a)\) is finite and \(r(a) \leq \|a\|\).
+\end{theorem}
+\begin{proof}
+  This is the scalar-analytic argument of \cite[Theorem~1.2.7]{MGJ90}.
+  For \(\lambda\in\operatorname{spec}(a)\), the factorization of
+  \(a^n-\lambda^n1\) by \(a-\lambda1\) shows that
+  \(\lambda^n\in\operatorname{spec}(a^n)\). Indeed the factors commute,
+  and a factor of an invertible product of commuting elements is invertible:
+  for \(uv=vu\), an inverse for \(u\) is \(v(uv)^{-1}\).
+  Consequently \(r(a)\le\|a^n\|^{1/n}\le\|a\|\).
+
+  For \(\phi\in A^*\), the scalar function
+  \(F_\phi(z)=\phi((1-za)^{-1})\) is analytic on
+  \(|z|<1/r(a)\), interpreted as the whole plane if \(r(a)=0\).
+  The inverse exists there because \(z^{-1}\notin\operatorname{spec}(a)\)
+  when \(z\ne0\); its local Neumann series proves analyticity, including
+  at zero. Near zero that series gives the Taylor coefficients
+  \(\phi(a^n)\). The Taylor theorem in
+  Theorem~\ref{thm:AppendixComplexAnalysis} therefore gives convergence of
+  \(\sum_n z^n\phi(a^n)\) throughout this disk.
+  Fix \(0<t<1/r(a)\). For each \(\phi\), the sequence
+  \(\phi(t^na^n)\) is bounded. Apply the uniform boundedness principle
+  (Theorem~\ref{thm:AppendixUniformBoundedness})
+  to the functionals \(T_n:A^*\to\mathbb C\),
+  \(T_n\phi=\phi(t^na^n)\). Hahn--Banach gives
+  \(\|T_n\|=t^n\|a^n\|\), so these norms have a finite common bound
+  \(C_t\). Hence \(\limsup_n\|a^n\|^{1/n}\le t^{-1}\).
+  Letting \(t\uparrow1/r(a)\), or \(t\to\infty\) when \(r(a)=0\),
+  proves the required upper bound, and the earlier lower bound proves
+  convergence.
+\end{proof}
+
+\begin{theorem}\label{theorem:136}
+   Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\). Then \(\|a\| =r(a)\).
+\end{theorem}
+\begin{proof}
+  As \(a\) is self-adjoint, we have that \(\|a^2\|=\|a^*a\|=\|a\|^2\). 
+  By induction, we have that for every integer \(k\), \(\|a\|^{2^k}=\|a^{2^k}\|\). 
+  Since the limit exists by Theorem \ref{theorem:135}, it agrees with the limit of every subsequence.
+  \[
+    r(a)=\lim_{n\rightarrow\infty}\|a^n\|^{1/n}=\lim_{k\rightarrow\infty}\|a^{2^k}\|^{2^{-k}}=\|a\|
+  \]
+\end{proof}
+\begin{corollary}\label{cor:137}
+  Let \(A\) and \(B\) be \(C^*\)-algebras and suppose that \(\rho: A \rightarrow B\)
+  is a \(*\)-homomorphism. Then \(\rho\) is contractive; that is, \(\|\rho(a)\| \leq \|a\|\), for all
+  \(a\) in \(A\). In particular, we have \(\|\rho\|\leq 1\).
+\end{corollary}
+\begin{proof}
+  First suppose that both algebras and the map are unital. Invertibility
+  is preserved, so \(\operatorname{spec}(\rho(x))\subseteq\operatorname{spec}(x)\).
+  For self-adjoint \(x\), Theorem~\ref{theorem:136} gives
+  \(\|\rho(x)\|\le\|x\|\). Applying this to \(a^*a\) yields
+  \(\|\rho(a)\|^2=\|\rho(a^*a)\|\le\|a^*a\|=\|a\|^2\).
+  In general apply this argument to the unital map
+  \(\tilde\rho:\tilde A\to\tilde B\) and restrict to the isometric
+  copies of \(A\) and \(B\); compare \cite[Theorem~2.1.7]{MGJ90}.
+\end{proof}
+
+\begin{corollary}\label{corollary:138}
+  If \(A\) is a \cstar, then its norm is unique. That is, if
+  a *-algebra possesses a norm in which it is a \cstar, then it possesses only one such norm.
+\end{corollary}
+\begin{proof}
+  The identity map between the two normed versions is a *-homomorphism
+  in both directions. Corollary~\ref{cor:137} gives both norm inequalities.
+\end{proof}
+\begin{proposition}\label{prop:UnitizationUnique}
+  The unitization in Theorem~\ref{theorem:181} is unique up to a unique
+  *-isomorphism restricting to the identity on \(A\).
+\end{proposition}
+\begin{proof}
+  If \(B\) is another such extension, the formula
+  \(\rho(\lambda,a)=\lambda1_B+a\) is a *-homomorphism.
+  A proper ideal cannot contain \(1_B\). Thus applying the quotient map
+  \(q:B\to B/A\) to \(\lambda1_B+a=0\) gives \(\lambda=0\), and then
+  \(a=0\). Since \(B/A\) is one-dimensional and \(q(1_B)\ne0\), every
+  element of \(B\) is in the image. Both \(\rho\) and its inverse are
+  contractive by Corollary~\ref{cor:137}, so it is isometric.
+  A surjective algebra homomorphism sends the identity to the identity;
+  together with its prescribed restriction to \(A\), this forces the formula
+  for \(\rho\), proving uniqueness.
+\end{proof}
+
+\begin{exercise}\label{ch1:unit018}
+Let \(a\in A\) such that \(\|a-1\|<1\). Consider the sequence
+\[
+  s_N=\sum_{n=1}^{N}{(1-a)}^n
+\]
+and prove that it is a Cauchy sequence.
+For \(N\ge M\),
+\begin{align*}
+  \|s_N-s_M\|&=\Vert\sum_{n=1}^{N}{(1-a)}^n-\sum_{n=1}^{M}{(1-a)}^n\Vert \\
+  &=\|\sum_{n=M+1}^{N}{(1-a)}^n\|\\
+  &\leq\sum_{n=M+1}^{N}\|(1-a)\|^n\\
+  &\leq\frac{\|1-a\|^{M+1}}{1-\|1-a\|}\rightarrow 0\mbox{ as } M\rightarrow \infty 
+\end{align*}
+\end{exercise}
+\begin{exercise}\label{ch1:unit019}
+For any real number \(t\geq0\), consider the following element of \(M_2(\mathbb{C})\):
+\[
+a =
+\left[\begin{pmatrix}
+  1&t \\ 0&1
+\end{pmatrix}\right] 
+\]
+Find the spectrum of \(a\), the spectral radius of \(a\) and the norm of \(a\).
+\[
+  \operatorname{spec}(a)=\{\lambda\in\mathbb{C}| \lambda1-a \mbox{ is not invertible}\}
+\] 
+\[
+  M=\lambda1-a = 
+  \left[\begin{pmatrix}
+    \lambda-1&-t \\ 0&\lambda-1
+  \end{pmatrix}\right] 
+\]
+\begin{align*} 
+  \det(M)&={(\lambda-1)}^2-0
+\end{align*}
+\[\operatorname{spec}(a)=\{1\}\]
+\[r(a)=1\]
+\[
+  \|a\|=\sqrt{r(a^*a)}
+  =\sqrt{\sup\{|\lambda|:\lambda\in\operatorname{spec}(a^*a)\}}.
+\]
+\begin{align*}
+  \lambda1-a^*a&=
+  \begin{pmatrix}
+    \lambda&0\\0&\lambda
+  \end{pmatrix}-
+  \begin{pmatrix}
+    1&0\\t&1
+  \end{pmatrix}
+  \begin{pmatrix}
+  1&t \\ 0&1
+\end{pmatrix}\\
+&=
+  \begin{pmatrix}
+    \lambda-1&-t\\-t&\lambda-t^2-1
+  \end{pmatrix}
+\end{align*}
+\begin{align*}
+  \det(\lambda1-a^*a)&=(\lambda-1)(\lambda-t^2-1)-t^2\\
+  &=\lambda^2-\lambda(t^2+2)+1
+\end{align*}
+\begin{align*}
+  \lambda_{1,2}=\frac{t^2+2\pm \sqrt{(t^2+2)^2-4}}{2}
+\end{align*}
+\begin{align*}
+  \|a\|&=\sqrt{\frac{t^2+2+ t\sqrt{t^2+4}}{2}}\\
+  &=\frac{t+\sqrt{t^2+4}}{2},
+\end{align*}
+where the last equality holds observing that:
+\[
+  \left(\frac{t+\sqrt{t^2+4}}{2}\right)^2=\frac{t^2+2+t\sqrt{t^2+4}}{2}.
+\]
+\end{exercise}
+
+\section{Commutative \texorpdfstring{\(C^*\)}{C*}-algebras}
+The Gelfand transform turns a commutative \cstar\ into an algebra of
+continuous functions on its character space.  This correspondence is the
+commutative model against which the noncommutative examples in later
+chapters will be compared.
+
+\begin{definition}\label{ch1:unit020}
+  Let \(A\) be an algebra over \(\mathbb{C}\). We define \(\mathcal{M}(A)\) to be the set of non-zero homomorphisms to \(\mathbb{C}\).
+\end{definition}
+\begin{lemma}\label{lemma:142}
+  Let \(A\) be a unital commutative \(C^*\)-algebra and let \(\phi \) be in \(\mathcal{M} (A)\).
+\begin{enumerate}
+  \item \(\forall a\in A\), \(\phi(a)\in \operatorname{spec}(a)\).
+  \item \(\phi\) is bounded and \(\|\phi\|=1\).
+  \item \(\forall a\in A\), \(\phi(a^*)=\overline{\phi(a)}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  Since \(\phi\ne0\), multiplicativity gives \(\phi(1)=1\). Its kernel
+  is a proper ideal and therefore contains no invertible element:
+  if it contained \(u\) and \(u^{-1}\) existed, it would contain \(1\).
+  Since \(\phi(\phi(a)1-a)=0\), we have
+  \(\phi(a)\in\operatorname{spec}(a)\). Thus
+  \(|\phi(a)|\le r(a)\le\|a\|\), proving boundedness, and
+  \(\phi(1)=\|1\|=1\) proves \(\|\phi\|=1\).
+
+  If \(b=b^*\), the norm-convergent exponential series defines
+  \(u_t=e^{itb}\). Multiplication of absolutely convergent series and
+  the binomial identity give \(e^{itb}e^{-itb}=1\); taking adjoints
+  gives \(u_t^*=e^{-itb}\). Hence \(\|u_t\|=1\). Continuity of \(\phi\)
+  allows it to pass through the series, giving
+  \(|e^{it\phi(b)}|=|\phi(u_t)|\le1\) for every real \(t\).
+  Writing \(\phi(b)=x+iy\), this says \(e^{-ty}\le1\) for both signs
+  of \(t\), and forces \(y=0\).
+  Finally write \(a=b+ic\), where
+  \(b=(a+a^*)/2\) and \(c=(a-a^*)/(2i)\) are self-adjoint.
+  Then \(\phi(a^*)=\phi(b)-i\phi(c)=\overline{\phi(a)}\).
+\end{proof}
+
+\begin{lemma}\label{ch1:unit022}
+  Let \(A\) be a unital commutative \(C^*\)-algebra. The set \(\mathcal{M}(A)\) is a weak-\(*\) compact subset of the unit ball of the dual space \(A^*\).
+\end{lemma}
+\begin{proof}  
+  \(\forall\phi\in\mathcal{M}(A)\) \(\|\phi\|=1\) so \(\mathcal{M}(A)\) is contained in the unit ball.\\
+  We need to prove that it is closed, so consider \(\phi_\alpha\rightarrow\phi\) a net in \(\mathcal{M}(A)\). We need to prove that \(\phi\) is multiplicative:\\
+  \(\phi(ab)=\lim_{\alpha}\phi_\alpha(ab)=\lim_{\alpha}\phi_\alpha(a)\phi_\alpha(b)=\lim_{\alpha}\phi_\alpha(a)\lim_{\alpha}\phi_\alpha(b)=\phi(a)\phi(b)\).\par
+  Since
+  \[
+    \phi(1)=\lim_\alpha \phi_\alpha(1)=1,
+  \]
+  we conclude that \(\phi\in\mathcal{M}(A)\). It follows that \(\mathcal{M}(A)\) is closed in the unit ball,
+  which is weak-* compact by the Banach--Alaoglu theorem
+  (Theorem~\ref{thm:AppendixBanachAlaoglu}).
+\end{proof}
+\begin{lemma}\label{lemma:144}
+  Let \(a\) be an element in a unital commutative \cstar\ \(A\).
+  Evaluation at \(a\) is a continuous map from \(\mathcal{M}(A)\) onto \(\operatorname{spec}(a)\).
+\end{lemma}
+\begin{proof}
+  Continuity is direct consequence of the definition of the weak-* 
+  topology. Secondly, for any \(\varphi\) in \(\mathcal{M}(A)\), \(\varphi(a)\) is in \(\operatorname{spec}(a)\) from Lemma \ref{lemma:142}.\par
+  Finally, we need to see that the map is onto. That is, let \(\lambda\) be in \(\operatorname{spec}(a)\). A
+  Zorn's lemma gives a maximal proper ideal \(I\) containing
+  \((\lambda1-a)A\): this ideal is proper because \(\lambda1-a\) is
+  not invertible and \(A\) is commutative, and the union of a chain
+  of proper ideals remains proper because it cannot contain \(1\).
+  We claim that \(I\) is closed. Its closure is clearly
+  an ideal. Moreover, it cannot contain the unit since it is invertible, the
+  invertibles are open and \(I\) contains no invertible. Thus, the closure of \(I\) is
+  also a proper ideal and hence by maximality, it is equal to \(I\). The quotient
+  \(A/I\) is then a field and also a Banach algebra, using the quotient
+  norm (Proposition~\ref{prop:AppendixBanachQuotient}). Let \(b\)
+  be any element of this Banach algebra. As its spectrum is non-empty (\ref{theorem:134}),
+  there is a complex number \(\mu\) such that \(\mu1-b\) is not invertible.
+  Since this algebra is a field, \(\mu1-b=0\). Hence every element of \(A/I\) is a
+  scalar multiple of the unit. That is, \(A/I \cong \mathbb C\). The quotient map from \(A\) to
+  \(\mathbb{C}\) is then a non-zero homomorphism which sends \(a\) to \(\lambda\), since \(\lambda1 - a\) is in
+  \(I\).  
+\end{proof}
+\begin{lemma}\label{ch1:unit024}
+  Let \(a\) be an element in a unital, commutative \cstar,
+  \(A\), and assume that \(A\) is the Banach algebra generated by \(a\), \(a^*\) and \(1\). Then
+  evaluation at \(a\) is a homeomorphism from \(\mathcal{M}(A)\) to \(\operatorname{spec}(a)\).
+\end{lemma}
+\begin{proof}
+  Lemma~\ref{lemma:144} gives continuity and surjectivity.
+  If two characters agree on \(a\), they agree on \(a^*\) by
+  Lemma~\ref{lemma:142}, and on \(1\). They therefore agree on all
+  polynomials in these generators, and by continuity on their closure,
+  which is \(A\). Thus evaluation is injective. A continuous bijection
+  from a compact space to a Hausdorff space is a homeomorphism.
+\end{proof}
+\begin{theorem}\label{theorem:146}\label{Petersen:116}
+  Let \(A\) be a commutative, unital \cstar. The function
+  sending \(a\) in \(A\) to \(\hat{a}\) in \(C(\mathcal{M}(A))\) defined by
+  \[
+    \hat{a}(\phi) = \phi(a)\text{, }\phi\in\mathcal{M}(A),
+  \]
+  is an isometric *-isomorphism from \(A\) to \(C(\mathcal{M}(A))\).
+\end{theorem}
+\begin{proof}
+  The fact that $\hat a$ is a continuous function is a simple 
+  consequence of the definition of the weak-$*$ topology. 
+  It is easy to see that the map $a \mapsto \hat a$ is a 
+  homomorphism. That it is a $*$-homomorphism is a 
+  consequence of Lemma~\ref{lemma:142}. Our next aim is 
+  to see that it is isometric. First, suppose that $a$ 
+  is self-adjoint. From Theorem~\ref{theorem:136}, we 
+  have 
+  \[ \|a\| = r(a) = \sup\{ |\phi(a)| \mid \phi \in \mathcal{M}(A)\} = \sup\{ |\hat a(\phi)| \mid \phi \in \mathcal{M}(A)\} = \|\hat a\|. \] 
+  For an arbitrary element, we then have 
+  \[ \|a\| = \|a^*a\|^{1/2} = \|\hat{a^*a}\|^{1/2} = \|\hat a^* \hat a\|^{1/2} = \|\hat a\|. \]\par 
+  We must finally show that $\hat{\cdot}$ is onto. 
+  The range is clearly a unital $*$-subalgebra. 
+  We will prove that the range separates the points of $\mathcal{M}(A)$. 
+  Assuming this for the moment, we can apply the Stone--Weierstrass Theorem, 
+  in Theorem~\ref{thm:AppendixStoneWeierstrass}: a unital $*$-subalgebra
+  of $C(\mathcal{M}(A))$ which separates points is dense.
+  Moreover, since $\hat{\cdot}$ is isometric and $A$ is complete, 
+  the range is also closed, and we are done.\par 
+  As for the claim that the range separates the points, 
+  let $\phi \neq \psi$ be two elements of $\mathcal{M}(A)$. 
+  The fact that they are unequal means that there exists 
+  an $a$ in $A$ such that $\phi(a) \neq \psi(a)$. 
+  In other words, \[ \hat a(\phi) \neq \hat a(\psi), \] 
+  and so $\hat a$ separates $\phi$ and $\psi$.
+\end{proof}
+\begin{proposition}\label{ch1:unit026}
+  Let \(B\) be a unital \cstar\ and let \(A\) be a commutative
+  \(C^*\)-subalgebra of \(B\) which contains the unit of \(B\). An element \(a\) of \(A\) has an
+  inverse in \(A\) if and only if it has an inverse in \(B\). In consequence, we have
+  \[
+    \operatorname{spec}_A(a) = \operatorname{spec}_B(a).
+  \]
+\end{proposition}
+\begin{proof}
+  An inverse in \(A\) is also an inverse in \(B\). Conversely, suppose
+  \(a\) is invertible in \(B\), but not in \(A\). By
+  Lemma~\ref{lemma:144}, some character \(\phi_0\) satisfies
+  \(\hat a(\phi_0)=0\). On \(\mathcal M(A)\), set
+  \(f_n(\phi)=\max\{0,1-n|\hat a(\phi)|\}\).
+  The Gelfand theorem gives \(b_n\in A\) with \(\widehat{b_n}=f_n\).
+  We have \(\|b_n\|=1\) and \(\|ab_n\|\le1/n\).
+  In \(B\), this implies \(1\le\|a^{-1}\|/n\), a contradiction for
+  large \(n\). Apply the invertibility conclusion to \(\lambda1-a\)
+  to obtain equality of spectra. This is the commutative argument of
+  \cite[Proposition~1.4.7]{IP19}; compare the general permanence theorem
+  \cite[Theorem~2.1.11]{MGJ90}.
+\end{proof}
+\begin{definition}\label{Petersen:118}
+  Let \(B\) be a unital \cstar\ and let \(a\) be a normal element
+  of \(B\). Let \(A\) be the \(C^*\)-subalgebra of \(B\) generated by \(a\) and the unit. For each
+  \(f\) in \(C(\operatorname{spec}(a))\), we let \(f(a)\) be the unique element of \(A\) such that
+  \[
+    \phi(f(a)) = f(\phi(a)),
+  \]
+  for all \(\phi\) in \(\mathcal{M}(A)\).
+\end{definition}
+\begin{corollary}[Continuous functional calculus]\label{corollary:149}
+  Let \(B\) be a unital \cstar\ and let \(a\) be a normal element of \(B\). The map sending \(f\) to \(f(a)\) is an isometric *-isomorphism from
+  \(C(\operatorname{spec}(a))\) to the \(C^*\)-subalgebra of \(B\) generated by \(a\) and the unit. Moreover, if 
+  \[
+    f(z) = \sum_{k,l} a_{k,l}z^k\overline{z}^l
+  \]
+  is any polynomial in \(z\) and \(\overline{z}\), then
+  \[
+   f(a) =\sum_{k,l}a_{k,l}a^k{(a^*)}^l.
+  \]
+\end{corollary}
+\begin{proof}
+  Evaluation at \(a\) identifies \(\mathcal M(C^*(1,a))\) homeomorphically
+  with \(\operatorname{spec}(a)\), by the preceding lemma and spectral
+  permanence. Pullback by this homeomorphism, followed by the inverse
+  Gelfand transform, is an isometric *-isomorphism. It is exactly the
+  map specified in Definition~\ref{Petersen:118}. The coordinate function
+  \(z\) maps to \(a\), its conjugate to \(a^*\), and the constant
+  function to the identity. Multiplicativity and linearity give the
+  polynomial formula.
+\end{proof}
+
+\begin{lemma}\label{lemma:125}
+  Let \(K\) be a non-empty compact subset of \(\mathbb{R}\), and let \(f:K\rightarrow\mathbb{C}\) be a continuous function.
+  Let \(A\) be a unital \cstar, and let \(\Omega_K\) be the set of self-adjoint elements in \(A\) with spectrum contained in \(K\).
+  The function
+  \[f:\Omega_K\rightarrow A\qquad a\mapsto f(a),\]
+  is continuous.
+\end{lemma}
+\begin{proof}
+  The map \(A \rightarrow A\) given by \(a\mapsto a^n\) is continuous for every integer \(n\geq 0\) (because multiplication is continuous).
+  It follows that every complex polynomial \(f\) induces a continuous map \(A\rightarrow A\) given by \(a\mapsto f(a)\).\par
+  Now, let \(f:K\rightarrow\mathbb{C}\) be any continuous function, let \(a\) be an element in \(\Omega_K\), and let \(\epsilon>0\).
+  By the Stone-Weierstrass theorem there is a complex polynomial \(g\) such that \(|f(z)-g(z)|\leq\epsilon/3\) for every \(z\) in \(K\).
+  Find \(\delta>0\) such that \(\|g(a)-g(b)\|\leq\epsilon/3\) whenever \(b\) is an element in \(A\) with \(\|a-b\|\leq\delta\). Since
+  \[
+    \|f(c)-g(c)\|=\|(f-g)(c)\|=\sup\{|(f-g)(z)| | z\in \operatorname{spec}(c)\}\leq\epsilon/3
+  \]
+  for all \(c\) in \(\Omega_K\), it follows that \(\|f(a)-f(b)\|\leq\epsilon\) for all \(b\) in \(\Omega_K\) with \(\|a-b\|\leq\delta\).
+\end{proof}
+\begin{corollary}\label{corollary:1410}
+  Let \(a\) be a normal element of the unital \cstar\ \(B\).
+  Then \(a\) is self-adjoint if and only if \(\operatorname{spec}(a) \subseteq\mathbb{R}\).
+\end{corollary}
+\begin{proof}
+  If \(a=a^*\), every character of \(C^*(1,a)\) takes a real value on
+  \(a\), by Lemma~\ref{lemma:142}. Evaluation is onto its spectrum,
+  which agrees with that in \(B\). Conversely, on a real spectrum
+  the functions \(z\) and \(\overline z\) coincide. The functional
+  calculus therefore gives \(a=a^*\).
+\end{proof}
+
+\begin{corollary}\label{cor:FunctionalCalculusNaturality}
+  Let \(A\) and \(B\) be unital \cstars\ and let \(\rho:A\rightarrow B\) be a
+  unital \(C^*\)-homomorphism. If \(a\) is a normal element of \(A\), then \(\operatorname{spec}(\rho(a)) \subseteq
+  \operatorname{spec}(a)\) and \(f(\rho(a)) = \rho(f(a))\), for any \(f\) in \(C(\operatorname{spec}(a))\).
+\end{corollary}
+\begin{proof}
+  Invertibility is preserved by a unital homomorphism, giving the
+  spectral inclusion. For polynomials in \(z,\overline z\), the identity
+  follows from linearity, multiplicativity and preservation of adjoints.
+  Approximate \(f\) uniformly on \(\operatorname{spec}(a)\) by such
+  polynomials, using Theorem~\ref{thm:AppendixStoneWeierstrass}.
+  Isometry of functional calculus at both elements and contractivity
+  of \(\rho\) let us pass to the limit. On the smaller spectrum, \(f\)
+  means its restriction.
+\end{proof}
+
+
+\begin{theorem}\label{theorem:184}
+  Let \(a\) be normal in a unital \cstar\ \(B\), and put
+  \(K=\operatorname{spec}_B(a)\). Continuous functional calculus restricts
+  to an isometric *-isomorphism from \(C_0(K\setminus\{0\})\) onto
+  \(C^*(a)\), the subalgebra generated without adjoining the identity.
+\end{theorem}
+\begin{proof}
+  Identify \(C_0(K\setminus\{0\})\) with the continuous functions
+  on \(K'=K\cup\{0\}\) vanishing at zero, restricted to \(K\).
+  Extension by zero is continuous: the compact level sets of a function
+  vanishing at infinity stay away from the deleted point. Conversely,
+  a continuous function vanishing at that point has compact level sets
+  in its complement. If \(0\notin K\), it is an isolated point of
+  \(K'\), so this identification simply gives \(C(K)\).
+  By Stone--Weierstrass, a function \(f\) on \(K'\) vanishing at zero
+  is uniformly approximated by polynomials \(p(z,\overline z)\).
+  Subtracting \(p(0,0)\) gives polynomials with zero constant term
+  approximating \(f\), with at most twice the error. Their images
+  belong to the algebraic *-algebra generated by \(a\).
+  Conversely, every such polynomial vanishes at zero and belongs to
+  the domain just identified. Its image has norm equal to its supremum
+  norm on \(K\). The image of this complete function space is closed,
+  so these two inclusions identify it exactly with \(C^*(a)\).
+  Isometry and the *-algebra identities are inherited from
+  Corollary~\ref{corollary:149}.
+\end{proof}
+In the non-unital case, if \(x\) is a normal element of \(A\) and
+\(f\in C_0(\operatorname{spec}(x)\setminus\{0\})\), then we denote by
+\(f(x)\) the element of \(A\) corresponding to \(f\) via the embedding of
+\(C_0(\operatorname{spec}(x)\setminus\{0\})\) into \(A\) given by Theorem~\ref{theorem:184}, applied in \(\tilde A\).
+\begin{corollary}\label{Petersen:119}
+  Let \(f\) be a continuous complex-valued function on \(\mathbb C\) vanishing at \(0\).
+  If \(\{x_n\}\) is a sequence of normal elements converging to \(x\), then
+  \[
+    f(x_n)\longrightarrow f(x).
+  \]
+\end{corollary}
+\begin{proof}
+  Work in a common unitization if necessary. Multiplication and
+  involution are continuous, so the limit \(x\) is normal. Choose a
+  closed disk \(K\) centred at zero containing all the spectra, which
+  is possible because \(\sup_n\|x_n\|<\infty\).
+  For \(\epsilon>0\), Stone--Weierstrass gives a polynomial
+  \(p(z,\overline z)\) with zero constant term and
+  \(\|f-p\|_K<\epsilon\): first approximate within \(\epsilon/2\),
+  then subtract the constant term. Functional calculus gives
+  \[
+    \|f(x_n)-f(x)\|\le2\epsilon+\|p(x_n,x_n^*)-p(x,x^*)\|.
+  \]
+  The last term tends to zero by continuity of multiplication. Since
+  \(\epsilon\) is arbitrary, this proves the assertion, with all values
+  in the original algebra by Theorem~\ref{theorem:184}.
+\end{proof}
+
+\begin{exercise}\label{ex:142}
+  Suppose that \(X\) and \(Y\) are compact Hausdorff spaces and
+  \(\rho : C(X) \rightarrow C(Y)\) is a unital *-homomorphism.    
+  \begin{enumerate}
+    \item Prove that there exists a continuous function \(h : Y \rightarrow X\) such that
+    \(\rho(f) = f \circ h\), for all \(f\) in \(C(X)\).
+    \item Prove that this statement may be false if \(\rho\) is not unital.
+    \item Give a necessary and sufficient condition on \(h\) for \(\rho\) to be injective.
+    \item Give a necessary and sufficient condition on \(h\) for \(\rho\) to be surjective.
+  \end{enumerate}
+\end{exercise}
+\begin{exercise}\label{ch1:unit035}
+  Let \(B\) be the \cstar\ of bounded functions on \([0,1]\) (with the supremum norm). 
+  Let \(Q = \{k2^{-n} | k \in \mathbb{Z},n \geq 0\}\cap [0,1)\).
+  \begin{enumerate}
+    \item Let \(\mathcal{A}\) be the linear span of all functions of the form \(\chi_{[s,t)},\chi_{[t,1]}\), where
+    \(s, t\) are in \(Q\). Prove that \(\mathcal{A}\) is a *-algebra.
+    \item Let \(A\) be the closure of \(\mathcal{A}\) in the supremum norm, which is a \cstar.
+    Prove that \(A\) contains \(C[0,1]\).
+    \item Prove that for all \(f\) in \(A\) and \(s\) in \(Q\),
+    \[
+      \lim_{x\rightarrow s^+}f(x)\mbox{, }\lim_{x\rightarrow s^-}f(x)
+    \]
+    both exist when \(s>0\); at \(s=0\), require only the right-hand limit.
+    \item Let \(h : \mathcal{M}(A) \rightarrow [0,1]\) be the map given in the last exercise and the
+    inclusion \(C[0,1] \subseteq A\). Describe \(\mathcal{M}(A)\) and \(h\).
+  \end{enumerate}
+\end{exercise}
+\begin{exercise}\label{ch1:unit036}
+  Let \(B\) be a unital \cstar\ and suppose \(a\) is a self-adjoint
+  element and \(\frac{1}{4}>\epsilon > 0\) such that \(\|a-a^2\| < \epsilon\).
+  \begin{enumerate}
+    \item Let \(f(x) = x-x^2\). Prove that
+    \[
+      |f(x)| \geq \min\{ \frac{|x|}{2},\frac{|1-x|}{2}\}
+    \]
+    for all \(x\) in \(\mathbb{R}\).
+    \item Prove that \(\operatorname{spec}(a) \subseteq [-2 \epsilon,2\epsilon ] \bigcup  [1-2\epsilon ,1+2\epsilon ]\).
+    \item Find a continuous function \(g\) on \(\operatorname{spec}(a)\) with values in \(\{0,1\}\) such that
+    \(|g(x) -x| < 2\epsilon\), for all x in \(\operatorname{spec}(a)\). Also explain why there is no such
+    function if \(\operatorname{spec}(a)\) is replaced by \([0,1]\).
+    \item Prove that there is a projection \(p\) in \(B\) such that \(\|a-p\| < 2\epsilon\).
+  \end{enumerate}
+\end{exercise}
+
+\section{Further consequences of the \texorpdfstring{\(C^*\)}{C*}-condition}
+We now collect three structural consequences of the \(C^*\)-identity.  The
+first strengthens the fact that every *-homomorphism between \cstars\ is a
+contraction (Corollary~\ref{cor:137}): if the map is injective, then it is
+actually isometric.
+\begin{lemma}\label{lemma:151}
+  Let \(A\) and \(B\) be unital \cstars\ and \(\rho: A \rightarrow B\) be an
+  injective, unital *-homomorphism. Then for any normal element \(a\) in \(A\), we
+  have \(\operatorname{spec}(a) = \operatorname{spec}(\rho(a))\).
+\end{lemma}
+\begin{proof}
+  As \(\rho\) maps invertible elements to invertible elements, it is clear that
+  \(\operatorname{spec}(\rho(a)) \subseteq \operatorname{spec}(a)\).\\
+  Let us suppose that the containment \(\operatorname{spec}(\rho(a)) \subseteq \operatorname{spec}(a)\) is proper.
+  Then we may find a non-zero continuous function \(f\) defined on \(\operatorname{spec}(a)\) whose
+  restriction to \(\operatorname{spec}(\rho(a))\) is zero. Then we have \(f(a)\neq 0\) while, using Corollary~\ref{cor:FunctionalCalculusNaturality}, we have
+  \[
+    \rho(f(a)) = f(\rho(a)) = 0
+  \]
+  since \(f|_{\operatorname{spec}(\rho(a))} = 0\). This contradicts the hypothesis that \(\rho\) is injective.
+\end{proof}
+\begin{theorem}\label{theorem:152}
+  If \(A\) and \(B\) are \cstars\ and \(\rho : A \rightarrow B\) is an
+  injective *-homomorphism, then \(\rho\) is an isometry; that is, \(\|\rho(a)\| = \|a\|\), for
+  all \(a\) in \(A\).
+\end{theorem}
+\begin{proof}
+  For unital algebras and a unital map, Theorem~\ref{theorem:136} and
+  Lemma~\ref{lemma:151} give equality of norms on self-adjoint elements.
+  Consequently
+  \[
+    \|a\|^2=\|a^*a\|=\|\rho(a^*a)\|=\|\rho(a)\|^2.
+  \]
+  For an arbitrary injective *-homomorphism, \(\tilde\rho\) is injective
+  and unital: its scalar component detects the scalar, and then
+  injectivity of \(\rho\) detects the other component. Apply the unital
+  case and restrict to \(A\). This also covers zero algebras.
+\end{proof}
+
+\begin{theorem}\label{theorem:153}
+  Let \(B\) be a unital \cstar\ and let \(A\) be a \(C^*\)-subalgebra
+  of \(B\) containing its unit. If \(a\) is any element of \(A\), then its spectrum in \(B\)
+  coincides with its spectrum in \(A\).
+\end{theorem}
+\begin{proof}
+  It suffices to show that if \(a\) is any element of \(A\) which has an inverse
+  in \(B\), then that inverse actually lies in \(A\). In the case that \(a\) is normal, this
+  follows from Lemma \ref{lemma:151} applied to the inclusion map of \(A\) in \(B\).\\
+  For arbitrary \(a\), if \(a\) is invertible, then so is \(a^*\) (its inverse is \({(a^{-1})}^*)\) and
+  hence \(a^*a\) is also invertible. As \(a^*a\) is self-adjoint and hence normal and
+  since it clearly lies in \(A\), \({(a^*a)}^{-1}\) also lies in \(A\). Then we observe 
+  \(a^{-1} = {(a^*a)}^{-1}(a^*a)a^{-1} = {(a^*a)}^{-1}a^*\) 
+  which obviously lies in \(A\).
+\end{proof}
+\begin{corollary}\label{corollary:154}
+  Let \(a\) be a normal element of a unital \cstar\ \(B\). For
+  any continuous function \(f\) on \(\operatorname{spec}(a)\), we have \(\operatorname{spec}(f(a)) = f(\operatorname{spec}(a))\).
+  That is, the spectrum of \(f(a)\) is simply the range of \(f\).
+\end{corollary}
+\begin{proof}
+  We have already noted the fact that for any compact Hausdorff space
+  \(X\) and for any \(f\) in \(C(X)\), the spectrum of \(f\) is simply the range of \(f\), \(f(X)\).
+  We apply this to the special case of \(f\) in \(C(\operatorname{spec}(a))\) to see that the spectrum of
+  \(f\) is \(f(\operatorname{spec}(a))\). Since the map from \(C(\operatorname{spec}(a))\) to the \cstar\ generated
+  by \(a\) and the unit is an isomorphism and it carries \(f\) to \(f(a)\) (by definition), we see that
+  \(\operatorname{spec}(f) = \operatorname{spec}(f(a))\). The conclusion follows from the fact that the spectrum
+  of \(f(a)\) is the same in the \cstar\ \(B\) as it is in the \(C^*\)-subalgebra.
+\end{proof}
+\begin{exercise}\label{ch1:unit041}
+  Show that Theorem \ref{theorem:153} is false if \(A\) and \(B\) are simply
+  algebras over \(\mathbb{C}\). In fact, find a maximal counter-example: \(A \subseteq B\) such
+  that for every element \(a\) of \(A\) (which is not a multiple of the identity), its
+  spectrum in \(A\) is \textit{as different as possible} from its spectrum in \(B\).
+\end{exercise}
+
+\section{Positivity}
+Positivity equips the self-adjoint part of a \cstar\ with an order compatible
+with its algebraic and spectral structure.  The positive and negative parts
+of a self-adjoint element will also underlie positive functionals and traces.
+
+\begin{lemma}\label{lemma:161}
+  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\).
+  \begin{enumerate}
+    \item  Let \(f(x) = \max{\{x,0\}}\) and \(g(x) = \max{\{-x,0\}}\), for \(x \in \mathbb{R}\). Then
+    \(f(a),g(a)\) are both positive. We have
+    \begin{align*}
+      a &= f(a)-g(a),\\
+      af(a) &= f(a)^2,\\
+      ag(a) &= -g(a)^2,\\
+      f(a)g(a) &= 0.
+    \end{align*}
+    \item If \(\operatorname{spec}(a) \subseteq [0,\infty)\), then \(a\) is positive.
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  It is clear that \(f\) and \(g\) are continuous functions on the spectrum of
+  \(a\), each is real-valued, 
+  \(f(x) - g(x) = x\mbox{, }xf(x) = {f(x)}^2\mbox{, }xg(x) = -{g(x)}^2\mbox{ and }f(x)g(x) = 0\), 
+  for all \(x\) in \(\mathbb{R}\). Corollary \ref{corollary:149} then implies that \(f(a),g(a)\)
+  are self-adjoint elements of \(A\), satisfying the desired equations. Since \(f(x)\)
+  is positive, it has a square root and it follows that \(f(a) = {(\sqrt{f(a)})}^2 =
+  {(\sqrt{f(a)})}^*(\sqrt{f(a)})\) is positive. The same argument shows \(g(a)\) is positive.
+  For the second statement, it suffices to notice in the proof above that if
+  \(\operatorname{spec}(a) \subseteq [0,\infty)\), then \(g(a) = 0\).
+\end{proof}
+We denote the positive elements by \(A_+\). For a self-adjoint \(a\),
+its positive and negative parts are \(a_+=f(a)\) and \(a_-=g(a)\), with
+\(f,g\) as in Lemma~\ref{lemma:161}. These belong to \(A\) also in the
+non-unital case, by Theorem~\ref{theorem:184}, since \(f(0)=g(0)=0\).
+They satisfy \(a=a_+-a_-\) and \(a_+a_-=0\).
+\begin{lemma}\label{lemma:162}
+  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\). The
+  following are equivalent.
+  \begin{enumerate}
+    \item \(\operatorname{spec}(a) \subseteq [0,\infty)\).
+    \item For all \(t \geq \|a\|\), we have \(\|t-a\| \leq t\).
+    \item For some \(t \geq \|a\|\), we have \(\|t-a\| \leq t\).
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  Since the spectrum of \(a\) is a subset of the reals and the spectral radius
+  of \(a\) is its norm, \(\operatorname{spec}(a) \subseteq [-\|a\| , \|a\| ]\). We consider the function \(f_t(x) = t-x\),
+  for values of \(t \geq \|a\|\). The function is positive and monotone decreasing on
+  \([-\|a\| , \|a\| ]\). Hence, the norm of the restriction of \(f_t\) to the spectrum of \(a\) is
+  just its value at the infimum of \(\operatorname{spec}(a)\). In view of Corollary \ref{corollary:149}, \(\|t-a\|\) is
+  also the value of \(f_t\) at the infimum of \(\operatorname{spec}(a)\). Finally, notice that \(f_t(x) \leq t\)
+  if and only if \(x \geq 0\). Putting this together, we see that the minimum of
+  \(\operatorname{spec}(a)\) is negative if and only if \(\|t - a\| > t\). Taking the negations of both
+  statements, \(\operatorname{spec}(a) \subseteq [0,\infty)\) if and only if \(\|t - a\| \leq t\). This holds for all
+  \(t \geq \|a\|\).
+\end{proof}
+\begin{proposition}\label{prop:163}
+  If \(a\) and \(b\) are self-adjoint elements of the unital \cstar\ \(A\) and \(\operatorname{spec}(a),\operatorname{spec}(b) \subseteq [0,\infty)\), 
+  then \(\operatorname{spec}(a + b) \subseteq [0,\infty)\).
+\end{proposition}
+\begin{proof}
+  Let \(t = \|a\| + \|b\|\) which is evidently at least \(\|a+b\|\). Then we have
+  \begin{align*}
+    \|t -(a+b)\| &= \|( \|a\| -a)+( \|b\| -b)\|\\
+    &\leq \|( \|a\| -a)\| + \|( \|b\| -b)\|\\
+    &\leq \|a\| + \|b\|\\
+    &= t,
+  \end{align*}
+  where we have used the last lemma in moving from the second line to the
+  third. The conclusion follows from another application of the last lemma.
+\end{proof}
+\begin{lemma}\label{lemma:164}
+  Let \(a,b\) be two elements of a unital algebra \(A\). Then we have
+  \(\operatorname{spec}(ab) \setminus \{0\} = \operatorname{spec}(ba) \setminus \{0\}\).
+\end{lemma}
+\begin{proof}
+  It clearly suffices to prove that if \(\lambda\) is a non-zero complex number
+  such that \(\lambda - ab\) is invertible, then \(\lambda - ba\) is invertible also. 
+  Consider \(x = \lambda^{-1} +\lambda^{-1}b(\lambda-ab)^{-1}a\). We see that
+  \begin{align*}
+    x(\lambda -ba) &= (\lambda^{-1}+\lambda^{-1}b(\lambda-ab)^{-1}a)(\lambda-ba)\\
+    &= 1-\lambda^{-1}ba+\lambda^{-1}b(\lambda-ab)^{-1}(\lambda a-aba)\\
+    &= 1-\lambda^{-1}ba+\lambda^{-1}b(\lambda-ab)^{-1}(\lambda-ab)a\\
+    &= 1-\lambda^{-1}ba+\lambda^{-1}ba\\
+    &= 1.
+  \end{align*}
+  In the other order, writing \(r=(\lambda-ab)^{-1}\), we obtain
+  \[
+    (\lambda-ba)x=1-\lambda^{-1}ba+
+       \lambda^{-1}b(\lambda-ab)ra=1.
+  \]
+  Interchanging \(a\) and \(b\) proves the reverse spectral inclusion.
+\end{proof}
+\begin{theorem}\label{theorem:165}
+  Let \(a\) be a self-adjoint element of a unital \cstar\ \(A\).
+  Then \(a\) is positive if and only if \(\operatorname{spec}(a) \subseteq [0,\infty)\).
+\end{theorem}
+\begin{proof}
+  The \textit{if} direction has already been done in Lemma~\ref{lemma:161}. Let us now
+  assume that \(a = b^*b\), for some \(b\) in \(A\). Using the notation of \ref{lemma:161}, consider
+  \(c = bg(a)\). Then we have \(c^*c = g(a)b^*bg(a) = g(a)ag(a) = -{g(a)}^3\). Write
+  \(c = d+ie\), where \(d,e\) are self-adjoint elements of \(A\). A simple computation
+  shows that
+  \[
+    cc^* = d^2 +e^2 +i(ed - de) = 2d^2 +2e^2 +{g(a)}^3.
+  \]
+  because \(c^*c=d^2+e^2+i(de-ed)\).\\
+  As the functions \(x^2\) and \({g(x)}^3\) are positive, it follows from Corollary~\ref{corollary:154}
+  that each of \(d^2,e^2\) and \({g(a)}^3\) has spectrum contained in \([0,\infty)\). By Proposition~\ref{prop:163}, 
+  so does \(cc^*\). On the other hand, again using Corollary~\ref{corollary:154}, we have
+  \(\operatorname{spec}(c^*c) = \operatorname{spec}(-{g(a)}^3) \subseteq (-\infty,0]\).
+  We now appeal to Lemma \ref{lemma:164} (using \(a = c,b = c^*\)) to conclude that
+  \(\operatorname{spec}(c^*c) = \operatorname{spec}(cc^*) = \{0\}\). But this means that \(-{g(a)}^3 = c^*c = 0\) and it
+  follows that \(g(a) = 0\). This implies that the restriction of \(g\) to the spectrum
+  of \(a\) is zero, which means \(\operatorname{spec}(a) \subseteq [0,\infty)\) and we are done.
+\end{proof}
+\begin{corollary}\label{ch1:unit047}
+  If \(a\) is a normal element in a unital \cstar\ \(B\) and \(f\)
+  is a continuous real-valued function on \(\operatorname{spec}(a)\), then \(f(a)\) is self-adjoint. Similarly, if \(f\)
+  is positive, then \(f(a)\) is positive.
+\end{corollary}
+\begin{proof}
+  We know that \(\operatorname{spec}(f(a)) = f(\operatorname{spec}(a))\) from Corollary~\ref{corollary:154}. Moreover,
+  since \(f(a)\) lies in the \cstar\ generated by \(a\) and the unit, which
+  is commutative, it itself is normal. The two statements now follow from Corollary~\ref{corollary:1410}
+  and Theorem~\ref{theorem:165}.
+\end{proof}
+
+The spectral criterion for positivity also applies in a non-unital algebra:
+if \(x=y^*y\) with \(y\in A\), apply Theorem~\ref{theorem:165} in
+\(\tilde A\). Conversely, a self-adjoint \(x\in A\) with nonnegative
+spectrum has \(x^{1/2}\in A\), because the square-root function vanishes
+at zero; thus \(x=(x^{1/2})^*x^{1/2}\).
+\begin{lemma}\label{Petersen:131}
+  In the following conditions, when \(A\) is non-unital, \(1\) denotes the identity of the unitization \(\tilde A\),
+  whose construction is given in Section~\ref{sec:adjoiningUnit}.
+  The following four conditions on an element \(x\) in \(A\) are equivalent:
+  \begin{enumerate}
+    \item \(x\) is normal and \(\operatorname{spec}(x)\subset\mathbb{R}_+\);
+    \item \(x=y^2\) with \(y\) in \(A_{sa}\);
+    \item \(x=x^*\) and \(\|t1-x\|\leq t\) for any \(t\geq\|x\|\);
+    \item \(x=x^*\) and \(\|t1-x\|\leq t\) for some \(t\geq\|x\|\).
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \begin{itemize}
+    \item \((1)\Rightarrow(2)\). Using functional calculus and
+      Theorem~\ref{theorem:184} in the non-unital case, we set \(y=x^{1/2}\) and have \(y^2=x\).
+    \item \((2)\Rightarrow(1)\). Embedding \(x\) and \(y\) in a commutative \(C^*\)-subalgebra, we see that \(x=x^*\) and \(\operatorname{spec}(x)\subset\mathbb{R}_+\).
+    \item \((1)\Rightarrow(3)\). From \ref{Petersen:116} we have \(\|z\|=\sup\{|\lambda| | \lambda\in \operatorname{spec}(z)\}\) for each normal element \(z\) of \(\tilde{A}\).
+      Applying this to \(t1-x\) with \(t\geq\|x\|\), we have
+      \[
+        \|t1-x\|=\sup\{|t-\lambda| | \lambda\in \operatorname{spec}(x)\}\leq t.
+      \] 
+    \item \((3)\Rightarrow(4)\). It is immediate.
+    \item \((4)\Rightarrow(1)\). If \(\lambda\in \operatorname{spec}(x)\), then \(t-\lambda\in \operatorname{spec}(t1-x)\), whence
+      \[
+        |t-\lambda|\leq\|t1-x\|\leq t.
+      \]
+      Therefore \(\lambda\geq 0\).
+  \end{itemize}
+\end{proof}
+
+\begin{theorem}\label{Petersen:133}
+  The set \(A_+\) is a closed real cone in \(A_{sa}\), and \(x \in A_+\) if and only if \(x =y^* y\) for
+  some \(y\) in \(A\).
+\end{theorem}
+\begin{proof}
+  If \(x_n\in A_+\) and \(x_n\to x\), choose \(t\) bounding all
+  \(\|x_n\|\) and \(\|x\|\). Passing to the limit in
+  \(\|t1-x_n\|\le t\) proves \(x\in A_+\), by
+  Lemma~\ref{Petersen:131}. Stability under nonnegative scalar
+  multiplication follows from \(c\,y^*y=(\sqrt c\,y)^*(\sqrt c\,y)\). To prove that \(A_+\) is a cone, take \(x\) and \(y\) in
+  \(A_+\). By \ref{Petersen:131} (3) we have
+  \begin{align*}
+    \|(\|x\|+\|y\|)1-(x +y)\|&=\|(\|x\|1-x)+(\|y\|1-y)\|\\
+    &\leq\|\|x\|1-x\|+\|\|y\|1-y\|\leq\|x\|+\|y\|,
+  \end{align*}
+  whence \(x +y \in A_+\) by \ref{Petersen:131} (4) since \(\|x\|+\|y\|\geq\|x +y\|\).\par
+  Assume now that \(x = y^* y\). Then \(x = x^*\), so that \(x = x_+ - x_-\) by \ref{Petersen:118}.
+  Moreover,
+  \[
+  (yx_-^{1/2})^*(y x^{1/2}_-)=x^{1/2}_- (x_+-x_-)x^{1/2}_-=-x_-^2\in -A_+.
+  \]
+  Put \(yx^{1/2}_-=a+ib\) with \(a\) and \(b\) in \(A_{sa}\). Then
+  \[
+    (yx^{1/2}_- )(yx^{1/2}_- )^*=
+    2(a^2+b^2)-(yx^{1/2}_-)^*(yx_-^{1/2}) \in A_+.
+  \]
+  since \(A_+\) was a cone. But, zero apart, the spectrum of a product does not depend
+  on the order of the factors (Lemma~\ref{lemma:164}), whence
+  \[
+    \operatorname{spec}(x^2_-) \subset \mathbb{R}_+ \cap -\mathbb{R}_+ =\{0\},
+  \]
+  so that \(x_- =0\) and \(x \geq 0\).
+\end{proof}
+
+For \(x,y\in A_{sa}\), we write \(x\le y\) when \(y-x\in A_+\).
+This is a partial order: reflexivity and transitivity follow from the cone
+properties, while \(x\in A_+\cap(-A_+)\) has spectrum contained in
+\(\{0\}\), hence norm zero by Theorem~\ref{theorem:136}, applied in a
+unitization. Positive scalar multiples preserve this order.
+\begin{proposition}\label{Petersen:135}
+  If \(0\leq x\leq y\), then \(a^* x a\leq a^* ya\) for each \(a\) in \(A\). Further, \(\|x\|\leq\|y\|\).
+\end{proposition}
+\begin{proof}
+  Since \(y-x=b^* b\), from \ref{Petersen:133} we have \(a^* ya-a^* xa={(ba)}^*(ba)\in A_+\).\par
+  In a unitization, functional calculus gives \(y\le\|y\|1\),
+  hence \(x\le\|y\|1\). Positivity of \(x\) and \(\|y\|1-x\),
+  and spectral mapping, imply
+  \(\operatorname{spec}(x)\subseteq[0,\|y\|]\).
+  The self-adjoint norm formula gives \(\|x\|\le\|y\|\).
+\end{proof}
+
+\begin{proposition}\label{Petersen:136}
+  If \(1 \in A\) and \(x\) and \(y\) are invertible elements in \(A_+\) with \(x \leq y\), then \(y^{-1} \leq x^{-1}\).
+\end{proposition}
+\begin{proof}
+  From \ref{Petersen:135} we have \(y^{-1/2}x y^{-1/2} \leq 1\), whence \(\|x^{1/2} y^{-1/2}\| \leq 1\), and
+  thus \(\|x^{1/2}y^{-1} x^{1/2}\| \leq 1\), which implies that \(x^{1/2}y^{-1} x^{1/2} \leq 1\). By \ref{Petersen:135} 
+  \(y^{-1} \leq x^{-1/2} 1 x^{-1/2} = x^{-1}\).
+\end{proof}
+
+\begin{definition}\label{ch1:unit052}
+  We say that a continuous real function \(f\) on an interval in \(\mathbb{R}\) is
+  \textnormal{operator monotone (increasing)} if \(x\leq y\) implies \(f(x)\leq f(y)\)
+  whenever the spectra of \(x\) and \(y\) belong to the interval of definition for \(f\).
+\end{definition}
+ 
+\begin{proposition}\label{Petersen:137}
+  For each \(\alpha>0\), define \(f_\alpha\) on \(]-1/\alpha,\infty[\) by
+  \[
+    f_\alpha(t)={(1+\alpha t)}^{-1}t={[1-{(1+\alpha t)}^{-1}]}/\alpha.
+  \]
+  Since the process of taking inverses is operator monotone decreasing by \ref{Petersen:136},
+  it is easy to see that \(f_\alpha\) is operator monotone increasing on \(]-1/\alpha,\infty[\).
+  The family of functions \(\{f_\alpha\}\) is further used repeatedly. Note that \(f_\alpha(t)\leq\min\{t,1/\alpha\}\),
+  with strict inequality when \(t\neq0\),
+  and that \(\lim f_\alpha(t)=t\) uniformly on compact subsets of \(\mathbb{R}\) as \(\alpha\rightarrow 0\).
+  Moreover, \(f_\alpha\geq f_\beta\) when \(\alpha\leq\beta\), and \(f_\alpha\circ f_\beta=f_{\alpha+\beta}\) on \(]-{(\alpha+\beta)}^{-1},\infty[\).
+  Finally, if \(t>0\), then \(\lim\alpha f_\alpha(t)=1\) uniformly on compact subsets of \(]0,\infty[\) as \(\alpha\rightarrow \infty\).
+\end{proposition}
+\begin{proof}
+  If \(x\le y\) have spectra in the stated interval, then
+  \(0<1+\alpha x\le1+\alpha y\), with both elements invertible.
+  Proposition~\ref{Petersen:136} reverses the order of their inverses;
+  subtracting from \(1\) and dividing by \(\alpha\) proves monotonicity.
+  For scalar \(t\) in the domain,
+  \[
+    t-f_\alpha(t)=\frac{\alpha t^2}{1+\alpha t},\qquad
+    \frac1\alpha-f_\alpha(t)=\frac1{\alpha(1+\alpha t)}.
+  \]
+  Both are nonnegative, the first is positive unless \(t=0\), and the
+  second is always positive. On \(|t|\le M\), for \(\alpha M<1\),
+  the first difference is at most \(\alpha M^2/(1-\alpha M)\),
+  proving convergence as \(\alpha\downarrow0\).
+  On the common domain of \(f_\alpha,f_\beta\),
+  \[
+    f_\alpha(t)-f_\beta(t)
+       =\frac{(\beta-\alpha)t^2}{(1+\alpha t)(1+\beta t)}.
+  \]
+  This proves the claimed comparison. Substitution gives
+  \(f_\alpha(f_\beta(t))=t/(1+(\alpha+\beta)t)\);
+  if \(t>-1/(\alpha+\beta)\), both denominators required for this
+  composition are positive. Finally
+  \(1-\alpha f_\alpha(t)=1/(1+\alpha t)\), which tends uniformly to
+  zero when \(t\) ranges in a compact subset of \((0,\infty)\).
+\end{proof}
+
+\begin{definition}\label{ch1:unit054}
+  Let \(A\) be a \cstar. A net \(\{u_\lambda| \lambda\in \Lambda\}\) in \(A_+\) with \(\|u_\lambda\|\leq 1\) for all \(\lambda\)
+  is called an \textnormal{approximate unit} for \(A\) if \(\lambda<\mu\) implies \(u_\lambda\leq u_\mu\)
+  and if \(\lim\|x(1-u_\lambda)\|=0\) for each \(x\) in \(A\).
+  Then, of course, \(\lim\|(1-u_\lambda)x\|=0\) as well.
+\end{definition}
+\begin{theorem}\label{Petersen:142}
+  Each \cstar\ contains an approximate unit.
+\end{theorem}
+\begin{proof}
+  Consider the set \(\Lambda\) of elements \(u\) in \(A_+\) such that \(\|u\|< 1\).
+  We claim that \(\Lambda\), with the inherited partial order, is directed;
+  its identity-indexed net is then increasing.
+  To see this, take \(u\) and \(v\) in \(\Lambda\).
+  Then the elements \(a={(1-u)}^{-1}u\) and \(b={(1-v)}^{-1}v\)
+  belong to \(A_+\) by functional calculus: \(t/(1-t)\) is
+  nonnegative on their spectra and vanishes at zero.
+  Set \(w={(1+a+b)}^{-1}(a+b)\). Since \(f_1(0)=0\) and
+  \(0\le f_1(t)<1\) for \(t\ge0\), functional calculus on the compact
+  spectrum of \(a+b\) gives \(w\in A_+\) and \(\|w\|<1\).
+  By \ref{Petersen:137} we have
+  \[
+    w=f_1(a+b)\geq f_1(a)={[1+{(1-u)}^{-1}u]}^{-1}[{(1-u)}^{-1}u]=u,
+  \]
+  and similarly \(w\geq v\), which proves that \(\Lambda\) is an increasing net in \(A_+\).\par
+  To show that \(\Lambda\) is an approximate unit, it suffices to prove that the net 
+  \(\{\|x(1-u)x\| | u\in\Lambda\}\), which is decreasing by \ref{Petersen:135}, converges to zero for each \(x\) in \(A_+\), since
+  \[
+    \|(1-u)x\|^2=\|x(1-u)^2 x\|\leq\|x(1-u)x\|,
+  \]
+  and \(A\) is linearly spanned by \(A_+\).\par
+  With \(f_\alpha\) as in \ref{Petersen:137}, note that \(\alpha f_\alpha(x)\in\Lambda\) and that
+  \[
+    x(1-\alpha f_\alpha(x))x=(1+\alpha x)^{-1}x^2\leq \alpha^{-1}x,
+  \]
+  whence \(\|x(1-\alpha f_\alpha(x))x\|\leq\alpha^{-1}\|x\|\), which tends to zero as \(\alpha\rightarrow\infty\).
+\end{proof}
+\begin{lemma}\label{Petersen:144}
+  Let \(x,y\) and \(a\) be elements of a \cstar\ \(A\) such that \(a\geq 0\) and \(x^* x\leq a^\alpha\), \(y y^*\leq a^\beta\)
+  with \(\alpha>0\), \(\beta>0\) and \(\alpha+\beta>1\). Then the sequence with elements \(u_n=x{[(1/n)+a]}^{-1/2}y\) is norm
+  convergent to an element \(u\) in \(A\) with \(\|u\|\leq\|a^{(\alpha+\beta-1)/2}\|\).
+\end{lemma}
+\begin{proof} 
+  Put \(d_{nm}={[(1/n)+a]}^{-1/2}-{[(1/m)+a]}^{-1/2}\). Then
+  \begin{align*}
+    \|u_n-u_m\|^2&=\|xd_{nm}y\|^2= \|y^* d_{nm}x^* x d_{nm}y\|\\
+    &\leq\|y^* d_{nm}a^\alpha d_{nm}y\|=\|a^{\alpha/2}d_{nm}y\|^2\\ 
+    &=\|a^{\alpha/2}d_{nm}yy^* d_{nm}a^{\alpha/2}\|\\
+    &\leq \|a^{\alpha/2}d_{nm}a^\beta d_{nm}a^{\alpha/2}\|=\|d_{nm}a^{(\alpha+\beta)/2}\|^2.
+  \end{align*}
+  From spectral theory we see that the sequence \(\{{[(1/n)+a]}^{-1/2}a^{(\alpha+\beta)/2}\}\)
+  is increasing and thus by Dini's theorem (Theorem~\ref{thm:AppendixDini}) uniformly convergent to \(a^{(\alpha+\beta-1)/2}\).
+  Consequently, \(\|d_{nm}a^{(\alpha+\beta)/2}\|\rightarrow 0\), so that \(\{u_n\}\)
+  is norm convergent to an element \(u\) in \(A\). Reasoning as above, we have
+  \[
+    \|u_n\|=\|x{[(1/n)+a]}^{-1/2}y\|\leq\|a^{\alpha/2}{[(1/n)+a]}^{-1/2}a^{\beta/2}\|\leq\|a^{(\alpha+\beta-1)/2}\|,
+  \]
+  which shows that \(\|u\|\leq\|a^{(\alpha+\beta-1)/2}\|\).
+\end{proof}
+\begin{proposition}\label{Petersen:145}
+  Let \(x\) and \(a\) be elements in a \cstar\ \(A\) such that \(a\geq 0\) and \(x^* x\leq a\).
+  If \(0<\alpha<\frac{1}{2}\), then there is an element \(u\) in \(A\) with \(\|u\|\leq\|a^{1/2-\alpha}\|\)
+  such that \(x=u a^\alpha\).
+\end{proposition}
+\begin{proof}
+  Define \(u_n=x{[(1/n)+a]}^{-1/2}a^{1/2-\alpha}\). From \ref{Petersen:144}
+  we see that \(\{u_n\}\) is convergent to an element \(u\) in \(A\) with
+  \[
+    \|u\|\leq\|a^{\frac{1}{2}(1+1-2\alpha-1)}\|=\|a^{\frac{1}{2}-\alpha}\|.
+  \]
+  Furthermore,
+  \begin{align*}
+    \|x-u_n a^\alpha\|^2&=\|x(1-{[(1/n)+a]}^{-1/2}a^{1/2})\|^2\\
+    &\leq\|a^{1/2}(1-{[(1/n)+a]}^{-1/2}a^{1/2})\|^2\rightarrow 0
+  \end{align*}
+  as \(n\rightarrow\infty\) by spectral theory (Theorem~\ref{thm:AppendixDini}).
+  It follows that \(x=ua^\alpha\).
+\end{proof}
+
+\begin{exercise}\label{ch1:unit058}
+  Let \(A\) be a unital \cstar\ and suppose \(a\) is in \(A\). Let
+  \(f(x) = \sqrt{x},x \geq 0\) and define \(|a| = f(a^*a)\).
+  \begin{enumerate}
+    \item Show that if \(a\) is invertible, so is \(|a|\).
+    \item Show that if \(a\) is invertible, then \(u = a|a|^{-1}\) is unitary.
+    \item Prove that if \(a\) is invertible, \(u\) and \(|a|\) commute if and only if \(a\) is
+      normal.
+  \end{enumerate}
+  The expression \(a = u|a|\) is usually called the polar decomposition of \(a\).
+\end{exercise}
+
+\section{Finite-dimensional \texorpdfstring{\(C^*\)}{C*}-algebras}\label{sec:17}
+Finite-dimensional \cstars\ admit a complete structure theorem: they are
+finite direct sums of full matrix algebras. We follow the minimal-corner
+construction of \cite[Section~1.7]{IP19}; compare independently
+\cite[Lemma~I.10.1 and Theorem~III.1.1]{Davidson1996} for minimal
+projections and the classification. The argument below proves existence
+of minimal projections without assuming an identity in the algebra.
+Besides providing the basic
+examples, these algebras will form the building blocks of the inductive
+systems considered later.
+
+\begin{theorem}\label{theorem:171}
+  Let \(A\) be a nonzero, finite-dimensional \cstar. Then
+  there exist positive integers \(K\) and \(N_1,\ldots,N_K\) such that
+  \[
+    A\cong\oplus_{k=1}^K M_{N_k}(\mathbb{C}).
+  \]
+  Moreover, \(K\) is unique and \(N_1,\ldots,N_K\) are unique, up to a permutation.
+\end{theorem}
+\begin{definition}\label{ch1:unit060}
+  We take the Hilbert-space inner product linear in its first variable.
+  If \(\mathcal{H}\) is a Hilbert space and \(\xi,\eta\) are vectors in \(\mathcal{H}\), then we
+  define \(\xi \otimes\eta^* : \mathcal{H}\rightarrow\mathcal{H}\) by
+  \[
+    \xi \otimes \eta^*(\zeta) = < \zeta,\eta > \xi,\zeta \in \mathcal{H}.
+  \]
+\end{definition}
+\begin{lemma}\label{ch1:unit061}
+  Let \(\xi,\eta,\zeta,\omega\) be vectors in the Hilbert space \(\mathcal{H}\) and let \(a\) be in
+  \(\mathcal{B}(\mathcal{H})\). We have
+  \begin{enumerate}
+    \item \(\xi \otimes \eta^*\) is a bounded linear operator on \(\mathcal{H}\) and \(\|\xi \otimes \eta^*\|\) = \(\|\xi\|\|\eta\|\),
+    \item \((\xi \otimes \eta^*)\mathcal{H} = span\{\xi\}\), provided \(\eta\neq 0\),
+    \item \({(\xi \otimes \eta^*)}^* = \eta \otimes \xi^*\),
+    \item \((\xi \otimes \eta^*)(\zeta \otimes\omega^*) =< \zeta,\eta > \xi \otimes \omega^*\),
+    \item \(a(\xi \otimes \eta^*) = (a\xi)\otimes \eta^*\),
+    \item \((\xi \otimes \eta^*)a = \xi \otimes{(a^*\eta)}^*\).
+  \end{enumerate}
+  Moreover, if \(\xi_1,\xi_2,\ldots,\xi_n\) is an orthonormal basis for \(\mathcal{H}\), then
+  \[
+    \sum_{i=1}^{n} a\xi_i \otimes {\xi_i}^*=a
+  \]
+  for any \(a\) in \(\mathcal{B}(\mathcal{H})\). In particular, the linear span of 
+  \(\{\xi_i \otimes \xi^*_j | 1 \leq i,j \leq n\}\) is \(\mathcal{B}(\mathcal{H})\) and
+  \[
+    \sum_{i=1}^{n}\xi_i \otimes\xi_i^* = 1.
+  \]
+\end{lemma}
+\begin{proof}
+  Cauchy--Schwarz gives
+  \(\|(\xi\otimes\eta^*)v\|\le\|\xi\|\|\eta\|\|v\|\).
+  For \(\eta\ne0\), equality is attained at \(v=\eta/\|\eta\|\);
+  for \(\eta=0\), the operator is zero. Its image lies in
+  \(\mathbb C\xi\), and evaluating at \(\eta/\|\eta\|^2\) proves
+  equality of these spaces when \(\eta\ne0\).
+  For arbitrary \(v,w\),
+  \[
+    \langle(\xi\otimes\eta^*)v,w\rangle
+    =\langle v,\eta\rangle\langle\xi,w\rangle
+    =\langle v,(\eta\otimes\xi^*)w\rangle,
+  \]
+  proving the adjoint formula. Direct evaluation at \(v\) gives
+  \[
+  \begin{aligned}
+    (\xi\otimes\eta^*)(\zeta\otimes\omega^*)v
+       &=\langle v,\omega\rangle\langle\zeta,\eta\rangle\xi,\\
+    a(\xi\otimes\eta^*)v&=\langle v,\eta\rangle a\xi,\\
+    (\xi\otimes\eta^*)av&=\langle v,a^*\eta\rangle\xi.
+  \end{aligned}
+  \]
+  These are the remaining three identities. Finally, expanding
+  \(v=\sum_i\langle v,\xi_i\rangle\xi_i\) and applying \(a\) proves
+  the displayed expansion of \(a\). Expanding each \(a\xi_i\) in the
+  same basis proves the spanning assertion, and taking \(a=1\) gives
+  the identity formula.
+\end{proof}
+\begin{lemma}\label{ch1:unit062}
+  Let \(A\) be a unital finite-dimensional \cstar.
+\begin{enumerate}
+  \item Every normal element in \(A\) has finite spectrum.
+  \item Every normal element of \(A\) is a linear combination of projections.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  For \(a\) normal, from \ref{corollary:149}, we know that \(C(\operatorname{spec}(a))\) is isomorphic to
+  a \(C^*\)-subalgebra of \(A\), which must also be finite-dimensional. It follows that
+  \(\operatorname{spec}(a)\) is finite: otherwise, for every \(N\) one
+  could choose \(N\) distinct spectral points and their Lagrange
+  interpolation polynomials. Restricted to the spectrum these functions
+  are linearly independent, contradicting finite-dimensionality.\\
+  For each \(\lambda\) in \(\operatorname{spec}(a)\), let \(p_\lambda\) be the element of \(C(\operatorname{spec}(a))\) which is 1 on
+  \(\lambda\) and zero elsewhere. As \(\operatorname{spec}(a)\) is finite, this function is continuous. As
+  a function, this is clearly a self-adjoint idempotent, so the same is true of
+  \(p_\lambda(a)\). Moreover, it follows that
+  \[
+    \sum_{\lambda\in \operatorname{spec}(a)}\lambda p_\lambda(z) = z,
+  \]
+  for all \(z\) in \(\operatorname{spec}(a)\). It follows from \ref{corollary:149} that
+  \[
+    \sum_{\lambda\in \operatorname{spec}(a)}\lambda p_\lambda(a) = a.
+  \]
+\end{proof}
+\begin{lemma}\label{lemma:175}
+  Let \(A\) be a \cstar. The relation defined on projections
+  by \(p \geq q\) if \(pq = q\) (and hence after taking adjoints \(qp = q\) also) is a partial
+  order.
+\end{lemma}
+\begin{proof}
+  Reflexivity is \(p^2=p\). If \(pq=q\) and \(qp=p\), taking the
+  adjoint of the first gives \(qp=q\), so \(p=q\). If \(pq=q\) and
+  \(qr=r\), then \(pr=pqr=qr=r\), proving transitivity.
+  This agrees with the order on self-adjoint elements: if \(pq=q\),
+  \(p-q\) is a projection, hence positive. Conversely, if \(p-q\ge0\),
+  compression by \(1-p\) in a unitization gives
+  \(0\le-(1-p)q(1-p)\). But \((1-p)q(1-p)\ge0\), so it is zero.
+  The \(C^*\)-identity yields \(q(1-p)=0\), whence \(qp=q=pq\).
+\end{proof}
+
+\begin{lemma}\label{lemma:176}
+  Let \(A\) be a \cstar.
+\begin{enumerate}
+  \item For projections \(p,q\) in \(A\), \(p \geq q\) if and only if \(pAp \supset  qAq\). In particular,
+    if \(pAp = qAq\), then \(p = q\)
+  \item If \(pAp\) has finite dimension greater than \(1\), then there exists \(q\neq 0\) with
+    \(p > q\).
+  \item If \(A\) is nonzero and finite-dimensional, then it has minimal non-zero
+    projections in the order \(\geq\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+  First, suppose that \(p \geq q\). Then we have \(qAq = pqAqp \subseteq pAp\).
+  Conversely, suppose that \(pAp \supset qAq\). Hence, we have \(q = qqq \in qAq \subseteq pAp\),
+  so \(q = pap\), for some \(a\) in \(A\). Then \(pq = ppap = pap = q\). For the last
+  statement, if \(pAp = qAq\), then it follows from the first part that \(p \geq q\) and
+  \(q \geq p\), hence \(p = qp = q\).\par
+  It is easily verified that \(pAp\) is a *-algebra. It contains \(ppp = p\)
+  which is clearly a unit for this algebra. If it is finite-dimensional, then it is
+  closed and hence is a \(C^*\)-subalgebra. We claim that if a self-adjoint element
+  of \(pAp\), say \(a\), has only one point in its spectrum, then that element is a scalar
+  multiple of \(p\). Let \(\operatorname{spec}(a) = \{\lambda\}\). Then functions \(f(z) = z\) and \(g(z) = \lambda\) are
+  equal on \(\operatorname{spec}(a)\). So by Corollary \ref{corollary:149}, \(f(a) = g(a)\). On the other hand,
+  Corollary \ref{corollary:149} also asserts that \(f(a) = a\) while \(g(a) = \lambda p\). Our claim follows
+  and this means that if every self-adjoint element of \(pAp\) has only one point
+  in its spectrum that \(pAp\) is spanned by \(p\) and one dimensional. So if \(pAp\) has
+  dimension greater than one, we must have a self-adjoint element, \(a\), in \(pAp\)
+  with at least two points in its spectrum. Choose a surjective function, \(f\),
+  from \(\operatorname{spec}(a)\) to \(\{0,1\}\). It is automatically continuous on \(\operatorname{spec}(a)\), \(q = f(a)\)
+  is a projection with \(q\ne0,p\), since \(f\) takes both values and
+  functional calculus is injective. As \(q\in pAp\), we have \(pq=q\).\par
+  For the last statement, choose \(x\ne0\) in \(A\) and put \(a=x^*x\).
+  The external unitization \(\tilde A\) is finite-dimensional, so the
+  preceding spectral lemma applies to \(a\) in \(\tilde A\).
+  Its spectrum is finite and contains a nonzero point, since
+  \(r(a)=\|a\|>0\). The indicator of that point, zero elsewhere on
+  the spectrum and at zero, gives a nonzero projection in \(A\)
+  by Theorem~\ref{theorem:184}. Thus no identity in \(A\) is required
+  to start the argument. Suppose that \(p\) is a nonzero projection in \(A\), so
+  \(pAp\) has dimension at least one. If this dimension is strictly greater than
+  one, we may find \(q\) as in part 2. So \(q\) is non-zero and since \(q\neq p\), \(qAq\) is
+  a proper linear subspace of \(pAp\), so \(\dim(qAq) < \dim(pAp)\). Continuing in
+  this fashion, we may eventually find \(q\) such that \(\dim(qAq) = 1\). Hence, \(q\) is
+  minimal in the order \(\leq\) among non-zero projections.
+\end{proof}
+We will consider non-zero projections \(p\) which are minimal with respect
+to the relation \(\geq\). In the finite-dimensional case, the last result gives \(pAp = \mathbb{C}p\) for any such
+projection.
+\begin{lemma}\label{lemma:177}
+  Suppose that \(p_1,p_2,\ldots,p_K\) are minimal, non-zero projections
+  in \(A\) with \(p_i Ap_j = 0\), for \(i\neq j\). Then \(p_1,\ldots,p_K\) are linearly independent.
+  A finite set of minimal projections satisfying the hypothesis will be called
+  independent.
+\end{lemma}
+\begin{proof}
+  If some \(p_i\) can be written as a linear combination of the others, then
+  we would have
+  \[
+    \mathbb{C}p_i = p_i Ap_i = p_i A(\sum_{j\neq i} \alpha_j p_j) \subseteq \sum_{j\neq i} p_i Ap_j = 0,
+  \]
+  a contradiction.
+\end{proof}
+Lemma~\ref{lemma:176} guarantees the existence of minimal, non-zero projections
+in a nonzero finite-dimensional \cstar\ \(A\). Lemma~\ref{lemma:177} shows that an
+independent set of these cannot contain more than \(\dim(A)\) elements and it
+follows that we may take a maximal independent set of minimal, non-zero
+projections and it will be finite.
+\begin{theorem}\label{theorem:178}
+  Let \(A\) be a nonzero finite-dimensional \cstar\ and let
+  \(p_1, p_2,\ldots,p_K\) be a maximal set of independent minimal non-zero projections
+  in \(A\).
+  \begin{enumerate}
+    \item For each \(1 \leq k \leq K\), \(Ap_k\) is a finite-dimensional Hilbert space with
+    inner product \(< a,b > p_k = b^*a\), for all \(a,b \in Ap_k\).
+    \item For each \(1 \leq k \leq K\), \(Ap_k A\) (meaning the linear span of elements of
+    the form \(ap_k a'\) with \(a,a'\) in \(A\)) is a unital \(C^*\)-subalgebra of \(A\).
+    \item \(\bigoplus_{k=1}^K Ap_k A = A\),
+    \item For each \(1 \leq k \leq K\), define the map \(\pi_k : A \rightarrow \mathcal{B}(Ap_k)\) defined by
+    \(\pi_k(a)b = ab\), for a in \(A\) and \(b\) in \(Ap_k\). Then \(\pi_k\) is a *-homomorphism
+    and its restriction to \(Ap_l A\) is zero for \(l\neq k\) and an isomorphism for
+    \(l = k\).
+  \end{enumerate}
+\end{theorem}
+\begin{proof}
+  For the first statement, if \(a,b\) are in \(Ap_k\), then \(a = ap_k,b = bp_k\) and
+  so \(b^*a = {(bp_k)}^*ap_k = p_k b^*ap_k \in p_k Ap_k = \mathbb{C}p_k\), so the scalar \(< a,b >\) as
+  described exists. This is clearly linear in \(a\) and conjugate linear in \(b\). It is
+  conjugate symmetric because \((b^*a)^*=a^*b\). Positivity of
+  \(a^*a=\langle a,a\rangle p_k\) forces \(\langle a,a\rangle\ge0\):
+  the spectrum of a scalar multiple of the nonzero projection \(p_k\)
+  contains that scalar, whereas a positive element has nonnegative
+  spectrum. If it is zero, the \(C^*\)-identity gives \(a=0\).
+  Moreover \(\|a\|^2=\|a^*a\|=\langle a,a\rangle\), since
+  \(\|p_k\|=1\). Thus this inner-product norm is the original norm;
+  finite-dimensionality gives completeness.\par
+  Choose \(B_k\) to be an orthonormal basis for \(Ap_k\) which means that for any
+  a in \(Ap_k\), we have
+  \[
+  \sum_{b\in B_k}bb^*a =\sum_{b\in B_k}b <a,b > p_k = \sum_{b\in B_k}<a,b > b p_k=\sum_{b\in B_k}<a,b > b=a
+  \]
+  Next, we define
+  \[
+  q_k=\sum_{b\in B_k}bb^*=\sum_{b\in B_k}bp_k b^*
+  \]
+  It is clear that \(q_k\) is self-adjoint, in \(Ap_k A\) and, from above, \(q_k a = a\), for any
+  a in \(Ap_k\).\par
+  Now if \(a,a'\) are in \(A\), we have
+  \[
+  q_k (ap_k a') = (q_k ap_k)a'= ap_k a'
+  \]
+  and
+  \[
+  (ap_k a')q_k = {(q_k {(a')}^*p_k a^*)}^* = {({(a')}^* p_k a^*)}^* = ap_k a',
+  \]
+  so that \(q_k\) is a unit for \(Ap_k A\). This linear span is a
+  two-sided ideal, is closed under adjoints, and is closed because it is
+  finite-dimensional. It is therefore a \(C^*\)-subalgebra, completing
+  part 2. Since \(q_k\) belongs to this ideal, \(q_k^2=q_k=q_k^*\).
+  Also \(q_k\) is central in \(A\): both \(aq_k\) and \(q_ka\)
+  belong to the ideal, so \(aq_k=q_kaq_k=q_ka\). In particular,
+  we note that \(q_k p_k = p_k\).\par
+  Since \(p_k Ap_l = 0\) for all \(k\neq l\), we see that \(Ap_k A\cdot Ap_l A = 0\) as well. From
+  this, we also see that \(q_k Ap_l = 0\) and \(q_k Ap_l A = 0\) for \(k\neq l\). In particular, the
+  projections \(q_k\) are pairwise orthogonal.\par
+  Consider \(q = \sum^K_{k=1} q_k\)
+  which is clearly a central projection. We claim
+  that it is the identity for \(A\). If not, there is an element \(b\) in \(A\) with \(bq\ne b\)
+  and so \(b- bq\) is a non-zero element in the set
+  \[
+    q^{\perp } =\{a \in A|qa=0\}.
+  \]
+  Since \(q\) is central, \(q^\perp\) is a two-sided *-ideal,
+  closed as the kernel of the bounded map \(a\mapsto qa\).
+  If nonzero, Lemma~\ref{lemma:176}(3), now applicable without an
+  identity, gives a nonzero minimal projection \(p\) in it.
+  It is also minimal in \(A\): for \(r\le p\), \(qr=qpr=0\), so
+  every smaller projection lies in \(q^\perp\).
+  For any \(k=1,\ldots,K\), we have
+  \[pq_k=pqq_k=0\]
+  and so \(pq_k = 0\). It then follows that
+  \[pAp_k \subseteq pAp_k A = pq_k Ap_k A = 0.\]
+  The set of projections \(p,p_1,\ldots,p_K\) is an independent set of non-zero minimal
+  projections, contradicting the maximality of \(p_1,\ldots,p_K\). We conclude that \(q\)
+  is the identity of \(A\), as desired. In consequence, we have
+  \[
+  A= \left( \sum_k q_k \right)A = \bigoplus_{k=1}^K q_k A =\bigoplus_{k=1}^K Ap_k A
+  \]
+  Now, we must establish the last part. We know already that \(Aq_l A\) acts
+  trivially on \(Ap_k\), if \(l\neq k\). It remains to verify that \(\pi_k\) is an
+  isomorphism from \(Ap_k A\) to \(\mathcal{B}(Ap_k)\). Every element of \(Ap_k\) is in the span of
+  \(B_k\). It follows that every element of \(p_k A = {(Ap_k)}^*\) is a linear combination of
+  the adjoints of elements of \(B_k\). Therefore \(ap_k a'= (ap_k)({(a')}^*p_k)^*\) is in the span
+  of \(bc^*,b,c\in B_k\). The map \(\pi_k\) is linear and
+  multiplicative by associativity. For \(a\in A\) and \(b,c\in Ap_k\),
+  \[
+    \langle\pi_k(a)b,c\rangle p_k=c^*ab
+      =\langle b,\pi_k(a^*)c\rangle p_k,
+  \]
+  so it preserves adjoints. All these operators are bounded on the
+  finite-dimensional space \(Ap_k\).
+  For any scalars \(\alpha_{b,c},b,c \in B_k\) and \(b_0,c_0 \in B_k\), we compute
+  \[
+    <\pi_k\left(\sum_{b,c} \alpha_{b,c}bc^*\right) c_0,b_0 > p_k = 
+    \sum_{b,c} \alpha_{b,c} < bc^*c_0,b_0 > p_k = 
+    \sum_{b,c} \alpha_{b,c}b^*_0bc^*c_0.
+  \]
+  Since \(B_k\) is an orthonormal basis, \(b^*_0 b\) is zero unless \(b = b_0\), in which case it
+  is \(p_k\). Similarly, \(c^*c_0\) is zero unless \(c = c_0\), in which case it is also \(p_k\). We
+  conclude that
+  \[
+  <\pi_k \left(\sum_{b,c} \alpha_{b,c}bc^*\right) c_0,b_0 > p_k = \alpha_{b_0,c_0}  p_k.
+  \]
+  If \(\pi_k\left(\sum_{b,c}  \alpha _{b,c}bc^*\right) = 0\), it follows that each coefficient \(\alpha_{b,c}\) is zero and from
+  this it follows that the restriction of \(\pi_k\) to \(Ap_k A\) is injective.\par
+  We now show \(\pi_k\) is onto. Let \(a,b\) be in \(Ap_k\). We claim that \(\pi_k(ab^*) =
+  a \otimes b^*\). For any \(c\) in \(Ap_k\), we have
+  \[
+  (a \otimes b^*)c =< c,b > a =< c,b > ap_k = a(< c,b > p_k) = a(b^*c) = \pi_k(ab^*)c.
+  \]
+  We have shown that the rank one operator \(a \otimes b^*\) is in the range of \(\pi_k\) and
+  since the span of such operators is all of \(\mathcal{B}(Ap_k)\), we are done.
+\end{proof}
+\begin{theorem}\label{theorem:179}
+  If \(N\) is a positive integer, then the centre of \(M_N(\mathbb{C})\) is the
+  scalar multiples of the identity. If \(N_1,N_2,\ldots,N_K\) are positive integers, then
+  the centre \(\bigoplus ^K_{k=1}M_{N_k}(\mathbb{C})\) is isomorphic to \(\mathbb{C}^K\) and is spanned by the identity
+  elements of the summands.
+\end{theorem}
+\begin{proof}
+  We may assume that \(N \geq 2\), since the other case is trivial. We identify
+  \(M_N(\mathbb{C})\) and \(\mathcal{B}(\mathbb{C}^N)\). Suppose that \(a\) is in the centre of \(\mathcal{B}(\mathbb{C}^N)\) and let \(\xi\) be
+  any vector in \(\mathbb{C}^N\). Then we have
+  \[
+  (a\xi \otimes \xi^*) = a(\xi \otimes\xi^*) = (\xi \otimes\xi^*)a = \xi \otimes{(a^*\xi)}^*.
+  \]
+  Applying both sides to the vector \(\xi\), we see that
+  \[
+    a\xi\langle\xi,\xi\rangle
+    =\langle a\xi,\xi\rangle\xi.
+  \]
+  It follows that, for every vector \(\xi\) there is a scalar \(r\) such that \(a\xi = r\xi\). If \(\xi\)
+  and \(\eta\) are two linearly independent vectors we know that there are scalars,
+  \(r, s, t\), such that
+  \[r(\xi +\eta) = a(\xi +\eta) = a\xi +a\eta = s\xi+t\eta\]
+  By linear independence, we see that \(r = s = t\). We have shown that for every
+  vector \(\xi\), \(a\xi\) is a scalar multiple of \(\xi\). Moreover, the scalar is independent of
+  \(\xi\). Thus a is a multiple of the identity.\par
+  The second statement follows immediately from the first.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{theorem:171}]
+Almost everything
+is done. We know that from part 3 of Theorem~\ref{theorem:178} that \(A = \bigoplus_k Ap_k A\) and
+from part 4 of the same theorem that, for each \(k\), \(\pi_k : Ap_k A \rightarrow \mathcal{B}(Ap_k)\) is an
+isomorphism. Therefore, we have
+\[
+\bigoplus^K_{k=1} \pi_k : A = \bigoplus^K_{k=1}Ap_k A \rightarrow \bigoplus^K_{k=1} \mathcal{B}(Ap_k)
+\]
+is an isomorphism.\par
+It only remains for us to prove the uniqueness of \(K\) and \(N_1,N_2,\ldots,N_K\).
+We see from the last result that \(K\) is equal to the dimension of the centre of
+\(A\). Next, the units of the summands of \(A\) are exactly the minimal non-zero
+projections in the centre and if \(q_k\) is the unit of summand \(M_{N_k}\), then \(N_k\) is
+the square root of the dimension of \(q_k A\).
+\end{proof}
+\begin{exercise}\label{ch1:unit068}
+  Let \(A\) be a \cstar. Let \(e\) be in \(A\) and satisfy \(e^*e\) is a
+  projection. Prove that
+  \begin{enumerate}
+    \item \(ee^*e = e\). (Hint: compute \({(ee^*e - e)}^*(ee^*e - e)\).)
+    \item \(ee^*\) is also a projection.
+  \end{enumerate}
+\end{exercise}
+\begin{exercise}\label{ch1:unit069}
+  Let \(A\) be a \cstar\ and let \(n \geq 1\). Suppose that we have
+  elements of \(A\), \(e_{i,j},1 \leq i,j \leq n\) which satisfy
+  \begin{equation*}
+  e_{i,j}e_{k,l} =
+  \begin{cases}    
+  e_{i,l} &\text{ if }j =k\\
+  0 &\text{ if }j\neq k
+  \end{cases}    
+  \end{equation*}
+  and \(e^*_{i,j} = e_{j,i}\), for all \(i,j,k,l\). Assuming that at least one \(e_{i,j}\) is non-zero,
+  prove that the span of the \(e_{i,j}\), \(1 \leq i,j\leq n\), is a \(C^*\)-subalgebra of \(A\) and is
+  isomorphic to \(M_n(\mathbb{C})\). (Hint: first show that all \(e_{i,j}\) are non-zero, then show
+  they are linearly independent.) Such a collection of elements is usually called
+  a set of matrix units.
+\end{exercise}
+\begin{exercise}\label{ch1:unit070}
+  Suppose that \(a_1,a_2,\ldots,a_N\) are elements in a \cstar\ \(A\)
+  and satisfy:
+  \begin{enumerate}
+    \item \(a^*_1 a_1 = a^*_2 a_2 = \cdots = a^*_N a_N\) is a nonzero projection,
+    \item \(a_i a^*_i a_j a^*_j = 0\) for all \(1 \leq i\ne j \leq N\).
+  \end{enumerate}
+  Prove that \(e_{i,j} = a_i a^*_j\), \(1 \leq i,j \leq N\) is a set of matrix units.
+\end{exercise}
+
+\section{Commutative non-unital \texorpdfstring{\(C^*\)}{C*}-algebras}
 We conclude with a few remarks concerning the spectral theorem in the
 case of non-unital \cstars. Particularly, we would like generalizations of
 Theorem~\ref{theorem:146} and Corollary~\ref{corollary:1410}. To generalize Theorem~\ref{theorem:146}, we would
@@ -1384,62 +1760,58 @@ simply like to drop the hypothesis that the algebra be unital.\par
 Before beginning, let us make a small remark. If \(x_0\) is a point in some
 compact Hausdorff space X, there is a natural isomorphism \(\{f \in C(X) | f(
 x_0) = 0\} \cong  C_0(X \setminus \{x_0\})\) which simply restricts the function to \(X \setminus \{x_0\}\).
-\begin{theorem}
+\begin{theorem}\label{thm:NonunitalGelfand}
   Let \(A\) be a commutative \cstar, let \(\tilde{A}\) be as in Theorem~\ref{theorem:181} and let \(\pi : \tilde{A} \rightarrow \mathbb C\)
   be the quotient map with kernel A. Then \(\pi\) is in
   \(\mathcal{M}(\tilde{A})\). Moreover, the restriction of the isomorphism of~\ref{theorem:146} to \(A\) is an
   isometric *-isomorphism between \(A\) and \(C_0(\mathcal{M}(\tilde{A}) \setminus \{\pi\})\).
 \end{theorem}
 \begin{proof}
-  We give a sketch only. The first statement is clear. Secondly, if
-  \(a\) is in \(A\), then \(\hat{a} (\pi) = \pi(a) = 0\), by definition of \(\pi\). So \(\hat{\cdot}\) maps A into
-  \(C_0(\mathcal{M}(\tilde{A}) \setminus \{\pi\})\) (using the identification above) and is obviously an 
-  isometric *-homomorphism. The fact that it is onto follows from the facts that
-  \(A\) has codimension one in \(\tilde{A}\) while the same is true of \(C_0(\mathcal{M}(\tilde{A}) \setminus \{\pi\})\) in
-  \(C(\mathcal{M}(\tilde{A}))\).
+  The scalar quotient \(\pi\) is a nonzero homomorphism, hence a
+  character. Let \(Y=\mathcal M(\tilde A)\). The Gelfand transform
+  \(\Gamma:\tilde A\to C(Y)\) is an isometric *-isomorphism and
+  \(\Gamma(a)(\pi)=\pi(a)\). Therefore it maps \(\ker\pi=A\)
+  exactly onto \(\{f\in C(Y):f(\pi)=0\}\): for such \(f\), its
+  unique preimage \(a\) satisfies \(\pi(a)=0\).
+  Restriction identifies this function algebra isometrically with
+  \(C_0(Y\setminus\{\pi\})\). Indeed, each nonzero level set of
+  a function vanishing at \(\pi\) is compact and avoids \(\pi\).
+  Conversely, the compact level sets of a function in \(C_0\) are
+  closed in \(Y\) and avoid \(\pi\), proving continuity of its
+  extension by zero there. This proves surjectivity as well as all
+  the asserted norm and algebraic properties.
 \end{proof}
-\begin{corollary}[Gelfand]
-  If \(A\) is a commutative \cstar\ then there exists a locally
+
+\begin{corollary}[Gelfand]\label{cor:NonunitalGelfand}
+  If \(A\) is a nonzero commutative \cstar\ then there exists a locally
   compact Hausdorff space \(X\) such that \(A \cong  C_0(X)\). Moreover, \(X\) is compact
   if and only if \(A\) is unital.
 \end{corollary}
-\begin{theorem}\label{theorem:184}
-  Let \(a\) be a normal element of the unital \cstar\ \(B\).
-  The isomorphism of~\ref{corollary:149} restricts to an isometric *-isomorphism between
-  \(C_0(\operatorname{spec}(a) \setminus \{0\})\) and the \(C^*\)-subalgebra of \(B\) generated by \(a\).
-\end{theorem}
 \begin{proof}
-  Again, we provide a sketch. First, assume that \(0\) is not in the spectrum
-  of \(a\), so \(a\) is invertible. Notice that \(C_0(\operatorname{spec}(a)\setminus\{0\}) = C(\operatorname{spec}(a))\). We would
-  like to simply apply \ref{corollary:149}, but we need to see that the \cstar\ generated
-  by \(a\) and the unit is the same as that generated by \(a\) alone. Now, let \(f\) be
-  the continuous function on \(\operatorname{spec}(a) \cup \{0\}\) which is \(1\) on \(\operatorname{spec}(a)\) and \(0\) at \(0\).
-  Let \(\epsilon>0\) be arbitrary and use Weierstrass' Theorem to approximate \(f\) by a
-  polynomial \(p(z, \overline{z})\) to within \(\epsilon\). Put
-  \(q(z,\overline{z})=p(z,\overline{z})-p(0,0)\). Then \(q\) is a polynomial with no constant
-  term which approximates \(f\) to within \(2\epsilon\). Hence \(q(a,a^*)\) is within
-  \(2\epsilon\) of \(f(a)=1\). On the other hand, the formula of~\ref{corollary:149} shows
-  that \(q(a,a^*)\) is in the \(C^*\)-subalgebra generated by \(a\) alone. In this case, the
-  conclusion is exactly the same as for~\ref{corollary:149}.\par
-  Now we assume that \(0\) is in the spectrum of \(a\). Let \(f\) be in \(C_0(\operatorname{spec}(a) \setminus \{0\})\). 
-  We may view f as a continuous function of \(\operatorname{spec}(a)\) by defining \(f(0) = 0\).
-  Again let \(\epsilon> 0\) be arbitrary and use Weierstrass' Theorem to approximate
-  \(f\) by a polynomial \(p(z, \overline{z})\) to within \(\epsilon\). It follows that 
-  \(p(z, \overline{z}) - p(0,0)\) is a
-  polynomial with no constant term which approximates f to within \(2\epsilon\). Again,
-  we see that \(f(a)\) can be approximated to within \(2\epsilon\) by an element of the \cstar\ generated
-  by a alone. From this we see that \(C_0(\operatorname{spec}(a) \setminus \{0\})\) is
-  mapped to the \(C^*\)-subalgebra generated by a. The rest of the conclusion is
-  straightforward.
+  Take \(X=Y\setminus\{\pi\}\) in Theorem~\ref{thm:NonunitalGelfand}.
+  An open subspace of a compact Hausdorff space is locally compact
+  Hausdorff, so this gives the representation. If \(X\) is compact,
+  its constant function \(1\) gives an identity in \(A\).
+  Conversely, if \(A\) has an identity, its image \(e\) in \(C_0(X)\)
+  satisfies \(ef=f\) for every \(f\). At each \(x\in X\), some
+  \(f\in C_0(X)\) is nonzero: in the representation by \(Y\), one
+  separates \(x\) from \(\pi\) by a continuous function. Thus
+  \(e(x)=1\) everywhere. Since \(e\) vanishes at infinity, its
+  \(1/2\)-level set \(X\) is compact. The zero algebra corresponds
+  separately to \(X=\varnothing\).
 \end{proof}
-\begin{exercise}
+
+
+\begin{exercise}\label{ch1:unit073}
   If \(A\) is a unital \cstar, then \(\tilde{A}\cong \mathbb{C}\oplus A\) as \cstars\ (see Example~\ref{example:125}). 
   Write the isomorphism explicitly, since it isn't the
   obvious one.
 \end{exercise}
-\begin{exercise}
+\begin{exercise}\label{ch1:unit074}
   Let \(X\) be a locally compact Hausdorff space and let \(A = C_0(X)\). 
-  Prove that \(M(\tilde{A})\) is homeomorphic to \(X \cup \{\infty\}\), the one-point compactification of \(X\). 
+  Prove that \(\mathcal M(\tilde{A})\) is homeomorphic to \(X \cup \{\infty\}\),
+  the one-point compactification when \(X\) is noncompact. When \(X\) is
+  already compact, take \(\infty\) to be an added isolated point instead.
   Discuss the overlap of this exercise and the last one.
 \end{exercise}
 
@@ -1448,24 +1820,31 @@ Ideals in a \cstar\ may be one-sided or two-sided, closed or non-closed.  The
 quotient theory relevant to this book is governed by closed two-sided ideals,
 and we concentrate on them here.  One-sided ideals are generally subtler; a
 tractable case appears in Exercise~\ref{ex:192}.  Non-closed ideals remain
-important in examples: the finite-rank operators form such an ideal in
-\(\mathcal{B}(\mathcal{H})\), as do the compactly supported continuous
-functions in \(C_0(X)\) when \(X\) is locally compact and non-compact.\par
+important in examples. On \(\ell^2(\mathbb N)\), finite-rank operators
+form a two-sided ideal which is not closed: the operators with diagonal
+\((1,1/2,\ldots,1/n,0,\ldots)\) converge in norm to the infinite-rank
+operator with diagonal \((1/k)_{k\ge1}\). Likewise \(C_C(\mathbb R)\),
+the continuous compactly supported functions, is a non-closed ideal in
+\(C_0(\mathbb R)\): multiplying \(e^{-x^2}\) by continuous cutoffs equal
+to one on \([-n,n]\) gives uniform convergence to a function without
+compact support.\par
 If \(A\) is a \cstar\ and \(I\) is a closed subspace, then we may form the
 quotient space \(A/I\). We remark that the norm on the quotient \(A/I\) is defined
 by
 \[\|a +I\| = \inf\{\|a+b\| |b\in I\}.\]
-For the proofs that this is a well-defined norm and makes \(A/I\) into a Banach space, 
-we refer the reader to any standard text on functional analysis.\par
+Proposition~\ref{prop:AppendixBanachQuotient} verifies that this is a
+well-defined norm and that \(A/I\) is complete.\par
 If, in addition, \(I\) is also a two-sided ideal, then \(A/I\) is also an algebra,
-just as usual in a first course in ring theory and it is an easy matter to check
-that our norm above is actually a Banach algebra norm. At this point, \(A/I\)
+with \((a+I)(b+I)=ab+I\). Changing representatives changes the product
+by an element of \(I\), so this is well-defined. Taking representatives
+of norm within \(\epsilon\) of the two quotient norms, multiplying,
+and then letting \(\epsilon\downarrow0\) proves submultiplicativity. At this point, \(A/I\)
 might fall short of being a \cstar\ on two points. The first is having a
 *-operation. There is an obvious candidate, \({(a+I)}^* = a^*+I\), but to see this
 is well-defined, we need to know that \(I\) is closed under *. The second point
 is seeing that the norm satisfies \(C^*\)-condition. This all turns out to be true
 and we state our main result.
-\begin{lemma}
+\begin{lemma}\label{ch1:unit075}
   Let \(a\) be an element in a \cstar\ \(A\). For any \(\epsilon > 0\), there
   is a continuous function \(f\) on \([0,\infty)\) such that \(e = f(a^*a)\) is in \(A\), is positive,
   \(\|e\| \leq 1\) and \(\|a-ae\| < \epsilon\).
@@ -1502,9 +1881,11 @@ and we state our main result.
   the last lemma to \(a\). Since \(a\) is in \(I\), so is \(a^*a\). We claim that \(e = f(a^*a)\) is
   in \(I\), also. It requires a separate argument to apply~\ref{theorem:184} since we do not yet
   know that \(I\) is a \cstar. However, we are applying the function to the
-  self-adjoint element \(a^*a\). By approximating the function by polynomials in
-  \(a^*a\) we see that the \cstar\ generated by this element is the same as the
-  closed algebra generated by the element and hence is contained in \(I\).
+  self-adjoint element \(a^*a\). On a compact interval containing the spectrum and zero,
+  approximate \(f\) uniformly by polynomials, then subtract their
+  values at zero. Since \(f(0)=0\), these zero-constant-term
+  polynomials still converge to \(f\). Every resulting polynomial
+  in \(a^*a\) belongs to \(I\), and closedness gives \(e\in I\).
   Since \(e\) is self-adjoint and the * operation is isometric, we have
   \[\|a^* - ea^*\| = \|a-ae\| \leq \epsilon.\]
   Since \(e\) is in \(I\), so is \(ea^*\). We see then that \(a^*\) is within \(\epsilon\) of an element of \(I\).
@@ -1517,9 +1898,11 @@ and we state our main result.
     = \inf\{\|a+b\| |b\in I\}\\
     = \|a+I\|.
   \end{align*}
-  Now it suffices to prove that \(\|a+I\|^2 \leq \|a^*a+I\|\). We claim that
+  Submultiplicativity and isometry of the involution already give
+  \(\|a^*a+I\|\le\|a+I\|^2\). For the reverse inequality we claim that
   \[\|a +I\| = \inf\{\|a+b\| |b\in I\}=\inf\{\|a(1-e)\| | e \in I,e \geq 0, \|e\| \leq 1\}.\]
-  For the reverse, let \(b\) be in \(I\), let \(\epsilon> 0\) and use the Lemma to obtain \(e\) as
+  Each \(a(1-e)=a-ae\) represents \(a+I\), so the left side is at
+  most the infimum on the right. For the other inequality, let \(b\) be in \(I\), let \(\epsilon> 0\) and use the Lemma to obtain \(e\) as
   desired with \(\|b - be\| <\epsilon\). Then we have
   \[\|a +b\| \geq \|(a+b)(1-e)\| \geq \|a(1-e)\| - \|b-be\| \geq \|a(1-e)\| - \epsilon.\]
   As \(\epsilon>0\) was arbitrary, we have established the reverse inequality.\\
@@ -1529,7 +1912,7 @@ and we state our main result.
   Taking infimum over all such \(e\) yields the result.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{ch1:unit077}
   A cone \(M\) in the positive part of a \cstar\ \(A\) is called \textnormal{hereditary} if 
   \(0 \leq x \leq y\), \(y \in M\), implies \(x \in M\) for each \(x\) in \(A\). A *-subalgebra \(B\) of \(A\) is
   \textnormal{hereditary} if \(B_+\) is hereditary in \(A_+\). Given a hereditary cone \(M\) in \(A_+\), define
@@ -1538,16 +1921,17 @@ and we state our main result.
   \]
 \end{definition}
 
-\begin{exercise}
+\begin{exercise}\label{ch1:unit078}
   \begin{enumerate}
     \item Let \(X\) be a compact, Hausdorff space and let \(A = C(X)\). Let \(Z \subseteq X\) be closed and
     \[I =\{f \in C(X)|f(z) = 0, for all z \in Z\}.\]
     First prove that \(I\) is a closed, two-sided ideal in \(A\). Next, since \(I\) and
     \(A/I\) are both clearly commutative \cstars\ (although the former may
-    not be unital) find \(M(I)\) and \(M(A/I)\).
+    not be unital) find \(\mathcal M(I)\) and \(\mathcal M(A/I)\).
     \item Let \(A\) be as above. Prove that any closed two-sided ideal \(I\) in \(A\) arises
-    as above. (Hint: \(A/I\) is commutative and unital; use Exercise~\ref{ex:142} on
-    the quotient map.)
+    as above. (Hint: first treat \(I=A\), which corresponds to
+    \(Z=\varnothing\). If \(I\ne A\), then \(A/I\) is commutative and
+    unital; use Exercise~\ref{ex:142} on the quotient map.)
   \end{enumerate}
 \end{exercise}
 \begin{exercise}\label{ex:192}
@@ -1562,7 +1946,7 @@ and we state our main result.
       \(0\) and \(A\).
   \end{enumerate}
 \end{exercise}
-\begin{exercise}
+\begin{exercise}\label{ch1:unit080}
   Let \(\rho : A \rightarrow B\) be a *-homomorphism between two \cstars. 
   Prove that \(\rho(A)\) is closed and is a \(C^*\)-subalgebra of \(B\). (Hint:
   Theorem~\ref{theorem:191} and Theorem~\ref{theorem:152}.)
@@ -1573,7 +1957,7 @@ Their interaction with positivity makes them especially effective on
 projections, and later the canonical trace of the noncommutative torus will
 determine the order on its \(K_0\)-group.
 
-\begin{definition}
+\begin{definition}\label{ch1:unit081}
   Let \(A\) be a unital \cstar. A linear functional \(\phi\) on
   \(A\) is said to be positive if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\). A trace on \(A\) is a
   positive linear functional \(\tau : A \rightarrow \mathbb{C}\) with \(\tau(1) = 1\) satisfying
@@ -1585,12 +1969,12 @@ Notice that the trace property is satisfied by any homomorphism, but we
 will see that it is strictly weaker. For the moment, it is convenient to regard
 it as something stronger than mere linearity (or even positivity) but weaker
 than being a homomorphism.
-\begin{example}
+\begin{example}\label{ch1:unit082}
   If \(A\) is commutative, every positive linear functional, \(\phi\),
   with \(\phi(1) = 1\), is a trace.
 \end{example}
 \begin{theorem}\label{theorem:1103}
-  Let \(\mathcal{H}\) be a Hilbert space of (finite) dimension \(n\). If
+  Let \(\mathcal{H}\) be a Hilbert space of finite dimension \(n\ge1\). If
   \(\{\xi_1,\ldots,\xi_n\}\) is an orthonormal basis for \(\mathcal{H}\), then
   \[
   \tau(a) =n^{-1}\sum^n_{i=1}<a\xi_i,\xi_i >,
@@ -1650,15 +2034,24 @@ than being a homomorphism.
   We have shown that \(\tau\) and \(\phi\) agree on a spanning set, \(\xi_i \otimes \xi^*_j,1 \leq i,j \leq n\),
   hence they are equal.
 \end{proof}
-\begin{theorem}
+\begin{theorem}\label{ch1:unit084}
   Let \(\tau\) be the unique trace on \(\mathcal{B}(\mathcal{H})\), where \(\mathcal{H}\) is a finite
-  dimensional Hilbert space. If \(p\) is a projection, then \(\dim(p\mathcal{H}) = \tau(p)\dim(\mathcal{H})\).
+  dimensional Hilbert space of positive dimension. If \(p\) is a projection, then \(\dim(p\mathcal{H}) = \tau(p)\dim(\mathcal{H})\).
 \end{theorem}
 \begin{proof}
   Choose an orthonormal basis \(\{\xi_1,\ldots,\xi_n\}\) for \(\mathcal{H}\) in such a way that
-  \(\{\xi_1,\ldots,\xi_k\}\) is a basis for \(p\mathcal{H}\). We omit the remaining computation.
+  \(\{\xi_1,\ldots,\xi_k\}\) is a basis for \(p\mathcal H\).
+  Since \(p=p^*=p^2\), its kernel is \((p\mathcal H)^\perp\):
+  \(\langle v,pw\rangle=\langle pv,w\rangle\) proves both
+  inclusions. Thus \(p\xi_i=\xi_i\) for \(i\le k\) and
+  \(p\xi_i=0\) for \(i>k\). Theorem~\ref{theorem:1103} gives
+  \[
+    \tau(p)=\frac1n\sum_{i=1}^n\langle p\xi_i,\xi_i\rangle
+           =\frac{k}{n},
+  \]
+  which is the claimed identity, including \(k=0\).
 \end{proof}
-\begin{exercise}
+\begin{exercise}\label{ch1:unit085}
   Prove that, for \(n > 1\), there is no non-zero
   *-homomorphism from \(M_n(\mathbb{C})\) to \(\mathbb{C}\). In fact, give two different proofs, one
   using~\ref{theorem:1103} above, and one using~\ref{ex:192}.
@@ -52605,6 +52998,86 @@ Likewise, the weak-star topology on \(X^*\) is defined relative to the
 specified space \(X\), by pointwise convergence on \(X\).  These distinctions
 are essential when compactness of state spaces or multiplier algebras is
 invoked.
+
+\section{Approximation and analytic tools for spectral theory}
+The following general prerequisites supply the analytic tools used in
+Chapter~1. Stone--Weierstrass and the elementary complex-analytic results
+are stated here as background; the quotient and monotone-convergence
+arguments are included explicitly.
+
+\begin{proposition}[Banach quotients]\label{prop:AppendixBanachQuotient}
+  If \(Y\) is a closed linear subspace of a Banach space \(X\), then
+  \[
+    \|x+Y\|=\inf_{y\in Y}\|x+y\|
+  \]
+  is a complete norm on \(X/Y\), and the quotient map is contractive.
+\end{proposition}
+\begin{proof}
+  We follow \cite[Theorem~III.4.2]{Conway1990}. Translating representatives
+  by elements of \(Y\) does not change the infimum. Homogeneity follows
+  by rescaling \(Y\); the triangle inequality follows by adding
+  representatives within an arbitrary positive error of each infimum.
+  Norm zero means \(x\in\overline Y=Y\), so this is a norm, and
+  taking \(y=0\) proves contractivity of the quotient map \(Q\).
+  For completeness, from a Cauchy sequence \(u_n\) in \(X/Y\) choose
+  a subsequence with \(\|u_{n_{k+1}}-u_{n_k}\|<2^{-k}\).
+  Choose a representative \(v_1\) of \(u_{n_1}\); inductively choose
+  a representative \(v_{k+1}\) of \(u_{n_{k+1}}\) with
+  \(\|v_{k+1}-v_k\|<2^{1-k}\), using the defining infimum.
+  Summing this geometric bound proves that \(v_k\) is Cauchy.
+  Its limit \(v\in X\) satisfies \(u_{n_k}=Qv_k\to Qv\).
+  The original Cauchy sequence then also converges to \(Qv\).
+\end{proof}
+
+\begin{theorem}[Stone--Weierstrass]\label{thm:AppendixStoneWeierstrass}
+  Let \(X\) be compact Hausdorff. A complex subalgebra of \(C(X)\)
+  containing the constants, separating points and closed under complex
+  conjugation is dense for the supremum norm. For a real subalgebra
+  of \(C(X,\mathbb R)\), the conjugation condition is unnecessary.
+\end{theorem}
+This is the dense-subalgebra formulation of
+\cite[Theorem~V.8.1]{Conway1990}, obtained by applying its closed-subalgebra
+formulation to the uniform closure. In particular, polynomials in
+\(z,\overline z\) are dense on every compact subset of \(\mathbb C\),
+and polynomials in the real coordinate are dense on compact subsets of
+\(\mathbb R\).
+
+\begin{theorem}[Dini]\label{thm:AppendixDini}
+  If \(X\) is compact and continuous real functions \(f_n\) increase
+  pointwise to a continuous function \(f\), then \(f_n\to f\) uniformly.
+  The same holds for a decreasing sequence.
+\end{theorem}
+\begin{proof}
+  For \(\epsilon>0\), the open sets
+  \(U_n=\{x:f(x)-f_n(x)<\epsilon\}\) increase and cover \(X\).
+  A finite subcover therefore reduces to one \(U_N=X\).
+  For \(n\ge N\), \(0\le f-f_n<\epsilon\) everywhere, proving
+  uniform convergence. Apply this to \(-f_n\) for a decreasing sequence.
+\end{proof}
+
+\begin{theorem}[Complex-analytic prerequisites]\label{thm:AppendixComplexAnalysis}
+  A scalar function on an open subset of \(\mathbb C\) is holomorphic
+  if it is complex differentiable at every point. If it is holomorphic
+  on \(\{z:|z-z_0|<r\}\), then
+  \[
+    f(z)=\sum_{n=0}^\infty\frac{f^{(n)}(z_0)}{n!}(z-z_0)^n
+  \]
+  throughout this disk, with uniform convergence on its compact
+  subdisks. If it is holomorphic on a neighbourhood of a closed disk,
+  Cauchy's formula gives, for its positively oriented boundary circle
+  \(\Gamma\),
+  \[
+    f^{(n)}(z_0)=\frac{n!}{2\pi i}
+          \int_\Gamma\frac{f(z)}{(z-z_0)^{n+1}}\,dz.
+  \]
+  In particular, every bounded entire function is constant
+  (Liouville's theorem).
+\end{theorem}
+These are the scalar analytic prerequisites used in
+\cite[Section~VII.3, especially Theorem~3.6 and its preceding discussion]{Conway1990}
+and \cite[Theorems~1.2.5 and 1.2.7]{MGJ90}. In Chapter~1 they are applied
+only to scalar functions obtained by composing a resolvent with a
+bounded linear functional; no vector-valued integration theorem is needed.
 
 \chapter{Differential-Geometric Background}
 \label{app:DifferentialGeometry}

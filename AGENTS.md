@@ -43,6 +43,13 @@ and timestamped backups must remain untracked.
 
 ## Mathematical standard
 
+- The book must never contain subsections or subsubsections. Use parts,
+  chapters, sections and mathematical environments; do not introduce
+  `\subsection` or `\subsubsection`, including starred variants.
+- When following Putnam's notes, check substantive claims against an
+  independent authoritative source as well. Retain Putnam's attribution
+  and distinguish source errors from transcription errors.
+
 - Treat the book as a serious mathematical monograph, not lecture-note
   shorthand.
 - Check definitions, hypotheses, statements, proofs, notation, cross

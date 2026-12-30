@@ -37,7 +37,9 @@ La notazione può essere moderna e diversa da quella storica, ma deve avere un p
 
 ## 5. Struttura e voce del libro
 
-Valutare la funzione di parti, capitoli, sezioni e sottosezioni. La rarità delle sottosezioni segnala una possibile incoerenza, non dimostra da sola un errore. Nessuna quota obbligatoria e nessuna ristrutturazione automatica basata sulla lunghezza.
+Il libro usa parti, capitoli e sezioni, mai sottosezioni o sottosottosezioni. È una regola esplicita dell'autore: non introdurre `\subsection` o `\subsubsection`, neppure per rendere simmetrici capitoli diversi. Organizzare il contenuto tramite sezioni omogenee e ambienti matematici, secondo le dipendenze effettive; nessuna ristrutturazione automatica basata sulla lunghezza.
+
+Quando la fonte principale è Putnam, confrontare i passaggi sostanziali anche con una fonte autorevole indipendente: non assumere che una formula sia corretta soltanto perché coincide con le dispense. Conservare l'attribuzione a Putnam e distinguere gli errori della fonte dagli errori di trascrizione del libro.
 
 Valutare le sezioni «What has been established» e analoghe: distinguere ripetizione, sintesi matematica utile e raccordo. Non eliminarle né convertirle in teoremi automaticamente. Evitare resoconti del lavoro svolto, promesse di certificazione e metacommenti privi di funzione matematica. Conservare il susseguirsi di definizioni, lemmi, teoremi ed esempi; evitare riempitivi. Gli esempi commutativi/non commutativi sono utili quando chiariscono un punto preciso.
 
