@@ -114,6 +114,11 @@ to collect basic definitions: these notions provide the order-theoretic and
 spectral tools on which representations, \(K\)-theory and the later study of
 the noncommutative torus will depend.
 
+The main exposition follows Putnam's lecture notes
+\cite[Sections~1.1--1.10]{IP19}, with notation adapted to this book.
+Additional results on positivity, approximate units and hereditary
+subalgebras follow Pedersen \cite[Sections~1.3--1.5]{PGK79}.
+
 \section{Definition}
 \begin{definition}
   A \textnormal{\(C^*\)-algebra} \(A\) is a complex Banach *-algebra satisfying
@@ -46546,15 +46551,17 @@ Swan \cite{Swan1962}.
   trivializations to a finite unitary trivializing cover
   \(U_1,\ldots,U_l\).  By
   Lemma~\ref{lem:AppendixSquaredPartitionUnity}, choose
+  a repeated and renumbered cover, still denoted by \((U_j)_{j=1}^l\), and
   \(\rho_1,\ldots,\rho_l\) with
   \(\sum_j\rho_j^2=1\) and
   \(\operatorname{supp}\rho_j\subseteq U_j\).  If
   \(\varphi_j:E|_{U_j}\to U_j\times\mathbb C^r\) are the unitary
-  trivializations, define
+  trivializations, put \(v_j=\operatorname{pr}_2\circ\varphi_j\), where
+  \(\operatorname{pr}_2(x,z)=z\), and define
   \[
     \iota(v)
-      =\bigl(\rho_1(x)\varphi_1(v),\ldots,
-              \rho_l(x)\varphi_l(v)\bigr),
+      =\bigl(x;\rho_1(x)v_1(v),\ldots,
+              \rho_l(x)v_l(v)\bigr),
     \qquad v\in E_x,
   \]
   extending each component by zero off \(U_j\).  This extension is smooth:
@@ -52604,15 +52611,23 @@ invoked.
 
 This appendix fixes the differential-geometric language used in
 Part~IX.  It concerns ordinary smooth manifolds and vector bundles; no
-noncommutative algebra is involved.  The organization follows the standard
-development in Lee~\cite{Lee2013SmoothManifolds}, while the discussion of
-connections, parallel transport and holonomy follows
-Kobayashi--Nomizu~\cite{KobayashiNomizu1963}.  Citations record provenance;
-the identities used in the book are proved below.
+noncommutative algebra is involved.  Manifolds, bundles and differential
+forms follow Lee~\cite{Lee2013SmoothManifolds}.  For connections and
+parallel transport we use the vector-bundle formulation of
+Kobayashi--Nomizu~\cite[Chapters~II--III]{KobayashiNomizu1963}, writing
+the local calculations directly rather than developing principal bundles.
+The covariant adjoint is also compared with
+Atiyah--Bott~\cite[Section~4]{AtiyahBott1983}.
 
 Throughout, manifolds are finite-dimensional, Hausdorff, second countable
-and smooth.  All vector bundles are finite-dimensional complex vector
-bundles, and Hermitian products are linear in the second variable.
+and smooth, without boundary.  The auxiliary bundle \(E\) is a
+finite-rank complex vector bundle; \(TM\), \(T^*M\) and
+\(\mathfrak u(E)\) are real bundles.  Hermitian products are linear in
+the second variable.  This is the conjugate of the first-variable-linear
+convention in \cite[Vol.~I, p.~117]{KobayashiNomizu1963}; it leaves
+adjoints and unitary maps unchanged.  We write \(C^\infty(M)\) for
+complex-valued smooth functions and specify \(\mathbb R\) when real-valued
+functions are intended.
 
 \section{Manifolds, bundles and sections}
 
@@ -52620,16 +52635,22 @@ A \textnormal{smooth \(n\)-manifold} is a Hausdorff, second-countable
 topological space \(M\) equipped with a maximal atlas of charts
 \(\varphi:U\to\varphi(U)\subseteq\mathbb R^n\), where \(U\) is open,
 \(\varphi\) is a homeomorphism onto an open subset, and every transition map
-between overlapping charts is smooth.  For \(x\in M\), the tangent space
+between overlapping charts is smooth.  A map between smooth manifolds is
+smooth if its expressions in charts are smooth; a diffeomorphism is a
+bijective smooth map with smooth inverse.  For \(x\in M\), the tangent space
 \(T_xM\) is the vector space of derivations at \(x\): the linear maps
-\(D:C^\infty(M)\to\mathbb R\) satisfying
+\(D:C^\infty(M,\mathbb R)\to\mathbb R\) satisfying
 \[
   D(fg)=f(x)D(g)+g(x)D(f).
 \]
 The cotangent space is the dual \(T_x^*M\).  Their disjoint unions, with the
 smooth structures induced by the charts, form the tangent and cotangent
 bundles \(TM\) and \(T^*M\).  A smooth vector field is a smooth section of
-\(TM\).
+\(TM\).  Vector fields act on real functions as derivations, and on complex
+functions by complex-linear extension.  Their Lie bracket is defined by
+\([X,Y]f=X(Yf)-Y(Xf)\); in coordinates its coefficients are
+\(\sum_i(X^i\partial_iY^j-Y^i\partial_iX^j)\), so it is again a smooth
+vector field.  See \cite[Lemma~8.25]{Lee2013SmoothManifolds}.
 
 \begin{definition}
   A \textnormal{smooth complex vector bundle of rank \(r\) over \(M\)}
@@ -52644,7 +52665,8 @@ bundles \(TM\) and \(T^*M\).  A smooth vector field is a smooth section of
       \[
         \Phi:\pi^{-1}(U)\longrightarrow U\times\mathbb C^r
       \]
-      such that \(\operatorname{pr}_1\circ\Phi=\pi\), and the restriction
+      such that \(\operatorname{pr}_1\circ\Phi=\pi\), where
+      \(\operatorname{pr}_1(y,v)=y\), and the restriction
       \(\Phi|_{E_y}:E_y\to\{y\}\times\mathbb C^r\) is complex-linear for
       every \(y\in U\).
   \end{enumerate}
@@ -52676,7 +52698,8 @@ Proposition~\ref{prop:ClassicalProjectiveModuleDictionary}.
   local sections \(s,t\), the function
   \(x\mapsto\langle s(x),t(x)\rangle_x\) is smooth.  A local frame is
   \textnormal{unitary} if it is orthonormal in every fibre.  The bundle of
-  skew-adjoint endomorphisms is denoted by \(\mathfrak u(E)\).
+  skew-adjoint endomorphisms is denoted by \(\mathfrak u(E)\); it is a
+  real vector bundle.
 \end{definition}
 
 The unitary group and its Lie algebra are
@@ -52695,14 +52718,25 @@ For \(k\geq0\), put
 \[
   \Omega^k(M)=\Gamma^\infty(\Lambda^kT^*M),
   \qquad
-  \Omega^k(M,E)=\Gamma^\infty(E\otimes\Lambda^kT^*M).
+  \Omega^k(M,E)=\Gamma^\infty(E\otimes_{\mathbb R}\Lambda^kT^*M).
 \]
-The wedge product is determined by alternation.  The exterior derivative is
+Here \(\Omega^k(M)\) consists of real forms, and the second bundle carries
+the complex structure of \(E\).  Complex scalar forms are obtained by
+complexifying \(\Omega^k(M)\).  We use Lee's normalization
+\cite[p.~355]{Lee2013SmoothManifolds}:
+\[
+  \alpha\wedge\beta
+    =\frac{(k+l)!}{k!l!}\operatorname{Alt}(\alpha\otimes\beta),
+  \qquad \deg\alpha=k,\quad\deg\beta=l,
+\]
+where \(\operatorname{Alt}\) is the signed average over all permutations.
+Thus \((dx^1\wedge dx^2)(\partial_1,\partial_2)=1\).
+The exterior derivative is
 the unique family of real-linear maps
 \(d:\Omega^k(M)\to\Omega^{k+1}(M)\) satisfying
 \begin{align*}
   df(X)&=Xf
-    &&(f\in C^\infty(M),\ X\in\Gamma^\infty(TM)),\\
+    &&(f\in C^\infty(M,\mathbb R),\ X\in\Gamma^\infty(TM)),\\
   d^2&=0,\\
   d(\alpha\wedge\beta)
     &=d\alpha\wedge\beta+(-1)^k\alpha\wedge d\beta
@@ -52710,15 +52744,18 @@ the unique family of real-linear maps
 \end{align*}
 It extends complex-linearly to complex-valued forms.  In coordinates it is
 obtained by differentiating the coefficient functions and alternating the
-coordinate differentials.
+coordinate differentials; existence and uniqueness are
+\cite[Theorem~14.24]{Lee2013SmoothManifolds}.
 
-An orientation of an \(n\)-manifold is a maximal smooth atlas for which all
+For orientation and integration below we take \(n\geq1\).  An orientation
+is an atlas maximal among the subatlases of the smooth structure whose
 transition maps have positive Jacobian determinant; equivalently, it is a
 smooth choice of one of the two orientation classes of ordered bases of
 every tangent space.  Compactly supported top-degree forms on an oriented
 \(n\)-manifold are integrated by coordinate integration and a partition of
 unity.  The transformation formula for multiple integrals makes the result
-independent of the oriented charts.
+independent of the oriented charts; see
+\cite[Chapters~15--16]{Lee2013SmoothManifolds}.
 
 Let \(g\) be a Riemannian metric on an oriented \(n\)-manifold, that is, a
 smooth positive-definite symmetric section of \(T^*M\otimes T^*M\).  It
@@ -52782,13 +52819,16 @@ For Hermitian \(E\), the pointwise metrics combine to give
     =\operatorname{Re}\int_M
        \operatorname{tr}(\alpha^*\wedge *\beta)
 \]
-on endomorphism-valued forms.  The real part makes this a real inner
-product on the real vector space of skew-adjoint forms.
+on smooth square-integrable endomorphism-valued forms, in particular on
+smooth forms with compact support.  On compact \(M\) every smooth form is
+square-integrable.  The real part makes this a real inner product; on
+skew-adjoint coefficient matrices its fibre metric is \(-\operatorname{tr}(XY)\).
 
 \section{Bump functions, partitions of unity and Stokes' theorem}
 
-The following construction is the only partition-of-unity result used in
-the book.
+We first give the finite construction needed on compact manifolds,
+following the bump-function argument in
+\cite[Lemmas~2.21--2.22]{Lee2013SmoothManifolds}.
 
 \begin{lemma}[Squared partitions of unity]
 \label{lem:AppendixSquaredPartitionUnity}
@@ -52830,9 +52870,18 @@ local Hermitian metrics with these weights proves that every complex vector
 bundle over a compact manifold admits a Hermitian metric.  Applying smooth
 Gram--Schmidt in a local frame then gives local unitary frames.
 
+For a general manifold we use the locally finite partition-of-unity
+theorem \cite[Theorem~2.23]{Lee2013SmoothManifolds}: every open cover has
+a subordinate smooth partition \((\psi_a)\), with \(\psi_a\geq0\),
+\(\sum_a\psi_a=1\), and the family of supports locally finite.
+The same averaging constructs a Hermitian metric without compactness.
+Local finiteness ensures that every such sum is a finite sum near each
+point.
+
 \begin{theorem}[Stokes' theorem for a closed manifold]
 \label{thm:AppendixStokesClosedManifold}
-  If \(M\) is a compact oriented \(n\)-manifold without boundary, then
+  If \(M\) is a compact oriented \(n\)-manifold without boundary,
+  \(n\geq1\), then
   \[
     \int_Md\eta=0
     \qquad(\eta\in\Omega^{n-1}(M)).
@@ -52855,10 +52904,16 @@ Gram--Schmidt in a local frame then gives local unitary frames.
   is \((\sum_j\partial_jf_j)\,dx^1\wedge\cdots\wedge dx^n\).  Extend the
   coefficients by zero.  Fubini's theorem and the fundamental theorem of
   calculus make the integral of each \(\partial_jf_j\) vanish.  Summing
-  over the cover proves the theorem.
+  over the cover proves the theorem.  This is the boundaryless case of
+  \cite[Theorem~16.11 and Corollary~16.13]{Lee2013SmoothManifolds}.
 \end{proof}
 
 \section{Connections, curvature and induced connections}
+
+The local structure equation and Bianchi identity below correspond to
+\cite[Vol.~I, Chapter~II, Theorems~5.2 and~5.4]{KobayashiNomizu1963}.
+Their coefficients are written in the exterior-product normalization
+fixed above, rather than the normalized alternation used in that source.
 
 \begin{definition}
   A connection on \(E\to M\) is a complex-linear map
@@ -52887,8 +52942,8 @@ Gram--Schmidt in a local frame then gives local unitary frames.
     d_\nabla(s\otimes\omega)
       =(\nabla s)\wedge\omega+s\otimes d\omega.
   \]
-  In a local frame it has the form \(\nabla=d+A\), where
-  \(A\in\Omega^1(M,M_r(\mathbb C))\).  In a unitary frame, the connection is
+  In a local frame over \(U\) it has the form \(\nabla=d+A\), where
+  \(A\in\Omega^1(U,M_r(\mathbb C))\).  In a unitary frame, the connection is
   Hermitian-compatible exactly when \(A^*=-A\).
 \end{proposition}
 
@@ -52900,10 +52955,21 @@ Gram--Schmidt in a local frame then gives local unitary frames.
         +sf\otimes d\omega\\
       &=(\nabla s)\wedge(f\omega)+s\otimes d(f\omega),
   \end{align*}
-  so the formula respects the balancing relation.  Elementary tensors span,
-  proving uniqueness.  If \(e_1,\ldots,e_r\) is a local frame, write
+  so the formula respects the balancing relation.  Elementary tensors span
+  locally, proving local uniqueness.  If \(e_1,\ldots,e_r\) is a local frame, write
   \(\nabla e_j=\sum_ie_iA_{ij}\); the Leibniz rule gives
-  \(\nabla s=ds+As\).  In a unitary frame, compatibility applied to
+  \(\nabla s=ds+As\), with \(s\) here denoting the column of coefficients.
+  If the frame changes from \(e\) to \(e'=eg\), then \(s'=g^{-1}s\) and
+  \[
+    A'=g^{-1}Ag+g^{-1}dg,\qquad
+    (d+A'\wedge)(g^{-1}\eta)=g^{-1}(d+A\wedge)\eta.
+  \]
+  The second identity follows by the product rule and
+  \(d(g^{-1})=-g^{-1}(dg)g^{-1}\), for every column-valued form \(\eta\).
+  Thus the local extensions agree on overlaps and define the unique
+  global extension.  The change-of-frame formula is the vector-bundle
+  version of \cite[Vol.~I, Chapter~II, Proposition~1.4]{KobayashiNomizu1963}.
+  In a unitary frame, compatibility applied to
   \(e_i,e_j\) gives \(A_{ij}+\overline{A_{ji}}=0\), which is \(A^*=-A\).
   Conversely that identity inserted in the local formula proves
   compatibility for arbitrary sections.
@@ -52978,9 +53044,24 @@ Gram--Schmidt in a local frame then gives local unitary frames.
 \end{proposition}
 
 \begin{proof}
+  Choose local unitary frames and, in each such frame, let \(\nabla^a\)
+  be componentwise differentiation.  These are local Hermitian connections.
+  With the locally finite partition \((\psi_a)\) above, define
+  \(\nabla s=\sum_a\psi_a\nabla^a(s|_{U_a})\), extending each weighted
+  term by zero.  Supports contained in \(U_a\) and local finiteness make
+  this smooth.  Since \(\sum_a\psi_a=1\), its Leibniz term is \(s\otimes df\).
+  Since the weights are real, summing the local compatibility identities
+  proves Hermitian compatibility.  This proves non-emptiness, as in the
+  partition argument of
+  \cite[Vol.~I, Chapter~II, Theorem~2.1]{KobayashiNomizu1963}.
   If \(\nabla'\) and \(\nabla\) are connections, their Leibniz terms cancel,
-  so \(a=\nabla'-\nabla\) is \(C^\infty(M)\)-linear and hence is an
-  endomorphism-valued one-form.  Conversely, adding such a form preserves
+  so \(a=\nabla'-\nabla\) is \(C^\infty(M)\)-linear.  Such a map is local:
+  if a section vanishes near a point, multiply it by a smooth cutoff equal
+  to one at that point and supported in that neighbourhood.  Linearity over
+  functions forces its image to vanish there.  In a local frame,
+  \(a(\sum_j e_js_j)=\sum_j a(e_j)s_j\), so its coefficients form a smooth
+  endomorphism-valued one-form; cutoffs justify using the local sections.
+  Conversely, adding such a form preserves
   the Leibniz rule.  Subtracting the two Hermitian-compatibility identities
   gives
   \[
@@ -52996,11 +53077,14 @@ Gram--Schmidt in a local frame then gives local unitary frames.
 \label{thm:AppendixCovariantHodgeAdjoint}
   Let \(M\) be a compact oriented Riemannian \(n\)-manifold without
   boundary and let \(\nabla\) be Hermitian-compatible.  On
-  endomorphism-valued \(r\)-forms,
+  endomorphism-valued \(r\)-forms, \(1\leq r\leq n\),
   \begin{equation}\label{eq:AppendixCovariantHodgeAdjoint}
     d_\nabla^*
       =(-1)^{n(r+1)+1}*d_\nabla*.
   \end{equation}
+  On 0-forms, \(d_\nabla^*=0\).  Compare
+  \cite[formula~(4.9), p.~552]{AtiyahBott1983}; the scalar case is
+  \cite[Problem~16-22]{Lee2013SmoothManifolds}.
 \end{theorem}
 
 \begin{proof}
@@ -53034,8 +53118,11 @@ For a surface and an endomorphism-valued two-form this reduces to
 
 \section{Parallel transport and holonomy}
 
-Let \(\gamma:[a,b]\to M\) be a piecewise-smooth path.  A section along
-\(\gamma\) is a smooth map \(s(t)\in E_{\gamma(t)}\).  In a local frame,
+Let \(\gamma:[a,b]\to M\) be a continuous piecewise-smooth path, with a
+finite subdivision on whose closed subintervals it is smooth.  A section
+along \(\gamma\) is a continuous map \(s:[a,b]\to E\) with
+\(s(t)\in E_{\gamma(t)}\), smooth on each such subinterval.
+On each smooth piece, in a local frame,
 the covariant derivative along \(\gamma\) is
 \[
   \frac{D^\nabla s}{dt}
@@ -53043,11 +53130,13 @@ the covariant derivative along \(\gamma\) is
 \]
 The transformation law for \(A\) shows that this definition is independent
 of the frame.
+This is the piecewise-smooth convention of
+\cite[Vol.~I, Chapter~II, Section~3]{KobayashiNomizu1963}.
 
 \begin{theorem}[Parallel transport]
 \label{thm:AppendixParallelTransport}
   For \(v\in E_{\gamma(a)}\), there is a unique section \(s\) along
-  \(\gamma\) satisfying
+  \(\gamma\) satisfying, on every smooth piece,
   \[
     \frac{D^\nabla s}{dt}=0,
     \qquad s(a)=v.
@@ -53063,13 +53152,17 @@ of the frame.
 \end{theorem}
 
 \begin{proof}
-  Subdivide the interval so that each piece of the path lies in a
-  trivializing neighbourhood.  On one piece the equation is the linear ODE
+  Refine the subdivision at every non-smooth point and until each piece
+  lies in a trivializing neighbourhood.  On one piece the equation is the linear ODE
   \[
     s'(t)=-A_{\gamma(t)}(\dot\gamma(t))s(t),
   \]
-  whose smooth coefficient matrix gives a unique solution for every initial
-  value.  Successively using the terminal value of one piece as the initial
+  whose smooth coefficient matrix gives a unique local solution for every
+  initial value by \cite[Theorem~D.6]{Lee2013SmoothManifolds}.  On a compact
+  piece a bound \(\|A_{\gamma(t)}(\dot\gamma(t))\|\leq C\) gives
+  \(\|s(t)\|\leq\|s(a_0)\|e^{C|t-a_0|}\) by the integral equation,
+  so the linear solution extends across that piece.
+  Successively using the terminal value of one piece as the initial
   value of the next produces a global solution.  Uniqueness on overlapping
   pieces makes it independent of the subdivision and the local frames.
   Solving successively along concatenated paths proves the composition law;
@@ -53122,14 +53215,18 @@ base point.
   \(\Phi_y=P_\gamma TP_\gamma^{-1}\).  If \(\gamma'\) is another path,
   then \(P_{\gamma'}^{-1}P_\gamma\) is the transport around a loop based at
   \(x\) and commutes with \(T\); hence the definition is path-independent.
-  Locally, choosing paths which vary smoothly with \(y\) shows that
-  \(\Phi\) is smooth, and differentiation along such paths gives
-  \(d_\nabla\Phi=0\).  The value at \(x\) and connectedness give uniqueness.
+  In a coordinate ball fix a path from \(x\) to its centre and append the
+  radial segment to \(y\).  Smooth dependence of the linear ODE on \(y\)
+  shows that \(\Phi\) is smooth.  For any path \(\eta\) from \(y\) to \(z\),
+  path independence and concatenation give
+  \(\Phi_z=P_\eta\Phi_yP_\eta^{-1}\).  Differentiating this identity along
+  smooth paths proves \(d_\nabla\Phi=0\).  The value at \(x\) and
+  connectedness give uniqueness.
 \end{proof}
 
 \begin{corollary}[Irreducible holonomy]
 \label{cor:AppendixIrreducibleHolonomyScalar}
-  If \(\nabla\) is irreducible and
+  Assume that \(M\) is connected.  If \(\nabla\) is irreducible and
   \(\Phi\in\Gamma^\infty(\mathfrak u(E))\) is parallel, then
   \(\Phi=i\lambda I_E\) for a real constant \(\lambda\).
 \end{corollary}
