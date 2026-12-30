@@ -36,11 +36,15 @@ unilateral-shift example and the nonunital real-spectrum criterion.
 The final Chapter 1 audit inventory had 87 units; the earlier clean verdict had
 not identified these remaining issues.
 
-Chapter 2 has now received a complete 44-unit audit against source
-`141e857`, recorded in `AUDIT_CAPITOLO_2.md`. It is not yet corrected:
-local proof errors, three omitted proofs, multiplier-context dependencies,
-convexity prerequisites and editorial/source issues remain open. The
-Chapter 2 TeX was not changed during that audit.
+Chapter 2 was corrected and rechecked in source `6186af8`, following the
+44-unit audit of `141e857`. It now has five coherent sections, 46 units and
+23 proofs. The duplicate arguments were removed, the three omitted proofs
+supplied, and Jordan/GNS/multiplier details expanded against Pedersen,
+Putnam and Murphy. Appendix A supplies the general convexity and WOT
+prerequisites. AUDIT_CAPITOLO_2.md records current PDF locators and the
+closed C2-01--C2-13 findings. The GNS-on-L1(G) interface in Chapter 3 remains
+explicitly open for that chapter's audit. Current full build: 871 pages,
+without LaTeX warnings or box diagnostics.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete

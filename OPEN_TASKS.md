@@ -15,10 +15,14 @@ remains authoritative.
   Stone--Weierstrass dash). Removed AUDIT_CAPITOLO_1.md as requested;
   its final version is preserved at `eaeebef`. Full local build: 869 pages,
   no LaTeX warnings or box diagnostics; affected pages inspected.
-- Complete Chapter 2 audit: all 44 numbered units and intervening text,
-  pp. 53--67, checked against Pedersen, Putnam, Murphy and Conway.
-  See AUDIT_CAPITOLO_2.md for findings C2-01--C2-13 and PDF locators.
-  Chapter 2 remains unchanged; correction requires the author's request.
+- Source `6186af8`: Chapter 2 findings C2-01--C2-13 corrected and rechecked.
+  Five sections, 46 numbered units, 23 complete proofs and seven exercises;
+  general convexity and WOT prerequisites supplied in Appendix A.
+  AUDIT_CAPITOLO_2.md now records the corrected text with stable labels and
+  PDF locators (pp. 53--69). Full build: 871 pages, no diagnostics.
+  The Chapter 3 GNS application to L1(G) remains an explicitly OPEN interface
+  for its own audit; it is not covered by the unital C*-algebra theorem.
+
 
 - Source `73b6bdc`: completed the Chapter 1 editorial follow-up on the
   finite-dimensional corner proof, representation maps, approximate-unit
@@ -56,7 +60,7 @@ remains authoritative.
   Appendix A.8 supplies the general prerequisites used in these proofs.
 - Appendix B corrections remain unchanged from `7faa77f`. The author
   removed its report; its last version is retained in Git at `20f26f9`.
-- The complete build has 869 pages without LaTeX warnings, undefined
+- The current complete build has 871 pages without LaTeX warnings, undefined
   references or box diagnostics. Chapter 1 and the new appendix pages
   have also been visually checked.
 - The historical word "complete" below records writing progress, not a

@@ -28,18 +28,23 @@ The stronger cross-corner hypothesis remains explicit in the subsequent
 classification. The shift example and nonunital real-spectrum corollary
 are proved internally; the audit records the corrected trace commentary.
 
-## Chapter 2 audit
+## Chapter 2 foundations
 
-Status: `NEEDS EXPANSION / LOCAL CORRECTIONS`, source `141e857`.
-AUDIT_CAPITOLO_2.md covers all 44 units and intervening text. The main
-theorems are standard, but the current proof of Proposition 2.4.7 has a
-sign error; Lemma 2.4.8 reverses two real/imaginary-part explanations.
-Proposition 2.2.7 and Theorems 2.2.8 and 2.4.11 lack proofs. The multiplier
-argument needs its operator-topology/commutant context; convex separation
-and Krein--Milman are not supplied by the existing Appendix A statements.
-Irreducibility conventions, the Jordan corollary and the smaller proof
-expansions are itemized in the report. No Chapter 2 correction was made
-as part of the audit, and the chapter is not marked closed.
+Status: `PROVED / SOURCE VERIFIED`, source `6186af8`, for the Chapter 2
+scope documented in AUDIT_CAPITOLO_2.md. C2-01--C2-13 have been corrected.
+The chapter has 46 units and 23 proofs; all seven exercises were checked.
+The proof architecture follows Pedersen, Putnam and Murphy, with general
+locally convex prerequisites in Appendix A (Conway). No previous label was
+removed. This is a scoped mathematical review, not formal certification.
+
+## Chapter 3 interface: GNS on L1(G)
+
+Status: `OPEN`.
+The Chapter 3 invocation of the C*-algebra GNS construction for L1(G)
+requires a separate Banach *-algebra argument, including boundedness and
+the cyclic vector. Completing the unital theorem in Chapter 2 does not
+prove this interface. Review it in the Chapter 3 audit before treating the
+application as internally established.
 
 ## Part VIII
 
