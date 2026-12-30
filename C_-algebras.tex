@@ -2153,15 +2153,15 @@ arguments also developed in \cite[Section~3.3]{MGJ90}.
   \textnormal{skew-adjoint} if \(\phi^*=-\phi\).
 \end{definition}
 The map \(\phi\mapsto\phi^*\) is an isometric conjugate-linear involution.
-Self-adjointness is equivalent to being real-valued on \(A_{sa}\): write
-\(x=a+ib\), where \(a,b\in A_{sa}\), to verify the converse.
+Self-adjointness is equivalent to being real-valued on \(A_{\mathrm{sa}}\): write
+\(x=a+ib\), where \(a,b\in A_{\mathrm{sa}}\), to verify the converse.
 Every functional has the unique decomposition
 \[
   \phi=\tfrac12(\phi+\phi^*)+\tfrac12(\phi-\phi^*)
 \]
 into self-adjoint and skew-adjoint parts.
 Restriction gives a real-linear isometric isomorphism
-\((A^*)_{sa}\to(A_{sa})^*\). Indeed, its inverse sends a bounded real-linear
+\((A^*)_{\mathrm{sa}}\to(A_{\mathrm{sa}})^*\). Indeed, its inverse sends a bounded real-linear
 functional \(f\) to \(\phi(a+ib)=f(a)+if(b)\). This extension is complex-linear
 and bounded, initially with \(\|\phi\|\leq2\|f\|\).
 For any \(x\), choose \(|\lambda|=1\) so that
@@ -2176,7 +2176,7 @@ The reverse norm inequality follows by restriction.
   written \(\phi\geq0\), if \(\phi(A_+)\subseteq[0,\infty)\).
 \end{definition}
 We write \(A^1=\{x\in A:\|x\|\leq1\}\),
-\(A_+^1=A_+\cap A^1\) and \(A_{sa}^1=A_{sa}\cap A^1\).
+\(A_+^1=A_+\cap A^1\) and \(A_{\mathrm{sa}}^1=A_{\mathrm{sa}}\cap A^1\).
 A positive functional is real-valued on self-adjoint elements, because
 each such element is a difference of two positive elements.
 Positivity also forces continuity.
@@ -2226,7 +2226,7 @@ The next inequality will provide the inner product in the GNS construction.
   Since \(\{u_\lambda\}\) is an approximate unit for \(A\) and \(\phi\) is continuous, this implies that
   \(|\phi(x)|^2\leq\alpha\|\phi\|\), whence \(\|\phi\|^2\leq\alpha\|\phi\|\) and \(\alpha=\|\phi\|\).\par
   To prove the converse, suppose that \(\{\phi(u_\lambda)\}\) is convergent to \(\|\phi\|\).
-  Take \(x\) in \(A_{sa}^1\) and write \(\phi(x)=\alpha+i\beta\) with \(\alpha,\beta\) in \(\mathbb{R}\).
+  Take \(x\) in \(A_{\mathrm{sa}}^1\) and write \(\phi(x)=\alpha+i\beta\) with \(\alpha,\beta\) in \(\mathbb{R}\).
   Adjusting the sign of \(x\), we may assume that \(\beta\geq 0\). Fix \(n\geq1\). Since
   \(\|xu_\lambda-u_\lambda x\|\to0\), there is \(\lambda_0\) such that
   \(\|xu_\lambda-u_\lambda x\|<1/n\) whenever \(\lambda\geq\lambda_0\). For every such \(\lambda\),
@@ -2243,7 +2243,7 @@ The next inequality will provide the inner product in the GNS construction.
   \]
   for all \(n\), whence \(\beta=0\). Therefore \(\phi=\phi^*\).\par
   If \(x\in A_+^1\), then \(-1\leq u_\lambda-x\leq1\) in the unitization.
-  Functional calculus therefore gives \(u_\lambda-x\in A_{sa}^1\), so that \(\phi(u_\lambda-x)\leq\|\phi\|\).
+  Functional calculus therefore gives \(u_\lambda-x\in A_{\mathrm{sa}}^1\), so that \(\phi(u_\lambda-x)\leq\|\phi\|\).
   Passing to the limit, this implies that \(\phi(x)\geq 0\), whence \(\phi\geq 0\), and the proof is complete.
 \end{proof}
 \begin{lemma}\label{Petersen:315}
@@ -2341,9 +2341,9 @@ and the existence part can also be found in \cite[Section~3.3]{MGJ90}.
 Proposition~\ref{Petersen:314}, applied to a common approximate unit, gives
 \(\|\phi+\psi\|=\|\phi\|+\|\psi\|\) for positive \(\phi,\psi\),
 which implies that \(S(A)\) is a convex set.\par
-The self-adjoint part of the unit ball of \(A^*\) can be identified with the unit ball of \((A_{sa})^*\) and is therefore convex
+The self-adjoint part of the unit ball of \(A^*\) can be identified with the unit ball of \((A_{\mathrm{sa}})^*\) and is therefore convex
 and weak-* compact by Theorem~\ref{thm:AppendixBanachAlaoglu}.
-The positive part of the unit ball of \((A_{sa})^*\), which we denote by \(Q(A)\), is convex and weak-* closed,
+The positive part of the unit ball of \((A_{\mathrm{sa}})^*\), which we denote by \(Q(A)\), is convex and weak-* closed,
 hence weak-* compact. Here and below convex span means the set of finite convex combinations
 (Definition~\ref{def:AppendixConvexGeometry}). Every nonzero \(\phi\in Q(A)\)
 is \(\|\phi\|(\phi/\|\phi\|)+(1-\|\phi\|)0\), so \(Q(A)\) is the convex
@@ -2370,7 +2370,7 @@ The quasistate space retains the limits illustrated by the following example.
 \end{example}
 
 \begin{lemma}\label{Petersen:322}
-  If \(A\neq\{0\}\), the unit ball of \((A_{sa})^*\) is the convex span of \(S(A)\) and \(-S(A)\).
+  If \(A\neq\{0\}\), the unit ball of \((A_{\mathrm{sa}})^*\) is the convex span of \(S(A)\) and \(-S(A)\).
 \end{lemma}
 \begin{proof}
   First, \(S(A)\neq\varnothing\): choose a nonzero self-adjoint element
@@ -2381,7 +2381,7 @@ The quasistate space retains the limits illustrated by the following example.
   \((t,\rho,\sigma)\mapsto t\rho-(1-t)\sigma\). Hence \(K\) is weak-*
   compact. Also \(0=(\rho-\rho)/2\) for any state \(\rho\), so
   \(K=\operatorname{Conv}(S(A)\cup-S(A))\).
-  If \(x\in A_{sa}\) and \(\lambda\in \textnormal{spec}(x)\setminus\{0\}\), then \(\lambda=\omega(x)\) for some nonzero
+  If \(x\in A_{\mathrm{sa}}\) and \(\lambda\in \textnormal{spec}(x)\setminus\{0\}\), then \(\lambda=\omega(x)\) for some nonzero
   homomorphism \(\omega\) on the \(C^*\)-subalgebra \(B\) of \(A\) generated by \(x\).
   The character is a nonzero *-homomorphism into \(\mathbb C\), so it is
   positive and contractive. Choose \(b\in B\) with \(\omega(b)\neq0\).
@@ -2397,14 +2397,14 @@ The quasistate space retains the limits illustrated by the following example.
   \begin{equation}\label{Petersen:eq322}
     \|x\|=\sup\{|\phi(x)|| \phi\in S(A)\}.
   \end{equation}\par
-  Suppose now that \(\psi\) belongs to the unit ball of \((A_{sa})^*\) but not to \(K\).
+  Suppose now that \(\psi\) belongs to the unit ball of \((A_{\mathrm{sa}})^*\) but not to \(K\).
   The separation theorem (Theorem~\ref{thm:AppendixConvexSeparation}) and
   the description of weak-* continuous linear functionals in
-  Lemma~\ref{lemma:AppendixWeakStarDual} give an element \(x\) in \(A_{sa}\) and \(\alpha\) in \(\mathbb{R}\)
+  Lemma~\ref{lemma:AppendixWeakStarDual} give an element \(x\) in \(A_{\mathrm{sa}}\) and \(\alpha\) in \(\mathbb{R}\)
   such that \(\psi(x)>\alpha\) but \(\phi(x)\leq\alpha\) for all \(\phi\) in \(K\). Since \(K\) is symmetric, this implies
   that \(|\phi(x)|\leq\alpha\) for all \(\phi\) in \(K\), whence \(\|x\|\leq\alpha\) by (\ref{Petersen:eq322}).
   But \(\psi(x)\leq\|\psi\|\|x\|\leq\alpha\), a contradiction.
-  Thus \(K\) equals the unit ball of \((A_{sa})^*\).
+  Thus \(K\) equals the unit ball of \((A_{\mathrm{sa}})^*\).
 \end{proof}
 
 \begin{lemma}\label{Petersen:323}
@@ -2416,7 +2416,7 @@ The quasistate space retains the limits illustrated by the following example.
 \end{lemma}
 \begin{proof}
   \begin{itemize}
-    \item \((1)\Rightarrow(2)\). Since \(\phi-\psi\in(A_{sa})^*\), there is an element \(x\) in \(A_{sa}^1\)
+    \item \((1)\Rightarrow(2)\). Since \(\phi-\psi\in(A_{\mathrm{sa}})^*\), there is an element \(x\) in \(A_{\mathrm{sa}}^1\)
       such that
       \[
         \phi(x)-\psi(x)+\epsilon>\|\phi-\psi\|,
@@ -2509,7 +2509,7 @@ The quasistate space retains the limits illustrated by the following example.
   Since \(\epsilon\) is arbitrary, \(\phi_1=\phi_2\), and thus \(\psi_1=\psi_2\).
 \end{proof}
 \begin{corollary}\label{Petersen:326}
-  If \(\phi\in(A_{sa})^*\) has norm one, then
+  If \(\phi\in(A_{\mathrm{sa}})^*\) has norm one, then
   \(\phi=t\rho-(1-t)\sigma\), where \(0\leq t\leq1\) and \(\rho,\sigma\)
   are states whenever their coefficients are nonzero. The weighted
   functionals \(t\rho\) and \((1-t)\sigma\) are uniquely determined.
@@ -2591,8 +2591,8 @@ The intertwining unitary is \(\xi\mapsto(P_{\mathcal N}\xi,
 P_{\mathcal N^\perp}\xi)\), with inverse \((\eta,\zeta)\mapsto\eta+\zeta\).
 Both projections commute with \(\pi(a)\), since both subspaces are invariant.
 \begin{definition}\label{ch2:unit020}
-  A representation, \((\pi,\mathcal{H})\), of a *-algebra, \(A\), is \textnormal{non-degenerate}
-  if the only vector \(\xi\) in \(\mathcal{H}\) such that \(\pi(a)\xi = 0\) for all \(a\) in \(A\),
+  A representation \((\pi,\mathcal{H})\) of a *-algebra \(A\) is \textnormal{non-degenerate}
+  if the only vector \(\xi\) in \(\mathcal{H}\) such that \(\pi(a)\xi = 0\) for all \(a\) in \(A\)
   is \(\xi = 0\). Otherwise, the representation is \textnormal{degenerate}.
 \end{definition}
 \begin{proposition}\label{prop:NondegenerateUnital}
@@ -2630,8 +2630,8 @@ Both projections commute with \(\pi(a)\), since both subspaces are invariant.
   that a vector \(\xi\) in \(\mathcal{H}\) is \textnormal{cyclic} if the linear space \(\pi(A)\xi\) is dense in \(\mathcal{H}\). We
   say that the representation is cyclic if it has a cyclic vector.
 \end{definition}
-Notice that every cyclic representation is non-degenerate as follows. Let
-\(\xi\) be the cyclic vector. If \(\pi(a)\eta = 0\), for all \(a\) in \(A\), then we have
+Every cyclic representation is non-degenerate. Indeed, let
+\(\xi\) be a cyclic vector. If \(\pi(a)\eta = 0\) for all \(a\) in \(A\), then
 \[\langle \pi(a)\xi,\eta\rangle=\langle \xi,\pi(a^*)\eta\rangle=\langle \xi,0\rangle= 0.\]
 As \(\pi(A)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
 \begin{definition}\label{ch2:unit024}
@@ -2644,7 +2644,7 @@ is invariant, and it cannot be all of \(\mathcal H\), because the representation
 is nonzero. This convention excludes the zero representation on a
 one-dimensional space.
 \begin{proposition}\label{prop:11111}
-  A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if every non-zero vector is cyclic.
+  A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if every nonzero vector is cyclic.
 \end{proposition}
 \begin{proof}
   First assume that \((\pi,\mathcal{H})\) is irreducible. Let \(\xi\neq0\).
@@ -2652,9 +2652,9 @@ one-dimensional space.
   invariant subspace. If it is \(0\), then the representation is degenerate, which is
   impossible. Otherwise, it must be \(\mathcal{H}\), meaning that \(\xi\) is a cyclic vector for \(\pi\).
   Conversely, suppose that \(\pi\) is non-degenerate, but reducible. Let \(\mathcal{N}\) be
-  a closed invariant subspace which is neither \(0\) nor \(\mathcal{H}\). If \(\xi\) is any non-zero
+  a closed invariant subspace which is neither \(0\) nor \(\mathcal{H}\). If \(\xi\) is any nonzero
   vector in \(\mathcal{N}\), then \(\pi(A)\xi\) is clearly contained in \(\mathcal{N}\) and hence cannot be dense
-  in \(\mathcal{H}\). Hence, we have found a non-zero vector which is not cyclic.
+  in \(\mathcal{H}\). Hence, we have found a nonzero vector which is not cyclic.
 \end{proof}
 \begin{proposition}\label{prop:111112}
   A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if the only positive operators which commute with its
@@ -2680,10 +2680,10 @@ one-dimensional space.
   which commutes with every element of \(\pi(A)\). If the spectrum of \(h\) consists
   of a single point, then it follows from Corollary~\ref{corollary:149} that \(h\) is a scalar. As this is not
   the case, the spectrum consists of at least two points. We may then find
-  non-zero continuous functions \(f,g\) on \(\operatorname{spec}(h)\) whose product is zero. Since
-  \(f\) is non-zero on the spectrum of \(h\), the operator \(f(h)\) is non-zero. Let \(\mathcal{N}\)
-  denote the closure of its range, which is a non-zero subspace of \(\mathcal{H}\). On the
-  other hand, \(g(h)\) is also a non-zero operator, but it is zero on the range of
+  nonzero continuous functions \(f,g\) on \(\operatorname{spec}(h)\) whose product is zero. Since
+  \(f\) is nonzero on the spectrum of \(h\), the operator \(f(h)\) is nonzero. Let \(\mathcal{N}\)
+  denote the closure of its range, which is a nonzero subspace of \(\mathcal{H}\). On the
+  other hand, \(g(h)\) is also a nonzero operator, but it is zero on the range of
   \(f(h)\) and hence on \(\mathcal{N}\). This implies that \(\mathcal{N}\) is a proper subspace of \(\mathcal{H}\).\par
   Next, we claim that, as \(h\) commutes with \(\pi(A)\), so does \(f(h)\). Let \(a\) be
   in \(A\). For any \(\epsilon> 0\), we may find a polynomial \(p(x)\) such that \(\|p-f\|_\infty <\epsilon\)
@@ -2856,6 +2856,43 @@ All inner products are linear in the first variable.
   \(u\pi(a)\pi(b)\xi=[ab]=\pi_\phi(a)u\pi(b)\xi\).
   Density proves the intertwining identity on \(\mathcal H\), and
   \(u\xi=u\pi(1)\xi=[1]=\xi_\phi\).
+\end{proof}
+
+\begin{corollary}[The non-unital GNS construction]\label{cor:NonUnitalGNS}
+  Let \(A\) be a \cstar, not necessarily unital, and let \(\phi\) be a
+  state on \(A\). There exist a cyclic representation \((\pi_\phi,\mathcal H_\phi)\)
+  and a unit vector \(\xi_\phi\in\mathcal H_\phi\) such that
+  \[
+    \phi(a)=\langle\pi_\phi(a)\xi_\phi,\xi_\phi\rangle
+    \qquad(a\in A).
+  \]
+\end{corollary}
+\begin{proof}
+  By Lemma~\ref{Petersen:315}, \(\phi\) extends to a state
+  \(\widetilde\phi\) on \(\widetilde A\). Apply Theorem~\ref{Petersen:333}
+  to obtain its triple \((\mathcal H,\widetilde\pi,\xi)\), with \(\|\xi\|=1\).
+  Let \((u_\lambda)\) be an approximate unit of \(A\). Since
+  \(0\leq u_\lambda\leq1\), functional calculus gives
+  \(0\leq(1-u_\lambda)^2\leq1-u_\lambda\). Consequently,
+  \begin{align*}
+    \|\xi-\widetilde\pi(u_\lambda)\xi\|^2
+      &=\widetilde\phi((1-u_\lambda)^2)\\
+      &\leq\widetilde\phi(1-u_\lambda)
+       =1-\phi(u_\lambda)\longrightarrow0
+  \end{align*}
+  by Proposition~\ref{Petersen:314}.
+  Thus \(\xi\) belongs to the closed linear space
+  \(K=\overline{\widetilde\pi(A)\xi}\).
+  For \(a\in A\) and \(\lambda\in\mathbb C\), both terms of
+  \(\widetilde\pi(a+\lambda1)\xi=\widetilde\pi(a)\xi+\lambda\xi\)
+  belong to \(K\). Cyclicity for \(\widetilde A\) therefore gives
+  \(K=\mathcal H\). The restriction
+  \(\pi_\phi=\widetilde\pi\!\restriction_A\), with
+  \(\mathcal H_\phi=\mathcal H\) and \(\xi_\phi=\xi\), is cyclic and satisfies
+  \[
+    \langle\pi_\phi(a)\xi_\phi,\xi_\phi\rangle
+      =\widetilde\phi(a)=\phi(a)\qquad(a\in A).
+  \]
 \end{proof}
 
 \begin{definition}\label{def:PureState}
@@ -3056,7 +3093,7 @@ Banach bidual. Non-degeneracy means
 Theorem~\ref{thm:NondegenerateDecomposition}.
 
 \begin{definition}\label{ch2:unit042}
-  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
+  Let \(A\) be a non-degenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
   We say that an operator \(x\) in \(\mathcal{B}(\mathcal{H})\) is a \textnormal{left} (respectively, \textnormal{right})
    \textnormal{multiplier} for \(A\) if \(xA\subset A\) (respectively, \(Ax\subset A\)).
    We say that \(x\) is a \textnormal{two-sided multiplier} (or just a \textnormal{multiplier}) if \(x\) is both
@@ -3083,11 +3120,12 @@ To remove dependence on the concrete representation we use centralizers.
    such that, for each fixed \(x\) in \(A\), the map \(\rho(x,\cdot)\) is a left centralizer, and the map \(\rho(\cdot,x)\) is a right centralizer.
 \end{definition}
 \begin{lemma}\label{Petersen:3122}
-  Each left or right centralizer, and each quasicentralizer of a \cstar\ \(A\) is bounded.
+  Every left centralizer, right centralizer and quasicentralizer of a \cstar\ is bounded.
 \end{lemma}
 \begin{proof}
-  Let \(\rho\) be a left centralizer of \(A\). If \(\rho\) was not bounded, then we could find
-  \(x_n\) in \(A\) with \(\|x_n\|<1/n\) but \(\|\rho(x_n)\|>n\).
+  Let \(\rho\) be a left centralizer of \(A\). Suppose, for a contradiction,
+  that \(\rho\) is unbounded. Then there exists a sequence \((x_n)\) in \(A\)
+  with \(\|x_n\|<1/n\) but \(\|\rho(x_n)\|>n\).
   The series \(a=\sum_nx_nx_n^*\) converges in norm, since
   \(\sum_n\|x_n\|^2<\infty\). Apply Proposition~\ref{Petersen:145}
   to \(x_n^*\), using \(x_nx_n^*\leq a\) and exponent \(1/3\),
@@ -3107,7 +3145,7 @@ To remove dependence on the concrete representation we use centralizers.
   Consequently, \(\rho(\cdot,\cdot)\) is a bounded map on \(A\times A\).
 \end{proof}
 \begin{proposition}\label{Petersen:3123}
-  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
+  Let \(A\) be a non-degenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
   Then there is a bijective correspondence between left (respectively right, double, and quasi-)
   centralizers of \(A\) and left (respectively right, two-sided, and quasi-) multipliers of \(A\) in \(A''\).
 \end{proposition}
@@ -3212,7 +3250,7 @@ To remove dependence on the concrete representation we use centralizers.
   convergent sequences: the unital *-isomorphism is
   \[
     \widetilde{c_0(\mathbb N)}\longrightarrow c,
-    \qquad (x,\lambda)\longmapsto(x_n+\lambda)_{n\geq1}.
+    \qquad (\lambda,x)\longmapsto(\lambda+x_n)_{n\geq1}.
   \]
   Indeed, any convergent sequence has this unique decomposition, with
   \(\lambda\) its limit. The bounded sequence \(((-1)^n)_{n\geq1}\)
