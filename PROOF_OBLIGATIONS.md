@@ -14,6 +14,12 @@ proof revisions, not a claim of formal verification of the whole book.
 
 ## Part VIII
 
+Before relying on this historical status list, see the foundational Chapter 1
+audit in `AUDIT_CAPITOLO_1.md`, source `7faa77f`. Its unitization/approximate-unit
+cycle is `OPEN`, and the omitted proofs listed in C1-02 are `NEEDS EXPANSION`.
+The audit does not refute all later theorems, but their foundational chain
+must be repaired before the whole book is called internally complete.
+
 ### P8-01: smooth Parseval frame for nonprimitive standard modules
 
 Status: `PROVED`.

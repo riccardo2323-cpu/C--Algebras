@@ -7,6 +7,21 @@ history and mathematical architecture; `PROOF_OBLIGATIONS.md` records proved
 and open interfaces; `PART_IX_PLAN.md` governs the next part. The TeX source
 remains authoritative.
 
+## Current audit status
+
+- Source `7faa77f`: Appendix B corrected against the checked sources and
+  rechecked in full; B-01--B-08 and the Chapter 83 raccordo B-R01 are closed.
+  See `AUDIT_APPENDICE_B.md`. The book compiles to 863 pages without LaTeX
+  warnings or box diagnostics.
+- Chapter 1 audit completed: see `AUDIT_CAPITOLO_1.md` (all 82 numbered
+  units and intervening text). The unitization/approximate-unit dependency
+  is circular, several foundational proofs are absent, and local errors
+  remain. These findings are not yet corrected. Putnam's contribution is
+  now explicitly attributed in the chapter introduction.
+- The historical word "complete" below records writing progress, not a
+  certification overriding these audit findings. The next scoped repair is
+  Chapter 1; it requires authorization beyond the completed audit.
+
 ## Completed
 
 - Part IX audit follow-up (source basis `480ed48`): corrected the scalar-mean

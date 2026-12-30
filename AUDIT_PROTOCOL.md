@@ -23,6 +23,8 @@ Per ogni risultato importato registrare fonte, edizione, teorema/sezione/pagina,
 
 Nel corpo principale i risultati usati devono essere dimostrati internamente, oppure essere prerequisiti esplicitamente enunciati nelle appendici. Una citazione esterna da sola non sostituisce una dimostrazione. Controllare che la catena delle dipendenze non sia circolare.
 
+La regola vale anche quando la fonte originale omette la prova o lascia un passaggio al lettore: il corpo principale deve completare le dimostrazioni che usa. Distinguere nel rapporto il calcolo elementare da espandere dalla lacuna strutturale; gli esercizi assegnati al lettore non sono automaticamente prove mancanti, salvo quando un risultato necessario viene affidato soltanto a essi.
+
 Le appendici possono enunciare teoremi senza prova e usare teoremi esterni nelle dimostrazioni. Occorrono comunque enunciati precisi, ipotesi complete, convenzioni compatibili e fonti con localizzatori verificati. Una prova abbozzata non diventa completa perché una prova completa esiste altrove: scegliere esplicitamente fra prova, schema dichiarato ed enunciato citato. Non trasferire risultati specialistici nelle appendici al solo scopo di eludere l'obbligo di dimostrarli.
 
 ## 4. Definizioni e notazione
