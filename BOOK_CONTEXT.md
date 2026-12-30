@@ -29,7 +29,7 @@ through Chapter 55, **Local Modular Scalar Curvature**. Part VII is complete
 through Chapter 69, **A Dynamical Spectral Lower Bound**. Part VIII is complete
 through the qualitative theorem in Chapter 81, followed by Chapter 82,
 **Quantitative Modular Approximation**. Part IX is complete through Chapter
-96, **Stability and Convergence of Quasi-Minimizers**; see the current updates
+101, **Convergence of Yang--Mills Flows**; see the current updates
 below for the scope of the statements and their review status.
 Appendix A supplies the functional-
 analytic background used throughout the book: locally convex and Frechet
@@ -704,9 +704,10 @@ the explicit primitive-block moduli space.  Chapter 87 classifies all
 critical connections and values by arithmetic partitions of the ordered
 `K_0` class.  Chapter 88 proves differential Morita transport, including the
 trace and energy formulas, and extends the symmetric-product description to
-arbitrary projective modules and every critical stratum.  The next chapter
-begins the finite/continuum block; no Gamma-convergence conclusion is assumed
-in advance.
+arbitrary projective modules and every critical stratum. Chapters 89--101
+develop the finite/continuum block described below. Chapter 86 now also
+computes the exact quotient metric, using primitive extraction on the Hom
+module rather than the earlier CCR normal-form argument.
 
 The certified interface and the repaired convention issues are recorded in
 `MATHEMATICAL_CONVENTIONS.md` and `PROOF_OBLIGATIONS.md`. The continuation is
@@ -734,19 +735,45 @@ and heat contraction, uniformly under `16R < min(K_j,L_j)`, without
 assuming `R epsilon_j -> 0`. This local check is not a new certification
 of every dependency of the global quantitative theorem.
 
-## Part IX completion: Chapters 89--96
+## Part IX continuation: Chapters 89--101
 
 The finite variational block is complete. Its chain is: oscillatory
 first-order obstruction; finite links and polar chart; curvature consistency;
 charge and exact minima; strong L2 liminf; H1 recovery and H2 gauge quotient;
 fixed-multiplicity Weyl correction; distributed gauge and quasi-minimum
-compactness. The final statements and limitations are in PART_IX_PLAN.md.
+compactness. Chapters 97--101 extend this chain to all fixed energy
+sublevels, the full curvature graph domain, and trajectories. The precise
+statements and limitations are in PART_IX_PLAN.md.
 
 The uniform distance to exact finite minima is C E^(1/4) for every fixed
 positive class and C sqrt(E) in primitive classes. Every sequence with
 excess E_j -> 0 has a gauge-selected L2-convergent subsequence with a smooth
 minimizing limit. Conversely every smooth continuous minimum has exact
 finite minimum recovery. The proof does not assume a rate for E_j.
+
+Chapter 97 proves critical-field recovery, sharpness of the stability
+exponents, and a comparison estimate whose small-distance radius is
+independent of the smooth reference. Chapter 98 constructs the local
+critical-L2 parabolic representative, temporal continuation and curvature
+graph density. Its linear curvature propagator is contractive in L1 and
+L2, with a proof by divided differences and tracial integration by parts.
+Chapter 99 proves the uniform matrix Nash estimate, spectral splitting,
+Palais--Smale compactness and gauge-selected weak H1 compactness on every
+fixed sublevel. Multiplicities are fixed, not required to be primitive.
+Chapter 100 treats the complete orbit space, Gamma convergence on the full
+L2 curvature domain, weak critical-point regularity, full-fiber compactness,
+and Gromov--Hausdorff convergence of sublevels at regular thresholds.
+Chapter 101 separately proves convergence of flows from arbitrary L2
+initial orbits; it does not assume bounded initial energies.
+
+The seven research notes were read and compared with these dependencies.
+The rewrite makes two missing interfaces explicit: arbitrary reduced
+rational parameters in the sampled frame construction, and small-step
+operator control from strong coefficient convergence on anisotropic meshes.
+It also expands the heat endpoint, second-difference commutators and the
+backward-in-time compactness argument (which is not a backward heat flow).
+The notes are working material, not proof certificates. No literature-wide
+priority claim is made for the resulting theorems.
 
 Chapter 82 has been incorporated into C_-algebras.tex: the remote deletion
 of quantitative_part8_closure.tex no longer leaves an unresolved input.

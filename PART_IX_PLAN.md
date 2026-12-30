@@ -1,9 +1,11 @@
 # Part IX plan: Curvature, Yang--Mills Theory, and Finite Approximation
 
-Status: Part IX is complete through Chapter 96. Chapters 83--88 develop
-the classical theory; Chapters 89--96 prove the finite variational theory,
-uniform stability and convergence of quasi-minimizers in every fixed
-positive class. The precise regularity and topology are recorded below.
+Status: Part IX is written through Chapter 101. Chapters 83--88 develop
+the classical theory; Chapters 89--96 establish the finite variational
+model and quasi-minimum theory; Chapters 97--101 extend it to fixed energy
+sublevels, the full curvature graph domain and Yang--Mills trajectories.
+The seven research notes have been compared with the source and their
+interfaces expanded. Precise scopes are recorded below.
 
 The general geometric prerequisites have been separated into Appendix B,
 **Differential-Geometric Background**.  That appendix is entirely classical
@@ -12,7 +14,7 @@ Chapter 83 retains the Yang--Mills argument, the Serre--Swan bridge and the
 normalization dictionary, so it can be read continuously without repeated
 cross-references.
 
-Last updated: 22 December 2026.
+Revision basis: repository commit `8bc8c50`, followed by the Part IX note review and rewrite.
 
 ## 1. Scope and narrative
 
@@ -134,7 +136,7 @@ the topological defect of block-diagonal constant-curvature connections and
 carefully avoids inferring nonminimality when attainment on the direct-sum
 module has not separately been established.
 
-### Chapter 86 -- The Moduli Space of Minimizers
+### Chapter 86 -- The Metric on the Moduli Space of Minima
 
 Status: completed and internally proved for the exact scope below.
 
@@ -160,15 +162,13 @@ Required proof components:
 Do not broaden the theorem from primitive modules to arbitrary modules until
 the factorization and multiplicity hypotheses have been checked exactly.
 
-The completed theorem concerns
-`(E_theta^{m_0,n_0})^{direct sum d}` for a primitive nonfree pair.  It proves
-the smooth finite-multiplicity CCR normal form instead of citing the general
-Stone--von Neumann integration step, computes the residual periods from the
-endomorphism Fourier derivations, and constructs magnetic holonomies whose
-joint spectrum proves the symmetric-product parametrization is a
-homeomorphism.  The extension to arbitrary projective modules is deferred
-until tensor-product connections and their gauge equivariance have been
-proved in Chapter 88.
+The current chapter is **The Metric on the Moduli Space of Minima**.
+It includes the free primitive block. Primitive extraction is proved on
+the Hom module using its commuting covariant derivatives and a compact
+resolvent, rather than importing a general CCR classification. It computes
+the exact quotient metric on the symmetric product and the exact
+Gromov--Hausdorff distance between the resulting scaled moduli spaces.
+The fixed-class and local positive-dimension hypotheses remain explicit.
 
 ### Chapter 87 -- Critical Yang--Mills Connections
 
@@ -190,8 +190,8 @@ No classification statement may be imported before checking rational versus
 irrational parameters, primitivity, multiplicity and smoothness hypotheses.
 
 The completed chapter proves stable-rank-one cancellation in the AT model,
-uses compact resolvent and an explicit ladder argument to obtain finite
-curvature spectrum, and derives the complete arithmetic classification and
+uses the finite-dimensional algebra of parallel endomorphisms to obtain
+finite curvature spectrum, and derives the complete arithmetic classification and
 local finiteness of critical values.  It then identifies every nonflat
 critical stratum as a product of symmetric products.
 
@@ -252,24 +252,55 @@ The original prospective second-order modular chapter is not claimed or
 needed: the proof uses a specific plaquette action and potential topology,
 not an unconstructed second-order propinquity.
 
-### Scope of the completed theorem
+### Extended block: Chapters 97--101
 
-- theta is irrational in (0,1), and the topological class (m,nu) is fixed
-  with m+nu theta>0; primitivity is not assumed.
-- The finite model uses coprime positive p_j,q_j with p_j/q_j -> theta,
-  q_j -> infinity, K_j=p_j q_j and L_j=q_j^2, and the frame projections
-  of Part VIII (the constant projection for a free module).
-- The limiting Gamma domain is H1 with the relative strong L2 topology;
-  the gauge group is the H2 unitary group of the corner.
-- The liminf is stronger: it also applies to arbitrary strong L2 limits
-  with distributional curvature. Recovery on that whole larger domain
-  is not asserted.
-- Every quasi-minimizing sequence, with no rate imposed on its excess,
-  has after gauge a subsequence converging strongly in potential L2 to
-  a smooth minimum. All exact minima are included.
-- Every smooth continuous minimum is recovered by exact finite minima.
-- No equicoercivity of all energy sublevels, H1 convergence, optimality
-  of E^(1/4), or uniformity over growing topological multiplicities is claimed.
+97. **Critical Links and a Uniform Comparison Inequality.** Exact critical
+    recovery; sharpness of the primitive/nonprimitive stability exponents;
+    one reference-energy comparison with a reference-independent radius.
+98. **The Heat Equation and the Energy Domain.** Critical-L2 local
+    construction; global temporal continuation; explicit linear curvature
+    propagator; smooth graph density for every L2 potential with L2 curvature.
+99. **Compactness on Arbitrary Energy Sublevels.** Matrix Nash inequality, spectral splitting,
+    Palais--Smale compactness, and uniform weak H1 compactness on fixed
+    energy sublevels, including nonprimitive classes.
+100. **Variational Limits and Energy Sublevels.** Complete orbit space,
+     Gamma convergence on the full distributional curvature domain, weak
+     critical regularity, full-fiber compactness, and Gromov--Hausdorff
+     convergence at regular energy thresholds.
+101. **Convergence of Yang--Mills Flows.** Orbit semiflow for arbitrary L2
+     data and convergence of both approximations, without bounded initial
+     energies. The proof uses comparison and heat estimates independently
+     of the arithmetic compactness argument.
+
+### Scope of the completed statements
+
+- Arithmetic compactness fixes irrational theta in (0,1), a positive
+  integral class (m,nu), and periods pq,q^2. Multiplicity is fixed but
+  primitivity is not required. Rational approximants need not be convergents;
+  lem:YMArbitraryRationals proves the frame interface.
+- The extended Gamma domain is all L2 potentials with distributional L2
+  curvature. The complete orbit space uses H1 unitary gauges; between H1
+  potentials the gauge equation upgrades them to H2.
+- Every fixed energy sublevel is compact modulo gauge in strong L2, with
+  representatives bounded and weakly compact in H1. Strong H1 compactness
+  of every sublevel is false. Small first variation supplies the stronger
+  conclusion, and quasi-minimizers converge strongly in H1 after gauge.
+- Every smooth continuous minimum has exact finite minimum recovery.
+  The primitive exponent 1/2 and the general exponent 1/4 are sharp in
+  their stated scopes; this does not assert uniformity for growing classes.
+- Sublevel Gromov--Hausdorff convergence requires a threshold above the
+  limiting minimum and outside the limiting critical values.
+- Flow convergence is uniform in orbit distance on finite time intervals.
+  Energies converge in L1 down to zero and uniformly on compact positive
+  intervals. Strong H1 potential and L2 curvature convergence are asserted
+  away from zero, with the gauges specified in the theorem.
+- Comparison and flow have a separate rectangular extension K=qM,L=qN,
+  with both periods divergent and max(M/N,N/M)/q bounded. The proof of
+  cor:YMRectangularLiminf handles a bounded, not necessarily vanishing,
+  mesh constant by strong coefficient convergence. This extension must not
+  be attributed to the arithmetic holonomy compactness proof.
+- No long-time uniform estimate, growing-multiplicity bound or new
+  second-order propinquity is claimed.
 
 ## 5. Source map
 
@@ -340,12 +371,21 @@ The source packet for this part consists of readable copies of:
 Missing PDFs should be requested or downloaded into `Biblio/` before their
 results are used.
 
-## 8. Completion criterion
+## 8. Completion and review criterion
 
-Block A develops the classical theory through Morita covariance relative
-to the book's declared prerequisites. Block B now proves Gamma convergence
-on H1 configurations with relative L2 topology, uniform fixed-class
-stability, and compactness modulo gauge of all quasi-minimizing sequences.
-Exact finite minimum recovery is proved for every smooth continuous minimum.
-No classification of arbitrary weak H1 minima is added implicitly by this
-last assertion. The introduction and final corollary state these scopes.
+The main text contains the proofs used by the extended statements; a citation
+alone is not a substitute. Research notes remain proposals until compared
+with the actual definitions, connection conventions and frame transport.
+The rewrite expands the arbitrary-rational interface, anisotropic liminf,
+linear heat propagation, temporal gauge regularity, second-difference
+commutators and fixed-sublevel compactness. Compilation and PDF inspection
+check the document, not mathematical validity. The proof ledger records the
+mathematical checks and limitations separately.
+
+The general theory is source-based. The finite quantitative, variational and
+dynamic extensions are proved in the book's model; no worldwide novelty claim
+is made without a separate literature investigation. Relevant comparison
+sources include Nest--Svegstrup for moduli topology, Applebaum for stochastic
+parallel transport of minimizing connections, and Song--Wang for classical
+surface flow. None supplies the deterministic noncommutative L2 theorem as
+an external black box.

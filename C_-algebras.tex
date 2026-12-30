@@ -46260,14 +46260,16 @@ For the evolution a single comparison inequality controls both the
 distance between orbits and the loss of one derivative. Compactness of
 entire energy sublevels requires a separate argument about holonomies.
 
-\begin{quote}\small
-\textit{Research edition.} The new arguments in this part are presented
-for mathematical review. In particular the global compactness conclusion
-depends on the uniform matrix estimates in
-Chapter~\ref{ch:IXcompact}, while the flow comparison depends on
-Chapters~\ref{ch:IXcompare} and~\ref{ch:IXheat}. Neither conclusion
-follows from the metric convergence of the underlying algebras.
-\end{quote}
+The variational compactness theorem fixes a positive topological class
+and an arbitrary finite energy bound. It gives weak \(H^1\) compactness
+after gauge; strong \(H^1\) convergence requires the additional
+stationarity or energy-convergence hypotheses stated below. The
+dynamical theorem instead starts from convergent \(L^2\) orbits and
+allows unbounded initial energies. Its energy convergence is integrated
+at the initial endpoint and uniform on compact positive time intervals.
+The two arguments are independent: the first uses the holonomy estimates
+of Chapter~\ref{ch:IXcompact}, and the second uses the comparison and
+heat constructions of Chapters~\ref{ch:IXcompare} and~\ref{ch:IXheat}.
 
 
 \chapter{From Classical Gauge Theory to Projective Modules}
@@ -47802,7 +47804,21 @@ commute because the curvatures agree. In the tracial completion the
 form \(\|T\|_2^2+\sum_i\|L_iT\|_2^2\) has domain the compressed
 \(H^1\) space and norm equivalent to its usual norm, by the external
 derivative formula above with the two different support projections.
-Its operator has compact resolvent by Rellich. To see smoothness of
+Here is the operator construction explicitly. On this complete form
+domain, Riesz representation associates to each \(f\in L^2\) a
+unique \(\mathcal Rf\) satisfying
+\[
+ \langle\mathcal Rf,z\rangle_2+
+ \sum_i\langle L_i\mathcal Rf,L_i z\rangle_2
+ =\langle f,z\rangle_2
+ \quad\text{for every }z\in H^1.
+\]
+The map \(\mathcal R:L^2\to H^1\) is bounded. Its composition with the
+compact inclusion into \(L^2\) is positive, self-adjoint and
+injective, with dense range. The compact self-adjoint spectral
+theorem gives finite-dimensional nonzero eigenspaces; their linear
+span is dense. Equivalently, the inverse form operator has compact
+resolvent. To see smoothness of
 the eigenvectors, put \(\mathsf P(T)=P_E T P_0\). Add the compression
 of \(1-\Delta\) on the complementary range, where
 \(\Delta=\delta_1^2+\delta_2^2\). The resulting operator differs
@@ -48674,6 +48690,41 @@ the Weyl convention multiplies each coefficient by a scalar of modulus
 one, continuous in the parameter on every fixed window. Dominated
 convergence therefore preserves \eqref{eq:YMProjectionData}.
 
+\begin{lemma}[Independence of the rational approximation]
+\label{lem:YMArbitraryRationals}
+The projection data \eqref{eq:YMProjectionData}, including convergence
+of every fixed number of finite differences, hold for every sequence
+of positive reduced fractions tending to \(\theta\) with denominators
+tending to infinity. No continued-fraction error estimate is required.
+\end{lemma}
+\begin{proof}
+Choose a compact parameter interval on which \(m+\nu t>0\).
+Proposition~\ref{prop:GeneralExplicitParsevalFrame} constructs the smooth
+frames throughout that interval, not merely at its irrational points.
+Their Gram projections \(p_t\) depend continuously on \(t\) in each
+weighted coefficient norm. For a reduced fraction \(t=p/q\), the
+sampling identities of Part VIII use the integer periods \(K=pq\),
+\(L=q^2\), and the equalities \(Kt=p^2\), \(Lt=pq\).
+They therefore give exactly the quotient projection
+\(e=\rho_{p,q}^{(b)}(p_t)\), with the same trace formula, for this
+fraction as well.
+
+Here is the convergence argument with its quantifiers. If \(a>s\),
+the difference between centered truncation and rectangular
+periodization of an array \(f\) is bounded in weight \(s\) by
+\[
+ C_{s,a}\min(K,L)^{s-a}\|f\|_{1,a}.
+\]
+Every coefficient moved across a boundary has original index of size
+at least \(\min(K,L)/2\), and centering does not increase its weight.
+Apply this to \(p_t\), whose higher weighted norms are uniform on the
+chosen interval, and then use \(p_t\to p_\theta\).
+A finite difference has multiplier bounded by \(|k_i|\); any fixed
+number of differences is handled by taking that many additional
+weights. The argument also applies to the canonical connection
+matrices of the frames. In the free case the projections are constant.
+\end{proof}
+
 \begin{lemma}\label{lem:YMFiniteBlocks}
 For all sufficiently large \(j\), the corner is a direct sum of
 \(p_jq_j\) copies of \(M_{R_j}(\mathbb C)\), where
@@ -49149,6 +49200,28 @@ the product of two \(L^2\) factors is meaningful against smooth tests:
 We assign it energy \(\|F(a)\|_2^2\) if the distribution has an
 \(L^2\) representative, and energy \(+\infty\) otherwise.
 
+\begin{lemma}[Small steps on strongly convergent arrays]
+\label{lem:YMStrongArraySmallSteps}
+Suppose the finite algebras satisfy
+\(\|x\|\le c_j\|x\|_2\), their centered periods tend to infinity,
+and \(h_j\to0\) with \(\sup_j h_jc_j<\infty\).
+If the centered arrays of \(x_j\) converge strongly in \(\ell^2\), then
+\(h_j\|x_j\|\to0\).
+\end{lemma}
+\begin{proof}
+Let \(P_N\) retain the coefficients in a fixed square of radius \(N\).
+For large \(j\) this square does not wrap. Its coefficient
+\(\ell^1\) norm is bounded by a constant depending on \(N\) times
+\(\|x_j\|_2\), so \(h_j\|P_Nx_j\|\to0\). For the remainder,
+\[
+ h_j\|(1-P_N)x_j\|\le h_jc_j\|(1-P_N)x_j\|_2.
+\]
+Strong convergence makes the tails uniformly small after discarding
+finitely many indices. Take the upper limit in \(j\), then let
+\(N\to\infty\). Boundedness of \(\|x_j\|_2\) alone would not
+justify this last step.
+\end{proof}
+
 \begin{theorem}\label{thm:YML2Liminf}
 Suppose that the polar-chart potentials of finite fields satisfy
 \(I_jA_{i,j}\to a_i\) strongly in \(\ell^2\). Then
@@ -49233,6 +49306,37 @@ sum of the squared limiting coefficients by
 \(\liminf\|Q_j\|_2^2\). Exhausting \(\mathbb Z^2\) proves that the
 distribution is in \(L^2\) and proves the inequality. If the original
 liminf was infinite, there was nothing to prove.
+\end{proof}
+
+\begin{corollary}[Other rectangular periods]\label{cor:YMRectangularLiminf}
+The conclusion of Theorem~\ref{thm:YML2Liminf} also holds for periods
+\(K_j=q_jM_j\), \(L_j=q_jN_j\), tending to infinity, provided
+\[
+ \sup_j\frac{\max(M_j/N_j,N_j/M_j)}{q_j}<\infty
+\]
+and the projections converge in every fixed weighted coefficient norm.
+Here the fractions defining the commutation phase are reduced, and
+\(h_1=2\pi/K_j\), \(h_2=2\pi/L_j\).
+\end{corollary}
+\begin{proof}
+The representations in Lemma~\ref{lem:YMFiniteBlocks}, with scalar
+factors \(e^{2\pi ia/K_j}\), \(e^{2\pi ib/L_j}\), now give
+\(M_jN_j\) blocks of size \(q_j\). Averaging their normalized traces
+annihilates every nonconstant ordered monomial. Hence the ambient
+bound is \(\|x\|\le\sqrt{M_jN_jq_j}\|x\|_2\), and
+\[
+ \max_i h_i\sqrt{M_jN_jq_j}
+ =2\pi\sqrt{\max(M_j/N_j,N_j/M_j)/q_j}.
+\]
+Lemma~\ref{lem:YMStrongArraySmallSteps}, applied to each potential,
+therefore gives \(h_i\|A_i\|\to0\). This replaces the two explicit
+vanishing coefficients in the proof of Theorem~\ref{thm:YML2Liminf}.
+The polar expansions require only weighted projection convergence
+and \(h_i\to0\). The exact plaquette expansion, summation by parts
+and the \(L^2\)-tail argument in that proof now apply without change:
+their multipliers are bounded by the ordinary frequencies, centering
+does not increase those frequencies, and every fixed window eventually
+lies inside the periods. This proves the claimed lower bound.
 \end{proof}
 
 \section{Sobolev tools for recovery and gauge}
@@ -50170,7 +50274,10 @@ Vector norms sum squares of component norms. The finite \(H^1\)
 norm uses centered indices with squared weight \(1+|k|^2\).
 
 \begin{lemma}\label{lem:IXcomparison}
-For \(x\le\delta\) with \(\delta>0\) uniform and \(j\) large,
+Fix an upper bound \(\eta_0\) for \(\eta\), and the uniformly smooth
+family of frame projections. There are \(\delta>0\) and \(C\),
+independent of \(u,c,j\), such that for \(x\le\delta\) and \(j\)
+sufficiently large,
 \begin{align}
  \|Dz\|_2+\|\Delta z\|_2+\|k\|_{1,u}&\le C(y+Ax),\label{eq:IXD}\\
  \|Q(u)-Q(c)-\operatorname{curl}_c k\|_2&\le C(xy+Ax),\label{eq:IXQ}\\
@@ -50179,6 +50286,9 @@ For \(x\le\delta\) with \(\delta>0\) uniform and \(j\) large,
 Here \(\Delta z\) denotes the array of first ordinary differences,
 \(\operatorname{curl}_c k=D_1k_2-D_2k_1\) and
 \(\|k\|_{1,u}^2=\|k\|_2^2+\sum_{i,l}\|D_i^u k_l\|_2^2\).
+The constants may depend on \(\eta_0\), the fixed class and the
+projection family. The size of the reference enters through \(A\);
+it does not shrink the admissible radius \(\delta\).
 \end{lemma}
 \begin{proof}
 For finite and infinite arrays one has
@@ -50285,6 +50395,50 @@ For a smooth solution the transformation
 the time-dependent gauge contributes \(-D_i^a(v'v^*)\).
 The ODE preserves unitarity since \(d^*=-d\).
 
+\begin{lemma}[Heat estimates in the tracial norms]\label{lem:IXheatbounds}
+For \(S(s)=e^{2s\Delta}\), \(0<s\le1\), and every multi-index
+\(\alpha\) of length \(k\),
+\[
+ \|\delta^\alpha S(s)\|_{2\to2}\le C_k s^{-k/2},\qquad
+ \|\delta^\alpha S(s)\|_{4/3\to2}\le C_k s^{-k/2-1/4}.
+\]
+Also \(\|S(s)\|_{4/3\to4}\le Cs^{-1/2}\).
+The constants are independent of the rotation parameter on a fixed
+matrix amplification. For smooth coefficients on a compact time
+interval, an equation with this principal part and linear terms of
+order at most one has a unique smooth solution for every smooth
+initial value, up to the end of that interval.
+\end{lemma}
+\begin{proof}
+The Fourier multiplier is \(e^{-2s|l|^2}\); maximizing
+\(|l|^ke^{-s|l|^2}\) proves the first bound. Applying the
+Gagliardo--Nirenberg inequality in the proof of
+Lemma~\ref{lem:IXcomparison} to \(S(s)x\) gives
+\(\|S(s)x\|_4\le Cs^{-1/4}\|x\|_2\).
+Duality gives the \(4/3\)-to-\(2\) bound. Split the time into two
+equal parts to add derivatives or to obtain the \(4/3\)-to-\(4\)
+bound. These arguments use only the Fourier weights and tracial
+H\"older inequalities, whose constants do not involve the parameter.
+
+For the linear assertion write the lower-order part as \(B(s)\).
+Multiplication by a smooth coefficient, on either side, is bounded
+on every \(H^k\): convolution is bounded by its weighted
+\(\ell^1\) norm. Thus \(B(s):H^k\to H^{k-1}\) is uniformly
+bounded on the time interval. The Duhamel map on \(C H^k\) has
+Lipschitz constant at most \(C\sqrt T\) on an interval of length
+\(T\), because \(\|S(s)\|_{H^{k-1}\to H^k}\le Cs^{-1/2}\).
+Contraction gives a solution on a common short interval. Applying
+the same construction at its endpoint, with the same bound on
+\(B\), covers any prescribed compact interval in finitely many
+steps. Uniqueness makes the solutions at different orders agree.
+Smooth initial data therefore give all spatial orders, and the
+equation gives the time derivatives. For a smooth corner put
+\(\mathsf P X=PXP\). Compression is handled by the diagonal ambient operator
+\(\mathsf P\Delta\mathsf P+(1-\mathsf P)\Delta(1-\mathsf P)\):
+its difference from \(\Delta\) is first order, and its two ranges
+are invariant. This proves the corner version as well.
+\end{proof}
+
 \begin{proposition}\label{prop:IXmild}
 Every skew-adjoint \(L^2\) pair in the corner has a local mild
 solution of \eqref{eq:IXdeturck}, continuous in \(L^2\) up to zero
@@ -50314,11 +50468,7 @@ in the distributional equation gives a homogeneous linear equation
 there with zero initial data. Uniqueness by the estimate below
 preserves the corner. Negative adjunction preserves the equation.
 
-Let \(S(s)=e^{2s\Delta}\). Fourier multiplication gives
-\(\|\partial^k S(s)\|_{2\to2}\le C_k s^{-k/2}\) for \(0<s\le1\).
-The interpolation estimate in Lemma~\ref{lem:IXcomparison},
-duality and splitting the time give
-\(\|\partial^k S(s)\|_{4/3\to2}\le C_k s^{-1/4-k/2}\).
+Let \(S(s)=e^{2s\Delta}\) and use Lemma~\ref{lem:IXheatbounds}.
 In the supremum norm of the three quantities
 \(\|b\|_2,s^{1/4}\|b\|_4,s^{1/2}\|b\|_{H^1}\), impose continuity
 at zero in the first component and vanishing of the weighted terms.
@@ -50329,6 +50479,15 @@ When the weighted sum is at most \(\eta\), the nonlinear source in
  C(\eta^2+\eta^3)s^{-3/4}+C(1+\eta+\eta^2)s^{-1/2}.
 \]
 The three Duhamel kernels have exponents \(1/4,1/2,3/4\).
+More explicitly, for \(0<a,b<1\),
+\[
+ \int_0^s(s-r)^{-a}r^{-b}\,dr
+ =s^{1-a-b}\int_0^1(1-u)^{-a}u^{-b}\,du.
+\]
+For the principal source exponent \(b=3/4\), the choices
+\(a=1/4,1/2,3/4\) give respectively powers \(1,s^{-1/4},s^{-1/2}\).
+They are exactly canceled by the weights in the solution norm.
+Sources with exponent \(1/2\) gain a positive power of time.
 Integration against these powers gives a Lipschitz constant
 \(C(\eta+\eta^2)+Cs_0^{1/4}(1+\eta)\) by replacing one factor
 at a time by a difference. Choose \(\eta\) small and then \(s_0\)
@@ -50436,6 +50595,16 @@ and Laplacian commutators. Also
 \]
 Thus \(J,K\) are bounded in spatial \(L^2\), \(J\) in \(L^4\),
 and \(DK\) is square integrable in space and time on finite intervals.
+For clarity, the quadratic term in the \(K\) equation is estimated by
+\[
+ \|[J_i,J_l]\|_2\le2\|J_i\|_4\|J_l\|_4
+ \le C M\|K\|_2.
+\]
+It therefore contributes at most \(CM\|K\|_2^2\), rather than
+a higher power of \(K\), to its energy estimate. Integrating the
+two differential inequalities bounds \(J,K\) on every finite
+interval and bounds \(\int\|DK\|_2^2\). Also
+\(\|a(s)\|_2\le\|a(0)\|_2+C\int_0^s\|J(r)\|_2\,dr\).
 Use \(D^0=D-\operatorname{ad}a\) to estimate the derivatives of
 \(a'=Y(a)\). At order one the products \(aJ\) are controlled in
 \(L^4 L^4\) by spatial H\"older. At order two the terms are \(DK\),
@@ -50446,6 +50615,17 @@ In the equivalent norms defined by \(D^0\) this gives successively
  (\|a\|_{H^1})'\le C_T(1+\|a\|_{H^1}),\qquad
  (\|a\|_{H^2})'\le C_T(1+\|a\|_{H^2})+C\|DK\|_2 .
 \]
+In the first inequality, \(D^0J=K-[a,J]\) and
+\(\|aJ\|_2\le\|a\|_4\|J\|_4\le C_T\|a\|_{H^1}\).
+After this gives an \(H^1\) bound, the second inequality uses
+\[
+ \|aK\|_2+\|(D^0a)J\|_2+\|a^2J\|_2
+ \le C_T\|a\|_{H^2}.
+\]
+For the last term take one \(a\) in \(L^\infty\), the other in
+\(L^4\), and \(J\) in \(L^4\); thus its dependence on the
+unknown \(H^2\) norm is only linear. The same estimates hold
+with the factors in the reverse order.
 Gronwall's inequality and restarting exclude a finite endpoint.
 
 For \(H^1\) data, \(N:H^1\to L^{4/3}\) is locally Lipschitz, giving
@@ -50487,6 +50667,28 @@ The estimate
 follows by expanding the ambient Laplacian and absorbing the lower
 orders. Closedness now gives \(v\in C H^2\).
 Thus \(a=v\cdot b\in C H^1,\ a'=\operatorname{Ad}(v)Y(b)\in L^2 L^2\).
+The local \(H^2\) continuation criterion used above follows by
+one more application of this cancellation, not by integrating a
+nonintegrable fourth-derivative estimate. For \(H^2\) initial data
+the mild construction gives \(b\in C H^2\) and
+\(\|b(s)\|_{H^{7/2}}\le Cs^{-3/4}\). Consequently
+\[
+ \|d\|_\infty+\|D^0d\|_\infty+\|(D^0)^2d\|_4
+       +\|R\|_{H^1}\le C(1+s^{-3/4}).
+\]
+These bounds follow from the displayed formula for \(R\): it
+contains at most three derivatives of \(b\), and each remaining
+factor is bounded in \(H^2\). The already established \(C H^2\)
+bound for \(v\) makes
+\((D^0v)(D^0d)\) and \(vR\) integrable in \(H^1\).
+Indeed their differentiated products are controlled by the pairs
+\(L^2,L^\infty\) and \(L^4,L^4\).
+The integral equation for \(Z\), now in \(H^1\), gives
+\(Z\in C H^1\) by Gronwall, since multiplication by \(d\)
+has integrable \(H^1\)-operator norm. Hence
+\(\Delta_0v=Z+vd\in C H^1\), so \(v\in C H^3\) and
+\(a=v\cdot b\in C H^2\). The time and bounds in this argument
+depend only on an initial \(H^2\) bound and the fixed corner.
 Restart at a positive time with the smooth representative and keep
 its gauge fixed. The energy identity follows first away from zero
 and then by continuity.
@@ -50506,6 +50708,65 @@ Moreover \(\|V\|_2^2\le C\|z\|_2^2\|z\|_{H^1}^2\) and
 
 \section{Graph density at the endpoint}
 
+\begin{lemma}[The curvature propagator]\label{lem:IXcurvaturepropagator}
+Fix a compact time interval and smooth skew-adjoint corner fields
+\(b_i(s),d(s)\). Put \(D_i=D_i^0+\operatorname{ad}b_i\).
+The equation
+\begin{equation}\label{eq:IXlinearcurvature}
+ Z'=2\sum_iD_i^2Z+2[Z,d]
+\end{equation}
+defines evolution maps on smooth skew-adjoint fields which extend
+consistently to contractions on their tracial \(L^1\) and \(L^2\)
+completions. The contraction constants are one, independently of
+the size of the smooth coefficients.
+\end{lemma}
+\begin{proof}
+Expand \(D_i^2\). Relative to the compressed ordinary Laplacian,
+the terms are first derivatives multiplied by smooth coefficients,
+and zeroth-order multiplications. Lemma~\ref{lem:IXheatbounds}
+constructs the smooth solution and proves uniqueness on the fixed
+interval. The equation preserves skew adjunction and the corner.
+
+For smooth \(Z\), the covariant trace identity gives
+\[
+ \frac{d}{ds}\|Z\|_2^2=-4\sum_i\|D_iZ\|_2^2.
+\]
+The inner derivation term has zero real pairing with \(Z\).
+For the other norm put \(C=-iZ=C^*\) and
+\(\phi_\epsilon(x)=\sqrt{x^2+\epsilon^2}\). Functional calculus
+and traciality give
+\[
+ \frac{d}{ds}\tau\phi_\epsilon(C)
+ =-2\sum_i\tau\bigl(D_i(\phi_\epsilon'(C))D_iC\bigr)\le0.
+\]
+To justify the sign, left and right multiplication by \(C\) are
+commuting self-adjoint operators on tracial \(L^2\). The operator
+which sends \(D_iC\) to \(D_i(\phi_\epsilon'(C))\) has multiplier
+\[
+ \begin{cases}
+ (\phi_\epsilon'(x)-\phi_\epsilon'(y))/(x-y),&x\ne y,\\
+ \phi_\epsilon''(x),&x=y,
+ \end{cases}
+\]
+which is nonnegative. For polynomials the multiplier formula follows
+by Leibniz. Approximate \(\phi_\epsilon''\) uniformly on the compact
+spectral interval and integrate the approximating polynomials twice;
+this proves the formula and differentiation under the trace for
+\(\phi_\epsilon\). The term \(2[C,d]\) has trace pairing zero
+with \(\phi_\epsilon'(C)\), because that function commutes with \(C\).
+Letting \(\epsilon\downarrow0\) proves \(L^1\) contraction.
+
+The difference of two solutions satisfies the same linear equation.
+Approximate any skew \(L^p\) datum, \(p=1,2\), by smooth skew
+fields; compression and heat regularization provide such approximants.
+Contraction makes their evolved values Cauchy, uniformly in time,
+and defines the extension independently of the approximants. If the
+datum belongs to both spaces, use approximants converging in both.
+The two limits coincide, since convergence in \(L^2\) implies
+convergence in \(L^1\) for the finite trace. Uniqueness on the smooth
+core and density give the evolution law for these extensions.
+\end{proof}
+
 \begin{theorem}\label{thm:IXgraph}
 Every skew corner pair \(a\in L^2\) with distributional \(F(a)\in L^2\)
 is a limit of smooth pairs with both potentials and curvatures
@@ -50520,26 +50781,33 @@ additional compressed derivative terms from differentiating the
 outer projections tend to zero since \(P\delta_i(P)P=0\).
 Thus \(F(a_n)=F(a)+r_n\) with \(\|r_n\|_1\to0\).
 
-Evolve \(a_n\) by \eqref{eq:IXdeturck} on the common interval.
-For fixed smooth evolving coefficients the curvature equation
+Evolve \(a_n\) by \eqref{eq:IXdeturck} on the common interval of
+Proposition~\ref{prop:IXmild}, writing the solutions as \(b_n\).
+Differentiation of curvature gives \eqref{eq:IXlinearcurvature},
+with coefficients \(b_n\) and \(d_n=\sum D_i^0b_{n,i}\).
+Let \(T_n(s,0)\) be the propagator from
+Lemma~\ref{lem:IXcurvaturepropagator}. Its linearity, and the
+consistency of its two extensions, give
 \[
- Z'=2\sum_iD_i^2 Z+2[Z,d]
+ F(b_n(s))=T_n(s,0)F(a)+T_n(s,0)r_n,
+ \qquad
+ \|T_n(s,0)F(a)\|_2\le\|F(a)\|_2,
+ \quad \|T_n(s,0)r_n\|_1\le\|r_n\|_1.
 \]
-has a propagator contractive in \(L^2\) and \(L^1\) on skew fields.
-Existence for smooth data follows by the same diagonal heat construction
-with linear lower orders. For the second contraction differentiate
-\(\tau\phi(-iZ)\), \(\phi(x)=\sqrt{x^2+\varepsilon^2}\).
-The commutator drops out and the divided difference of \(\phi'\)
-is nonnegative, as in the maximum principle. Approximate \(\phi''\)
-uniformly by polynomials on the spectral interval and integrate twice
-to justify differentiation. Let \(\varepsilon\downarrow0\).
-Extend both contractions consistently by density. The propagated
-\(r_n\) therefore vanishes in \(L^1\), and the other part has
-\(L^2\) norm at most \(\|F(a)\|_2\). Interior smooth convergence gives
-\(\|F(b(s))\|_2\le\|F(a)\|_2\) for the solution starting at \(a\).
+No coefficient bound uniform in \(n\) is needed for these contractions.
+At a fixed positive time, the interior smoothing estimates give
+\(b_n(s)\to b(s)\) in every fixed Sobolev order. Extract a weak
+\(L^2\) limit of the first term. The second vanishes in \(L^1\),
+so testing against smooth bounded fields identifies the weak limit
+as \(F(b(s))\). Consequently
+\(\|F(b(s))\|_2\le\|F(a)\|_2\).
 As \(s\downarrow0\), \(L^2\) convergence of potentials identifies
 the distributional limit of curvature by H\"older. Weak convergence
-and the norm bound give strong convergence. Take \(s_n\downarrow0\).
+and the norm bound give strong convergence: every weakly convergent
+subsequence has limit \(F(a)\), while lower semicontinuity and the
+upper bound force convergence of the squared norms. The Hilbert
+space identity for \(\|F(b(s))-F(a)\|_2^2\) then proves the assertion.
+Taking \(s_n\downarrow0\) yields smooth approximants in the graph.
 \end{proof}
 
 
@@ -50651,18 +50919,45 @@ Put \(Y_2^2=\sum\|D_iD_kB\|_2^2\), \(W_4^2=\sum\|D_iB\|_4^2\).
 For \(f=D_i B\), pairing \(B\) with \(D_i^\dagger(f^3)\) gives
 \(\|f\|_4^4\le3\|B\|_\infty\|f\|_4^2\|D_i^\dagger f\|_2\)
 by the backward product rule. Hence \(W_4^2\le C\|B\|_\infty Y_2\).
-Expand \(\|LB\|_2^2\) as a sum of
-\(\langle D_k D_i^\dagger D_iB,D_k B\rangle\).
-Commute \(D_k\) past \(D_i^\dagger\), move the adjoint, then
-commute \(D_k\) past \(D_i\). Each commutator is \(q^2\) times
-a difference of conjugations with implementing unitaries within
-\(Cq^{-2}\) in normalized \(L^2\) after a phase adjustment, also
-for inverse generators. The first cost uses exponents \(4,2,4\)
-and the second uses \(\infty,2,2\). Thus
+We detail the commutator estimate, since its constant must not grow
+with the matrix size. If \(V,W\) are unitaries, then
+\[
+ (\operatorname{Ad}V-\operatorname{Ad}W)f
+ =(V-W)fV^*+Wf(V^*-W^*).
+\]
+Tracial H\"older therefore gives
+\[
+ \begin{split}
+ |\langle(\operatorname{Ad}V-\operatorname{Ad}W)f,g\rangle|
+ &\le2\|V-W\|_2\|f\|_4\|g\|_4,\\
+ \|(\operatorname{Ad}V-\operatorname{Ad}W)B\|_2
+ &\le2\|V-W\|_2\|B\|_\infty.
+ \end{split}
+\]
+Every commutator of two differences, forward or backward, is
+\(q^2\) times such a difference of conjugations. The implementing
+unitaries are within \(Cq^{-2}\) in normalized \(L^2\), after a
+scalar phase adjustment. For inverse generators this follows by
+multiplying \(XY-\omega YX\) by unitaries and taking adjoints.
+Scalar phases disappear under conjugation.
+
+Expanding and moving one adjoint gives the exact identity
+\[
+ \begin{split}
+ \|LB\|_2^2={}&\sum_{i,k}\|D_iD_kB\|_2^2\\
+ &+\sum_{i,k}\langle[D_k,D_i]B,D_iD_kB\rangle\\
+ &+\sum_{i,k}\langle[D_k,D_i^\dagger]D_iB,D_kB\rangle .
+ \end{split}
+\]
+Take real parts. The second line is bounded in absolute value by
+\(C\|B\|_\infty Y_2\), and the third by \(CW_4^2\).
+Consequently
 \[
  Y_2^2\le\|LB\|_2^2+C W_4^2+C\|B\|_\infty Y_2 .
 \]
-Both \(Y_2,W_4\) are bounded.
+Since \(W_4^2\le C\|B\|_\infty Y_2\), the resulting quadratic
+inequality bounds \(Y_2\), and then \(W_4\), uniformly. This uses
+the normalized defect, not an operator-norm bound on that defect.
 
 Take a weak limit of the tracial spectral measures of \(B\) on a
 common compact interval. For every polynomial \(p\),
@@ -50685,8 +50980,14 @@ estimates. In differentiating the shifted inverse use
 \(D_k(U_i B)=D_kB+q^{-1}D_kD_iB\), bounded in \(L^4\) since
 \(\|x\|_4\le N^{1/4}\|x\|_2\).
 Finally \(\|e^{-sL}\|_{2\to4}\le Cs^{-1/4}\) by interpolation.
-Split the semigroup in half inside the derivative integral and use
-\(\|Le^{-sL/2}f\|_2\le Cs^{-1/2}\sqrt{\mathcal E(f)}\). Then
+This also follows directly from
+\(\|x\|_4^2\le\|x\|_2\|x\|_\infty\) and the two semigroup
+bounds. In
+\(f=e^{-sL}f+\int_0^s Le^{-rL}f\,dr\), split the time in the
+integrand in half. Scalar spectral calculus gives
+\(\|Le^{-rL/2}f\|_2\le Cr^{-1/2}\sqrt{\mathcal E(f)}\).
+Thus the integrand has \(L^4\) norm at most
+\(Cr^{-3/4}\sqrt{\mathcal E(f)}\), an integrable bound. We obtain
 \[
  \|f\|_4\le Cs^{-1/4}\|f\|_2+Cs^{1/4}\sqrt{\mathcal E(f)} .
 \]
@@ -50805,8 +51106,11 @@ Lemma~\ref{lem:IXsplit} gives the claimed equality of limiting values.
 \section{From stationarity to sublevels}
 
 \begin{theorem}\label{thm:IXcompact}
-Every bounded-energy family in the rectangular model admits gauges
-with uniformly bounded coefficient \(H^1\) potentials. Subsequences
+Fix the positive class, the irrational limiting parameter and its
+smooth frame family in the rectangular model. For every \(M<\infty\)
+there are \(C_M\) and \(j_M\) such that every field of energy at
+most \(M\), at an index \(j\ge j_M\), admits a gauge whose polar
+potential has coefficient \(H^1\) norm at most \(C_M\). Subsequences
 converge strongly in \(H^\sigma\) for \(\sigma<1\) and weakly in \(H^1\).
 \end{theorem}
 \begin{proof}
@@ -50831,12 +51135,30 @@ Corollary~\ref{cor:IXlocal} and Rellich. To step back one interval
 choose a smooth field within \(\delta/4\) of the resulting \(L^2\)
 limit. Its recovery is eventually within \(\delta/2\) at the later
 endpoint and within \(\delta\) at the earlier one. Iterate finitely
-many times. Uniform boundedness follows by contradiction, selecting
-fields with the infimum of their gauged norms diverging.
+many times. Here the gauge at a later endpoint is applied unchanged
+to the earlier endpoint of that finite trajectory. The distance
+between these two fields is unchanged by the gauge and is bounded
+by the length \(\sqrt{M\tau}\). The new minimization against the
+smooth recovery is then allowed independently at the earlier endpoint.
+No backward solution of the heat equation is being asserted.
+
+The number of steps is bounded in terms of \(M,\tau,\varepsilon\).
+At each step we extract a subsequence and choose one smooth
+approximation to its limit; the reference is fixed before taking
+the subsequent index limit. The admissible radius \(\delta\) is
+independent of this choice, although the resulting Sobolev bound
+may depend on it. We have therefore proved that every bounded-energy
+sequence has a subsequence with bounded gauged \(H^1\) norms.
+If the uniform constants in the statement did not exist, one could
+choose \(j_n\to\infty\) and fields of energy at most \(M\) whose
+gauged norms all exceed \(n\). The sequential conclusion just
+proved contradicts this. Finally bounded Fourier \(H^1\) arrays
+have uniformly small \(H^\sigma\) tails for \(\sigma<1\), which
+proves the asserted compact embeddings.
 \end{proof}
 
 
-\chapter{Two Limits of Yang--Mills Theory}
+\chapter{Variational Limits and Energy Sublevels}
 \label{ch:IXlimits}
 
 \section{The complete orbit space}
@@ -51039,8 +51361,15 @@ diagonalize, using continuity of the action \(H^2\times H^1\to H^1\).
 
 \begin{proposition}\label{prop:IXdual}
 Consider a bounded-energy sequence as in Theorem~\ref{thm:IXcompact}.
-If the first variation tends to zero in the dual of the norm in
-\eqref{eq:IXD}, convergence can be taken strong in \(H^1\) to a smooth
+For skew corner pairs put
+\[
+ \gamma_j=\sup_{\|k\|_{1,u_j}\le1}
+       |\langle G(u_j),k\rangle|,\qquad
+ \|k\|_{1,u_j}^2=\|k\|_2^2+
+       \sum_{i,l}\|D_i^{u_j}k_l\|_2^2.
+\]
+The pairing is the real tracial pairing of left link velocities.
+If \(\gamma_j\to0\), convergence can be taken strong in \(H^1\) to a smooth
 critical representative, with strong \(L^2\) convergence of curvatures.
 \end{proposition}
 \begin{proof}
@@ -51135,7 +51464,7 @@ identity since \([D_1^{c_j},D_2^{c_j}]=\operatorname{ad} F(c_j)\).
 This proves strong \(H^1\) convergence.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{cor:IXSublevelGH}
 At a threshold \(M\) above the limiting minimum and outside the
 limiting critical values, the closed energy sublevels modulo gauge
 converge in ordinary Gromov--Hausdorff distance in both approximations.
@@ -51158,11 +51487,17 @@ minimum a nearby sublevel can even be empty, by the formula for
 the minimum when \(\nu\ne0\).
 \end{proof}
 
-\section{Convergence of the gradient flows}
+\chapter{Convergence of Yang--Mills Flows}\label{ch:IXflows}
 
 The flow argument uses the comparison inequality, the heat construction
 and the orbit lemma. It is independent of the matrix compactness
-theorem. Recall that \(s\) denotes time.
+theorem. The preceding chapter treats the energy functional on the
+orbit space; this chapter compares its trajectories. Convergence of
+the functionals alone would not give the assertion below: we shall
+also compare the velocities and control the initial time interval.
+Recall that \(s\) denotes time.
+
+\section{The orbit semiflow}
 
 \begin{theorem}\label{thm:IXflow}
 The smooth Yang--Mills flow extends uniquely to a continuous semiflow
@@ -51357,6 +51692,11 @@ normalized traces annihilates each nonconstant monomial. The ambient
 operator bound is \(\sqrt{MNq}\|x\|_2\), so the constant replacing
 \(\eta\) is \(2\pi\sqrt{\max(M/N,N/M)/q}\). Boundedness suffices
 for absorption. Centered Fourier counts only decrease on rectangles.
+The identification of the limiting curvature uses
+Corollary~\ref{cor:YMRectangularLiminf}: strong coefficient convergence
+makes \(h_i\|A_i\|\) tend to zero even when the displayed mesh
+constant does not. This is separate from the small-distance
+absorption in the comparison lemma.
 The same heat, comparison and recovery proofs thus allow arbitrary
 smooth projections and rational or commutative limits as well,
 using the local projection construction at the endpoint in a real

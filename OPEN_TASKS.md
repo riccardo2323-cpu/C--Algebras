@@ -1,6 +1,6 @@
 # Current status and next work
 
-Last updated: 22 December 2026.
+Revision basis: `8bc8c50`, followed by the Part IX research-note review and rewrite.
 
 This file is the short operational ledger. `BOOK_CONTEXT.md` records the
 history and mathematical architecture; `PROOF_OBLIGATIONS.md` records proved
@@ -28,8 +28,8 @@ remains authoritative.
   connections and curvature, parallel transport, holonomy and gauge
   transformations.  Its statements are independent of the noncommutative
   torus.
-- Part IX is complete through Chapter 96. Chapters 83--88 form its classical block;
-  Chapters 89--96 prove the finite variational results described below.
+- Part IX is written through Chapter 101. Chapters 83--88 form its classical
+  block; Chapters 89--101 develop the variational and dynamic extensions below.
   Chapter 83, **From Classical Gauge Theory to Projective Modules**, proves
   the first-variation formula, the surface Yang--Mills equation, the smooth
   Serre--Swan passage and the normalization dictionary with Chapters 41 and
@@ -44,13 +44,10 @@ remains authoritative.
   topological energy decomposition and the Connes--Rieffel minimum theorem.
   It also gives the weighted slope defect for direct sums and the classical
   surface comparison.
-- Chapter 86, **The Moduli Space of Minimizers**, proves for an explicit
-  finite direct sum of a primitive nonfree Heisenberg block that the moduli
-  space of minimizing compatible connections is the symmetric product
-  `Sym^d(T^2)`.  The proof includes a smooth finite-multiplicity CCR normal
-  form, the exact residual gauge lattice and explicit magnetic holonomies
-  proving the quotient parametrization is a homeomorphism.  It deliberately
-  does not infer a direct-sum decomposition from equality of K0 classes.
+- Chapter 86, **The Metric on the Moduli Space of Minima**, proves primitive
+  extraction through the Hom module, the symmetric-product classification,
+  the exact quotient metric and the exact Gromov--Hausdorff distance between
+  the scaled minimum moduli spaces. The free primitive case is included.
 - Chapter 87, **Critical Yang--Mills Connections**, proves cancellation for
   smooth projective modules over the irrational rotation algebra, the
   finite-spectrum curvature lemma, Rieffel's decomposition of every critical
@@ -80,26 +77,42 @@ None of these questions is a dependency for Part IX.
 
 ## Part IX completed
 
-Chapters 89--96 complete the finite variational block; consult PART_IX_PLAN.md
-for the exact chapter map. The final theorem includes nonprimitive fixed
-classes, all quasi-minimizing sequences, and exact finite recovery of every
-smooth continuous minimum. Gamma convergence is on H1 configurations with
-relative L2 topology, modulo H2 gauge. There is no claim of equicoercivity
-of all sublevels, H1 convergence, or an optimal stability exponent.
+Chapters 89--96 establish the finite model, charge and exact minima,
+curvature liminf, H1 recovery, uniform fixed-class stability and exact-minimum
+recovery. Chapters 97--101 add critical recovery, sharpness of the stability
+exponents, uniform comparison, heat construction and graph density, matrix
+Nash/splitting, global fixed-sublevel gauge compactness, full-domain Gamma
+convergence and convergence of flows. See PART_IX_PLAN.md for precise scopes.
 
-The two nonprimitive interfaces are explicit: joint central-character
-decomposition before cyclic blocks, and controlled rectangular frame
-transport with the derivative term V delta(V*) Pi.
+The review read all seven new notes. The rewrite repairs two interfaces:
+weighted frame convergence for arbitrary reduced rationals, and small-step
+operator control on anisotropic grids from strong coefficient convergence.
+It expands the compact-resolvent extraction, heat estimates, curvature
+propagator, temporal gauge cancellation, second-difference commutators and
+backward propagation of compactness along finite trajectories. Chapter 101
+now separates the flow argument from Chapter 100's variational argument.
 
-The finite research notes are not copied wholesale: failed approaches and
-unproved stronger compactness assertions have not become book theorems.
+Do not strengthen these statements silently:
+- fixed positive class, not growing multiplicity;
+- weak H1 compactness on arbitrary sublevels, not strong H1;
+- regular thresholds above the minimum for sublevel GH convergence;
+- finite time intervals for the flow theorem;
+- the anisotropic comparison/flow extension does not generalize the
+  arithmetic holonomy compactness theorem.
+
+The proofs are in the main text. No external referee certification or
+literature-wide novelty claim is attached to this rewrite. The research
+notes remain preserved as working documents, not axioms.
 
 ## Compilation baseline
 
-The source now includes Chapters 89--96 and the quantitative Chapter 82
+The source now includes Chapters 89--101 and the quantitative Chapter 82
 inline. The source no longer depends on the deleted quantitative fragment.
-The verified local PDF has 838 pages, with stabilized references and no
-errors, undefined references/citations, overfull or underfull boxes.
+The verified local PDF has 861 pages. The final pdflatex log has no warnings,
+undefined references/citations, overfull or underfull boxes. The 44 pages
+covering the changed introductory, mathematical and structural passages
+were rendered and visually inspected. This is a document check, distinct
+from the proof review recorded in PROOF_OBLIGATIONS.md.
 Before any later commit, compile to stabilized references, inspect the log for
 errors and box warnings, and inspect every affected page. Do not infer the
 present page count or warning baseline from an older planning document.

@@ -192,6 +192,24 @@ potentials transform to V a_i V*+V delta_i(V*) Pi, not just V a_i V*.
 Finite transport is u_i -> v_j u_i alpha_i(v_j*), with both supports exact.
 The frame construction uses only finite-subgroup equivariance of rho_j.
 
-Gamma convergence uses H1 potentials with relative L2 topology and H2
-corner-unitary gauges. The lower bound extends to distributional L2
-potentials, but recovery on that entire larger domain is not asserted.
+Chapter 94 first proves Gamma convergence for H1 potentials with relative
+L2 topology and H2 corner-unitary gauges. Chapters 98 and 100 extend recovery
+to all L2 potentials with distributional L2 curvature. The complete orbit
+space X_t uses G_t^1: unitaries in the tracial von Neumann corner with first
+derivatives in L2. Between H1 representatives the intertwining equation
+bootstraps these gauges to H2; the two quotient distances agree.
+
+Weak H1 compactness on a fixed energy sublevel must not be called strong H1
+compactness. Strong convergence requires the additional energy/stationarity
+hypotheses stated in the comparison and Palais--Smale results.
+
+The arithmetic compactness theorem fixes an irrational theta in (0,1), a
+positive integral class (m,nu), and periods pq,q^2. The comparison and flow
+proofs have a separate rectangular extension K=qM,L=qN with periods tending
+to infinity and max(M/N,N/M)/q bounded. Do not silently transfer the
+holonomy compactness theorem to those more general meshes.
+
+The rational parameters in Part IX need not be continued-fraction
+convergents: lem:YMArbitraryRationals supplies the precise Part VIII
+projection interface. Scalar phases, gauges and connection corrections
+remain in the book's fixed ordered-generator convention.

@@ -129,6 +129,8 @@ have been converted to automatic labels without changing their formulas.
 This local correction does not independently re-certify all dependencies
 of the global upper or lower bound.
 
+## Part IX classical theory (Chapters 83--88)
+
 ### P9-01: Connes--Rieffel functional and field equation
 
 Status: `PROVED`.
@@ -170,28 +172,18 @@ attainment on the whole module is separately known.
 
 ### P9-03: moduli space of minimizing connections
 
-Status: `PROVED IN THE EXPLICIT PRIMITIVE-BLOCK SCOPE`.
+Status: `PROVED`.
 
-Chapter 86 fixes a primitive nonfree pair `(m_0,n_0)` and proves
-
-```text
-M_min((E_theta^{m_0,n_0})^{direct sum d}) ~= Sym^d(T^2).
-```
-
-The proof is internal.  A bounded-smooth finite-multiplicity CCR lemma uses
-the annihilation operator, compact graph embedding, Fredholm index and the
-ladder decomposition to obtain the required smooth normal form.  Fourier
-eigenvalues in the endomorphism torus give the exact residual lattice
-`(1/r_0) Z^2`, and Hall's matching argument produces the permutation.  The
-topology is proved by explicit magnetic holonomies; their order-`|n_0|`
-central powers give a continuous commuting unitary pair whose unordered
-joint spectrum is the inverse parametrization.
-
-This item does not claim that `E_theta^{d m_0,d n_0}` is the displayed direct
-sum merely because the K0 classes agree, and it does not yet include free or
-arbitrary projective modules.  Those extensions remain dependent on the
-tensor-product connection and Morita-equivariance proof planned for Chapter
-88.
+Chapter 86 uses the finite-dimensional algebra of parallel endomorphisms
+and the compact-resolvent form on Hom(E_0,E) to extract primitive summands.
+The form operator is constructed by Riesz representation; elliptic
+bootstrapping makes its joint eigenvectors smooth. No general CCR
+classification is imported. The primitive block includes the free case.
+The proof of thm:YMConnesRieffelModuliSpace computes the exact orbit metric
+on Sym^g(T^2), with squared scale 1/r_0 and matching over permutations.
+cor:IXGH gives the exact Gromov--Hausdorff distance between these scaled
+minimum moduli spaces. Fixed positive class and the stated parameter
+neighborhood are retained; no priority claim follows from this status.
 
 ### P9-04: critical-point decomposition and critical values
 
@@ -199,9 +191,10 @@ Status: `PROVED`.
 
 Chapter 87 proves cancellation for smooth projective modules over the
 irrational rotation algebra from its circle-algebra inductive-limit model.
-For a critical connection it sets `H=-iF` and uses the compact-resolvent
-operator `N=K^*K`, together with the exact ladder commutators, to prove that
-`H` has finite spectrum.  Its smooth invariant spectral projections give
+For a critical connection it uses the finite-dimensional algebra of
+parallel endomorphisms: its tracial unit ball is bounded in H1 and hence
+compact in L2. The parallel curvature therefore has finite spectrum.
+Its smooth invariant spectral projections give
 the constant-curvature block decomposition.  The chapter then proves the
 arithmetic formula for every critical value, its sharp minimum inequality,
 local finiteness, and the nonflat critical-stratum moduli formula.
@@ -245,7 +238,10 @@ potentials. Its plaquette remainder is controlled against tests in L1,
 not incorrectly in L2. H1 recovery uses smoothing and H1 -> L4, proved
 internally. H2 gauge orbits are closed by an H1 compactness/H2 bootstrap;
 gauge lifts justify the first-countable varying-fiber quotient.
-Recovery for every L2 potential with L2 distributional curvature is not claimed.
+This is the original Chapter 94 scope. The later graph-density theorem
+extends recovery to every L2 potential with L2 distributional curvature;
+see P9-12 and P9-14 below. The anisotropic liminf interface is now explicit
+in lem:YMStrongArraySmallSteps and cor:YMRectangularLiminf.
 
 ### P9-09: uniform Weyl correction and distributed gauge
 Status: `PROVED`.
@@ -266,9 +262,69 @@ Compact central-character parameters and primitive smooth recovery then
 give L2 compactness modulo gauge for every E_j -> 0 and exact finite
 minimum recovery for every smooth continuous minimum.
 
+## Part IX extensions (Chapters 97--101)
+
+These statuses describe proofs in the text and the checks performed on
+them; they are not an independent external referee certificate.
+
+### P9-11: uniform comparison and critical fields
+Status: `PROVED`.
+thm:IXblocks gives exact critical recovery and compactness of bounded-energy
+critical fields in each fixed class. The stability exponents are sharp
+in the stated primitive/nonprimitive scopes. lem:IXcomparison has a radius
+independent of the reference; its size enters through A=1+B^2+R. The proof
+keeps the plaquette transport until after multiplication by the reverse
+path and absorbs only terms controlled by the bounded mesh constant and
+the small orbit distance. This is used in static and dynamic arguments.
+
+### P9-12: heat construction and the full curvature graph domain
+Status: `PROVED`.
+prop:IXmild constructs the critical-L2 mild solution, smoothing and uniformly
+vanishing endpoint energy integrals. thm:IXglobal proves temporal continuation,
+including the cancellation Z=Delta_0 v-vd needed for H2 gauge regularity.
+lem:IXcurvaturepropagator proves L1 and L2 contractions independently of the
+size of the smooth coefficients. thm:IXgraph applies these to the curvature
+remainder of smoothed L2 potentials; no unproved endpoint H1 regularity is
+assumed in the graph-density proof.
+
+### P9-13: fixed-sublevel gauge compactness
+Status: `PROVED`.
+lem:IXnash proves the uniform matrix Nash inequality. lem:IXsplit controls
+second differences by normalized L2 commutator defects and derives spectral
+splitting, including the L4 derivatives of its projections. thm:IXps uses
+this splitting, block charges and fixed-multiplicity Weyl correction.
+thm:IXcompact then propagates compactness backwards through finitely many
+short finite trajectories. It does not solve a backward heat equation.
+The result is weak H1/strong H^sigma, sigma<1, compactness modulo gauge
+on each fixed sublevel. Strong H1 for every such sequence is false.
+
+### P9-14: full orbit space and both variational limits
+Status: `PROVED`.
+lem:IXdensity and lem:IXorbit prove smooth gauge density, orbit separation,
+completeness and varying-fiber compatibility. thm:IXGamma uses P9-12 for
+recovery on the maximal distributional L2 curvature domain. prop:IXweak
+proves weak critical regularity independently of the finite Palais--Smale
+argument. prop:IXdual and thm:IXfullcompact give strong convergence under
+the stated small-first-variation hypothesis. Full-fiber compactness uses
+an inner rational diagonal, justified by lem:YMArbitraryRationals rather
+than an implicit restriction to convergents. cor:IXSublevelGH requires a
+regular threshold strictly above the limiting minimum.
+
+### P9-15: convergence of Yang--Mills flows
+Status: `PROVED`.
+thm:IXflow uses the comparison, heat and orbit lemmas, independently of
+the matrix compactness theorem. Initial coefficient-L2 orbit convergence
+gives uniform orbit convergence on finite time intervals, L1 convergence
+of energies down to zero and uniform energy convergence away from zero.
+No uniform initial-energy bound is assumed. The full-fiber diagonal uses
+orbit lower semicontinuity, not a triangle inequality between unidentified
+fibers. The rectangular extension is conditional on the explicit bounded
+mesh aspect ratio; it does not extend the arithmetic holonomy theorem.
+
 ### Remaining stronger questions (not dependencies)
 Status: `OPEN`.
-Equicoercivity of all bounded-energy families, optimality of the E^(1/4)
-modulus, H1 convergence of arbitrary quasi-minimizers, uniformity for
-growing multiplicities, and recovery on the whole distributional L2 domain.
-None is used in the final variational corollary.
+Uniformity for growing multiplicities; long-time uniform convergence or
+rates; global holonomy compactness on every anisotropic mesh allowed by
+the comparison estimate; literature-wide priority of the extensions.
+Strong H1 compactness on arbitrary energy sublevels is excluded by the
+oscillating example in Chapter 101, not left as a conjecture.
