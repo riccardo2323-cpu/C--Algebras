@@ -31,8 +31,10 @@ are proved internally; the audit records the corrected trace commentary.
 ## Chapter 2 foundations
 
 Status: `PROVED / SOURCE VERIFIED`, source `6186af8`, for the Chapter 2
-scope documented in AUDIT_CAPITOLO_2.md. C2-01--C2-13 have been corrected.
-The chapter has 46 units and 23 proofs; all seven exercises were checked.
+scope documented in the former AUDIT_CAPITOLO_2.md (history at `49124dd`).
+C2-01--C2-13 have been corrected. The editorial follow-up `f466eed` preserves
+the proofs and adds two direct examples: 48 units and 23 proof environments;
+all seven exercises were checked.
 The proof architecture follows Pedersen, Putnam and Murphy, with general
 locally convex prerequisites in Appendix A (Conway). No previous label was
 removed. This is a scoped mathematical review, not formal certification.
@@ -43,8 +45,25 @@ Status: `OPEN`.
 The Chapter 3 invocation of the C*-algebra GNS construction for L1(G)
 requires a separate Banach *-algebra argument, including boundedness and
 the cyclic vector. Completing the unital theorem in Chapter 2 does not
-prove this interface. Review it in the Chapter 3 audit before treating the
-application as internally established.
+prove this interface. The full audit of source `f466eed` confirms the gap
+(AUDIT_CAPITOLO_3.md, C3-08). The Chapter 4 appeal to the same construction
+inherits this open dependency.
+
+## Chapter 3 additional obligations
+
+Status: `OPEN / NEEDS EXPANSION`; local `FALSE / COUNTEREXAMPLE` findings
+are explicitly distinguished in AUDIT_CAPITOLO_3.md.
+The complete 65-unit audit of `f466eed` identifies missing integrated and
+universal representation details, Haar/L1 prerequisites, spectral inputs to
+Stone, multiplier-functional extensions, normal/predual theory and positive
+density in the amenability criterion. Powers' averaging estimate is cited
+but not proved; Davidson VII.7.2--3 supplies a full proof to import.
+The final combined inequality of Proposition 3.8.5 is false for arbitrary
+complex f (C3-14), although its two directions separately prove the theorem.
+The right-convolution positivity assertion needs its bounded-operator domain
+retained (C3-11). Positive-definite Fourier transforms require positive
+measures, not arbitrary bounded measures (C3-07). No Chapter 3 correction
+is claimed by this audit or by the clean LaTeX build.
 
 ## Part VIII
 

@@ -10,6 +10,20 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `f466eed`: completed the agreed Chapter 2 editorial changes,
+  preserving the existing complete proofs. Added the c0 state/quasistate
+  example and the direct multiplier/unitization example (48 units total).
+  Removed AUDIT_CAPITOLO_2.md at the author's request; its corrected review
+  remains in Git history at `49124dd`.
+- AUDIT_CAPITOLO_3.md is a COMPLETE AUDIT WITH FINDINGS of source `f466eed`,
+  pp. 71--94: all 65 numbered units, 38 proof environments, 12 exercises
+  and intervening text, compared with Putnam, Pedersen and Davidson.
+  Chapter 3 was not edited. C3-01--C3-17 remain to be corrected; priorities
+  are the L1(G) GNS/integrated-representation interface, normal coefficients
+  and amenability, the false combined inequality, and the missing Powers
+  proof. The report distinguishes actual errors from omitted arguments.
+  Full local build: 871 pages, no LaTeX warnings or box diagnostics.
+
 - Source `141e857`: applied the three final Chapter 1 corrections requested
   by the author (centre theorem wording, repeated projection equality,
   Stone--Weierstrass dash). Removed AUDIT_CAPITOLO_1.md as requested;
@@ -18,7 +32,7 @@ remains authoritative.
 - Source `6186af8`: Chapter 2 findings C2-01--C2-13 corrected and rechecked.
   Five sections, 46 numbered units, 23 complete proofs and seven exercises;
   general convexity and WOT prerequisites supplied in Appendix A.
-  AUDIT_CAPITOLO_2.md now records the corrected text with stable labels and
+  The former AUDIT_CAPITOLO_2.md recorded the corrected text with stable labels and
   PDF locators (pp. 53--69). Full build: 871 pages, no diagnostics.
   The Chapter 3 GNS application to L1(G) remains an explicitly OPEN interface
   for its own audit; it is not covered by the unital C*-algebra theorem.

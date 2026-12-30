@@ -41,10 +41,16 @@ Chapter 2 was corrected and rechecked in source `6186af8`, following the
 23 proofs. The duplicate arguments were removed, the three omitted proofs
 supplied, and Jordan/GNS/multiplier details expanded against Pedersen,
 Putnam and Murphy. Appendix A supplies the general convexity and WOT
-prerequisites. AUDIT_CAPITOLO_2.md records current PDF locators and the
-closed C2-01--C2-13 findings. The GNS-on-L1(G) interface in Chapter 3 remains
-explicitly open for that chapter's audit. Current full build: 871 pages,
-without LaTeX warnings or box diagnostics.
+prerequisites. The former AUDIT_CAPITOLO_2.md records the closed
+C2-01--C2-13 findings in Git history at `49124dd`; it was removed at the
+author's request after the editorial follow-up in `f466eed`. That follow-up
+preserves the proofs and adds two examples on c0, giving 48 units.
+The full Chapter 3 audit is now AUDIT_CAPITOLO_3.md (source `f466eed`,
+pp. 71--94). All 65 numbered units and intervening arguments were checked
+against Putnam, Pedersen and Davidson. The chapter has not been corrected:
+its GNS-on-L1(G), normal-functional and amenability interfaces and the Powers
+proof remain open, alongside local errors recorded in C3-01--C3-17.
+Current full build: 871 pages, without LaTeX warnings or box diagnostics.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
