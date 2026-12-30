@@ -819,7 +819,7 @@ chapters will be compared.
   The map \(A \rightarrow A\) given by \(a\mapsto a^n\) is continuous for every integer \(n\geq 0\) (because multiplication is continuous).
   It follows that every complex polynomial \(f\) induces a continuous map \(A\rightarrow A\) given by \(a\mapsto f(a)\).\par
   Now, let \(f:K\rightarrow\mathbb{C}\) be any continuous function, let \(a\) be an element in \(\Omega_K\), and let \(\epsilon>0\).
-  By the Stone-Weierstrass theorem there is a complex polynomial \(g\) such that \(|f(z)-g(z)|\leq\epsilon/3\) for every \(z\) in \(K\).
+  By the Stone--Weierstrass theorem there is a complex polynomial \(g\) such that \(|f(z)-g(z)|\leq\epsilon/3\) for every \(z\) in \(K\).
   Find \(\delta>0\) such that \(\|g(a)-g(b)\|\leq\epsilon/3\) whenever \(b\) is an element in \(A\) with \(\|a-b\|\leq\delta\). Since
   \[
     \|f(c)-g(c)\|=\|(f-g)(c)\|=\sup\{|(f-g)(z)| | z\in \operatorname{spec}(c)\}\leq\epsilon/3,
@@ -1674,8 +1674,8 @@ projections and it will be finite.
   It is also minimal in \(A\): for \(r\le p\), \(qr=qpr=0\), so
   every smaller projection lies in \(q^\perp\).
   For any \(k=1,\ldots,K\), we have
-  \[pq_k=pqq_k=0,\]
-  and so \(pq_k = 0\). It then follows that
+  \[pq_k=pqq_k=0.\]
+  It follows that
   \[pAp_k \subseteq pAp_k A = pq_k Ap_k A = 0.\]
   The set of projections \(p,p_1,\ldots,p_K\) is an independent set of nonzero minimal
   projections, contradicting the maximality of \(p_1,\ldots,p_K\). We conclude that \(q\)
@@ -1719,10 +1719,12 @@ projections and it will be finite.
   since the span of such operators is all of \(\mathcal{B}(Ap_k)\), we are done.
 \end{proof}
 \begin{theorem}\label{theorem:179}
-  If \(N\) is a positive integer, then the centre of \(M_N(\mathbb{C})\) is the
-  scalar multiples of the identity. If \(N_1,N_2,\ldots,N_K\) are positive integers, then
-  the centre \(\bigoplus ^K_{k=1}M_{N_k}(\mathbb{C})\) is isomorphic to \(\mathbb{C}^K\) and is spanned by the identity
-  elements of the summands.
+  For every positive integer \(N\), the centre of \(M_N(\mathbb C)\)
+  consists precisely of the scalar multiples of the identity.
+  More generally, if \(N_1,\ldots,N_K\) are positive integers, then
+  the centre of \(\bigoplus_{k=1}^K M_{N_k}(\mathbb C)\) is isomorphic
+  to \(\mathbb C^K\). This centre is spanned by the identities of the
+  individual summands.
 \end{theorem}
 \begin{proof}
   We may assume that \(N \geq 2\), since the other case is trivial. We identify
