@@ -12,6 +12,14 @@ Do not use the alternative notation `]a,b[`, `[a,b[` or `]a,b]`.
 This applies throughout the book and its appendices. Brackets used for
 commutators, equivalence classes and continued fractions are unaffected.
 
+## Unitization and basic terminology
+
+The external unitization is ordered as `C direct-sum A`: write `(lambda,a)`,
+with scalar coordinate first. The canonical maps are `a -> (0,a)` and
+`lambda -> (lambda,0)`. Preserve this order in examples and identifications.
+Use the upright subscript `\mathrm{sa}` for self-adjoint parts, and the
+spellings `nonzero` and `non-degenerate` in the mathematical prose.
+
 ## Noncommutative torus
 
 The abstract generators satisfy

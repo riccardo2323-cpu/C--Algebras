@@ -45,11 +45,17 @@ prerequisites. The former AUDIT_CAPITOLO_2.md records the closed
 C2-01--C2-13 findings in Git history at `49124dd`; it was removed at the
 author's request after the editorial follow-up in `f466eed`. That follow-up
 preserves the proofs and adds two examples on c0, giving 48 units.
-The full Chapter 3 audit is now AUDIT_CAPITOLO_3.md (source `f466eed`,
+Source `6ac81d6` adds the fully proved non-unital GNS corollary (2.4.4),
+fixes scalar-first unitization coordinates and finishes the local style and
+notation changes: Chapter 2 now has 49 units and 24 proof environments,
+pp. 53--70. The pure-state proof is retained.
+The full Chapter 3 audit is now AUDIT_CAPITOLO_3.md (source `6ac81d6`,
 pp. 71--94). All 65 numbered units and intervening arguments were checked
 against Putnam, Pedersen and Davidson. The chapter has not been corrected:
 its GNS-on-L1(G), normal-functional and amenability interfaces and the Powers
 proof remain open, alongside local errors recorded in C3-01--C3-17.
+The Chapter 3 text is identical to the audited `f466eed` version; only the
+audit locators were refreshed (+38 source lines, unchanged PDF pages).
 Current full build: 871 pages, without LaTeX warnings or box diagnostics.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through

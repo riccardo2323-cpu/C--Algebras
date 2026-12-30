@@ -10,6 +10,16 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `6ac81d6`: final Chapter 2 follow-up fixes the scalar-first
+  unitization coordinates, standardizes self-adjoint subscripts and English,
+  and adds Corollary 2.4.4 (non-unital GNS), with its full proof from the
+  preceding results. Chapter 2 now has 49 units and 24 proof environments,
+  pp. 53--70. The proof of pure-state irreducibility was retained.
+  Full build: 871 pages, no LaTeX warnings or box diagnostics; changed pages
+  inspected. Chapter 3 is unchanged, pp. 71--94; AUDIT_CAPITOLO_3.md now
+  points to this source, with line offsets updated by +38. Its findings
+  remain open: non-unital C*-GNS does not prove the L1(G) construction.
+
 - Source `f466eed`: completed the agreed Chapter 2 editorial changes,
   preserving the existing complete proofs. Added the c0 state/quasistate
   example and the direct multiplier/unitization example (48 units total).

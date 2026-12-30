@@ -39,6 +39,15 @@ The proof architecture follows Pedersen, Putnam and Murphy, with general
 locally convex prerequisites in Appendix A (Conway). No previous label was
 removed. This is a scoped mathematical review, not formal certification.
 
+Follow-up `6ac81d6`: Corollary 2.4.4 proves non-unital C*-GNS by the positive
+extension to the unitization and the estimate
+||xi - pi(u_lambda)xi||^2 <= 1 - phi(u_lambda) -> 0.
+The closure of pi(A)xi therefore contains xi and hence the full cyclic
+orbit for the unitization. This uses only proved Chapter 2 results and
+positive contractive approximate units from Chapter 1. Chapter 2 now has
+49 numbered units and 24 proof environments. It does not settle the
+separate Banach *-algebra obligation below.
+
 ## Chapter 3 interface: GNS on L1(G)
 
 Status: `OPEN`.

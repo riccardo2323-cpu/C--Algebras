@@ -4,15 +4,18 @@
 
 **Stato: AUDIT COMPLETO CON RILIEVI. Capitolo non ancora corretto.**
 
-- Commit del sorgente: [`f466eedfa7b7063e152077099b841890af66ea85`](https://github.com/riccardo2323-cpu/C--Algebras/commit/f466eedfa7b7063e152077099b841890af66ea85).
-- Blob di `C_-algebras.tex`: `030cba7bfbd41fa08f4a99db596a11eb13a379ba`. Nessuna modifica locale al sorgente rispetto a questo commit durante la redazione del rapporto.
-- Capitolo 3: righe **3222–4571**, PDF **pp. 71–94**. Pagine stampate e numerazione del visualizzatore coincidono. I localizzatori si riferiscono alla compilazione locale di questo sorgente, non a un PDF precedente presente su GitHub.
+- Commit del sorgente: [`6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc`](https://github.com/riccardo2323-cpu/C--Algebras/commit/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc).
+- Blob di `C_-algebras.tex`: `68368ab1ca59efeda0af07edd158067e15fe1e0b`. Nessuna modifica locale al sorgente rispetto a questo commit durante la redazione del rapporto.
+- Capitolo 3: righe **3260–4609**, PDF **pp. 71–94**. Pagine stampate e numerazione del visualizzatore coincidono. I localizzatori si riferiscono alla compilazione locale di questo sorgente, non a un PDF precedente presente su GitHub.
 - Letti integralmente le **nove sezioni**, le **65 unità numerate** (incluse quelle senza label), i **38 ambienti di dimostrazione**, i **12 esercizi** e tutti i passaggi non numerati. Confrontate le fonti indicate sotto; controllati i richiami ai capitoli precedenti e quelli successivi alle label del capitolo.
 - Il capitolo 3 è testualmente invariato rispetto al sorgente precedente `6186af8`: le modifiche del capitolo 2 spostano le righe, ma non costituiscono correzioni dei rilievi qui sotto.
 
 **Verdetto:** il programma matematico è coerente e i principali teoremi sono risultati classici corretti nelle formulazioni appropriate. Il capitolo, però, **non soddisfa ancora la regola del libro sulle dimostrazioni complete**. La parte discreta richiede integrazioni prevalentemente locali; la parte localmente compatta importa parecchia teoria di Pedersen senza importarne i prerequisiti. Ci sono inoltre errori effettivi di formulazione e una disuguaglianza falsa nel contesto in cui è scritta. La dimostrazione di semplicità del gruppo libero dipende da un lemma di Powers attualmente citato, non dimostrato.
 
 Questo è un controllo dell'intero capitolo, non una certificazione formale né una nuova verifica delle parti successive. «Nessun rilievo autonomo» nell'inventario significa che non è emerso un difetto ulteriore rispetto alle dipendenze esplicitamente registrate.
+
+
+**Aggiornamento dei puntamenti:** rispetto all’audit del sorgente `f466eed`, il capitolo 3 e tutto il testo successivo sono stati confrontati integralmente e risultano identici. Le rifiniture e il corollario GNS non unitale nel capitolo 2 spostano le righe di +38; le pagine del capitolo 3 restano 71–94 e la numerazione dei suoi risultati non cambia. I riferimenti sono stati aggiornati alla nuova compilazione. Questo aggiornamento non è una nuova verifica bibliografica e non chiude alcun rilievo: il nuovo corollario riguarda C*-algebre, non L¹(G).
 
 ## Fonti confrontate
 
@@ -32,7 +35,7 @@ L'articolo originale di Powers e la monografia di Greenleaf **non sono stati con
 
 ### C3-01 — Irriducibilità: caso nullo e classi di equivalenza
 
-**Definizione 3.1.3, p. 72; Teorema 3.2.3, p. 73; Teorema 3.5.2, p. 79.** [Sorgente, definizione](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3274). Categoria: ipotesi mancante, effetto matematico certo.
+**Definizione 3.1.3, p. 72; Teorema 3.2.3, p. 73; Teorema 3.5.2, p. 79.** [Sorgente, definizione](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3312). Categoria: ipotesi mancante, effetto matematico certo.
 
 La definizione ammette lo spazio di Hilbert nullo: i suoi soli sottospazi invarianti sono 0 e H, che coincidono. Nel capitolo 2, invece, una rappresentazione irriducibile deve essere non nulla. Pertanto la corrispondenza di irriducibilità del Teorema 3.2.3 ha un'eccezione non esclusa, e la descrizione mediante caratteri del Teorema 3.5.2 non comprende la rappresentazione su H=0. Occorre imporre **H≠0** nella definizione per gruppi.
 
@@ -40,7 +43,7 @@ Inoltre i caratteri identificano le rappresentazioni irriducibili **a meno di eq
 
 ### C3-02 — Rappresentazioni di ℓ¹(G): il verso inverso non è dimostrato
 
-**Teorema 3.4.4, pp. 76–77**, label `theorem:244`; effetti su Definizione 3.4.5 e Teorema 3.4.6, p. 77. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3525). Categoria: prova incompleta, priorità alta.
+**Teorema 3.4.4, pp. 76–77**, label `theorem:244`; effetti su Definizione 3.4.5 e Teorema 3.4.6, p. 77. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3563). Categoria: prova incompleta, priorità alta.
 
 La stima con la somma dei coefficienti dimostra che la rappresentazione costruita da un'unitaria di G si estende continuamente a ℓ¹(G). Non dimostra che **ogni** *-rappresentazione di ℓ¹(G), nel senso algebrico della Definizione 2.3.1, sia continua e coincida con quell'estensione. Questo è necessario per una corrispondenza biunivoca e per usare tutte le rappresentazioni nella norma universale.
 
@@ -54,7 +57,7 @@ L'inclusione degli spettri segue dal trasporto degli inversi; per una rappresent
 
 ### C3-03 — Piccole prove discrete e riferimenti da completare
 
-**Proposizioni 3.1.5, 3.2.2 (p. 72), Teorema 3.2.3 (p. 73), Teoremi 3.3.1 (p. 74), 3.4.2 (pp. 75–76), 3.4.8 (p. 77).** [Inizio del blocco](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3286). Categoria: espansioni elementari e raccordi; non equiparare a C3-02 o C3-16.
+**Proposizioni 3.1.5, 3.2.2 (p. 72), Teorema 3.2.3 (p. 73), Teoremi 3.3.1 (p. 74), 3.4.2 (pp. 75–76), 3.4.8 (p. 77).** [Inizio del blocco](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3324). Categoria: espansioni elementari e raccordi; non equiparare a C3-02 o C3-16.
 
 - La Proposizione 3.1.5 dice soltanto che la prova è la stessa del caso algebrico: va scritta l'identità con u(g) e u(g⁻¹), poi la decomposizione ortogonale.
 - La prova della Proposizione 3.2.2 espone la formula del prodotto, ma non conclude esplicitamente i due versi. L'indipendenza dei simboli di G dà il verso non immediato.
@@ -67,7 +70,7 @@ La fonte I conserva diverse di queste abbreviazioni. La regola interna del libro
 
 ### C3-04 — Definizioni e prerequisiti all'ingresso del caso localmente compatto
 
-**Dopo Definizione 3.1.1, p. 71; §3.6 prima della Proposizione 3.6.1, p. 81.** [Sorgente §3.6](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3802). Categoria: definizioni e dipendenze mancanti, priorità alta.
+**Dopo Definizione 3.1.1, p. 71; §3.6 prima della Proposizione 3.6.1, p. 81.** [Sorgente §3.6](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3840). Categoria: definizioni e dipendenze mancanti, priorità alta.
 
 La definizione iniziale riguarda un gruppo discreto, dove la continuità è automatica. Nel passaggio ai gruppi localmente compatti occorre definire la rappresentazione fortemente continua e giustificare l'equivalenza con la continuità debole. La topologia **σ-debole** è menzionata senza definizione; l'Appendice A tratta le topologie debole e forte degli operatori, non introduce automaticamente tutto il preduale di B(H).
 
@@ -79,7 +82,7 @@ La normalizzazione di Haar a massa uno per G compatto è legittima, ma per G fin
 
 ### C3-05 — Corrispondenza integrata e rappresentazione universale
 
-**Proposizione 3.6.1, pp. 81–82; Definizione 3.6.2, p. 82**, label `Petersen:714`, `Petersen:715`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3841). Categoria: prova incompleta e definizione non letteralmente valida.
+**Proposizione 3.6.1, pp. 81–82; Definizione 3.6.2, p. 82**, label `Petersen:714`, `Petersen:715`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3879). Categoria: prova incompleta e definizione non letteralmente valida.
 
 Occorre verificare che l'integrale debole definisca un operatore limitato; moltiplicatività e involuzione mediante Fubini e Haar; convergenza forte delle unità approssimate nella rappresentazione non degenere. Nel verso inverso bisogna definire l'operatore sulle **somme finite** di vettori π(f)ξ, dimostrarne buona definizione e limite uniforme, poi continuità forte in s. Definirlo sui singoli vettori π(f)ξ non risolve da solo le relazioni lineari fra le diverse presentazioni. D, pp. 183–184, rende visibile il ruolo della convergenza forte; P 7.1.4 è più condensato.
 
@@ -87,7 +90,7 @@ La somma diretta di «tutte le rappresentazioni non degeneri» non è una costru
 
 ### C3-06 — Duale localmente compatto e teorema di Stone
 
-**Proposizione 3.6.3 e Teorema 3.6.4, pp. 82–83**, label `Petersen:716`, `Petersen:717`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3874). Categoria: dipendenze mancanti.
+**Proposizione 3.6.3 e Teorema 3.6.4, pp. 82–83**, label `Petersen:716`, `Petersen:717`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3912). Categoria: dipendenze mancanti.
 
 Il duale era stato definito solo per gruppi discreti. Qui occorrono i **caratteri continui** e la topologia appropriata, con il raccordo fra topologia compatta-aperta e quella indotta dai funzionali su L¹(G). Va anche giustificata l'identificazione del duale di R con R. Il teorema di Gelfand non unitalmente formulato è già disponibile nel capitolo 1: non è lui il risultato mancante.
 
@@ -95,7 +98,7 @@ La dimostrazione di Stone è più sviluppata di P 7.1.7, ma usa ancora come teor
 
 ### C3-07 — Funzionali sui moltiplicatori e definizione di B₊(G)
 
-**§3.6 dopo Stone e prima della Proposizione 3.6.5, p. 83**, formula (3.1), label `Petersen:718`; effetti su Proposizioni 3.6.6–7, pp. 84–85. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3921). Categoria: dominio e definizioni mancanti; un'affermazione falsa.
+**§3.6 dopo Stone e prima della Proposizione 3.6.5, p. 83**, formula (3.1), label `Petersen:718`; effetti su Proposizioni 3.6.6–7, pp. 84–85. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3959). Categoria: dominio e definizioni mancanti; un'affermazione falsa.
 
 φ è inizialmente definito su C*(G), mentre δₜ appartiene in generale alla sua algebra dei moltiplicatori. Prima di scrivere φ(δₜ) occorre costruire l'estensione canonica appropriata, iniziando dai positivi e passando alle combinazioni lineari. La frase sulla continuità debole di φ su C*(G)'' presuppone inoltre l'estensione normale nella rappresentazione universale. Non è lecito affermare che un funzionale inizialmente definito su C*(G) sia già definito lì; «weak» va qualificato. Per la continuità sui δₜ basta il controllo sulla famiglia limitata di unitarie.
 
@@ -105,7 +108,7 @@ La frase «positive definite functions are precisely the Fourier transforms of b
 
 ### C3-08 — La GNS su L¹(G) non segue dalla GNS del capitolo 2
 
-**Proposizione 3.6.5, pp. 83–84**, label `Petersen:719`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3943). Categoria: prova incompleta, priorità alta.
+**Proposizione 3.6.5, pp. 83–84**, label `Petersen:719`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3981). Categoria: prova incompleta, priorità alta.
 
 Nel verso (4)⇒(1), L¹(G) non è una C*-algebra e può non avere unità. Il Teorema 2.4.1 riguarda invece una C*-algebra unitaria. Cauchy–Schwarz dà la forma positiva sul quoziente, ma **non** fornisce da sola la limitatezza della moltiplicazione sinistra o il vettore ciclico. Occorre una dimostrazione dedicata: ideale nullo, stima ||π(f)[g]||≤||f||₁||[g]||, non degenerazione, costruzione del vettore che realizza il funzionale e verifica del suo coefficiente su G. P 7.1.9 usa l'espressione «exactly as» per rinviare alla GNS; quel grado di condensazione non è sufficiente con le dipendenze presenti qui.
 
@@ -115,7 +118,7 @@ Il punto ha effetti oltre il capitolo: la prova delle funzioni di tipo positivo 
 
 ### C3-09 — Coefficienti positivi e convergenza compatta: espansioni necessarie
 
-**Proposizioni 3.6.6–7, pp. 84–85**, label `Petersen:7110`, `Petersen:7111`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3989). Categoria: raccordi incompleti, non un nuovo controesempio ai teoremi.
+**Proposizioni 3.6.6–7, pp. 84–85**, label `Petersen:7110`, `Petersen:7111`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4027). Categoria: raccordi incompleti, non un nuovo controesempio ai teoremi.
 
 Il calcolo del prodotto di Schur è valido e la decomposizione di Jordan ora è provata nel capitolo 2. Non va sostituito. Occorre però distinguere la norma di B(G), trasportata dal duale, dalla norma uniforme e provare l'identità di norma sul cono positivo, tramite C3-07.
 
@@ -123,7 +126,7 @@ Per 3.6.7, nel verso compatto-uniforme⇒debole-* la stima sull'intera coda dell
 
 ### C3-10 — Regolare, algebra di von Neumann e preduale
 
-**§3.7, pp. 85–86**, Definizioni 3.7.1–2 e testo fino a «Define the map j», label `Petersen:722`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4061). Categoria: dipendenze mancanti, priorità alta.
+**§3.7, pp. 85–86**, Definizioni 3.7.1–2 e testo fino a «Define the map j», label `Petersen:722`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4099). Categoria: dipendenze mancanti, priorità alta.
 
 La regolare su M(G) è detta fedele senza prova; occorre recuperare la misura dalle convoluzioni con funzioni test. L'uguaglianza fra chiusura debole e bicommutante richiede il teorema del bicommutante: aver **definito** A'' nel capitolo 2 non lo dimostra. Né l'Appendice A.7, che tratta le topologie operatoriali e la compattezza della palla WOT, contiene questo teorema.
 
@@ -133,7 +136,7 @@ Non ho rilevato un errore nella stima uniforme delle serie di coefficienti. Con 
 
 ### C3-11 — Dominio della convoluzione destra: qualificazione necessaria
 
-**§3.7, p. 86, frase prima di «It is convenient to define»**, label `Petersen:723`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4126). Categoria: affermazione non valida se letta con il dominio dichiarato Cᵇ(G).
+**§3.7, p. 86, frase prima di «It is convenient to define»**, label `Petersen:723`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4164). Categoria: affermazione non valida se letta con il dominio dichiarato Cᵇ(G).
 
 ρ(Φ) è stato definito per jΦ∈L¹(G). Subito dopo si scrive che per Φ∈Cᵇ(G), ρ(Φ)≥0 equivale alla positività definita. Va conservata l'ipotesi di esistenza dell'operatore limitato, per esempio **Φ∈Cᵇ(G)∩jL¹(G)**, oppure precisare che si parla soltanto della forma quadratica.
 
@@ -141,7 +144,7 @@ Controesempio alla lettura senza restrizione: G=R, Φ=1. Φ è continua, limitat
 
 ### C3-12 — Lemma della radice del coefficiente: tilde e limiti
 
-**Lemma 3.7.3, p. 87**, label `Petersen:724`; conseguenza Proposizione 3.7.4. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4138). Categoria: refuso matematico certo e espansione della prova.
+**Lemma 3.7.3, p. 87**, label `Petersen:724`; conseguenza Proposizione 3.7.4. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4176). Categoria: refuso matematico certo e espansione della prova.
 
 Nell'ultima formula il primo membro è ξ×ξ; deve essere **ξ×ξ̃**, come nell'enunciato. Infatti, con la convenzione del libro,
 
@@ -156,7 +159,7 @@ La rete scelta deve essere un'unità approssimata positiva normalizzata con supp
 
 ### C3-13 — Amenabilità: proprietà annunciate e densità degli stati
 
-**Proposizioni 3.8.3–4 e testo intermedio, pp. 88–90**, label `Petersen:734`, `Petersen:737`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4200). Categoria: prove incomplete, priorità alta per la catena generale.
+**Proposizioni 3.8.3–4 e testo intermedio, pp. 88–90**, label `Petersen:734`, `Petersen:737`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4238). Categoria: prove incomplete, priorità alta per la catena generale.
 
 Nel passaggio che costruisce una media topologicamente invariante occorre esplicitare ordine dei due limiti, limitatezza e indipendenza dalla funzione normalizzata ausiliaria. P 7.3.4 contiene la struttura, ma il libro non ha preparato tutti i fatti di convoluzione impiegati.
 
@@ -166,7 +169,7 @@ In 3.8.4 la densità debole-* degli stati normali non segue, in astratto, dalla 
 
 ### C3-14 — La doppia disuguaglianza finale non vale per f complessa arbitraria
 
-**Proposizione 3.8.5, pp. 90–91, ultima formula**, label `Petersen:738`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4338). Categoria: errore matematico certo, correzione locale.
+**Proposizione 3.8.5, pp. 90–91, ultima formula**, label `Petersen:738`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4376). Categoria: errore matematico certo, correzione locale.
 
 Nel primo verso si prende f=√g≥0; nel secondo si parte da f arbitraria e si pone g=|f|². Alla fine le due stime vengono unite come se valessero entrambe per la seconda scelta. Non è così.
 
@@ -181,7 +184,7 @@ La prima disuguaglianza della catena finale direbbe 4≤0. **Il teorema resta va
 
 ### C3-15 — Criterio di fedeltà della regolare: densità positiva da provare
 
-**Teorema 3.8.6, p. 91**, label `Petersen:739`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4345). Categoria: raccordo sostanziale incompleto.
+**Teorema 3.8.6, p. 91**, label `Petersen:739`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4383). Categoria: raccordo sostanziale incompleto.
 
 Nel verso inverso, dalla fedeltà si ottiene che il preduale ristretto separa gli elementi, quindi una densità lineare debole-*. Non segue **solo da questa affermazione** la densità degli stati normali negli stati, con positività e norma uno. Il Teorema 3.6.7 si applica agli stati, non a una generica rete di funzionali del sottospazio lineare. Va provata la densità positiva normalizzata nella rappresentazione fedele tramite separazione e il fatto che i funzionali vettoriali positivi normano gli operatori autoaggiunti. Una formulazione unitaria evita problemi; nel caso non unitalmente rappresentato serve il raccordo con i moltiplicatori o l'unitizzazione.
 
@@ -189,7 +192,7 @@ Nel verso diretto, sostituendo Φᵢ con coefficienti di supporto compatto occor
 
 ### C3-16 — Powers è citato; le conseguenze dipendono da quella prova mancante
 
-**Lemma 3.9.3 e Lemma 3.9.4, p. 93; Teoremi 3.9.5–6, pp. 93–94**, label `lemma:powers-averaging`, `lemma:277`, `theorem:272`, `theorem:273`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4458). Categoria: prova mancante, priorità alta.
+**Lemma 3.9.3 e Lemma 3.9.4, p. 93; Teoremi 3.9.5–6, pp. 93–94**, label `lemma:powers-averaging`, `lemma:277`, `theorem:272`, `theorem:273`. [Sorgente](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4496). Categoria: prova mancante, priorità alta.
 
 Il Lemma 3.9.3 ha un ambiente proof, ma il contenuto è un rinvio alla stima di Powers. Non contiene la stima operatoriale che giustifica il limite. È precisamente una delle cose che il protocollo vieta nei capitoli ordinari.
 
@@ -224,71 +227,71 @@ Nel capitolo convivono `<...>`, `\langle...\rangle` e `(f|g)`, oltre a `\hat`/`\
 
 | Unità e pagina PDF | Label e riga | Esito |
 |---|---|---|
-| Definition 3.1.1, p. 71 | —; [L3235](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3235) | C3-04 |
-| Definition 3.1.2, p. 71 | —; [L3253](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3253) | OK; formule della regolare |
-| Definition 3.1.3, p. 72 | —; [L3274](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3274) | C3-01 |
-| Definition 3.1.4, p. 72 | —; [L3281](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3281) | OK; famiglia indicizzata da un insieme |
-| Proposition 3.1.5, p. 72 | —; [L3286](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3286) | C3-03 |
-| Definition 3.2.1, p. 72 | —; [L3300](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3300) | OK |
-| Proposition 3.2.2, p. 72 | `prop:222`; [L3311](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3311) | C3-03 |
-| Theorem 3.2.3, p. 73 | `theorem:223`; [L3323](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3323) | C3-01, C3-03 |
-| Proposition 3.2.4, p. 73 | —; [L3352](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3352) | OK; formula finita |
-| Theorem 3.2.5, p. 73 | `theorem:225`; [L3360](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3360) | OK; coefficiente inverso corretto |
-| Theorem 3.2.6, p. 73 | —; [L3374](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3374) | OK; positività e ciclicità |
-| Exercise 3.2.1, p. 74 | —; [L3397](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3397) | OK; completamento diretto, cfr. testo non numerato |
-| Theorem 3.3.1, p. 74 | —; [L3408](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3408) | C3-03 |
-| Theorem 3.3.2, p. 74 | `theorem:232`; [L3426](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3426) | OK; il confronto fra numero di classi e blocchi è presente |
-| Example 3.3.3, p. 75 | `example:233`; [L3458](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3458) | C3-17 |
-| Exercise 3.3.1, p. 75 | —; [L3466](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3466) | C3-17 |
-| Exercise 3.3.2, p. 75 | —; [L3470](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3470) | OK; dimensioni 1,1,2,3,3 |
-| Definition 3.4.1, p. 75 | —; [L3479](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3479) | OK |
-| Theorem 3.4.2, p. 75 | —; [L3485](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3485) | C3-03 |
-| Theorem 3.4.3, p. 76 | —; [L3516](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3516) | OK |
-| Theorem 3.4.4, p. 76 | `theorem:244`; [L3525](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3525) | C3-02 |
-| Definition 3.4.5, p. 77 | `def:245`; [L3564](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3564) | C3-02; definizione altrimenti corretta |
-| Theorem 3.4.6, p. 77 | —; [L3570](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3570) | C3-02; completamento altrimenti corretto |
-| Proposition 3.4.7, p. 77 | —; [L3584](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3584) | OK, con C3-02 |
-| Theorem 3.4.8, p. 77 | —; [L3594](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3594) | C3-03 |
-| Definition 3.4.9, p. 77 | —; [L3605](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3605) | OK |
-| Theorem 3.4.10, p. 78 | `theorem:2410`; [L3612](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3612) | OK; esplicitare la suriettività quando usata |
-| Theorem 3.4.11, p. 78 | —; [L3622](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3622) | OK; prolungamento della traccia |
-| Exercise 3.4.1, p. 78 | —; [L3643](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3643) | C3-17; criterio ICC verificato |
-| Exercise 3.4.2, p. 78 | —; [L3659](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3659) | OK; recupero dei coefficienti dalla regolare |
-| Definition 3.5.1, p. 79 | —; [L3670](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3670) | OK nel caso discreto |
-| Theorem 3.5.2, p. 79 | —; [L3676](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3676) | C3-01 |
-| Theorem 3.5.3, p. 79 | —; [L3687](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3687) | OK; esplicitare continuità delle operazioni puntuali |
-| Proposition 3.5.4, p. 80 | —; [L3740](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3740) | C3-17 |
-| Theorem 3.5.5, p. 80 | `theorem:255`; [L3753](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3753) | OK, con C3-01–02 |
-| Exercise 3.5.1, p. 80 | `ex:251`; [L3776](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3776) | OK; radici n-esime |
-| Exercise 3.5.2, p. 80 | —; [L3780](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3780) | OK; idempotenti della trasformata finita |
-| Exercise 3.5.3, p. 80 | —; [L3786](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3786) | OK; solenoide diadico |
-| Exercise 3.5.4, p. 80 | —; [L3798](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3798) | OK; interi 2-adici |
-| Proposition 3.6.1, p. 81 | `Petersen:714`; [L3841](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3841) | C3-04–05 |
-| Definition 3.6.2, p. 82 | `Petersen:715`; [L3867](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3867) | C3-05 |
-| Proposition 3.6.3, p. 82 | `Petersen:716`; [L3874](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3874) | C3-06 |
-| Theorem 3.6.4, p. 82 | `Petersen:717`; [L3883](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3883) | C3-06 |
-| Proposition 3.6.5, p. 83 | `Petersen:719`; [L3943](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3943) | C3-07–08 |
-| Proposition 3.6.6, p. 84 | `Petersen:7110`; [L3989](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L3989) | C3-07, C3-09 |
-| Proposition 3.6.7, p. 84 | `Petersen:7111`; [L4014](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4014) | C3-07, C3-09 |
-| Definition 3.7.1, p. 85 | —; [L4079](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4079) | C3-05, C3-10 |
-| Definition 3.7.2, p. 86 | —; [L4090](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4090) | C3-10 |
-| Lemma 3.7.3, p. 87 | `Petersen:724`; [L4138](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4138) | C3-11–12 |
-| Proposition 3.7.4, p. 87 | `Petersen:725`; [L4163](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4163) | C3-10–12 |
-| Definition 3.8.1, p. 87 | —; [L4177](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4177) | OK; convenzioni delle traslazioni |
-| Definition 3.8.2, p. 87 | —; [L4195](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4195) | OK; C3-13 per le equivalenze |
-| Proposition 3.8.3, p. 88 | `Petersen:734`; [L4200](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4200) | C3-13 |
-| Proposition 3.8.4, p. 89 | `Petersen:737`; [L4258](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4258) | C3-13 |
-| Proposition 3.8.5, p. 90 | `Petersen:738`; [L4310](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4310) | C3-14 |
-| Theorem 3.8.6, p. 91 | `Petersen:739`; [L4345](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4345) | C3-15 e dipendenze |
-| Theorem 3.9.1, p. 92 | —; [L4397](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4397) | C3-17 |
-| Theorem 3.9.2, p. 92 | `theorem:274`; [L4440](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4440) | OK; fedeltà della traccia |
-| Lemma 3.9.3, p. 93 | `lemma:powers-averaging`; [L4458](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4458) | C3-16 |
-| Lemma 3.9.4, p. 93 | `lemma:277`; [L4471](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4471) | OK condizionatamente a C3-16 |
-| Theorem 3.9.5, p. 93 | `theorem:272`; [L4498](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4498) | C3-16 |
-| Theorem 3.9.6, p. 93 | `theorem:273`; [L4511](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4511) | OK condizionatamente a C3-16 |
-| Exercise 3.9.1, p. 94 | —; [L4521](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4521) | OK; media sulla diagonale |
-| Exercise 3.9.2, p. 94 | —; [L4546](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4546) | C3-17 |
-| Exercise 3.9.3, p. 94 | —; [L4568](https://github.com/riccardo2323-cpu/C--Algebras/blob/f466eedfa7b7063e152077099b841890af66ea85/C_-algebras.tex#L4568) | C3-17 |
+| Definition 3.1.1, p. 71 | —; [L3273](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3273) | C3-04 |
+| Definition 3.1.2, p. 71 | —; [L3291](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3291) | OK; formule della regolare |
+| Definition 3.1.3, p. 72 | —; [L3312](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3312) | C3-01 |
+| Definition 3.1.4, p. 72 | —; [L3319](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3319) | OK; famiglia indicizzata da un insieme |
+| Proposition 3.1.5, p. 72 | —; [L3324](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3324) | C3-03 |
+| Definition 3.2.1, p. 72 | —; [L3338](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3338) | OK |
+| Proposition 3.2.2, p. 72 | `prop:222`; [L3349](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3349) | C3-03 |
+| Theorem 3.2.3, p. 73 | `theorem:223`; [L3361](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3361) | C3-01, C3-03 |
+| Proposition 3.2.4, p. 73 | —; [L3390](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3390) | OK; formula finita |
+| Theorem 3.2.5, p. 73 | `theorem:225`; [L3398](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3398) | OK; coefficiente inverso corretto |
+| Theorem 3.2.6, p. 73 | —; [L3412](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3412) | OK; positività e ciclicità |
+| Exercise 3.2.1, p. 74 | —; [L3435](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3435) | OK; completamento diretto, cfr. testo non numerato |
+| Theorem 3.3.1, p. 74 | —; [L3446](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3446) | C3-03 |
+| Theorem 3.3.2, p. 74 | `theorem:232`; [L3464](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3464) | OK; il confronto fra numero di classi e blocchi è presente |
+| Example 3.3.3, p. 75 | `example:233`; [L3496](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3496) | C3-17 |
+| Exercise 3.3.1, p. 75 | —; [L3504](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3504) | C3-17 |
+| Exercise 3.3.2, p. 75 | —; [L3508](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3508) | OK; dimensioni 1,1,2,3,3 |
+| Definition 3.4.1, p. 75 | —; [L3517](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3517) | OK |
+| Theorem 3.4.2, p. 75 | —; [L3523](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3523) | C3-03 |
+| Theorem 3.4.3, p. 76 | —; [L3554](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3554) | OK |
+| Theorem 3.4.4, p. 76 | `theorem:244`; [L3563](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3563) | C3-02 |
+| Definition 3.4.5, p. 77 | `def:245`; [L3602](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3602) | C3-02; definizione altrimenti corretta |
+| Theorem 3.4.6, p. 77 | —; [L3608](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3608) | C3-02; completamento altrimenti corretto |
+| Proposition 3.4.7, p. 77 | —; [L3622](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3622) | OK, con C3-02 |
+| Theorem 3.4.8, p. 77 | —; [L3632](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3632) | C3-03 |
+| Definition 3.4.9, p. 77 | —; [L3643](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3643) | OK |
+| Theorem 3.4.10, p. 78 | `theorem:2410`; [L3650](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3650) | OK; esplicitare la suriettività quando usata |
+| Theorem 3.4.11, p. 78 | —; [L3660](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3660) | OK; prolungamento della traccia |
+| Exercise 3.4.1, p. 78 | —; [L3681](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3681) | C3-17; criterio ICC verificato |
+| Exercise 3.4.2, p. 78 | —; [L3697](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3697) | OK; recupero dei coefficienti dalla regolare |
+| Definition 3.5.1, p. 79 | —; [L3708](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3708) | OK nel caso discreto |
+| Theorem 3.5.2, p. 79 | —; [L3714](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3714) | C3-01 |
+| Theorem 3.5.3, p. 79 | —; [L3725](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3725) | OK; esplicitare continuità delle operazioni puntuali |
+| Proposition 3.5.4, p. 80 | —; [L3778](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3778) | C3-17 |
+| Theorem 3.5.5, p. 80 | `theorem:255`; [L3791](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3791) | OK, con C3-01–02 |
+| Exercise 3.5.1, p. 80 | `ex:251`; [L3814](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3814) | OK; radici n-esime |
+| Exercise 3.5.2, p. 80 | —; [L3818](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3818) | OK; idempotenti della trasformata finita |
+| Exercise 3.5.3, p. 80 | —; [L3824](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3824) | OK; solenoide diadico |
+| Exercise 3.5.4, p. 80 | —; [L3836](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3836) | OK; interi 2-adici |
+| Proposition 3.6.1, p. 81 | `Petersen:714`; [L3879](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3879) | C3-04–05 |
+| Definition 3.6.2, p. 82 | `Petersen:715`; [L3905](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3905) | C3-05 |
+| Proposition 3.6.3, p. 82 | `Petersen:716`; [L3912](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3912) | C3-06 |
+| Theorem 3.6.4, p. 82 | `Petersen:717`; [L3921](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3921) | C3-06 |
+| Proposition 3.6.5, p. 83 | `Petersen:719`; [L3981](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L3981) | C3-07–08 |
+| Proposition 3.6.6, p. 84 | `Petersen:7110`; [L4027](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4027) | C3-07, C3-09 |
+| Proposition 3.6.7, p. 84 | `Petersen:7111`; [L4052](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4052) | C3-07, C3-09 |
+| Definition 3.7.1, p. 85 | —; [L4117](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4117) | C3-05, C3-10 |
+| Definition 3.7.2, p. 86 | —; [L4128](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4128) | C3-10 |
+| Lemma 3.7.3, p. 87 | `Petersen:724`; [L4176](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4176) | C3-11–12 |
+| Proposition 3.7.4, p. 87 | `Petersen:725`; [L4201](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4201) | C3-10–12 |
+| Definition 3.8.1, p. 87 | —; [L4215](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4215) | OK; convenzioni delle traslazioni |
+| Definition 3.8.2, p. 87 | —; [L4233](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4233) | OK; C3-13 per le equivalenze |
+| Proposition 3.8.3, p. 88 | `Petersen:734`; [L4238](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4238) | C3-13 |
+| Proposition 3.8.4, p. 89 | `Petersen:737`; [L4296](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4296) | C3-13 |
+| Proposition 3.8.5, p. 90 | `Petersen:738`; [L4348](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4348) | C3-14 |
+| Theorem 3.8.6, p. 91 | `Petersen:739`; [L4383](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4383) | C3-15 e dipendenze |
+| Theorem 3.9.1, p. 92 | —; [L4435](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4435) | C3-17 |
+| Theorem 3.9.2, p. 92 | `theorem:274`; [L4478](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4478) | OK; fedeltà della traccia |
+| Lemma 3.9.3, p. 93 | `lemma:powers-averaging`; [L4496](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4496) | C3-16 |
+| Lemma 3.9.4, p. 93 | `lemma:277`; [L4509](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4509) | OK condizionatamente a C3-16 |
+| Theorem 3.9.5, p. 93 | `theorem:272`; [L4536](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4536) | C3-16 |
+| Theorem 3.9.6, p. 93 | `theorem:273`; [L4549](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4549) | OK condizionatamente a C3-16 |
+| Exercise 3.9.1, p. 94 | —; [L4559](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4559) | OK; media sulla diagonale |
+| Exercise 3.9.2, p. 94 | —; [L4584](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4584) | C3-17 |
+| Exercise 3.9.3, p. 94 | —; [L4606](https://github.com/riccardo2323-cpu/C--Algebras/blob/6ac81d624fb9d0ccf9e4f8d95b9b10875ddbb9bc/C_-algebras.tex#L4606) | C3-17 |
 
 ## Testo non numerato e dipendenze
 
@@ -304,7 +307,7 @@ Nel capitolo convivono `<...>`, `\langle...\rangle` e `(f|g)`, oltre a `\hat`/`\
 | §3.8, pp. 87–91 | Definizioni delle traslazioni e degli spazi uniformemente continui coerenti con P; medie, chiusure e densità: C3-13–15. |
 | §3.9, pp. 91–94 | Parole ridotte e proprietà universale: C3-17; fedeltà della traccia, doppia media e conseguenze: C3-16. |
 
-I richiami esterni alle label del capitolo sono stati cercati e letti nel loro contesto. Nel capitolo 4, alle righe **5205, 5220, 5234, 5241, 5422** di questa versione, ricorrono rispettivamente la GNS per funzioni di tipo positivo, il prodotto di Schur, il criterio di positività, la convergenza compatta dei coefficienti e l'approssimazione amenabile. Il primo e gli ultimi dipendono dalle interfacce aperte C3-08–15. Il calcolo del prodotto di Schur non ha invece un difetto autonomo. Questo controllo dei richiami non equivale a un audit delle prove del capitolo 4.
+I richiami esterni alle label del capitolo sono stati cercati e letti nel loro contesto. Nel capitolo 4, alle righe **5243, 5258, 5272, 5279, 5460** di questa versione, ricorrono rispettivamente la GNS per funzioni di tipo positivo, il prodotto di Schur, il criterio di positività, la convergenza compatta dei coefficienti e l'approssimazione amenabile. Il primo e gli ultimi dipendono dalle interfacce aperte C3-08–15. Il calcolo del prodotto di Schur non ha invece un difetto autonomo. Questo controllo dei richiami non equivale a un audit delle prove del capitolo 4.
 
 ## Ordine di correzione suggerito
 
