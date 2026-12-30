@@ -2143,32 +2143,54 @@ crossed products.
 Positive functionals are the scalar-valued counterparts of positive
 elements.  Their order properties force boundedness and yield a
 Cauchy--Schwarz inequality, the two facts needed for the GNS construction.
+We follow \cite[Sections~3.1--3.2]{PGK79}, with the boundedness and extension
+arguments also developed in \cite[Section~3.3]{MGJ90}.
 
-\begin{definition}
-  Let \(A^*\) denote the dual space of a \cstar\ \(A\) (this notation should not lead 
-  to confusion with the set of adjoints as long as it is applied only to self-adjoint sets).
-  For each \(\phi\) in \(A^*\), define \(\phi^*\) by \(\phi^*(x)=\overline{\phi(x^*)}\).
-  We say that \(\phi\) is \textnormal{self-adjoint} if \(\phi=\phi^*\). This is clearly equivalent
-  to the condition that \(\phi(A_{sa})\subset\mathbb{R}\).
+\begin{definition}\label{def:FunctionalAdjoint}
+  The continuous complex dual of a \cstar\ \(A\) is denoted by \(A^*\).
+  For \(\phi\in A^*\), put \(\phi^*(x)=\overline{\phi(x^*)}\).
+  A functional is \textnormal{self-adjoint} if \(\phi^*=\phi\), and
+  \textnormal{skew-adjoint} if \(\phi^*=-\phi\).
 \end{definition}
-The expression 
+The map \(\phi\mapsto\phi^*\) is an isometric conjugate-linear involution.
+Self-adjointness is equivalent to being real-valued on \(A_{sa}\): write
+\(x=a+ib\), where \(a,b\in A_{sa}\), to verify the converse.
+Every functional has the unique decomposition
 \[
-  \phi=\frac{1}{2}(\phi+\phi^*)+\frac{1}{2}(\phi-\phi^*)
+  \phi=\tfrac12(\phi+\phi^*)+\tfrac12(\phi-\phi^*)
 \]
-shows that each \(\phi\) in \(A^*\) has a unique decomposition into self-adjoint and skew-adjoint parts.
-With \((A^*)_{sa}\) as the real Banach space of self-adjoint elements of \(A^*\), we note that
-\((A^*)_{sa}\) is isometrically isomorphic with the dual of the real Banach space \(A_{sa}\), i.e., \((A^*)_{sa}=(A_{sa})^*\).
-\begin{definition}
-  A linear functional \(\phi\) on \(A\) is called \textnormal{positive} (in symbols, \(\phi\geq0\))
-  if \(\phi(A_+)\subset\mathbb{R}_+\).
+into self-adjoint and skew-adjoint parts.
+Restriction gives a real-linear isometric isomorphism
+\((A^*)_{sa}\to(A_{sa})^*\). Indeed, its inverse sends a bounded real-linear
+functional \(f\) to \(\phi(a+ib)=f(a)+if(b)\). This extension is complex-linear
+and bounded, initially with \(\|\phi\|\leq2\|f\|\).
+For any \(x\), choose \(|\lambda|=1\) so that
+\(\lambda\phi(x)=|\phi(x)|\). Then
+\[
+ |\phi(x)|=f(\operatorname{Re}(\lambda x))\leq\|f\|\|x\|.
+\]
+The reverse norm inequality follows by restriction.
+
+\begin{definition}\label{def:PositiveFunctional}
+  A complex-linear functional \(\phi\) on \(A\) is \textnormal{positive},
+  written \(\phi\geq0\), if \(\phi(A_+)\subseteq[0,\infty)\).
 \end{definition}
-A positive functional is self-adjoint. If \(\phi\) is positive, then for any sequence \(\{x_n\}\) in \(A_+^1\),\footnote{\(A^1\) denotes the unit ball in \(A\).} we have
+We write \(A^1=\{x\in A:\|x\|\leq1\}\),
+\(A_+^1=A_+\cap A^1\) and \(A_{sa}^1=A_{sa}\cap A^1\).
+A positive functional is self-adjoint, because every self-adjoint element
+is a difference of two positive elements. Positivity also forces continuity.
+If \(\phi\) were unbounded on \(A_+^1\), choose \(x_k\in A_+^1\) with
+\(\phi(x_k)>2^k\). The norm-convergent series
+\(x=\sum_{k\geq1}2^{-k}x_k\) is positive, as is each remainder, so
 \[
-  \sum_{k=1}^n 2^{-k}\phi(x_k)\leq\phi\left(\sum_{k=1}^\infty 2^{-k}x_k\right),
+ \phi(x)\geq\sum_{k=1}^n2^{-k}\phi(x_k)>n
+ \qquad(n\geq1),
 \]
-which shows that a positive functional is necessarily bounded on \(A_+^1\)\footnote{This can be proved by contradiction: if \(\phi\) were unbounded, we could take \(x_k\in A_+^1\) with \(\phi(x_k)>2^k\); for \(x=\sum 2^{-k}x_k\in A_+\) we would have \(\phi(x)>n\) for every \(n\), which is impossible.} and thus belongs to \(A^*\).
-The following version of the Cauchy-Schwarz inequality provides the link between abstract \cstars\ 
-and concrete algebras of operators on Hilbert spaces.
+a contradiction. This argument uses positivity on the remainder, not
+continuity of \(\phi\). If \(M=\sup_{A_+^1}\phi<\infty\), the decomposition
+\(x=a_+-a_-+i(b_+-b_-)\), with all four positive parts of norm at most
+\(\|x\|\), gives \(|\phi(x)|\leq4M\|x\|\). Thus \(\phi\in A^*\).
+The next inequality will provide the inner product in the GNS construction.
 \begin{theorem}\label{Petersen:313}
   If \(\phi\) is a positive functional on a \cstar\ \(A\), then for all \(x,y\) in \(A\),
   \[
@@ -2189,7 +2211,7 @@ and concrete algebras of operators on Hilbert spaces.
 \end{proposition}
 \begin{proof}
   If \(\phi\geq0\), then \(\{\phi(u_\lambda)\}\) is an increasing net in \(\mathbb{R}_+\) with limit \(\alpha\leq\|\phi\|\).
-  For each \(x\) in \(A^1\), we have, by \ref{Petersen:313},
+  For each \(x\) in \(A^1\), we have, by Theorem~\ref{Petersen:313},
   \[
     |\phi(u_\lambda x)|^2\leq\phi(u_\lambda^2)\phi(x^* x)\leq\phi(u_\lambda)\|\phi\|\leq\alpha\|\phi\|.
   \]
@@ -2212,7 +2234,8 @@ and concrete algebras of operators on Hilbert spaces.
     (n\|\phi\|+\beta)^2+\alpha^2\leq(n^2+2)\|\phi\|^2
   \]
   for all \(n\), whence \(\beta=0\). Therefore \(\phi=\phi^*\).\par
-  If \(x\in A^1_+\), then \(u_\lambda-x\in A_{sa}^1\), so that \(\phi(u_\lambda-x)\leq\|\phi\|\).
+  If \(x\in A_+^1\), then \(-1\leq u_\lambda-x\leq1\) in the unitization.
+  Functional calculus therefore gives \(u_\lambda-x\in A_{sa}^1\), so that \(\phi(u_\lambda-x)\leq\|\phi\|\).
   Passing to the limit, this implies that \(\phi(x)\geq 0\), whence \(\phi\geq 0\), and the proof is complete.
 \end{proof}
 \begin{lemma}\label{Petersen:315}
@@ -2221,67 +2244,305 @@ and concrete algebras of operators on Hilbert spaces.
   \(\tilde{\phi}(1)=\|\phi\|\). Then \(\tilde{\phi}\) is positive on \(\tilde{A}\), and \(\|\tilde{\phi}\|=\|\phi\|\).
 \end{lemma}
 \begin{proof}
-  If \(\{u_\lambda\}\) is an approximate unit for \(A\), then for each \(x\) in \(A\) and complex \(\lambda\),
+  If \(\{u_\iota\}\) is an approximate unit for \(A\), then for each \(x\) in \(A\) and complex \(\lambda\),
   \begin{align*}
-    \lim\sup\|\lambda u_\lambda+x\|^2&=\lim\sup\||\lambda|^2u_\lambda^2+\overline{\lambda}u_\lambda x+\lambda x^* u_\lambda+x^* x\|\\
-    &\leq\lim\sup\||\lambda|^2 1+\overline{\lambda}u_\lambda x+\lambda x^* u_\lambda+x^* x\|=\|\lambda 1+x\|^2
+    \limsup_{\iota}\|\lambda u_\iota+x\|^2&=\limsup_{\iota}\||\lambda|^2u_\iota^2+\overline{\lambda}u_\iota x+\lambda x^* u_\iota+x^* x\|\\
+    &\leq\limsup_{\iota}\||\lambda|^2 1+\overline{\lambda}u_\iota x+\lambda x^* u_\iota+x^* x\|=\|\lambda 1+x\|^2.
   \end{align*}
-  using \ref{Petersen:135}. It follows from \ref{Petersen:314} that
+  Here we used Proposition~\ref{Petersen:135}. It follows from Proposition~\ref{Petersen:314} that
   \[
-    |\tilde{\phi}(\lambda 1+x)|=\lim|\phi(\lambda u_\lambda+x)|\leq\|\lambda1+x\|\|\phi\|,
+    |\tilde{\phi}(\lambda 1+x)|=\lim_{\iota}|\phi(\lambda u_\iota+x)|\leq\|\lambda1+x\|\|\phi\|,
   \]
-  so that \(\|\tilde{\phi}\|=\|\phi\|\). Since \(\tilde{\phi}(1)=\|\tilde{\phi}\|\), we have \(\tilde{\phi}\geq0\) by \ref{Petersen:314}.
+  so that \(\|\tilde{\phi}\|=\|\phi\|\). Since \(\tilde{\phi}(1)=\|\tilde{\phi}\|\), we have \(\tilde{\phi}\geq0\) by Proposition~\ref{Petersen:314}.
 \end{proof}
 \begin{proposition}\label{Petersen:316}
   Let \(B\) be a \(C^*\)-subalgebra of \(A\). For each positive functional \(\phi\) on \(B\),
-  there is a norm-preserving extension of \(\phi\) to a positive functional on \(A\). If \(B\) is 
+  there is a norm-preserving extension of \(\phi\) to a positive functional on \(A\). If \(B\) is
   hereditary, then this extension is unique.
 \end{proposition}
 \begin{proof}
-  Adjoin a unit \(1\) to \(A\) and let \(\tilde{A}\) (resp., \(\tilde{B}\)) be the \cstar\ generated by \(1\) and \(A\)
-  (resp., \(B\)). Whether or not \(B\) is unital, the argument in \ref{Petersen:315} shows that the definition \(\tilde{\phi}(1)=\|\phi\|\)
-  gives a positive norm-preserving extension of \(\phi\) to \(\tilde{B}\).
-  By the Hahn-Banach theorem we may then extend \(\tilde{\phi}\) to a functional \(\psi\) on \(\tilde{A}\)
-  such that \(\|\psi\|=\|\tilde{\phi}\|\). Since \(\|\psi\|=\psi(1)\), \(\psi\geq0\) by \ref{Petersen:314}. The restriction of \(\psi\) to
-  \(A\) gives the desired extension of \(\phi\).\par
-  Assume now that \(B\) is hereditary and let \(\{u_\lambda\}\) be an approximate unit for \(B\).
-  Then \(\|\psi\|=\lim\phi(u_\lambda)\) by \ref{Petersen:314}, so that \(\psi(1-u_\lambda)\rightarrow0\).
-  Since \(u_\lambda\tilde{A}u_\lambda\subset B\), it follows from \ref{Petersen:313} that
+  Adjoin an external unit to \(A\) and regard \(\widetilde B=B+\mathbb C1\)
+  as a subalgebra of \(\widetilde A\). Lemma~\ref{Petersen:315} extends
+  \(\phi\) positively to \(\widetilde B\), with value \(\|\phi\|\) at \(1\).
+  Hahn--Banach extends this functional to \(\psi\in\widetilde A^*\) of the
+  same norm. Since \(\psi(1)=\|\psi\|\), Proposition~\ref{Petersen:314}
+  makes \(\psi\) positive. Its restriction to \(A\) has norm \(\|\phi\|\),
+  because it extends \(\phi\) and has norm at most \(\|\psi\|\).
+
+  Suppose that \(B\) is hereditary, and let \(\chi\) be any positive
+  norm-preserving extension to \(A\). Extend \(\chi\) to \(\widetilde A\)
+  by Lemma~\ref{Petersen:315}, keeping the same symbol. For an approximate
+  unit \((u_\iota)\) of \(B\),
   \[
-    \psi(x)=\lim\psi(u_\lambda x u_\lambda)=\lim\phi(u_\lambda x u_\lambda)
+    \chi(1-u_\iota)=\|\phi\|-\phi(u_\iota)\longrightarrow0.
   \]
-  for every \(x\) in \(\tilde{A}\).
+  For \(x\in\widetilde A_+\), the element \(u_\iota x u_\iota\) belongs
+  to \(A\) and satisfies
+  \(0\leq u_\iota x u_\iota\leq\|x\|u_\iota^2\).
+  Heredity therefore puts it in \(B\). Decomposing an arbitrary \(x\)
+  into four positive parts proves \(u_\iota\widetilde A u_\iota\subseteq B\).
+  Write \(u=u_\iota\). Cauchy--Schwarz and \(0\leq(1-u)^2\leq1-u\) give
+  \begin{align*}
+    |\chi((1-u)x)|^2&\leq\chi((1-u)^2)\chi(x^*x)
+       \leq\chi(1-u)\|\chi\|\|x\|^2,\\
+    |\chi(ux(1-u))|^2&\leq\chi(uxx^*u)\chi((1-u)^2)
+       \leq\|\chi\|\|x\|^2\chi(1-u).
+  \end{align*}
+  Since \(x-uxu=(1-u)x+ux(1-u)\), it follows that
+  \[
+    \chi(x)=\lim_\iota\chi(u_\iota x u_\iota)
+           =\lim_\iota\phi(u_\iota x u_\iota).
+  \]
+  The right-hand side is independent of the extension, proving uniqueness.
+\end{proof}
+
+\begin{lemma}\label{lemma:PositiveMultiplicationBound}
+  For a positive functional \(\phi\) on a \cstar\ \(A\) and \(a,b\in A\),
+  \[
+    \phi(b^*a^*ab)\leq\|a\|^2\phi(b^*b).
+  \]
+\end{lemma}
+\begin{proof}
+  Following \cite[Theorem~3.3.7]{MGJ90}, define the positive functional
+  \(\psi(c)=\phi(b^*cb)\). For an approximate unit \((u_\iota)\) of \(A\),
+  Proposition~\ref{Petersen:314} gives
+  \[
+    \|\psi\|=\lim_\iota\phi(b^*u_\iota b)=\phi(b^*b).
+  \]
+  Hence \(\phi(b^*a^*ab)=\psi(a^*a)\leq\|\psi\|\|a\|^2\), as required.
+\end{proof}
+
+\section{States and the Jordan decomposition}
+We now describe the self-adjoint dual through its positive cone. The
+argument follows \cite[Section~3.2]{PGK79}; the real-dual identification
+and the existence part can also be found in \cite[Section~3.3]{MGJ90}.
+
+\begin{definition}\label{def:State}
+  A \textnormal{state} of \(A\) is a positive functional of norm one.
+  The set of states is denoted by \(S(A)\).
+\end{definition}
+\begin{proposition}\label{prop:1122}
+  A bounded linear functional \(\phi\) on a unital \cstar\ is a state
+  if and only if \(\phi(1)=\|\phi\|=1\).
+\end{proposition}
+\begin{proof}
+  Apply Proposition~\ref{Petersen:314} to the constant approximate unit
+  \(1\). This also proves the characterization in
+  \cite[Proposition~1.12.2]{IP19}, without repeating its geometric argument.
+\end{proof}
+Proposition~\ref{Petersen:314}, applied to a common approximate unit, gives
+\(\|\phi+\psi\|=\|\phi\|+\|\psi\|\) for positive \(\phi,\psi\),
+which implies that \(S(A)\) is a convex set.\par
+The self-adjoint part of the unit ball of \(A^*\) can be identified with the unit ball of \((A_{sa})^*\) and is therefore convex
+and weak-* compact by Theorem~\ref{thm:AppendixBanachAlaoglu}.
+The positive part of the unit ball of \((A_{sa})^*\), which we denote by \(Q(A)\), is convex and weak-* closed,
+hence weak-* compact. Here and below convex span means the set of finite convex combinations
+(Definition~\ref{def:AppendixConvexGeometry}). Every nonzero \(\phi\in Q(A)\)
+is \(\|\phi\|(\phi/\|\phi\|)+(1-\|\phi\|)0\), so \(Q(A)\) is the convex
+span of \(S(A)\) and \(0\).\par
+If \(1\in A\), then by Proposition~\ref{Petersen:314}
+\[
+  S(A)=\{\phi\in A^*| \|\phi\|\leq1, \phi(1)=1\},
+\]
+which shows that \(S(A)\) is weak-* closed in \(Q(A)\) and thus weak-* compact.
+In general, this is not true, and that is the reason why we have to use the space \(Q(A)\)
+(the quasistates) although our real interest lies with the state spaces \(S(A)\).
+
+\begin{lemma}\label{Petersen:322}
+  If \(A\neq\{0\}\), the unit ball of \((A_{sa})^*\) is the convex span of \(S(A)\) and \(-S(A)\).
+\end{lemma}
+\begin{proof}
+  First, \(S(A)\neq\varnothing\): choose a nonzero self-adjoint element
+  of \(A\), take a nonzero spectral value, and apply the character-extension
+  argument in the next paragraph. Let \(K=\operatorname{Conv}(Q(A)\cup-Q(A))\).
+  Since \(Q(A)\) is convex, \(K\) is the image of the weak-* compact space
+  \([0,1]\times Q(A)\times Q(A)\) under
+  \((t,\rho,\sigma)\mapsto t\rho-(1-t)\sigma\). Hence \(K\) is weak-*
+  compact. Also \(0=(\rho-\rho)/2\) for any state \(\rho\), so
+  \(K=\operatorname{Conv}(S(A)\cup-S(A))\).
+  If \(x\in A_{sa}\) and \(\lambda\in \textnormal{spec}(x)\setminus\{0\}\), then \(\lambda=\omega(x)\) for some nonzero
+  homomorphism \(\omega\) on the \(C^*\)-subalgebra \(B\) of \(A\) generated by \(x\).
+  The character is a nonzero *-homomorphism into \(\mathbb C\), so it is
+  positive and contractive. Choose \(b\in B\) with \(\omega(b)\neq0\).
+  For an approximate unit \((v_\iota)\) of \(B\),
+  \(\omega(v_\iota)\omega(b)\to\omega(b)\); hence \(\omega(v_\iota)\to1\)
+  and \(\|\omega\|=1\). Proposition~\ref{Petersen:316} therefore extends
+  \(\omega\) to a state \(\phi\) of \(A\).
+  This shows that
+  \[
+    \textnormal{spec}(x)\setminus\{0\}\subset\{\phi(x)| \phi\in S(A)\},
+  \]
+  and thus, in particular,
+  \begin{equation}\label{Petersen:eq322}
+    \|x\|=\sup\{|\phi(x)|| \phi\in S(A)\}.
+  \end{equation}\par
+  Suppose now that \(\psi\) was an element in the unit ball of \((A_{sa})^*\) not belonging to \(K\).
+  The separation theorem (Theorem~\ref{thm:AppendixConvexSeparation}) and
+  the description of weak-* continuous linear functionals in
+  Lemma~\ref{lemma:AppendixWeakStarDual} give an element \(x\) in \(A_{sa}\) and \(\alpha\) in \(\mathbb{R}\)
+  such that \(\psi(x)>\alpha\) but \(\phi(x)\leq\alpha\) for all \(\phi\) in \(K\). Since \(K\) is symmetric, this implies
+  that \(|\phi(x)|\leq\alpha\) for all \(\phi\) in \(K\), whence \(\|x\|\leq\alpha\) by (\ref{Petersen:eq322}).
+  But \(\psi(x)\leq\|\psi\|\|x\|\leq\alpha\), a contradiction.
+  Thus \(K\) equals the unit ball of \((A_{sa})^*\).
+\end{proof}
+
+\begin{lemma}\label{Petersen:323}
+  Let \(\phi\) and \(\psi\) be positive functionals on a unital \cstar\ \(A\). The following conditions are equivalent:
+  \begin{enumerate}
+    \item \(\|\phi-\psi\|=\|\phi\|+\|\psi\|\).
+    \item For every \(\epsilon>0\), there is a \(z\) in \(A_+^1\) such that \(\phi(1-z)<\epsilon\) and \(\psi(z)<\epsilon\).
+  \end{enumerate}
+\end{lemma}
+\begin{proof}
+  \begin{itemize}
+    \item \((1)\Rightarrow(2)\). Since \(\phi-\psi\in(A_{sa})^*\), there is an element \(x\) in \(A_{sa}^1\)
+      such that
+      \[
+        \phi(x)-\psi(x)+\epsilon>\|\phi-\psi\|,
+      \]
+      but then
+      \[
+        \phi(x)-\psi(x)+\epsilon>\|\phi\|+\|\psi\|=\phi(1)+\psi(1),
+      \]
+      whence \(\phi(1-x)+\psi(1+x)<\epsilon\). Since \(0\leq1-x\leq2\) and \(0\leq1+x\leq2\),
+      we can choose \(z=\frac{1}{2}(1+x)\), so that \(1-z=\frac{1}{2}(1-x)\).
+    \item \((2)\Rightarrow(1)\). Clearly, \(\|\phi-\psi\|\leq\|\phi\|+\|\psi\|\), but if \(\phi(1-z)<\epsilon\) and \(\psi(z)<\epsilon\), then
+      \begin{align*}
+        \|\phi\|+\|\psi\|&=\phi(1)+\psi(1)\leq\phi(2z-1)+\psi(1-2z)+4\epsilon\\
+        &=(\phi-\psi)(2z-1)+4\epsilon\leq\|\phi-\psi\|+4\epsilon,
+  \end{align*}
+  since \(\|2z-1\|\leq1\). As \(\epsilon\) is arbitrary, \(\|\phi\|+\|\psi\|\leq\|\phi-\psi\|\).
+  \end{itemize}
+\end{proof}
+
+\begin{definition}\label{def:OrthogonalFunctionals}
+  Positive functionals on any \cstar\ are \textnormal{orthogonal}, written
+  \(\phi\perp\psi\), if \(\|\phi-\psi\|=\|\phi\|+\|\psi\|\).
+  In the unital case Lemma~\ref{Petersen:323} gives an equivalent
+  separation condition by positive contractions.
+\end{definition}
+
+\begin{theorem}\label{Petersen:325}
+  For each self-adjoint functional \(\phi\) on a \cstar\ \(A\), there is a unique pair
+  \(\phi_+\) and \(\phi_-\) of positive functionals such that \(\phi=\phi_+-\phi_-\) and \(\phi_+\perp\phi_-\).
+\end{theorem}
+\begin{proof}
+  If \(\phi=0\), the pair \((0,0)\) has the required properties and is
+  unique, since orthogonality forces the sum of its norms to be zero.
+  Otherwise \(A\neq\{0\}\), and Lemma~\ref{Petersen:322}, applied to
+  \(\phi/\|\phi\|\), gives \(\phi=\alpha\phi_1-(1-\alpha)\phi_2\) with \(\phi_1\) and \(\phi_2\) positive and of norm at most \(\left\|\phi\right\|\)
+  and \(0\le \alpha \le 1\).
+  Put \(\phi_+=\alpha\phi_1\) and \(\phi_-=(1-\alpha)\phi_2\) and observe that
+  \[
+    \|\phi_+\|+\|\phi_-\|=\alpha\|\phi_1\|+(1-\alpha)\|\phi_2\|\leq\|\phi\|,
+  \]
+  and the reverse inequality follows from \(\phi=\phi_+-\phi_-\).
+  Thus \(\phi_+\perp\phi_-\).\par
+  To prove the uniqueness of the decomposition, assume that
+  \(\phi_1,\phi_2,\psi_1,\psi_2\) are positive functionals on \(A\) with
+  \begin{equation}\label{Petersen:eq325}
+    \phi_1\perp\psi_1,\qquad\phi_2\perp\psi_2\textnormal{, and}\qquad \phi_1-\psi_1=\phi_2-\psi_2.
+  \end{equation}
+  Since \(\phi_1+\psi_2=\psi_1+\phi_2\), additivity of the norm on
+  positive functionals gives
+  \(\|\phi_1\|+\|\psi_2\|=\|\psi_1\|+\|\phi_2\|\).
+  Consequently the norm-preserving positive extensions of
+  Lemma~\ref{Petersen:315} still satisfy the equality in
+  \eqref{Petersen:eq325}, including at the adjoined unit. They also remain
+  orthogonal: restriction gives
+  \[
+   \|\widetilde\phi_i-\widetilde\psi_i\|
+    \geq\|\phi_i-\psi_i\|=\|\phi_i\|+\|\psi_i\|,
+  \]
+  while the triangle inequality gives the reverse inequality. We may
+  therefore work in a unital algebra, omitting the tildes.
+  Using Lemma~\ref{Petersen:323}, we have for each \(\epsilon>0\) that \(\phi_1(1-z)<\epsilon\) and \(\psi_1(z)<\epsilon\)
+  with \(0\leq z\leq1\). Then
+  \[
+    \phi_2(z)\geq\phi_2(z)-\psi_2(z)=\phi_1(z)-\psi_1(z)>\phi_1(1)-2\epsilon.
+  \]
+  Likewise, \(\psi_2(1-z)>\psi_1(1)-2\epsilon\), so that
+  \[
+    \phi_2(z)+\psi_2(1-z)>\|\phi_1\|+\|\psi_1\|-4\epsilon=\|\phi_2\|+\|\psi_2\|-4\epsilon.
+  \]
+  It follows that \(\phi_2(1-z)+\psi_2(z)<4\epsilon\). Since \(\phi_1-\phi_2=\psi_1-\psi_2\), we have, for each \(x\) in \(A\),
+  \begin{align*}
+    \phi_1(x)-\phi_2(x)&=\phi_1(xz)-\phi_2(xz)+\phi_1(x(1-z))-\phi_2(x(1-z))\\
+    &=\psi_1(xz)-\psi_2(xz)+\phi_1(x(1-z))-\phi_2(x(1-z)).
+  \end{align*}
+  Put \(M=\|\phi_1-\psi_1\|\). Each of the four positive functionals has
+  norm at most \(M\), by orthogonality. For example, Cauchy--Schwarz gives
+  \[
+   |\psi_1(xz)|^2\leq\psi_1(xx^*)\psi_1(z^2)
+     \leq\|x\|^2M\psi_1(z).
+  \]
+  The same calculation gives bounds \(\|x\|^2M\psi_2(z)\),
+  \(\|x\|^2M\phi_1(1-z)\), and \(\|x\|^2M\phi_2(1-z)\)
+  for the squares of the other three terms, respectively. Hence
+  \[
+    |\phi_1(x)-\phi_2(x)|
+    \leq\|x\|M^{1/2}(\sqrt\epsilon+2\sqrt\epsilon+
+         \sqrt\epsilon+2\sqrt\epsilon)
+    =6\|x\|\sqrt{M\epsilon}.
+  \]
+  Since \(\epsilon\) is arbitrary, \(\phi_1=\phi_2\), and thus \(\psi_1=\psi_2\).
+\end{proof}
+\begin{corollary}\label{Petersen:326}
+  If \(\phi\in(A_{sa})^*\) has norm one, then
+  \(\phi=t\rho-(1-t)\sigma\), where \(0\leq t\leq1\) and \(\rho,\sigma\)
+  are states whenever their coefficients are nonzero. The weighted
+  functionals \(t\rho\) and \((1-t)\sigma\) are uniquely determined.
+  A state multiplying a zero coefficient is omitted and is not asserted
+  to be unique.
+\end{corollary}
+
+\begin{proof}
+  Theorem~\ref{Petersen:325} gives \(\phi=\phi_+-\phi_-\) with
+  \(\|\phi_+\|+\|\phi_-\|=1\). Normalize the nonzero parts and set
+  \(t=\|\phi_+\|\). Conversely, any representation of the stated form
+  has positive parts whose norms sum to \(1=\|\phi\|\), so they are
+  orthogonal and uniqueness follows from that theorem. This makes precise
+  the normalized decomposition in \cite[Corollary~3.2.6]{PGK79}; it does
+  not assert uniqueness of arbitrary finite convex combinations of states.
 \end{proof}
 
 \section{Representations}
 The motivating examples of \cstars\ are norm-closed *-algebras of operators
 on Hilbert space.  A representation realizes an abstract \cstar\ in this
 concrete form and allows its algebraic properties to be studied by operator
-theory.
-\begin{definition}
+theory. We follow \cite[Section~1.11]{IP19}, with the conventions and
+criteria checked against \cite[Sections~3.3 and 3.13]{PGK79}.
+\begin{definition}\label{ch2:unit015}
   Let \(A\) be a *-algebra. A \textnormal{representation} of \(A\) is a pair,
-  \((\pi, \mathcal{H})\), where \(\mathcal{H}\) is a Hilbert space and \(\pi : A \rightarrow \mathcal{B}(\mathcal{H})\) 
+  \((\pi, \mathcal{H})\), where \(\mathcal{H}\) is a Hilbert space and \(\pi : A \rightarrow \mathcal{B}(\mathcal{H})\)
   is a *-homomorphism.
   We also say that \(\pi\) is a representation of \(A\) on \(\mathcal{H}\).
 \end{definition}
-\begin{definition}
-  Let \(A\) be a \cstar. Two representations of \(A\),
+\begin{definition}\label{ch2:unit016}
+  Let \(A\) be a *-algebra. Two representations of \(A\),
   \((\pi_1, \mathcal{H}_1),(\pi_2,\mathcal{H}_2)\), are \textnormal{unitarily equivalent} if there is a unitary operator \(u :
-  \mathcal{H}_1 \rightarrow \mathcal{H}_2\) such that \(u\pi_1(a) = \pi_2(a)u\), for all a in \(A\). In this case, we write
+  \mathcal{H}_1 \rightarrow \mathcal{H}_2\) such that \(u\pi_1(a) = \pi_2(a)u\), for all \(a\) in \(A\). In this case, we write
   \((\pi_1, \mathcal{H}_1) \thicksim_u (\pi_2,\mathcal{H}_2)\) or \(\pi_1 \thicksim_u \pi_2\).
 \end{definition}
-\begin{definition}
+\begin{definition}\label{ch2:unit017}
   Let \(A\) be a \cstar\ and \((\pi_\iota,\mathcal{H}_\iota),\iota \in I\), be a collection
-  of representations of \(A\). Their \textnormal{direct sum} is \((\bigoplus_{\iota\in I}\pi_\iota,\bigoplus_{\iota\in I}\mathcal{H}_\iota)\), 
+  of representations of \(A\). Their \textnormal{direct sum} is \((\bigoplus_{\iota\in I}\pi_\iota,\bigoplus_{\iota\in I}\mathcal{H}_\iota)\),
   where \(\bigoplus_{\iota\in I}\mathcal{H}_\iota\)
   consists of tuples, \(\xi = (\xi_\iota)_{\iota\in I}\) satisfying \(\sum_{\iota\in I} \|\xi_\iota\|^2 < \infty\) and
   \[
   {\left(\bigoplus_{\iota\in I}\pi_\iota(a)\xi\right)}_\iota = \pi_\iota(a)\xi_\iota,\iota \in I.
   \]
 \end{definition}
-\begin{definition}
+For each \(a\in A\), contractivity of the representations gives
+\[
+ \sum_\iota\|\pi_\iota(a)\xi_\iota\|^2
+ \leq\|a\|^2\sum_\iota\|\xi_\iota\|^2.
+\]
+Thus the direct-sum operator is bounded. Linearity, multiplication and
+adjoints are verified componentwise, so this is a representation.
+\begin{definition}\label{ch2:unit018}
   Let \(A\) be a *-algebra and let \((\pi,\mathcal{H})\) be a representation
-  of \(A\). A subspace \(\mathcal{N} \subset \mathcal{H}\) is said to be \textnormal{invariant} if \(\pi(a)\mathcal{N} \subset \mathcal{N}\), 
+  of \(A\). A subspace \(\mathcal{N} \subset \mathcal{H}\) is said to be \textnormal{invariant} if \(\pi(a)\mathcal{N} \subset \mathcal{N}\),
   for all \(a\) in \(A\).
 \end{definition}
 \begin{proposition}\label{prop:1115}
@@ -2291,11 +2552,11 @@ theory.
 \begin{proof}
   For the ``only if'' direction, it suffices to consider \(\xi\) in \(\mathcal{N}^\bot\) and \(a\) in \(A\)
   and show that \(\pi(a)\xi\) is again in \(\mathcal{N}^\bot\). To this end, let \(\eta\) be in \(\mathcal{N}\). We have
-  \[<\pi(a)\xi,\eta >=< \xi,{\pi(a)}^*\eta >=< \xi,\pi(a^*)\eta >= 0,\]
+  \[\langle \pi(a)\xi,\eta\rangle=\langle \xi,{\pi(a)}^*\eta\rangle=\langle \xi,\pi(a^*)\eta\rangle= 0,\]
   since \(\pi(a^*)\mathcal{N} \subset \mathcal{N}\).\par
   The ``if'' direction follows since \({(\mathcal{N}^\bot)}^\bot = \mathcal{N}\).
 \end{proof}
-In the case of the Proposition above, it is possible to define two 
+In the case of the Proposition above, it is possible to define two
 representations of \(A\) by simply restricting the operators to either \(\mathcal{N}\) or \(\mathcal{N}^\bot\). That is,
 we define
 \[\pi\!\restriction_{\mathcal N}(a) = \pi(a)\!\restriction_{\mathcal N},\qquad a\in A.\]
@@ -2304,37 +2565,64 @@ to the original. That is, we have
 \[(\pi, \mathcal{H}) \thicksim_u
   (\pi\!\restriction_{\mathcal N},\mathcal N)\oplus
   (\pi\!\restriction_{\mathcal N^\bot},\mathcal N^\bot).\]
-One can, in some sense, consider the notion of reducing a representation to
-an invariant subspace and its complement as an inverse to taking direct sums.
-\begin{definition}
-  A representation, \((\pi,\mathcal{H})\), of a *-algebra, \(A\), is \textnormal{non-degenerate} 
+The intertwining unitary is \(\xi\mapsto(P_{\mathcal N}\xi,
+P_{\mathcal N^\perp}\xi)\), with inverse \((\eta,\zeta)\mapsto\eta+\zeta\).
+Both projections commute with \(\pi(a)\), since both subspaces are invariant.
+\begin{definition}\label{ch2:unit020}
+  A representation, \((\pi,\mathcal{H})\), of a *-algebra, \(A\), is \textnormal{non-degenerate}
   if the only vector \(\xi\) in \(\mathcal{H}\) such that \(\pi(a)\xi = 0\) for all \(a\) in \(A\),
   is \(\xi = 0\). Otherwise, the representation is \textnormal{degenerate}.
 \end{definition}
-\begin{proposition}
-  A representation \((\pi,\mathcal{H})\) of a unital *-algebra is 
+\begin{proposition}\label{prop:NondegenerateUnital}
+  A representation \((\pi,\mathcal{H})\) of a unital *-algebra is
   non-degenerate if and only if \(\pi(1) = 1\).
 \end{proposition}
-\begin{theorem}
+\begin{proof}
+  The operator \(P=\pi(1)\) is an orthogonal projection, and
+  \(\pi(a)(1-P)=0\) for every \(a\). Non-degeneracy therefore forces
+  \((1-P)\mathcal H=0\), so \(P=1\). Conversely, if \(\pi(1)=1\),
+  a vector killed by every \(\pi(a)\) is killed by the identity and is zero.
+\end{proof}
+\begin{theorem}\label{thm:NondegenerateDecomposition}
   Every representation of a *-algebra is the direct sum of a
   non-degenerate representation and the zero representation (on some Hilbert
   space).
 \end{theorem}
-\begin{definition}
+\begin{proof}
+  Set \(\mathcal H_0=\bigcap_{a\in A}\ker\pi(a)\), a closed invariant
+  subspace, and \(\mathcal H_1=\mathcal H_0^\perp\). Proposition~\ref{prop:1115}
+  makes \(\mathcal H_1\) invariant as well. If a vector in \(\mathcal H_1\)
+  is killed by all \(\pi(a)\), it lies in \(\mathcal H_0\cap\mathcal H_1\)
+  and is zero. Thus the restriction to \(\mathcal H_1\) is non-degenerate,
+  while the restriction to \(\mathcal H_0\) is zero. The unitary from the
+  preceding decomposition proves the assertion. Moreover,
+  \[
+    \mathcal H_1=\overline{\operatorname{span}\{\pi(a)\xi:a\in A,
+      \ \xi\in\mathcal H\}},
+  \]
+  since the orthogonal complement of the space on the right consists
+  exactly of vectors killed by every \(\pi(a)^*=\pi(a^*)\).
+\end{proof}
+\begin{definition}\label{ch2:unit023}
   Let \((\pi,\mathcal{H})\) be a representation of a *-algebra \(A\). We say
   that a vector \(\xi\) in \(\mathcal{H}\) is \textnormal{cyclic} if the linear space \(\pi(A)\xi\) is dense in \(\mathcal{H}\). We
   say that the representation is cyclic if it has a cyclic vector.
 \end{definition}
 Notice that every cyclic representation is non-degenerate as follows. Let
 \(\xi\) be the cyclic vector. If \(\pi(a)\eta = 0\), for all \(a\) in \(A\), then we have
-\[<\pi(a)\xi,\eta >=< \xi,\pi(a^*)\eta >=< \xi,0 >= 0.\]
+\[\langle \pi(a)\xi,\eta\rangle=\langle \xi,\pi(a^*)\eta\rangle=\langle \xi,0\rangle= 0.\]
 As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
-\begin{definition}
-  A representation of a *-algebra is \textnormal{irreducible} if the only
+\begin{definition}\label{ch2:unit024}
+  A nonzero representation of a *-algebra is \textnormal{irreducible} if the only
   closed invariant subspaces are \(0\) and \(\mathcal{H}\). It is \textnormal{reducible} otherwise.
 \end{definition}
+An irreducible representation is automatically non-degenerate:
+the common kernel \(\mathcal H_0\) in Theorem~\ref{thm:NondegenerateDecomposition}
+is invariant, and it cannot be all of \(\mathcal H\), because the representation
+is nonzero. This convention excludes the zero representation on a
+one-dimensional space.
 \begin{proposition}\label{prop:11111}
-  A non-degenerate representation of a *-algebra is irreducible if and only if every non-zero vector is cyclic.
+  A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if every non-zero vector is cyclic.
 \end{proposition}
 \begin{proof}
   First assume that \((\pi,\mathcal{H})\) is irreducible. Let \(\xi\) be a non-zero vector,
@@ -2347,7 +2635,7 @@ As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
   in \(\mathcal{H}\). Hence, we have found a non-zero vector which is not cyclic.
 \end{proof}
 \begin{proposition}\label{prop:111112}
-  A non-degenerate representation of a *-algebra is irreducible if and only if the only positive operators which commute with its
+  A non-degenerate representation of a *-algebra on \(\mathcal H\neq\{0\}\) is irreducible if and only if the only positive operators which commute with its
   image are scalars.
 \end{proposition}
 \begin{proof}
@@ -2355,7 +2643,7 @@ As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
   First, we suppose that there is a non-trivial closed invariant subspace, \(\mathcal{N}\).
   Let \(p\) be the orthogonal projection onto \(\mathcal{N}\). That is, \(p\xi = \xi\), for all \(\xi\) in \(\mathcal{N}\)
   and \(p\xi = 0\), for all \(\xi\) in \(\mathcal{N}^\bot\). It is easy to check that \(p = p^* = p^2\), which
-  means that \(p\) is positive. Moreover, as both \(\mathcal{N}\) and \(\mathcal{N}^\bot\) are non-empty, this
+  means that \(p\) is positive. Moreover, as both \(\mathcal{N}\) and \(\mathcal{N}^\bot\) are nonzero, this
   operator is not a scalar. We check that it commutes with \(\pi(a)\), for any \(a\) in
   \(A\). If \(\xi\) is in \(\mathcal{N}\), we know that \(\pi(a)\xi\) is also and so
   \[
@@ -2368,7 +2656,7 @@ As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
   Since every vector in \(\mathcal{H}\) is the sum of two as above, we see that \(p\pi(a) = \pi(a)p\).\par
   Conversely, suppose that \(h\) is some positive, non-scalar operator on \(\mathcal{H}\),
   which commutes with every element of \(\pi(A)\). If the spectrum of \(h\) consists
-  of a single point, then it follows from~\ref{corollary:149} that \(h\) is a scalar. As this is not
+  of a single point, then it follows from Corollary~\ref{corollary:149} that \(h\) is a scalar. As this is not
   the case, the spectrum consists of at least two points. We may then find
   non-zero continuous functions \(f,g\) on \(\operatorname{spec}(h)\) whose product is zero. Since
   \(f\) is non-zero on the spectrum of \(h\), the operator \(f(h)\) is non-zero. Let \(\mathcal{N}\)
@@ -2376,93 +2664,16 @@ As \(\pi(a)\xi\) is dense in \(\mathcal{H}\), we conclude that \(\eta = 0\).
   other hand, \(g(h)\) is also a non-zero operator, but it is zero on the range of
   \(f(h)\) and hence on \(\mathcal{N}\). This implies that \(\mathcal{N}\) is a proper subspace of \(\mathcal{H}\).\par
   Next, we claim that, as \(h\) commutes with \(\pi(A)\), so does \(f(h)\). Let \(a\) be
-  in \(A\). For any \(\epsilon> 0\), we may find a polynomial \(p(x)\) such that \(\|p-f\|_\infty <\epsilon\) 
+  in \(A\). For any \(\epsilon> 0\), we may find a polynomial \(p(x)\) such that \(\|p-f\|_\infty <\epsilon\)
   in \(C(\operatorname{spec}(h))\) and this means that \(\|p(h) - f(h)\| < \epsilon\). On the other hand,
-  it is clear that \(p(h)\) will commute with \(\pi(a)\), since h does. Finally, we claim
+  it is clear that \(p(h)\) will commute with \(\pi(a)\), since \(h\) does. Finally, we claim
   that \(\mathcal{N}\) is invariant under \(\pi(a)\). In fact, it suffices to check that the range of
   \(f(h)\) is invariant. But if \(\xi\) is in \(\mathcal{H}\), we have
   \[\pi(a)(f(h)\xi) = \pi(a)f(h)\xi = f(h)\pi(a)\xi \in f(h)\mathcal{H},\]
   and we are done.
 \end{proof}
 
-\section{Multipliers}\label{section:centralizers}
-For a non-unital algebra, the multiplier algebra provides the largest natural
-ambient unital algebra in which multiplication by elements of the original
-algebra remains internal.  This viewpoint will be indispensable when group
-actions and crossed products are represented nondegenerately.
-
-\begin{definition}
-  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
-  We say that an operator \(x\) in \(\mathcal{B}(\mathcal{H})\) is a \textnormal{left} (respectively, \textnormal{right})
-   \textnormal{multiplier} for \(A\) if \(xA\subset A\) (respectively, \(Ax\subset A\)).
-   We say that \(x\) is a \textnormal{two-sided multiplier} (or just a \textnormal{multiplier}) if \(x\) is both 
-   a left and right multiplier. We say that \(x\) is a \textnormal{quasimultiplier} if \(AxA\subset A\).
-\end{definition}
-
-If \(1\in A\), then there are, of course, no left, right, or quasimultipliers outside of \(A\).
-Since \(xA\subset A\) implies \(x A''\subset A''\) and \(1\in A''\) (\(A\) is nondegenerate), this implies that all multipliers of \(A\) belong to \(A''\).\par
-To show that the multipliers of \(A\) do not depend on the particular representation in \(\mathcal{B}(\mathcal{H})\), we introduce the 
-notion of centralizers as follows.
-
-\begin{definition}
-  A linear map \(\rho:A\rightarrow A\) is called a \textnormal{left} (respectively, \textnormal{right})
-   \textnormal{centralizer} if \(\rho(xy)=\rho(x)y\) (respectively \(\rho(xy)=x\rho(y)\)) for all \(x\) and \(y\)
-   in \(A\). A \textnormal{double centralizer} is a pair \((\rho_1,\rho_2)\) consisting of a right and a left centralizer such that
-   \(\rho_1(x)y=x\rho_2(y)\) for all \(x\) and \(y\) in \(A\). A \textnormal{quasicentralizer} is a bilinear map \(\rho:A\times A\rightarrow A\)
-   such that, for each fixed \(x\) in \(A\), the map \(\rho(x,\cdot)\) is a left centralizer, and the map \(\rho(\cdot,x)\) is a right centralizer. 
-\end{definition}
-\begin{lemma}\label{Petersen:3122}
-  Each left or right centralizer, and each quasicentralizer of a \cstar\ \(A\) is bounded.
-\end{lemma}
-\begin{proof}
-  Let \(\rho\) be a left centralizer of \(A\). If \(\rho\) was not bounded, then we could find
-  \(x_n\) in \(A\) with \(\|x_n\|<1/n\) but \(\|\rho(x_n)\|>n\).
-  Let \(a=\sum x_n x_n^*\). Then by \ref{Petersen:145} for each \(n\), there is an element \(u_n\)
-  in \(A\) with \(\|u_n\|\leq\|a^{1/6}\|\) such that \(x_n=a^{1/3}u_n\), but then
-  \[
-    \|\rho(x_n)\|=\|\rho(a^{1/3})u_n\|\leq\|\rho(a^{1/3})\|\|a^{1/6}\|,
-  \]
-  a contradiction. Thus every left centralizer is bounded. If \(\rho\) is a right centralizer, then
-  \(\rho^\sharp(x)=\rho(x^*)^*\) is a left centralizer; hence \(\rho^\sharp\), and therefore \(\rho\), is bounded.
-  If \(\rho(\cdot,\cdot)\) is a quasicentralizer of \(A\), then for each 
-  \(x\) in \(A^1\), the left centralizer \(\rho(x,\cdot)\) is a bounded map, say \(\|\rho(x,\cdot)\|=\lambda_x\), from the above.
-  However, for a fixed \(y\) in \(A\), the right centralizer \(\rho(\cdot,y)\) is also bounded.
-  It follows from the uniform boundedness theorem
-  (Theorem~\ref{thm:AppendixUniformBoundedness}) that the set
-  \(\{\lambda_x:x\in A^1\}\) is bounded.
-  Consequently, \(\rho(\cdot,\cdot)\) is a bounded map on \(A\times A\).
-\end{proof}
-\begin{proposition}\label{Petersen:3123}
-  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
-  Then there is a bijective correspondence between left (respectively right, double, and quasi-)
-  centralizers of \(A\) and left (respectively right, two-sided, and quasi-) multipliers of \(A\) in \(A''\).
-\end{proposition}
-\begin{proof}
-  If \(\rho\) is a left centralizer of \(A\) and \(\{u_\lambda\}\) is an approximate unit for \(A\),
-  then \(\{\rho(u_\lambda)\}\) is a bounded net by \ref{Petersen:3122} and has therefore a weak-* limit point \(x\) in \(A''\) by Banach-Alaoglu.
-  However, for each \(y\) in \(A\), the net \(\{u_\lambda y\}\) is norm convergent to \(y\), and so, again by \ref{Petersen:3122},
-  \(\{\rho(u_\lambda y)\}\) is norm convergent to \(\rho(y)\). Since \(\rho(u_\lambda y)=\rho(u_\lambda)y\),
-  this implies that \(xy=\rho(y)\). It follows that \(x\) is a left multiplier corresponding to \(\rho\).
-  If \(z\) was another element in \(A''\) such that \(zy=\rho(y)\), then we would have \((x-z)y=0\)
-  for all \(y\) in \(A\) and hence also for all \(y\) in \(A''\), and thus \(x=z\).
-  This shows that the correspondence between left centralizers and left multipliers is a bijection.\par
-  If \((\rho_1,\rho_2)\) is a double centralizer of \(A\), then by the preceding there is a unique pair \((x_1,x_2)\) corresponding to
-  \((\rho_1,\rho_2)\) consisting of a right and a left multiplier of \(A\). However, for all \(y\) and \(z\) in \(A\),
-  \[
-    yx_1 z=\rho_1(y)z=y\rho_2(z)=yx_2 z,
-  \]
-  whence \(x_1=x_2\).\par
-  If \(\rho(\cdot,\cdot)\) is a quasicentralizer, then let \(x\) be a weak limit point in \(A''\) of the
-  net \((\{\rho(u_\lambda,u_\lambda)\})\), where, as before, \(\{u_\lambda\}\) is an approximate unit for \(A\). Then for
-  all \(y\) and \(z\) in \(A\), we have
-  \[
-    \rho(y,z)=\lim\rho(yu_\lambda,u_\lambda z)=\lim y\rho(u_\lambda,u_\lambda)z=yxz,
-  \]
-  which proves that \(x\) is a quasimultiplier for \(A\) in \(A''\) corresponding to \(\rho(\cdot,\cdot)\).
-  The uniqueness of \(x\) is verified as above, and the proof is complete.
-\end{proof}
-
-\begin{exercise}
+\begin{exercise}\label{ch2:unit027}
   Fix a positive integer \(n\) and consider \(A = M_n(\mathbb{C})\). For
   \(K \geq 1\), let
   \[
@@ -2480,21 +2691,20 @@ notion of centralizers as follows.
     Proposition~\ref{prop:11111}.)
   \end{enumerate}
 \end{exercise}
-\begin{exercise}
+\begin{exercise}\label{ch2:unit028}
   Fix \(n \geq 1\) and let \(A = M_n(\mathbb{C})\). There is an obvious
   representation which we call \(\rho\) of \(A\) on \(\mathbb{C}^n\):
   \[\rho(a)\xi = a\xi,a \in A,\xi \in \mathbb{C}^n.\]
   We are using the usual multiplication of matrices (or matrix and vector).
-  Now let \((\pi,\mathcal{H})\) be any non-degenerate representation of \(A\). (If you like,
-  you may start by assuming that \(\mathcal{H}\) is finite dimensional, although it makes
-  little difference.)
+  Now let \((\pi,\mathcal{H})\) be a non-degenerate representation of \(A\)
+  with \(\mathcal H\neq\{0\}\).
   \begin{enumerate}
-    \item Use the fact that \(A\) is simple (Exercise~\ref{ex:192}) to show that \(\pi(e_{1,1})\neq 0\)
+    \item Use the fact that \(A\) is simple (Exercise~\ref{ex:192}) to show that \(\pi(e_{1,1})\neq 0\).
     \item Let \(\xi\) be any unit vector in \(\pi(e_{1,1})\mathcal{H}\). Prove that
     \[\xi, \pi(e_{2,1})\xi, \ldots , \pi(e_{n,1})\xi\]
     is an orthonormal set.
     \item Prove that
-    \[\pi(A)\xi = span\{\xi,\pi(e_{2,1})\xi,\ldots,\pi(e_{n,1})\xi\}.\]
+    \[\pi(A)\xi = \operatorname{span}\{\xi,\pi(e_{2,1})\xi,\ldots,\pi(e_{n,1})\xi\}.\]
     \item Letting \(\mathcal{H}_\xi\) denote the subspace of the last part, prove that \(\pi\!\restriction_{\mathcal{H}_\xi}\)
     is unitarily equivalent to \(\rho\).
     \item Let \(\mathcal{B}\) be an orthonormal basis for \(\pi(e_{1,1})\mathcal{H}\). Prove that, for any \(\xi\neq \eta\)
@@ -2507,7 +2717,7 @@ notion of centralizers as follows.
   Prove that if \((\pi,\mathcal{H})\) is an irreducible representation of a
   commutative \cstar, then \(\mathcal{H}\) is one-dimensional.
 \end{exercise}
-\begin{exercise}
+\begin{exercise}\label{ch2:unit030}
   Let \(A = C[0,1]\). Consider the representation
   \((\pi, L^2([0,1],\lambda))\), where \(\lambda\) is Lebesgue measure and \((\pi(f)\xi)(x) = f(x)\xi(x)\),
   for \(f\) in \(A\), \(\xi\) in \(L^2([0,1],\lambda)\) and \(x\) in \([0,1]\). (If you like, you may assume
@@ -2519,213 +2729,29 @@ notion of centralizers as follows.
     \item Prove that \(\pi\) is faithful; that is, it is injective.
     \item Prove that this representation is not the direct sum of a collection of
     irreducible representations.
-    \item Find a countable collection of irreducible representation of \(A\) whose
+    \item Find a countable collection of irreducible representations of \(A\) whose
     direct sum is injective.
   \end{enumerate}
 \end{exercise}
-\begin{exercise}
-  Suppose \((\pi,\mathcal{H})\) is a finite-dimensional irreducible representation of a \cstar\ \(A\). 
+\begin{exercise}\label{ch2:unit031}
+  Suppose \((\pi,\mathcal{H})\) is a finite-dimensional irreducible representation of a \cstar\ \(A\).
   Prove that \(\pi(A) = \mathcal{B}(\mathcal{H})\). (Hint: Theorem~\ref{theorem:171},
-  Theorem~\ref{theorem:179} and Proposition~\ref{prop:111112})
+  Theorem~\ref{theorem:179} and Proposition~\ref{prop:111112}.)
 \end{exercise}
 
 \section{The GNS construction}
-The GNS construction converts positivity into a representation.  Starting
-from a positive functional, it produces a Hilbert space, a representation and
-a distinguished vector whose matrix coefficient recovers the functional.
+The GNS construction turns a state into a cyclic operator representation.
+We use the quotient construction of \cite[Section~1.12]{IP19}, also given
+in \cite[Section~3.3]{PGK79} and \cite[Section~3.4]{MGJ90}.
+All inner products are linear in the first variable.
 
-\begin{definition}
-  Let \(A\) be a \cstar. A linear functional \(\phi\) on \(A\) is
-  \textnormal{positive} if \(\phi(a^*a) \geq 0\), for all \(a\) in \(A\). The linear
-  functional \(\phi\) is a \textnormal{state} if it is positive and, in addition, has norm \(1\) 
-  (for a unital \cstar, this is equivalent to say that \(\phi(1)=1\)).\par
-  The set of states of \(A\) is denoted by \(S(A)\). 
-\end{definition}
-
-From \ref{Petersen:314} we see that the norm is an additive function on the cone of positive functionals,
-which implies that \(S(A)\) is a convex set.\par
-The self-adjoint part of the unit ball of \(A^*\) can be identified with the unit ball of \((A_{sa})^*\) and is therefore convex
-and weak-* compact. The positive part of the unit ball of \((A_{sa})^*\), which we denote by \(Q(A)\), is convex and weak-* closed,
-hence weak-* compact. It is easy to see that \(Q(A)\) is the convex span of \(S(A)\) and the zero functional.\par
-If \(1\in A\), then by \ref{Petersen:314}
-\[
-  S(A)=\{\phi\in A^*| \|\phi\|\leq1, \phi(1)=1\},
-\]
-which shows that \(S(A)\) is weak-* closed in \(Q(A)\) and thus weak-* compact.
-In general, this is not true, and that is the reason why we have to use the space \(Q(A)\)
-(the quasistates) although our real interest lies with the state spaces \(S(A)\).
-
-\begin{lemma}\label{Petersen:322}
-  The unit ball of \((A_{sa})^*\) is the convex span of \(S(A)\) and \(-S(A)\).
-\end{lemma}
-\begin{proof}
-  Let \(K\) be the convex span of \(Q(A)\) and \(-Q(A)\). Then \(K\) is also the convex span of \(S(A)\)
-  and \(-S(A)\) and is a weak-* compact subset of the unit ball of \((A_{sa})^*\) (since \(Q(A)\) and \(-Q(A)\) are both weak-* compact).\par
-  If \(x\in A_{sa}\) and \(\lambda\in \textnormal{spec}(x)\setminus\{0\}\), then \(\lambda=\omega(x)\) for some nonzero
-  homomorphism \(\omega\) on the \(C^*\)-subalgebra \(B\) of \(A\) generated by \(x\).
-  We may regard \(\omega\) as a state of \(B\), and then by \ref{Petersen:316} there is a state \(\phi\) of \(A\) that extends \(\omega\).
-  This shows that 
-  \[
-    \textnormal{spec}(x)\setminus\{0\}\subset\{\phi(x)| \phi\in S(A)\},
-  \]
-  and thus, in particular,
-  \begin{equation}\label{Petersen:eq322}
-    \|x\|=\sup\{|\phi(x)|| \phi\in S(A)\}.
-  \end{equation}\par
-  Suppose now that \(\psi\) was an element in the unit ball of \((A_{sa})^*\) not belonging to \(K\).
-  By Hahn-Banach there is an element \(x\) in \(A_{sa}\) and \(\alpha\) in \(\mathbb{R}\)
-  such that \(\psi(x)>\alpha\) but \(\phi(x)\leq\alpha\) for all \(\phi\) in \(K\). Since \(K\) is symmetric, this implies
-  that \(|\phi(x)|\leq\alpha\) for all \(\phi\) in \(K\), whence \(\|x\|\leq\alpha\) by (\ref{Petersen:eq322}).
-  This contradicts \(\psi(x)>\alpha\), and thus \(K\) equals the unit ball of \((A_{sa})^*\).
-\end{proof}
-
-\begin{lemma}\label{Petersen:323}
-  Let \(\phi\) and \(\psi\) be positive functionals on a unital \cstar\ \(A\). The following conditions are equivalent:
-  \begin{enumerate}
-    \item \(\|\phi-\psi\|=\|\phi\|+\|\psi\|\).
-    \item For every \(\epsilon>0\), there is a \(z\) in \(A_+^1\) such that \(\phi(1-z)<\epsilon\) and \(\psi(z)<\epsilon\).
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  \begin{itemize}
-    \item \((1)\Rightarrow(2)\). Since \(\phi-\psi\in(A_{sa})^*\), there is an element \(x\) in \(A_{sa}^1\)
-      such that
-      \[
-        \phi(x)-\psi(x)+\epsilon\geq\|\phi-\psi\|,
-      \]
-      but then 
-      \[
-        \phi(x)-\psi(x)+\epsilon\geq\|\phi\|+\|\psi\|=\phi(1)+\psi(1),
-      \]
-      whence \(\phi(1-x)+\psi(1+x)<\epsilon\). Since \(0\leq1-x\leq2\) and \(0\leq1+x\leq2\),
-      we can choose \(z=\frac{1}{2}(1+x)\), so that \(1-z=\frac{1}{2}(1-x)\).
-    \item \((2)\Rightarrow(1)\). Clearly, \(\|\phi-\psi\|\leq\|\phi\|+\|\psi\|\), but if \(\phi(1-z)<\epsilon\) and \(\psi(z)<\epsilon\), then
-      \begin{align*}
-        \|\phi\|+\|\psi\|&=\phi(1)+\psi(1)\leq\phi(2z-1)+\psi(1-2z)+4\epsilon\\
-        &=(\phi-\psi)(2z-1)+4\epsilon\leq\|\phi-\psi\|+4\epsilon,
-  \end{align*}
-  since \(\|2z-1\|\leq1\). As \(\epsilon\) is arbitrary, \(\|\phi\|+\|\psi\|\leq\|\phi-\psi\|\).
-  \end{itemize}
-\end{proof}
-
-\begin{definition}
-  We say that two positive functionals \(\phi\) and \(\psi\) satisfying conditions in \ref{Petersen:323} are \textnormal{orthogonal}
-  and write \(\phi\perp\psi\). 
-\end{definition}
-If \(A\) has no unit, then we must replace condition (2) with the existence of \(x\) and \(y\) in \(A_+\)
-with \(\|x+y\|\leq1\) such that \(\phi(x)>\|\phi\|-\epsilon\) and \(\psi(y)>\|\psi\|-\epsilon\). We shall not need this version.
-
-\begin{theorem}\label{Petersen:325}
-  For each self-adjoint functional \(\phi\) on a \cstar\ \(A\), there is a unique pair 
-  \(\phi_+\) and \(\phi_-\) of positive functionals such that \(\phi=\phi_+-\phi_-\) and \(\phi_+\perp\phi_-\). 
-\end{theorem}
-\begin{proof}
-  By \ref{Petersen:322} we have \(\phi=\alpha\phi_1-(1-\alpha)\phi_2\) with \(\phi_1\) and \(\phi_2\) positive and of norm less or equal to \(\left\|\phi\right\|\)
-  and \(0\le \alpha \le 1\).
-  Put \(\phi_+=\alpha\phi_1\) and \(\phi_-=(1-\alpha)\phi_2\) and observe that
-  \[
-    \|\phi_+\|+\|\phi_-\|=\alpha\|\phi_1\|+(1-\alpha)\|\phi_2\|\leq\|\phi\|,
-  \]
-  so that \(\phi_+\perp\phi_-\).\par
-  To prove the uniqueness of the decomposition, assume that 
-  \(\phi_1,\phi_2,\psi_1,\psi_2\) are positive functionals on \(A\) with
-  \begin{equation}\label{Petersen:eq325}
-    \phi_1\perp\psi_1,\qquad\phi_2\perp\psi_2\textnormal{, and}\qquad \phi_1-\psi_1=\phi_2-\psi_2.
-  \end{equation} 
-  Since \(\phi_1+\psi_2=\psi_1+\phi_2\), we may adjoin a unit to \(A\) and extend the functionals as in \ref{Petersen:315}
-  without destroying the relations (\ref{Petersen:eq325}). Thus we may assume that \(A\) has a unit.
-  Using \ref{Petersen:323}, we have for each \(\epsilon>0\) that \(\phi_1(1-z)<\epsilon\) and \(\psi_1(z)<\epsilon\)
-  with \(0\leq z\leq1\). Then
-  \[
-    \phi_2(z)\geq\phi_2(z)-\psi_2(z)=\phi_1(z)-\psi_1(z)>\phi_1(1)-2\epsilon.
-  \]
-  Likewise, \(\psi_2(1-z)>\psi_1(1)-2\epsilon\), so that
-  \[
-    \phi_2(z)+\psi_2(1-z)>\|\phi_1\|+\|\psi_1\|-4\epsilon=\|\phi_2\|+\|\psi_2\|-4\epsilon.
-  \]
-  It follows that \(\phi_2(1-z)+\psi_2(z)<4\epsilon\). Since \(\phi_1-\phi_2=\psi_1-\psi_2\), we have, for each \(x\) in \(A\),
-  \begin{align*}
-    \phi_1(x)-\phi_2(x)&=\phi_1(xz)-\phi_2(xz)+\phi_1(x(1-z))-\phi_2(x(1-z))\\
-    &=\psi_1(xz)-\psi_2(xz)+\phi_1(x(1-z))-\phi_2(x(1-z)).
-  \end{align*}
-  We have
-  \begin{align*}
-    |\phi_1(x)-\phi_2(x)|\leq\|x\|\|\phi_1-\psi_1\|^{1/2}(\epsilon^{1/2}+(4\epsilon)^{1/2}+\epsilon^{1/2}+(4\epsilon)^{1/2})\\
-    &\leq\|x\|\|\phi_1-\psi_1\|^{1/2}6\epsilon^{1/2}.
-  \end{align*}
-  Since \(\epsilon\) is arbitrary, \(\phi_1=\phi_2\), and thus \(\psi_1=\psi_2\).
-\end{proof}
-\begin{corollary}\label{Petersen:326}
-  Each element in the unit sphere of \((A_{sa})^*\)  has a unique representation in \(\textnormal{Conv}(S(A)\cup(-S(A)))\).
-\end{corollary}
-
-\begin{proposition}\label{prop:1122}
-  Let \(\phi\) be a linear functional on a unital \cstar\ \(A\)
-  with \(\phi(1) = \|\phi\| =1\). Then \(\phi\) is a state.
-\end{proposition}
-\begin{proof}
-  We begin by showing that if \(a\) is self-adjoint, then \(\phi(a)\) is real. Suppose
-  that \(\Im(\phi(a))\neq 0\) and without loss of generality, assume it is positive.
-  Then select \(0 < r < \Im(\phi(a)) \leq \|a\|\). The function \(f(s) = \sqrt{{\|a\|}^2+s^2}-s\) is
-  clearly greater than \(r\) at \(s = 0\). By multiplying and dividing by 
-  \(\sqrt{{\|a\|}^2+s^2}+ s\) and simplifying, we see that \(f(s)\) tends to \(0\) as \(s\) tends to infinity. Thus we
-  can find \(s\) such that \(f(s) = r\). A simple geometric argument shows that the
-  disc with centre \(-is\) and radius \(s + r\) then contains the spectrum of \(a\), but
-  does not contain \(\phi(a)\). That is, \(\|a - is\| \leq r +s\) while \(|\phi(a) - is| > r +s\).
-  But now we can compute
-  \[|\phi(a - is)| = |\phi(a) - is\phi(1)| = |\phi(a) - is| > r +s,\]
-  since \(\phi(1) = 1\), and this contradicts \(\|\phi\| = 1\).\par
-  Now we let \(a\) be positive and show that \(\phi(a) \geq 0\). From Lemma~\ref{lemma:162},
-  we know that \(\|\|a\|1 -a\| \leq \|a\|\). Applying \(\phi\) to \(\|a\|1-a\) and using the facts
-  that \(\phi(1) = 1 = \|\phi\|\), we have
-  \[|\|a\| -\phi(a)| \leq \|a\|,\]
-  which implies that \(\phi(a) \geq 0\). We have shown that \(\phi\) is positive, as desired.
-\end{proof}
-\begin{lemma}
-  Let \(\phi\) be a positive linear functional on a unital \cstar\ \(A\).
-  \begin{enumerate}
-    \item For all \(a,b\) in \(A\), we have
-      \[|\phi(b^*a)|^2 \leq \phi(a^*a)\phi(b^*b).\]
-    \item For all \(a\) in \(A\), we have \(\phi(a^*) = \overline{\phi(a)}\).
-    \item \(\phi(1) = \|\phi\|\).
-    \item For all \(a,b\) in \(A\), we have
-      \[\phi(b^*a^*ab) \leq {\left\|a\right\|}^2\phi(b^*b).\]
-  \end{enumerate}
-\end{lemma}
-\begin{proof}
-  Let \(a,b\) be in \(A\). For any complex number \(\lambda\), we know that
-  \[0 \leq\phi({(\lambda a+b)}^*(\lambda a+b)) = |\lambda|^2\phi(a^*a)+ \overline{\lambda}\phi(a^*b) + \lambda \phi(b^*a) + \phi(b^*b).\]
-  The first and last terms are obviously positive, so the sum of the middle two
-  is real. Using \(b = 1\) and \(\lambda = i\) shows that the imaginary parts of \(\phi(a)\) and
-  \(\phi(a^*)\) are opposite, while \(b = 1\) and \(\lambda = 1\) shows the real parts of \(\phi(a)\) and
-  \(\phi(a^*)\) are equal. The second part follows.\par
-  Since the identity element of \(A\) has norm one, we have \(|\phi(1)| \leq \|\phi\|\) and
-  as \(1^*1 = 1\), \(\phi(1)\) is positive. From the equation above, and the second part
-  applied to \(b^*a\), we see that
-  \[-2 \Re(\lambda\phi(b^*a)) \leq |\lambda|^2\phi(a^*a) + \phi(b^*b).\]
-  If \(\phi(a^*a) = 0\), the fact that this holds for arbitrary \(\lambda\) means that \(\phi(b^*a) = 0\)
-  also. For \(\phi(a^*a)\ne 0\), choose \(z \in \mathbb{C}\) such that \(|z| = 1, z\phi(b^*a) = |\phi(b^*a)|\) and
-  using \(\lambda = -z{\phi(a^*a)}^{-1/2}{\phi(b^*b)}^{1/2}\) leads us to
-  \[|\phi(b^*a)| \leq {\phi(a^*a)}^{1/2}{\phi(b^*b)}^{1/2},\]
-  and the proof of the first statement is complete.\par
-  For the third part, \(\|1\| = 1\), so that \(|\phi(1)| \leq \|\phi\|\). Using \(b = 1\) in part 1,
-  we have
-  \[|\phi(a)| \leq {\phi(a^*a)}^{1/2}\phi(1)^{1/2} \leq {\|\phi\|}^{1/2} {\|a^*a\|}^{1/2}{\phi(1)}^{1/2} = \|\phi\| ^{1/2} \|a\|{\phi(1)}^{1/2} .\]
-  Taking supremum over all \(a\) of norm one, we get
-  \[\|\phi\| \leq {\|\phi\|}^{1/2}{\phi(1)}^{1/2}\]
-  and it follows that \(\|\phi\| \leq \phi(1)\). This completes the proof of part 3.\par
-  For the last part, we consider the functional \(\psi(c) = \phi(b^*cb)\), for any
-  \(c\) in \(A\). This is clearly another positive linear functional and so we have
-  \(\|\psi\| =\psi(1)=\phi(b^*b)\). Then we have
-  \[\phi(b^*a^*ab) = \psi(a^*a) \leq \|\psi\| \|a^*a\| = \phi(b^*b) \|a\|^2.\]
-\end{proof}
 \begin{theorem}\label{Petersen:333}
   Let \(A\) be a unital \cstar\ and let \(\phi\) be a state on \(A\).
 \begin{enumerate}
   \item The set
     \[N_\phi =\{a\in A|\phi(a^*a) = 0\}\]
     is a closed left ideal in \(A\).
-    \item The sesquilinear form \(< a+N_\phi,b+N_\phi >= \phi(b^*a)\) is well-defined and non
+    \item The sesquilinear form \(\langle a+N_\phi,b+N_\phi\rangle= \phi(b^*a)\) is well-defined and non
     degenerate on \(A/N_\phi\) and the completion of \(A/N_\phi\) is a Hilbert space,
     denoted \(\mathcal{H}_\phi\).
     \item The formula
@@ -2738,49 +2764,82 @@ with \(\|x+y\|\leq1\) such that \(\phi(x)>\|\phi\|-\epsilon\) and \(\psi(y)>\|\p
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-  The fact that \(N_\phi\) is closed follows easily from the fact that \(\phi\) is continuous. 
-  Next, suppose that \(a\) is in \(A\) and \(b\) is in \(N_\phi\). The fact that \(ab\) is in
-  \(N_\phi\) follows immediately from the last part of the last Lemma.\par
-  For the second part, it follows from part one of the last Lemma that
-  \(\phi(b^*a) = 0\) if either \(a\) or \(b\) is in \(N_\phi\) and so the sesquilinear form is well defined.
-  It is also clearly positive definite.\par
-  The fact that \(N_\phi\) is a left ideal means that, for any \(a\) in \(A\), the formula
-  given for \(\pi_\phi(a)\) yields a well-defined linear transformation on \(A/N_\phi\). The fact
-  that it is continuous (and hence extends to a bounded linear operator on \(\mathcal{H}_\phi\))
-  follows immediately from the last part of the last Lemma.\par
-  It is clear that \(\pi_\phi\) is linear and multiplicative. Let us check it preserves
-  adjoints. For \(a,b,c\) in \(A\), we have
-  \begin{align*}
-    <\pi_\phi(a^*)b +N_\phi,c+N_\phi > &= <a^*b+N_\phi,c+N_\phi >\\
-    &= \phi(c^*(a^*b)) = \phi({(ac)}^*b)\\
-    &= <b+N_\phi,ac+N_\phi >\\
-    &= <b+N_\phi,\pi_\phi(a)c+N_\phi >\\
-    &= <{\pi_\phi(a)}^*b+N_\phi,c+N_\phi >.
-  \end{align*}
-  Since this holds for arbitrary \(b\) and \(c\) in \(A\), we conclude that \(\pi_\phi(a^*) = {\pi_\phi(a)}^*\).\par
-  For the last part, if \(b\) is any element of \(A\), it is clear that
-  \[\pi_\phi(b)\xi_\phi = b \cdot 1 +N_\phi = b+N_\phi.\]
-  It follows then that \(\pi_\phi(A)\xi_\phi\) contains \(A/N_\phi\) and is therefore dense in \(\mathcal{H}_\phi\).\par
-  Finally, we compute
-  \[\|\xi_\phi\| = \|1+N_\phi\| ={\phi(1^*1)}^{1/2} ={\phi(1)}^{1/2} = 1.\]
+  Write \([a]=a+N_\phi\). By Theorem~\ref{Petersen:313},
+  \(\phi(b^*a)=0\) if \(a\) or \(b\) lies in \(N_\phi\).
+  In particular, if \(a,b\in N_\phi\) and \(s,t\in\mathbb C\), expansion
+  of \(\phi((sa+tb)^*(sa+tb))\) gives zero. Thus \(N_\phi\) is a linear
+  subspace. It is closed by continuity of \(a\mapsto\phi(a^*a)\), and
+  Lemma~\ref{lemma:PositiveMultiplicationBound} makes it a left ideal.
+
+  The same vanishing of mixed terms shows that
+  \(\langle[a],[b]\rangle=\phi(b^*a)\) is independent of representatives.
+  It is sesquilinear, conjugate symmetric and positive; its value on
+  \(([a],[a])\) vanishes exactly when \([a]=0\). Hence it is an inner
+  product, and its completion is a Hilbert space \(\mathcal H_\phi\).
+
+  The left-ideal property makes \(\pi_\phi(a)[b]=[ab]\) well-defined, and
+  \[
+    \|[ab]\|^2=\phi(b^*a^*ab)
+      \leq\|a\|^2\phi(b^*b)=\|a\|^2\|[b]\|^2.
+  \]
+  Thus it extends uniquely to a bounded operator of norm at most \(\|a\|\).
+  On the dense subspace \(A/N_\phi\),
+  \[
+   \pi_\phi(sa+tc)[b]=s[ab]+t[cb],\qquad
+   \pi_\phi(a)\pi_\phi(c)[b]=[acb]=\pi_\phi(ac)[b].
+  \]
+  These identities extend by continuity. For the adjoint,
+  \[
+    \langle\pi_\phi(a)[b],[c]\rangle
+      =\phi(c^*ab)=\langle[b],\pi_\phi(a^*)[c]\rangle,
+  \]
+  so \(\pi_\phi(a)^*=\pi_\phi(a^*)\). Finally
+  \(\pi_\phi(b)[1]=[b]\) proves cyclicity, and
+  \(\|[1]\|^2=\phi(1)=1\). In particular,
+  \(\phi(a)=\langle\pi_\phi(a)\xi_\phi,\xi_\phi\rangle\).
 \end{proof}
-\begin{definition}
+
+\begin{definition}\label{ch2:unit033}
   Let \(A\) be a unital \cstar\ and let \(\phi\) be a state on \(A\).
   The triple \((\mathcal{H}_\phi,\pi_\phi,\xi_\phi)\) is called the \textnormal{GNS representation} of \(\phi\).
 \end{definition}
-\begin{theorem}
+\begin{theorem}\label{thm:GNSUniqueness}
   Let \(A\) be a unital \cstar\ and suppose that \(\pi\) is a
   representation of \(A\) on the Hilbert space \(\mathcal{H}\) with cyclic vector, \(\xi\), of norm
   one. Then
-  \[\phi(a) =< \pi(a)\xi,\xi >,\]
+  \[\phi(a) =\langle \pi(a)\xi,\xi\rangle,\]
   for all \(a\) in \(A\), defines a state on \(A\). Moreover, the GNS representation of
   \(\phi\) is unitarily equivalent to \(\pi\) in the sense that there is a unitary operator
   \(u : \mathcal{H}\rightarrow \mathcal{H}_\phi\) satisfying \(u\pi(a)u^* = \pi_\phi(a)\), for all \(a\) in \(A\) and \(u\xi= \xi_\phi\).
 \end{theorem}
-We have shown a correspondence between states and cyclic representa
-tions. Under this, the irreducible representations are characterized by a nice
-geometric property, namely that they are extreme points among the set of
-states. Such points are often called \textit{pure states}.
+\begin{proof}
+  Cyclicity implies non-degeneracy, so \(\pi(1)=1\) by
+  Proposition~\ref{prop:NondegenerateUnital}. The vector functional is
+  positive, since \(\phi(a^*a)=\|\pi(a)\xi\|^2\), and \(\phi(1)=1\)
+  makes it a state by Proposition~\ref{Petersen:314}.
+  Following \cite[Proposition~3.3.7]{PGK79}, define
+  \[
+     u_0(\pi(a)\xi)=[a].
+  \]
+  The equality \(\|\pi(a)\xi\|^2=\phi(a^*a)=\|[a]\|^2\) shows that
+  this is well-defined and isometric. It is linear, its domain is dense
+  by cyclicity, and its range \(A/N_\phi\) is dense. It therefore extends
+  to a unitary \(u:\mathcal H\to\mathcal H_\phi\).
+  For \(a,b\in A\),
+  \(u\pi(a)\pi(b)\xi=[ab]=\pi_\phi(a)u\pi(b)\xi\).
+  Density proves the intertwining identity on \(\mathcal H\), and
+  \(u\xi=u\pi(1)\xi=[1]=\xi_\phi\).
+\end{proof}
+
+\begin{definition}\label{def:PureState}
+  A state is \textnormal{pure} if it is an extreme point of \(S(A)\).
+  Thus \(\phi=t\phi_0+(1-t)\phi_1\), with states \(\phi_i\) and
+  \(0<t<1\), forces \(\phi_0=\phi_1=\phi\).
+\end{definition}
+The next theorem identifies this convex-geometric property with
+irreducibility; compare \cite[Theorem~1.12.7]{IP19} and
+\cite[Theorem~3.13.2]{PGK79}.
+
 \begin{theorem}\label{theorem:1127}
   Let \(\phi\) be a state on the unital \cstar\ \(A\). The GNS
   representation \((\pi_\phi,\mathcal{H}_\phi)\) is irreducible if and only if \(\phi\) is not a non-trivial
@@ -2798,27 +2857,39 @@ states. Such points are often called \textit{pure states}.
     &= \|a+N_\phi\|^2 \|b+N_\phi\|^2.
   \end{align*}
   It follows that our sesquilinear form is well-defined on the quotient \(A/N_\phi\) and
-  also extends to one on \(\mathcal{H}_\phi\). Moreover, there exists a unique bounded positive
-  linear operator \(h\) on \(\mathcal{H}_\phi\) such that
-  \[t\phi_0(b^*a) = (a + N_\phi,b+N_\phi) =< h(a+N_\phi),b+N_\phi > .\]
+  extends continuously to \(\mathcal H_\phi\), and satisfies
+  \(0\leq(v,v)\leq\|v\|^2\). For fixed \(v\), apply Hilbert-space
+  Riesz representation (Theorem~\ref{thm:AppendixRieszHilbert}) to the
+  linear functional \(w\mapsto\overline{(v,w)}\). It gives a unique
+  vector \(hv\) with \((v,w)=\langle hv,w\rangle\).
+  Uniqueness makes \(v\mapsto hv\) linear; the form bound gives
+  \(\|hv\|\leq\|v\|\). Conjugate symmetry of the form implies \(h=h^*\),
+  and \(\langle hv,v\rangle\geq0\) makes \(h\) positive. To check the
+  latter assertion in the spectral sense, for every \(s>0\) we have
+  \(\|(h+s1)v\|\geq s\|v\|\). Thus \(h+s1\) has closed range and
+  zero kernel; its range is dense because its orthogonal complement is
+  \(\ker(h+s1)^*=\{0\}\). Its inverse is bounded by \(1/s\).
+  Hence no negative real number is in the spectrum of the self-adjoint
+  operator \(h\), and the positivity criterion from Chapter~1 applies. Thus
+  \[t\phi_0(b^*a) = (a + N_\phi,b+N_\phi) =\langle h(a+N_\phi),b+N_\phi\rangle .\]
   We will show that \(h\) is not a scalar multiple of the identity and commutes
   with \(\pi_\phi(a)\), for all \(a\) in \(A\). It will then follow from Proposition~\ref{prop:111112} that
   \(\pi_\phi\) is not irreducible.\par
-  If \(h\) is a multiple of the identity, then using \(b = 1\) in the formula above,
-  we see that \(\phi\) is a multiple of \(\phi_0\). As both are states and take the same value
-  at the unit, they are then equal. Since \(\phi = t\phi_0 + {(1 - t)}\phi_1\), we also have
+  If \(h=c1\), setting \(a=b=1\) gives \(c=t\).
+  Setting only \(b=1\) then gives \(t\phi_0(a)=t\phi(a)\) for every \(a\),
+  so \(\phi_0=\phi\). Since \(\phi = t\phi_0 + {(1 - t)}\phi_1\), we also have
   \(\phi_1 = \phi\), and this is a contradiction.\par
   Now, let \(a,b,c\) be in \(A\). We have
   \begin{align*}
-    <\pi_\phi(a)h(b +N_\phi),c+N_\phi > &= <h(b+N_\phi),{\pi_\phi(a)}^*(c+N_\phi) >\\
-    &= <h(b+N_\phi),a^*c+N_\phi >\\
+    \langle \pi_\phi(a)h(b +N_\phi),c+N_\phi\rangle &= \langle h(b+N_\phi),{\pi_\phi(a)}^*(c+N_\phi)\rangle\\
+    &= \langle h(b+N_\phi),a^*c+N_\phi\rangle\\
     &= t\phi_0({(a^*c)}^*b)\\
     &= t\phi_0(c^*ab)\\
-    &= <h(ab+N_\phi),c+N_\phi >\\
-    &= <h\pi_\phi(a)(b+N_\phi),c+N_\phi > .
+    &= \langle h(ab+N_\phi),c+N_\phi\rangle\\
+    &= \langle h\pi_\phi(a)(b+N_\phi),c+N_\phi\rangle .
   \end{align*}
   As this equality holds on a dense set of pairs of vectors \(b + N_\phi,c + N_\phi\), we
-  conclude that \(\pi_\phi(a)h = h\pi_\phi(a)\). This completes the proof.\par
+  conclude that \(\pi_\phi(a)h = h\pi_\phi(a)\). This proves the first implication.\par
   In the other direction, suppose that \(\pi_\phi\) is reducible. That is, we may find
   a non-trivial invariant subspace \(\mathcal{N} \subset \mathcal{H}_\phi\). Write \(\xi_\phi = \xi_0 + \xi_1\), where \(\xi_0\) is in
   \(\mathcal{N}\) and \(\xi_1\) is orthogonal to \(\mathcal{N}\). We claim that neither is zero, for if \(\xi_1 = 0\),
@@ -2826,14 +2897,14 @@ states. Such points are often called \textit{pure states}.
   contained in \(\mathcal{N}\). On the other hand, since \(\xi_\phi\) is cyclic, this subspace must be
   dense in \(\mathcal{H}_\phi\) which is a contradiction. The other case is similar.\par
   Define
-  \[\phi_i(a) = \|\xi_i\|^{-2} < \pi_\phi(a)\xi_i,\xi_i >,\]
+  \[\phi_i(a) = \|\xi_i\|^{-2} \langle \pi_\phi(a)\xi_i,\xi_i\rangle,\]
   for \(a\) in \(A\) and \(i = 0,1\). Then \(\phi_0\) and \(\phi_1\) are states on \(A\). We also claim that
   \(\phi = \|\xi_0\|^2\phi_0+\|\xi_1\|^2\phi_1\). To see this, we have
   \begin{align*}
-    \phi(a) =& <\pi_\phi(a)\xi_\phi,\xi_\phi >\\
-    =& <\pi_\phi(a)(\xi_0 +\xi_1),(\xi_0 +\xi_1) >\\
-    =& <\pi_\phi(a)\xi_0,\xi_0 > + < \pi_\phi(a)\xi_1,\xi_0 >+<\pi_\phi(a)\xi_0,\xi_1 > + < \pi_\phi(a)\xi_1,\xi_1 >\\
-    =& \|\xi_0\|^2\phi_0(a)+ <\pi_\phi(a)\xi_1,\xi_0 >+<\pi_\phi(a)\xi_0,\xi_1 > +\|\xi_1\|^2\phi_1(a).
+    \phi(a) =& \langle \pi_\phi(a)\xi_\phi,\xi_\phi\rangle\\
+    =& \langle \pi_\phi(a)(\xi_0 +\xi_1),(\xi_0 +\xi_1)\rangle\\
+    =& \langle \pi_\phi(a)\xi_0,\xi_0\rangle + \langle \pi_\phi(a)\xi_1,\xi_0\rangle+\langle \pi_\phi(a)\xi_0,\xi_1\rangle + \langle \pi_\phi(a)\xi_1,\xi_1\rangle\\
+    =& \|\xi_0\|^2\phi_0(a)+ \langle \pi_\phi(a)\xi_1,\xi_0\rangle+\langle \pi_\phi(a)\xi_0,\xi_1\rangle +\|\xi_1\|^2\phi_1(a).
   \end{align*}
   The two central terms are both zero since \(\mathcal{N}\) and \(\mathcal{N}^\perp \) are both invariant
   under \(\pi_\phi(a)\) and \(\xi_0\) is in the former and \(\xi_1\) is in the latter.\par
@@ -2844,14 +2915,14 @@ states. Such points are often called \textit{pure states}.
   \[\|\pi_\phi(a)\xi_0 - \xi_0\| , \|\pi_\phi(a)\xi_1\| < 2^{-1}C.\]
   Then we have
   \begin{align*}
-    |\phi_0(a) - 1| &\leq | \|\xi_0\|^{-2} < \pi_\phi(a)\xi_0,\xi_0 > -\|\xi_0\|^{-2} < \xi_0,\xi_0 > |\\
+    |\phi_0(a) - 1| &\leq | \|\xi_0\|^{-2} \langle \pi_\phi(a)\xi_0,\xi_0\rangle -\|\xi_0\|^{-2} \langle \xi_0,\xi_0\rangle |\\
     &\leq \|\xi_0\|^{-2} \|\pi_\phi(a)\xi_0-\xi_0\| \|\xi_0\|\\
     &< \frac{C}{2\|\xi_0\|}\\
     &\leq 2^{-1}.
   \end{align*}
   We also have
   \begin{align*}
-    |\phi_1(a)| &\leq | \|\xi_1\|^{-2} < \pi_\phi(a)\xi_1,\xi_1 > |\\
+    |\phi_1(a)| &\leq | \|\xi_1\|^{-2} \langle \pi_\phi(a)\xi_1,\xi_1\rangle |\\
     &\leq \|\xi_1\|^{-2} \|\pi_\phi(a)\xi_1\| \|\xi_1\|\\
     &<  \frac{C}{{2\|\xi_1\|}}\\
     &\leq 2^{-1}.
@@ -2869,7 +2940,7 @@ states. Such points are often called \textit{pure states}.
   via \(\phi \rightarrow \phi(a)\) and that \(\operatorname{spec}(a)\) is a compact subset of the real numbers.
   Choose \(\phi_0\) in \(\mathcal{M}(B)\) such that \(|\phi_0(a)| = \sup\{|x| | x \in \operatorname{spec}(a)\} = \|a\|\), and put
   \(\lambda_0=\phi_0(a)\). Of course, \(\phi_0(1)=1\) and \(\lambda_0\in\{-\|a\|,\|a\|\}\).\par
-  By the Hahn-Banach Theorem, \(\phi_0\) has an extension \(\phi\) to \(A\) such that \(\|\phi\|=\|\phi_0\|=1\). Since
+  By the Hahn--Banach Theorem, \(\phi_0\) has an extension \(\phi\) to \(A\) such that \(\|\phi\|=\|\phi_0\|=1\). Since
   \(\phi(1)=\phi_0(1)=1\), Proposition~\ref{prop:1122} shows that \(\phi\) is a state. Consequently, the set
   \[
     F=\{\psi\in S(A)\mid\psi(a)=\lambda_0\}
@@ -2882,9 +2953,10 @@ states. Such points are often called \textit{pure states}.
   \]
   forces \(\psi_1(a)=\psi_2(a)=\|a\|\). The case \(\lambda_0=-\|a\|\) is analogous, using \(\psi_j(a)\geq-\|a\|\).
   Thus \(\psi_1,\psi_2\in F\), proving the claim.\par
-  By the Krein-Milman theorem, \(F\) has an extreme point \(\psi\). Since \(F\) is a face of \(S(A)\), \(\psi\) is also an extreme point
-  of \(S(A)\), hence a pure state. Theorem~\ref{theorem:1127} therefore implies that its GNS representation \(\pi_\psi\) is irreducible;
-  see also \cite[Section 7.2]{NachtergaeleSims2016}. Finally,
+  By the Krein--Milman theorem (Theorem~\ref{thm:AppendixKreinMilman}), \(F\) has an extreme point \(\psi\). Since \(F\) is a face of \(S(A)\), \(\psi\) is also an extreme point
+  of \(S(A)\): any nontrivial convex decomposition in \(S(A)\) has both
+  terms in \(F\), where extremality forces equality. Thus \(\psi\) is pure. Theorem~\ref{theorem:1127} therefore implies that its GNS representation \(\pi_\psi\) is irreducible;
+  see also \cite[Theorem~3.13.2]{PGK79}. Finally,
   \[
     \|\pi_\psi(a)\|\geq
     |\langle\pi_\psi(a)\xi_\psi,\xi_\psi\rangle|
@@ -2902,12 +2974,19 @@ states. Such points are often called \textit{pure states}.
   \(\|\pi_a(a^*a)\| = \|a^*a\| \). Of course, it follows that \(\|\pi_a(a)\| = \|a\| \), as well. We
   finally take the direct sum over all \(a\) in the unit ball of \(A\) of the representations
   \(\pi_a\). It follows that this representation is isometric and we are done by letting
-  \(B\) denote its range.
-\end{proof} 
-\begin{remark}
-  The previous theorem can be proved also for non-unital \cstars\ via unitization.
+  \(B\) denote its range. The range is norm closed because \(A\) is complete
+  and the representation is isometric.
+\end{proof}
+\begin{remark}\label{ch2:unit039}
+  For non-unital \(A\), apply Theorem~\ref{theorem:1128} to \(\widetilde A\)
+  and restrict the resulting isometric representation to \(A\). Its image
+  is again closed. If a non-degenerate realization is needed, restrict
+  further to the non-degenerate summand of
+  Theorem~\ref{thm:NondegenerateDecomposition}. This preserves faithfulness:
+  an element acting as zero there already acts as zero on the complementary
+  zero summand, and hence is zero in \(A\).
 \end{remark}
-\begin{exercise}
+\begin{exercise}\label{ch2:unit040}
   Let \(X\) be a compact, Hausdorff space and let \(A = C(X)\).
   The Riesz--Markov--Kakutani theorem
   (Theorem~\ref{thm:AppendixRieszMarkov}) states that every continuous linear functional \(\phi\) on \(A\)
@@ -2921,15 +3000,170 @@ states. Such points are often called \textit{pure states}.
     \item Prove that \(N_\phi\) is also the kernel of \(\pi_\phi\).
   \end{enumerate}
 \end{exercise}
-\begin{exercise}
+\begin{exercise}\label{ch2:unit041}
   Let \(A = M_N(\mathbb{C})\) and let \(\tau\) be the trace of Theorem~\ref{theorem:1103}.
-  Let \(\pi\) be the obvious representation of \(A\) on \(\mathbb{C}^N: \pi(a)\xi = a\xi\). Describe the
+  Let \(\pi\) be the obvious representation of \(A\) on \(\mathbb{C}^N\), given by \(\pi(a)\xi=a\xi\). Describe the
   relationship between \(\pi\) and \(\pi_\tau\). (More explicitly, describe \(\pi_\tau\) in terms of \(\pi\),
   up to unitary equivalence. Hint: let \(\{\xi_1,\xi_2,\ldots,\xi_N\}\) be an orthonormal basis
   for \(\mathbb{C}^N\). First observing that \(\tau\) is faithful, what is \(N_\tau\)? Then use the fact
   that \(\{\xi_i \otimes \xi^*_j | 1 \leq i,j \leq N\}\) is a linear basis for \(A\). Can you find invariant
-  subspaces for \(\pi_\tau\)?)
+  subspaces for \(\pi_\tau\)? Here \(\xi_j^*\) denotes the linear functional
+  \(\eta\mapsto\langle\eta,\xi_j\rangle\), so
+  \((\xi_i\otimes\xi_j^*)\eta=\langle\eta,\xi_j\rangle\xi_i\).)
 \end{exercise}
+
+\section{Multipliers}\label{section:centralizers}
+A non-unital algebra can still have operators that multiply it into
+itself on either side. We follow \cite[Section~3.12]{PGK79} and prove that
+these operators have a description independent of a faithful non-degenerate
+representation. Such a representation is available from the preceding
+section. The weak-operator topology and its compact balls are described in
+Appendix~A, Proposition~\ref{prop:AppendixWOTCompactBall}.
+
+For \(A\subseteq\mathcal B(\mathcal H)\), its \textnormal{commutant} is
+\(A'=\{T\in\mathcal B(\mathcal H):Ta=aT\text{ for every }a\in A\}\),
+and its \textnormal{bicommutant} is \(A''=(A')'\).
+Both contain the identity. When \(A\) is self-adjoint, so are \(A'\) and
+\(A''\). Both are weak-operator closed, because multiplication by a fixed
+operator is weak-operator continuous. This notation does not denote the
+Banach bidual. Non-degeneracy means
+\(\overline{\operatorname{span}(A\mathcal H)}=\mathcal H\), by
+Theorem~\ref{thm:NondegenerateDecomposition}.
+
+\begin{definition}\label{ch2:unit042}
+  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
+  We say that an operator \(x\) in \(\mathcal{B}(\mathcal{H})\) is a \textnormal{left} (respectively, \textnormal{right})
+   \textnormal{multiplier} for \(A\) if \(xA\subset A\) (respectively, \(Ax\subset A\)).
+   We say that \(x\) is a \textnormal{two-sided multiplier} (or just a \textnormal{multiplier}) if \(x\) is both
+   a left and right multiplier. We say that \(x\) is a \textnormal{quasimultiplier} if \(AxA\subset A\).
+\end{definition}
+
+All four kinds of multiplier belong to \(A''\). Indeed, every left or
+right multiplier is a quasimultiplier. If \(x\) is a quasimultiplier,
+\(T\in A'\), and \(a,b\in A\), then
+\[
+ a(xT-Tx)b=axbT-Taxb=0.
+\]
+Here we commuted \(T\) past \(a,b\) and then used \(axb\in A\).
+Density of \(A\mathcal H\), first on the left and then on the right,
+forces \(xT=Tx\). If \(A\) contains the identity of \(\mathcal B(\mathcal H)\),
+every quasimultiplier is already in \(A\), by taking \(a=b=1\).
+To remove dependence on the concrete representation we use centralizers.
+
+\begin{definition}\label{ch2:unit043}
+  A linear map \(\rho:A\rightarrow A\) is called a \textnormal{left} (respectively, \textnormal{right})
+   \textnormal{centralizer} if \(\rho(xy)=\rho(x)y\) (respectively \(\rho(xy)=x\rho(y)\)) for all \(x\) and \(y\)
+   in \(A\). A \textnormal{double centralizer} is a pair \((\rho_1,\rho_2)\) consisting of a right and a left centralizer such that
+   \(\rho_1(x)y=x\rho_2(y)\) for all \(x\) and \(y\) in \(A\). A \textnormal{quasicentralizer} is a bilinear map \(\rho:A\times A\rightarrow A\)
+   such that, for each fixed \(x\) in \(A\), the map \(\rho(x,\cdot)\) is a left centralizer, and the map \(\rho(\cdot,x)\) is a right centralizer.
+\end{definition}
+\begin{lemma}\label{Petersen:3122}
+  Each left or right centralizer, and each quasicentralizer of a \cstar\ \(A\) is bounded.
+\end{lemma}
+\begin{proof}
+  Let \(\rho\) be a left centralizer of \(A\). If \(\rho\) was not bounded, then we could find
+  \(x_n\) in \(A\) with \(\|x_n\|<1/n\) but \(\|\rho(x_n)\|>n\).
+  The series \(a=\sum_nx_nx_n^*\) converges in norm, since
+  \(\sum_n\|x_n\|^2<\infty\). Apply Proposition~\ref{Petersen:145}
+  to \(x_n^*\), using \(x_nx_n^*\leq a\) and exponent \(1/3\),
+  and then take adjoints. This gives an element \(u_n\)
+  in \(A\) with \(\|u_n\|\leq\|a^{1/6}\|\) such that \(x_n=a^{1/3}u_n\), but then
+  \[
+    \|\rho(x_n)\|=\|\rho(a^{1/3})u_n\|\leq\|\rho(a^{1/3})\|\|a^{1/6}\|,
+  \]
+  a contradiction. Thus every left centralizer is bounded. If \(\rho\) is a right centralizer, then
+  \(\rho^\sharp(x)=\rho(x^*)^*\) is a left centralizer; hence \(\rho^\sharp\), and therefore \(\rho\), is bounded.
+  If \(\rho(\cdot,\cdot)\) is a quasicentralizer of \(A\), then for each
+  \(x\) in \(A^1\), the left centralizer \(\rho(x,\cdot)\) is a bounded map, say \(\|\rho(x,\cdot)\|=\lambda_x\), from the above.
+  However, for a fixed \(y\) in \(A\), the right centralizer \(\rho(\cdot,y)\) is also bounded.
+  It follows from the uniform boundedness theorem
+  (Theorem~\ref{thm:AppendixUniformBoundedness}) that the set
+  \(\{\lambda_x:x\in A^1\}\) is bounded.
+  Consequently, \(\rho(\cdot,\cdot)\) is a bounded map on \(A\times A\).
+\end{proof}
+\begin{proposition}\label{Petersen:3123}
+  Let \(A\) be a nondegenerate \(C^*\)-subalgebra of \(\mathcal{B}(\mathcal{H})\).
+  Then there is a bijective correspondence between left (respectively right, double, and quasi-)
+  centralizers of \(A\) and left (respectively right, two-sided, and quasi-) multipliers of \(A\) in \(A''\).
+\end{proposition}
+\begin{proof}
+  For a left centralizer \(\rho\), Lemma~\ref{Petersen:3122} makes
+  \((\rho(u_\iota))\) bounded, where \((u_\iota)\) is an approximate unit
+  of \(A\). Proposition~\ref{prop:AppendixWOTCompactBall} gives a subnet
+  converging in the weak-operator topology to \(x\in A''\).
+  For \(y\in A\), along this subnet,
+  \[
+   \rho(u_\iota)y=\rho(u_\iota y)\longrightarrow\rho(y)
+     \quad\hbox{in norm},\qquad
+   \rho(u_\iota)y\longrightarrow xy
+     \quad\hbox{weakly as operators}.
+  \]
+  Thus \(xy=\rho(y)\), so \(x\) is the desired left multiplier.
+  If \((x-z)y=0\) for all \(y\in A\), density of \(A\mathcal H\)
+  gives \(x=z\). Conversely, \(y\mapsto xy\) is a left centralizer
+  for every left multiplier \(x\).
+
+  For a right centralizer \(\rho\), the left centralizer
+  \(\rho^\sharp(y)=\rho(y^*)^*\) has the form \(zy\). Taking adjoints
+  gives \(\rho(y)=yz^*\), proving existence and uniqueness on the right.
+  For a double centralizer \((\rho_1,\rho_2)\), let the corresponding
+  right and left multipliers be \(x_1,x_2\). Its defining identity says
+  \[
+    yx_1z=\rho_1(y)z=y\rho_2(z)=yx_2z\qquad(y,z\in A).
+  \]
+  If an operator \(T\) satisfies \(yTz=0\) for all \(y,z\in A\), then
+  \(Tz\xi\) is orthogonal to every \(y^*\eta\). Density gives
+  \(Tz\xi=0\), and a second use of density gives \(T=0\).
+  Apply this to \(T=x_1-x_2\); the common operator is two-sided.
+  Conversely, multiplication on both sides by such an operator satisfies
+  the double-centralizer identity.
+
+  Finally, a quasicentralizer \(\rho\) is bounded by
+  Lemma~\ref{Petersen:3122}. Choose a weak-operator convergent subnet
+  of \(\rho(u_\iota,u_\iota)\), with limit \(x\in A''\).
+  Its two centralizer identities give
+  \[
+    y\rho(u_\iota,u_\iota)z=\rho(yu_\iota,u_\iota z)
+        \longrightarrow\rho(y,z)\quad\hbox{in norm}.
+  \]
+  The weak-operator limit on the left is \(yxz\), hence
+  \(\rho(y,z)=yxz\in A\). Uniqueness follows from the preceding
+  two-sided density argument. Conversely, \((y,z)\mapsto yxz\) is a
+  quasicentralizer for every quasimultiplier \(x\).
+\end{proof}
+
+\begin{proposition}\label{prop:MultiplierAlgebra}
+  Let \(A\neq\{0\}\) be represented faithfully and non-degenerately.
+  The two-sided multipliers form a unital \cstar\
+  \[
+    M(A)=\{x\in\mathcal B(\mathcal H):xA\subseteq A,\ Ax\subseteq A\},
+  \]
+  containing \(A\) as an essential closed ideal: \(xA=0\), for \(x\in M(A)\),
+  implies \(x=0\). Its isomorphism class is independent of the faithful
+  non-degenerate realization of \(A\).
+\end{proposition}
+\begin{proof}
+  Sums, scalar multiples and products preserve the two inclusion conditions.
+  Taking adjoints interchanges them, the identity satisfies both, and norm
+  limits preserve them because \(A\) is closed. Thus \(M(A)\) is a unital
+  norm-closed *-subalgebra of \(\mathcal B(\mathcal H)\), and the defining
+  conditions make \(A\) an ideal. Essentiality follows from density of
+  \(A\mathcal H\).
+
+  In the correspondence of Proposition~\ref{Petersen:3123}, write
+  \(R_x(a)=ax\), \(L_x(a)=xa\). The product \(xy\) corresponds to
+  \((R_y\circ R_x,L_x\circ L_y)\); the adjoint corresponds to
+  \[
+    R_{x^*}(a)=L_x(a^*)^*,\qquad L_{x^*}(a)=R_x(a^*)^*.
+  \]
+  These formulas, and componentwise addition, involve only \(A\).
+  Consequently the bijections from two faithful non-degenerate realizations
+  to double centralizers give a unital *-isomorphism between their multiplier
+  algebras. It is isometric by the norm theorem for *-isomorphisms from
+  Chapter~1. Under it the element \(a\in A\) corresponds in either realization
+  to multiplication by that same element. This is the intrinsic multiplier
+  algebra of \cite[Sections~3.12.3--3.12.4]{PGK79}.
+\end{proof}
 
 \chapter{Group \texorpdfstring{\(C^*\)-algebras}{C*algebras}}
 Group \cstars\ translate the algebraic structure of a group into operator
@@ -52637,6 +52871,49 @@ Its values need not be nonnegative.
   Taking the infimum and then using \(f\) proves the supremum formula.
 \end{proof}
 
+\begin{definition}\label{def:AppendixConvexGeometry}
+  The convex hull \(\operatorname{Conv}(S)\) of a subset of a real vector
+  space consists of its finite convex combinations. A point \(x\) of a
+  convex set \(K\) is \textnormal{extreme} if
+  \(x=ty+(1-t)z\), \(y,z\in K\), \(0<t<1\), implies \(y=z=x\).
+  A convex subset \(F\subseteq K\) is a \textnormal{face} if any such
+  combination belonging to \(F\) has both \(y,z\in F\).
+\end{definition}
+
+The following two general convexity theorems are stated as prerequisites.
+They are the locally convex separation theorem and the Krein--Milman theorem
+of \cite[Corollary~IV.3.10 and Theorem~V.7.4]{Conway1990}.
+
+\begin{theorem}[Separation of a point and a closed convex set]
+  \label{thm:AppendixConvexSeparation}
+  Let \(E\) be a real locally convex Hausdorff space, \(K\subset E\) a
+  nonempty closed convex set, and \(x\notin K\). There is a continuous
+  real-linear functional \(f\) and \(\alpha\in\mathbb R\) such that
+  \(f(y)\leq\alpha<f(x)\) for every \(y\in K\).
+\end{theorem}
+
+\begin{theorem}[Krein--Milman]\label{thm:AppendixKreinMilman}
+  Every nonempty compact convex subset \(K\) of a locally convex Hausdorff
+  space has extreme points and is the closed convex hull of those points.
+\end{theorem}
+
+\begin{lemma}\label{lemma:AppendixWeakStarDual}
+  If \(X\) is a real normed space, every continuous real-linear functional
+  on \((X^*,\sigma(X^*,X))\) has the form \(\phi\mapsto\phi(x)\)
+  for some \(x\in X\).
+\end{lemma}
+\begin{proof}
+  Continuity at zero supplies \(x_1,\ldots,x_n\in X\) and \(\epsilon>0\)
+  such that \(|F(\phi)|<1\) whenever \(|\phi(x_i)|<\epsilon\) for all \(i\).
+  If all \(\phi(x_i)\) vanish, scalar multiplication forces \(F(\phi)=0\).
+  Thus \(F\) factors through the image in \(\mathbb R^n\) of
+  \(\phi\mapsto(\phi(x_1),\ldots,\phi(x_n))\). Extend the resulting linear
+  functional on that finite-dimensional image to \(\mathbb R^n\), and write
+  it as \(\sum_i c_i t_i\). Then \(F(\phi)=\phi(\sum_i c_ix_i)\).
+  Conversely, every evaluation is continuous by definition of the weak-star
+  topology.
+\end{proof}
+
 \section{Baire category and its consequences}
 
 The nested-ball argument below is the complete-metric case of
@@ -53061,6 +53338,26 @@ convergence.  Neither converse holds in infinite dimension.
   continuity of adjoints.  For the unilateral shift, \((S^*)^n\to0\)
   strongly while \(S^n\) does not converge strongly to zero, which proves the last
   warning.
+\end{proof}
+
+\begin{proposition}\label{prop:AppendixWOTCompactBall}
+  For every Hilbert space \(H\), the closed unit ball of \(\mathcal B(H)\)
+  is compact in the weak-operator topology.
+\end{proposition}
+\begin{proof}
+  The compactness assertion is recorded in \cite[Section~2.1.2]{PGK79}.
+  Here is its matrix-coefficient proof. Embed the ball in the product of closed discs
+  \[
+    \prod_{x,y\in H}\{z\in\mathbb C:|z|\leq\|x\|\|y\|\}
+  \]
+  by \(T\mapsto(\langle Tx,y\rangle)_{x,y}\). The product is compact by
+  Tychonoff's theorem, and the induced topology is exactly the weak-operator
+  topology. A point in the closure of the image defines a sesquilinear form
+  \(b(x,y)\), linear in \(x\), with \(|b(x,y)|\leq\|x\|\|y\|\), since
+  these identities and inequalities are preserved by coordinate limits.
+  Hilbert-space Riesz representation gives \(Tx\) with
+  \(b(x,y)=\langle Tx,y\rangle\). Uniqueness makes \(T\) linear and the
+  bound gives \(\|T\|\leq1\). Hence the image is closed and compact.
 \end{proof}
 
 The weak-operator topology on \(\mathcal B(H)\) is no stronger than the
