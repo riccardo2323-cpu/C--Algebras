@@ -66,8 +66,29 @@ units and 48 proof environments, on PDF pages 71--105; the full build has
 The following Chapter 3 findings describe the superseded source, not the
 corrected text. A new audit report was waived by the author.
 
-Chapter 4 remains `NEEDS EXPANSION / VERIFICATION`: its coefficient-algebra
-version does not follow merely by citing the group-specific GNS proof.
+## Chapter 4 complete audit
+
+Source `44b0a1c`, TeX blob `de5eeb20cca3cc156d17e1a8af8e2b9d914de55c`.
+Status: `OPEN / NEEDS EXPANSION`, with local `FALSE / COUNTEREXAMPLE`
+findings. See `AUDIT_CAPITOLO_4.md` for the complete 39-unit inventory,
+source comparisons, PDF locators and counterexamples. No TeX correction
+was made during this audit.
+
+- Proposition 4.4.2 needs nondegeneracy in its correspondence statement.
+- The first inclusion in Theorem 4.4.4 is false for the explicitly defined
+  set of point unitaries; the report gives the example A=C, G=T.
+- Proposition 4.4.6 requires the coefficient-algebra L1(G,A) GNS argument;
+  the corrected group-specific Chapter 3 proof does not supply it directly.
+- Theorem 4.5.5 has a false vector-state density step (M2 counterexample).
+  The theorem itself is standard; amplification/convexification is needed.
+- Multiplier extensions, state topology, compactly supported coefficients,
+  tensor products and Fourier prerequisites require the recorded expansions.
+- The stable-isomorphism addendum to Theorem 4.7.2 needs a separability
+  qualification; the main Takai formula is not refuted.
+
+The chapter's downstream uses in the rotation-algebra construction and
+the Thom/Pimsner--Voiculescu argument were checked for these interfaces;
+this does not constitute a fresh audit of those later chapters.
 
 ## Historical Chapter 3 interface: GNS on L1(G)
 

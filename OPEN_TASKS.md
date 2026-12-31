@@ -10,6 +10,20 @@ remains authoritative.
 
 ## Current audit status
 
+- Source `44b0a1c` (TeX blob `de5eeb20cca3cc156d17e1a8af8e2b9d914de55c`):
+  Chapter 4 audit completed, with findings in `AUDIT_CAPITOLO_4.md`.
+  All 39 numbered units, 27 proofs and intervening text were checked,
+  pp. 107--129 of the 885-page build, against Pedersen, Williams,
+  Davidson and Folland. The TeX was not edited. Priorities are the missing
+  nondegeneracy hypothesis, the false norm-closed point-unitary inclusion,
+  the coefficient-algebra GNS argument, the false vector-state density
+  step, and the Fourier prerequisites for Takai. Corrections and their
+  subsequent verification are still pending. The report distinguishes
+  source-inherited defects from transcription errors. Williams's official
+  draft 3.1 (2006) is now in Biblio; it is not labelled as the 2007 edition.
+  The preceding Chapter 3 corrective review supersedes the older Chapter 3
+  entries below; its current status is recorded in PROOF_OBLIGATIONS.md.
+
 - Source `6ac81d6`: final Chapter 2 follow-up fixes the scalar-first
   unitization coordinates, standardizes self-adjoint subscripts and English,
   and adds Corollary 2.4.4 (non-unital GNS), with its full proof from the
