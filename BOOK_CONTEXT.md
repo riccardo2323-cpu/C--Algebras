@@ -23,14 +23,17 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Chapter 6 has a complete audit with findings, recorded in
-`AUDIT_CAPITOLO_6.md`, against source/PDF `81f369e`. All 29 numbered units,
-three exercises and intervening text on pp. 143--155 were read and compared
-with Rordam--Larsen--Laustsen Chapter 2 and the cited Blackadar results.
-The chapter is not yet corrected: C6-01--C6-10 distinguish the false
-unnormalized Banach-algebra bound, missing internal exercise dependencies,
-the truncated second counterexample, and local definition/convention/proof
-and editorial issues. TeX and the 893-page PDF remain unchanged.
+Chapter 6 is corrected and rechecked in source `0544ee7`. All C6-01--C6-10
+findings are closed; `AUDIT_CAPITOLO_6.md` records the corrected 29-unit
+inventory on pp. 143--156. Rordam--Larsen--Laustsen Chapter 2 remains the
+primary source. Necessary exercises now have full internal proofs, and
+the nonunital spectral and stabilization interfaces are explicit.
+The unproved second counterexample was removed from the announced scope;
+the first is proved, recalling the unilateral shift already constructed.
+The downstream homotopy argument in Proposition 7.1.8 and references in
+Chapters 7, 8 and 10 were corrected. The full 893-page build is clean.
+The author's deletions of old audit files 3--5 were preserved; those reports
+remain available in Git history, for example at `a746f82`.
 
 Chapter 5 was corrected and rechecked in source `3affec0`, with all
 C5-01--C5-05 findings closed in `AUDIT_CAPITOLO_5.md`. Its 16 numbered

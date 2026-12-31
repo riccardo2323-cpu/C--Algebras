@@ -10,15 +10,15 @@ remains authoritative.
 
 ## Current audit status
 
-- Chapter 6: **COMPLETE AUDIT WITH FINDINGS**, source/PDF `81f369e`,
-  TeX blob `50c46773945303b32ed5e61d1b199467613675e1`.
-  `AUDIT_CAPITOLO_6.md` covers all 29 numbered units and intervening text,
-  pp. 143--155, against Rordam--Larsen--Laustsen Chapter 2 and the cited
-  Blackadar results. C6-01--C6-10 remain open: the Banach-algebra Neumann
-  bound lacks normalization; necessary exercises need proofs; one announced
-  counterexample is absent; conventions, definitions and elementary proof
-  expansions need attention. One downstream homotopy subscript is missing.
-  No TeX or PDF change is included. Next step: authorized Chapter 6 fixes.
+- Chapter 6: **CORRECTED AND RECHECKED**, source/PDF `0544ee7`,
+  TeX blob `f8684347f1cd915d60d240969252aa0cf8ae2328`.
+  All C6-01--C6-10 findings are closed in `AUDIT_CAPITOLO_6.md`, with
+  current PDF numbers and source locators for all 29 units, pp. 143--156.
+  Necessary exercises are now proved results. The unproved second
+  counterexample was removed from the claims, not silently treated as proved.
+  Full 893-page compilation and visual review completed without LaTeX
+  warnings or box diagnostics. Next audit: Chapter 7, when requested.
+  Author-deleted audit reports 3--5 remain in Git history (`a746f82`).
 
 - Chapter 5: **CORRECTED AND RECHECKED**, source/PDF `3affec0`,
   TeX blob `50c46773945303b32ed5e61d1b199467613675e1`.

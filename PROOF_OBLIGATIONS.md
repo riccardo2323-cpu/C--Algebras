@@ -161,26 +161,23 @@ openings were adjusted and the updated 893-page build is clean.
 
 ## Chapter 6 audit obligations
 
-Status: `NEEDS EXPANSION / LOCAL CORRECTIONS`, source `81f369e`.
-The complete 29-unit audit is `AUDIT_CAPITOLO_6.md`; no Chapter 6 corrections
-have yet been applied.
+Status: `PROVED / SOURCE-VERIFIED WITH EXPLICIT SCOPE`, source `0544ee7`.
+The complete corrected inventory and checks are in `AUDIT_CAPITOLO_6.md`.
 
-- C6-01: Lemma 6.1.12's inverse-norm bound is `FALSE` for the stated
-  unnormalized unital Banach algebras. Restore the source's C*-hypothesis
-  or add unit normalization. Subsequent C*-applications remain valid.
-- C6-02--C6-03: partial-isometry identities, the orthogonal-sum calculation
-  and the finite-dimensional rank classification must have internal proofs
-  before their necessary uses, rather than only exercise references.
-- C6-04: Example 6.2.9 proves only one of its two announced counterexamples.
-  Restrict the claim or supply the second construction and its dependencies.
-- C6-05--C6-07: specify the spectral ambient algebra and nonunital
-  functional-calculus return, define strong deformation retract, correct
-  the positivity domain, and expand the elementary path/block calculations.
-- C6-10: Proposition 7.1.8 invokes the stabilized homotopy consequence of
-  Proposition 6.2.8 but omits the homotopy subscript. Restore it explicitly.
+- C6-01: restored the source's unital C*-hypothesis and proved the norm
+  estimate, reusing the earlier Neumann-series lemma.
+- C6-02--C6-03: Lemma 6.2.2 and Propositions 6.4.1--6.4.2 now prove the
+  partial-isometry, orthogonality and rank facts before their necessary uses.
+- C6-04: closed by restricting Example 6.2.10 to the proved counterexample.
+  Unitary equivalence without homotopy is not asserted or imported here.
+- C6-05--C6-07: explicit unitization, quotient functional calculus,
+  deformation-retract definition, path formulas and rectangular/block proofs.
+- C6-08--C6-09: source attribution and editorial/layout corrections checked.
+- C6-10: Proposition 7.1.8 now explicitly uses the two stabilization steps
+  and homotopy subscript; subsequent rank/orthogonality references updated.
 
-The main C*-projection and unitary results were checked against the source;
-this status neither declares them false nor certifies later chapters afresh.
+No obligation from this chapter audit remains open. This does not constitute
+a new full audit of the later chapters that use its results.
 
 ## Part VIII
 
