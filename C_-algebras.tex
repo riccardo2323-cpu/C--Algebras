@@ -7492,8 +7492,8 @@ We begin with the universal description, which treats the two canonical
 unitaries symmetrically and makes no prior choice of crossed-product model.
 
 \begin{definition}
-Let \(\theta\) in \(\mathbb R\).
-A pair of unitaries \(u,v\) in a \cstar\ \(B\) is called
+Let \(\theta\in\mathbb R\).
+A pair of unitaries \(u,v\) in a unital \cstar\ \(B\) is called
 a \textnormal{\(\theta\)-commuting pair} if
 \[
 vu=e^{2\pi i\theta}uv.
@@ -7516,13 +7516,73 @@ then there exists a unique unital *-homomorphism
 \]
 such that \(\pi(U)=u\) and \(\pi(V)=v\).
 \end{definition}
-\begin{remark}
-The existence of the universal \(C^*\)-algebra \(A_\theta\) follows
-from the standard construction of universal \(C^*\)-algebras generated
-by unitaries subject to norm-bounded relations; see \cite[Chapter~VI, Section~1]{Davidson1996}. Its universal property
-determines it uniquely up to a canonical *-isomorphism.
-A concrete realization will be obtained below as a crossed product.
-\end{remark}
+\begin{proposition}[Existence of the universal torus]
+\label{prop:UniversalTorusExistence}
+For every \(\theta\in\mathbb R\), the universal algebra \(A_\theta\)
+exists and is nonzero. Its generators determine it uniquely up to a
+unital *-isomorphism preserving those generators.
+\end{proposition}
+\begin{proof}
+We use the direct-sum construction of \cite[pp.~166--167]{Davidson1996},
+including the norm comparison that makes its universal map well defined.
+Write \(\lambda=e^{2\pi i\theta}\). On \(L^2(\mathbb R/\mathbb Z)\),
+with normalized Haar measure, define
+\[
+ (u_0f)(t)=e^{2\pi it}f(t),\qquad (v_0f)(t)=f(t+\theta).
+\]
+Both operators are unitary, and
+\[
+ (v_0u_0f)(t)=e^{2\pi i(t+\theta)}f(t+\theta)
+             =\lambda(u_0v_0f)(t).
+\]
+Thus the relation has a nonzero concrete model for every \(\theta\).
+Davidson uses the opposite direction of translation, corresponding to
+our \(V^*\); no irrationality is needed in this construction.
+
+For the indexing set, take all pairs \((u_\iota,v_\iota)\) of unitaries
+on one of the fixed Hilbert spaces \(\mathbb C^d\), \(d\geq1\), or
+\(\ell^2(\mathbb N)\), which satisfy \(v_\iota u_\iota=\lambda
+u_\iota v_\iota\) and generate an irreducible operator algebra.
+This is a set. It includes a model for every nonzero irreducible
+representation of any algebra \(C^*(1,u,v)\) with this relation.
+Indeed, that algebra is separable: polynomials in the generators and
+their adjoints with rational real and imaginary coefficients are dense.
+An irreducible representation is cyclic by
+Proposition~\ref{prop:11111}, so its Hilbert space is separable and is
+unitarily isomorphic to one of the fixed spaces. It is also unital,
+since it is non-degenerate. The indexing set is nonempty by applying
+Lemma~\ref{lemma:1129} to the identity of \(C^*(1,u_0,v_0)\).
+
+On \(\mathcal H=\bigoplus_\iota\mathcal H_\iota\), form
+\[
+ U=\bigoplus_\iota u_\iota,\qquad
+ V=\bigoplus_\iota v_\iota,\qquad A_\theta=C^*(1,U,V).
+\]
+The direct sums are bounded unitaries, since every summand has norm one,
+and they satisfy \(VU=\lambda UV\).
+
+Now let \(u,v\) be a \(\theta\)-commuting pair in a nonzero unital
+\(C^*\)-algebra \(B\), and set \(C=C^*(1,u,v)\subseteq B\).
+For a noncommutative *-polynomial \(p\), put \(a=p(u,v,u^*,v^*)\).
+Lemma~\ref{lemma:1129}, applied to the positive element \(a^*a\) of
+\(C\), gives an irreducible representation \(\rho\) with
+\(\|\rho(a^*a)\|=\|a^*a\|\). Its generator pair occurs, up to unitary
+equivalence, among the summands above. Consequently
+\[
+ \|p(u,v,u^*,v^*)\|^2
+ =\|\rho(a)^*\rho(a)\|
+ =\|\rho(a)\|^2
+ \leq\|p(U,V,U^*,V^*)\|^2.
+\]
+It follows that substitution \(p(U,V,U^*,V^*)\mapsto p(u,v,u^*,v^*)\)
+is well defined and contractive on the polynomial *-algebra. It respects
+products, adjoints and the identity, so it extends by continuity to a
+unital *-homomorphism \(A_\theta\to B\). If the zero algebra is allowed
+as a unital target, its unique map is immediate. Uniqueness follows
+from density of the polynomials. Finally, the universal maps between
+any two such algebras have compositions fixing both generators and
+hence all elements. They are therefore mutually inverse.
+\end{proof}
 \begin{remark}
 If \(\theta=0\), the relation becomes
 \[
@@ -7549,72 +7609,49 @@ C(S^1)\rtimes_{\alpha_\theta}\mathbb Z .
 \]
 \end{theorem}
 \begin{proof}
-  Let \(z\) in \(C(S^1)\) be the identity function
-  \[
-  z(\lambda)=\lambda.
-  \]
-  Let \(W\) denote the canonical unitary in the crossed product corresponding to the generator of \(\mathbb Z\). By Proposition \ref{corollary:344},
-  \[
-  Wz=e^{-2\pi i\theta}zW.
-  \]
-  Equivalently,\[
-  W^*z=e^{2\pi i\theta}zW^*.
-  \]
-  Since \(z\) and \(W^*\) are unitaries satisfying the defining
-  relation of \(A_\theta\), the universal property yields a *-homomorphism
-  \[
-  \varphi:A_\theta\to C(S^1)\rtimes_{\alpha_\theta}\mathbb Z
-  \]
-  such that
-  \[
-  \varphi(U)=z,
-  \qquad
-  \varphi(V)=W^*.
-  \]
-  The crossed product is generated by \(C(S^1)\) together with \(W\). Since \(z\) generates \(C(S^1)\), the image 
-  of \(\varphi\) contains both generators, and therefore \(\varphi\) is surjective. Define
-  \[
-  \pi:C(S^1)\to A_\theta
-  \]
-  by
-  \[
-  \pi(f)=f(U).
-  \]
-  Since
-  \[
-  V^*UV=e^{-2\pi i\theta}U,
-  \]
-  the pair \((\pi,V^*)\) is a covariant representation of \((C(S^1),\mathbb Z,\alpha_\theta)\). Hence there exists a *-homomorphism
-  \[
-  \psi:C(S^1)\rtimes_{\alpha_\theta}\mathbb Z\to A_\theta
-  \]
-  such that
-  \[
-  \psi(z)=U,
-  \qquad
-  \psi(W)=V^*.
-  \]
-  Now
-  \[
-  (\psi\circ\varphi)(U)=U,
-  \qquad
-  (\psi\circ\varphi)(V)=V.
-  \]
-  Since \(A_\theta\) is generated by \(U\) and \(V\), it follows that
-  \[
-  \psi\circ\varphi=id_{A_\theta}.
-  \]
-  Similarly,
-  \[
-  (\varphi\circ\psi)(z)=z,
-  \qquad
-  (\varphi\circ\psi)(W)=W.
-  \]
-  Since \(C(S^1)\rtimes_{\alpha_\theta}\mathbb Z\) is generated by \(z\) and \(W\),
-  \[
-  \varphi\circ\psi=id_{C(S^1)\rtimes_{\alpha_\theta}\mathbb Z}.
-  \]
-  Therefore \(\varphi\) is an isomorphism; see \cite[Sections~2.2, 2.3 and 2.6]{Williams2007}.
+Let \(z\in C(S^1)\) be the coordinate function \(z(\lambda)=\lambda\),
+and let \(W\) be the canonical unitary implementing the generator of
+\(\mathbb Z\) in the crossed product. By
+Proposition~\ref{corollary:344},
+\[
+ Wz=e^{-2\pi i\theta}zW,\qquad W^*z=e^{2\pi i\theta}zW^*.
+\]
+The universal property of \(A_\theta\) therefore gives
+\[
+ \varphi:A_\theta\longrightarrow C(S^1)\rtimes_{\alpha_\theta}\mathbb Z,
+ \qquad \varphi(U)=z,\quad\varphi(V)=W^*.
+\]
+Its image contains \(z\) and \(W\), which generate the crossed product.
+
+Conversely, functional calculus gives the unital *-homomorphism
+\[
+ \pi:C(S^1)\longrightarrow A_\theta,\qquad \pi(f)=f(U).
+\]
+Here \(f(U)\) uses the restriction of \(f\) to
+\(\operatorname{spec}(U)\subseteq S^1\). Since
+\(V^*UV=e^{-2\pi i\theta}U\), polynomial approximation gives
+\[
+ V^*\pi(f)V=\pi((\alpha_\theta)_1(f))
+ \qquad(f\in C(S^1)).
+\]
+Thus \((\pi,n\mapsto(V^*)^n)\) is covariant. The universal property
+of the crossed product yields
+\[
+ \psi:C(S^1)\rtimes_{\alpha_\theta}\mathbb Z\longrightarrow A_\theta,
+ \qquad \psi(z)=U,\quad\psi(W)=V^*.
+\]
+The compositions satisfy
+\[
+ \begin{aligned}
+  (\psi\circ\varphi)(U)&=U,& (\psi\circ\varphi)(V)&=V,\\
+  (\varphi\circ\psi)(z)&=z,& (\varphi\circ\psi)(W)&=W.
+ \end{aligned}
+\]
+They are therefore the identity maps on the two generated algebras,
+so \(\varphi\) is an isomorphism. This is the generator argument of
+\cite[Example~VIII.1.1]{Davidson1996}, with its second generator replaced
+by \(V^*\) to match our commutation convention. The argument works for
+every real \(\theta\).
 \end{proof}
 
 \begin{proposition}[Gauge action]\label{prop:gaugeAction}
@@ -7641,125 +7678,8 @@ law follows by checking it on \(U\) and \(V\). Finally, continuity is
 immediate on finite linear combinations of the monomials \(U^mV^n\), and
 then follows on all of \(A_\theta\) by density and the fact that every
 \(\gamma_{s,t}\) is isometric. This is the canonical gauge action on the
-rotation algebra; compare \cite[Chapter~VI, Section~1]{Davidson1996}.
+rotation algebra; compare \cite[pp.~166--167]{Davidson1996}.
 \end{proof}
-
-
-
-
-
-
-
-
-
-
-
-\section{Rational and irrational parameters}
-
-The structure of \(A_\theta\) depends sharply on whether \(\theta\) is
-rational or irrational.  The distinction is already visible in its centre
-and simplicity properties.
-
-\begin{proposition}
-If \(\theta=0\), then
-\[
-A_0\simeq C(\mathbb T^2).
-\]
-\end{proposition}
-
-\begin{proof}
-Let \(z_1,z_2\in C(\mathbb T^2)\) be the coordinate functions,
-\[
-z_1(\lambda,\mu)=\lambda,
-\qquad
-z_2(\lambda,\mu)=\mu.
-\]
-They are commuting unitaries and generate \(C(\mathbb T^2)\).
-Hence the universal property of \(A_0\) yields a unital
-*-homomorphism
-\[
-\Phi:A_0\longrightarrow C(\mathbb T^2)
-\]
-such that
-\[
-\Phi(U)=z_1,\qquad \Phi(V)=z_2.
-\]
-
-Conversely, \(C(\mathbb T^2)\) is the universal unital
-\(C^*\)-algebra generated by two commuting unitaries. Therefore
-there exists a unital *-homomorphism
-\[
-\Psi:C(\mathbb T^2)\longrightarrow A_0
-\]
-such that
-\[
-\Psi(z_1)=U,\qquad \Psi(z_2)=V.
-\]
-Both compositions are the identity on the corresponding generators.
-Consequently \(\Phi\) and \(\Psi\) are mutually inverse, and
-\[
-A_0\cong C(\mathbb T^2).
-\]
-\end{proof}
-
-\begin{proposition}\label{prop:rationalTheta}
-If \(\theta\in\mathbb Q\), then \(A_\theta\) is not simple.
-\end{proposition}
-
-\begin{proof}
-Let
-\[
-\theta=\frac pq
-\]
-with \(p\) and \(q\) relatively prime. Then
-\[
-e^{2\pi i q\theta}=1.
-\]
-Using the relation
-\[
-VU=e^{2\pi i\theta}UV,
-\]
-it follows that
-\[
-VU^q=U^q V.
-\]
-Thus \(U^q\) belongs to the center of \(A_\theta\). It is not a scalar.
-Indeed, if \(U^q=\lambda1\), then Proposition~\ref{prop:gaugeAction} gives
-\(s^q\lambda1=\lambda1\) for every \(s\in\mathbb T\). Since \(U^q\) is
-unitary, \(\lambda\ne0\), and this would imply \(s^q=1\) for every
-\(s\in\mathbb T\), which is impossible. Since \(U^q\) is not
-a scalar, the center is non-trivial. A simple unital \cstar\
-has trivial center, therefore \(A_\theta\) cannot be simple.
-\end{proof}
-\begin{theorem}\label{thm:IrrationalTorusSimple}
-If \(\theta\) is irrational, then \(A_\theta\) is simple.
-\end{theorem}
-\begin{proof}
-  This result follows from the realization of \(A_\theta\) as a crossed product, see \cite[Theorem~VI.1.4]{Davidson1996};
-  see also \cite[p.~415]{Rieffel1981}.
-\end{proof}
-\begin{corollary}
-If \(\theta\) is irrational, the center of \(A_\theta\) is equal to
-\[
-\mathbb C1.
-\]
-\end{corollary}
-
-\begin{proof}
-The center of a simple unital \cstar\ is trivial.
-\end{proof}
-
-
-
-
-
-
-
-
-
-
-
-
 
 \section{The canonical trace}
 The Fourier expansion has a distinguished constant coefficient.  Extracting
@@ -7775,7 +7695,10 @@ Let
 This is a dense unital *-subalgebra of \(A_\theta\). The gauge action
 provides both the Fourier coefficients on \(\mathcal A_\theta\) and the
 canonical trace on its \(C^*\)-completion. The construction below is
-standard; see \cite[Chapter~VI, Section~1]{Davidson1996} and
+the product of the two circle averages in
+\cite[Theorem~VI.1.1 and Corollary~VI.1.2]{Davidson1996}; Fubini's
+theorem combines them into a single average over \(\mathbb T^2\).
+For the trace formula in the rotation model, see also
 \cite[p.~415]{Rieffel1981}.
 
 Throughout this section, integration over \(\mathbb T^2\) is with respect
@@ -7786,7 +7709,9 @@ P_{k,l}(a)
 \int_{\mathbb T^2}s^{-k}t^{-l}\gamma_{s,t}(a)\,d\mu(s,t),
 \qquad a\in A_\theta,
 \]
-where the integral is taken in norm.
+where the integral is taken in norm. Strong continuity of the gauge
+action and compactness of \(\mathbb T^2\) justify this integral by
+Theorem~\ref{thm:AppendixBochner}.
 
 \begin{proposition}\label{prop:uniqueFourierPolynomial}
 Every element of \(\mathcal A_\theta\) has a unique expression
@@ -7882,41 +7807,203 @@ is continuous and nonnegative, and its integral is
 \(a=0\). Thus \(E\), and consequently \(\tau\), is faithful.
 \end{proof}
 
+\begin{lemma}[Inner averages]\label{lem:TorusInnerAverages}
+Suppose that \(\theta\) is irrational. For every \(a\in A_\theta\), the
+norm limits
+\[
+ \Phi_U(a)=\lim_{N\to\infty}\frac1{2N+1}\sum_{j=-N}^N U^jaU^{-j},
+ \qquad
+ \Phi_V(a)=\lim_{N\to\infty}\frac1{2N+1}\sum_{j=-N}^N V^jaV^{-j}
+\]
+exist. They define contractions satisfying
+\(\Phi_U\Phi_V=\Phi_V\Phi_U=E\), and each of them preserves every
+closed two-sided ideal of \(A_\theta\).
+\end{lemma}
+\begin{proof}
+Denote the two finite averages by \(M_N^U\) and \(M_N^V\).
+They are contractions, being averages of isometric automorphisms. On
+monomials the commutation relation gives
+\[
+ U^j(U^mV^n)U^{-j}=e^{-2\pi i\theta jn}U^mV^n,
+ \qquad
+ V^j(U^mV^n)V^{-j}=e^{2\pi i\theta jm}U^mV^n.
+\]
+For \(|w|=1\) and \(w\ne1\), the finite geometric sum satisfies
+\[
+ \left|\frac1{2N+1}\sum_{j=-N}^N w^j\right|
+ \leq\frac{2}{(2N+1)|1-w|}\longrightarrow0.
+\]
+Irrationality therefore gives
+\[
+ \lim_N M_N^U(U^mV^n)=
+ \begin{cases}U^m,&n=0,\\0,&n\ne0,\end{cases}
+ \qquad
+ \lim_N M_N^V(U^mV^n)=
+ \begin{cases}V^n,&m=0,\\0,&m\ne0.\end{cases}
+\]
+The limits exist on every Fourier polynomial. To extend convergence,
+fix \(a\in A_\theta\) and a polynomial \(b\) close to \(a\). For either
+family of averages,
+\[
+ \|M_N(a)-M_L(a)\|
+ \leq2\|a-b\|+\|M_N(b)-M_L(b)\|.
+\]
+First choosing \(b\) and then taking \(N,L\) large proves that
+\((M_N(a))_N\) is Cauchy. Completeness gives the limits, which are
+linear contractions. The monomial formulas show that both compositions
+equal \(E\) on \(\mathcal A_\theta\); density extends this identity to
+\(A_\theta\). Finally, if \(a\) lies in a closed two-sided ideal \(I\),
+every conjugate in each finite average lies in \(I\). Closedness then
+gives \(\Phi_U(a),\Phi_V(a)\in I\). These are the norm-limit formulas
+of \cite[Theorem~VI.1.1]{Davidson1996} in our generator convention.
+\end{proof}
+
 \begin{corollary}\label{cor:uniqueTraceIrrationalRotation}
 If \(\theta\) is irrational, then \(\tau\) is the unique tracial state on
 \(A_\theta\).
 \end{corollary}
 
 \begin{proof}
-Let \(\sigma\) be a tracial state on \(A_\theta\). Invariance under inner
-automorphisms gives
+Let \(\sigma\) be a tracial state. For any unitary \(w\) and any
+\(a\in A_\theta\), traciality gives
+\(\sigma(waw^*)=\sigma(aw^*w)=\sigma(a)\).
+Applying this to the finite averages and passing to their norm limits
+in Lemma~\ref{lem:TorusInnerAverages}, we obtain
 \[
-\sigma(U^mV^n)
-=
-\sigma(VU^mV^nV^*)
-=
-e^{2\pi i\theta m}\sigma(U^mV^n).
+ \sigma(a)=\sigma(\Phi_V(a))
+ =\sigma(\Phi_U\Phi_V(a))
+ =\sigma(\tau(a)1)=\tau(a).
 \]
-If \(m\ne0\), irrationality of \(\theta\) implies
-\(e^{2\pi i\theta m}\ne1\), and hence \(\sigma(U^mV^n)=0\). If \(m=0\)
-and \(n\ne0\), conjugation by \(U\) gives the same conclusion. Thus
-\(\sigma\) and \(\tau\) agree on every monomial, hence on the dense
-subalgebra \(\mathcal A_\theta\), and therefore on \(A_\theta\). This is
-the classical uniqueness property of the normalized trace on the
-irrational rotation algebra; see \cite[p.~415]{Rieffel1981}.
+Thus \(\sigma=\tau\), as in
+\cite[Proposition~VI.1.3]{Davidson1996}.
 \end{proof}
 
+\section{Rational and irrational parameters}
 
+The structure of \(A_\theta\) depends sharply on whether \(\theta\) is
+rational or irrational.  The distinction is already visible in its centre
+and simplicity properties.
 
+\begin{proposition}
+If \(\theta=0\), then
+\[
+A_0\simeq C(\mathbb T^2).
+\]
+\end{proposition}
 
+\begin{proof}
+The coordinate functions \(z_1(\lambda,\mu)=\lambda\) and
+\(z_2(\lambda,\mu)=\mu\) are commuting unitaries. Together with their
+adjoints they generate \(C(\mathbb T^2)\) by Stone--Weierstrass.
+The universal property gives a unital *-homomorphism
+\[
+ \Phi:A_0\longrightarrow C(\mathbb T^2),
+ \qquad \Phi(U)=z_1,\quad\Phi(V)=z_2.
+\]
+For the reverse map, we justify the corresponding property of
+\(C(\mathbb T^2)\). Let \(u,v\) be commuting unitaries in a nonzero
+unital \(C^*\)-algebra and put \(B=C^*(1,u,v)\). Since commuting
+unitaries commute with each other's inverses, \(B\) is commutative.
+Let \(X=\mathcal M(B)\), and let \(\Gamma:B\to C(X)\) be the
+Gelfand isomorphism of Theorem~\ref{theorem:146}.
+For \(\chi\in X\), multiplicativity and preservation
+of adjoints give \(|\chi(u)|^2=\chi(u^*u)=1\), and similarly
+\(|\chi(v)|=1\). Thus
+\[
+ r:X\longrightarrow\mathbb T^2,\qquad r(\chi)=(\chi(u),\chi(v))
+\]
+is continuous, by the definition of the topology on \(X\).
+The map \(f\mapsto\Gamma^{-1}(f\circ r)\) is a unital
+*-homomorphism from \(C(\mathbb T^2)\) to \(B\), sending \(z_1,z_2\)
+to \(u,v\). It is unique because these coordinates generate the domain.
+For \(B=\{0\}\) the same conclusion is immediate.
 
+Applying this construction to the generators of \(A_0\) yields
+\[
+ \Psi:C(\mathbb T^2)\longrightarrow A_0,
+ \qquad \Psi(z_1)=U,\quad\Psi(z_2)=V.
+\]
+Both compositions fix the respective generators, so they are identity
+maps. This proves \(A_0\cong C(\mathbb T^2)\), the commutative
+comparison recalled in \cite[p.~170]{Davidson1996}.
+\end{proof}
 
+\begin{lemma}\label{lem:SimpleUnitalScalarCentre}
+If \(B\) is a nonzero simple unital \(C^*\)-algebra, then
+\(Z(B)=\mathbb C1\).
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lemma:1129}, applied to \(1\), supplies a nonzero irreducible
+representation \(\pi\) of \(B\). It is non-degenerate and hence unital.
+Its kernel is a closed two-sided ideal. Simplicity and \(\pi(1)\ne0\)
+therefore imply \(\ker\pi=0\).
+If \(z\in Z(B)\) is positive, then \(\pi(z)\) is a positive operator
+commuting with \(\pi(B)\). Proposition~\ref{prop:111112} gives
+\(\pi(z)=cI=\pi(c1)\), and injectivity yields \(z=c1\).
+For a general \(z\in Z(B)\), its real and imaginary parts are central
+self-adjoint elements. Their positive and negative parts remain central
+by continuous functional calculus, since they are norm limits of
+polynomials in central elements. Each of these four positive elements
+is scalar by the preceding argument, so \(z\) is scalar as well.
+The reverse inclusion \(\mathbb C1\subseteq Z(B)\) is immediate.
+\end{proof}
 
+\begin{proposition}\label{prop:rationalTheta}
+If \(\theta\in\mathbb Q\), then \(A_\theta\) is not simple.
+\end{proposition}
 
+\begin{proof}
+Let
+\[
+\theta=\frac pq
+\]
+with \(p\in\mathbb Z\), \(q\geq1\), and \(p,q\) relatively prime. Then
+\[
+e^{2\pi i q\theta}=1.
+\]
+Using the relation
+\[
+VU=e^{2\pi i\theta}UV,
+\]
+it follows that
+\[
+VU^q=U^q V.
+\]
+Thus \(U^q\) belongs to the centre of \(A_\theta\). It is not a scalar.
+Indeed, if \(U^q=\lambda1\), then Proposition~\ref{prop:gaugeAction} gives
+\(s^q\lambda1=\lambda1\) for every \(s\in\mathbb T\). Since \(U^q\) is
+unitary, \(\lambda\ne0\), and this would imply \(s^q=1\) for every
+\(s\in\mathbb T\), which is impossible. Since \(U^q\) is not
+a scalar, Lemma~\ref{lem:SimpleUnitalScalarCentre} shows that
+\(A_\theta\) cannot be simple.
+\end{proof}
+\begin{theorem}\label{thm:IrrationalTorusSimple}
+If \(\theta\) is irrational, then \(A_\theta\) is simple.
+\end{theorem}
+\begin{proof}
+Let \(I\) be a nonzero closed two-sided ideal of \(A_\theta\), and
+choose \(0\ne x\in I\). Then \(a=x^*x\in I\) is positive and nonzero,
+since \(\|x^*x\|=\|x\|^2>0\). By
+Lemma~\ref{lem:TorusInnerAverages}, both \(\Phi_U\) and \(\Phi_V\)
+preserve \(I\), and hence
+\[
+ \tau(a)1=E(a)=\Phi_U\Phi_V(a)\in I.
+\]
+Theorem~\ref{thm:canonicalTraceRotationAlgebra} gives \(\tau(a)>0\).
+Dividing by this scalar shows that \(1\in I\), whence \(I=A_\theta\).
+This is the ideal argument of \cite[Theorem~VI.1.4]{Davidson1996}.
+\end{proof}
+\begin{corollary}
+If \(\theta\) is irrational, the centre of \(A_\theta\) is equal to
+\[
+\mathbb C1.
+\]
+\end{corollary}
 
-
-
-
+\begin{proof}
+Combine Theorem~\ref{thm:IrrationalTorusSimple} with
+Lemma~\ref{lem:SimpleUnitalScalarCentre}.
+\end{proof}
 
 \chapter{Projections and Unitary Elements}
 Projections and unitaries are the two geometric classes of elements from
