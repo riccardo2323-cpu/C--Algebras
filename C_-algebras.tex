@@ -415,6 +415,7 @@ For a nonempty compact Hausdorff space \(X\),
 \(\operatorname{spec}_{C(X)}(f)=f(X)\): if \(\lambda\notin f(X)\),
 \((\lambda-f)^{-1}\) is continuous and gives the inverse; if
 \(f(x)=\lambda\), evaluation at \(x\) rules out an inverse.
+\Needspace{9\baselineskip}
 \begin{remark}\label{ch1:unit011}
   Let us consider for the moment the \(C^*\)-algebra \(M_n(\mathbb{C})\), where
   \(n\) is some fixed positive integer. Recall the following classical result from linear algebra,
@@ -2762,6 +2763,7 @@ one-dimensional space.
   Theorem~\ref{theorem:179} and Proposition~\ref{prop:111112}.)
 \end{exercise}
 
+\Needspace{16\baselineskip}
 \section{The GNS construction}
 The Gelfand--Naimark--Segal (GNS) construction turns a state into a cyclic
 operator representation.
@@ -3293,6 +3295,7 @@ Since \(G\) is discrete, every orbit map is continuous. Continuity for
 locally compact groups will be treated in Section~\ref{section:28}.\par
 For any Hilbert space \(\mathcal{H}\), there is the trivial representation of \(G\) on \(\mathcal{H}\)
 which sends each group element to the identity operator.
+\Needspace{22\baselineskip}
 \begin{definition}
   Let \(G\) be a discrete group. Its \textnormal{left regular representation}
   is the unitary representation of \(G\) on the Hilbert space \(\ell^2(G)\) defined by
@@ -3534,6 +3537,7 @@ of an element \(g\), \(\{hgh^{-1} | h \in G\}\), is called a \textit{conjugacy c
   Describe \(\mathbb{C}S_4\) in terms of Theorem~\ref{theorem:171}.
 \end{exercise}
 
+\Needspace{13\baselineskip}
 \section{The \texorpdfstring{\(C^*\)-algebra}{C*algebra} of a discrete group}
 For an infinite discrete group, the algebraic group algebra must be completed.
 The full completion records all unitary representations, while the reduced
@@ -3594,6 +3598,7 @@ completion is determined by the regular representation.
   \(\tau\) is bounded. Since we have already proved that it is a trace on \(\mathbb{C}G\) and is
   continuous, the trace property extends to \(\ell^1(G)\).
 \end{proof}
+\Needspace{12\baselineskip}
 \begin{theorem}\label{theorem:244}
   Let \(G\) be a discrete group. There are bijective correspondences between
   \begin{enumerate}
@@ -5602,8 +5607,8 @@ compact groups.  Regular representations, dual actions and duality will be
 developed in the form needed later for the noncommutative torus and for the
 \(K\)-theory of crossed products.
 The discrete construction follows \cite[Section~VIII.1]{Davidson1996}; the
-general construction and duality follow \cite[Sections~7.6--7.9]{Pedersen2018},
-with the representation-theoretic formulations checked against
+general construction and duality follow \cite[Sections~7.6--7.9]{Pedersen2018}.
+For the representation-theoretic formulation, we also follow
 \cite[Chapters~2, 3 and 7]{WilliamsDraft2006}.
 
 \section{Dynamical systems}
@@ -5941,9 +5946,13 @@ for all \(f,g\) in \(C_C(G,A)\). For each \(f\) in \(C_C(G,A)\), define
   \|f\|_1=\int\|f(t)\|\,dt.
 \]
 The support of \(f\times g\) lies in
-\(\operatorname{supp}f\operatorname{supp}g\). Its continuity follows
-by dominated convergence: locally in \(t\) the integrand is continuous
-and bounded on one compact set of integration. Fubini and left invariance
+\(\operatorname{supp}f\operatorname{supp}g\). To prove continuity at
+\(t_0\), restrict \(t\) to a compact neighbourhood of \(t_0\).
+The integrand is jointly norm continuous there, with \(s\) in the
+fixed compact set \(\operatorname{supp}f\). It therefore converges
+uniformly in \(s\) as \(t\to t_0\); multiplying the uniform error
+by the finite Haar measure of this set proves continuity of the integral.
+Fubini and left invariance
 give
 \[
  \|f\times g\|_1\leq\|f\|_1\|g\|_1,
@@ -6074,13 +6083,14 @@ therefore define the same operators for every \(\mu\in M(G)\).
     &=\int y(r)\alpha_r(\int z(r^{-1}t s^{-1})\alpha_{r^{-1}t s^{-1}}(x)\Delta(s^{-1})\,d\mu(s))\,dr\\
     &=(y\times R(x,\mu)z)(t).
   \end{align*}
+  \par\Needspace{9\baselineskip}
   Thus \(L(x,\mu)\) and \(R(x,\mu)\) are centralizers. To show that the pair \((R(x,\mu),L(x,\mu))\) is a double centralizer, we compute
-  \begin{align*}
+  \[\begin{aligned}
     (R(x,\mu)y\times z)(t)&=\int R(x,\mu)y(s)\alpha_s(z(s^{-1}t))\,ds\\
     &=\int\int y(s r^{-1})\alpha_{s r^{-1}}(x)\Delta(r^{-1})(\alpha_s(z(s^{-1}t)))\,d\mu(r)\,ds\\
     &=\int\int y(s)\alpha_s(x)\alpha_{sr}(z(r^{-1}s^{-1}t))\,d\mu(r)\,ds\\
     &=(y\times L(x,\mu)z)(t).
-  \end{align*}
+  \end{aligned}\]
   The norm estimates extend these identities first to \(L^1\)
   functions and then to arbitrary finite measures, by total-variation
   approximation with compactly supported measures.
@@ -6266,8 +6276,28 @@ For discrete \(G\) this recovers exactly the preceding construction.
   \]
   Left invariance gives unitarity of \(\lambda\), and translation
   continuity first on \(C_C(G,H_0)\), then by density, gives strong
-  continuity. Substitution proves covariance. The approximate identity
-  of \(A\) and dominated convergence prove non-degeneracy.
+  continuity. Substitution proves covariance. For non-degeneracy, let
+  \((e_i)\) be a contractive approximate identity of \(A\).
+  The fields
+  \[
+    \xi_{f,a,v}(t)=f(t)\pi_0(\alpha_{t^{-1}}(a))v,
+    \qquad f\in C_C(G),\ a\in A,\ v\in H_0,
+  \]
+  have dense linear span in \(L^2(G,H_0)\). Indeed, at each \(t\)
+  the vectors \(\pi_0(\alpha_{t^{-1}}(a))v\) span a dense subspace
+  of \(H_0\). For a continuous compactly supported field, approximate
+  its value at each point by a finite sum of these vectors.
+  Continuity preserves each approximation on a neighbourhood, and a
+  finite partition of unity combines them into a uniform approximation
+  with support in a fixed compact set. This also approximates in
+  \(L^2\), and \(C_C(G,H_0)\) is dense by
+  Theorem~\ref{thm:AppendixBochner}. On the displayed fields,
+  \[
+    \|\pi_0^r(e_i)\xi_{f,a,v}-\xi_{f,a,v}\|_2
+       \leq\|f\|_2\,\|e_i a-a\|\,\|v\|\longrightarrow0.
+  \]
+  Contractivity extends this convergence to all of \(L^2(G,H_0)\),
+  proving non-degeneracy without applying dominated convergence to a net.
   If \(a\ne0\), choose \(v\) with \(\pi_0(a)v\ne0\).
   The field \(t\mapsto\pi_0(\alpha_{t^{-1}}(a))v\) stays nonzero
   near the identity; multiplying \(v\) by a nonzero scalar bump there
@@ -6359,7 +6389,7 @@ For discrete \(G\) this recovers exactly the preceding construction.
   \(\widetilde\pi(\alpha_s(a))\pi(x)\xi\) equal
   \(\pi(\alpha_s(a)x)\xi\).
 
-  Its image is the closed ideal of \(A\rtimes_\alpha G\) generated
+  The image of \(\iota\rtimes G\) is the closed ideal of \(A\rtimes_\alpha G\) generated
   by \(C_C(G,I)\). Indeed, convolution on either side by an element
   of \(C_C(G,A)\) maps \(C_C(G,I)\) into \(C_C(G,I)\).
 
@@ -6624,6 +6654,7 @@ onto \(B(A\rtimes_\alpha G)\).
   functional norms are one, so convergence holds on the crossed product.
 \end{proof}
 
+\Needspace{17\baselineskip}
 \section{Regular representations of crossed products}
 Regular representations combine a representation of \(A\) with the regular
 representation of \(G\).  They provide the canonical concrete models of the
@@ -6697,14 +6728,15 @@ crossed product and lead to the reduced norm.
 \begin{proof}
   For \(z\in C_C(G,A)\), set
   \(\xi_z(t)=\pi_\phi(\alpha_{t^{-1}}(z(t)))\xi_\phi\).
+  \par\Needspace{6\baselineskip}
   Haar inversion and the definition of the convolution give, for
   \(w,z\in C_C(G,A)\),
-  \begin{align*}
+  \[\begin{aligned}
     \langle\xi_w,\xi_z\rangle
       &=\int\phi(\alpha_{t^{-1}}(z(t)^*w(t)))\,dt\\
       &=\phi\!\left(\int z^*(s)\alpha_s(w(s^{-1}))\,ds\right)
        =\phi((z^*\times w)(e)).
-  \end{align*}
+  \end{aligned}\]
   The regular representation formula also gives
   \[
     (\widetilde\pi_\phi\times\lambda)(y)\xi_z(t)
@@ -6892,9 +6924,18 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
 \begin{proof}
   Take \(\Phi\in B_+^1(A\rtimes_\alpha G)\); every nonzero
   positive coefficient is a positive scalar multiple of one of these.
-  Amenability gives a net \(\Psi_i\in B_+(G)\cap C_C(G)\)
-  with \(\Psi_i(e)=1\), converging to \(1\) uniformly on compact
-  sets, by Proposition~\ref{Petersen:738}.
+  Proposition~\ref{Petersen:738} gives normalized coefficients in
+  \(A_+(G)\) converging to \(1\) uniformly on compact sets.
+  Proposition~\ref{Petersen:725} approximates each of them in
+  \(B(G)\)-norm by a compactly supported positive definite function
+  \(\psi\). If the error is less than \(\epsilon<1\), then
+  \(|\psi(e)-1|<\epsilon\), so \(\psi(e)>0\). Dividing by
+  \(\psi(e)\) changes the function by \(B(G)\)-norm at most
+  \(\epsilon\), since \(\|\psi\|_{B(G)}=\psi(e)\).
+  Thus, indexing by compact sets and tolerances tending to zero,
+  we obtain a net \(\Psi_i\in B_+(G)\cap C_C(G)\) with
+  \(\Psi_i(e)=1\), still converging to \(1\) uniformly on compact
+  sets; here \(\|\cdot\|_\infty\leq\|\cdot\|_{B(G)}\).
   From Corollary~\ref{Petersen:769} we have \(\Phi\cdot\Psi_i\in B_+(A\rtimes_\alpha G)\), and from Lemma~\ref{Petersen:776} we have
   \(\Phi\cdot\Psi_i\in A_+(A\rtimes_\alpha G)\).
   Their masses remain one. Proposition~\ref{Petersen:7610} therefore
@@ -6914,10 +6955,16 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   Combine Theorems~\ref{Petersen:775} and \ref{Petersen:777}.
   For the last assertion, second countability and local compactness
   give a countable relatively compact open base covering \(G\).
-  Finite rational linear combinations of indicators from the algebra
-  generated by this base are dense in scalar \(L^2(G)\), by Radon
-  regularity. Tensoring this countable dense set with a countable
-  dense set in \(H\) proves separability.
+  The ring generated by this base is countable, and its members are
+  relatively compact, hence have finite Haar measure. By Radon
+  regularity, their indicators have dense linear span in scalar
+  \(L^2(G)\): approximate a set of finite measure from inside by a
+  compact set and from outside by an open set, then cover the compact
+  set by finitely many basic open sets contained in the open set.
+  Coefficients in \(\mathbb Q+i\mathbb Q\) therefore give a
+  countable dense subset. Finite \((\mathbb Q+i\mathbb Q)\)-linear
+  combinations of its tensors with a countable dense subset of \(H\)
+  are dense in \(L^2(G,H)\), proving separability.
 \end{proof}
   
 We need only the spatial tensor product with the compact operators,
@@ -7112,6 +7159,18 @@ Hilbert tensor products and these dense elementary tensors.
   \((C_0(G,A)\rtimes_{\gamma,r}G, G, \rho)\) covariantly isomorphic to the system \((A\otimes\mathcal{K}(L^2(G)),G,\alpha\otimes\operatorname{Ad}\tilde{\lambda})\).
 \end{proof}
 
+\begin{exercise}\label{ex:CrossedFiniteTranslation}
+  Let a finite group \(G\) act on \(C(G)\) by left translation,
+  \((\alpha_g f)(x)=f(g^{-1}x)\). Write \(p_x\) for the
+  characteristic function of \(\{x\}\), and \(u_g\) for the
+  canonical group unitaries. Show that
+  \[
+    e_{x,y}=p_xu_{xy^{-1}},\qquad x,y\in G,
+  \]
+  are matrix units whose linear span is the whole crossed product.
+  Deduce that \(C(G)\rtimes_\alpha G\cong M_{|G|}(\mathbb C)\).
+\end{exercise}
+
 \section{Crossed products with abelian groups}
 When \(G\) is abelian, its dual group acts naturally on the crossed product.
 This additional symmetry is the starting point of crossed-product duality.
@@ -7120,9 +7179,6 @@ For \(t\in G\) and \(\sigma\in\hat G\), let \((t,\sigma)\) denote evaluation
 of \(\sigma\) at \(t\), and define the Fourier transform of
 \(\mu\in M(G)\) by \(\hat{\mu}(\sigma)=\int(t,\sigma)\,d\mu(t)\).
 Note that \(\hat{\mu} \in C^b( \hat{G})\) and that \(\hat{f} \in C_0(\hat{G})\) if \(f \in L^1(G)\).
-\footnote{\(C^b(X)\) defines the set of the bounded continuous functions, \(C_0(X)\) is the subset of functions vanishing at infinity.}\par
-As a reminder that \(G\) is now abelian, we refer to a system \((A,G,\alpha)\) as
-a \(C^*\)-dynamical \textit{a-system}.
 \begin{definition}
   Let \(G\) (and \(\hat{G}\)) be given. We say that a \cstar\ \(B\) is a \textnormal{\(G\)-product} if:
   \begin{enumerate}
@@ -7286,8 +7342,10 @@ the intertwining identifies \(A\rtimes_\iota\hat G\) with
           \,\xi(t-s,\tau-\sigma)\,d\sigma\,ds \\
     &= \int_G \int_{\widehat G} \alpha_{-t}\bigl(x(s,\sigma)\bigr) \,\xi(t-s,\tau-\sigma)\, (t,\sigma)\,d\sigma\,ds .
   \end{align*} 
-  Similarly, the regular representation of 
-  \[ (A\rtimes_\alpha G)\rtimes_{\hat\alpha}\widehat G \] acts on \(L^2(\widehat G\times G,\mathcal H)\), and for
+  \par\Needspace{10\baselineskip}
+  Similarly, the regular representation of
+  \((A\rtimes_\alpha G)\rtimes_{\hat\alpha}\widehat G\)
+  acts on \(L^2(\widehat G\times G,\mathcal H)\), and for
   \(y\in C_C(\widehat G\times G,A)\) and \(\eta\in L^2(\widehat G\times G,\mathcal H)\),
   \begin{align*} 
     (y\eta)(\tau,t) &= \int_{\widehat G} \hat\alpha_{-\tau}\bigl(y(\sigma,\cdot)\bigr) \,\eta(\tau-\sigma,\cdot)(t)\,d\sigma \\
@@ -7296,7 +7354,8 @@ the intertwining identifies \(A\rtimes_\iota\hat G\) with
           \,\eta(\tau-\sigma,t-s)\,ds\,d\sigma \\
     &= \int_{\widehat G}\int_G \alpha_{-t}\bigl(y(\sigma,s)\bigr) \,\eta(\tau-\sigma,t-s)\, \overline{(s,\tau)}\,ds\,d\sigma .
   \end{align*} 
-  Define 
+  \par\Needspace{11\baselineskip}
+  Define
   \[ \Phi:C_C(G\times\widehat G,A) \longrightarrow C_C(\widehat G\times G,A) \] by
   \[ (\Phi x)(\tau,t) = (t,\tau)\,x(t,\tau), \] with inverse
   \[ (\Phi^{-1}y)(t,\tau) = \overline{(t,\tau)}\,y(\tau,t). \]
@@ -7324,6 +7383,7 @@ the intertwining identifies \(A\rtimes_\iota\hat G\) with
 \end{proof}
 
 
+\Needspace{17\baselineskip}
 An algebra \(B\) is \emph{stable} if
 \(B\cong B\otimes\mathcal K(\ell^2(\mathbb N))\).
 Two algebras are \emph{stably isomorphic} if their tensor products
@@ -7379,6 +7439,7 @@ with \(\mathcal K(\ell^2(\mathbb N))\) are isomorphic.
   tensor formula, with the indicated hypotheses.
 \end{proof}
 
+\Needspace{30\baselineskip}
 \section{The crossed product \texorpdfstring{\(C(S^1)\rtimes\mathbb Z\)}{CS1xZ}}
 Rotation of the circle gives the model crossed product that will become
 the noncommutative torus. Fix \(\theta\in\mathbb R\), put
@@ -7408,6 +7469,13 @@ the noncommutative torus. Fix \(\theta\in\mathbb R\), put
 The sign follows from the inverse rotation in the action. Replacing the
 canonical group unitary by its adjoint gives the positive exponent used
 in the next chapter.
+\begin{exercise}\label{ex:CrossedRationalCentre}
+  Suppose that \(\theta=p/q\), where \(p\in\mathbb Z\),
+  \(q\geq1\), and \(p,q\) are relatively prime. With the notation
+  of Proposition~\ref{corollary:344}, prove that \(u^q\) and
+  \(V^q\) belong to the centre of
+  \(C(S^1)\rtimes_{\alpha_\theta}\mathbb Z\).
+\end{exercise}
 \allowdisplaybreaks[0]
 
 \chapter{The Noncommutative Torus}
