@@ -7,7 +7,7 @@
 - Sorgente corretto: [50dac9c16983ca1b4f2b817e8301c06bc4a6986f](https://github.com/riccardo2323-cpu/C--Algebras/commit/50dac9c16983ca1b4f2b817e8301c06bc4a6986f).
 - Blob di `C_-algebras.tex`: `22fe1f5f9d1643682c63a1fd579f115344b91851`.
 - Capitolo alle righe **5602–7480**; otto sezioni, **42 unità numerate e 27 ambienti di dimostrazione**, oltre alle verifiche nella prosa.
-- Compilazione locale del medesimo sorgente: **891 pagine**. Capitolo 4: pagine stampate **107–134**; I numeri coincidono con quelli del visualizzatore.
+- Compilazione locale del medesimo sorgente: **891 pagine**. Capitolo 4: pagine stampate **107–134**. I numeri coincidono con quelli del visualizzatore.
 - Prerequisiti generali aggiunti in **Appendice A.10, pp. 872–873**. Nessuna sottosezione introdotta.
 - Ricontrollati enunciati, prove, formule intermedie, esempi, convenzioni, riferimenti e raccordi successivi. La verifica matematica è distinta dalla compilazione e non è una certificazione formale automatizzata.
 - Il [rapporto iniziale](https://github.com/riccardo2323-cpu/C--Algebras/blob/ce84c47/AUDIT_CAPITOLO_4.md), relativo al sorgente `44b0a1c`, resta nella cronologia. I suoi vecchi numeri non devono essere usati come locatori della versione corrente.
@@ -95,7 +95,7 @@ La prova usa l'inviluppo convesso degli stati vettoriali di π e l'amplificazion
 
 ### C4-12 — Coefficienti a supporto compatto
 
-**Lemma 4.5.6, pp. 123–124;** `Petersen:776`.
+**Lemma 4.5.6, p. 124;** `Petersen:776`.
 
 Il campo vettoriale è scritto esplicitamente come P U_t*ξ, quindi è fortemente continuo e Bochner misurabile anche senza separabilità. Il passaggio al preduale usa convergenza in norma dei funzionali; la positività dell'estensione normale usa Kaplansky positivo, non una falsa densità in norma. Confronto: P 7.7.6.
 
@@ -205,7 +205,6 @@ Le righe si riferiscono al commit indicato in testa; le pagine sono quelle di in
 | Lemma 4.7.1 | 130 | 7315 | `Petersen:792` |
 | Theorem 4.7.2 | 133 | 7391 | `theorem:Takai`, `Petersen:793` |
 | Proposition 4.8.1 | 134 | 7449 | `corollary:344` |
-
 | Exercise 4.8.1 | 134 | 7472 | `ex:CrossedRationalCentre` |
 
 ## Verifiche finali e limiti del perimetro
