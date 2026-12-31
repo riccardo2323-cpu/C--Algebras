@@ -4,10 +4,10 @@
 
 **Stato: CORREZIONI COMPLETATE E RICONTROLLATE. C4-01–C4-18 chiusi nella versione indicata.**
 
-- Sorgente corretto: [049b7eb608362b98ce076e335008c51291e79abc](https://github.com/riccardo2323-cpu/C--Algebras/commit/049b7eb608362b98ce076e335008c51291e79abc).
-- Blob di `C_-algebras.tex`: `3ae9a45d05742ab839441e0c158487b4e36d524b`.
-- Capitolo alle righe **5597–7412**; otto sezioni, **40 unità numerate e 27 ambienti di dimostrazione**, oltre alle verifiche nella prosa.
-- Compilazione locale del medesimo sorgente: **891 pagine**. Capitolo 4: pagine stampate **107–133**; pagina 134 bianca. I numeri coincidono con quelli del visualizzatore.
+- Sorgente corretto: [50dac9c16983ca1b4f2b817e8301c06bc4a6986f](https://github.com/riccardo2323-cpu/C--Algebras/commit/50dac9c16983ca1b4f2b817e8301c06bc4a6986f).
+- Blob di `C_-algebras.tex`: `22fe1f5f9d1643682c63a1fd579f115344b91851`.
+- Capitolo alle righe **5602–7480**; otto sezioni, **42 unità numerate e 27 ambienti di dimostrazione**, oltre alle verifiche nella prosa.
+- Compilazione locale del medesimo sorgente: **891 pagine**. Capitolo 4: pagine stampate **107–134**; I numeri coincidono con quelli del visualizzatore.
 - Prerequisiti generali aggiunti in **Appendice A.10, pp. 872–873**. Nessuna sottosezione introdotta.
 - Ricontrollati enunciati, prove, formule intermedie, esempi, convenzioni, riferimenti e raccordi successivi. La verifica matematica è distinta dalla compilazione e non è una certificazione formale automatizzata.
 - Il [rapporto iniziale](https://github.com/riccardo2323-cpu/C--Algebras/blob/ce84c47/AUDIT_CAPITOLO_4.md), relativo al sorgente `44b0a1c`, resta nella cronologia. I suoi vecchi numeri non devono essere usati come locatori della versione corrente.
@@ -53,19 +53,19 @@ L'approssimante identità usa l'indice prodotto e controlla entrambi i lati dell
 
 ### C4-05 — Somma universale ed esattezza
 
-**Definition 4.4.5, p. 115; Proposition 4.4.8, pp. 116–117;** `prop:exactness-full-crossed-products`.
+**Definition 4.4.5, p. 115; Proposition 4.4.8, p. 117;** `prop:exactness-full-crossed-products`.
 
 La somma universale è indicizzata da un insieme di rappresentazioni cicliche, con limite di cardinalità e decomposizione in sottospazi ciclici espliciti. La prova dell'esattezza usa il lemma interno di estensione delle rappresentazioni di ideali, ne verifica la covarianza, prova la suriettività mediante tensori compatti e identifica il nucleo mediante l'annullamento dell'ideale. Confronto: W 3.17–3.19.
 
 ### C4-06 — Inclusione falsa nel teorema universale
 
-**Theorem 4.4.6 e Remark 4.4.7, pp. 115–116;** `Petersen:766`.
+**Theorem 4.4.6 e Remark 4.4.7, p. 116;** `Petersen:766`.
 
 L'inclusione nell'algebra generata dai soli unitari puntuali è sostituita dal corretto span chiuso di π(a)u(f), con f a supporto compatto. Sono provate l'inclusione nei moltiplicatori, l'iniettività di π e la fattorizzazione universale. Il remark spiega il difetto della formulazione di P 7.6.6 con l'esempio A=ℂ, G=𝕋: c0(ℤ) non è contenuta nell'algebra delle successioni quasi periodiche generata dagli unitari puntuali. Confronto indipendente: W 2.34 e 2.40.
 
 ### C4-07 — Funzionali sui moltiplicatori e GNS
 
-**Lemma 4.4.9 e Proposition 4.4.10, pp. 117–119;** `lem:CrossedFunctionalExtension`, `Petersen:768`.
+**Lemma 4.4.9 e Proposition 4.4.10, pp. 118–121;** `lem:CrossedFunctionalExtension`, `Petersen:768`.
 
 Il lemma prova l'estensione canonica e la formula mediante approssimanti identità. La proposizione contiene il GNS per L1(G,A): positività sui quadrati, Cauchy–Schwarz, invarianza dello spazio nullo, limitatezza della moltiplicazione a sinistra tramite la serie binomiale e vettore ciclico ottenuto dall'approssimante identità. Il passaggio da somme a integrali usa partizioni finite e pesi di Haar. Non si applica direttamente il solo GNS per C*-algebre. Confronto: P 7.6.7–7.6.8 e costruzione interna del capitolo 3.
 
@@ -83,7 +83,7 @@ La prova usa l'invarianza del sottospazio ciclico sotto i moltiplicatori e un'ap
 
 ### C4-10 — Stati regolari e coefficienti
 
-**Proposition 4.5.3 e Definition 4.5.4, pp. 121–122;** `Petersen:773`, `Petersen:774`.
+**Proposition 4.5.3 e Definition 4.5.4, pp. 122–123;** `Petersen:773`, `Petersen:774`.
 
 Ricostruiti il vettore ξ_z, il suo prodotto interno e l'identità di intreccio; la normalizzazione è esplicita. L'approssimazione degli stati vettoriali è in norma dei funzionali. Corretto il fattore α nella formula dei coefficienti, precisati A_+ e A_+^1 e richiamato il teorema interno sul preduale. Confronto: P 7.7.3–7.7.4.
 
@@ -101,39 +101,62 @@ Il campo vettoriale è scritto esplicitamente come P U_t*ξ, quindi è fortement
 
 ### C4-13 — Amenabilità e separabilità
 
-**Theorem 4.5.7 e Corollary 4.5.8, p. 124;** `Petersen:777`.
+**Theorem 4.5.7 e Corollary 4.5.8, p. 125;** `Petersen:777`.
 
 Sono esplicite le masse uno dei coefficienti approssimanti e la conclusione sul nucleo del quoziente pieno–ridotto. La realizzazione su Hilbert separabile richiede separatamente G a base numerabile e H separabile; è aggiunta la giustificazione della separabilità di L2(G,H). Confronto: P 7.7.7–7.7.8; W 7.13.
 
 ### C4-14 — Tensori compatti e stabilizzazione
 
-**Definition 4.5.9, Proposition 4.5.10 e Theorem 4.5.11, pp. 125–127;** `def:CrossedCompactTensor`, `Petersen:7711`, `Petersen:7712`.
+**Definition 4.5.9, Proposition 4.5.10 e Theorem 4.5.11, pp. 125–128;** `def:CrossedCompactTensor`, `Petersen:7711`, `Petersen:7712`.
 
 Il prodotto A⊗K è definito mediante rappresentazioni fedeli e giustificato per angoli finito-dimensionali. Continuità dell'azione sui compatti provata con operatori di rango uno; eliminato il lemma nascosto in nota. Nella stabilizzazione sono espliciti norma e inversa dell'unitario, trasformazione delle funzioni speciali, densità con supporto compatto comune e continuità dell'azione risultante. Non si richiama implicitamente una teoria generale dei prodotti tensoriali. Confronto: P 7.7.11–7.7.12; W 7.1.
 
 ### C4-15 — Fourier e doppia dualità
 
-**§4.7, pp. 129–132; Lemma 4.7.1; Theorem A.10.4, p. 873;** `Petersen:792`, `thm:AppendixPontryaginPlancherel`.
+**§4.7, pp. 130–133; Lemma 4.7.1; Theorem A.10.4, p. 873;** `Petersen:792`, `thm:AppendixPontryaginPlancherel`.
 
 La misura duale e il senso L2 dell'inversione sono dichiarati. Gli intrecci sono calcolati prima sui tensori integrabili, poi estesi per unitarietà. Sono giustificate densità e fedeltà necessarie per passare alle norme complete dei prodotti incrociati. Pontryagin e Plancherel sono enunciati come prerequisiti generali nell'appendice, secondo la regola del libro. Confronto: F 4.25, 4.31–4.32; P 7.9.1–7.9.2; W Lemmas 7.2–7.3.
 
 ### C4-16 — Stabilità e ipotesi su G
 
-**Theorem 4.7.2, p. 132;** `theorem:Takai`, `Petersen:793`.
+**Theorem 4.7.2, p. 133;** `theorem:Takai`, `Petersen:793`.
 
 La formula generale di Takai resta senza ipotesi superflue. L'isomorfismo stabile con A è affermato per G a base numerabile. La stabilità del doppio prodotto per G infinito è giustificata dall'infinità della dimensione di L2(G); il caso finito è esplicitato come M_|G|(A). Definite anche stabilità e isomorfismo stabile. Non si identifica K(L2(G)) con K(ℓ2) nel caso non separabile. Confronto: P 7.9.3 e W 7.1–7.3.
 
 ### C4-17 — Formule locali e riferimenti
 
-**Proposition 4.6.2, pp. 128–129; Lemma 4.7.1, pp. 130–131;** `Petersen:783`, `Petersen:792`.
+**Proposition 4.6.2, p. 129; Lemma 4.7.1, pp. 130–132;** `Petersen:783`, `Petersen:792`.
 
 Ripristinato il vettore mancante nell'intertwining della dual action; distinti il centralizzatore e la funzione integrata. Corretti gli argomenti delle azioni nelle formule del doppio prodotto. Il richiamo `Petersen:791` è associato alla formula Fourier numerata; controllati i tipi dei rinvii e i riferimenti successivi. La sola conseguenza tipografica nel capitolo 5 è «Proposition» al posto di «Corollary» per l'etichetta conservata `corollary:344`.
 
 ### C4-18 — Struttura, fonti e inglese
 
-**Intero capitolo, pp. 107–133.**
+**Intero capitolo, pp. 107–134.**
 
-Eliminata la falsa dichiarazione di limitarsi al caso discreto. L'esercizio già svolto è un esempio; il lemma in nota è assorbito nella dimostrazione principale. La sezione sulla rotazione termina con una sola Proposition 4.8.1, invece di duplicare identità e spiegazioni. Uniformati operatori, prodotti interni e «non-degenerate». Le citazioni distinguono l'edizione Pedersen consultata e il draft Williams dalla successiva edizione a stampa. Le dimostrazioni mantenute non sono sostituite da rinvii esterni.
+Eliminata la falsa dichiarazione di limitarsi al caso discreto. L'esercizio già svolto è un esempio; il lemma in nota è assorbito nella dimostrazione principale. La sezione sulla rotazione contiene una sola Proposition 4.8.1, invece di duplicare identità e spiegazioni; segue ora Exercise 4.8.1 sulle potenze centrali nel caso razionale. Uniformati operatori, prodotti interni e «non-degenerate». Le citazioni distinguono l'edizione Pedersen consultata e il draft Williams dalla successiva edizione a stampa. Le dimostrazioni mantenute non sono sostituite da rinvii esterni.
+
+## Ricontrollo successivo e impaginazione
+
+Il controllo successivo ha richiesto ulteriori precisazioni rispetto a
+`049b7eb`: la continuità della convoluzione è provata uniformemente sul
+compatto di integrazione; la non degenerazione della rappresentazione
+regolare usa campi vettoriali densi e una stima in norma, senza convergenza
+dominata per reti. Theorem 4.5.7 costruisce esplicitamente coefficienti
+positivi definiti a supporto compatto e massa uno mediante Propositions
+3.8.7 e 3.7.4. Corollary 4.5.8 usa un anello numerabile di insiemi di misura
+finita, coefficienti razionali complessi e somme finite di tensori.
+
+Aggiunti Exercises 4.5.1 e 4.8.1; eliminati il termine inutilizzato
+«a-system», una nota ridondante e le formule editoriali «checked against».
+Le dimostrazioni complete già presenti sono conservate.
+
+Controllate visivamente le pagine dei primi quattro capitoli. Inserite
+riserve locali di spazio per titoli, definizioni ed enunciati brevi;
+rese indivisibili due brevi catene di uguaglianze. La definizione della
+mappa Phi resta intera a p. 132, Takai con la prova a p. 133 e la sezione
+4.8 a p. 134. Non sono cambiati caratteri, margini o struttura delle sezioni.
+Il capitolo 5 continua a iniziare a p. 135. Compilazione completa di
+891 pagine senza warning LaTeX, riferimenti irrisolti, overfull o underfull.
 
 ## Inventario completo della versione corretta
 
@@ -141,46 +164,49 @@ Le righe si riferiscono al commit indicato in testa; le pagine sono quelle di in
 
 | Unità PDF | Pagina | Riga | Contenuto / etichetta |
 |---|---:|---:|---|
-| Definition 4.1.1 | 107 | 5620 | Sistema dinamico |
-| Example 4.1.2 | 107 | 5627 | Omeomorfismo e azione su C(X) |
-| Example 4.1.3 | 107 | 5636 | Rotazione del cerchio |
-| Example 4.1.4 | 107 | 5647 | Orbite della rotazione |
-| Definition 4.2.1 | 108 | 5691 | Rappresentazione covariante |
-| Lemma 4.2.2 | 108 | 5702 | Rappresentazione regolare discreta |
-| Example 4.2.3 | 108 | 5721 | Misura invariante |
-| Proposition 4.3.1 | 109 | 5774 | Copie di A e G |
-| Proposition 4.3.2 | 109 | 5801 | Covarianza discreta |
-| Lemma 4.3.3 | 110 | 5821 | Corrispondenza discreta |
-| Definition 4.3.4 | 110 | 5889 | Norma universale discreta |
-| Definition 4.3.5 | 111 | 5921 | Prodotto incrociato discreto |
-| Lemma 4.4.1 | 112 | 5982 | `lem:CrossedMultiplierExtension` |
-| Lemma 4.4.2 | 113 | 6058 | `Petersen:763` |
-| Lemma 4.4.3 | 114 | 6089 | `lem:CrossedApproximateIdentity` |
-| Proposition 4.4.4 | 114 | 6130 | `Petersen:764` |
-| Definition 4.4.5 | 115 | 6208 | Somma universale |
-| Theorem 4.4.6 | 115 | 6235 | `Petersen:766` |
-| Remark 4.4.7 | 116 | 6284 | Controesempio agli unitari puntuali |
-| Proposition 4.4.8 | 116 | 6303 | `prop:exactness-full-crossed-products` |
-| Lemma 4.4.9 | 117 | 6408 | `lem:CrossedFunctionalExtension` |
-| Proposition 4.4.10 | 118 | 6476 | `Petersen:768` |
-| Corollary 4.4.11 | 120 | 6562 | `Petersen:769` |
-| Proposition 4.4.12 | 120 | 6577 | `Petersen:7610` |
-| Definition 4.5.1 | 121 | 6632 | `Petersen:771` |
-| Lemma 4.5.2 | 121 | 6648 | `Petersen:772` |
-| Proposition 4.5.3 | 121 | 6686 | `Petersen:773` |
-| Definition 4.5.4 | 122 | 6733 | `Petersen:774` |
-| Theorem 4.5.5 | 123 | 6766 | `Petersen:775` |
-| Lemma 4.5.6 | 123 | 6833 | `Petersen:776` |
-| Theorem 4.5.7 | 124 | 6888 | `Petersen:777` |
-| Corollary 4.5.8 | 124 | 6907 | Fedeltà e separabilità |
-| Definition 4.5.9 | 125 | 6925 | `def:CrossedCompactTensor` |
-| Proposition 4.5.10 | 125 | 6953 | `Petersen:7711` |
-| Theorem 4.5.11 | 125 | 6994 | `Petersen:7712` |
-| Definition 4.6.1 | 128 | 7126 | G-product e condizioni di Landstad |
-| Proposition 4.6.2 | 128 | 7150 | `Petersen:783` |
-| Lemma 4.7.1 | 130 | 7259 | `Petersen:792` |
-| Theorem 4.7.2 | 132 | 7331 | `theorem:Takai`, `Petersen:793` |
-| Proposition 4.8.1 | 132 | 7388 | `corollary:344` |
+| Definition 4.1.1 | 107 | 5625 | Sistema dinamico |
+| Example 4.1.2 | 107 | 5632 | Omeomorfismo e azione su C(X) |
+| Example 4.1.3 | 107 | 5641 | Rotazione del cerchio |
+| Example 4.1.4 | 107 | 5652 | Orbite della rotazione |
+| Definition 4.2.1 | 108 | 5696 | Rappresentazione covariante |
+| Lemma 4.2.2 | 108 | 5707 | Rappresentazione regolare discreta |
+| Example 4.2.3 | 108 | 5726 | Misura invariante |
+| Proposition 4.3.1 | 109 | 5779 | Copie di A e G |
+| Proposition 4.3.2 | 109 | 5806 | Covarianza discreta |
+| Lemma 4.3.3 | 110 | 5826 | Corrispondenza discreta |
+| Definition 4.3.4 | 110 | 5894 | Norma universale discreta |
+| Definition 4.3.5 | 111 | 5926 | Prodotto incrociato discreto |
+| Lemma 4.4.1 | 112 | 5991 | `lem:CrossedMultiplierExtension` |
+| Lemma 4.4.2 | 113 | 6067 | `Petersen:763` |
+| Lemma 4.4.3 | 114 | 6099 | `lem:CrossedApproximateIdentity` |
+| Proposition 4.4.4 | 114 | 6140 | `Petersen:764` |
+| Definition 4.4.5 | 115 | 6218 | Somma universale |
+| Theorem 4.4.6 | 116 | 6245 | `Petersen:766` |
+| Remark 4.4.7 | 116 | 6314 | Controesempio agli unitari puntuali |
+| Proposition 4.4.8 | 117 | 6333 | `prop:exactness-full-crossed-products` |
+| Lemma 4.4.9 | 118 | 6438 | `lem:CrossedFunctionalExtension` |
+| Proposition 4.4.10 | 118 | 6506 | `Petersen:768` |
+| Corollary 4.4.11 | 120 | 6592 | `Petersen:769` |
+| Proposition 4.4.12 | 120 | 6607 | `Petersen:7610` |
+| Definition 4.5.1 | 121 | 6663 | `Petersen:771` |
+| Lemma 4.5.2 | 121 | 6679 | `Petersen:772` |
+| Proposition 4.5.3 | 122 | 6717 | `Petersen:773` |
+| Definition 4.5.4 | 122 | 6765 | `Petersen:774` |
+| Theorem 4.5.5 | 123 | 6798 | `Petersen:775` |
+| Lemma 4.5.6 | 124 | 6865 | `Petersen:776` |
+| Theorem 4.5.7 | 125 | 6920 | `Petersen:777` |
+| Corollary 4.5.8 | 125 | 6948 | Fedeltà e separabilità |
+| Definition 4.5.9 | 125 | 6972 | `def:CrossedCompactTensor` |
+| Proposition 4.5.10 | 126 | 7000 | `Petersen:7711` |
+| Theorem 4.5.11 | 126 | 7041 | `Petersen:7712` |
+| Exercise 4.5.1 | 128 | 7162 | `ex:CrossedFiniteTranslation` |
+| Definition 4.6.1 | 128 | 7182 | G-product e condizioni di Landstad |
+| Proposition 4.6.2 | 129 | 7206 | `Petersen:783` |
+| Lemma 4.7.1 | 130 | 7315 | `Petersen:792` |
+| Theorem 4.7.2 | 133 | 7391 | `theorem:Takai`, `Petersen:793` |
+| Proposition 4.8.1 | 134 | 7449 | `corollary:344` |
+
+| Exercise 4.8.1 | 134 | 7472 | `ex:CrossedRationalCentre` |
 
 ## Verifiche finali e limiti del perimetro
 

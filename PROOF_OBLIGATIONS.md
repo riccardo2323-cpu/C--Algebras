@@ -68,10 +68,10 @@ corrected text. A new audit report was waived by the author.
 
 ## Chapter 4 corrective review
 
-Source `049b7eb`, TeX blob `3ae9a45d05742ab839441e0c158487b4e36d524b`.
+Source `50dac9c`, TeX blob `22fe1f5f9d1643682c63a1fd579f115344b91851`.
 Status: `PROVED / SOURCE VERIFIED` for the corrected Chapter 4 scope.
 `AUDIT_CAPITOLO_4.md` records all C4-01--C4-18 resolutions and the current
-40-unit inventory, pp. 107--133. The initial findings are historical at
+42-unit inventory, pp. 107--134. The initial findings are historical at
 `ce84c47`; they do not describe the corrected source.
 
 - Proposition 4.4.4 states and proves the nondegenerate correspondence.
@@ -88,6 +88,14 @@ Status: `PROVED / SOURCE VERIFIED` for the corrected Chapter 4 scope.
 - Appendix A.10 states the general analytic prerequisites with Williams
   and Folland references, as permitted for appendices. Chapter-specific
   arguments are proved in the main text.
+
+
+Follow-up in source `50dac9c`: compact-uniform convolution continuity,
+dense-field nondegeneracy (no dominated convergence for nets), explicit
+compactly supported normalized amenability coefficients, and a countable
+L2-dense family of finite tensor sums. Two exercises were added. Local
+page-break controls in Chapters 1--4 were visually checked; Chapter 4 now
+ends on p. 134 and Chapter 5 still starts on p. 135.
 
 The chapter's downstream uses in rotation, exactness and Thom/Pimsner--
 Voiculescu were checked for these interfaces; this is not a new complete

@@ -55,9 +55,9 @@ amenability and Powers interfaces were expanded and rechecked; see the
 current corrective-review entry in PROOF_OBLIGATIONS.md. The older
 AUDIT_CAPITOLO_3.md describes a superseded source.
 
-Chapter 4 was corrected and rechecked in source `049b7eb`. All C4-01--C4-18
-findings are closed in AUDIT_CAPITOLO_4.md, which now records 40 numbered
-units and 27 proof environments, pp. 107--133. In particular the universal
+Chapter 4 was corrected and rechecked in source `50dac9c`. All C4-01--C4-18
+findings are closed in AUDIT_CAPITOLO_4.md, which now records 42 numbered
+units and 27 proof environments, pp. 107--134. In particular the universal
 construction uses integrated generators in canonical multipliers; the
 coefficient-algebra GNS argument is internal; the regular-representation
 proof uses amplification; and Takai's stable-isomorphism consequence has
@@ -67,6 +67,14 @@ Pedersen 2018 edition and Williams 2006 draft have accurate separate
 bibliography entries. Current full build: 891 pages, without LaTeX
 warnings or box diagnostics. This is a scoped review, not certification
 of all later chapters.
+
+
+Follow-up in source `50dac9c`: compact-uniform convolution continuity,
+dense-field nondegeneracy (no dominated convergence for nets), explicit
+compactly supported normalized amenability coefficients, and a countable
+L2-dense family of finite tensor sums. Two exercises were added. Local
+page-break controls in Chapters 1--4 were visually checked; Chapter 4 now
+ends on p. 134 and Chapter 5 still starts on p. 135.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete
