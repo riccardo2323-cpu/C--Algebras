@@ -10,13 +10,15 @@ remains authoritative.
 
 ## Current audit status
 
-- Chapter 6: **CORRECTED AND RECHECKED**, source/PDF `0544ee7`,
-  TeX blob `f8684347f1cd915d60d240969252aa0cf8ae2328`.
+- Chapter 6: **CORRECTED AND RECHECKED**, source/PDF `96c5279`,
+  TeX blob `ef6e296fa50762808a064497504cdb04bb982503`.
   All C6-01--C6-10 findings are closed in `AUDIT_CAPITOLO_6.md`, with
-  current PDF numbers and source locators for all 29 units, pp. 143--156.
+  current PDF numbers and source locators for all 30 units, pp. 143--157.
   Necessary exercises are now proved results. The unproved second
   counterexample was removed from the claims, not silently treated as proved.
-  Full 893-page compilation and visual review completed without LaTeX
+  Follow-up: exact local norm estimate with threshold 1, monoid identity,
+  proved cancellation counterexample 6.3.5, English and page-break refinements.
+  Full 895-page compilation and visual review completed without LaTeX
   warnings or box diagnostics. Next audit: Chapter 7, when requested.
   Author-deleted audit reports 3--5 remain in Git history (`a746f82`).
 

@@ -23,15 +23,19 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Chapter 6 is corrected and rechecked in source `0544ee7`. All C6-01--C6-10
-findings are closed; `AUDIT_CAPITOLO_6.md` records the corrected 29-unit
-inventory on pp. 143--156. Rordam--Larsen--Laustsen Chapter 2 remains the
+Chapter 6 is corrected and rechecked in source `96c5279`. All C6-01--C6-10
+findings are closed; `AUDIT_CAPITOLO_6.md` records the corrected 30-unit
+inventory on pp. 143--157. Rordam--Larsen--Laustsen Chapter 2 remains the
 primary source. Necessary exercises now have full internal proofs, and
 the nonunital spectral and stabilization interfaces are explicit.
 The unproved second counterexample was removed from the announced scope;
 the first is proved, recalling the unilateral shift already constructed.
 The downstream homotopy argument in Proposition 7.1.8 and references in
-Chapters 7, 8 and 10 were corrected. The full 893-page build is clean.
+Chapters 7, 8 and 10 were corrected. The full 895-page build is clean.
+The follow-up sharpens the local polar-conjugacy estimate to the exact
+norm identity and threshold 1, identifies the additive identity of D(A),
+and adds proved Example 6.3.5 on failure of cancellation. No new external
+dependency was introduced. Part II now starts on p. 159, Chapter 7 on p. 161.
 The author's deletions of old audit files 3--5 were preserved; those reports
 remain available in Git history, for example at `a746f82`.
 

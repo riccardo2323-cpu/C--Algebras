@@ -161,7 +161,7 @@ openings were adjusted and the updated 893-page build is clean.
 
 ## Chapter 6 audit obligations
 
-Status: `PROVED / SOURCE-VERIFIED WITH EXPLICIT SCOPE`, source `0544ee7`.
+Status: `PROVED / SOURCE-VERIFIED WITH EXPLICIT SCOPE`, source `96c5279`.
 The complete corrected inventory and checks are in `AUDIT_CAPITOLO_6.md`.
 
 - C6-01: restored the source's unital C*-hypothesis and proved the norm
@@ -178,6 +178,13 @@ The complete corrected inventory and checks are in `AUDIT_CAPITOLO_6.md`.
 
 No obligation from this chapter audit remains open. This does not constitute
 a new full audit of the later chapters that use its results.
+
+Follow-up: the exact identity ||z-1||=||p-q|| was checked directly in the
+external unitization; the existing polar proof now uses the local threshold 1.
+Example 6.3.5 proves failure of cancellation from the unilateral shift and
+the orthogonal-sum formula, including nonvanishing after stabilization.
+The monoid identity and the uniform continuity estimate for the exponential
+path are explicit. These additions require no unproved external theorem.
 
 ## Part VIII
 
