@@ -8046,8 +8046,11 @@ of \(A_\theta\) on \(\mathbb C^q\).
 Projections and unitaries are the two geometric classes of elements from
 which operator \(K\)-theory is built.  This chapter studies their homotopy and
 equivalence relations before any group completion is introduced.  The
-resulting semigroup of projection classes will become \(K_0\), while stable
-homotopy classes of unitaries will later give \(K_1\).
+resulting semigroup of projection classes gives \(K_0\) by Grothendieck
+completion in the unital case, while stable homotopy classes of unitaries
+will later give \(K_1\). We follow
+\cite[Sections~2.1--2.3 and Exercises~2.4, 2.5, 2.9]{RordamLarsenLaustsen2000},
+including proofs of the exercise results needed below.
 
 \section{Homotopy classes of unitary elements}
 Homotopy records when two unitaries can be joined without leaving the unitary
@@ -8055,7 +8058,7 @@ group.  Stabilization will turn these path components into an invariant of
 the ambient algebra.
 
 \begin{definition}
-  Let X be a topological space. Two points \(a,b\) in \(X\) are 
+  Let \(X\) be a topological space. Two points \(a,b\) in \(X\) are
   \textnormal{homotopic} in \(X\), written \(a \thicksim_h b\) in \(X\), if 
   there is a continuous function \(v:[0,1]\rightarrow X\) such that \(v(0)=a,v(1)=b\).\par
   The continuous function \(v\) is called a \textnormal{continuous path} from
@@ -8073,9 +8076,9 @@ the ambient algebra.
     Define \(v_2(t) = v_1(1-t)\).
     \(v_2\) is continuous because it is a composition of continuous functions, 
     \(v_2(0) =v_1(1)=b\) and \(v_2(1)=v_1(0)=a\), hence \(b\thicksim_h a\).
-    \item If \(a\thicksim_h b\) and \(b\thicksim_h c\) via functions \(v_1, v_2\). Define
-    \[u(t)=\begin{cases}v_1(2t), & 0\le t\le \frac12,\\v_2(2t-1), & \frac12\le t\le1\end{cases}\]
-    The two cases are continuous and \(v_1(2\cdot\frac{1}{2})=b=v_2(2\cdot \frac{1}{2}-1)\) so \(u\) is continuous in \([0,1]\). 
+    \item Suppose that \(a\thicksim_h b\) and \(b\thicksim_h c\) via paths \(v_1, v_2\). Define
+    \[u(t)=\begin{cases}v_1(2t), & 0\le t\le \frac12,\\v_2(2t-1), & \frac12\le t\le1.\end{cases}\]
+    The two formulas are continuous on their respective closed subintervals and agree at \(t=1/2\), since \(v_1(1)=b=v_2(0)\). Thus \(u\) is continuous on \([0,1]\).
     We have \(u(0)=v_1(0)=a\) and \(u(1)=v_2(1)=c\) so \(a\thicksim_h c\).
   \end{enumerate}
 \end{proof}
@@ -8163,8 +8166,8 @@ the ambient algebra.
       and hence that \(u\thicksim_h v\) as desired.
   \end{enumerate}
 \end{proof}
-\begin{corollary}
-  The unitary group in \(M_n(\mathbb{C})\) is connected, in other words, \(\mathcal{U}_0(M_n(\mathbb{C})) = \mathcal{U}(M_n(\mathbb{C}))\).
+\begin{corollary}\label{cor:MatrixUnitaryPaths}
+  The unitary group in \(M_n(\mathbb{C})\) is path connected, that is, \(\mathcal{U}_0(M_n(\mathbb{C})) = \mathcal{U}(M_n(\mathbb{C}))\).
 \end{corollary}
 \begin{proof}
   Each unitary element in \(M_n(\mathbb{C})\) has finite spectrum and therefore belongs to \(\mathcal{U}_0(M_n(\mathbb{C}))\) by Lemma~\ref{lemma:514}.
@@ -8202,7 +8205,9 @@ the ambient algebra.
   \]
 \end{lemma}
 \begin{proof}
-  From Lemma~\ref{lemma:514} we get
+  Write \(F=\begin{pmatrix}0&1\\1&0\end{pmatrix}\). Since \(F^2=1\), its
+  spectrum is contained in \(\{-1,1\}\). Lemma~\ref{lemma:514} therefore gives
+  a continuous unitary path \(F_t\) from \(F\) to \(1\). In particular,
   \[
   \begin{pmatrix}
     0&1\\1&0
@@ -8235,7 +8240,15 @@ the ambient algebra.
     uv&0\\0&1
   \end{pmatrix}.
   \]
-  The other claims follow in a similar way. See \cite[Lemma~2.1.5]{RordamLarsenLaustsen2000}.
+  More explicitly, the path in this calculation is
+  \(\operatorname{diag}(u,1)F_t\operatorname{diag}(v,1)F_t^*\).
+  The path \(F_t\operatorname{diag}(u,v)F_t^*\) joins
+  \(\operatorname{diag}(v,u)\) to \(\operatorname{diag}(u,v)\).
+  Applying the first calculation with \(v,u\) in place of \(u,v\)
+  joins \(\operatorname{diag}(v,u)\) to \(\operatorname{diag}(vu,1)\).
+  Reversing and concatenating these paths proves all the displayed
+  equivalences. Taking \(v=u^*\) gives the final assertion. This expands
+  the argument of \cite[Lemma~2.1.5]{RordamLarsenLaustsen2000}.
 \end{proof}
 \begin{proposition}\label{prop:517}
   Let \(A\) be a unital \cstar.
@@ -8251,27 +8264,32 @@ the ambient algebra.
   To show~\ref{prop:5171} note first that \(\mathcal{U}_0(A)\) is closed under multiplication:
   if \(u_1,v_1,u_2,v_2\) are unitary elements in \(A\) with \(u_1\thicksim_h v_1\) and \(u_2\thicksim_h v_2\),
   then \(u_1 u_2\thicksim_h v_1 v_2\) using the multiplication of the continuous paths.
-  We must also show that if \(u\) belongs to \(\mathcal{U}_0(A)\), then also do \(u^{-1}\) 
+  We must also show that if \(u\) belongs to \(\mathcal{U}_0(A)\), then so do \(u^{-1}\)
   and \(vuv^*\) for every \(v\) in \(\mathcal{U}(A)\). Let \(t\mapsto w_t\) be a continuous path in \(\mathcal{U}(A)\)
   from \(1\) to \(u\). Then \(t \mapsto w_t^{-1}\) and \(t\mapsto v w_t v^*\) are continuous paths in \(\mathcal{U}(A)\)
-  from \(1\) to \(u^{-1}\) and from \(1\) to \(vu v^*\), respectively. This proves~\ref{prop:5171}\par
+  from \(1\) to \(u^{-1}\) and from \(1\) to \(vu v^*\), respectively. This proves (\ref{prop:5171}).\par
   Let \(G\) be the set of elements in \(A\) of the form
   \[
     e^{ih_1}\cdot e^{ih_2}\cdots e^{ih_n},
   \]
   where \(n\) is a natural number and \(h_1,\ldots,h_n\) are self-adjoint elements in \(A\).
-  It follows from~\ref{prop:5171} that \(G\) is contained in \(\mathcal{U}_0(A)\).
+  By Lemma~\ref{lemma:514}(1), each factor belongs to \(\mathcal{U}_0(A)\);
+  part (\ref{prop:5171}) therefore gives \(G\subseteq\mathcal{U}_0(A)\).
   Since \({e^{ih}}^{-1}=e^{-ih}\) for every self-adjoint element \(h\), we see that \(G\)
   is a group.\par
   Take \(u\) in \(\mathcal{U}(A)\) and \(v\) in \(G\) with \(\|u-v\|<2\). Then \(\|1-uv^*\|=\|u-v\|<2\), 
-  and by~\ref{lemma:514} and its proof, \(u v^*=e^{ih}\) for some self-adjoint element \(h\) in \(A\).
+  and by Lemma~\ref{lemma:514} and its proof, \(u v^*=e^{ih}\) for some self-adjoint element \(h\) in \(A\).
   Hence \(u=e^{ih}v\), and \(u\) therefore belongs to \(G\). This shows that \(G\) is open relative to \(\mathcal{U}(A)\).\par
   The complement \(\mathcal{U}(A)\setminus G\) is a union of right cosets of the form \(Gu\), with
   \(u\) in \(\mathcal{U}(A)\setminus G\). Right multiplication by \(u\) is a homeomorphism of
   \(\mathcal{U}(A)\), so each such coset is open because \(G\) is open.
   Consequently \(G\) is closed in \(\mathcal{U}(A)\).\par
-  In conclusion \(G\) is a non-empty subset of \(\mathcal{U}_0(A)\), \(G\) is open and closed in \(\mathcal{U}(A)\),
-  and \(\mathcal{U}_0(A)\) is connected. This entails that \(\mathcal{U}_0(A) = G\) and that~\ref{prop:5172} and~\ref{prop:5173} hold;
+  Every path from \(1\) to an element of \(\mathcal{U}_0(A)\) lies entirely
+  in \(\mathcal{U}_0(A)\): its restriction up to any intermediate point,
+  reparametrized to \([0,1]\), joins that point to \(1\).
+  Thus \(\mathcal{U}_0(A)\) is path connected, and hence connected.
+  Since \(G\) contains \(1\) and is both open and closed in this connected
+  space, \(\mathcal{U}_0(A)=G\). This proves (\ref{prop:5172}) and (\ref{prop:5173});
   compare \cite[Proposition~2.1.6]{RordamLarsenLaustsen2000}.
 \end{proof}
 \begin{lemma}\label{lemma:518}
@@ -8302,7 +8320,10 @@ the ambient algebra.
         v=e^{ik_1}\cdot e^{ik_2}\cdots e^{ik_n}.
       \]
       Then \(v\) belongs to \(\mathcal{U}_0(A)\) by Proposition~\ref{prop:517}, and \(\phi(v)=u\).
-    \item It follows from~\ref{lemma:5181} and Lemma~\ref{lemma:516}. 
+    \item Lemma~\ref{lemma:516} places \(\operatorname{diag}(u,u^*)\) in
+      \(\mathcal{U}_0(M_2(B))\). The entrywise map \(\phi_2\) is surjective,
+      since each entry has a lift in \(A\). Apply part (\ref{lemma:5181})
+      to \(\phi_2\) to obtain the required \(v\).
     \item If \(u\thicksim_h \phi(v)\), then \(u\phi(v^*)\) belongs to \(\mathcal{U}_0(B)\), and hence
       \(u\phi(v^*)=\phi(w)\) for some \(w\) in \(\mathcal{U}_0(A)\) by~\ref{lemma:5181}. Now \(u=\phi(wv)\) as desired.
   \end{enumerate}
@@ -8315,6 +8336,17 @@ the ambient algebra.
   \[|a|={(a^* a)}^{1/2}.\]
   The element \(|a|\) is called the \textnormal{absolute value} of \(a\).
 \end{definition}
+Let \(X\) be a topological space and \(Y\subseteq X\) a subspace.
+A \emph{retraction} is a continuous map
+\(r:X\to Y\) with \(r(y)=y\) for \(y\in Y\). It is a
+\emph{strong deformation retraction} if there is a continuous map
+\(H:X\times[0,1]\to X\) such that
+\[
+  H(x,0)=x,\qquad H(x,1)=r(x),\qquad H(y,t)=y
+  \quad(x\in X,\ y\in Y,\ t\in[0,1]).
+\]
+In that case \(Y\) is called a \emph{strong deformation retract} of \(X\).
+The next proof supplies such a map for the polar retraction.
 \begin{proposition}\label{prop:5111}
   Let \(A\) be a unital \cstar.
   \begin{enumerate}
@@ -8333,10 +8365,10 @@ the ambient algebra.
       \[u^*u=|z|^{-1}z^*z|z|^{-1}=|z|^{-1}|z|^2|z|^{-1}=1.\]
     \item Multiplication in a \cstar\ is continuous, and so is the map \(z\mapsto z^{-1}\) for \(z\) in \(GL(A)\).
       To show that \(\omega\) is continuous, it therefore suffices to show that the map \(a\mapsto |a|\) is continuous.
-      This map is composed of the map \(a\mapsto a^*a\) and the map \(h\mapsto h^{1/2}\) for \(h\) in \(A^+\).
+      This map is composed of the map \(a\mapsto a^*a\) and the map \(h\mapsto h^{1/2}\) for \(h\) in \(A_+\).
       The former of these maps is continuous because the involution and multiplication are continuous. It now suffices to show that \(h\mapsto h^{1/2}\)
-      is continuous on any bounded subset \(\Omega\) of \(A^+\). But this follows from Lemma~\ref{lemma:125} 
-      because each bounded subset \(\Omega\) of \(A\) is contained in \(\Omega_K\), where \(K=[0,R]\) and \(R=\sup\{\|h\||h\in\Omega\}\).\par 
+      is continuous on any bounded subset \(\Omega\) of \(A_+\). This follows from Lemma~\ref{lemma:125},
+      because each nonempty bounded subset \(\Omega\) of \(A_+\) is contained in \(\Omega_K\), where \(K=[0,R]\) and \(R=\sup\{\|h\|\mid h\in\Omega\}\).\par
       If \(u\) is a unitary element in \(A\), then \(|u|=1\), and so \(\omega(u)=u\).\par
       Let \(z\) in \(GL(A)\) be given, and put
       \[
@@ -8359,8 +8391,9 @@ the ambient algebra.
   of emphasis is then that each invertible element \(z\) in a unital \cstar\ \(A\) can be written as 
   \(z=u|z|\) for a (unique) unitary element \(u\) in \(A\).
 \end{definition}
+\Needspace{14\baselineskip}
 \begin{lemma}[Neumann series]
-Let \(A\) be a unital Banach algebra. If
+Let \(A\) be a unital \cstar. If
 \[
 \|1_A-a\|<1,
 \]
@@ -8377,28 +8410,16 @@ It follows in particular that the norm of \(a^{-1}\) can be estimated by
 \end{lemma}
 
 \begin{proof}
-Since
+The norm convergence and the inverse formula are proved in
+Lemma~\ref{ch1:unit009}. Since \(\|1_A\|=1\) in a unital \cstar,
+submultiplicativity also bounds the term of index zero, and hence
 \[
-\sum_{n=0}^{\infty}\|{(1_A-a)}^n\|
-\le
-\sum_{n=0}^{\infty}\|1_A-a\|^n
-<\infty,
+  \|a^{-1}\|\leq\sum_{n=0}^{\infty}\|(1_A-a)^n\|
+  \leq\sum_{n=0}^{\infty}\|1_A-a\|^n
+  =\frac{1}{1-\|1_A-a\|}.
 \]
-the series converges in norm. If
-\[
-s=\sum_{n=0}^{\infty}{(1_A-a)}^n,
-\]
-then
-\[
-as=(1_A-(1_A-a))s
-=s-(1_A-a)s
-=1_A.
-\]
-Similarly,
-\[
-sa=1_A.
-\]
-Hence \(s=a^{-1}\).
+This is the C*-algebra formulation of
+\cite[Paragraph~2.1.10]{RordamLarsenLaustsen2000}.
 \end{proof}
 \begin{proposition}\label{prop:invPerturbation}
   Let \(A\) be a unital \cstar. Let \(a\) be an invertible element in \(A\), 
@@ -8424,6 +8445,7 @@ Hence \(s=a^{-1}\).
   and therefore \(c_t\) is invertible by the first part of the proof. This shows that \(a=c_0\thicksim_h c_1 = b\) in \(GL(A)\).
 \end{proof}
 
+\Needspace{18\baselineskip}
 \section{Equivalence of projections}
 For projections, the relevant relation is implemented by partial isometries.
 Murray--von Neumann equivalence identifies projections representing the same
@@ -8434,25 +8456,44 @@ stable geometry, even when they are not equal.
   The set of all projections in a \cstar\ \(A\) is denoted by \(\mathcal{P}(A)\).
   Consider the following two equivalence relations on \(\mathcal{P}(A)\):
   \begin{enumerate}
-    \item \(p\thicksim q\) if there exists \(v\) in \(A\) with \(p=v^* v\) and \(q=v v^*\) (\textnormal{Murray-von Neumann equivalence}),
+    \item \(p\thicksim q\) if there exists \(v\) in \(A\) with \(p=v^* v\) and \(q=v v^*\) (\textnormal{Murray--von Neumann equivalence}),
     \item \(p\thicksim_u q\) if there exists a unitary element \(u\) in \(\mathcal{U}(\widetilde{A} )\) with \(q=u p u^*\) (\textnormal{unitary equivalence}).
   \end{enumerate}
   An element \(v\) in \(A\) for which \(v^* v\) is a projection is called a \textnormal{partial isometry}.
-  As shown in Exercise~\ref{ex:25}, if \(v\) is a partial isometry, then \(v v^*\) is also a projection.
+  The next lemma shows that \(v v^*\) is then also a projection.
   The projection \(v^* v\) is called the \textnormal{support projection} of \(v\), and \(v v^*\) is called the \textnormal{range projection} of \(v\).
 \end{definition}
-Put \(p=v^* v\) and \(q=v v^*\). Then we have the following much used identities:
+\begin{lemma}\label{ex:25}
+  Let \(v\) be a partial isometry in a \cstar\ \(A\), and put
+  \(p=v^*v\) and \(q=vv^*\). Then \(q\) is a projection and
 \begin{equation}\label{eq:23}
-  v=qv=vp=qvp;
+  v=qv=vp=qvp.
 \end{equation}
-see Exercise~\ref{ex:25}.\par
-We can use this to show that the Murray-von Neumann relation is transitive.
-Let \(p, q\) and \(r\) be equivalent projections in \(A\), and take partial isometries \(v\) and \(w\) such that
+\end{lemma}
+\begin{proof}
+  Set \(d=v-vp\). Since \(p=p^*=p^2\),
+  \[
+    d^*d=(v^*-pv^*)(v-vp)=p-2p^2+p^3=0.
+  \]
+  The C*-identity gives \(d=0\), so \(v=vp\). Consequently
+  \(qv=vv^*v=vp=v\), and \(qvp=v\). Moreover,
+  \[
+    q^*=q,\qquad q^2=vv^*vv^*=vpv^*=vv^*=q.
+  \]
+  This proves the identities requested in
+  \cite[Exercise~2.5]{RordamLarsenLaustsen2000}.
+\end{proof}
+The Murray--von Neumann relation is reflexive because \(p=p^*p=pp^*\),
+and symmetric because replacing \(v\) by \(v^*\) exchanges its support and range.
+For transitivity, suppose that \(p\thicksim q\) and \(q\thicksim r\), and take partial isometries \(v\) and \(w\) such that
 \(p=v^* v, q=v v^*=w^* w\), and \(r=w w^*\). Put \(z=wv\). Then
 \[
   z^* z=v^* w^* wv=v^* qv=v^* v=p,\qquad z z^*=w v v^* w^*=w w^*=r,
 \]
 so that \(p\thicksim r\).
+Unitary equivalence is likewise reflexive, symmetric and transitive:
+the implementing unitaries are respectively \(1_{\widetilde A}\), \(u^*\)
+and \(wu\) if \(q=upu^*\) and \(r=wqw^*\).
 \begin{proposition}\label{prop:522}
   Let \(p, q\) be projections in a unital \cstar\ \(A\). The following conditions are equivalent:
   \begin{enumerate}
@@ -8465,13 +8506,31 @@ so that \(p\thicksim r\).
   Let \(1_{\widetilde{A}}\) denote the unit of \(\widetilde{A}\), and put \(f=1_{\widetilde{A}}-1_A\).
   Then \(\widetilde{A}=A\oplus\mathbb{C}f\), and \(fa=af=0\) for all \(a\) in \(A\).\par
   (\ref{prop:2221}) \(\Rightarrow\) (\ref{prop:2222}). Suppose that \(q=z p z^*\) for some \(z\) in \(\mathcal{U}(\widetilde{A})\). We have 
-    \(z=u+\alpha f\) for some \(u\) in \(A\) and some \(\alpha\) in \(\mathbb{C}\). A straightforward calculation shows that \(u\) is unitary and that \(q=up u^*\).\par
+    \(z=u+\alpha f\) for some \(u\) in \(A\) and some \(\alpha\) in \(\mathbb{C}\). Since the two summands annihilate each other,
+    \[
+      z^*z=u^*u+|\alpha|^2f=1_A+f,\qquad
+      zz^*=uu^*+|\alpha|^2f=1_A+f.
+    \]
+    Comparing the \(A\)-components gives \(u^*u=uu^*=1_A\).
+    Also \(fp=pf=0\), so \(q=z p z^*=u p u^*\).\par
   (\ref{prop:2222}) \(\Rightarrow\) (\ref{prop:2223}). Suppose that \(q=up u^*\) for some unitary \(u\) in \(\mathcal{U}(A)\). Put \(v=up\) and \(w=u(1_A-p)\). Then
   \begin{equation}\label{eq:24}
     v^* v=p,\qquad v v^*=q,\qquad w^* w=1_A-p,\qquad w w^*=1_A-q.
   \end{equation}\par
-  (\ref{prop:2223}) \(\Rightarrow\) (\ref{prop:2221}). Suppose that there are partial isometries \(v\) and \(w\) satisfying (\ref{eq:24}) above. A direct calculation (using equation (\ref{eq:23})) 
-  shows that \(z=v+w+f\) is a unitary element in \(\widetilde{A}\). By equation (\ref{eq:23}) we find that \(zp z^*=vp v^*=q\).
+  (\ref{prop:2223}) \(\Rightarrow\) (\ref{prop:2221}). Suppose that \(v,w\) satisfy \eqref{eq:24}.
+  Formula~\eqref{eq:23} gives
+  \(v=qv=vp\) and \(w=(1_A-q)w=w(1_A-p)\). Thus
+  \[
+    v^*w=v^*q(1_A-q)w=0,\qquad
+    vw^*=vp(1_A-p)w^*=0.
+  \]
+  Their adjoints vanish as well, and \(f\) annihilates both \(v\) and \(w\).
+  Hence, for \(z=v+w+f\),
+  \[
+    z^*z=p+(1_A-p)+f=1_{\widetilde A},\qquad
+    zz^*=q+(1_A-q)+f=1_{\widetilde A}.
+  \]
+  Finally \(zp=v\), so \(zpz^*=vv^*=q\).
 \end{proof}
 \begin{lemma}\label{lemma:523}
   Let \(p\) be a projection in a \cstar\ \(A\), and let \(a\) be a self-adjoint element in \(A\). Put \(\delta=\|p-a\|\). Then
@@ -8480,17 +8539,23 @@ so that \(p\thicksim r\).
   \]
 \end{lemma}
 \begin{proof}
-  Since \(a\) is self-adjoint its spectrum consists of real numbers. Recall that \(\operatorname{spec}(p)\) is contained in \(\{0,1\}\).
+  Work in \(\widetilde A\), and write \(1=1_{\widetilde A}\).
+  Since \(a\) is self-adjoint, \(\operatorname{spec}_{\widetilde A}(a)\)
+  is real; also \(\operatorname{spec}_{\widetilde A}(p)\subseteq\{0,1\}\).
   It suffices to show that if \(t\) is a real number whose distance, \(d\), to the set \(\{0,1\}\) is strictly greater than \(\delta\),
-  then \(t\) does not belong to \(\operatorname{spec}(a)\). For such a real number \(t\) the element \(p-t\cdot 1\) is invertible in \(\widetilde{A}\) and
+  then \(t\) does not belong to \(\operatorname{spec}_{\widetilde A}(a)\). For such a real number \(t\) the element \(p-t\cdot 1\) is invertible in \(\widetilde{A}\) and
   \[
-    \|{(p-t\cdot 1)}^{-1}\|=\max\{|\lambda-t|^{-1}\mid\lambda\in\operatorname{spec}(p)\}\leq d^{-1}.
+    \|{(p-t\cdot 1)}^{-1}\|=\max\{|\lambda-t|^{-1}\mid\lambda\in\operatorname{spec}_{\widetilde A}(p)\}\leq d^{-1}.
   \]
   It follows that
   \[
     \|{(p-t\cdot 1)}^{-1}(a-t\cdot 1)-1\|=\|{(p-t\cdot 1)}^{-1}(a-p)\|\leq d^{-1}\delta<1.
   \]
-  This shows that \({(p-t\cdot 1)}^{-1}(a-t\cdot 1)\) is invertible. Hence \(a-t\cdot 1\) is invertible, and \(t\) does not belong to \(\operatorname{spec}(a)\).
+  By \eqref{CN1}, \({(p-t\cdot 1)}^{-1}(a-t\cdot 1)\) is invertible.
+  Hence \(a-t\cdot 1\) is invertible in \(\widetilde A\).
+  This proves the claimed inclusion for \(\operatorname{spec}_{\widetilde A}(a)\).
+  If \(A\) is already unital, its intrinsic spectrum is a subset of this
+  spectrum, so the assertion also holds with the convention of Chapter~1.
 \end{proof}
 \begin{proposition}\label{prop:Lars224}
   If \(p, q\) are projections in a \cstar\ \(A\) and \(\|p-q\|<1\), then \(p\thicksim_h q\).
@@ -8500,12 +8565,16 @@ so that \(p\thicksim r\).
   \[
     \min\{\|a_t-p\|,\|a_t-q\|\}\leq\|p-q\|/2<1/2,
   \]
-  and \(t\mapsto a_t\) is continuous. Moreover, in the notation of Lemma~\ref{lemma:125}, 
-  each \(a_t\) belongs to \(\Omega_K\) by Lemma~\ref{lemma:523}, 
+  and \(t\mapsto a_t\) is continuous. We apply functional calculus in
+  \(\widetilde A\). In the notation of Lemma~\ref{lemma:125},
+  each \(a_t\) belongs to \(\Omega_K\) by the proof of Lemma~\ref{lemma:523},
   where \(K=[-\delta,\delta]\cup[1-\delta,1+\delta]\) and \(\delta=\|p-q\|/2<1/2\).\par
   Define \(f:K\rightarrow\mathbb{C}\) to be the continuous function which is zero on the 
   interval \([-\delta,\delta]\) and \(1\) on the interval \([1-\delta,1+\delta]\), which are disjoint.
   Then \(f(a_t)\) is a projection for each \(t\) in \([0,1]\) because \(f=f^2=\overline{f}\). 
+  Let \(\pi:\widetilde A\to\mathbb C\) be the canonical quotient.
+  Naturality of functional calculus gives
+  \(\pi(f(a_t))=f(\pi(a_t))=f(0)=0\), so \(f(a_t)\in A\).
   The path \(t\mapsto f(a_t)\) is continuous by Lemma~\ref{lemma:125}, and hence
   \[
     p=f(p)=f(a_0)\thicksim_h f(a_1)=f(q)=q\mbox{ in }\mathcal{P}(A).
@@ -8539,8 +8608,14 @@ so that \(p\thicksim r\).
   Suppose first that \(q=upu^*\) for some \(u\) in \(\mathcal{U}_0(\widetilde{A})\).
   Let \(t\mapsto u_t\) be a continuous path of unitaries in \(\widetilde{A}\) from \(1\) to \(u\).
   Then, because \(A\) is an ideal in \(\widetilde{A}\), \(t\mapsto u_t p u_t^*\) is a continuous path of projections in \(A\) from \(p\) to \(q\).\par
-  Conversely, if \(p\thicksim_h q\), then there are projections \(p=p_0,p_1,p_2,\ldots,p_n=q\) in \(A\) such that \(\|p_{j+1}-p_j\|<1/2\) for each \(j\).
-  It therefore suffices to prove the implication in the case where \(\|p-q\|<1/2\).\par
+  Conversely, a continuous path from \(p\) to \(q\) is uniformly continuous
+  on \([0,1]\). A sufficiently fine finite partition therefore gives
+  projections \(p=p_0,p_1,\ldots,p_n=q\) with
+  \(\|p_{j+1}-p_j\|<1/2\). If each step has the form
+  \(p_{j+1}=u_jp_ju_j^*\), with \(u_j\in\mathcal U_0(\widetilde A)\),
+  then \(U=u_{n-1}\cdots u_0\) satisfies \(q=UpU^*\) and belongs to
+  \(\mathcal U_0(\widetilde A)\) by Proposition~\ref{prop:517}.
+  It suffices, therefore, to treat \(\|p-q\|<1/2\).\par
   Put \(z=pq+(1-p)(1-q)\). Then \(z\) belongs to \(\widetilde{A}\), \(pz=pq=zq\), and
   \[
     \|z-1\|=\|p(q-p)+(1-p)((1-q)-(1-p))\|\leq 2\|q-p\|<1.
@@ -8550,12 +8625,15 @@ so that \(p\thicksim r\).
   From the properties of the polar decomposition (Proposition~\ref{prop:5111}) we have \(u\thicksim_h z\thicksim_h 1\)
   in \(GL(\widetilde{A})\), and this entails that \(u\) belongs to \(\mathcal{U}_0(\widetilde{A})\) by Proposition~\ref{prop:5111}.
   Consequently \(u^*\) belongs to \(\mathcal{U}_0(\widetilde{A})\) and \(q=u^*pu\), as required; compare
-  \cite[Proposition~4.6.6 and Theorem~4.6.7]{Blackadar1998}.
+  \cite[Proposition~2.2.6]{RordamLarsenLaustsen2000}. For the related local
+  results, see also \cite[Proposition~4.6.6 and Theorem~4.6.7]{Blackadar1998}.
 \end{proof}
 We have three equivalence relations \(\thicksim_h, \thicksim_u\) and \(\thicksim\) on the set of projections in a \cstar.
-It will be shown in Example~\ref{example:529} that these three equivalence relations are different from each other.
-Proposition~\ref{prop:527} below says that homotopy is stronger than unitary equivalence which again is stronger than the Murray-von Neumann
-equivalence; Proposition~\ref{prop:528} says that the three relations actually are equal modulo passing to matrix algebras.
+Proposition~\ref{prop:527} shows that homotopy implies unitary equivalence,
+which in turn implies Murray--von Neumann equivalence. Example~\ref{example:529}
+shows that the latter implication cannot be reversed in general.
+Proposition~\ref{prop:528} shows that the three relations agree after
+stabilization by zero blocks.
 \begin{proposition}\label{prop:527}
   Let \(p, q\) be projections in a \cstar\ \(A\).
   \begin{enumerate}
@@ -8568,6 +8646,7 @@ equivalence; Proposition~\ref{prop:528} says that the three relations actually a
   If \(upu^*=q\) for some unitary \(u\) in \(\widetilde{A}\), then \(v=up\) belongs to \(A\), \(v^*v=p\), and \(vv^*=q\). This proves (\ref{prop:5272}).
 \end{proof}
 
+\Needspace{13\baselineskip}
 \begin{proposition}\label{prop:528}\label{matthes:229}
   Let \(p, q\) be projections in a \cstar\ \(A\).
   \begin{enumerate}
@@ -8596,7 +8675,15 @@ equivalence; Proposition~\ref{prop:528} says that the three relations actually a
         q&1-q\\1-q&q
       \end{pmatrix}
     \]
-    are unitary elements in \(M_2(\widetilde{A})\). Since
+    are unitary elements in \(M_2(\widetilde{A})\), where \(1=1_{\widetilde A}\).
+    Indeed, the diagonal entries of \(u^*u\) are
+    \(p+(1-p)^2=1\) and \((1-q)^2+q=1\);
+    its off-diagonal entries vanish since
+    \(v^*(1-q)=(1-p)v^*=0\). For \(uu^*\), the diagonal entries are
+    \(q+(1-q)^2=1\) and \((1-p)^2+p=1\), and the off-diagonal entries
+    vanish since \(v(1-p)=(1-q)v=0\).
+    Also \(w=w^*\) and \(w^2=I_2\), because \(q(1-q)=(1-q)q=0\).
+    Since
     \[
       wu\begin{pmatrix}
         p&0\\0&0
@@ -8614,8 +8701,12 @@ equivalence; Proposition~\ref{prop:528} says that the three relations actually a
         v+(1-q)(1-p)&(1-q)v^*\\q(1-p)&(1-q)+qv^*
       \end{pmatrix}
     \]
-    belongs to \(\widetilde{M_2(A)}\), claim is proved. (Notice we must verify that the unitary element
-    \(wu\), which a priori belongs to \(M_2(\widetilde{A})\), in fact belongs to the sub-\cstar\ \(\widetilde{M_2(A)}\).)
+    has the form \(I_2+x\) with \(x\in M_2(A)\), it belongs to
+    \(\widetilde{M_2(A)}\), proving the claim. More precisely, the diagonal
+    entries of \(wu-I_2\) are \(v-p-q+qp\) and \(-q+qv^*\), and
+    the off-diagonal entries also lie in \(A\), since \(A\) is an ideal
+    in \(\widetilde A\). This verifies membership in the smaller
+    unitization, rather than only in \(M_2(\widetilde A)\).
     \item Find \(u\) in \(\mathcal{U}(\widetilde{A})\) such that \(q=up u^*\). Lemma~\ref{lemma:516} provides us with a continuous path
     \(t\mapsto w_t\) in \(\mathcal{U}(M_2(\widetilde{A}))\) such that
     \[
@@ -8626,30 +8717,26 @@ equivalence; Proposition~\ref{prop:528} says that the three relations actually a
         u&0\\0&u^*
       \end{pmatrix}.
     \]
-    Put \(e_t=w_t \text{diag}(p,0)w_t^*\). Then each \(e_t\) belongs to \(\mathcal{P}(M_2(A))\), the map \(t\mapsto e_t\) is continuous,
+    Put \(e_t=w_t \text{diag}(p,0)w_t^*\). Conjugation by a unitary preserves
+    projections, and \(M_2(A)\) is an ideal in \(M_2(\widetilde A)\).
+    Hence \(e_t\in\mathcal P(M_2(A))\). The map \(t\mapsto e_t\) is continuous,
     \(e_0=\text{diag}(p,0)\), and \(e_1=\text{diag}(q,0)\).
   \end{enumerate}
 \end{proof}
 \begin{example}\label{example:529}
-  Neither of the implications ``\(p\thicksim q\Rightarrow p\thicksim_u q\)'' and 
-  ``\(p\thicksim_u q\Rightarrow p\thicksim_h q\)'' holds in general.\par
-  An \textnormal{isometry} in a unital \cstar\ \(A\) is an element \(s\) such that \(s^*s=1\).
-  Non-unitary isometries exist. Take for example the \textnormal{unilateral shift} \(S\) on the Hilbert space
-  \(\ell^2(\mathbb{N})\) given by
-  \[
-    (S\xi)(n)=\begin{cases}
-      0,& n=1\\
-      \xi(n-1),& n\geq 2,
-    \end{cases}
-  \]
-  for all \(\xi\) in \(\ell^2(\mathbb{N})\). The adjoint of \(S\) is given by \((S^*\xi)(n)=\xi(n+1)\).
-  It follows that \(S^*S=I\) and hence that \(\|S\xi\|=\|\xi\|\) for all \(\xi\) in \(\ell^2(\mathbb{N})\), i.e., \(S\)
-  is an isometry. Clearly, \(S\) is not surjective and therefore not unitary.\par
-  Let \(A\) be a unital \cstar\ containing a non-unitary isometry \(s\). By definition, \(s^*s\thicksim ss^*\). The zero projection is not Murray-von Neumann equivalent
-  to a non-zero projection, because if \(v^*v=0\), then \(v=0\) and so \(vv^*=0\).
+  Murray--von Neumann equivalence need not imply unitary equivalence.
+  We use the first construction in
+  \cite[Example~2.2.9]{RordamLarsenLaustsen2000}.
+  Recall the non-unitary isometry \(S\) of
+  Example~\ref{ex:UnilateralShiftSpectrum}: it satisfies \(S^*S=I\)
+  and \(SS^*=I-P_0\), where \(P_0\) is the nonzero projection onto
+  the first basis vector.\par
+  More generally, let \(A\) be a unital \cstar\ containing a non-unitary
+  isometry \(s\). By definition, \(s^*s\thicksim ss^*\). The zero
+  projection cannot be Murray--von Neumann equivalent to a nonzero
+  projection: \(v^*v=0\) implies \(\|v\|^2=0\), so \(v=0\) and \(vv^*=0\).
   Hence \(1-s^*s(=0)\) is not equivalent to \(1-ss^*(\neq 0)\). By Proposition~\ref{prop:522} 
-  we conclude that the projections \(s^*s\) and \(ss^*\) are not unitarily equivalent.\par
-  An example of a (unital) \cstar\ \(A\) that contains projections \(p, q\) such that \(p\thicksim_u q\) and \(p\nsim_h q\) is more complicated to construct.
+  we conclude that the projections \(s^*s\) and \(ss^*\) are not unitarily equivalent.
 \end{example}
 
 \section{Semigroups of projections}
@@ -8674,18 +8761,18 @@ operation produces an abelian semigroup, the immediate precursor of
     \end{pmatrix}
   \]
   with entries \(a_{ij}\) in \(A\). The adjoint \(v^*\) of an element \(v\) in \(M_{m,n}(A)\) is the element in 
-  \(M_{n,m}(A)\) obtained transposing and taking adjoints entry-wise.
+  \(M_{n,m}(A)\) obtained by transposing and taking adjoints entry-wise.
   The products \(vv^*\) and \(v^*v\) are the usual matrix products.\par
   Define a binary operation \(\oplus\) on \(\mathcal{P}_\infty(A)\) by
   \[
     p\oplus q=\text{diag}(p,q)=\begin{pmatrix}
       p&0\\0&q
-    \end{pmatrix}.
+    \end{pmatrix},
   \]
   so that \(p\oplus q\) belongs to \(\mathcal{P}_{m+n}(A)\) when \(p\) is in \(\mathcal{P}_n(A)\) and \(q\) is in \(\mathcal{P}_m(A)\).\\
-  The relation \(\thicksim_0\) combines the Murray-von Neumann equivalence relation \(\thicksim\) with an identification
+  The relation \(\thicksim_0\) combines the Murray--von Neumann equivalence relation \(\thicksim\) with an identification
   of projections in different sized matrix algebras over \(A\). If \(p\) and \(q\) both belong to \(\mathcal{P}_n(A)\) for some \(n\), then
-  \(p\thicksim_0 q\) if and only if \(p\) and \(q\) are Murray-von Neumann equivalent.\par
+  \(p\thicksim_0 q\) if and only if \(p\) and \(q\) are Murray--von Neumann equivalent.\par
   The relation \(\thicksim_0\) is named after the \(K_0\)-group it will help define.
 \end{definition}
 \begin{lemma}
@@ -8699,7 +8786,14 @@ operation produces an abelian semigroup, the immediate precursor of
   \[
     p=v^*v,\qquad q=vv^*=w^*w,\qquad r=ww^*
   \]
-  for suitable rectangular matrices \(v\) and \(w\). Put \(z=wv\). Since \(qv=v\) and \(wq=w\),
+  for \(v\in M_{m,n}(A)\) and \(w\in M_{l,m}(A)\). The block matrix
+  \[
+    V=\begin{pmatrix}0_n&0_{n,m}\\v&0_m\end{pmatrix}\in M_{n+m}(A)
+  \]
+  satisfies \(V^*V=\operatorname{diag}(p,0_m)\) and
+  \(VV^*=\operatorname{diag}(0_n,q)\). Lemma~\ref{ex:25} applied to
+  \(V\) gives \(qv=v=vp\). Applying the same construction to \(w\)
+  gives \(wq=w\). Now \(z=wv\in M_{l,n}(A)\), and
   \[
     z^*z=v^*w^*wv=v^*qv=p,
     \qquad
@@ -8737,11 +8831,13 @@ operation produces an abelian semigroup, the immediate precursor of
     \[
       u_3=\begin{pmatrix}
         0_{m,n}&q\\p&0_{n,m}
-      \end{pmatrix}
+    \end{pmatrix},
     \]
     where \(0_{k,l}\) is the zero element in \(M_{k,l}(A)\). Then \(u_3\) belongs to \(M_{n+m}(A)\),
     and \(p\oplus q=u^*_3u_3\thicksim_0 u_3u^*_3=q\oplus p\).
-    \item If \(n=m\) and \(pq=0\), then \(p+q\) is a projection (see Exercise~\ref{ex:24}).
+    \item Let \(p,q\in\mathcal P_n(A)\) satisfy \(pq=0\).
+    Then \(qp=(pq)^*=0\), so \((p+q)^*=p+q\) and
+    \((p+q)^2=p+q\). Thus \(p+q\) is a projection.
     Put 
     \[
       u_4=\begin{pmatrix}
@@ -8749,7 +8845,7 @@ operation produces an abelian semigroup, the immediate precursor of
       \end{pmatrix}\in M_{2n,n}(A).
     \]
     Then \(p+q=u_4^*u_4\thicksim_0 u_4u^*_4=p\oplus q\).
-    \item Proof is trivial.
+    \item Both sides are the same block matrix \(\operatorname{diag}(p,q,r)\).
   \end{enumerate}
 \end{proof}
 \begin{definition}[The semigroup \(\mathcal{D}(A)\)]
@@ -8766,33 +8862,51 @@ operation produces an abelian semigroup, the immediate precursor of
 \end{definition}
 In the next chapter we shall, for each unital \cstar\ \(A\), construct an Abelian group \(K_0(A)\) from the semigroup \((\mathcal{D}(A),+)\).
 
-\section{Exercises}
-\begin{exercise}\label{ex:24}
+\section{Orthogonality and rank}
+We finish with two concrete consequences of the preceding relations.
+Orthogonality characterizes sums that are still projections; for complex
+matrices, rank completely determines the equivalence class.
+
+\begin{proposition}\label{ex:24}
   Two projections \(p, q\) in a unital \cstar\ \(A\) are said to be \textnormal{orthogonal to each other},
   or mutually orthogonal (in symbols \(p\perp q\)), if \(pq=0\).\\
-  Show that the following three conditions are equivalent:
+  The following three conditions are equivalent:
   \begin{enumerate}
     \item \(p\perp q\),
     \item \(p+q\) is a projection,
     \item \(p+q\leq 1\).
   \end{enumerate}
   A family \(p_1, p_2,\ldots,p_n\) of projections in \(A\) is said to be mutually orthogonal if 
-  \(p_i\perp p_j\) whenever \(i\neq j\). Use the first part to prove that the following are equivalent:
+  \(p_i\perp p_j\) whenever \(i\neq j\). For a finite family of projections the following are equivalent:
   \begin{enumerate}
     \item \(p_1, p_2,\ldots,p_n\) are mutually orthogonal,
     \item \(p_1+p_2+\cdots +p_n\) is a projection,
     \item \(p_1+p_2+\cdots+p_n\leq 1\).
   \end{enumerate}
-\end{exercise}
+\end{proposition}
 \begin{proof}
-  [Hint: To see that (3) implies (1), observe that (3) implies \(p(p+q)p\leq p\).]
+  If \(pq=0\), then \(qp=(pq)^*=0\), and hence
+  \((p+q)^2=p+q=(p+q)^*\). Every projection \(r\) satisfies
+  \(0\leq r\leq1\), since \(r=r^*r\) and
+  \(1-r=(1-r)^*(1-r)\). This proves (1) \(\Rightarrow\) (2)
+  \(\Rightarrow\) (3). Conversely, \(p+q\leq1\) gives
+  \(p(p+q)p\leq p\), because multiplication on the left by \(p\)
+  and on the right by \(p^*\) preserves positivity. Thus
+  \[
+    0\leq pqp\leq0,\qquad
+    \|qp\|^2=\|(qp)^*(qp)\|=\|pqp\|=0.
+  \]
+  Therefore \(qp=pq=0\). This is the argument suggested in
+  \cite[Exercise~2.4]{RordamLarsenLaustsen2000}.\par
+  For the finite family, pairwise orthogonality gives
+  \((\sum_i p_i)^2=\sum_i p_i\), and the sum is self-adjoint.
+  If the sum is a projection, it is at most \(1\). Finally, if
+  \(\sum_i p_i\leq1\), positivity of the other summands gives
+  \(p_i+p_j\leq1\) for \(i\ne j\); the two-projection case gives
+  \(p_ip_j=0\). This proves all three equivalences.
 \end{proof}
-\begin{exercise}\label{ex:25}
-  Let \(A\) be a \cstar, and let \(v\) in \(A\) be such that \(v^* v\) is a projection (i.e., \(v\) is a partial isometry).
-  Show that \(v=v v^*v\), and conclude that \(v v^*\) is a projection.\par
-  Put \(p=v^* v\) and \(q=v v^*\). Show that \(v=qv=vp=qvp\). 
-\end{exercise}
-\begin{exercise}\label{ex:Lars29}
+\Needspace{27\baselineskip}
+\begin{proposition}\label{ex:Lars29}
   Let \(\operatorname{Tr}:M_n(\mathbb{C})\to\mathbb{C}\) be the standard trace given by
   \[
     \operatorname{Tr}\begin{pmatrix}
@@ -8803,23 +8917,59 @@ In the next chapter we shall, for each unital \cstar\ \(A\), construct an Abelia
     \end{pmatrix}
     =\sum_{j=1}^n\alpha_{jj}.
   \]
-  Let \(p,q\) be projections in \(M_n(\mathbb{C})\). Show that the following are equivalent:
+  Let \(p,q\) be projections in \(M_n(\mathbb{C})\). The following are equivalent:
   \begin{enumerate}
     \item \(p\sim q\),
     \item \(\operatorname{Tr}(p)=\operatorname{Tr}(q)\),
     \item \(\dim(p(\mathbb{C}^n))=\dim(q(\mathbb{C}^n))\).
   \end{enumerate}
-  Use this to show that 
+  Rank induces an isomorphism of additive semigroups
   \[
     \mathcal{D}(\mathbb{C})\cong\{0,1,2,\ldots\}=\mathbb{Z}^+,
   \]
-  when \(\mathbb{Z}^+\) is equipped with the usual addition.\par
-  Show finally that the implications 
+  where \(\mathbb{Z}^+\) is equipped with the usual addition. Moreover,
+  for projections in the same \(M_n(\mathbb C)\),
   \[
-    ''p\sim q\Rightarrow p\sim_u q''\text{ and }''p\sim q\Rightarrow p\sim_h q''
+    p\sim q\quad\Longrightarrow\quad p\sim_u q\ \text{ and }\ p\sim_h q.
   \]
-  hold for all projections \(p,q\) in \(M_n(\mathbb{C})\). 
-\end{exercise}
+\end{proposition}
+\begin{proof}
+  We prove the statements of
+  \cite[Exercise~2.9]{RordamLarsenLaustsen2000}.
+  More generally, suppose that \(p\in M_n(\mathbb C)\) and
+  \(q\in M_m(\mathbb C)\) are projections with \(p=v^*v\), \(q=vv^*\) for
+  \(v\in M_{m,n}(\mathbb C)\). For \(\xi\in p\mathbb C^n\),
+  \[
+    \|v\xi\|^2=\langle \xi,v^*v\xi\rangle
+    =\langle\xi,p\xi\rangle=\|\xi\|^2.
+  \]
+  The rectangular identities proved above give \(qv=v\), so the image
+  lies in \(q\mathbb C^m\). Every \(\eta\in q\mathbb C^m\) satisfies
+  \(\eta=vv^*\eta\), and \(v^*\eta\in p\mathbb C^n\).
+  Thus \(v\) restricts to a surjective isometry of these ranges,
+  proving that their dimensions agree.\par
+  Conversely, if the ranges have the same dimension, choose orthonormal
+  bases and let \(T:p\mathbb C^n\to q\mathbb C^m\) be the isometry
+  carrying one basis to the other. Extend it to \(v:\mathbb C^n\to\mathbb C^m\)
+  by setting \(v=0\) on \((p\mathbb C^n)^\perp\).
+  Its adjoint is \(T^{-1}\) on \(q\mathbb C^m\) and zero on the orthogonal
+  complement, so \(v^*v=p\) and \(vv^*=q\). This includes rank zero.\par
+  A projection is unitarily diagonalizable with eigenvalues \(0,1\).
+  The identity \(\operatorname{Tr}(ab)=\operatorname{Tr}(ba)\), obtained
+  by summing \(\sum_{i,j}a_{ij}b_{ji}\) in the opposite order, shows
+  that trace is invariant under unitary conjugation. Hence
+  \(\operatorname{Tr}(p)=\dim(p\mathbb C^n)\), proving the equivalence
+  of the three conditions. The rectangular case shows that rank is
+  well-defined and injective on \(\mathcal D(\mathbb C)\). It is surjective:
+  \(0_1\) has rank zero and \(1_k\) has rank \(k\) for \(k\geq1\).
+  Since ranks add under block sum, it is a semigroup isomorphism.\par
+  Finally, when \(m=n\), the orthogonal complements of the two ranges
+  also have equal dimension. Extend \(T\) to a unitary \(u\) on
+  \(\mathbb C^n\) by choosing an isometry between these complements.
+  Then \(q=upu^*\). Corollary~\ref{cor:MatrixUnitaryPaths} gives a
+  continuous unitary path \(u_t\) from \(1\) to \(u\), and
+  \(t\mapsto u_tpu_t^*\) is a path of projections from \(p\) to \(q\).
+\end{proof}
 
 
 
@@ -9034,7 +9184,10 @@ commutative.
   and if \(p\sim_0 q\), then \(\nu(p)=\nu(q)\). Find \(k, l\) in \(\mathbb{N}\) such that \(p\) belongs to \(\mathcal{P}_k(A)\)
   and \(q\) belongs to \(\mathcal{P}_l(A)\). Let \(n\) be an integer greater than \(k\) and \(l\), and put \(p'=p\oplus 0_{n-k}\)
   and \(q'=q\oplus 0_{n-l}\). Then \(p',q'\) both belong to \(\mathcal{P}_n(A)\),
-  \(p'\sim_0 p\sim_0 q\sim_0 q'\), and so \(p'\sim q'\). By Proposition~\ref{prop:528}, \(p'\oplus 0_{3n}\sim q'\oplus 0_{3n}\) in \(\mathcal{P}_{4n}(A)\).
+  \(p'\sim_0 p\sim_0 q\sim_0 q'\), and so \(p'\sim q'\).
+  Applying the two parts of Proposition~\ref{prop:528} successively gives
+  \(p'\oplus0_n\sim_u q'\oplus0_n\) in \(\mathcal P_{2n}(A)\), and then
+  \(p'\oplus 0_{3n}\sim_h q'\oplus 0_{3n}\) in \(\mathcal{P}_{4n}(A)\).
   We conclude that
   \[
     \nu(p)=\nu(p)+\underbrace{\nu(0)+\cdots+\nu(0)}_{4n-k}=\nu(p'\oplus 0_{3n})=\nu(q'\oplus 0_{3n})=\nu(q).
@@ -9290,7 +9443,7 @@ universal property; it does not mean that the functor \(K_0\) is being applied t
 
 \begin{example}\label{ex:Lars332}
   The group \(K_0(M_n(\mathbb{C}))\) is isomorphic to \(\mathbb{Z}\) for each positive integer \(n\).
-  More specifically, if \(\operatorname{Tr}\) is the standard trace on \(M_n(\mathbb{C})\), (see Exercise \ref{ex:Lars29}), then
+  More specifically, if \(\operatorname{Tr}\) is the standard trace on \(M_n(\mathbb{C})\) (see Proposition~\ref{ex:Lars29}), then
   \[
     K_0(\operatorname{Tr}):K_0(M_n(\mathbb{C}))\to\mathbb{Z}
   \]
@@ -9305,7 +9458,7 @@ universal property; it does not mean that the functor \(K_0\) is being applied t
     K_0(\operatorname{Tr})(g)=\operatorname{Tr}(p)-\operatorname{Tr}(q)=\dim(p(\mathbb{C}^{kn}))-\dim(q(\mathbb{C}^{kn})).
   \]
   We see that \(K_0(\operatorname{Tr})(g)\) is an integer. If \(K_0(\operatorname{Tr})(g)=0\),
-  then \(p\sim q\) by Exercise \ref{ex:Lars29}, whence \(g={[p]}_0-{[q]}_0=0\). Hence \(K_0(\operatorname{Tr})\) is injective.\par
+  then \(p\sim q\) by Proposition~\ref{ex:Lars29}, whence \(g={[p]}_0-{[q]}_0=0\). Hence \(K_0(\operatorname{Tr})\) is injective.\par
   The image of \(K_0(\operatorname{Tr})\) is a subgroup of \(\mathbb{Z}\), and a subgroup of \(\mathbb{Z}\) is equal to \(\mathbb{Z}\) if and only if it contains \(1\).
   Now, \(1=K_0(\operatorname{Tr})({[e]}_0)\), when \(e\) is a projection in \(M_n(\mathbb{C})\) with one-dimensional range.
 \end{proof}
@@ -9512,7 +9665,7 @@ is a *-homomorphism, then we get a commuting diagram
       Proposition \ref{prop:617}. By the remark below Definition \ref{def:Lars616}, there is a natural number \(n\) such that 
       \(p\oplus s(q)\oplus1_n\sim_0 q\oplus s(p)\oplus 1_n\). This shows that (a) implies (c). To see that (c) implies (b) note that
       if \(r_1,r_2\) are scalar projections in \(\mathcal{P}_\infty(\tilde{A})\) of dimension \(k\) and \(l\), respectively, then \(r_1\sim_0 1_k\) and \(r_2\sim_0 1_l\)
-      (see Exercise \ref{ex:Lars29}), and hence \(p\oplus 1_k\sim_0 q\oplus1_l\).\par
+      (see Proposition~\ref{ex:Lars29}), and hence \(p\oplus 1_k\sim_0 q\oplus1_l\).\par
       To see that (b) implies (a) note first that
       \[
         {[p\oplus 1_k]}_0-{[s(p\oplus1_k)]}_0={[p]}_0+{[1_k]}_0-{[s(p)]}_0-{[1_k]}_0={[p]}_0-{[s(p)]}_0.
@@ -11329,7 +11482,7 @@ Calkin algebra; compare \cite[Example~9.4.3]{RordamLarsenLaustsen2000}.
   \[
     v_1v_1^*+\cdots+v_n v_n^*=1=v_1^*v_1+\cdots+v_n^*v_n
   \]
-  then \(u=v_1+\cdots+v_n\) is unitary. Hint: use Exercise~\ref{ex:24}.
+  then \(u=v_1+\cdots+v_n\) is unitary. Hint: use Proposition~\ref{ex:24}.
 \end{exercise}
   
 \chapter{Exact sequences in K-theory}
