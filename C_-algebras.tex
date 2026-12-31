@@ -7519,8 +7519,8 @@ such that \(\pi(U)=u\) and \(\pi(V)=v\).
 \begin{proposition}[Existence of the universal torus]
 \label{prop:UniversalTorusExistence}
 For every \(\theta\in\mathbb R\), the universal algebra \(A_\theta\)
-exists and is nonzero. Its generators determine it uniquely up to a
-unital *-isomorphism preserving those generators.
+exists and is nonzero. Between any two such algebras there is a unique
+unital *-isomorphism preserving the canonical generators.
 \end{proposition}
 \begin{proof}
 We use the direct-sum construction of \cite[pp.~166--167]{Davidson1996},
@@ -7591,6 +7591,7 @@ UV=VU.
 Hence \(A_0\) is commutative.
 \end{remark}
 
+\Needspace{16\baselineskip}
 \section{Realization as a crossed product}
 The universal relation is equivalent to covariance for rotation of the
 circle.  This identifies the abstractly generated algebra with the dynamical
@@ -7679,6 +7680,29 @@ immediate on finite linear combinations of the monomials \(U^mV^n\), and
 then follows on all of \(A_\theta\) by density and the fact that every
 \(\gamma_{s,t}\) is isometric. This is the canonical gauge action on the
 rotation algebra; compare \cite[pp.~166--167]{Davidson1996}.
+\end{proof}
+
+\begin{corollary}\label{cor:TorusGeneratorSpectra}
+For every \(\theta\in\mathbb R\), the canonical generators satisfy
+\[
+ \operatorname{spec}(U)=\operatorname{spec}(V)=\mathbb T.
+\]
+\end{corollary}
+\begin{proof}
+An automorphism preserves invertibility and hence spectra. For every
+\(s\in\mathbb T\), Proposition~\ref{prop:gaugeAction} therefore gives
+\[
+ \operatorname{spec}(U)=\operatorname{spec}(\gamma_{s,1}(U))
+ =\operatorname{spec}(sU)=s\operatorname{spec}(U).
+\]
+The last equality follows from
+\(sU-\lambda1=s(U-s^{-1}\lambda1)\). Since \(U\) is unitary in a
+nonzero unital \(C^*\)-algebra, its spectrum is a nonempty subset of
+\(\mathbb T\). Choose \(\zeta\in\operatorname{spec}(U)\). For each
+\(w\in\mathbb T\), take \(s=w\zeta^{-1}\) in the preceding equality
+to obtain \(w=s\zeta\in\operatorname{spec}(U)\).
+Thus \(\operatorname{spec}(U)=\mathbb T\). The same argument with
+\(\gamma_{1,t}\) gives \(\operatorname{spec}(V)=\mathbb T\).
 \end{proof}
 
 \section{The canonical trace}
@@ -7772,8 +7796,7 @@ Moreover, if
 
 \begin{proof}
 Because \(E\) is positive and unital, so is \(\tau\); in particular,
-\(\lVert\tau\rVert=\tau(1)=1\). Thus boundedness and extension from
-\(\mathcal A_\theta\) do not have to be established separately.
+\(\lVert\tau\rVert=\tau(1)=1\).
 
 To prove the trace identity, it is enough by density and continuity to
 check it on monomials. From
@@ -7878,6 +7901,7 @@ Thus \(\sigma=\tau\), as in
 \cite[Proposition~VI.1.3]{Davidson1996}.
 \end{proof}
 
+\Needspace{14\baselineskip}
 \section{Rational and irrational parameters}
 
 The structure of \(A_\theta\) depends sharply on whether \(\theta\) is
@@ -7953,23 +7977,13 @@ If \(\theta\in\mathbb Q\), then \(A_\theta\) is not simple.
 \end{proposition}
 
 \begin{proof}
-Let
+Write \(\theta=p/q\), with \(p\in\mathbb Z\), \(q\geq1\), and
+\(p,q\) relatively prime. Iterating the defining relation gives
 \[
-\theta=\frac pq
+ VU^q=e^{2\pi i q\theta}U^qV=U^qV.
 \]
-with \(p\in\mathbb Z\), \(q\geq1\), and \(p,q\) relatively prime. Then
-\[
-e^{2\pi i q\theta}=1.
-\]
-Using the relation
-\[
-VU=e^{2\pi i\theta}UV,
-\]
-it follows that
-\[
-VU^q=U^q V.
-\]
-Thus \(U^q\) belongs to the centre of \(A_\theta\). It is not a scalar.
+Thus \(U^q\) commutes with both generators and their adjoints, and
+belongs to the centre of \(A_\theta\). It is not a scalar.
 Indeed, if \(U^q=\lambda1\), then Proposition~\ref{prop:gaugeAction} gives
 \(s^q\lambda1=\lambda1\) for every \(s\in\mathbb T\). Since \(U^q\) is
 unitary, \(\lambda\ne0\), and this would imply \(s^q=1\) for every
@@ -7977,11 +7991,17 @@ unitary, \(\lambda\ne0\), and this would imply \(s^q=1\) for every
 a scalar, Lemma~\ref{lem:SimpleUnitalScalarCentre} shows that
 \(A_\theta\) cannot be simple.
 \end{proof}
+
+We shall prove in Proposition~\ref{prop:RationalRotationCentre} and
+Corollary~\ref{cor:RationalRotationCentreSpectrum} that
+\(Z(A_{p/q})=C^*(U^q,V^q)\cong C(\mathbb T^2)\).
+
 \begin{theorem}\label{thm:IrrationalTorusSimple}
 If \(\theta\) is irrational, then \(A_\theta\) is simple.
 \end{theorem}
 \begin{proof}
-Let \(I\) be a nonzero closed two-sided ideal of \(A_\theta\), and
+Following \cite[Theorem~VI.1.4]{Davidson1996}, let \(I\) be a nonzero
+closed two-sided ideal of \(A_\theta\), and
 choose \(0\ne x\in I\). Then \(a=x^*x\in I\) is positive and nonzero,
 since \(\|x^*x\|=\|x\|^2>0\). By
 Lemma~\ref{lem:TorusInnerAverages}, both \(\Phi_U\) and \(\Phi_V\)
@@ -7991,7 +8011,6 @@ preserve \(I\), and hence
 \]
 Theorem~\ref{thm:canonicalTraceRotationAlgebra} gives \(\tau(a)>0\).
 Dividing by this scalar shows that \(1\in I\), whence \(I=A_\theta\).
-This is the ideal argument of \cite[Theorem~VI.1.4]{Davidson1996}.
 \end{proof}
 \begin{corollary}
 If \(\theta\) is irrational, the centre of \(A_\theta\) is equal to
@@ -8004,6 +8023,24 @@ If \(\theta\) is irrational, the centre of \(A_\theta\) is equal to
 Combine Theorem~\ref{thm:IrrationalTorusSimple} with
 Lemma~\ref{lem:SimpleUnitalScalarCentre}.
 \end{proof}
+
+\begin{exercise}[Symmetries of the parameter]\label{ex:TorusParameterSymmetries}
+Show that, for every \(\theta\in\mathbb R\) and \(n\in\mathbb Z\),
+\[
+ A_{\theta+n}\cong A_\theta,
+ \qquad A_{-\theta}\cong A_\theta.
+\]
+Describe the isomorphisms explicitly on the canonical generators.
+\end{exercise}
+
+\begin{exercise}[Finite-dimensional representations]\label{ex:TorusFiniteRepresentations}
+Suppose that \(A_\theta\) admits a unital representation on an
+\(n\)-dimensional Hilbert space, with \(n\geq1\). Show that
+\(n\theta\in\mathbb Z\).
+Conversely, if \(\theta=p/q\), where \(p\in\mathbb Z\), \(q\geq1\)
+and \(p,q\) are relatively prime, construct a unital representation
+of \(A_\theta\) on \(\mathbb C^q\).
+\end{exercise}
 
 \chapter{Projections and Unitary Elements}
 Projections and unitaries are the two geometric classes of elements from
