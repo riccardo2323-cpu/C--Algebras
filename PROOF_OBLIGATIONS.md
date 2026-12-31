@@ -48,7 +48,28 @@ positive contractive approximate units from Chapter 1. Chapter 2 now has
 49 numbered units and 24 proof environments. It does not settle the
 separate Banach *-algebra obligation below.
 
-## Chapter 3 interface: GNS on L1(G)
+## Chapter 3 corrective review
+
+Status: `PROVED / SOURCE VERIFIED` for the corrected Chapter 3.
+The chapter now supplies the group-specific L1(G) GNS construction
+(Folland, A Course in Abstract Harmonic Analysis, first edition, 3.17--3.20),
+including boundedness, translations and the cyclic vector. Integrated and
+universal representations, Haar measure, amenability and Powers averaging
+have complete proofs in the chapter. General measure, spectral-measure and
+von Neumann prerequisites are stated with sources in Appendix A, as permitted
+for appendices. The two valid L1/L2 estimates replace the false combined
+inequality. Positive measures, convolution domains and normalization of
+positive approximants are explicit. The corrected chapter has 76 numbered
+units and 48 proof environments, on PDF pages 71--105; the full build has
+885 pages and no warnings. This is a scoped review, not formal certification.
+
+The following Chapter 3 findings describe the superseded source, not the
+corrected text. A new audit report was waived by the author.
+
+Chapter 4 remains `NEEDS EXPANSION / VERIFICATION`: its coefficient-algebra
+version does not follow merely by citing the group-specific GNS proof.
+
+## Historical Chapter 3 interface: GNS on L1(G)
 
 Status: `OPEN`.
 The Chapter 3 invocation of the C*-algebra GNS construction for L1(G)
@@ -58,7 +79,7 @@ prove this interface. The full audit of source `f466eed` confirms the gap
 (AUDIT_CAPITOLO_3.md, C3-08). The Chapter 4 appeal to the same construction
 inherits this open dependency.
 
-## Chapter 3 additional obligations
+## Historical Chapter 3 additional obligations
 
 Status: `OPEN / NEEDS EXPANSION`; local `FALSE / COUNTEREXAMPLE` findings
 are explicitly distinguished in AUDIT_CAPITOLO_3.md.

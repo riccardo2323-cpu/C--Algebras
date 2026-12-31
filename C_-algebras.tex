@@ -3266,6 +3266,9 @@ compare the full and reduced completions through the regular representation.
 The abelian case recovers classical harmonic analysis, whereas amenability
 explains when the two completions coincide.  These constructions prepare the
 passage from groups to actions in the next chapter.
+The discrete constructions follow \cite[Sections~2.1--2.5]{IP19}, with
+\cite[Chapter~VII]{Davidson1996} as an independent reference. The locally
+compact theory follows \cite[Sections~7.1--7.3]{PGK79}.
 
 \section{Group representations}
 Unitary representations encode a group by operators preserving Hilbert-space
@@ -3275,7 +3278,7 @@ which reduced group \cstars\ are constructed.
 \begin{definition}
   Let \(G\) be a discrete group. A \textnormal{unitary representation} of
   \(G\) is a pair \((u,\mathcal{H})\), where \(\mathcal{H}\) is a complex Hilbert space and \(u\) is a group 
-  homomorphism, which is continuous in the weak topology, from \(G\) to the group of unitary operators on \(\mathcal{H}\), usually written
+  homomorphism from \(G\) to the group of unitary operators on \(\mathcal{H}\), usually written
   \(\mathcal{U}(\mathcal{H})\), with product as group operation. We usually write \(u_g\) for the image of
   an element \(g\) in \(G\) under the map \(u\). We also say that \(u\) is a unitary 
   representation of \(G\) on \(\mathcal{H}\). Unitary representations \((u,\mathcal{H})\) and \((v,\mathcal{K})\) are \textnormal{unitarily
@@ -3286,8 +3289,8 @@ Recall that a unitary operator \(u\) satisfies \(u^*u = uu^* = I\), the identity
 operator. Hence, if \((u,\mathcal{H})\) is a unitary representation of \(G\), we have
 \(u_{g^{-1}}=u_g^{-1}=u_g^*\), for any \(g\) in \(G\). In particular, the range of the function \(u\), while
 not even a linear space, is, at least, *-closed.\\
-Elementary calculations show that the weak, \(\sigma\)-weak, and strong topologies coincide on \(\mathcal{U}(\mathcal{H})\), 
-so that we may use either in the definition of a unitary representation.\par
+Since \(G\) is discrete, every orbit map is continuous. Continuity for
+locally compact groups will be treated in Section~\ref{section:28}.\par
 For any Hilbert space \(\mathcal{H}\), there is the trivial representation of \(G\) on \(\mathcal{H}\)
 which sends each group element to the identity operator.
 \begin{definition}
@@ -3315,8 +3318,9 @@ which sends each group element to the identity operator.
   Let \((u,\mathcal{H})\) be a unitary representation of the discrete group
   \(G\). A closed subspace \(\mathcal{N} \subset \mathcal{H}\) is \textnormal{invariant} for \(u\) if \(u_g\mathcal{N} \subset \mathcal{N}\), 
   for all \(g\) in \(G\).
-  We say that the representation is \textnormal{irreducible} if its only invariant subspaces
-  are \(0\) and \(\mathcal{H}\) and is \textnormal{reducible} otherwise.
+  We say that the representation is \textnormal{irreducible} if
+  \(\mathcal H\neq\{0\}\) and its only closed invariant subspaces are
+  \(0\) and \(\mathcal H\); otherwise it is \textnormal{reducible}.
 \end{definition}
 \begin{definition}
   If \((u_\alpha,\mathcal{H}_\alpha),\alpha \in A\) is a collection of unitary 
@@ -3329,7 +3333,14 @@ which sends each group element to the identity operator.
   \(u\!\restriction_{\mathcal N} \bigoplus u\!\restriction_{\mathcal N^\perp}\).
 \end{proposition}
 \begin{proof}
-  Same as~\ref{prop:1115}.
+  For \(\xi\in\mathcal N^\perp\) and \(\eta\in\mathcal N\),
+  \[
+    \langle u_g\xi,\eta\rangle
+    =\langle\xi,u_{g^{-1}}\eta\rangle=0.
+  \]
+  Thus \(\mathcal N^\perp\) is invariant. The unitary
+  \(\xi\mapsto(P_{\mathcal N}\xi,P_{\mathcal N^\perp}\xi)\)
+  intertwines \(u_g\) with the two restrictions for every \(g\).
 \end{proof}   
 
 \section{Group algebras}
@@ -3359,6 +3370,9 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   = \sum_{h\in G}\left( \sum_{g\in G}a_g b_{g^{-1}h} \right)h,
   \]
   where \(h=gg'\), hence \(g'=g^{-1}h\).
+  If \(G\) is abelian, interchanging the two finite sums proves
+  commutativity. Conversely, if the algebra is commutative, the basis
+  symbols \(gh\) and \(hg\) coincide for every \(g,h\), so \(gh=hg\) in \(G\).
 \end{proof}
 \begin{theorem}\label{theorem:223}
   Let \(G\) be a discrete group. If \(u : G \rightarrow \mathcal{U}(\mathcal{H})\) is a unitary
@@ -3372,9 +3386,14 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   representation \(u\) is irreducible if and only if \(\pi_u\) is.
 \end{theorem}
 \begin{proof}
-  The first part of the statement is immediate from the definition and
-  some simple calculations which we leave to the reader.\par
-  For the last statement, we proceed as follows. For each group element \(g\),
+  For finite sums \(x=\sum_g a_g g\) and \(y=\sum_h b_hh\),
+  \[
+    \pi_u(xy)=\sum_{g,h}a_gb_hu_{gh}
+      =\pi_u(x)\pi_u(y),\qquad
+    \pi_u(x^*)=\sum_g\overline{a_g}u_{g^{-1}}=\pi_u(x)^*.
+  \]
+  Also \(\pi_u(e)=I\), and linearity makes the extension unique.
+  Conversely, proceed as follows. For each group element \(g\),
   we may regard \(g\) as an element of \(\mathbb{C}G\). We define \(u_g = \pi(g)\). We must verify
   that \(u_g\) is unitary. To this end, we use the facts that \(\pi\) is a *-representation
   and that \(g^* = g^{-1}\) in \(\mathbb{C}G\) to obtain
@@ -3382,7 +3401,9 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   A similar computation proves that \(\pi(g){\pi(g)}^* = 1\) as well, so \(\pi(g)\) is 
   unitary. The fact that \(u\) is a homomorphism follows from the fact that \(\pi\) is
   multiplicative.\par
-  For the last statement, if \(u\) is reducible, then there is a non-trivial invariant 
+  The irreducibility equivalence is immediate on the zero Hilbert space,
+  since neither representation is irreducible. On a nonzero space,
+  if \(u\) is reducible, then there is a non-trivial invariant
   subspace for all of the operators \(u_g,g \in G\). But then that subspace is also
   clearly invariant for any linear combination of these operators, hence for every
   element of \(\pi_u(\mathbb{C}G)\). Conversely, if the collection of operators \(\pi_u(a),a \in \mathbb{C}G\)
@@ -3406,7 +3427,7 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   kernel of \(\pi_\lambda\). Fix \(g_0\) in \(G\) and let \(\delta_{g_0},\delta_e\) be as described earlier. An easy
   computation shows that
   \[
-  0 =<\pi_\lambda(a)\delta_{g_0},\delta_e >=< \pi_\lambda(\sum_{g\in G} a_g g)\delta_{g_0}, \delta_e >
+  0 =\langle \pi_\lambda(a)\delta_{g_0},\delta_e\rangle=\langle \pi_\lambda(\sum_{g\in G} a_g g)\delta_{g_0}, \delta_e\rangle
   =\sum_{h\in G}\sum_{g\in G}a_g\delta_{g_0}(g^{-1}h)\delta_e(h) = a_{{g_0}^{-1}}.
   \]
   As \(g_0\) was arbitrary, we conclude \(a = 0\).
@@ -3428,7 +3449,8 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   \[
   \tau(a^*a) = \sum_{g\in G}\overline{a_g}a_g =\sum_{g\in G}|a_g|^2 \geq 0,
   \]
-  and \(\tau(a^*a) = 0\) implies \(a = 0\).\par
+  and \(\tau(a^*a) = 0\) implies \(a = 0\). Also \(\tau(e)=1\),
+  so the trace is normalized.\par
   Finally, we verify the trace property. Consider simply \(\tau(gh)\), where \(g\) and
   \(h\) are in \(G\). This is clearly one when \(g^{-1} = h\) and zero otherwise. Exactly
   the same argument applies to \(\tau(hg)\) and so we see that \(\tau(gh) = \tau(hg)\), for
@@ -3452,7 +3474,7 @@ the general construction.
 \begin{proof}
   The formula \(\|a\| = \|\pi_\lambda(a)\|\) (operator norm) defines a semi-norm on
   \(\mathbb{C}G\), where \(\pi_\lambda\) is the left regular representation as above. The fact that it
-  is a norm follows from the last theorem. It satisfies the \(C^*\)-condition since
+  is a norm follows from Theorem~\ref{theorem:225}. It satisfies the \(C^*\)-condition since
   \(\pi_\lambda\) is a *-homomorphism and the operator norm satisfies the \(C^*\)-condition.
   Finally, it is complete in this norm because \(\mathbb{C}G\) is finite dimensional. The
   uniqueness is just a restatement of~\ref{corollary:138}.
@@ -3496,16 +3518,17 @@ of an element \(g\), \(\{hgh^{-1} | h \in G\}\), is called a \textit{conjugacy c
   so \(L=K\). Finally, comparing dimensions gives \(\#G=\dim(\mathbb{C}G)=\sum_{k=1}^K n_k^2\).
 \end{proof}
 \begin{example}\label{example:233}
-  \(\mathbb{C}S_3 \thicksim = M_2 \oplus\mathbb{C}\oplus\mathbb{C}\).
+  \(\mathbb{C}S_3\cong M_2(\mathbb C)\oplus\mathbb C\oplus\mathbb C\).
 \end{example}
 \begin{proof}
   It is straightforward to check that there are three conjugacy classes: the
   identity, the three transpositions and the two cycles of length three. So we
-  need to find \(n_1,n_2,n_3\) whose squares sum to \(6\).
+  need three positive integer squares summing to \(6\). They are
+  \(4,1,1\), which gives the asserted decomposition.
 \end{proof}
 \begin{exercise}
-  Give another proof of Example~\ref{example:233} which doesn't consider
-  conjugacy classes but only linear dimension and Theorem~\ref{theorem:232}.
+  Give another proof of Example~\ref{example:233} using only dimension,
+  Proposition~\ref{prop:222} and Theorem~\ref{theorem:171}.
 \end{exercise}
 \begin{exercise}
   Describe \(\mathbb{C}S_4\) in terms of Theorem~\ref{theorem:171}.
@@ -3539,16 +3562,25 @@ completion is determined by the regular representation.
   \({(ab)}^* = b^*a^*\), for all \(a,b\) in \(\ell^1(G)\).
 \end{theorem}
 \begin{proof}
-  The proof of the first statement is a standard fact in functional analysis. 
-  To see that the product is well-defined, we
+  Let \((a_n)\) be Cauchy in \(\ell^1(G)\). Each coordinate converges,
+  say to \(a(g)\). Given \(\varepsilon>0\), choose \(N\) with
+  \(\|a_n-a_m\|_1<\varepsilon\) for \(m,n\geq N\). For every finite
+  \(F\subset G\), passage to the coordinatewise limit gives
+  \(\sum_{g\in F}|a_n(g)-a(g)|\leq\varepsilon\) for \(n\geq N\).
+  Taking the supremum over finite \(F\) proves that \(a\in\ell^1(G)\)
+  and \(a_n\to a\) in norm. Truncation to finite sets proves the density
+  of \(\mathbb CG\). To see that the product is well-defined, we
   note that the functions in \(\ell^1(G)\) are bounded since they are summable and
   then the sum \(\sum_{h\in G} a(h)b(h^{-1}g)\) is the product of a summable sequence and
   a bounded one and so is summable. To see it is in \(\ell^1(G)\), for any \(a,b\) in \(\ell^1(G)\),
   we have
   \[
-  \sum_{g,h\in G}|a(h)b(h^{-1}g)|=\sum_{h\in G}|a(h)|\sum_{g\in G}|b(h^{-1}g)|=\sum_{h\in G}|a(h)| \|b\|_1=\|a\|_1\|b\|_1
+  \sum_{g,h\in G}|a(h)b(h^{-1}g)|=\sum_{h\in G}|a(h)|\sum_{g\in G}|b(h^{-1}g)|=\sum_{h\in G}|a(h)| \|b\|_1=\|a\|_1\|b\|_1.
   \]
-  It follows that \(\|ab\|_1 \leq \|a\|_1 \|b\|_1\). It is clear that the involution is isometric.
+  Thus \(\|ab\|_1\leq\|a\|_1\|b\|_1\). Approximate each of three
+  factors by finite sums. The product estimate passes the finite identity
+  \((ab)c=a(bc)\) to the limit, proving associativity. The change of index
+  \(g\mapsto g^{-1}\) shows that the involution is isometric.
   It is clearly conjugate linear and satisfies \({(ab)}^* = b^*a^*\) on functions that
   are supported on a single element. By taking linear combinations, it is also
   satisfied for finitely supported functions. It then holds on all elements of \(\ell^1(G)\) by continuity.
@@ -3566,8 +3598,8 @@ completion is determined by the regular representation.
   Let \(G\) be a discrete group. There are bijective correspondences between
   \begin{enumerate}
     \item \((u,\mathcal{H})\), unitary representations of \(G\),
-    \item \((\pi,\mathcal{H})\), non-degenerate representations of \(\mathbb{C}G\),
-    \item \((\pi,\mathcal{H})\), non-degenerate representations of \(\ell^1(G)\).
+    \item \((\pi,\mathcal{H})\), nondegenerate representations of \(\mathbb{C}G\),
+    \item \((\pi,\mathcal{H})\), nondegenerate representations of \(\ell^1(G)\).
   \end{enumerate}
   The correspondences from the third to the second and from the second to the
   first are both obtained by restriction. Moreover, these correspondences preserve 
@@ -3576,6 +3608,8 @@ completion is determined by the regular representation.
 \end{theorem}
 \begin{proof}
   We are using the facts that \(G \subset \mathbb{C}G \subset \ell^1(G)\) to take restrictions.
+  The assertions on the zero Hilbert space are immediate; assume below
+  that \(\mathcal H\ne\{0\}\).
   Going back, unitary representations of \(G\) extend to unital representations of
   \(\mathbb{C}G\) by linearity exactly as we saw already in Theorem~\ref{theorem:223}. Unital representations of
   \(\mathbb{C}G\) extend to \(\ell^1(G)\) by continuity as follows.\par
@@ -3591,7 +3625,21 @@ completion is determined by the regular representation.
   \sum_{g\in G}|a(g)| \|\pi(g)\| =
   \sum_{g\in G}|a(g)| = \|a\|_1
   \]
-  and this also proves that \(\pi\) is contractive.\par
+  and this proves contractivity of the extension. Multiplication and
+  involution pass to the extension by density and the product estimate.
+  Conversely, let \(\pi\) be any algebraic *-representation of
+  \(\ell^1(G)\). The projection \(P=\pi(e)\) commutes with its range;
+  the representation is zero on \((I-P)\mathcal H\) and unital on
+  \(P\mathcal H\). On this latter space, inverses are preserved, so
+  \[
+    \|\pi(a)\|^2=r(\pi(a^*a))
+       \leq r_{\ell^1(G)}(a^*a)\leq\|a^*a\|_1\leq\|a\|_1^2.
+  \]
+  Here the spectral-radius bound follows from the Neumann series in the
+  unital Banach algebra \(\ell^1(G)\), as in Chapter~1. Thus \(\pi\)
+  is continuous before density is invoked, and agrees with the extension
+  of its restriction. A representation of either unital algebra is
+  nondegenerate exactly when \(P=I\).\par
   If \(\pi\) is a representation of \(\ell^1(G)\) having a non-trivial invariant subspace,
   then its restriction to \(\mathbb{C}G\) has the same non-trivial invariant subspace. 
   Similarly, the restriction of a reducible representation \(\mathbb{C}G\) to \(G\) will also be
@@ -3604,7 +3652,7 @@ completion is determined by the regular representation.
 \begin{definition}\label{def:245}
   Let \(G\) be a discrete group. We define a norm on \(\mathbb{C}G\) by
   \[\|a\| = \sup\{\|\pi(a)\| | \pi\mbox{, a representation of }\mathbb{C}G\},\]
-  for any a in \(\mathbb{C}G\). We denote the completion of \(\mathbb{C}G\) in this norm by \(C^*(G)\),
+  for any \(a\) in \(\mathbb{C}G\). We denote the completion of \(\mathbb{C}G\) in this norm by \(C^*(G)\),
   which we refer to as the \textnormal{group \cstar} of \(G\).
 \end{definition}
 \begin{theorem}
@@ -3617,9 +3665,21 @@ completion is determined by the regular representation.
   implies that \(\|\pi(a)\| \leq \|a\|_1\) and so the set on the right is bounded and the
   supremum exists, for any element \(a\) of \(\mathbb{C}G\). Next, the left regular 
   representation of \(\mathbb{C}G\) is faithful and so this norm is also faithful.\par
-  The fact that on \(\mathbb{C}G\) it satisfies \(\|ab\| \leq \|a\| \|b\| , a,b \in \mathbb{C}G\) and the \(C^*\)
-  condition follow from the fact that it is the supremum of norms all satisfying
-  these conditions. It is then easy to see its completion is a \cstar.
+  To make the indexing precise, it suffices to use cyclic
+  representations: the norm of \(\pi(a)\xi\) for a unit vector \(\xi\)
+  is computed on the reducing space
+  \(\overline{\pi(\mathbb CG)\xi}\), whose Hilbert dimension is at
+  most \(\max(\aleph_0,|G|)\). Representations on Hilbert spaces with
+  this dimension bound can be indexed by a set, using model spaces
+  \(\ell^2(I)\). The supremum is therefore a supremum of a set of
+  bounded real numbers.
+  Taking suprema gives \(\|ab\|\leq\|a\|\|b\|\),
+  \(\|a^*\|=\|a\|\), and
+  \[
+    \|a^*a\|=\sup_\pi\|\pi(a)\|^2=\|a\|^2.
+  \]
+  Multiplication and involution extend continuously to the completion,
+  where these identities persist. This proves the \(C^*\)-algebra assertion.
 \end{proof}
 \begin{proposition}
   If \(G\) is a discrete group, then \(C^*(G)\) is a unital \cstar\ and it is abelian if and only if \(G\) is abelian.
@@ -3639,8 +3699,13 @@ completion is determined by the regular representation.
   \]
 \end{theorem}
 \begin{proof}
-  It is a trivial consequence of Theorem~\ref{theorem:244} and
-  Lemma~\ref{lemma:1129}.
+  Apply Lemma~\ref{lemma:1129} in \(C^*(G)\) to the self-adjoint
+  element \(a^*a\). It gives an irreducible \(\pi\) with
+  \(\|\pi(a^*a)\|=\|a^*a\|\), hence \(\|\pi(a)\|=\|a\|\)
+  by the \(C^*\)-identity. Restriction gives an irreducible group
+  representation: an invariant closed subspace for the generators is
+  invariant for their linear span and its norm closure. The reverse
+  inequality follows from the definition of the full norm.
 \end{proof}
 \begin{definition}
   Let \(G\) be a discrete group. We define the reduced norm
@@ -3657,11 +3722,16 @@ completion is determined by the regular representation.
 \begin{proof}
   If \(\lambda\) denotes the left regular representation, then \(\pi_\lambda\) is among the 
   collection of representations of \(\mathbb{C}G\) considered when defining the norm. Hence,
-  we have \(\|a\|_r = \|\pi_\lambda(a)\| \leq \|a\|\). The rest follows from the definitions.
+  we have \(\|a\|_r = \|\pi_\lambda(a)\| \leq \|a\|\).
+  Thus the identity extends continuously to the completions.
+  Multiplication and involution are preserved by taking limits of
+  group-algebra elements. Its range is dense and is also closed,
+  as the range of a \(*\)-homomorphism of \cstars; hence it is
+  surjective.
 \end{proof}
 \begin{theorem}
   Let \(G\) be a discrete group. For each \(a\) in \(\mathbb{C}G\), we have
-  \[\tau(a) =< \pi_\lambda(a)\delta_e,\delta_e > .\]
+  \[\tau(a) =\langle \pi_\lambda(a)\delta_e,\delta_e\rangle .\]
   The trace \(\tau\) extends continuously to both \(C^*(G)\) and \(C^*_r(G)\) and the same
   formula holds for \(a\) in either of these. Both extensions are traces on the
   respective \cstars.
@@ -3669,9 +3739,9 @@ completion is determined by the regular representation.
 \begin{proof}
   We compute
   \begin{align*}
-    <\pi_\lambda(a)\delta_e,\delta_e > &= < \pi_\lambda(\sum_{g\in G}a(g)g)\delta_e, \delta_e >\\
-    &=\sum_{g\in G}a(g) < \lambda(g)\delta_e,\delta_e >\\
-    &=\sum_{g\in G} a(g) < \delta_g,\delta_e >\\
+    \langle \pi_\lambda(a)\delta_e,\delta_e\rangle &= \langle \pi_\lambda(\sum_{g\in G}a(g)g)\delta_e, \delta_e\rangle\\
+    &=\sum_{g\in G}a(g) \langle \lambda(g)\delta_e,\delta_e\rangle\\
+    &=\sum_{g\in G} a(g) \langle \delta_g,\delta_e\rangle\\
     &= a(e)\\
     &= \tau(a).
   \end{align*}
@@ -3685,7 +3755,7 @@ completion is determined by the regular representation.
   let \(\delta_g\) be the function which is \(1\) at \(g\) and \(0\) elsewhere. We regard this as an
   element of \(\ell^2(G)\). Let \(a\) be in \(\mathcal{B}(\ell^2(G))\).
   \begin{enumerate}
-    \item Prove that if \(a\) is in the closure of \(\pi_\lambda(\mathbb{C}G)\), then \((a\delta_e)(g) =< a\delta_h,\delta_g h >\),
+    \item Prove that if \(a\) is in the closure of \(\pi_\lambda(\mathbb{C}G)\), then \((a\delta_e)(g) =\langle a\delta_h,\delta_{gh}\rangle\),
     for all \(g,h\) in \(G\).
     \item Prove that if \(a\) is in the centre of the closure of \(\pi_\lambda(\mathbb{C}G)\), then the
     function \(a\delta_e\) is constant on conjugacy classes in \(G\).
@@ -3693,7 +3763,9 @@ completion is determined by the regular representation.
     closure?
     \item Prove that if every conjugacy class in \(G\) is infinite, except that of the
     identity, then \(C^*_r(G)\) has a trivial centre.
-    \item Prove that the groups \(\mathbb{F}_2\) and \(S_\infty\) have the infinite conjugacy class property.
+    \item Prove that \(\mathbb F_2\) and \(S_\infty\) have the infinite
+    conjugacy class property, where \(S_\infty\) denotes the group of
+    permutations of \(\mathbb N\) with finite support.
   \end{enumerate}
 \end{exercise}
 \begin{exercise}
@@ -3704,7 +3776,7 @@ completion is determined by the regular representation.
 
 \section{Abelian groups}
 When the group is abelian, characters diagonalize its representation theory.
-Pontryagin duality then identifies the corresponding group \cstar\ with a
+The Gelfand transform then identifies the corresponding group \cstar\ with a
 commutative function algebra.
 
 \begin{definition}
@@ -3714,14 +3786,22 @@ commutative function algebra.
   \[\mathbb{T}=\{z\in\mathbb{C}:|z|=1\}.\]}
 \end{definition}
 \begin{theorem}
-  If \(G\) is a discrete, abelian group, then \(\hat{G}\) is exactly the set
-  of irreducible representations of \(G\) (with Hilbert space \(\mathbb{C}\) in each case).
+  If \(G\) is a discrete abelian group, its characters parametrize the
+  unitary equivalence classes of irreducible representations of \(G\).
 \end{theorem}
 \begin{proof}
-  Follows from Theorem~\ref{theorem:223} and Exercise~\ref{ex:1113}.
+  An irreducible group representation gives an irreducible representation
+  of \(C^*(G)\) by Theorem~\ref{theorem:244} and norm closure. Its range
+  is commutative and hence lies in its own commutant. The commutant
+  criterion of Proposition~\ref{prop:111112} makes every range operator
+  scalar. Since every subspace is then invariant, irreducibility forces
+  dimension one. After a unitary identification with \(\mathbb C\), the
+  representation is a character. Conversely, a character is irreducible
+  on \(\mathbb C\). Two such representations are unitarily equivalent
+  only when their scalar values agree everywhere.
 \end{proof}
 We comment that often notationally, the value of \(\chi\) in \(\hat{G}\) on an element
-\(g\) of \(G\) is written as \(< g,\chi >\). This tends to emphasize a symmetry which
+\(g\) of \(G\) is written as \(\langle g,\chi\rangle\). This tends to emphasize a symmetry which
 we will explore further once we remove the hypothesis that \(G\) is discrete in
 Section~\ref{section:28}.
 \begin{theorem}
@@ -3733,7 +3813,7 @@ Section~\ref{section:28}.
   a topology on \(\hat{G}\). In this, \(\hat{G}\) is compact and Hausdorff.
 \end{theorem}
 \begin{proof}
-  The group $\widehat G$ is naturally a subset of
+  The group $\hat G$ is naturally a subset of
 
   \[
   \mathbb T^G=\prod_{g\in G}\mathbb T,
@@ -3746,14 +3826,14 @@ Section~\ref{section:28}.
   \[
   U(\chi_0,F,\varepsilon)
   =
-  \{\chi\in\widehat G:
+  \{\chi\in\hat G:
   |\chi(g)-\chi_0(g)|<\varepsilon,\ g\in F\}
   \]
 
   are precisely the basic open sets of the subspace topology on
-  $\widehat G$.
+  $\hat G$.
 
-  To show that $\widehat G$ is closed, for each $g,h\in G$ define
+  To show that $\hat G$ is closed, for each $g,h\in G$ define
 
   \[
   \Phi_{g,h}:\mathbb T^G\to\mathbb T,
@@ -3764,18 +3844,21 @@ Section~\ref{section:28}.
   Each $\Phi_{g,h}$ is continuous, and
 
   \[
-  \widehat G
+  \hat G
   =
   \bigcap_{g,h\in G}
   \Phi_{g,h}^{-1}(\{1\}).
   \]
 
-  Since $\{1\}$ is closed in $\mathbb T$, it follows that $\widehat G$ is
+  Since $\{1\}$ is closed in $\mathbb T$, it follows that $\hat G$ is
   closed in $\mathbb T^G$.
 
   Since $\mathbb T$ is compact and Hausdorff, Tychonoff's theorem implies
   that $\mathbb T^G$ is compact and Hausdorff. Therefore the closed subset
-  $\widehat G$ is also compact and Hausdorff.
+  $\hat G$ is also compact and Hausdorff.
+  Pointwise multiplication and inversion preserve characters because
+  \(\mathbb T\) is abelian, and their continuity follows coordinatewise
+  from that of the corresponding operations on \(\mathbb T\).
 \end{proof}
 \begin{proposition}
   The map which sends \(\chi\) to \(\chi(1)\) is an isomorphism and
@@ -3785,7 +3868,7 @@ Section~\ref{section:28}.
   Since \(\mathbb{Z}\) is cyclic, any \(\chi\) in \(\hat{\mathbb{Z}}\) is uniquely determined by its value at
   \(1\), the generator of \(\mathbb{Z}\). This means our map is injective. Similarly, the fact
   that \(\mathbb{Z}\) is free means that, for any \(z\) in \(\mathbb{T}\), there is a homomorphism \(\chi\) with
-  \(\chi(1) = z\): specifically, the map \(\xi(n) = z^n\). This means our map is onto. It
+  \(\chi(1) = z\): specifically, the map \(\chi(n) = z^n\). This means our map is onto. It
   follows easily from the definitions that it is a group isomorphism.\par
   The map is clearly continuous and since both spaces are compact and
   Hausdorff, it is a homeomorphism as well.
@@ -3841,84 +3924,488 @@ Section~\ref{section:28}.
 
 
 \section{Locally compact groups}\label{section:28}
-We now pass from discrete groups to locally compact groups.  Throughout this
-section, \(G\) is a locally compact Hausdorff group; equivalently, the map
-\((s,t)\mapsto s^{-1}t\) is continuous.  The analytic foundation is the
-existence of a nonzero left-invariant Radon measure \(\mu_G\), satisfying
-\(\mu_G(sE)=\mu_G(E)\) for every Borel set \(E\) and every \(s\in G\).
-We call \(\mu_G\) a (\textit{left}) \textit{Haar measure} on \(G\). Since \(\mu_G\) is unique 
-up to scalar multiples, we talk about \textit{the} Haar measure. If \(\mu_G\) is finite
-(which happens if and only if \(G\) is compact), we assume that \(\mu_G(G)=1\), and if \(G\) is discrete and infinite, we assume
-that \(\mu_G(\{e\})=1\) (\(e\) denoting the identity of \(G\)).\par
-There is of course also a right Haar measure on \(G\). This is linked with the left Haar measure by the existence of a continuous homomorphism
-\(\Delta\) (the \textit{modular function}) of \(G\) into the positive real numbers such that \(\mu_G(Es)=\Delta(s)\mu_G(E)\).
-Thus, with the customary notation \(\,ds\) instead of \(\,d\mu_G(s)\), we have
+We use the conventions of \cite[Section~7.1]{PGK79} and the proofs of
+\cite[Sections~2.1--2.5]{Folland1995}. A \emph{locally compact group}
+is a group with a locally compact Hausdorff topology for which
+\((s,t)\mapsto s^{-1}t\) is continuous. This is equivalent to continuity
+of inversion and multiplication: specialize one variable to the identity,
+and then compose the resulting maps. Write
 \[
-  \,d(ts)=\,ds,\qquad \,d(st)=\Delta(t)\,ds,\qquad\,d(s^{-1})=\Delta(s)^{-1}\,ds.
-\]\par
-
-Let \(M(G)\) denote the Banach space of bounded complex Radon measures (signed measures) on \(G\), identified with \(C_0(G)^*\).
-For \(\mu\) and \(\nu\) in \(M(G)\), define \textit{the convolution} and \textit{involution} by
-\begin{align*}
-  \int f(s)\,d(\mu\times \nu)(s)&=\int\int f(ts)\,d\nu(s)\,d\mu(t),\qquad f\in C_0(G);\\
-  \int f(s)\,d\mu^*(s)&=\overline{\int\overline{f(s^{-1})}\,d\mu(s)},\qquad f\in C_0(G).
-\end{align*}
-(We use \(\times\) for convolution instead of the usual \(*\) to avoid confusion with the adjoint operator.
-The product measure of \(\mu\) and \(\nu\) on \(G\times G\) is denoted by \(\mu\otimes\nu\).) 
-With convolution as the product, \(M(G)\) becomes a Banach algebra with an isometric involution but not in general a \cstar.\par
-We denote by \(L^1(G)\) the closed *-ideal in \(M(G)\) of complex measures that are absolutely continuous 
-with respect to Haar measure and identify \(L^1(G)\) with the (classes of) \(\mu_G\)-integrable functions on \(G\). Thus, for \(f\) and \(g\) in \(L^1(G)\),
-\begin{align*}
-  f\times g(t)&=\int f(s)g(s^{-1}t)\,ds=\int f(ts)g(s^{-1})\,ds,\\
-  f^*(t)&=\Delta(t)^{-1}\overline{f}(t^{-1}).
-\end{align*}
-Occasionally, we will also need the transformation \(f\mapsto\tilde{f}\), where 
-\(\tilde{f}(t)=\overline{f}(t^{-1})\). This transformation is also an involution, but if \(G\) is not unimodular, we may have \(\tilde{f}\notin L^1(G)\) even though \(f\in L^1(G)\).\par
-For each \(s\) in \(G\), let \(\delta_s\) be the point measure at \(s\). Then, for \(f\) in \(L^1(G)\).
-\[
-  (\delta_s\times f)(t)=f(s^{-1}t),\qquad (f\times \delta_s)(t)=\Delta(s)^{-1}f(t s^{-1}).
+ L_sf(t)=f(s^{-1}t),\qquad R_sf(t)=f(ts),\qquad
+ C^b(G)=\{f:G\to\mathbb C:f\text{ is continuous and bounded}\}.
 \]
+The notation \(C_C(G)\) and \(C_0(G)\) is as in Appendix~A.
+
+\begin{definition}\label{def:ContinuousGroupRepresentation}
+ A unitary representation \(u:G\to\mathcal U(\mathcal H)\) is
+ \emph{strongly continuous} if \(s\mapsto u_s\xi\) is norm continuous
+ for every \(\xi\in\mathcal H\). All unitary representations of locally
+ compact groups below are required to have this property.
+\end{definition}
+\begin{lemma}\label{lem:UnitaryWeakStrong}
+ A unitary representation is strongly continuous if and only if all
+ its coefficients \(s\mapsto\langle u_s\xi,\eta\rangle\) are continuous.
+\end{lemma}
+\begin{proof}
+ One implication is Cauchy--Schwarz. For the other, fix \(t\in G\).
+ The identity
+ \[
+  \|u_s\xi-u_t\xi\|^2
+  =2\|\xi\|^2-2\operatorname{Re}\langle u_s\xi,u_t\xi\rangle
+ \]
+ proves norm continuity at \(t\). These are the weak and strong operator
+ topologies defined in Appendix~A; no additional operator topology is needed.
+\end{proof}
+
+\begin{lemma}\label{lem:GroupTestTranslations}
+ If \(f\in C_C(G)\), then \(\|L_sf-f\|_\infty\to0\) and
+ \(\|R_sf-f\|_\infty\to0\) as \(s\to e\). For \(s\) in a sufficiently
+ small fixed neighbourhood, all these functions have support in one compact set.
+\end{lemma}
+\begin{proof}
+ Fix a compact symmetric neighbourhood \(V\) of \(e\) and set
+ \(K=V\operatorname{supp}f\cup(\operatorname{supp}f)V\).
+ Outside \(K\), all the differences vanish when \(s\in V\).
+ On \(K\), continuity of \((s,x)\mapsto f(s^{-1}x)-f(x)\), at
+ each \((e,x)\), gives a neighbourhood of \(e\) and a neighbourhood
+ of \(x\) where the absolute value is less than any prescribed
+ \(\varepsilon>0\). A finite cover of \(K\) makes the neighbourhood
+ of \(e\) independent of \(x\). Apply the same argument to
+ \(f(xs)-f(x)\). This proves both assertions.
+\end{proof}
+
+\begin{theorem}[Haar measure]\label{thm:HaarExistenceUniqueness}
+ Every locally compact group has a nonzero positive Radon measure
+ \(\mu\) with \(\mu(sE)=\mu(E)\) for all Borel \(E\) and \(s\in G\).
+ It is unique up to a positive scalar multiple and gives positive measure
+ to every nonempty open set.
+\end{theorem}
+\begin{proof}
+ We expand the construction in \cite[Theorem~2.10, Lemma~2.18 and
+ Theorem~2.20]{Folland1995}. Let \(\mathcal P\) be the nonzero
+ nonnegative functions in \(C_C(G)\). For \(f,\varphi\in\mathcal P\), set
+ \[
+ (f:\varphi)=\inf\left\{\sum_{j=1}^n c_j:
+ f\leq\sum_{j=1}^n c_jL_{x_j}\varphi,\quad c_j>0,\ x_j\in G\right\}.
+ \]
+ This is finite: translates of the open set
+ \(\{\varphi>\|\varphi\|_\infty/2\}\) cover \(\operatorname{supp}f\),
+ and a finite subcover gives a majorant. It is at least
+ \(\|f\|_\infty/\|\varphi\|_\infty>0\).
+ Translating the majorants proves left invariance in \(f\); adding,
+ scaling and comparing them proves subadditivity, positive homogeneity
+ and monotonicity. Substitution of a majorant for \(\psi\) in a
+ majorant of \(f\) by translates of \(\psi\) gives
+ \((f:\varphi)\leq(f:\psi)(\psi:\varphi)\).
+ Fix \(f_0\in\mathcal P\) and put
+ \[
+ I_\varphi(f)=\frac{(f:\varphi)}{(f_0:\varphi)}.
+ \qquad
+ (f_0:f)^{-1}\leq I_\varphi(f)\leq(f:f_0).
+ \]
+
+ We verify approximate additivity as the support of \(\varphi\) shrinks.
+ Fix \(f_1,f_2\in\mathcal P\), and choose \(g\in C_C(G)\),
+ \(0\leq g\leq1\), equal to one on their supports, using
+ Proposition~\ref{prop:AppendixLCHIntegration}. For \(\delta>0\), set
+ \(h=f_1+f_2+\delta g\) and \(h_i=f_i/h\), extended by zero where
+ \(h=0\). These are continuous and compactly supported: near the
+ supports of \(f_i\) the denominator is bounded below, and elsewhere
+ the numerator vanishes. Also \(h_1+h_2\leq1\).
+ By Lemma~\ref{lem:GroupTestTranslations}, choose a neighbourhood \(V\)
+ of \(e\) such that \(|h_i(x)-h_i(y)|<\delta\) whenever
+ \(y^{-1}x\in V\). If \(\operatorname{supp}\varphi\subset V\) and
+ \(h\leq\sum_j c_jL_{x_j}\varphi\), then
+ \[
+ f_i(x)\leq\sum_j c_j\varphi(x_j^{-1}x)(h_i(x_j)+\delta).
+ \]
+ Adding the two majorant costs and taking infima yields
+ \[
+ I_\varphi(f_1)+I_\varphi(f_2)
+ \leq(1+2\delta)I_\varphi(h)
+ \leq(1+2\delta)\bigl(I_\varphi(f_1+f_2)+\delta I_\varphi(g)\bigr).
+ \]
+ The excess over \(I_\varphi(f_1+f_2)\) is at most
+ \(2\delta(f_1+f_2:f_0)+\delta(1+2\delta)(g:f_0)\), which tends to zero.
+
+ The product of intervals
+ \(X=\prod_{f\in\mathcal P}[(f_0:f)^{-1},(f:f_0)]\) is compact by
+ Theorem~\ref{thm:AppendixTychonoff}. For each identity neighbourhood
+ \(V\), take the closure in \(X\) of the \(I_\varphi\) with
+ \(\operatorname{supp}\varphi\subset V\). These nonempty closed sets
+ have the finite intersection property. A point \(I\) in their
+ intersection is left invariant and positively homogeneous. The preceding
+ estimate and subadditivity give \(I(f_1+f_2)=I(f_1)+I(f_2)\).
+ Set \(I(0)=0\), extend to real differences, and then complex linearly.
+ The extension is well-defined because equality of two differences is
+ equality of the corresponding sums. It is positive and \(I(f_0)=1\).
+ The locally compact Riesz theorem in
+ Proposition~\ref{prop:AppendixLCHIntegration} gives a nonzero Radon
+ measure. Left invariance of the functional and uniqueness in that theorem
+ give left invariance of the measure.
+
+ Any nonzero left Haar measure is positive on nonempty open sets.
+ Otherwise translates of one null open set would cover each compact set
+ in finitely many pieces, making every compact set null. Inner regularity
+ on the open set \(G\) would then make the measure zero.
+
+ For uniqueness, let \(\lambda,\mu\) be left Haar measures and
+ \(f,g\in\mathcal P\). Fix a compact symmetric identity neighbourhood
+ \(V_0\), and compact sets
+ \(A=(\operatorname{supp}f)V_0\cup V_0\operatorname{supp}f\) and
+ \(B=(\operatorname{supp}g)V_0\cup V_0\operatorname{supp}g\).
+ Given \(\varepsilon>0\), the translation lemma gives a symmetric
+ neighbourhood \(V\subset V_0\) with
+ \(|f(xy)-f(yx)|<\varepsilon\) and
+ \(|g(xy)-g(yx)|<\varepsilon\) for \(y\in V\), uniformly in \(x\).
+ Choose \(h\in\mathcal P\) supported in \(V\) with
+ \(h(y^{-1})=h(y)\), by symmetrizing a nonnegative test function.
+ Left invariance and Fubini on compact supports give
+ \[
+ \begin{aligned}
+  \lambda(f)\mu(h)&=\iint h(y)f(yx)\,d\lambda(x)\,d\mu(y),\\
+  \lambda(h)\mu(f)&=\iint h(y^{-1}x)f(y)\,d\lambda(x)\,d\mu(y)\\
+   &=\iint h(x^{-1}y)f(y)\,d\mu(y)\,d\lambda(x)\\
+   &=\iint h(y)f(xy)\,d\lambda(x)\,d\mu(y).
+ \end{aligned}
+ \]
+ Hence \(|\lambda(h)\mu(f)-\mu(h)\lambda(f)|
+ \leq\varepsilon\lambda(A)\mu(h)\), and the analogous bound holds
+ for \(g\). Dividing by the positive quantities involved gives
+ \[
+ \left|\frac{\lambda(f)}{\mu(f)}-\frac{\lambda(g)}{\mu(g)}\right|
+ \leq\varepsilon\left(\frac{\lambda(A)}{\mu(f)}+
+                         \frac{\lambda(B)}{\mu(g)}\right).
+ \]
+ Let \(\varepsilon\downarrow0\). The ratio is independent of the test
+ function, so Riesz uniqueness makes the measures proportional.
+\end{proof}
+
+\begin{proposition}\label{prop:ModularChangeVariables}
+ Fix a left Haar measure \(\mu_G\), written \(ds\). There is a unique
+ continuous homomorphism \(\Delta:G\to(0,\infty)\) such that
+ \(\mu_G(Es)=\Delta(s)\mu_G(E)\). Moreover
+ \[
+  \int f(ts)\,dt=\Delta(s)^{-1}\int f(t)\,dt,\qquad
+  \int f(t^{-1})\,dt=\int f(t)\Delta(t)^{-1}\,dt.
+ \]
+ A group is \emph{unimodular} if \(\Delta=1\). Abelian, discrete and
+ compact groups are unimodular. Haar measure is finite exactly when
+ the group is compact.
+\end{proposition}
+\begin{proof}
+ The measure \(E\mapsto\mu_G(Es)\) is left invariant. Haar uniqueness
+ defines \(\Delta(s)\); composing right translations proves
+ multiplicativity. The first integral identity follows first for
+ indicators and then by integration. For nonnegative nonzero
+ \(f\in C_C(G)\), it expresses \(\Delta(s)^{-1}\) as
+ \(\int R_sf/\int f\), which is continuous by the translation lemma
+ and the common compact support.
+ The measure \(\Delta(t)^{-1}dt\) is right invariant by the first
+ identity, as is \(E\mapsto\mu_G(E^{-1})\); hence the two differ by
+ a positive scalar \(c\). On a symmetric relatively compact open
+ identity neighbourhood \(U\), they satisfy
+ \(c\mu_G(U)=\int_U\Delta(t)^{-1}dt\). Shrinking \(U\) and using
+ continuity at \(e\) forces \(c=1\), proving the inversion formula.
+ This is \cite[Propositions~2.24 and~2.31]{Folland1995}.
+ For abelian groups left and right translations agree; for discrete groups
+ apply the definition to \(\{e\}\). For compact groups \(\Delta(G)\)
+ is a compact subgroup of \((0,\infty)\), necessarily \(\{1\}\), since
+ the powers of any other positive number are unbounded in one direction.
+ Compactness implies finiteness of the measure. Conversely, if \(G\)
+ is noncompact, choose a relatively compact nonempty open set \(U\).
+ Inductively choose \(x_n\) outside the finite union of compact sets
+ \(x_i\overline U\overline U^{-1}\), \(i<n\). The sets \(x_nU\)
+ are pairwise disjoint and have the same positive measure, so
+ \(\mu_G(G)=\infty\).
+\end{proof}
+
+We normalize \(\mu_G(G)=1\) when \(G\) is compact, and use counting
+measure for infinite discrete groups, as in \cite[7.1.1]{PGK79}.
+For a finite group of order \(N\), the resulting identification with
+the earlier group algebra is \(f\mapsto N^{-1}\sum_{s\in G}f(s)s\).
+The factor \(N^{-1}\) converts the normalized integral to the earlier
+finite sum and preserves convolution, involution and the \(L^1\)-norm.
+
+\begin{proposition}\label{prop:MeasureGroupAlgebra}
+ Let \(M(G)=C_0(G)^*\), identified with finite regular complex measures
+ by Appendix~A, with norm \(\|\mu\|=|\mu|(G)\). The formulas
+ \[
+  (\mu\times\nu)(f)=\iint f(st)\,d\mu(s)\,d\nu(t),\qquad
+  \mu^*(f)=\overline{\int\overline{f(s^{-1})}\,d\mu(s)}
+ \]
+ for \(f\in C_0(G)\) make \(M(G)\) a unital Banach *-algebra with
+ isometric involution and unit \(\delta_e\). The map \(f\mapsto f\,ds\)
+ identifies \(L^1(G)\) isometrically with a closed two-sided *-ideal.
+ In this ideal,
+ \[
+ \begin{aligned}
+ (f\times g)(t)&=\int f(s)g(s^{-1}t)\,ds
+                =\int f(ts)g(s^{-1})\,ds,\\
+ f^*(t)&=\Delta(t)^{-1}\overline{f(t^{-1})}.
+ \end{aligned}
+ \]
+\end{proposition}
+\begin{proof}
+ The double integral is a bounded functional of norm at most
+ \(\|\mu\|\|\nu\|\), so Riesz representation defines its measure.
+ Triple integration proves associativity: both products integrate
+ \(f(rst)\) against the three measures. Interchanging variables and
+ using \((st)^{-1}=t^{-1}s^{-1}\) proves
+ \((\mu\times\nu)^*=\nu^*\times\mu^*\).
+ Inversion is a homeomorphism, so it preserves total variation under
+ pushforward; conjugation also preserves it. This proves isometricity
+ and \(\mu^{**}=\mu\). The point-mass formulas give the unit and
+ \(\delta_s\times\delta_t=\delta_{st}\).
+
+ The map from \(L^1\) is isometric since the variation of \(f\,ds\)
+ is \(|f|\,ds\), and its range is closed by completeness of \(L^1\).
+ For a finite measure \(\mu\) and \(f\in L^1\), the densities of
+ the left and right products are respectively
+ \[
+  \int f(s^{-1}t)\,d\mu(s),\qquad
+  \int\Delta(s)^{-1}f(ts^{-1})\,d\mu(s).
+ \]
+ Fubini and the change-of-variable formulas bound both \(L^1\)-norms
+ by \(\|\mu\|\|f\|_1\), and testing against \(C_C(G)\) verifies
+ these densities. The same calculation with \(d\mu(s)=f(s)ds\)
+ gives convolution of functions; substituting \(s\mapsto ts\) gives
+ its second formula. Inversion gives the displayed involution and
+ preserves \(L^1\). These arguments are the measure-algebra construction
+ of \cite[Section~2.5]{Folland1995} and \cite[7.1.2]{PGK79}.
+\end{proof}
+
+\begin{lemma}\label{lem:GroupApproximateIdentity}
+ For \(1\leq p<\infty\), translations are continuous on \(L^p(G)\).
+ There is a net \(u_V\in C_C(G)\), indexed by symmetric identity
+ neighbourhoods shrinking to \(e\), with
+ \[
+ u_V\geq0,\quad u_V(t^{-1})=u_V(t),\quad
+ \operatorname{supp}u_V\subset V,\quad \int u_V=1,
+ \]
+ such that \(u_V\times f\to f\) and \(f\times u_V\to f\) in
+ \(L^p\). In particular it is a contractive two-sided approximate
+ identity for the Banach algebra \(L^1(G)\).
+\end{lemma}
+\begin{proof}
+ For test functions, uniform translation continuity and a common compact
+ support imply \(L^p\)-continuity. Density of \(C_C(G)\) in \(L^p(G)\),
+ together with \(\|L_s\|=1\) and \(\|R_s\|=\Delta(s)^{-1/p}\),
+ passes this assertion to every \(f\in L^p\). Specifically, approximate
+ \(f\) by \(g\in C_C(G)\) and bound the translation difference by
+ \((1+\|R_s\|)\|f-g\|_p+\|R_sg-g\|_p\); \(\|R_s\|\) is
+ locally bounded. The left argument is identical with norm one.
+ Choose a nonzero nonnegative test function supported in \(V\), add
+ its composition with inversion, and divide by its positive integral.
+ This constructs \(u_V\). The convolution formulas give
+ \[
+ u_V\times f-f=\int u_V(s)(L_sf-f)\,ds,\qquad
+ f\times u_V-f=\int u_V(s)(R_sf-f)\,ds.
+ \]
+ Minkowski's inequality bounds these norms by the suprema of the
+ corresponding translation differences for \(s\in V\), which tend to
+ zero. This proves \cite[Propositions~2.41--2.42]{Folland1995} in the
+ notation used here. On bounded uniformly continuous functions the
+ same argument gives uniform convergence for the appropriate translations.
+\end{proof}
+
+We also use \(\widetilde f(t)=\overline{f(t^{-1})}\), which differs
+from \(f^*\) unless \(G\) is unimodular. In particular
+\[
+ (\delta_s\times f)(t)=f(s^{-1}t),\qquad
+ (f\times\delta_s)(t)=\Delta(s)^{-1}f(ts^{-1}).
+\]
+
 \begin{proposition}\label{Petersen:714}
   There are bijective correspondences between the sets of unitary representations of \(G\),
   representations of \(M(G)\) whose restrictions to \(L^1(G)\) are nondegenerate, and nondegenerate representations of \(L^1(G)\).
 \end{proposition}
 \begin{proof}
-  If \((u,\mathcal{H})\) is a unitary representation of \(G\), then define, for all \(\mu\) in \(M(G)\)
-  and \(\xi,\eta\) in \(\mathcal{H}\),
+  We give the integrated-representation argument of
+  \cite[Theorems~3.9 and 3.11]{Folland1995}, including the extension to measures
+  in \cite[Proposition~7.1.4]{PGK79}.
+  First, every algebraic \(*\)-representation \(\pi\) of \(L^1(G)\) is
+  contractive. Indeed, extend it algebraically to the unitization by
+  \(\widetilde\pi(f,z)=\pi(f)+zI\). Inverses are preserved, so
   \[
-    (\pi(\mu)\xi|\eta) = \int (u_s\xi|\eta)\,d\mu(s).
+    \|\pi(f)\|^2=r(\pi(f)^*\pi(f))
+      \leq r_{\widetilde{L^1(G)}}(f^*\times f)
+      \leq\|f^*\times f\|_1\leq\|f\|_1^2.
   \]
-  Then \((\pi,\mathcal{H})\) is a representation of \(M(G)\), and using an approximate unit for
-  \(L^1(G)\), we see that the restriction to \(L^1(G)\) is nondegenerate.\par
-  Conversely, let \((\pi,\mathcal{H})\) be a nondegenerate representation of \(L^1(G)\) and
-  choose an approximate unit \({f_\lambda}\) for \(L^1(G)\). Since vectors of the form \(\pi(f)\xi\),
-  \(f \in L^1(G)\), \(\xi \in\mathcal{H}\), are dense in \(\mathcal{H}\), it follows that \(\{\pi(f_\lambda)\}\) converges strongly
-  to \(1\). We extend \((\pi,\mathcal{H})\) to a representation \((\tilde{\pi},\mathcal{H})\) of \(M(G)\) by defining
+  Here the unitization has the norm \(\|(f,z)\|=\|f\|_1+|z|\);
+  the last spectral-radius bound follows from its Neumann series.
+  The same argument applies to \(M(G)\).
+
+  Given a strongly continuous unitary representation \(u\), define
+  \(\pi_u(\mu)\) by
   \[
-    \tilde{\pi}(\mu)(\pi(f)\xi) =\pi(\mu\times f)\xi
+    \langle\pi_u(\mu)\xi,\eta\rangle
+      =\int_G\langle u_s\xi,\eta\rangle\,d\mu(s).
   \]
-  for \(f\) in \(L^1(G)\) and \(\xi\) in \(\mathcal{H}\). Equivalently,
+  The integral is bounded by \(\|\mu\|\|\xi\|\|\eta\|\), so the
+  Hilbert-space representation theorem defines a unique bounded operator.
+  Fubini's theorem and \(u_su_t=u_{st}\) give
+  \(\pi_u(\mu\times\nu)=\pi_u(\mu)\pi_u(\nu)\).
+  The definition of \(\mu^*\) and \(u_s^*=u_{s^{-1}}\) give
+  \(\pi_u(\mu^*)=\pi_u(\mu)^*\).
+  For the approximate identity \(u_V\) of
+  Lemma~\ref{lem:GroupApproximateIdentity},
   \[
-    \tilde{\pi}(\mu)\xi =\lim\pi(\mu\times f_\lambda)\xi\qquad\textnormal{(strongly)},
+    \|\pi_u(u_V)\xi-\xi\|
+      \leq\int_G u_V(s)\|u_s\xi-\xi\|\,ds\longrightarrow0.
   \]
-  which shows that the extension is unique. The restriction of \((\tilde{\pi},\mathcal{H})\) to \(G\) gives a
-  unitary representation of \(G\) whose extension to \(L^1(G)\) is precisely \((\pi,\mathcal{H})\).
+  Thus its restriction to \(L^1(G)\) is nondegenerate.
+
+  Conversely, let \(\pi\) be a nondegenerate representation of \(L^1(G)\).
+  The linear space
+  \(\mathcal D=\operatorname{span}\{\pi(f)\xi:f\in L^1(G),\ \xi\in\mathcal H\}\)
+  is dense. For \(s\in G\), the operators \(\pi(L_su_V)\) have norm at most one,
+  and on this space they converge according to
+  \[
+    \pi(L_su_V)\sum_{k=1}^n\pi(f_k)\xi_k
+      \longrightarrow\sum_{k=1}^n\pi(L_sf_k)\xi_k.
+  \]
+  This follows from \((L_su_V)\times f_k=L_s(u_V\times f_k)\).
+  Consequently the expression on the right is independent of the chosen
+  decomposition, has norm at most \(\|\sum_k\pi(f_k)\xi_k\|\), and defines
+  a contraction \(U_s\) on \(\mathcal H\).
+  On \(\mathcal D\) the identities \(U_sU_t=U_{st}\) and \(U_e=I\) hold.
+  They extend by continuity; since \(U_s\) and its inverse \(U_{s^{-1}}\)
+  are contractions, \(U_s\) is unitary.
+  Continuity of \(s\mapsto L_sf\) in \(L^1(G)\) proves strong continuity
+  on \(\mathcal D\), and the uniform bound \(\|U_s\|=1\) extends it to
+  every vector. Integrating on \(\mathcal D\), using
+  \(f\times g=\int_G f(s)L_sg\,ds\) in \(L^1(G)\), gives
+  \[
+    \pi_U(f)\pi(g)\xi=\pi(f\times g)\xi=\pi(f)\pi(g)\xi.
+  \]
+  Hence \(\pi_U(f)=\pi(f)\).
+
+  Its extension to measures satisfies
+  \[
+    \pi_U(\mu)\sum_k\pi(f_k)\xi_k
+      =\sum_k\pi(\mu\times f_k)\xi_k,
+    \qquad
+    \pi_U(\mu)=\operatorname{s\! -\! lim}_V\pi(\mu\times u_V).
+  \]
+  The second limit holds first on \(\mathcal D\) and then on all of
+  \(\mathcal H\), because the approximating operators are bounded by
+  \(\|\mu\|\). Any extension must satisfy the first identity, so is unique.
+  Finally \(U_s=\pi_U(\delta_s)\); this proves that the constructions
+  are inverse to each other on a fixed Hilbert space, and also preserve
+  unitary equivalence.
 \end{proof}
 \begin{definition}\label{Petersen:715}
-  The \textnormal{universal representation} \((\pi_u,\mathcal{H}_u)\) of \(L^1(G)\) is the direct sum of all nondegenerate
-  representations of \(L^1(G)\), and the \textnormal{group \cstar} \(C^*(G)\) is the norm closure
-  of \(\pi_u(L^1(G))\) in \(\mathcal{B}(\mathcal{H}_u)\).
-  The extension of \((\pi_u,\mathcal{H}_u)\) to \(C^*(G)\) is thus by definition the universal representation of \(C^*(G)\).
-  Applying \ref{Petersen:714}, we get an embedding of \(M(G)\) into the multiplier algebra \(M(C^*(G))\) of \(C^*(G)\).
+  Choose one representative of each unitary-equivalence class of nonzero
+  cyclic nondegenerate representations of \(L^1(G)\). Their direct sum
+  \((\pi_u,\mathcal H_u)\) is a \textnormal{universal representation}.
+  The \textnormal{group \cstar} is
+  \[
+    C^*(G)=\overline{\pi_u(L^1(G))}^{\|\cdot\|}
+      \subset\mathcal B(\mathcal H_u).
+  \]
 \end{definition}
+\begin{proposition}\label{prop:LCUniversalGroupAlgebra}
+  The preceding direct sum is indexed by a set. Every nondegenerate
+  representation of \(L^1(G)\) extends uniquely to \(C^*(G)\).
+  The map \(\pi_u\) is injective, and its extension to measures embeds
+  \(M(G)\) in \(M(C^*(G))\).
+\end{proposition}
+\begin{proof}
+  Put \(\kappa=\max(\aleph_0,|L^1(G)|)\). A cyclic representation has a
+  dense set of at most \(\kappa\) vectors, obtained by applying \(L^1(G)\)
+  to its cyclic vector and taking rational linear combinations.
+  Its Hilbert dimension is therefore at most \(\kappa\). Realise such
+  spaces as \(\ell^2(I)\), with \(|I|\leq\kappa\); the representations
+  on these model spaces form a set. This justifies the definition.
+  A cyclic invariant subspace of a \(*\)-representation is reducing.
+  A maximal orthogonal family of nonzero cyclic subspaces has zero
+  orthogonal complement in a nondegenerate representation: otherwise
+  a nonzero vector in that complement would generate another one.
+  Thus every nondegenerate representation is a direct sum of cyclic
+  representations and satisfies
+  \[
+    \|\pi(f)\|\leq\|\pi_u(f)\|\leq\|f\|_1.
+  \]
+  Completion gives the asserted unique extension. Conversely a
+  nondegenerate representation of \(C^*(G)\) stays nondegenerate on
+  its dense subalgebra \(\pi_u(L^1(G))\).
+
+  For faithfulness, consider the strongly continuous unitaries
+  \(\lambda_s f=L_sf\) on \(L^2(G)\). Their integrated representation
+  satisfies \(\lambda(\mu)f=\mu\times f\). If \(\lambda(\mu)=0\),
+  take \(f\in C_C(G)\). The function
+  \(t\mapsto\int_G f(s^{-1}t)\,d\mu(s)\) is continuous, by the uniform
+  translation continuity of \(f\) and finiteness of \(|\mu|\).
+  It vanishes almost everywhere, hence everywhere, since Haar measure
+  is positive on nonempty open sets. At \(e\) this gives
+  \(\int_G f(s^{-1})\,d\mu(s)=0\) for every \(f\in C_C(G)\), so
+  uniqueness in the Riesz representation theorem yields \(\mu=0\).
+  In particular \(\pi_u\) is injective on \(L^1(G)\).
+
+  Proposition~\ref{Petersen:714} extends \(\pi_u\) to \(M(G)\).
+  As \(L^1(G)\) is a two-sided ideal in \(M(G)\), this extension
+  multiplies \(\pi_u(L^1(G))\), and therefore its norm closure, into
+  itself on either side. It thus gives a multiplier of \(C^*(G)\).
+  If this multiplier is zero, then \(\mu\times f=0\) for every
+  \(f\in L^1(G)\), by injectivity of \(\pi_u\). The preceding regular
+  representation argument, applied to \(f\in C_C(G)\), gives \(\mu=0\).
+  This proves the embedding; see also \cite[Section~7.1]{PGK79}.
+\end{proof}
+For a locally compact abelian group, \(\hat G\) denotes the group of
+\emph{continuous} homomorphisms \(G\to\mathbb T\), with the topology
+of uniform convergence on compact subsets. This agrees with the earlier
+definition for a discrete group.
 \begin{proposition}\label{Petersen:716}
   If \(G\) is abelian and \(\hat{G}\) is its dual, then \(C^*(G)\cong C_0(\hat{G})\).
 \end{proposition}
 \begin{proof}
-  The irreducible representations of \(L^1(G)\) (hence also those of \(C^*(G)\))
-  are all one-dimensional and correspond to the points in \(\hat{G}\). The topology on \(\hat{G}\)
-  is the weak-* topology arising from \(L^1(G)\) or \(C^*(G)\), so that \(\hat{G}\) is homeomorphic
-  with the spectrum of \(C^*(G)\). It follows that \(C^*(G)\cong C_0(\hat{G})\).
+  The algebra \(C^*(G)\) is commutative. Its nonzero characters,
+  by Proposition~\ref{Petersen:714}, correspond to continuous characters
+  \(\chi\) of \(G\), with associated functional
+  \(f\mapsto\int_G f(s)\chi(s)\,ds\). Conversely every such \(\chi\)
+  gives a nonzero character of \(C^*(G)\). It is nonzero because one
+  may integrate \(\overline\chi\) times a positive compactly supported
+  function of integral one.
+  We verify the topology, as in \cite[Section~4.1]{Folland1995}.
+  Compact-uniform convergence of characters implies convergence on
+  \(C_C(G)\); their common bound one gives convergence on \(L^1(G)\)
+  and then on \(C^*(G)\) by density.
+  Conversely, suppose \(\chi_i\to\chi\) on \(C^*(G)\). Choose
+  \(f\in L^1(G)\) with \(\chi(f)\ne0\). For all sufficiently large
+  \(i\),
+  \[
+    \chi_i(s)=\frac{\chi_i(L_sf)}{\chi_i(f)}.
+  \]
+  On a compact set of \(s\)'s, the set \(\{L_sf\}\) is norm compact
+  in \(L^1(G)\). A finite norm net and the uniform bound on the
+  functionals give uniform convergence of the numerators; the
+  denominators converge to a nonzero number. Thus \(\chi_i\to\chi\)
+  uniformly on that compact set. The nonunital Gelfand theorem now
+  gives the asserted isomorphism.
+\end{proof}
+\begin{lemma}\label{lem:DualRealLine}
+  The map \(r\mapsto(t\mapsto e^{irt})\) is a topological group
+  isomorphism \(\mathbb R\to\hat{\mathbb R}\).
+\end{lemma}
+\begin{proof}
+  For a continuous character \(\chi\), choose a continuous argument
+  \(v(t)\) near zero, with \(v(0)=0\) and \(|v(t)|<\pi/3\).
+  The character identity implies
+  \(v(s+t)=v(s)+v(t)\) whenever \(s,t,s+t\) are in this interval:
+  their difference is a multiple of \(2\pi\) of absolute value less
+  than \(\pi\). Fix \(a>0\) in the interval. Subdivision gives
+  \(v(ka/n)=(k/n)v(a)\) for all these points in the interval,
+  and continuity gives \(v(t)=rt\), with \(r=v(a)/a\).
+  For arbitrary \(t\), choose \(n\) with \(t/n\) in the interval;
+  then \(\chi(t)=\chi(t/n)^n=e^{irt}\). Uniqueness follows by
+  considering all sufficiently small \(t\).
+  Convergence of \(r\)'s implies compact-uniform convergence of the
+  characters. Conversely, if the characters for \(r_i\) converge to
+  that for \(r\) uniformly on \([-1,1]\), put \(d_i=r_i-r\).
+  If \(|d_i|\geq\pi\), the choice \(t=\pi/|d_i|\) makes
+  \(|e^{id_it}-1|=2\). Hence eventually \(|d_i|<\pi\); evaluating
+  at \(t=1\) then forces \(d_i\to0\).
 \end{proof}
 \begin{theorem}[Stone]\label{Petersen:717}
   For each unitary representation \((u,\mathcal{H})\) of \(\mathbb{R}\), there is a 
@@ -3928,13 +4415,14 @@ For each \(s\) in \(G\), let \(\delta_s\) be the point measure at \(s\). Then, f
   Let \((\pi,\mathcal{H})\) be the representation of \(L^1(\mathbb{R})\) associated with \((u,\mathcal{H})\) (cf.
   \ref{Petersen:714}). Under the Fourier-transform isomorphism
   \(C^*(\mathbb R)\cong C_0(\hat{\mathbb R})\cong C_0(\mathbb R)\), the spectral
-  theorem gives a unique projection-valued measure \(E\) on the Borel subsets
+  representation theorem (Theorem~\ref{thm:AppendixSpectralMeasure})
+  gives a unique projection-valued measure \(E\) on the Borel subsets
   of \(\mathbb R\) such that
   \[
     \pi(f)=\int_{\mathbb R}f(s)\,dE(s),
     \qquad f\in C_0(\mathbb R);
   \]
-  compare \cite[Proposition~8.3.2]{PGK79}. Define the operator \(h\) by
+  compare \cite[Section~4.4]{Folland1995}. Define the operator \(h\) by
   \[
     \mathcal D(h)
     =
@@ -3944,8 +4432,23 @@ For each \(s\) in \(G\), let \(\delta_s\) be the point measure at \(s\). Then, f
     \qquad
     h\xi=\int_{\mathbb R}s\,dE(s)\xi.
   \]
-  The spectral theorem for unbounded operators shows that \(h\) is densely
-  defined and self-adjoint. The extension of \(\pi\) to bounded Borel
+  Here the vector integral is the limit of
+  \(\int_{[-n,n]}s\,dE(s)\xi\); the norm identity in
+  Theorem~\ref{thm:AppendixSpectralMeasure} makes it Cauchy exactly on
+  the displayed domain. The projections \(E_n=E([-n,n])\) converge
+  strongly to \(I\), and their ranges lie in \(\mathcal D(h)\),
+  so the domain is dense. The truncated integrals are self-adjoint
+  and show that \(h\) is symmetric. If \(\eta\in\mathcal D(h^*)\)
+  and \(\zeta=h^*\eta\), testing the adjoint identity on
+  \(\operatorname{ran}E_n\) gives
+  \[
+    E_n\zeta=\left(\int_{[-n,n]}s\,dE(s)\right)\eta,
+    \qquad
+    \int_{[-n,n]}s^2\,d\langle E(s)\eta,\eta\rangle
+      =\|E_n\zeta\|^2\leq\|\zeta\|^2.
+  \]
+  Monotone convergence yields \(\eta\in\mathcal D(h)\) and
+  \(h\eta=\zeta\). Thus \(h=h^*\). The extension of \(\pi\) to bounded Borel
   functions satisfies
   \[
     e^{ith}=\int_{\mathbb R}e^{its}\,dE(s).
@@ -3962,24 +4465,47 @@ For each \(s\) in \(G\), let \(\delta_s\) be the point measure at \(s\). Then, f
   \]
 \end{proof}
 
-Returning to the general case, consider the (universal) unitary representation
-\(t\mapsto\delta_t\) of \(G\) into \(M(C^*(G))\) obtained from \ref{Petersen:715}. For each functional \(\phi\) on
-\(C^*(G)\), we define a function \(\Phi\) on \(G\) by 
+Returning to a general locally compact group, we first specify how a
+functional is evaluated on the multipliers \(\delta_t\).
+If \(\phi\geq0\) on \(C^*(G)\), its nonunital GNS representation
+(Corollary~\ref{cor:NonUnitalGNS}) gives
+\(\phi(a)=\langle\pi(a)\xi,\xi\rangle\), with
+\(\|\xi\|^2=\|\phi\|\). Proposition~\ref{Petersen:714} extends the
+restriction of \(\pi\) to \(M(G)\). Put
+\(\widetilde\phi(\mu)=\langle\widetilde\pi(\mu)\xi,\xi\rangle\).
+This extension is independent of the GNS realisation, since
+\[
+  \widetilde\phi(\mu)=\lim_V\phi(\mu\times u_V).
+\]
+For an arbitrary bounded functional use its decomposition into a linear
+combination of four positive functionals from Chapter~\ref{Petersen:chapter3}.
+The same limit proves independence of that decomposition and linearity.
+In particular \(|\widetilde\phi(\mu)|\leq\|\phi\|\|\mu\|\).
+We write \(\phi(\mu)\) for this extension and define
 \begin{equation}\label{Petersen:718}
   \Phi(t)=\phi(\delta_t).
 \end{equation}
-Since \(\phi\) is weakly continuous on \(C^*(G)''\), the function \(\Phi\) is continuous and bounded by \(\|\phi\|\).
-If \(f\in L^1(G)\), then identifying \(L^1(G)\) with its image in \(C^*(G)\), we have
+Each positive functional gives a continuous coefficient
+\(\Phi(t)=\langle u_t\xi,\xi\rangle\); hence the general \(\Phi\) is
+continuous and bounded by \(\|\phi\|\). The integrated formula gives
 \[
-  \phi(f)=\int\phi(\delta_t)f(t)\,dt=\int\Phi(t)f(t)\,dt.
+  \phi(f)=\int_G\Phi(t)f(t)\,dt,\qquad f\in L^1(G).
 \]
-which shows that the map \(\phi\mapsto\Phi\) is injective. We denote by \(B(G)\) the image
-of \(C^*(G)^*\) in \(C^b(G)\) under this map and let \(B_+(G)\) be the generating cone called \textit{positive definite functions}.
-The real vector space spanned by \(B_+(G)\) is denoted by \(B_{sa}(G)\) and corresponds to the set of self-adjoint functionals.
-An elementary computation shows that if \(\Phi\) is the image of \(\phi\), then \(\tilde{\Phi}\) is the image of \(\phi^*\).
-Thus \(\Phi\in B_{sa}(G)\) if and only if \(\Phi\in B(G)\) and \(\tilde{\Phi}=\Phi\).
-From \ref{Petersen:716} we see that if \(G\) is abelian, then the positive definite functions are precisely the Fourier transforms of 
-bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
+Density makes \(\phi\mapsto\Phi\) injective. Its image is the
+\textit{Fourier--Stieltjes space} \(B(G)\), with norm
+\(\|\Phi\|_{B(G)}=\|\phi\|\). The image of the positive functionals
+is denoted by \(B_+(G)\); its elements are called
+\textit{positive definite functions}. For these functions,
+\(\|\Phi\|_{B(G)}=\Phi(e)\).
+The real span \(B_{\mathrm{sa}}(G)\) corresponds to the self-adjoint
+functionals. Indeed,
+\(\phi^*(\delta_t)=\overline{\phi(\delta_{t^{-1}})}=\widetilde\Phi(t)\),
+so \(\Phi\in B_{\mathrm{sa}}(G)\) exactly when
+\(\Phi\in B(G)\) and \(\widetilde\Phi=\Phi\).
+For abelian \(G\), Proposition~\ref{Petersen:716} and the Riesz
+representation theorem identify \(B(G)\) with the Fourier transforms
+of finite complex regular measures on \(\hat G\), and \(B_+(G)\)
+with those of finite \emph{positive} regular measures.
 \begin{proposition}\label{Petersen:719}
   For each \(\Phi\) in \(C^b(G)\), the following conditions are equivalent:
   \begin{enumerate}
@@ -3991,43 +4517,102 @@ bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
 \end{proposition}
 \begin{proof}
   \begin{itemize}
-    \item \((1)\Rightarrow (2)\). Obvious.
+    \item \((1)\Rightarrow (2)\). In the GNS representation of the
+      positive functional corresponding to \(\Phi\), the extension to
+      measures constructed above gives
+      \[
+        \int_G\Phi(s)\,d(\mu^*\times\mu)(s)
+          =\langle\widetilde\pi(\mu)^*\widetilde\pi(\mu)\xi,\xi\rangle
+          =\|\widetilde\pi(\mu)\xi\|^2\geq0.
+      \]
     \item \((2)\Rightarrow (3)\). Given \(\{s_i\}\), take any set \(\{\gamma_i\}\) of complex numbers and form the 
-      signed measure \(\mu=\sum\gamma_i\delta_{s_i}\). Condition (2) applied to \(\mu\) gives
+      complex measure \(\mu=\sum\gamma_i\delta_{s_i}\). Condition (2) applied to \(\mu\) gives
       \begin{equation}\label{Petersen:eq719}
         \sum_{ij}\Phi(s^{-1}_i s_j)\overline{\gamma_i}\gamma_j\geq 0,
       \end{equation}
       which implies that the matrix \((\Phi(s_i^{-1}s_j))\) is positive.
-    \item \((3)\Rightarrow (4)\). The \((s,t)\mapsto\Phi(s^{-1}t)\overline{f}(s)f(t)\) has a compact support 
-      on \(G\times G\) contained in a set \(C\times C\), where \(C\) is compact. Since \(\mu_G(C)<\infty\), we see from Krein-Milman's theorem
-      that \(\mu_G|_C\) is the weak-* limit point of a net \(\{\mu_\lambda\}\) of measures
-      on \(C\) with finite supports. It follows that \(\mu_G\otimes\mu_G|_{C\times C}\) is the 
-      weak-* limit of the net \(\{\mu_\lambda\otimes\mu_\lambda\}\). Condition (3) in the form (\ref{Petersen:eq719}) implies that
+    \item \((3)\Rightarrow (4)\). Fix \(f\in C_C(G)\) and a compact set
+      \(C\) containing its support. The finite positive measure
+      \(\mu_G|_C\) is a weak-* limit of positive measures
+      \(\nu_\alpha=\sum_i a_i\delta_{s_i}\) of the same mass, with
+      \(a_i\geq0\) and \(s_i\in C\). To see this directly, given finitely
+      many continuous test functions and a tolerance, partition \(C\)
+      into finitely many Borel sets on each of which all the test
+      functions have oscillation below that tolerance. Replace each
+      set by a point carrying its measure. The resulting integration
+      errors are bounded by the tolerance times \(\mu_G(C)\).
+      Moreover \(\nu_\alpha\otimes\nu_\alpha\) converges to
+      \((\mu_G|_C)\otimes(\mu_G|_C)\): this holds first on products
+      of continuous functions, then on their finite sums, and finally
+      on \(C(C\times C)\) by Stone--Weierstrass and the common bound
+      \(\mu_G(C)^2\) on the masses. Consequently (3) gives
       \[
-        \int\int\Phi(s^{-1}t)\overline{f}(s)f(t)\,d\mu_\lambda(s)\,d\mu_\lambda(t)=\sum_{i,j}\Phi(s_i^{-1}t_j)\overline{f}(s_i)\overline{\gamma_i}f(t_j)\gamma_j\geq 0,
+        0\leq\sum_{i,j}\Phi(s_i^{-1}s_j)
+          \overline{a_if(s_i)}a_jf(s_j)
+          \longrightarrow
+          \int_G\!\int_G\Phi(s^{-1}t)\overline{f(s)}f(t)\,ds\,dt.
       \]
-      where \(\mu_\lambda=\sum\gamma_i\delta_{t_i}\) and \(\gamma_i\geq 0\). In the weak-* limit, we therefore obtain
+      Substitution \(t=sr\) identifies the last expression with
+      \(\int_G\Phi(r)(f^*\times f)(r)\,dr\), proving (4).
+
+    \item \((4)\Rightarrow (1)\). We spell out the construction for
+      \(L^1(G)\), following \cite[Section~3.3, Theorem~3.20]{Folland1995};
+      the \(C^*\)-algebra GNS theorem cannot be applied directly here.
+      Let \(\phi(f)=\int_G\Phi(s)f(s)\,ds\). Density of \(C_C(G)\)
+      and continuity of multiplication give \(\phi(f^*\times f)\geq0\)
+      for every \(f\in L^1(G)\). Polarisation and the quadratic
+      Cauchy--Schwarz argument of Proposition~\ref{Petersen:313} show
+      that \([f,g]=\phi(g^*\times f)\) is a positive semidefinite
+      Hermitian form. Quotient by its null space and complete; write
+      \(q(f)\) for the image of \(f\) in the resulting Hilbert space.
+      The estimate
       \[
-        0\leq\int\int\Phi(s^{-1}t)\overline{f}(s)f(t)\,ds\,dt=\int\Phi(t)(f^*\times f)(t)\,dt.
+        \|q(f)\|^2\leq\|\Phi\|_\infty\|f\|_1^2
       \]
-    \item \((4)\Rightarrow (1)\). Since \(C_C(G)\) is dense in \(L^1(G)\), the bounded functional \(\phi\) obtained 
-      from \(\Phi\) by integration satisfies \(\phi(f^*\times f)\geq 0\) for every \(f\) in \(L^1(G)\).
-      Then the Cauchy-Schwarz inequality holds on \(L^1(G)\) with the same proof as in \ref{Petersen:313}, and the Gelfand-Naimark-Segal construction
-      can be carried out exactly as in \ref{Petersen:333} to yield a nondegenerate representation \((\pi,\mathcal{H})\)
-      of \(L^1(G)\) with a cyclic vector \(\xi\) such that
+      makes \(q\) a bounded map from \(L^1(G)\).
+      By Fubini,
       \[
-        \int\Phi(s)f(s)\,ds=\phi(f)=(\pi(f)\xi|\xi)
-      \]  
-      for each \(f\) in \(L^1(G)\). With \((u,\mathcal{H})\) as the unitary representation of \(G\)
-      corresponding to \((\pi,\mathcal{H})\) and \(\{f_\lambda\}\) an approximate unit for \(L^1(G)\), we obtain
-      \[
-        \Phi(t)=\lim\int\Phi(s)f_\lambda(t^{-1}s)\,ds=\lim(\pi(\delta_t\times f_\lambda)\xi|\xi)=(u_t\xi|\xi)
+        [f,g]=\int_G\!\int_G
+          \Phi(y^{-1}x)f(x)\overline{g(y)}\,dx\,dy.
       \]
-      for every \(t\) in \(G\).
+      Simultaneous left translation of \(x,y\) proves
+      \([L_sf,L_sg]=[f,g]\). Thus \(U_sq(f)=q(L_sf)\)
+      is well defined and extends to a unitary. Its inverse is
+      \(U_{s^{-1}}\), and continuity in \(L^1\) proves strong
+      continuity on the dense image of \(q\), hence everywhere.
+      Its integrated representation satisfies
+      \[
+        \pi(f)q(g)=q(f\times g).
+      \]
+      Indeed both sides are the integral of \(f(s)q(L_sg)\);
+      boundedness of \(q\) justifies passing it through that integral.
+
+      The vectors \(q(u_V)\) have norms at most
+      \(\|\Phi\|_\infty^{1/2}\), and
+      \[
+        \langle q(f),q(u_V)\rangle
+          =\phi(u_V^*\times f)\longrightarrow\phi(f).
+      \]
+      Here \(u_V^*\) is also a two-sided approximate identity, by
+      taking adjoints in the two approximation identities for \(u_V\).
+      The displayed limit defines a bounded linear functional on
+      the dense image of \(q\). The Hilbert-space representation
+      theorem therefore gives a vector \(\xi\) such that
+      \(\langle q(f),\xi\rangle=\phi(f)\), and the uniform norm bound
+      shows \(q(u_V)\to\xi\) weakly.
+      Since \(\pi(f)q(u_V)=q(f\times u_V)\to q(f)\) in norm,
+      its weak limit is \(\pi(f)\xi=q(f)\). Hence \(\xi\) is cyclic
+      and \(\phi(f)=\langle\pi(f)\xi,\xi\rangle\).
+      The representation extends to \(C^*(G)\) by
+      Proposition~\ref{prop:LCUniversalGroupAlgebra}, giving a positive
+      functional there. Its continuous coefficient
+      \(s\mapsto\langle U_s\xi,\xi\rangle\) and \(\Phi\) have the same
+      integrals against every \(f\in C_C(G)\), hence coincide everywhere.
+      This proves (1), including the zero-function case.
   \end{itemize}
 \end{proof}
 \begin{proposition}\label{Petersen:7110}
-  The set \(B_{sa}(G)\) is a subalgebra of \(C^b(G)\) and is a (real) Banach algebra in the norm inherited from \(C^*(G)^*\).
+  The set \(B_{\mathrm{sa}}(G)\) is a subalgebra of \(C^b(G)\) and is a (real) Banach algebra in the norm inherited from \(C^*(G)^*\).
 \end{proposition}
 \begin{proof}
   We claim that \(\Phi\Psi \in B_+(G)\) for all \(\Phi\) and \(\Psi\) in \(B_+(G)\). By \ref{Petersen:719} it
@@ -4036,14 +4621,20 @@ bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
   \((c_{ij} )\) such that \(b_{ij} = \sum c_{ik}\overline{c_{jk}}\) for all \(i\) and \(j\). Consequently, for any set \(\{\gamma_{i}\}\) of
   complex numbers, we have
   \[
-    \sum(a_{ij}b_{ij})\overline{\gamma_{j}}\gamma_i=\sum a_{ij}(c_{ik}\overline{c_{jk}})\overline{\gamma_{j}}\gamma_i=\sum a_{ij}(\overline{c_{jk}}\overline{\gamma_{j}})(c_{ik}\gamma_i)\geq 0
+    \sum_{i,j}a_{ij}b_{ij}\overline{\gamma_i}\gamma_j
+      =\sum_k\sum_{i,j}a_{ij}
+        \overline{\overline{c_{ik}}\gamma_i}
+        (\overline{c_{jk}}\gamma_j)\geq0.
   \]
   because \((a_{ij})\geq 0\). Thus \((a_{ij}b_{ij})\geq 0\), as desired.\par
-  From the first part of the proof it follows that \(B_{sa}(G)\) is a subalgebra of \(C^b(G)\).
-  Since \(B_{sa}\) as a vector space is isomorphic to \(C^*(G)^*_{sa}\), it is a Banach space 
+  From the first part of the proof it follows that \(B_{\mathrm{sa}}(G)\) is a subalgebra of \(C^b(G)\).
+  Since \(B_{\mathrm{sa}}(G)\) is isometrically isomorphic to the closed real
+  subspace \(C^*(G)^*_{\mathrm{sa}}\), it is a Banach space
   in the norm inherited from \(C^*(G)^*\). It only remains to show that the product is submultiplicative.
-  This is obvious for positive definite functions since they attain their norm at \(e\).
-  If now \(\Phi\) and \(\Psi\) belong to \(B_{sa}(G)\), then let \(\Phi=\Phi_+-\Phi_-\)
+  For positive definite functions it follows from
+  \(\|\Phi\Psi\|_{B(G)}=\Phi(e)\Psi(e)
+    =\|\Phi\|_{B(G)}\|\Psi\|_{B(G)}\).
+  If now \(\Phi\) and \(\Psi\) belong to \(B_{\mathrm{sa}}(G)\), then let \(\Phi=\Phi_+-\Phi_-\)
   and \(\Psi = \Psi_+-\Psi_-\) be their decomposition into positive definite functions 
   corresponding to the decomposition of the functionals (see \ref{Petersen:325}). Then
   \begin{align*}
@@ -4066,11 +4657,22 @@ bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
     \phi_\lambda(f)=\int f(s)\Phi_\lambda(s)\,ds\rightarrow\int f(s)\Phi(s)\,ds=\phi(f).
   \] 
   Thus \(\phi_\lambda\rightarrow\phi\) weakly on a dense set of \(C^*(G)\).
-  Since the net \(\{\phi_\lambda\}\) is bounded (\(\|\phi_\lambda\|=\Phi_\lambda(e)\)), we conclude that \(\phi_\lambda\rightarrow\phi\) weak-* in \(C^*(G)^*\).\par
+  The norms \(\|\phi_\lambda\|=\Phi_\lambda(e)\) are eventually bounded.
+  To justify the integral limit, first approximate \(f\) in \(L^1\)
+  by an element of \(C_C(G)\). Uniform convergence on its support
+  controls the latter integral, while the eventual common bound
+  controls the two approximation errors. Density of \(L^1(G)\)
+  in \(C^*(G)\), with the same bound, then gives weak-* convergence.\par
   Conversely, assume that \(\{\phi_\lambda\}\) is a weak-* convergent net of states of \(C^*(G)\)
   with limit \(\phi\) where \(\|\phi\|=1\), and denote by \(\Phi_\lambda\) and \(\Phi\) the corresponding positive
   definite functions. Given \(\epsilon >0\), there is an \(f\) in \(C_C(G)_+\) with \(\|f\|_1 = 1\) such
-  that \(\phi((\delta_e - f)^* \times(\delta_e -f))<\epsilon^2\). Since \(\phi_\lambda \rightarrow \phi\) weak-* and 
+  that \(\phi((\delta_e - f)^* \times(\delta_e -f))<\epsilon^2\).
+  Indeed, take \(f=u_V\); in the GNS representation this expression
+  is \(\|\xi-\pi(u_V)\xi\|^2\), which tends to zero.
+  Its expansion is
+  \(1-\phi(f)-\overline{\phi(f)}+\phi(f^*\times f)\).
+  Thus only elements of \(C^*(G)\), together with the common value
+  one at \(\delta_e\), enter the following limit. Since \(\phi_\lambda \rightarrow \phi\) weak-* and
   \(\|\phi_\lambda\|=\|\phi\|=1\) (\(=\phi_\lambda(\delta_e)\)), there is a \(\lambda_0\) such that
   \[
     \phi_\lambda((\delta_e-f)^*\times(\delta_e-f))<\epsilon^2
@@ -4089,8 +4691,12 @@ bounded measures on \(\hat{G}\), so that \(B(G)=\hat{M(\hat{G})}\).
   \[
     (\Phi_\lambda\times\tilde{f})(t)-(\Phi\times\tilde{f})(t)=(\phi_\lambda-\phi)(\delta_t\times f),
   \]
-  and \(\delta_t\times f\) depends continuously on \(t\) in \(C^*(G)\), by a standard argument,
-  for every compact set \(C\), we can find \(\lambda_1>\lambda_0\) such that
+  and \(\delta_t\times f\) depends continuously on \(t\) in \(L^1(G)\),
+  its image over a compact set \(C\) is norm compact in \(C^*(G)\).
+  Choose a finite \(\epsilon/4\)-net in this image. Weak-* convergence
+  controls the values on that finite set, and
+  \(\|\phi_\lambda-\phi\|\leq2\) controls the remaining errors.
+  We can therefore find \(\lambda_1\geq\lambda_0\) such that
   \[
     |(\Phi_\lambda\times\tilde{f})(t)-(\Phi\times\tilde{f})(t)|<\epsilon
   \]
@@ -4103,14 +4709,14 @@ against functions and measures produces the regular representation in the
 locally compact setting.
 
 Let \(L^2(G)\) be the Hilbert space of (classes of) square-integrable functions with
-respect to Haar measure. It is well known that, for all \(\mu\) in \(M(G)\) and \(f\) in
-\(L^2(G)\), we can define the convolution \(\mu \times f\) in \(L^2(G)\). It is straightforward to
-check that the map
+respect to Haar measure. Proposition~\ref{Petersen:714} integrates the
+strongly continuous translation representation to the map
 \[
   \lambda:M(G)\rightarrow\mathcal{B}(L^2(G))
 \]
 given by \(\lambda(\mu)f=\mu\times f\) is a representation of \(M(G)\) called the \textit{(left) regular representation}.
-The regular representation is faithful, and its restriction to \(G\)
+Its faithfulness on \(M(G)\) was proved in
+Proposition~\ref{prop:LCUniversalGroupAlgebra}. Its restriction to \(G\)
 (identifying each \(s\) in \(G\) with \(\delta_s\) in \(M(G)\)) is the unitary representation \(s \mapsto \lambda_s\)
 of \(G\) on \(L^2(G)\) given by
 \[
@@ -4128,46 +4734,109 @@ Even though \(\lambda\) is injective on \(L^1(G)\), it is not in general an isom
 next section to a discussion of those groups for which \(C^*(G)\) and \(C^*_r(G)\) are
 equal.
 \begin{definition}
-  The \textnormal{group von Neumann algebra} is the weak closure of \(\lambda(L^1(G))\) in
+  The \textnormal{group von Neumann algebra} is the weak-operator closure of \(\lambda(L^1(G))\) in
   \(\mathcal{B}(L^2(G))\) and is denoted by \(\mathcal{M}(G)\). Thus \(\mathcal{M}(G)=C^*_r(G)''\).
 \end{definition}
-It follows from \ref{Petersen:714} and \ref{Petersen:715} that \(\mathcal{M}(G)\) is also the von Neumann algebra
-generated by \(\lambda(M(G))\) or by \(\lambda(G)\), irrespectively.\par
+The bicommutant identity follows from
+Theorem~\ref{thm:AppendixVonNeumann}. The algebra is also generated by
+\(\lambda(M(G))\), because
+\(\lambda(\mu)=\operatorname{s\! -\! lim}_V\lambda(\mu\times u_V)\).
+It is generated by \(\lambda(G)\) as well: an operator commuting with
+all \(\lambda_s\) commutes with their integrated operators, and one
+commuting with \(\lambda(L^1(G))\) commutes with the displayed limits.
+Thus all three families have the same commutant.\par
 The set of functionals on \(C^*(G)\) of the form
 \[
-  x\mapsto\phi(x)=\sum(\lambda(x)f_n|g_n),
+  x\mapsto\phi(x)=\sum_{n=1}^\infty\langle\lambda(x)f_n,g_n\rangle,
 \]
 where \(\{f_n\}\subset L^2(G)\), \(\{g_n\}\subset L^2(G)\), \(\sum\|f_n\|_2^2<\infty\), and \(\sum\|g_n\|_2^2<\infty\),
-is a norm-closed subspace of \(C^*(G)^*\) and can be identified with \(\mathcal{M}(G)_*\).
+is a norm-closed subspace of \(C^*(G)^*\) and is isometrically
+identified with the predual \(\mathcal{M}(G)_*\) defined in
+Appendix~\ref{app:FunctionalAnalysis}. Indeed, restriction to
+\(C_r^*(G)\) is isometric by Theorem~\ref{thm:AppendixVonNeumann},
+and pullback along the quotient \(C^*(G)\to C_r^*(G)\) is isometric.
 We denote by \(A(G)\) the subspace of \(B(G)\) consisting of functions \(\Phi\) whose associated functionals belong to \(\mathcal{M}(G)_*\).
-Thus \(\Phi\in A(G)\) if \(\Phi=\sum f_n\times\tilde{g_n}\) with \(\{f_n\}\) and \(\{g_n\}\) as above.
+Equivalently, \(\Phi\in A(G)\) if
+\(\Phi=\sum f_n\times\widetilde{g_n}\) for square-summable sequences
+as above. With our inner product linear in the first variable, the
+precise coefficient identity is
+\[
+  (f\times\widetilde g)(s)=\langle f,\lambda_sg\rangle
+    =\langle\lambda_s\overline g,\overline f\rangle.
+\]
+Complex conjugation preserves the \(L^2\)-norms, so this gives exactly
+the same space of functionals.
 Note that the series is uniformly convergent since \(\|f_n\times\tilde{g_n}\|_\infty\leq\|f_n\|_2\|g_n\|_2\).\par
 \(A(G)\) is a closed subspace of \(B(G)\) in the norm inherited from \(C^*(G)^*\) and is spanned by its positive cone, denoted by \(A_+(G)\).
 From the above we see that \(\Phi\in A_+(G)\) if and only if there is a sequence \(\{f_n\}\) in \(L^2(G)\)
-with \(\sum\|f_n\|_2^2<\infty\) such that \(\Phi=\sum f_n\times\tilde{f_n}\). Since \(C_C(G)\) is dense in \(L^2(G)\), we see that 
-each \(\Phi\) in \(A_+(G)\) can be approximated in the norm inherited from \(C^*(G)^*\) by finite sums of positive definite
-functions of the form \(f\times\tilde{f}\), \(f\in C_C(G)\).\label{Petersen:722}\par
+with \(\sum\|f_n\|_2^2<\infty\) such that
+\(\Phi=\sum f_n\times\widetilde{f_n}\). This uses the positive-series
+assertion in Theorem~\ref{thm:AppendixVonNeumann}; positivity on the
+norm-dense algebra also implies positivity of the normal extension,
+by positive Kaplansky density. Each coefficient satisfies
+\[
+  \|f\times\widetilde f-g\times\widetilde g\|_{B(G)}
+    \leq(\|f\|_2+\|g\|_2)\|f-g\|_2.
+\]
+To verify it, subtract the two vector functionals and apply
+Cauchy--Schwarz to each of the two resulting terms on an operator of
+norm at most one. Truncate the square-summable series, whose tail norm
+is at most \(\sum_{n>N}\|f_n\|_2^2\), and approximate the finitely
+many remaining vectors by \(C_C(G)\). This proves approximation of
+every \(\Phi\in A_+(G)\) in \(B(G)\)-norm by finite sums
+\(f\times\widetilde f\), \(f\in C_C(G)\).
+Such coefficients have support in
+\(\operatorname{supp}f(\operatorname{supp}f)^{-1}\), hence compact
+support.\label{Petersen:722}\par
 Define the map \(j\) on the functions on \(G\) by
 \[
   (jf)(s)=f^*(s)\Delta(s)^{1/2}=\overline{f}(s^{-1})\Delta(s)^{-1/2}.
 \]
-Elementary computations show that \(j\) is an involution, and that
+The identity \(\Delta(s^{-1})=\Delta(s)^{-1}\) gives \(j^2f=f\).
+The inversion formula yields
 \[
-  (jf|jg)=(g|f)\qquad\textnormal{and}\qquad j(f\times g)=(jg)\times(jf)
+  \langle jf,jg\rangle
+    =\int_G\overline{f(s^{-1})}g(s^{-1})\Delta(s)^{-1}\,ds
+    =\langle g,f\rangle.
 \]
-whenever the operations make sense. In particular, \(j\) is an isometry on \(L^2(G)\).\par
+In particular, \(j\) is an antilinear isometry on \(L^2(G)\).
+For compactly supported test functions, substitution \(s=tr\) gives
+\[
+  ((jg)\times(jf))(t)
+    =\Delta(t)^{-1/2}\int_G\overline{g(r^{-1}t^{-1})}
+                                      \overline{f(r)}\,dr
+    =j(f\times g)(t).
+\]
+The identity extends whenever the integrals are absolutely convergent,
+and to the bounded convolution operators below by density.\par
 For each function \(\Phi\) on \(G\) such that \(j\Phi\in L^1(G)\), we define the operator \(\rho(\Phi)\) on \(L^2(G)\) by
 \[
   \rho(\Phi)f=j(\lambda(j\Phi))jf=j(j\Phi\times jf)=f\times\Phi.
 \]
 The map \(\Phi\mapsto\rho(\Phi)\) (the right regular representation) is defined on \(jL^1(G)\),
 which contains \(C_C(G)\), and is a linear antihomomorphism of \(jL^1(G)\) into \(\mathcal{M}(G)'\).
+Indeed \(\|\rho(\Phi)\|\leq\|j\Phi\|_1\), and associativity gives
+\(\rho(\Phi)\rho(\Psi)f=f\times\Psi\times\Phi\).
+Also \(L_s(f\times\Phi)=(L_sf)\times\Phi\); thus \(\rho(\Phi)\)
+commutes with every \(\lambda_s\), hence with \(\mathcal M(G)\).
 If \(f,g\) belong to \(C_C(G)\), then we have
 \[
-  (\rho(\Phi)f|g)=(f\times\Phi|g)=(f|g\times\tilde{\Phi})=(f|\rho(\tilde{\Phi})g).
+  \langle\rho(\Phi)f,g\rangle=\langle f\times\Phi,g\rangle=\langle f,g\times\widetilde\Phi\rangle=\langle f,\rho(\widetilde\Phi)g\rangle.
 \]
-It follows that \(\rho(\tilde{\Phi})=\rho(\Phi)^*\), and from \ref{Petersen:719}(4) we see that if \(\Phi\in C^b(G)\),
-then \(\rho(\Phi)\geq0\) if and only if \(\Phi\) is positive definite.\label{Petersen:723}\par
+Here \(j\widetilde\Phi\in L^1(G)\) whenever \(j\Phi\in L^1(G)\),
+as follows by the inversion change of variables. Thus
+\(\rho(\widetilde\Phi)=\rho(\Phi)^*\).
+For \(\Phi\in C^b(G)\cap jL^1(G)\), Fubini gives
+\[
+  \langle\rho(\Phi)f,f\rangle
+    =\int_G\!\int_G\Phi(s^{-1}t)f(s)\overline{f(t)}\,ds\,dt,
+    \qquad f\in C_C(G).
+\]
+Apply Proposition~\ref{Petersen:719}(4) to \(\overline f\).
+Density of \(C_C(G)\) in \(L^2(G)\) shows that
+\(\rho(\Phi)\geq0\) exactly when \(\Phi\) is positive definite.
+The domain assumption \(j\Phi\in L^1(G)\) is essential for the
+bounded operator used here.\label{Petersen:723}\par
 It is convenient to define \(\lambda(f)\) and \(\rho(f)\) also in some cases where \(f\) or \(jf\)
 does not belong to \(L^1(G)\). We say that a function \(f\) on \(G\) is \textit{left} (respectively,
 \textit{right}) \textit{bounded} if there is a bounded operator denoted by \(\lambda(f)\) (respectively,
@@ -4180,14 +4849,26 @@ respectively.
   such that \(\Phi=\xi\times\tilde{\xi}\).
 \end{lemma}
 \begin{proof}
-  Choose an approximate unit \(\{f_\lambda\}\) for \(L^1(G)\) contained in \(C_C(G)_+\). From
+  Following \cite[Lemma~7.2.4]{PGK79}, choose the approximate identity
+  \(f_V=u_V\) from Lemma~\ref{lem:GroupApproximateIdentity}; its
+  functions are nonnegative, have integral one and support shrinking
+  to \(e\). We use \(V\) as the index \(\lambda\) below. From
   \ref{Petersen:723} we know that \(\rho(\Phi)\geq0\), so that we may define \(\xi_\lambda =\rho(\Phi)^{1/2}f_\lambda\) in \(L^2(G)\).
   Now
   \[
-    \|\xi_\lambda-\xi_\mu\|_2^2=(\rho(\Phi)(f_\lambda-f_\mu)|f_\lambda-f_\mu)=
+    \|\xi_\lambda-\xi_\mu\|_2^2=\langle\rho(\Phi)(f_\lambda-f_\mu),f_\lambda-f_\mu\rangle=
     ((f_\lambda-f_\mu)\times\Phi\times(\tilde{f_\lambda}-\tilde{f_\mu}))(e).
   \]
-  which tends to zero as \(\lambda,\mu\rightarrow\infty\). There is therefore a vector \(\xi\)
+  To justify this limit, each of the four expanded terms has the form
+  \[
+    \langle\rho(\Phi)f_V,f_W\rangle
+      =\int_G\!\int_G f_V(s)f_W(t)\Phi(s^{-1}t)\,ds\,dt
+      \longrightarrow\Phi(e).
+  \]
+  Indeed, both measures have mass one and their supports shrink to
+  \(e\); continuity of \(\Phi\) controls the error uniformly for
+  \(s\in V,t\in W\). The four limits cancel.
+  There is therefore a vector \(\xi\)
   in \(L^2(G)\) such that \(\xi_\lambda\rightarrow\xi\). If \(f\in C_C(G)\), then since \(\rho(\Phi)\in\mathcal{M}(G)'\),
   \[  
     f\times\xi=\lim\lambda(f)\rho(\Phi)^{1/2}f_\lambda=\lim\rho(\Phi)^{1/2}\lambda(f)f_\lambda=\rho(\Phi)^{1/2}f,
@@ -4195,10 +4876,18 @@ respectively.
   which proves that \(\xi\) is right bounded with \(\rho(\xi)=\rho(\Phi)^{1/2}\).
   Moreover, for each \(t\) in \(G\),
   \begin{align*}
-    (\xi\times\xi)(t)&=(\xi|\lambda_t\xi)=\lim(\rho(\Phi)^{1/2}f_\lambda|\lambda_t\rho(\Phi)^{1/2}f_\lambda)\\
-    &=\lim(f_\lambda\times\Phi|\lambda_t f_\lambda)=\Phi(t),
+    (\xi\times\widetilde\xi)(t)
+      &=\langle\xi,\lambda_t\xi\rangle\\
+      &=\lim_\lambda\langle\rho(\Phi)^{1/2}f_\lambda,
+              \lambda_t\rho(\Phi)^{1/2}f_\lambda\rangle\\
+      &=\lim_\lambda\langle f_\lambda\times\Phi,\lambda_t f_\lambda\rangle
+        =\Phi(t).
   \end{align*}
-  as desired.
+  In the last limit, substitute \(x=tr\) in the double integral:
+  it becomes \(\int\!\int f_V(s)f_V(r)\Phi(s^{-1}tr)\,ds\,dr\),
+  which tends to \(\Phi(t)\) by continuity. The coefficient on the
+  left is well defined and continuous by Cauchy--Schwarz and strong
+  continuity of \(\lambda\). This proves the asserted equality.
 \end{proof}
 \begin{proposition}\label{Petersen:725}
   The set \(A_+(G)\) is the closure (in \(C^*(G)^*\)) of \(B_+(G)\cap C_C(G)\).
@@ -4232,6 +4921,27 @@ and it is easily verified that each of these algebras is invariant under left tr
 \[
   L^1(G)\times L^\infty(G)\subset UC^b_l(G),\qquad L^\infty(G)\times L^1(G)^\thicksim \subset UC^b_r(G).
 \]
+For clarity, the superscript \(\thicksim\) here means the image under
+\(g\mapsto\widetilde g\). The estimates proving these inclusions are
+\[
+  \|L_s(a\times f)-a\times f\|_\infty
+    \leq\|L_sa-a\|_1\|f\|_\infty,
+  \qquad
+  \|R_s(f\times\widetilde a)-f\times\widetilde a\|_\infty
+    \leq\|f\|_\infty\|L_sa-a\|_1.
+\]
+For the second, use
+\((f\times\widetilde a)(t)=\int_G f(tu)\overline{a(u)}\,du\).
+They also prove that double smoothing belongs to \(UC^b(G)\).
+The uniform-continuity classes are closed under sums, conjugation,
+products and uniform limits: for products use
+\(\|L_s(fg)-fg\|_\infty\leq
+\|f\|_\infty\|L_sg-g\|_\infty+
+\|g\|_\infty\|L_sf-f\|_\infty\).
+Left translation preserves the left condition by conjugating the
+translation parameter, and preserves the right condition because left
+and right translations commute. This justifies the asserted chain of
+translation-invariant \cstars.
 \begin{definition}
   If \(A\) is a \cstar\ in \(L^\infty(G)\), invariant under left translation, then we say that the 
   state \(m\) on \(A\) is a \textnormal{left invariant mean} if \(m(\lambda_s f)=m(f)\) for every \(f\in A\).
@@ -4251,50 +4961,191 @@ and it is easily verified that each of these algebras is invariant under left tr
   \end{enumerate}
 \end{proposition}
 \begin{proof}
-  It is trivial that \((4) \Rightarrow (3) \Rightarrow (2) \Rightarrow (1)\). We must prove that \((1) \Rightarrow (4)\).
-  Assume therefore that \(m\) is a left invariant mean on \(UC^b(G)\). We claim that
-  \(m(g \times f)= \int g(s)\,ds m(f)\) for all \(g\) in \(L^1(G)\) and \(f\) in \(UC^b(G)\). To see this,
-  note that the functional \(g \mapsto m(g \times f)\) is bounded on \(L^1(G)\) (since 
-  \(\|g \times f\|\leq \|g\|_1\|f\|_\infty\)) and invariant under left translation. Since the Haar measure is the
-  unique functional satisfying this condition, there is a scalar \(\alpha\) depending only on
-  \(f\) such that \(m(g \times f)= \int g(s)\,ds\alpha\). Take an approximate unit \(\{g_\lambda\}\) for \(L^1(G)\).  
-  then
+  Condition (4) applied to \(\delta_s\) gives (3), and restriction
+  gives (3)\(\Rightarrow\)(2)\(\Rightarrow\)(1).
+  For the converse we expand the double-smoothing argument of
+  \cite[Proposition~7.3.4]{PGK79}.
+  We first record a scalar observation. If a bounded functional \(F\)
+  on \(L^1(G)\) satisfies \(F(L_sa)=F(a)\), then
   \[
-    \lim_{\lambda\rightarrow\infty}\|g_\lambda\times f - f\|_\infty=0
+    F(a\times b)=F(b)\int_G a(s)\,ds.
   \]
-  because \(f\in UC_l^b(G)\), whence
+  Indeed, \(a\times b=\int_G a(s)L_sb\,ds\) in \(L^1(G)\), and
+  bounded linear functionals commute with this integral.
+  Fix \(g\in C_C(G)_+\) with \(\int_Gg=1\). Applying the identity
+  with \(b=u_V\) and taking limits gives
+  \(F(g)=\lim_VF(u_V)\), and hence
+  \(F(a)=F(g)\int_Ga\) for every \(a\in L^1(G)\).
+
+  Now let \(m\) be an invariant mean on \(UC^b(G)\). For
+  \(f\in L^\infty(G)\), define
   \[
-    \alpha=m(g_\lambda\times f)\rightarrow m(f),
+    F_f(a)=m(a\times f\times\widetilde g),\qquad a\in L^1(G).
   \]
-  as desired.\par
-  Now fix an element \(g\) in \(L^1(G)\) with \(g\geq 0\) and \(\|g\|_1=1\) and define \(\overline{m}\) on \(L^\infty(G)\) by
+  Double smoothing places its argument in \(UC^b(G)\).
+  Moreover \(|F_f(a)|\leq\|a\|_1\|f\|_\infty\), and
+  \(F_f(L_sa)=F_f(a)\) by invariance of \(m\).
+  The scalar observation therefore gives
+  \(F_f(a)=F_f(g)\int_Ga\).
+  Set \(\overline m(f)=F_f(g)\). It is positive, and
+  \(g\times1=1=1\times\widetilde g\) implies \(\overline m(1)=1\).
+  Thus it is a state. Finally \(g\times\mu\in L^1(G)\), with
+  integral \(\mu(G)\), and associativity gives
   \[
-    \overline{m}(f)=m(g\times f\times \tilde{g}),\qquad\forall f\in L^\infty(G).
+    \overline m(\mu\times f)
+      =F_f(g\times\mu)
+      =F_f(g)\mu(G)=\mu(G)\overline m(f).
   \]
-  Note that \(g\times f\times \tilde{g}\in UC^b(G)\), so that the definition is meaningful.
-  Clearly, \(\overline{m}\) is a positive functional on \(L^\infty(G)\), and since \(g\times 1=1=1\times\tilde{g}\), we see that
-  \(\overline{m}\) is a state. With \(\{g_i\}\) as an approximate unit for \(L^1(G)\),
-  for any \(\mu\) in \(M(G)\) and \(f\) in \(L^\infty(G)\), we have
-  \begin{align*}
-    \overline{m}(\mu\times f)&=m(g\times \mu\times f\times\tilde{g})\\
-    &=\lim_{ij}m(g\times \mu\times g_i\times g_j\times f\times\tilde{g})\\
-    &=\lim_{ij}m(\mu\times g_i\times g_j\times f\times\tilde{g})\\
-    &=\lim_{ij}\int\mu\times g_i(s)\,ds m(g_j\times f\times\tilde{g})\\
-    &=\mu(G)\lim_{j}m(g\times g_j\times f\times\tilde{g})\\
-    &=\mu(G)m(g\times f\times\tilde{g})=\mu(G)\overline{m}(f),
-  \end{align*}
-  and the proof is complete.
+  All convolutions here are bounded by the product of the relevant
+  \(L^1\), measure, and \(L^\infty\) norms; Fubini therefore justifies
+  associativity. This proves (4).
 \end{proof}
 
-Every abelian group is amenable, and every compact group is amenable (with
-Haar measure as the unique invariant mean). Every closed subgroup of an
-amenable group is amenable. In the converse direction, if \(H\) is a closed 
-normal subgroup of \(G\) such that \(H\) and \(G/H\) are amenable, then \(G\) is amenable.
-Moreover, if \(G\) is the union of an increasing net of amenable groups, then it is
-itself amenable.\par
-The set of functions \(f\) in \(L^1(G)\) such that \(f \geq 0\) and \(\|f\|_1 =1\) play an important
-role in the following. We denote it by \(S(G)\) and note that it can be identified with
-the set of normal states on \(L^\infty(G)\) and that it is a semigroup under convolution.
+A closed subgroup \(H\) of a locally compact group is locally compact
+in its subspace topology. We give \(G/H\) the quotient topology.
+The quotient map is open, since the saturation of an open set is a
+union of its right translates. The space \(G/H\) is Hausdorff:
+if \(xH\ne yH\), continuity and closedness of \(H\) give
+neighbourhoods \(U\) of \(x\) and \(V\) of \(y\) with
+\(U^{-1}V\cap H=\varnothing\), whose images are disjoint.
+The image of a compact identity neighbourhood is a compact
+neighbourhood of \(H\), so the quotient is locally compact.
+When \(H\) is normal, multiplication and inversion descend continuously
+through the open quotient map; thus \(G/H\) is a locally compact group.
+
+\begin{lemma}\label{lem:ClosedSubgroupAveraging}
+  If \(H\) is a closed subgroup of \(G\), there is a positive unital
+  linear map \(T:C^b(H)\to C^b(G)\) such that
+  \(T(L_hf)=L_h(Tf)\) for every \(h\in H\).
+\end{lemma}
+\begin{proof}
+  We use the cut-off construction of
+  \cite[Lemmas~2.52--2.53]{Folland1995}. We include it to avoid a
+  measurable-section or a countability assumption on \(G\).
+  Choose a nonnegative symmetric function \(g\in C_C(G)\) with
+  \(g(e)>0\), and put \(V=\{g>0\}\). This is a symmetric, relatively
+  compact open neighbourhood of \(e\). By Zorn's lemma choose a maximal
+  set \(A\subset G\) such that \(a\notin VbH\) for distinct \(a,b\in A\).
+  The condition is symmetric: \(a=vb h\) implies
+  \(b=v^{-1}a h^{-1}\). Maximality implies that every coset \(xH\)
+  meets some \(Va\).
+
+  For each compact \(K\subset G\), only finitely many sets \(Va\)
+  meet \(KH\). Otherwise there are distinct \(a\)'s and \(h_a\in H\)
+  with \(a h_a\in\overline V K\). Take a symmetric neighbourhood
+  \(W\) with \(W^2\subset V\). A finite cover of the compact set
+  \(\overline V K\) by sets \(Wz\) puts two of the points
+  \(a h_a,b h_b\) in one such set, and then
+  \(a h_a\in Vb h_b\), a contradiction.
+  The same finiteness holds with \(\overline V a\) in place of \(Va\):
+  if \(\overline V a\) meets \(KH\), then \(Va\) meets \(OKH\)
+  for any fixed relatively compact open neighbourhood \(O\) of \(e\),
+  so apply the result to \(\overline O K\).
+
+  Consequently
+  \[
+    b(x)=\sum_{a\in A}g(xa^{-1})
+  \]
+  is a locally finite sum, hence continuous. It is positive somewhere
+  on every right coset, and \(\operatorname{supp}b\cap KH\) is compact
+  for every compact \(K\): it is a closed subset of a finite union
+  of the compact sets \(\overline V a\). Here \(KH\) is closed,
+  since \(K\) is compact and \(H\) is closed: from a convergent net
+  \(k_i h_i\), extract a subnet with \(k_i\to k\in K\); its
+  \(h_i\)'s converge to an element of \(H\).
+  Put \(b_\ell(x)=b(x^{-1})\). Then
+  \(\operatorname{supp}b_\ell\cap HK\) is compact, and \(b_\ell\)
+  is positive somewhere on every left coset.
+
+  With left Haar measure on \(H\), define
+  \[
+    d(x)=\int_H b_\ell(h^{-1}x)\,dh,
+    \qquad
+    Tf(x)=\frac{1}{d(x)}\int_H b_\ell(h^{-1}x)f(h)\,dh.
+  \]
+  The denominator is positive and finite. For \(x\) in a compact
+  neighbourhood \(K\), all nonzero integrands have
+  \(h^{-1}x\in\operatorname{supp}b_\ell\cap HK\); thus their \(h\)'s
+  lie in one compact subset of \(H\). Uniform continuity on these
+  compact sets proves continuity of both integrals, even for bounded
+  continuous \(f\) without compact support.
+  Positivity, linearity, \(T1=1\), and \(\|Tf\|_\infty\leq\|f\|_\infty\)
+  follow from the formula. Finally, substitution \(h=ku\) gives
+  \(d(kx)=d(x)\) and
+  \[
+    Tf(k^{-1}x)
+      =\frac{1}{d(x)}\int_H b_\ell(u^{-1}x)f(k^{-1}u)\,du
+      =T(L_kf)(x),\qquad k\in H.
+  \]
+\end{proof}
+
+\begin{proposition}\label{prop:AmenabilityStability}
+  Abelian groups and compact groups are amenable. A continuous
+  surjective homomorphism sends an amenable locally compact group
+  to an amenable locally compact group. Closed subgroups of amenable
+  groups are amenable. If \(H\) is closed and normal and both \(H\)
+  and \(G/H\) are amenable, then \(G\) is amenable. Finally, a group
+  which is a directed union of closed amenable subgroups is amenable.
+\end{proposition}
+\begin{proof}
+  These are the permanence results of
+  \cite[Sections~1.2 and 2.3]{Greenleaf1969}. For the closed-subgroup
+  step we use the continuous averaging map just proved, rather than
+  the measurable transversal used there.
+  If \(G\) is compact, normalized Haar integration is a left invariant
+  mean on \(C(G)\). It is the unique such mean on \(C(G)\), by Riesz
+  representation and uniqueness of Haar measure; no uniqueness on
+  \(L^\infty(G)\) is asserted here.
+  For abelian \(G\), let \(K\) be the weak-* compact convex state space
+  of \(C^b(G)\). The dual left translations are commuting continuous
+  affine maps of \(K\). One such map \(S\) has a fixed point: cluster
+  points of \(n^{-1}\sum_{k=0}^{n-1}S^k m\) are fixed, since applying
+  \(S-I\) gives \(n^{-1}(S^n m-m)\), which tends to zero weak-*.
+  The fixed-point set is nonempty compact convex and invariant under
+  every commuting translation. Repeating this argument gives a common
+  fixed point for each finite collection. Compactness and the finite
+  intersection property give a common fixed point for all translations,
+  which is the required mean.
+
+  If \(p:G\to Q\) is a continuous surjective homomorphism and \(m\)
+  is an invariant mean on \(C^b(G)\), then
+  \(f\mapsto m(f\circ p)\) is an invariant mean on \(C^b(Q)\).
+  If instead \(H\subset G\) is closed, the functional \(m\circ T\)
+  from Lemma~\ref{lem:ClosedSubgroupAveraging} is positive, unital,
+  and left invariant on \(C^b(H)\).
+
+  For the extension assertion choose invariant means \(m_H\) and
+  \(m_Q\) on \(C^b(H)\) and \(C^b(G/H)\). For
+  \(f\in UC_l^b(G)\), put
+  \[
+    F_f(x)=m_H\bigl(h\mapsto f(xh)\bigr).
+  \]
+  Left invariance of \(m_H\) implies \(F_f(xh_0)=F_f(x)\).
+  Also
+  \[
+    |F_f(x)-F_f(y)|
+      \leq\sup_{z\in G}|f(xy^{-1}z)-f(z)|,
+  \]
+  so \(F_f\) is continuous and defines a bounded continuous function
+  on \(G/H\). Moreover \(F_{L_sf}(x)=F_f(s^{-1}x)\).
+  Therefore \(f\mapsto m_Q(F_f)\) is a left invariant mean on
+  \(UC_l^b(G)\). Its restriction to \(UC^b(G)\), followed by
+  Proposition~\ref{Petersen:734}, proves amenability of \(G\).
+
+  Finally let \(G=\bigcup_iH_i\) be directed by inclusion, and choose
+  an invariant mean \(m_i\) on \(C^b(H_i)\). The functionals
+  \(f\mapsto m_i(f|_{H_i})\) are states on \(C^b(G)\).
+  For each \(s\in G\), all sufficiently large \(H_i\) contain \(s\),
+  so these states are eventually invariant under \(L_s\).
+  Any weak-* cluster point is consequently invariant under every
+  left translation.
+\end{proof}
+
+Write \(S(G)=\{g\in L^1(G):g\geq0,\ \|g\|_1=1\}\).
+Each \(g\in S(G)\) defines the integral state
+\(f\mapsto\int_Gf(t)g(t)\,dt\) on \(L^\infty(G)\).
+Convolution preserves positivity and the product of the integrals,
+so \(S(G)\) is a semigroup under convolution.
 \begin{proposition}\label{Petersen:737}
   The following conditions on \(G\) are equivalent:
   \begin{enumerate}
@@ -4308,13 +5159,26 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
 \begin{proof}  
   \begin{itemize}
     \item \((1)\Rightarrow(2)\). Take a state \(m\) on \(L^\infty(G)\) satisfying \ref{Petersen:734} (4). Since the set
-      of normal states of \(L^\infty(G)\) is weak-* dense in the set of all states (being convex
-      and separating), there is a net \(\{g_i\}\) in \(S(G)\) such that \((f|g_i) \rightarrow m(f)\) for every
+      of integral states of \(L^\infty(G)\) is weak-* dense in its state
+      space, there is a net \(\{g_i\}\) in \(S(G)\) such that \(\langle f,g_i\rangle \rightarrow m(f)\) for every
       \(f\) in \(L^\infty(G)\). Fix \(h\) in \(S(G)\). Then
       \[
-        (f|h \times g_i)=(h^* \times f|g_i)\rightarrow m(h^* \times f)=m(f). 
+        \langle f,h\times g_i\rangle=\langle h^*\times f,g_i\rangle\rightarrow m(h^* \times f)=m(f).
       \]
       Consequently, the net \(\{h\times g_i-g_i\}\) is weak-* convergent to zero in \((L^\infty(G))^*\).
+      Here the density assertion follows from Hahn--Banach separation:
+      the integral states form a convex set, and for each real
+      \(f\in L^\infty(G)\),
+      \(\sup_{g\in S(G)}\int fg=\operatorname{ess\,sup}f\).
+      For the reverse inequality in this equality, take a finite,
+      positive-measure subset of \(\{f>\operatorname{ess\,sup}f-\epsilon\}\)
+      and normalize its indicator. Such a subset exists by the local
+      Haar-measure convention in Appendix~\ref{app:FunctionalAnalysis}.
+      No state exceeds the essential supremum, so no state can be
+      separated from the weak-* closure of the integral states.
+      In the displayed pairing we use
+      \(\langle f,g\rangle=\int f\overline g\); the \(g_i\)'s and \(h\) are real
+      and nonnegative. Fubini gives the stated adjoint-convolution identity.
     \item \((2)\Rightarrow(3)\). For each finite set \(\{h_1,\ldots,h_n\}\) in \(S(G)\) and each \(\epsilon>0\), let
       \(X\) be the \(n\)-fold direct sum of \(L^1(G)\). The set in \(X\) with elements
       \[
@@ -4325,13 +5189,20 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
       \[
         \sup_k\|h_k\times g-g\|_1<\epsilon,
       \]
-      from which the existence of a net \(\{g_i\}\) satisfying (3) is immediate.
+      Choose such a \(g\) for every pair consisting of a finite subset
+      of \(S(G)\) and a positive tolerance, ordered by inclusion of
+      the finite subset and decrease of the tolerance. This is the
+      required net in (3).
     \item \((3)\Rightarrow(4)\). Fix an element \(h\) in \(S(G)\) and take a net \(\{g_i\}\) in \(S(G)\) 
       satisfying (3). Then, for each \(s\) in \(G\),
       \[
         \|\lambda_s(h\times g_i)-h\times g_i\|_1\leq\|\lambda_s(h)\times g_i-g_i\|+\|h\times g_i-g_i\|\rightarrow 0.
       \]
-      Since \(\lambda_s(h)\) depends continuously on \(s\) in \(L^1(G)\), by a standard argument we can,
+      Since \(\lambda_s(h)\) depends continuously on \(s\) in \(L^1(G)\),
+      its image on \(C\) has a finite \(\epsilon/3\)-net.
+      Convolution by \(g_i\) is contractive; thus convergence for
+      the finitely many functions in that net controls all of \(C\).
+      We can therefore,
       for each compact set \(C\) and \(\epsilon>0\), find \(g_i\) such that
       \[
         \|\lambda_s(h)\times g_i-g_i\|_1+\|h\times g_i-g_i\|_1<\epsilon
@@ -4344,7 +5215,12 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
         |m_i(\lambda_{s^{-1}}f-f)|&=\vert\int(f(st)-f(t))g_i(t)\,dt\vert\\
         &=\vert\int f(t)(g_i(s^{-1}t)-g_i(t))\,dt\vert\leq\|f\|_\infty\epsilon.
       \end{align*}
-      Thus every weak-* limit point of \(\{m_i\}\) in \(C^b(G)^*\) is a left invariant mean on \(G\).
+      Order the pairs by inclusion of \(C\) and decrease of \(\epsilon\).
+      The state space of the unital algebra \(C^b(G)\) is weak-* compact,
+      so the net has a convergent subnet. For every fixed \(s\), the
+      sets \(C\) eventually contain \(s\), while \(\epsilon\to0\).
+      Its limit is therefore invariant under every left translation,
+      proving (1).
   \end{itemize}
 \end{proof}
 \begin{proposition}\label{Petersen:738}
@@ -4357,7 +5233,7 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
     |1-(f\times\tilde{f})(s)|^2&=|(f\times\tilde{f})(e)-(f\times\tilde{f})(s)|^2\\
     &=\left| \int f(t)(\tilde{f}(t^{-1})-\tilde{f}(t^{-1}s))\,dt\right|^2\\
     &=\left|\int f(t)(\overline{f}(t)-\tilde{f}(t^{-1}s))\,dt\right|^2\\
-    &=|(f|f-\lambda_s f)|^2\leq\|f-\lambda_s f\|_2^2\\
+    &=|\langle f,f-\lambda_s f\rangle|^2\leq\|f-\lambda_s f\|_2^2\\
     &=\int|g^{1/2}(t)-g^{1/2}(s^{-1}t)|^2\,dt\\
     &\leq\int|g(t)-g(s^{-1}t)|\,dt=\|g-\lambda_s g\|_1.
   \end{align*}
@@ -4367,8 +5243,8 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
     \|g-\lambda_s g\|_1&=\int\left||f(t)|^2-|f(s^{-1}t)|^2\right|\,dt\\
     &\leq\int\bigl(|f(t)|+|f(s^{-1}t)|\bigr)|f(t)-f(s^{-1}t)|\,dt\\
     &\leq\bigl(\|f\|_2+\|\lambda_s f\|_2\bigr)\|f-\lambda_s f\|_2\\
-    &=2\|f-\lambda_s f\|_2=2(2-(f|\lambda_s f)-(\lambda_s f|f))^{1/2}\\
-    &\leq2\sqrt{2}|1-(\lambda_s f|f)|^{1/2}=2\sqrt{2}|1-(f\times \tilde{f})(s)|^{1/2}.
+    &=2\|f-\lambda_s f\|_2=2(2-\langle f,\lambda_s f\rangle-\langle\lambda_s f,f\rangle)^{1/2}\\
+    &\leq2\sqrt{2}|1-\langle\lambda_s f,f\rangle|^{1/2}=2\sqrt{2}|1-(f\times \tilde{f})(s)|^{1/2}.
   \end{align*}
   Here the first inequality uses
   \(\bigl||z|^2-|w|^2\bigr|\leq(|z|+|w|)|z-w|\), and the second is Cauchy--Schwarz;
@@ -4376,11 +5252,13 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
   (see \cite{Greenleaf1969}).\footnote{At this point \cite[Proposition~7.3.8]{PGK79} prints an equality
   with \(|f(t)+f(s^{-1}t)|\). That equality is false for general complex-valued \(f\): the valid relation is the
   inequality displayed above. The corrected estimate is sufficient for the argument.}
-  Combining these two inequalities, we obtain
-  \[
-    |1-(f\times\tilde{f})(s)|^2\leq\|g-\lambda_s g\|_1\leq2\sqrt{2}|1-(f\times\tilde{f})(s)|^{1/2},
-  \]
-  and the result follows immediately from \ref{Petersen:737} (4).
+  The first estimate applies to the specific nonnegative vector
+  \(f=\sqrt g\) and proves the forward implication using
+  Proposition~\ref{Petersen:737}(4). The second applies to every unit
+  vector \(f\), with \(g=|f|^2\), and proves the converse.
+  They are not a two-sided estimate for an arbitrary complex vector:
+  multiplying a fixed absolute value by a varying phase can change
+  its coefficient without changing \(g\).
 \end{proof}
 \begin{theorem}\label{Petersen:739}
   The following conditions are equivalent:
@@ -4390,22 +5268,53 @@ the set of normal states on \(L^\infty(G)\) and that it is a semigroup under con
   \end{enumerate}
 \end{theorem}
 \begin{proof}
-  If \(G\) is amenable, then by \ref{Petersen:738} there is a net \(\{\Phi_i\}\)
-  in \(A_+(G)\) with \(\Phi_i(e)=1\) such that \(\{\Phi_i\}\) converges to \(1\)
-  uniformly on compact subsets of \(G\). Since \(C_C(G)\cap A_+(G)\) is dense in \(A_+(G)\)
-  in the norm topology inherited from \(C^*(G)^*\) by \ref{Petersen:725}, it is a fortiori
-  dense in \(A_+(G)\) in the uniform norm. We may therefore assume that \(\{\Phi_i\}\subset C_C(G)\).
-  For any \(\Phi\) in \(B_+(G)\) with \(\Phi(e)=1\), we have \(\Phi\Phi_i\in C_C(G)\cap B_+(G)\)
-  by \ref{Petersen:7110}, and \(\Phi\Phi_i\rightarrow \Phi\) uniformly on compact subsets of \(G\). It follows from \ref{Petersen:7111}
-  that \(\mathcal{M}(G)_*\) is weak-* dense in \(C^*(G)^*\) and thus the regular representation has zero kernel in \(C^*(G)\)\par
-  Conversely, if the regular representation is faithful on \(C^*(G)\), then \(\mathcal{M}(G)_*\)
-  is weak-* dense in \(C^*(G)^*\), whence \(A_+(G)\) is dense in \(B_+(G)\) in the topology
-  of uniform convergence on compact subsets of \(G\) by \ref{Petersen:7111}. The function \(\Phi_1\)
-  given by \(\Phi_1(t) = 1\) for all \(t\) belongs to \(B_+(G)\) (and corresponds to the trivial
-  representation of \(G\)). Consequently, there is a net \(\{\Phi_i\}\) in \(A_+(G)\) with \(\Phi_i(e) = 1\)
-  such that \(\Phi_i \rightarrow 1(= \Phi_1)\) uniformly on compact subsets of \(G\). Moreover, by
-  \ref{Petersen:725} we may assume that \(\{\Phi_i\}\subset C_C(G)\). For each \(i\), by \ref{Petersen:724} there is a vector
-  \(\xi_i\) in \(L^2(G)\) such that \(\Phi_i =\xi_i \times \tilde{\xi_i}\), whence \(G\) is amenable by \ref{Petersen:738}.
+  We follow \cite[Theorem~7.3.9]{PGK79}, retaining the positivity and
+  normalization of the approximating functionals throughout.
+  First suppose \(G\) is amenable. Proposition~\ref{Petersen:738}
+  gives functions in \(A_+(G)\), of value one at \(e\), converging
+  to one uniformly on compact sets. Proposition~\ref{Petersen:725}
+  permits their replacement by compactly supported functions in
+  \(B_+(G)\): for each prescribed compact set and tolerance, make
+  the \(B(G)\)-norm error smaller than that tolerance, then divide
+  by the value at \(e\). This value tends to one, so normalization
+  does not alter convergence. Denote the resulting net by \(\Phi_i\).
+  For every normalized \(\Phi\in B_+(G)\), the functions
+  \(\Phi\Phi_i\) are normalized, compactly supported and positive
+  definite. They belong to \(A_+(G)\) by
+  Lemma~\ref{Petersen:724} and converge to \(\Phi\) uniformly on
+  compact sets. Proposition~\ref{Petersen:7111} gives weak-* convergence
+  of their states to the state corresponding to \(\Phi\).
+  If \(a\in\ker\lambda\), all these normal states vanish on
+  \(a^*a\). Hence every state of \(C^*(G)\) vanishes on \(a^*a\).
+  States separate positive elements, as proved in Chapter~2; thus
+  \(a^*a=0\) and \(a=0\).
+
+  Conversely, suppose \(\lambda\) is faithful. The convex hull of
+  the vector states
+  \(a\mapsto\langle\lambda(a)\xi,\xi\rangle\), \(\|\xi\|=1\),
+  is weak-* dense in the state space of \(C^*(G)\).
+  Each is a state because the representation is nondegenerate.
+  For completeness, if a state were outside this convex weak-* closure,
+  Hahn--Banach would give a self-adjoint \(a\) whose value at that state
+  exceeds \(c=\sup_{\|\xi\|=1}\langle\lambda(a)\xi,\xi\rangle\).
+  But \(\lambda(a)\leq cI\); faithfulness, positivity in the
+  unitization, and the positive extension of a state to that unitization
+  imply that every state takes value at most \(c\) on \(a\), a
+  contradiction. If \(C^*(G)\) is nonunital, the extended representation
+  of its unitization is faithful: otherwise \(\lambda(a)=I\) for some
+  \(a\in C^*(G)\), and faithfulness would make \(a\) a unit of
+  \(C^*(G)\).
+
+  Apply this density to the state of the trivial representation.
+  The approximating states are normal on \(\mathcal M(G)\), so
+  their coefficients lie in \(A_+(G)\), are normalized at \(e\),
+  and converge to one uniformly on compact sets by
+  Proposition~\ref{Petersen:7111}. Approximate and normalize them
+  by compactly supported elements of \(B_+(G)\), as in the first
+  paragraph. Lemma~\ref{Petersen:724} writes each as
+  \(\xi_i\times\widetilde\xi_i\), with
+  \(\|\xi_i\|_2^2=\Phi_i(e)=1\). Proposition~\ref{Petersen:738}
+  now proves that \(G\) is amenable.
 \end{proof}
 
 \section{The group \texorpdfstring{\(\mathbb{F}_2\)}{F2}}
@@ -4415,7 +5324,7 @@ therefore visible at the level of operator algebras.  We use this example to
 make the distinction between the two completions concrete.\par
 We will begin with a brief review of the group \(\mathbb{F}_2\). We denote the 
 generators by \(a\) and \(b\). A word in \(a,b,a^{-1},b^{-1}\) is simply a finite string of these
-symbols written sequentially. There is also a special word e which is the
+symbols written sequentially. There is also a special word \(e\) which is the
 empty word consisting of no symbols. Two words may be concatenated by
 simply writing them side by side. Of course, the order matters. We denote
 the concatenation of \(w_1\) and \(w_2\) by \(w_1 w_2\). Notice that \(ew = w = we\) for all \(w\)
@@ -4426,12 +5335,25 @@ relation on the set of all words by first setting
 \]
 for all words \(w_1,w_2\) and then letting \(\thicksim\) denote the transitive closure of this
 relation. We also say that a word is reduced if it contains no pair \(a,a^{-1}\) or
-\(b, b^{-1}\) adjacent. Each \(\thicksim\)-equivalence class contains a unique reduced word.
-The collection of \(\thicksim\)-equivalence classes of words, with concatenation is our
-group \(\mathbb{F}_2\).\par
+\(b,b^{-1}\) adjacent, in either order. To reduce a word, read it
+from left to right, appending each letter to a stack unless it cancels
+the last letter already there. On reduced stacks, appending a letter
+and then its inverse restores the original stack. Thus insertion or
+deletion of an adjacent inverse pair anywhere in a word leaves the
+final stack unchanged. Each word is equivalent to its final stack,
+and a reduced word is its own final stack. This proves existence and
+uniqueness of the reduced representative.
+The equivalence relation is preserved by concatenation on either side,
+so concatenation induces an associative product on its classes. Reversing
+a word and inverting each letter gives its inverse. These classes form
+the group \(\mathbb F_2\).\par
 A fundamental property of the group (in fact, it is really the definition) is that,
 given any group \(G\) with two elements \(g,h\) in \(G\), there is a unique group
-homomorphism \(\alpha : \mathbb{F}_2 \rightarrow G\) such that \(\alpha(a) = g\) and \(\alpha(b) = h\).\par
+homomorphism \(\alpha : \mathbb{F}_2 \rightarrow G\) such that \(\alpha(a) = g\) and \(\alpha(b) = h\).
+Indeed, evaluate a word by substituting \(g,h,g^{-1},h^{-1}\).
+Insertion and deletion of inverse pairs preserve its value, so evaluation
+descends to the quotient and respects products. Every homomorphism with
+the prescribed values must perform this substitution, proving uniqueness.\par
 As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
 \(C^*_r(\mathbb{F}_2)\) are very different. Compare them with the following two theorems.
 \begin{theorem}
@@ -4449,9 +5371,11 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   of \(C^*(\mathbb{F}_2)\). It is clear that the image of the former is contained in the 
   *-algebra generated by \(\pi(u)\) and \(\pi(v)\) while the image of the latter is in the
   closure of this. In any case, both images are contained in \(\pi(A)\). We are done
-  when we let \(\rho=\pi^{-1}\circ \beta\).
-  For the second statement, it is a fairly simple matter to see that the
-  smallest \cstar\ which contains
+  when we let \(\rho=\pi^{-1}\circ \beta\). Two such homomorphisms
+  agree on every group word, hence on the dense group algebra and,
+  by continuity, on its completion.
+  For the second statement, the case \(n=1\) follows by taking
+  \(u=v=1\). For \(n\geq2\), consider
   \[
     u=
     \begin{pmatrix}
@@ -4461,8 +5385,14 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
     0& 0& \cdots & e^{2\pi i(n-1)/n}
     \end{pmatrix}
   \]
-  is the set of diagonal matrices. It follows that the smallest \cstar\ which
-  contains this and
+  whose distinct eigenvalues are \(1,\zeta,\ldots,\zeta^{n-1}\),
+  where \(\zeta=e^{2\pi i/n}\). Polynomial interpolation gives every
+  diagonal matrix unit:
+  \[
+    e_{kk}=\prod_{\substack{0\leq j<n\\j\ne k-1}}
+       \frac{u-\zeta^jI}{\zeta^{k-1}-\zeta^j},\qquad 1\leq k\leq n.
+  \]
+  Together with
   \[
     v=
     \begin{pmatrix}
@@ -4473,7 +5403,10 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
     1 &0 &&\cdots &0\\
     \end{pmatrix}
   \]
-  is \(M_n(\mathbb{C})\).\par
+  these generate all matrix units. In fact, for any \(i,j\), choose
+  \(r\) modulo \(n\) with \(v^re_j=e_i\); then
+  \(e_{ii}v^re_{jj}=e_{ij}\). Hence the image of \(\rho\) is
+  \(M_n(\mathbb C)\).
 \end{proof}
   Now we turn to the reduced \cstar, which is trickier. We start with
   a fairly useful result that the trace is faithful.
@@ -4485,9 +5418,9 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   In this proof, we identify \(C^*_r(G)\) with its image under \(\pi_\lambda\). Let \(g\) be in
   \(G\) and compute
   \begin{align*}
-    \|c\delta_g\|^2 &= < c\delta_g,c\delta_g >\\
-    &= <c\lambda_g\delta_e,c\lambda_g\delta_e >\\
-    &= <\lambda^*_gc^*c\lambda_g\delta_e,\delta_e >\\
+    \|c\delta_g\|^2 &= \langle c\delta_g,c\delta_g\rangle\\
+    &= \langle c\lambda_g\delta_e,c\lambda_g\delta_e\rangle\\
+    &= \langle \lambda^*_gc^*c\lambda_g\delta_e,\delta_e\rangle\\
     &= \tau(\lambda^*_g c^*c\lambda_g)\\
     &= \tau(\lambda_g\lambda^*_g c^*c)\\
     &= \tau(c^*c)\\
@@ -4504,14 +5437,41 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   The analogous assertion holds with \(a\) and \(b\) interchanged.
 \end{lemma}
 \begin{proof}
-  This is the standard free-word averaging estimate underlying Powers' proof of simplicity;
-  see \cite{Powers1975}. It follows by partitioning the reduced words according to their initial
-  letters and applying the resulting orthogonality estimate to the left regular representation.
+  We give the block estimate used in
+  \cite[Lemma~VII.7.2 and Corollary~VII.7.3]{Davidson1996}.
+  Let \(P\) project onto the span of the empty word and the reduced words
+  beginning with \(a\) or \(a^{-1}\), and put \(Q=I-P\).
+  Write \(w=a^kw_0a^l\), where \(w_0\) begins and ends with a letter
+  \(b^{\pm1}\). Then \(P\lambda_{w_0}P=0\): multiplying a word in
+  \(P\ell^2(\mathbb F_2)\) on the left by \(w_0\) causes no cancellation
+  at that boundary, and the result begins with \(b^{\pm1}\).
+
+  Put \(U_m=\lambda_{a^m}\) and \(Q_m=U_mQU_m^*\). The ranges of
+  \(Q_m\), \(1\leq m\leq M\), are mutually orthogonal: their basis
+  words have initial block exactly \(a^m\), followed by \(b^{\pm1}\).
+  For any operator \(B\) with \(PBP=0\), write \(B=QB+PBQ\).
+  Orthogonality of the ranges gives, for every \(\xi\),
+  \[
+    \left\|\sum_{m=1}^M U_mQB U_m^*\xi\right\|^2
+      =\sum_{m=1}^M\|U_mQB U_m^*\xi\|^2
+      \leq M\|B\|^2\|\xi\|^2.
+  \]
+  Apply the same estimate to the adjoint of
+  \(\sum_m U_mPBQ U_m^*\); its summands also have ranges in
+  \(Q_m\mathcal H\). Consequently
+  \[
+    \left\|\frac1M\sum_{m=1}^M U_mBU_m^*\right\|
+       \leq\frac{2\|B\|}{\sqrt M}.
+  \]
+  Take \(B=\lambda_{w_0}\). The fixed factors \(\lambda_{a^k}\)
+  and \(\lambda_{a^l}\) commute with the averaging unitaries and
+  preserve the norm. This proves the assertion for \(w\).
+  Interchanging the generator names proves the other assertion.
 \end{proof}
 \begin{lemma}\label{lemma:277}
   For any \(c\) in \(C^*_r(\mathbb{F}_2)\), we have
   \[
-    \lim_{M,N\rightarrow\infty}\frac{1}{MN} \sum^M_{m=1}\sum^N_{n=1}\lambda_{b^n a^m} c \lambda_{a^{-m}b^{-n}}=\tau(c).\]
+    \lim_{M,N\rightarrow\infty}\frac{1}{MN} \sum^M_{m=1}\sum^N_{n=1}\lambda_{b^n a^m} c \lambda_{a^{-m}b^{-n}}=\tau(c)I.\]
 \end{lemma}
 \begin{proof}
   Each averaging map in the statement is contractive, and \(\tau\) is continuous. Since
@@ -4536,8 +5496,8 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   This bound is uniform in \(N\), and completes the proof.
 \end{proof}
 \begin{theorem}\label{theorem:272}
-  The \cstar\ \(C^*_r(\mathbb{F}_2)\) is simple; that is, it has no non
-  trivial ideals. In particular, it has no finite-dimensional representations.
+  The \cstar\ \(C^*_r(\mathbb{F}_2)\) is simple; that is, it has no
+  nontrivial closed two-sided ideals. In particular, it has no nonzero finite-dimensional representations.
 \end{theorem}
 \begin{proof}
   Suppose that \(C^*_r(\mathbb{F}_2)\) has a
@@ -4546,7 +5506,11 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   ideal. Looking at the last Lemma, the expression on the left hand side (using
   \(c^*c\) instead of \(c\)) lies in the ideal, for every value of \(M,N\). As the ideal is
   closed, \(\tau(c^*c)>0\) is in the ideal. But this element is invertible and it follows
-  that \(I=C^*_r(\mathbb{F}_2)\).
+  that \(I=C^*_r(\mathbb{F}_2)\). A nonzero finite-dimensional
+  representation would have a proper closed kernel, hence a zero kernel
+  by simplicity. This is impossible: the linearly independent elements
+  \(\lambda_{a^n}\), \(n\in\mathbb Z\), cannot embed linearly into a
+  finite-dimensional matrix algebra.
 \end{proof}
 \begin{theorem}\label{theorem:273}
   The trace on \(C^*_r(\mathbb{F}_2)\) is unique.
@@ -4571,7 +5535,7 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
   \]
   Define a map \(E:M_N(\mathbb{C})\rightarrow M_N(\mathbb{C})\) by
   \[E(a)= \frac{1}{N} \sum^N_{n=1} u^n au^{-n},\]
-  for a in \(M_N(\mathbb{C})\).
+  for \(a\) in \(M_N(\mathbb{C})\).
   \begin{enumerate}
     \item Prove that the range of \(E\) is contained in the \(C^*\)-subalgebra \(D\) consisting
     of diagonal matrices.
@@ -4602,11 +5566,12 @@ As we said above, our aim is to show that the \cstars\ \(C^*(\mathbb{F}_2)\) and
     \end{pmatrix}.
   \]
   Prove that, for any \(c\) in \(M_N(\mathbb{C})\), we have
-  \[\frac{1}{N^2}\sum^N_{m=1}\sum^N_{n=1}v^n u^m cu^{-m}v^{-n}=\tau(c),\]
-  where \(\tau\) is the usual trace on \(M_N(\mathbb{C})\).
+  \[\frac{1}{N^2}\sum^N_{m=1}\sum^N_{n=1}v^n u^m cu^{-m}v^{-n}=\tau(c)I_N,\]
+  where \(\tau=\operatorname{Tr}/N\) is the normalized trace on
+  \(M_N(\mathbb C)\).
 \end{exercise}
 \begin{exercise}
-  Show that Theorem~\ref{theorem:273} is false for \(C^*(G)\).
+  Show that Theorem~\ref{theorem:273} is false for \(C^*(\mathbb F_2)\).
 \end{exercise}
 
 \chapter{Crossed Products}\label{chapter:crossedproduct}
@@ -53198,6 +54163,65 @@ the isometric linear isomorphism
 This version is also stated without proof; it applies to commutative
 nonunital \(C^*\)-algebras.
 
+\begin{proposition}[Locally compact integration prerequisites]
+\label{prop:AppendixLCHIntegration}
+ Let \(X\) be locally compact Hausdorff. The following general facts
+ supplement the Riesz representation theorem above.
+ \begin{enumerate}
+ \item If \(K\subset U\), where \(K\) is compact and \(U\) is open,
+ there is \(f\in C_C(X)\) with \(0\leq f\leq1\), \(f=1\) on \(K\),
+ and \(\operatorname{supp}f\subset U\).
+ \item A positive Radon measure is a Borel measure finite on compact
+ sets, outer regular on Borel sets and inner regular on open sets.
+ Every positive linear functional on \(C_C(X)\) is integration against
+ a unique such measure. No bound in the uniform norm is required.
+ \item For a positive Radon measure \(\mu\), the spaces \(L^p(\mu)\),
+ \(1\leq p<\infty\), are complete, and \(C_C(X)\) is dense in them.
+ The usual H\"older, Minkowski, dominated-convergence and monotone-
+ convergence theorems apply. A finite complex Radon measure absolutely
+ continuous with respect to a \(\sigma\)-finite positive Radon measure
+ has an \(L^1\) density, with variation equal to the integral of the
+ absolute value of that density.
+ \item Radon product measures satisfy Fubini--Tonelli on
+ \(\sigma\)-finite pieces. In particular it applies to continuous
+ compactly supported integrands, and to integrable functions supported
+ on countable unions of compact sets in each factor. For finite Radon
+ measures it applies to bounded continuous integrands on the product,
+ even without second countability of the spaces.
+ \end{enumerate}
+ These facts are stated without proof. See
+ \cite[Section~4.5, Theorems~7.2, 7.9 and 7.27, and Chapters~2--3
+ and~6]{Folland1999}; the distinction between Radon products and the
+ product Borel \(\sigma\)-algebra is discussed in
+ \cite[Section~7.4]{Folland1999}.
+\end{proposition}
+
+For non-\(\sigma\)-finite Haar measure we use the integration convention
+of \cite[Section~2.3]{Folland1995}. Choose an open \(\sigma\)-compact
+subgroup \(H\), obtained by taking the union of the powers of a relatively
+compact symmetric identity neighbourhood. Its cosets are disjoint open
+\(\sigma\)-finite pieces. A finite-measure Borel set meets only countably
+many cosets: outer regularity places it in an open set of finite measure,
+and each nonempty intersection of that open set with a coset has positive
+measure. Thus an \(L^p\) function, \(p<\infty\), vanishes outside a
+countable union of cosets, up to a null set, by applying this assertion
+to the sets \(\{|f|>1/n\}\). Its integral is consequently computed by
+countable summation over those pieces. This is not a formula for the
+measure of an arbitrary Borel set: a set meeting uncountably many cosets
+has infinite Haar measure, even if its intersection with every coset is
+null; see \cite[Proposition~2.22]{Folland1995}.
+The space \(L^\infty\) uses functions measurable on each piece, modulo
+sets null on every piece. This removes any implicit assumption that
+the whole group is \(\sigma\)-compact.
+With this convention \(L^1(G)^*=L^\infty(G)\): on each piece this is
+the usual \(\sigma\)-finite duality theorem, and the dual of the
+\(\ell^1\)-sum of the \(L^1\) spaces is their \(\ell^\infty\)-product.
+The latter assertion follows by restricting a bounded functional to each
+summand and then summing absolutely; the norm is the supremum of the
+component norms. Integrals against finite Radon measures can likewise
+be reduced to countably many compact sets, since inner regularity of
+their finite variation leaves a null complement.
+
 \section{Compact operators}
 
 A subset of a metric space is \emph{totally bounded} if, for every
@@ -53462,6 +54486,69 @@ Likewise, the weak-star topology on \(X^*\) is defined relative to the
 specified space \(X\), by pointwise convergence on \(X\).  These distinctions
 are essential when compactness of state spaces or multiplier algebras is
 invoked.
+
+\section{Spectral measures and von Neumann algebras}
+The following general operator-theoretic results are stated as
+prerequisites. Their group-theoretic applications are proved in Chapter~3.
+
+\begin{definition}
+  A \textnormal{projection-valued measure} on a locally compact Hausdorff
+  space \(X\), acting on a Hilbert space \(H\), assigns an orthogonal
+  projection \(E(S)\) to every Borel set \(S\), with \(E(X)=I\),
+  \(E(S\cap T)=E(S)E(T)\), and countable additivity in the strong-operator
+  topology on disjoint sets. It is \textnormal{regular} when every scalar
+  measure \(S\mapsto\langle E(S)\xi,\eta\rangle\) is regular.
+  The integral of a simple function is defined by linearity; uniform
+  limits define the integral of a bounded Borel function.
+\end{definition}
+\begin{theorem}[Spectral representation]\label{thm:AppendixSpectralMeasure}
+  Every nondegenerate \(*\)-representation \(\pi:C_0(X)\to\mathcal B(H)\)
+  has a unique regular projection-valued measure \(E\) such that
+  \(\pi(f)=\int_Xf\,dE\). Integration of bounded Borel functions is a
+  unital \(*\)-homomorphism, and
+  \[
+    \left\|\left(\int_Xf\,dE\right)\xi\right\|^2
+      =\int_X|f|^2\,d\langle E(\cdot)\xi,\xi\rangle.
+  \]
+  Uniformly bounded pointwise convergence of a sequence of Borel
+  functions implies strong convergence of their integrals.
+\end{theorem}
+These are \cite[Theorem~1.43, Proposition~1.48 and Corollary~1.55]{Folland1995}.
+
+\begin{definition}
+  A \textnormal{von Neumann algebra} on \(H\) is a unital
+  \(*\)-subalgebra \(M\subset\mathcal B(H)\) closed in the
+  weak-operator topology. The \textnormal{ultraweak topology} is the
+  topology determined by the functionals
+  \[
+    T\longmapsto\sum_{n=1}^\infty\langle T\xi_n,\eta_n\rangle,
+    \qquad \sum_n\|\xi_n\|^2<\infty,\quad
+           \sum_n\|\eta_n\|^2<\infty.
+  \]
+  A bounded functional on \(M\) is \textnormal{normal} if it is
+  ultraweakly continuous; their space is denoted by \(M_*\).
+\end{definition}
+\begin{theorem}[Bicommutants, density and normal functionals]
+  \label{thm:AppendixVonNeumann}
+  Let \(A\subset\mathcal B(H)\) be a nondegenerately acting \cstar.
+  Its weak-operator and strong-operator closures are both \(M=A''\).
+  The unit ball of \(A\), and its positive part, are strongly dense in
+  the corresponding subsets of \(M\) (Kaplansky density).
+  The space \(M_*\), with the functional norm, is a Banach space whose
+  dual is canonically \(M\). Each normal functional is a restriction
+  of a series in the preceding definition; if it is positive one can
+  take \(\eta_n=\xi_n\), with norm \(\sum_n\|\xi_n\|^2\).
+  Every normal functional is a linear combination of four positive
+  normal functionals. Normality is equivalently preservation of limits
+  of bounded increasing nets of self-adjoint operators.
+\end{theorem}
+The sources are \cite[Theorems~2.2.2 and 2.3.3, Sections~3.5.5--3.6.6]{PGK79}.
+In particular, restriction \(M_*\to A^*\) is isometric: Kaplansky
+density and continuity on bounded weak-operator convergent nets show
+that the supremum defining the norm is already attained as a supremum
+over the unit ball of \(A\). Continuity on such nets follows directly
+by truncating the displayed series and bounding its tail by
+Cauchy--Schwarz. Thus this restriction has norm-closed range.
 
 \section{Approximation and analytic tools for spectral theory}
 The following general prerequisites supply the analytic tools used in
@@ -54237,6 +55324,10 @@ appendix.
   New York,
   1990,
   \url{https://doi.org/10.1007/978-1-4757-4383-8}.
+
+\bibitem{Folland1995}
+G. B. Folland, \emph{A Course in Abstract Harmonic Analysis},
+Studies in Advanced Mathematics, CRC Press, Boca Raton, 1995.
 
 \bibitem{Folland1999}
   G. B. Folland,
