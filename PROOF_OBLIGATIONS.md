@@ -130,9 +130,9 @@ is claimed by this audit or by the clean LaTeX build.
 
 ## Chapter 5 corrective review
 
-Status: `PROVED / SOURCE VERIFIED`, source `7b6595f` for this chapter.
+Status: `PROVED / SOURCE VERIFIED`, source `3affec0` for this chapter.
 `AUDIT_CAPITOLO_5.md` records all C5-01--C5-05 resolutions and the current
-15-unit inventory, pp. 135--141, with 12 complete proof environments.
+18-unit inventory (including two exercises), pp. 135--142, with 13 proofs.
 
 - Proposition 5.1.3 supplies universal existence and nonzero consistency,
   following Davidson pp. 166--167. The family of separable representations
@@ -153,6 +153,11 @@ Status: `PROVED / SOURCE VERIFIED`, source `7b6595f` for this chapter.
 Full build: 893 pages, no LaTeX warnings or box diagnostics; chapter pages
 visually checked. The earlier open statuses remain in Git history at
 `5608e9c`, not as obligations of the corrected source.
+
+Follow-up `3affec0`: generator spectra are proved from gauge invariance;
+two checked exercises cover parameter symmetries and finite-dimensional
+representations. Both rational-centre references are explicit. Section
+openings were adjusted and the updated 893-page build is clean.
 
 ## Part VIII
 

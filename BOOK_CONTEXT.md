@@ -23,9 +23,9 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Chapter 5 was corrected and rechecked in source `7b6595f`, with all
-C5-01--C5-05 findings closed in `AUDIT_CAPITOLO_5.md`. Its 15 numbered
-units and 12 proofs occupy pp. 135--141 (p. 142 is blank). The universal
+Chapter 5 was corrected and rechecked in source `3affec0`, with all
+C5-01--C5-05 findings closed in `AUDIT_CAPITOLO_5.md`. Its 16 numbered
+mathematical units, two exercises and 13 proofs occupy pp. 135--142. The universal
 construction and inner-average simplicity proof follow Davidson VI.1;
 the trace now precedes simplicity. The commuting-unitary universal
 property and scalar-centre lemma are proved from internal foundations.
@@ -33,6 +33,11 @@ Full build: 893 pages, no warnings or box diagnostics. All original labels
 are preserved. This review does not certify later chapters afresh.
 From Part III onward, a part-level preaudit will propose coherent chapter
 groupings before detailed review; it is not itself a proof audit.
+
+Follow-up `3affec0`: generator spectra are proved from gauge invariance;
+two checked exercises cover parameter symmetries and finite-dimensional
+representations. Both rational-centre references are explicit. Section
+openings were adjusted and the updated 893-page build is clean.
 
 Chapter 1 was corrected and rechecked in source `e0e0e60`: all C1-01--C1-07
 findings are closed, including the unitization dependency cycle and missing

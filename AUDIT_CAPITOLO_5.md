@@ -4,15 +4,15 @@
 
 ## Versione e perimetro
 
-- Sorgente e PDF: commit [7b6595fa2ed5f23a595d6dceacf2eedf25054bae](https://github.com/riccardo2323-cpu/C--Algebras/commit/7b6595fa2ed5f23a595d6dceacf2eedf25054bae).
-- Blob TeX: `e7e1e679c3062391d89eae97552503acc774c7c7`.
-- Capitolo: righe **7481–8007**, pp. **135–141** del PDF di **893 pagine**. La pagina 142 è il verso bianco prima del capitolo 6; numerazione stampata e del visualizzatore coincidono.
-- Quattro sezioni, **15 unità numerate e 12 dimostrazioni**. Riletti integralmente enunciati, prove e prosa intermedia dopo le modifiche.
+- Sorgente e PDF: commit [3affec06cd19cda358ec69954193210a8031a177](https://github.com/riccardo2323-cpu/C--Algebras/commit/3affec06cd19cda358ec69954193210a8031a177).
+- Blob TeX: `50c46773945303b32ed5e61d1b199467613675e1`.
+- Capitolo: righe **7481–8044**, pp. **135–142** del PDF di **893 pagine**. Il capitolo 6 inizia a p. 143; numerazione stampata e del visualizzatore coincidono.
+- Quattro sezioni, **16 unità matematiche numerate, due esercizi e 13 dimostrazioni**. Riletti integralmente enunciati, prove e prosa intermedia dopo le modifiche.
 - Il rapporto originario con i rilievi è conservato nel commit `5608e9c`. Il presente rapporto lo sostituisce e usa i nuovi numeri del PDF.
 
 La parte precedente e quella successiva del TeX sono identiche alla versione
 prima della correzione. Sono conservate tutte le sette etichette originarie
-del capitolo; le tre nuove etichette identificano i lemmi/proposizioni aggiunti.
+del capitolo; le etichette aggiunte identificano le nuove proposizioni, i lemmi, il corollario sullo spettro e i due esercizi.
 Le sei fonti PDF non tracciate già presenti in Biblio non sono state incluse.
 
 ## Correzioni e confronto con le fonti
@@ -20,7 +20,7 @@ Le sei fonti PDF non tracciate già presenti in Biblio non sono state incluse.
 ### C5-01 — Esistenza universale: chiuso
 
 **Proposition 5.1.3, pp. 135–136**, `prop:UniversalTorusExistence`,
-[riga 7519](https://github.com/riccardo2323-cpu/C--Algebras/blob/7b6595fa2ed5f23a595d6dceacf2eedf25054bae/C_-algebras.tex#L7519).
+[riga 7519](https://github.com/riccardo2323-cpu/C--Algebras/blob/3affec06cd19cda358ec69954193210a8031a177/C_-algebras.tex#L7519).
 
 Sostituito il remark che si limitava a citare la costruzione con una prova
 completa. Fonte: **Davidson, C*-Algebras by Example, pp. 166–167**,
@@ -42,11 +42,11 @@ fonte è esplicitata e ogni passaggio è verificato senza irrazionalità.
 
 ### C5-02 — Traccia, medie interne e semplicità: chiuso
 
-**Theorem 5.3.2, p. 139; Lemma 5.3.3, pp. 139–140; Corollary 5.3.4,
-p. 140; Theorem 5.4.4, p. 141**.
+**Theorem 5.3.2, p. 139; Lemma 5.3.3 e Corollary 5.3.4,
+p. 140; Theorem 5.4.4, p. 142**.
 Etichette: `thm:canonicalTraceRotationAlgebra`, `lem:TorusInnerAverages`,
 `cor:uniqueTraceIrrationalRotation`, `thm:IrrationalTorusSimple`.
-[Prova di semplicità, riga 7980](https://github.com/riccardo2323-cpu/C--Algebras/blob/7b6595fa2ed5f23a595d6dceacf2eedf25054bae/C_-algebras.tex#L7980).
+[Prova di semplicità, riga 7999](https://github.com/riccardo2323-cpu/C--Algebras/blob/3affec06cd19cda358ec69954193210a8031a177/C_-algebras.tex#L7999).
 
 Fonte: **Davidson VI.1.1–VI.1.4, pp. 167–169**, lette anche nelle scansioni
 (PDF 182–184). La traccia precede ora la semplicità, come richiede la prova.
@@ -69,7 +69,7 @@ di una dimostrazione di semplicità che quella pagina non contiene.
 
 ### C5-03 — Toro commutativo: chiuso
 
-**Proposition 5.4.1, pp. 140–141**, [riga 7887](https://github.com/riccardo2323-cpu/C--Algebras/blob/7b6595fa2ed5f23a595d6dceacf2eedf25054bae/C_-algebras.tex#L7887).
+**Proposition 5.4.1, p. 141**, [riga 7911](https://github.com/riccardo2323-cpu/C--Algebras/blob/3affec06cd19cda358ec69954193210a8031a177/C_-algebras.tex#L7911).
 
 La proprietà universale di C(T²) è ora dimostrata usando il Gelfand interno
 (Theorem 1.5.6): per B=C*(1,u,v) commutativa, si costruisce la mappa continua
@@ -83,8 +83,8 @@ per esteso in quella pagina della fonte.
 ### C5-04 — Centro scalare: chiuso
 
 **Lemma 5.4.2, p. 141**, `lem:SimpleUnitalScalarCentre`,
-[riga 7931](https://github.com/riccardo2323-cpu/C--Algebras/blob/7b6595fa2ed5f23a595d6dceacf2eedf25054bae/C_-algebras.tex#L7931).
-Applicazioni: **Proposition 5.4.3 e Corollary 5.4.5**, stessa pagina.
+[riga 7955](https://github.com/riccardo2323-cpu/C--Algebras/blob/3affec06cd19cda358ec69954193210a8031a177/C_-algebras.tex#L7955).
+Applicazioni: **Proposition 5.4.3, p. 141, e Corollary 5.4.5, p. 142**.
 
 Dimostrazione interna esplicita: Lemma 2.4.7 applicato a 1 dà una
 rappresentazione irriducibile nonzero; semplicità rende nullo il nucleo;
@@ -97,8 +97,8 @@ escludere che U^q sia scalare, senza confondere U^q centrale con U^q=1.
 
 ### C5-05 — Citazioni e presentazione: chiuso
 
-**Definition 5.1.1, p. 135; Theorem 5.2.1 e Proposition 5.2.2, p. 137;
-§5.3, pp. 138–140; §5.4, pp. 140–141.**
+**Definition 5.1.1, p. 135; Theorem 5.2.1, p. 137; Proposition 5.2.2,
+pp. 137–138; §5.3, pp. 138–140; §5.4, pp. 141–142.**
 
 Corretti grammatica, ambiente unitario e grafia britannica centre.
 Le definizioni delle mappe nel prodotto incrociato e nel toro commutativo
@@ -114,6 +114,37 @@ La prova vale per ogni theta, come dichiarato; non assume che una singola
 rappresentazione razionale sia fedele. Il generico rimando a Williams è
 sostituito con quello alla prova concreta di Davidson.
 
+## Rifiniture successive e controllo delle aggiunte
+
+La revisione `3affec0` aggiunge **Corollary 5.2.3 (p. 138)** e
+**Exercises 5.4.1–5.4.2 (p. 142)**. Le prove precedenti restano valide:
+è rimossa una frase metadimostrativa sulla traccia, spostata all'inizio
+l'attribuzione della prova di semplicità e resa esplicita l'unicità
+dell'isomorfismo che preserva i generatori. La prova della non semplicità
+razionale raccoglie in un solo display lo stesso calcolo di centralità.
+
+- Spettro: gli automorfismi di gauge preservano invertibilità; il
+  riscalamento per s identifica spec(sU) con s spec(U). Lo spettro è
+  nonvuoto, contenuto in T e invariante sotto tutte le rotazioni, dunque
+  uguale a T. Vale per ogni theta, inclusi zero e i razionali. Si tratta
+  di una conseguenza interna della proposizione sul gauge e della teoria
+  spettrale del capitolo 1, non di un ulteriore teorema esterno citato.
+- Esercizio 5.4.1: la traslazione intera lascia invariata la relazione;
+  per il cambio di segno, U_theta -> U_-theta e V_theta -> V_-theta*
+  danno mappe inverse. La prova già presente nella Proposition
+  `prop:TorusElementaryIsomorphisms` del capitolo 14 è conservata.
+- Esercizio 5.4.2: il determinante della relazione in dimensione n>=1
+  dà exp(2 pi i n theta)=1, poiché i determinanti dei due unitari non
+  sono zero. Per theta=p/q, U e_k=exp(-2 pi i pk/q)e_k e
+  V e_k=e_(k+1 modulo q) soddisfano VU=exp(2 pi i p/q)UV anche al
+  ritorno modulo q. Sono unitari e la proprietà universale produce la
+  rappresentazione. Verificato anche q=1. La costruzione coincide con
+  quella del capitolo 21, che resta dimostrata nel suo punto di utilizzo.
+- Il raccordo sul centro a p. 142 richiama distintamente Proposition
+  21.1.1 e Corollary 21.2.2: il primo dà i generatori del centro, il
+  secondo l'isomorfismo con C(T²). Non si usa anticipatamente il risultato
+  per provare la non semplicità.
+
 ## Inventario del PDF corretto
 
 | Unità | Pagina | Riga TeX | Controllo |
@@ -122,17 +153,20 @@ sostituito con quello alla prova concreta di Davidson.
 | Definition 5.1.2 | 135 | 7502 | Proprietà universale, seguita dalla costruzione. |
 | Proposition 5.1.3 | 135–136 | 7519 | Davidson pp. 166–167; prova completa e ampliata. |
 | Remark 5.1.4 | 136 | 7586 | Commutatività per theta=0. |
-| Theorem 5.2.1 | 137 | 7599 | Davidson VIII.1.1; mappe e convenzioni controllate. |
-| Proposition 5.2.2 | 137 | 7657 | Davidson p. 167; inversa, gruppo e continuità. |
-| Proposition 5.3.1 | 138 | 7716 | Ortogonalità dei caratteri e unicità dei coefficienti. |
-| Theorem 5.3.2 | 139 | 7755 | Davidson VI.1.1–2; positività, tracialità e fedeltà. |
-| Lemma 5.3.3 | 139–140 | 7810 | Davidson VI.1.1; convergenza in norma e ideali. |
-| Corollary 5.3.4 | 140 | 7861 | Davidson VI.1.3; unicità mediante medie interne. |
-| Proposition 5.4.1 | 140–141 | 7887 | Davidson p. 170; proprietà universale provata da Gelfand. |
-| Lemma 5.4.2 | 141 | 7931 | Conseguenza interna di Lemma 2.4.7 e Proposition 2.3.12. |
-| Proposition 5.4.3 | 141 | 7951 | Centralità e gauge; q=1 incluso. |
-| Theorem 5.4.4 | 141 | 7980 | Davidson VI.1.4; nessun rinvio sostitutivo della prova. |
-| Corollary 5.4.5 | 141 | 7996 | Semplicità e lemma del centro. |
+| Theorem 5.2.1 | 137 | 7600 | Davidson VIII.1.1; mappe e convenzioni controllate. |
+| Proposition 5.2.2 | 137–138 | 7658 | Davidson p. 167; inversa, gruppo e continuità. |
+| Corollary 5.2.3 | 138 | 7685 | Spettro dei generatori dalla gauge action, per ogni theta. |
+| Proposition 5.3.1 | 138–139 | 7740 | Ortogonalità dei caratteri e unicità dei coefficienti. |
+| Theorem 5.3.2 | 139 | 7779 | Davidson VI.1.1–2; positività, tracialità e fedeltà. |
+| Lemma 5.3.3 | 140 | 7833 | Davidson VI.1.1; convergenza in norma e ideali. |
+| Corollary 5.3.4 | 140 | 7884 | Davidson VI.1.3; unicità mediante medie interne. |
+| Proposition 5.4.1 | 141 | 7911 | Davidson p. 170; proprietà universale provata da Gelfand. |
+| Lemma 5.4.2 | 141 | 7955 | Conseguenza interna di Lemma 2.4.7 e Proposition 2.3.12. |
+| Proposition 5.4.3 | 141 | 7975 | Centralità e gauge; q=1 incluso. |
+| Theorem 5.4.4 | 142 | 7999 | Davidson VI.1.4; nessun rinvio sostitutivo della prova. |
+| Corollary 5.4.5 | 142 | 8015 | Semplicità e lemma del centro. |
+| Exercise 5.4.1 | 142 | 8027 | Simmetrie del parametro; isomorfismi sui generatori verificati. |
+| Exercise 5.4.2 | 142 | 8036 | Determinante e costruzione clock–shift, n>=1 e q>=1. |
 
 ## Secondo controllo matematico e dipendenze
 
@@ -166,8 +200,9 @@ Compilazione integrale con pdflatex/MiKTeX, ripetuta fino a stabilizzazione
 di indice e riferimenti: **893 pagine**, nessun errore, warning, riferimento
 o citazione indefiniti, overfull o underfull nel log finale.
 Tutte le pagine 135–142 sono state renderizzate e viste; nessuna formula
-tagliata o sovrapposizione. La pagina 142 è volutamente bianca per l'inizio
-del capitolo successivo sulla pagina dispari.
+tagliata o sovrapposizione. Le sezioni 5.2 e 5.4 iniziano insieme alla
+trattazione sulle pagine 137 e 141. Gli esercizi occupano la pagina 142;
+il capitolo 6 inizia ancora a pagina 143. Nessuna modifica alle sue prove.
 
 Le prove sono state confrontate con le fonti disponibili e ricontrollate
 separatamente nei passaggi sopra elencati. Non restano rilievi aperti nel

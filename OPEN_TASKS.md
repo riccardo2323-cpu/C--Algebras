@@ -10,15 +10,20 @@ remains authoritative.
 
 ## Current audit status
 
-- Chapter 5: **CORRECTED AND RECHECKED**, source/PDF `7b6595f`,
-  TeX blob `e7e1e679c3062391d89eae97552503acc774c7c7`.
+- Chapter 5: **CORRECTED AND RECHECKED**, source/PDF `3affec0`,
+  TeX blob `50c46773945303b32ed5e61d1b199467613675e1`.
   All C5-01--C5-05 findings are closed in `AUDIT_CAPITOLO_5.md` with
-  refreshed PDF and source locators. The 15 units and 12 proofs on
-  pp. 135--141 include the universal construction, inner averages and
+  refreshed PDF and source locators. The 16 mathematical units, two exercises and 13 proofs on
+  pp. 135--142 include the universal construction, inner averages and
   simplicity from Davidson, plus the two internal foundational lemmas.
   The trace now precedes simplicity; all original labels are preserved.
   Full 893-page build is clean; all changed chapter pages were viewed.
   Next audit: Chapter 6, when requested. No Chapter 6 audit is claimed.
+  Follow-up `3affec0`: generator spectra are proved from gauge invariance;
+  two checked exercises cover parameter symmetries and finite-dimensional
+  representations. Both rational-centre references are explicit. Section
+  openings were adjusted and the updated 893-page build is clean.
+
 - From Part III onward, first perform a part-level preaudit and propose
   coherent groups of chapters for the detailed audit. This organizational
   pass does not count as completed mathematical verification; the rule
