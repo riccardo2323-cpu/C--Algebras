@@ -128,6 +128,26 @@ retained (C3-11). Positive-definite Fourier transforms require positive
 measures, not arbitrary bounded measures (C3-07). No Chapter 3 correction
 is claimed by this audit or by the clean LaTeX build.
 
+## Chapter 5 current audit obligations
+
+Source/PDF `30a6b358da7a237946bc427bab543fa3336f8d4a`; report
+`AUDIT_CAPITOLO_5.md`, pp. 135--140. The TeX has not been edited.
+
+- C5-01 — `OPEN / INTERNAL PROOF MISSING`: universal existence and
+  nonzero consistency of A_theta, currently only cited. Davidson
+  pp. 166--167 supplies the construction; the set-sized separable
+  representation family and the norm comparison via a*a need spelling out.
+- C5-02 — `OPEN / INTERNAL PROOF MISSING`: Theorem 5.3.3, irrational
+  simplicity. Davidson VI.1.1--VI.1.4 supplies inner averages and the
+  faithful-trace ideal argument. The trace must precede its use in this
+  proof. The explicit later uses in Chapters 70 and 71 inherit this gap.
+- C5-03--C5-04 — `NEEDS EXPANSION`: the universal property of C(T²)
+  for commuting unitaries and the scalar-centre consequence of simplicity.
+  Existing Gelfand and irreducible-representation results suffice.
+- The local gauge, crossed-product and trace arguments are correct under
+  C5-01; no false sign or false trace statement was found. This scoped
+  verdict does not certify the later uses beyond the checked interfaces.
+
 ## Part VIII
 
 ### P8-01: smooth Parseval frame for nonprimitive standard modules

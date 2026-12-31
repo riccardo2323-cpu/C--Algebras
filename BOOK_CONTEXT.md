@@ -23,6 +23,15 @@ must not become a collection of speculative claims.
 
 ## Current state
 
+Chapter 5 has a complete audit with findings, recorded in
+`AUDIT_CAPITOLO_5.md` against source/PDF `30a6b35` (13 units, nine proof
+environments, pp. 135--140). It has not yet been corrected. Universal
+existence and irrational simplicity need internal proofs; two shorter
+dependencies require expansion. The gauge, crossed-product sign and
+canonical trace calculations passed this scoped review. From Part III
+onward a part-level preaudit will propose coherent chapter groupings
+before detailed mathematical review; this is not itself a proof audit.
+
 Chapter 1 was corrected and rechecked in source `e0e0e60`: all C1-01--C1-07
 findings are closed, including the unitization dependency cycle and missing
 proofs. Appendix A.8 supplies general prerequisites. The Chapter 1 audit was

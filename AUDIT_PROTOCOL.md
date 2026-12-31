@@ -108,6 +108,17 @@ protocollo non sono una proposta di sottosezioni per il TeX.
 
 ## 6. Metodo di verifica
 
+**Preaudit delle parti dalla Parte III in avanti.** Prima dell'audit analitico
+dei capitoli, leggere la struttura dell'intera parte e individuare blocchi
+coerenti da controllare insieme. Considerare lunghezza, affinità matematica,
+dipendenze, prove distribuite fra capitoli, duplicazioni e raccordi. Proporre
+all'autore i raggruppamenti motivati; non accorpare automaticamente capitoli
+solo perché brevi e non cambiare la struttura del libro durante il preaudit.
+Il preaudit organizza il lavoro e NON conta come verifica matematica completata.
+L'audit effettivo deve poi coprire integralmente ogni blocco concordato,
+incluse le interfacce fra i suoi capitoli. Fino alla Parte II si mantiene
+il percorso capitolo per capitolo, salvo un raggruppamento concordato.
+
 Fissare commit e stato del sorgente, includendo eventuali modifiche non committate. Usare etichette stabili e righe di quella versione. Il TeX corrente prevale sui vecchi rapporti. Rapporti e risposte precedenti sono indizi da verificare, non autorità.
 
 Leggere integralmente il blocco assegnato, inclusi testo fra gli ambienti, ipotesi permanenti e conclusioni non numerate. Inventariare ogni unità matematica. Effettuare un passaggio costruttivo e uno di falsificazione: casi nulli, estremi, non primitivi, reti/successioni, segni e convenzioni. Le identificazioni richiedono mappe esplicite e verifica delle strutture effettivamente usate.
