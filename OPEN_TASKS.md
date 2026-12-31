@@ -10,19 +10,20 @@ remains authoritative.
 
 ## Current audit status
 
-- Source `44b0a1c` (TeX blob `de5eeb20cca3cc156d17e1a8af8e2b9d914de55c`):
-  Chapter 4 audit completed, with findings in `AUDIT_CAPITOLO_4.md`.
-  All 39 numbered units, 27 proofs and intervening text were checked,
-  pp. 107--129 of the 885-page build, against Pedersen, Williams,
-  Davidson and Folland. The TeX was not edited. Priorities are the missing
-  nondegeneracy hypothesis, the false norm-closed point-unitary inclusion,
-  the coefficient-algebra GNS argument, the false vector-state density
-  step, and the Fourier prerequisites for Takai. Corrections and their
-  subsequent verification are still pending. The report distinguishes
-  source-inherited defects from transcription errors. Williams's official
-  draft 3.1 (2006) is now in Biblio; it is not labelled as the 2007 edition.
-  The preceding Chapter 3 corrective review supersedes the older Chapter 3
-  entries below; its current status is recorded in PROOF_OBLIGATIONS.md.
+- Source `049b7eb` (TeX blob `3ae9a45d05742ab839441e0c158487b4e36d524b`):
+  Chapter 4 corrections completed and rechecked. C4-01--C4-18 are closed
+  in `AUDIT_CAPITOLO_4.md`, with current PDF numbers, pages and labels.
+  The chapter has 40 numbered units and 27 proof environments, pp. 107--133.
+  Nondegeneracy, canonical multipliers, L1(G,A) GNS, amplified regular
+  representations and the qualifications in Takai duality are explicit.
+  Appendix A.10 supplies general Bochner/Hilbert-tensor/Fourier prerequisites.
+  Pedersen 2018 and Williams draft 3.1 (2006) now have separate accurate
+  bibliography entries. Full build: 891 pages, no LaTeX warnings or box
+  diagnostics; chapter pages and appendix additions visually checked.
+  The original findings remain in history at `ce84c47`. The current report
+  records the corrections, rather than leaving those findings marked open.
+  The preceding Chapter 3 corrective review likewise supersedes the older
+  Chapter 3 entries below; see PROOF_OBLIGATIONS.md.
 
 - Source `6ac81d6`: final Chapter 2 follow-up fixes the scalar-first
   unitization coordinates, standardizes self-adjoint subscripts and English,

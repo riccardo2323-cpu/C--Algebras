@@ -49,14 +49,24 @@ Source `6ac81d6` adds the fully proved non-unital GNS corollary (2.4.4),
 fixes scalar-first unitization coordinates and finishes the local style and
 notation changes: Chapter 2 now has 49 units and 24 proof environments,
 pp. 53--70. The pure-state proof is retained.
-The full Chapter 3 audit is now AUDIT_CAPITOLO_3.md (source `6ac81d6`,
-pp. 71--94). All 65 numbered units and intervening arguments were checked
-against Putnam, Pedersen and Davidson. The chapter has not been corrected:
-its GNS-on-L1(G), normal-functional and amenability interfaces and the Powers
-proof remain open, alongside local errors recorded in C3-01--C3-17.
-The Chapter 3 text is identical to the audited `f466eed` version; only the
-audit locators were refreshed (+38 source lines, unchanged PDF pages).
-Current full build: 871 pages, without LaTeX warnings or box diagnostics.
+Chapter 3 was subsequently corrected: its current 76 units and 48 proof
+environments occupy pp. 71--105. The L1(G) GNS, normal-functional,
+amenability and Powers interfaces were expanded and rechecked; see the
+current corrective-review entry in PROOF_OBLIGATIONS.md. The older
+AUDIT_CAPITOLO_3.md describes a superseded source.
+
+Chapter 4 was corrected and rechecked in source `049b7eb`. All C4-01--C4-18
+findings are closed in AUDIT_CAPITOLO_4.md, which now records 40 numbered
+units and 27 proof environments, pp. 107--133. In particular the universal
+construction uses integrated generators in canonical multipliers; the
+coefficient-algebra GNS argument is internal; the regular-representation
+proof uses amplification; and Takai's stable-isomorphism consequence has
+the required separability qualification. Appendix A.10 states general
+Bochner, Hilbert-tensor and Fourier prerequisites with sources. The
+Pedersen 2018 edition and Williams 2006 draft have accurate separate
+bibliography entries. Current full build: 891 pages, without LaTeX
+warnings or box diagnostics. This is a scoped review, not certification
+of all later chapters.
 
 Parts I--IV are complete through Chapter 35, Part V is complete through
 Chapter 45, **Elliptic Parametrices and Regularity**, and Part VI is complete

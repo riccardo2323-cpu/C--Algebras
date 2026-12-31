@@ -66,29 +66,33 @@ units and 48 proof environments, on PDF pages 71--105; the full build has
 The following Chapter 3 findings describe the superseded source, not the
 corrected text. A new audit report was waived by the author.
 
-## Chapter 4 complete audit
+## Chapter 4 corrective review
 
-Source `44b0a1c`, TeX blob `de5eeb20cca3cc156d17e1a8af8e2b9d914de55c`.
-Status: `OPEN / NEEDS EXPANSION`, with local `FALSE / COUNTEREXAMPLE`
-findings. See `AUDIT_CAPITOLO_4.md` for the complete 39-unit inventory,
-source comparisons, PDF locators and counterexamples. No TeX correction
-was made during this audit.
+Source `049b7eb`, TeX blob `3ae9a45d05742ab839441e0c158487b4e36d524b`.
+Status: `PROVED / SOURCE VERIFIED` for the corrected Chapter 4 scope.
+`AUDIT_CAPITOLO_4.md` records all C4-01--C4-18 resolutions and the current
+40-unit inventory, pp. 107--133. The initial findings are historical at
+`ce84c47`; they do not describe the corrected source.
 
-- Proposition 4.4.2 needs nondegeneracy in its correspondence statement.
-- The first inclusion in Theorem 4.4.4 is false for the explicitly defined
-  set of point unitaries; the report gives the example A=C, G=T.
-- Proposition 4.4.6 requires the coefficient-algebra L1(G,A) GNS argument;
-  the corrected group-specific Chapter 3 proof does not supply it directly.
-- Theorem 4.5.5 has a false vector-state density step (M2 counterexample).
-  The theorem itself is standard; amplification/convexification is needed.
-- Multiplier extensions, state topology, compactly supported coefficients,
-  tensor products and Fourier prerequisites require the recorded expansions.
-- The stable-isomorphism addendum to Theorem 4.7.2 needs a separability
-  qualification; the main Takai formula is not refuted.
+- Proposition 4.4.4 states and proves the nondegenerate correspondence.
+- Theorem 4.4.6 uses canonical multipliers and the closed span of integrated
+  generators. Remark 4.4.7 explains the false point-unitary inclusion.
+- Lemma 4.4.9 proves canonical functional extension; Proposition 4.4.10
+  proves the coefficient-algebra Banach *-GNS construction internally.
+- Theorem 4.5.5 uses convexification and amplification, including both
+  kernel inclusions, instead of the false vector-state density assertion.
+- State topology, compact coefficient fields, normal positivity, compact
+  tensors and the stabilizing intertwiner have their required details.
+- Theorem 4.7.2 separates the general Takai formula from its separable
+  stable-isomorphism consequence and explains finite/infinite groups.
+- Appendix A.10 states the general analytic prerequisites with Williams
+  and Folland references, as permitted for appendices. Chapter-specific
+  arguments are proved in the main text.
 
-The chapter's downstream uses in the rotation-algebra construction and
-the Thom/Pimsner--Voiculescu argument were checked for these interfaces;
-this does not constitute a fresh audit of those later chapters.
+The chapter's downstream uses in rotation, exactness and Thom/Pimsner--
+Voiculescu were checked for these interfaces; this is not a new complete
+audit of later chapters or formal certification. The full 891-page build
+has no LaTeX warnings or box diagnostics.
 
 ## Historical Chapter 3 interface: GNS on L1(G)
 
