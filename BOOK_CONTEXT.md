@@ -23,6 +23,15 @@ must not become a collection of speculative claims.
 
 ## Current state
 
+Chapter 6 has a complete audit with findings, recorded in
+`AUDIT_CAPITOLO_6.md`, against source/PDF `81f369e`. All 29 numbered units,
+three exercises and intervening text on pp. 143--155 were read and compared
+with Rordam--Larsen--Laustsen Chapter 2 and the cited Blackadar results.
+The chapter is not yet corrected: C6-01--C6-10 distinguish the false
+unnormalized Banach-algebra bound, missing internal exercise dependencies,
+the truncated second counterexample, and local definition/convention/proof
+and editorial issues. TeX and the 893-page PDF remain unchanged.
+
 Chapter 5 was corrected and rechecked in source `3affec0`, with all
 C5-01--C5-05 findings closed in `AUDIT_CAPITOLO_5.md`. Its 16 numbered
 mathematical units, two exercises and 13 proofs occupy pp. 135--142. The universal

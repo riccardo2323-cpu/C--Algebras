@@ -159,6 +159,29 @@ two checked exercises cover parameter symmetries and finite-dimensional
 representations. Both rational-centre references are explicit. Section
 openings were adjusted and the updated 893-page build is clean.
 
+## Chapter 6 audit obligations
+
+Status: `NEEDS EXPANSION / LOCAL CORRECTIONS`, source `81f369e`.
+The complete 29-unit audit is `AUDIT_CAPITOLO_6.md`; no Chapter 6 corrections
+have yet been applied.
+
+- C6-01: Lemma 6.1.12's inverse-norm bound is `FALSE` for the stated
+  unnormalized unital Banach algebras. Restore the source's C*-hypothesis
+  or add unit normalization. Subsequent C*-applications remain valid.
+- C6-02--C6-03: partial-isometry identities, the orthogonal-sum calculation
+  and the finite-dimensional rank classification must have internal proofs
+  before their necessary uses, rather than only exercise references.
+- C6-04: Example 6.2.9 proves only one of its two announced counterexamples.
+  Restrict the claim or supply the second construction and its dependencies.
+- C6-05--C6-07: specify the spectral ambient algebra and nonunital
+  functional-calculus return, define strong deformation retract, correct
+  the positivity domain, and expand the elementary path/block calculations.
+- C6-10: Proposition 7.1.8 invokes the stabilized homotopy consequence of
+  Proposition 6.2.8 but omits the homotopy subscript. Restore it explicitly.
+
+The main C*-projection and unitary results were checked against the source;
+this status neither declares them false nor certifies later chapters afresh.
+
 ## Part VIII
 
 ### P8-01: smooth Parseval frame for nonprimitive standard modules

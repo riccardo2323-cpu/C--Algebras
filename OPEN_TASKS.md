@@ -10,6 +10,16 @@ remains authoritative.
 
 ## Current audit status
 
+- Chapter 6: **COMPLETE AUDIT WITH FINDINGS**, source/PDF `81f369e`,
+  TeX blob `50c46773945303b32ed5e61d1b199467613675e1`.
+  `AUDIT_CAPITOLO_6.md` covers all 29 numbered units and intervening text,
+  pp. 143--155, against Rordam--Larsen--Laustsen Chapter 2 and the cited
+  Blackadar results. C6-01--C6-10 remain open: the Banach-algebra Neumann
+  bound lacks normalization; necessary exercises need proofs; one announced
+  counterexample is absent; conventions, definitions and elementary proof
+  expansions need attention. One downstream homotopy subscript is missing.
+  No TeX or PDF change is included. Next step: authorized Chapter 6 fixes.
+
 - Chapter 5: **CORRECTED AND RECHECKED**, source/PDF `3affec0`,
   TeX blob `50c46773945303b32ed5e61d1b199467613675e1`.
   All C5-01--C5-05 findings are closed in `AUDIT_CAPITOLO_5.md` with
@@ -18,7 +28,7 @@ remains authoritative.
   simplicity from Davidson, plus the two internal foundational lemmas.
   The trace now precedes simplicity; all original labels are preserved.
   Full 893-page build is clean; all changed chapter pages were viewed.
-  Next audit: Chapter 6, when requested. No Chapter 6 audit is claimed.
+  Chapter 6 was subsequently audited; see the current entry above.
   Follow-up `3affec0`: generator spectra are proved from gauge invariance;
   two checked exercises cover parameter symmetries and finite-dimensional
   representations. Both rational-centre references are explicit. Section
