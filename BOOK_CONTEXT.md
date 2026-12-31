@@ -23,14 +23,16 @@ must not become a collection of speculative claims.
 
 ## Current state
 
-Chapter 5 has a complete audit with findings, recorded in
-`AUDIT_CAPITOLO_5.md` against source/PDF `30a6b35` (13 units, nine proof
-environments, pp. 135--140). It has not yet been corrected. Universal
-existence and irrational simplicity need internal proofs; two shorter
-dependencies require expansion. The gauge, crossed-product sign and
-canonical trace calculations passed this scoped review. From Part III
-onward a part-level preaudit will propose coherent chapter groupings
-before detailed mathematical review; this is not itself a proof audit.
+Chapter 5 was corrected and rechecked in source `7b6595f`, with all
+C5-01--C5-05 findings closed in `AUDIT_CAPITOLO_5.md`. Its 15 numbered
+units and 12 proofs occupy pp. 135--141 (p. 142 is blank). The universal
+construction and inner-average simplicity proof follow Davidson VI.1;
+the trace now precedes simplicity. The commuting-unitary universal
+property and scalar-centre lemma are proved from internal foundations.
+Full build: 893 pages, no warnings or box diagnostics. All original labels
+are preserved. This review does not certify later chapters afresh.
+From Part III onward, a part-level preaudit will propose coherent chapter
+groupings before detailed review; it is not itself a proof audit.
 
 Chapter 1 was corrected and rechecked in source `e0e0e60`: all C1-01--C1-07
 findings are closed, including the unitization dependency cycle and missing

@@ -10,16 +10,15 @@ remains authoritative.
 
 ## Current audit status
 
-- Chapter 5: **COMPLETE AUDIT WITH FINDINGS**, source/PDF basis
-  `30a6b358da7a237946bc427bab543fa3336f8d4a`, TeX blob
-  `22fe1f5f9d1643682c63a1fd579f115344b91851`. All 13 units and nine proof
-  environments on pp. 135--140 were reviewed against Davidson VI.1 and
-  VIII.1.1 and Rieffel p. 415. See `AUDIT_CAPITOLO_5.md`, C5-01--C5-05.
-  The universal existence and irrational simplicity proofs are missing;
-  the commuting-unitary universal property and scalar-centre lemma need
-  short internal justifications. Gauge, crossed-product signs and the
-  faithful trace argument are correct. No TeX or PDF edits were made.
-  Next step: authorized corrections, recheck, build and refresh locators.
+- Chapter 5: **CORRECTED AND RECHECKED**, source/PDF `7b6595f`,
+  TeX blob `e7e1e679c3062391d89eae97552503acc774c7c7`.
+  All C5-01--C5-05 findings are closed in `AUDIT_CAPITOLO_5.md` with
+  refreshed PDF and source locators. The 15 units and 12 proofs on
+  pp. 135--141 include the universal construction, inner averages and
+  simplicity from Davidson, plus the two internal foundational lemmas.
+  The trace now precedes simplicity; all original labels are preserved.
+  Full 893-page build is clean; all changed chapter pages were viewed.
+  Next audit: Chapter 6, when requested. No Chapter 6 audit is claimed.
 - From Part III onward, first perform a part-level preaudit and propose
   coherent groups of chapters for the detailed audit. This organizational
   pass does not count as completed mathematical verification; the rule
