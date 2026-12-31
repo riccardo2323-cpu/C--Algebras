@@ -5601,6 +5601,10 @@ we construct crossed products first for discrete groups and then for locally
 compact groups.  Regular representations, dual actions and duality will be
 developed in the form needed later for the noncommutative torus and for the
 \(K\)-theory of crossed products.
+The discrete construction follows \cite[Section~VIII.1]{Davidson1996}; the
+general construction and duality follow \cite[Sections~7.6--7.9]{Pedersen2018},
+with the representation-theoretic formulations checked against
+\cite[Chapters~2, 3 and 7]{WilliamsDraft2006}.
 
 \section{Dynamical systems}
 \begin{comment}
@@ -5616,7 +5620,7 @@ to integrate the action in the crossed-product construction.
 \begin{definition}
   A \textnormal{\(C^*\)-dynamical system} \((A, G, \alpha)\) consists of a \cstar\ 
   \(A\) together with a homomorphism \(\alpha\)
-  of a locally compact group \(G\) into \(Aut(A)\) (for every \(a\in A\), \(s\longmapsto\alpha_s(a)\) must be norm-continuous). 
+  of a locally compact group \(G\) into \(\operatorname{Aut}(A)\) (for every \(a\in A\), \(s\longmapsto\alpha_s(a)\) must be norm-continuous).
   We will denote by 
   \(\alpha_s\) the automorphism \(\alpha(s)\) for \(s\) in \(G\). 
 \end{definition}
@@ -5640,16 +5644,22 @@ to integrate the action in the crossed-product construction.
   determines the \(C^*\)-dynamical system
   \((C(S^1),\mathbb{Z},\alpha_\theta)\).
 \end{example}
-\begin{exercise}
+\begin{example}
   Let \((C(S^1),\mathbb{Z},\alpha_\theta)\) be as in the previous example. If \(\theta\) is irrational, then every orbit
   \(\{R_\theta^n(z):n\in\mathbb Z\}\)
   is dense in \(S^1\).
-\end{exercise}
+\end{example}
 \begin{proof}
   Let
   \(H=\overline{\{e^{2\pi i n\theta}:n\in\mathbb Z\}}\).
   Since multiplication is continuous, \(H\) is a closed subgroup of \(S^1\).
   Every closed subgroup of \(S^1\) is either finite or equal to \(S^1\).
+  Indeed, an infinite subgroup of the compact circle has distinct elements
+  whose quotients approach \(1\). Taking inverses if necessary gives
+  elements \(e^{2\pi i a}\) with arbitrarily small \(a>0\).
+  Their powers with exponents between \(0\) and \(\lfloor1/a\rfloor\)
+  form an \(a\)-dense set in \(\mathbb R/\mathbb Z\). A closed subgroup
+  containing these sets is therefore the whole circle.
   Assume that \(H\) is finite.
   Then \(e^{2\pi i\theta}\) has finite order and therefore there exists
   \(q\ge1\) such that
@@ -5686,6 +5696,8 @@ requirement.
     U_s\pi(a)U^*_s = \pi(\alpha_s(a)), 
   \]
   for all \(a\) in \(A\), \(s\) in \(G\).
+  The unitary representation is strongly continuous. The pair is called
+  \textnormal{non-degenerate} when \(\overline{\pi(A)\mathcal H}=\mathcal H\).
 \end{definition}
 \begin{lemma}
   Let \((\pi,U)\) be a covariant representation.
@@ -5719,6 +5731,9 @@ requirement.
   \[(U\xi)(x)
   =
   \xi(h^{-1}(x)).\]
+  Invariance of \(\mu\) gives \(\|U\xi\|_2=\|\xi\|_2\), and
+  composition with \(h\) gives the inverse. Thus \(U\) is unitary
+  and \(n\mapsto U^n\) represents the discrete group \(\mathbb Z\).
   Then
   \[U\pi(f)U^*
   =
@@ -5726,8 +5741,8 @@ requirement.
   Hence \((\pi,U)\) is a covariant representation of
   \((C(X),\mathbb Z,\alpha_h)\).
 \end{example}
-In these notes, we will restrict our attention to crossed products by discrete 
-groups. Because the Haar measure is then just counting measure, the notions simplify in this setting. 
+We begin with discrete groups, for which Haar integration reduces to
+summation, and then treat the locally compact case.
 
 \section{The crossed product \texorpdfstring{\(A\rtimes_\alpha G\)}{Ax alpha G}, discrete case}
 For a discrete group, convolution is expressed by sums and the construction
@@ -5749,9 +5764,15 @@ and
 =
 \alpha_t(f{(t^{-1})}^*).
 \]
-One checks that \(A[G]\) becomes a *-algebra.
+Associativity follows by writing either association of a triple product as
+\[
+ \sum_{r,s\in G} f(r)\alpha_r(g(s))\alpha_{rs}(h(s^{-1}r^{-1}t)).
+\]
+The change of index \(s\mapsto t^{-1}s\) in the adjoint of the
+convolution gives \((f*g)^*=g^**f^*\); applying the involution twice
+gives \(f\). Thus \(A[G]\) is a *-algebra.
 \begin{proposition}
-  If \(A\) is unital, the algebra \(A[G]\) contains copies of both \(A\) and \(G\).
+  If \(A\ne0\) is unital, the algebra \(A[G]\) contains copies of both \(A\) and \(G\).
 \end{proposition}
 \begin{proof}
   For \(a\) in \(A\) define
@@ -5778,7 +5799,7 @@ One checks that \(A[G]\) becomes a *-algebra.
   u_s^*=u_{s^{-1}}.\]
 \end{proof}
 \begin{proposition}
-  For every \(a\) in \(A\) and \(s\) in \(G\),
+  Assume that \(A\) is unital. For every \(a\) in \(A\) and \(s\) in \(G\),
   \[u_s\tilde a u_s^*
   =
   \widetilde{\alpha_s(a)}.\]
@@ -5798,11 +5819,11 @@ One checks that \(A[G]\) becomes a *-algebra.
   \widetilde{\alpha_s(a)}.\]
 \end{proof}
 \begin{lemma}
-  Let \((\pi,U)\) be a covariant representation of the \(C^*\)-dynamical system \((A,G,\alpha)\). Defining \[(\pi\times U)(f)
+  Let \((\pi,U)\) be a covariant representation of the \(C^*\)-dynamical system \((A,G,\alpha)\). The formula \[(\pi\times U)(f)
   =
   \sum_{s\in G}
-  \pi(f(s))U_s.\] 
-  we obtain a *-representation of \(A[G]\). 
+  \pi(f(s))U_s\]
+  defines a *-representation of \(A[G]\).
 \end{lemma}
 \begin{proof}
   Let \(f,g\) in \(A[G]\).
@@ -5879,7 +5900,7 @@ The supremum is finite because every covariant representation satisfies
   \leq\sum_{s\in G}\|\pi(f(s))U_s\|
   \leq\sum_{s\in G}\|f(s)\|.
 \]
-To see that the resulting \(C^*\)-seminorm separates points, choose a faithful nondegenerate representation
+To see that the resulting \(C^*\)-seminorm separates points, choose a faithful non-degenerate representation
 \(\pi_0:A\rightarrow\mathcal{B}(\mathcal{H})\), and define a covariant representation on \(\ell^2(G,\mathcal{H})\) by
 \[
   (\widetilde{\pi}_0(a)\xi)(t)=\pi_0(\alpha_{t^{-1}}(a))\xi(t),
@@ -5896,30 +5917,125 @@ of norms coming from *-representations,
 \[
   \|f^* * f\|=\sup_{(\pi,U)}\|(\pi\times U)(f)^*(\pi\times U)(f)\|=\|f\|^2.
 \]
-Thus the displayed formula defines a \(C^*\)-norm on \(A[G]\); compare \cite[Lemma 2.27]{Williams2007}.
+Thus the displayed formula defines a \(C^*\)-norm on \(A[G]\); compare \cite[Lemma 2.27]{WilliamsDraft2006}.
 \begin{definition}
   The \textnormal{crossed product} \(A\rtimes_\alpha G\) is the completion of \(A[G]\) in the above norm.
 \end{definition}
 
 \section{The crossed product \texorpdfstring{\(A\rtimes_\alpha G\)}{Ax alpha G}, general case}
+\allowdisplaybreaks[4]
 We now replace counting measure by Haar measure and extend the construction
 to a locally compact group \(G\).  Let \((A,G,\alpha)\) be a
 \(C^*\)-dynamical system.
+Banach-valued integrals are Bochner integrals, as in
+Theorem~\ref{thm:AppendixBochner}. Integrals of strongly continuous
+operator families are instead taken on individual Hilbert-space vectors;
+no norm continuity in \(\mathcal B(\mathcal H)\) is assumed.
 We define involution and convolution on the linear space \(C_C(G,A)\) of continuous functions from \(G\) to \(A\) with compact supports by
 \begin{align*}
   f^*(t)&={\Delta(t)}^{-1}\alpha_t({f(t^{-1})}^*),\\
   (f\times g)(t)&=\int_G f(s)\alpha_s(g(s^{-1}t))\,ds
 \end{align*}
-for all \(f,g\) in \(C_C(G,A)\). Straightforward computations show that \(C_C(G,A)\) becomes a *-algebra with convolution
-as product. For each \(f\) in \(C_C(G,A)\), define
+for all \(f,g\) in \(C_C(G,A)\). For each \(f\) in \(C_C(G,A)\), define
 \[
   \|f\|_1=\int\|f(t)\|\,dt.
 \]
-Then \(C_C(G,A)\) is a normed algebra with an isometric involution, and we denote by \(L^1(G,A)\) its completion.\par
+The support of \(f\times g\) lies in
+\(\operatorname{supp}f\operatorname{supp}g\). Its continuity follows
+by dominated convergence: locally in \(t\) the integrand is continuous
+and bounded on one compact set of integration. Fubini and left invariance
+give
+\[
+ \|f\times g\|_1\leq\|f\|_1\|g\|_1,
+ \qquad \|f^*\|_1=\|f\|_1.
+\]
+For associativity, either association of \(f\times g\times h\) is
+\[
+ \int\!\int f(r)\alpha_r(g(s))
+                  \alpha_{rs}(h(s^{-1}r^{-1}t))\,ds\,dr;
+\]
+in the expression for \((f\times g)\times h\), substitute the
+outer variable \(r s\). In the adjoint calculation the substitution
+\(s=tr\), followed by inversion, gives
+\[
+ (f\times g)^*(t)
+ =\Delta(t)^{-1}\int
+     \alpha_{tr}(g(r^{-1}t^{-1})^*)\alpha_t(f(r)^*)\,dr
+ =(g^*\times f^*)(t).
+\]
+Also \((f^*)^*=f\). Thus \(C_C(G,A)\) is a normed *-algebra
+with isometric involution. Its completion is denoted by \(L^1(G,A)\).
+\par
 For all \(x\) in \(A\) and \(f\) in \(L^1(G)\), we denote by \(x\otimes f\) the element in \(L^1(G,A)\) such that
-\((x\otimes f)(t)=xf(t)\). Note that the linear span of elements of the form \(x\otimes f\), \(x\in A\), \(f\in C_C(G)\), is dense in \(L^1(G,A)\).\par
+\((x\otimes f)(t)=xf(t)\). The linear span of these elements is
+dense in \(L^1(G,A)\). More precisely, for \(y\in C_C(G,A)\),
+choose a relatively compact neighbourhood of its support. Cover the
+support by finitely many open sets on which \(y\) varies by less than
+\(\epsilon\), and choose a continuous partition subordinate to these
+sets, with sum one on the support and at most one everywhere.
+The sum of each partition function times a sampled value of \(y\)
+approximates \(y\) uniformly. All supports lie in a fixed compact
+neighbourhood. Therefore the \(L^1\) error is at most that compact
+set's measure times the uniform error. This argument also applies to
+any continuous compactly supported Banach-valued function.
 
-As in section \ref{section:centralizers}, we define left, right, and double centralizers on the Banach algebra
+\begin{lemma}[Extensions to multipliers]\label{lem:CrossedMultiplierExtension}
+  A non-degenerate representation \(\sigma:B\to\mathcal B(H)\) of a
+  \cstar\ extends uniquely to a unital representation
+  \(\widetilde\sigma:M(B)\to\mathcal B(H)\) satisfying
+  \[
+    \widetilde\sigma(m)\sigma(b)\xi=\sigma(mb)\xi.
+  \]
+  Every automorphism \(\beta\) of \(B\) extends uniquely to \(M(B)\),
+  with
+  \[
+    \widetilde\beta(m)b=\beta(m\beta^{-1}(b)),\qquad
+    b\widetilde\beta(m)=\beta(\beta^{-1}(b)m).
+  \]
+  If \(I\) is a closed two-sided ideal of \(B\), every non-degenerate
+  representation \(\sigma\) of \(I\) extends to \(B\) by
+  \(\sigma_B(b)\sigma(x)\xi=\sigma(bx)\xi\), for \(x\in I\).
+\end{lemma}
+\begin{proof}
+  Let \((e_i)\) be a positive contractive approximate identity of \(B\).
+  The operators \(\sigma(me_i)\) have norms at most \(\|m\|\), and
+  on the dense span of \(\sigma(B)H\) they converge because
+  \(me_i b\to mb\). Their strong limit defines
+  \(\widetilde\sigma(m)\), independently of the approximate identity.
+  Multiplication follows by testing on \(\sigma(b)\xi\).
+  The identity
+  \[
+    \langle\sigma(mb)\xi,\sigma(c)\eta\rangle
+     =\langle\sigma(b)\xi,\sigma(m^*c)\eta\rangle
+  \]
+  proves preservation of adjoints. Non-degeneracy gives
+  \(\widetilde\sigma(1)=I\) and uniqueness.
+
+  The two formulas for \(\widetilde\beta\) define bounded double
+  centralizers, because multiplication and its compatibility identity
+  are preserved by \(\beta\). The double-centralizer description of
+  \(M(B)\) therefore supplies the required multiplier. Applying the
+  formulas twice proves multiplicativity; taking adjoints proves the
+  *-identity; \(\beta^{-1}\) supplies the inverse. Uniqueness follows
+  because a multiplier is determined by its products with \(B\).
+
+  Finally, multiplication by \(b\in B\) on either side of \(I\)
+  gives a multiplier \(m_b\in M(I)\) of norm at most \(\|b\|\).
+  The map \(b\mapsto m_b\) is a *-homomorphism. Compose it with
+  the extension of \(\sigma\) just proved. Its restriction to \(I\)
+  is \(\sigma\), so it is non-degenerate and has the claimed formula.
+\end{proof}
+For an action \(\alpha\), we henceforth use the same symbol for this
+extension. The strict topology on \(M(A)\) is defined by the seminorms
+\(m\mapsto\|ma\|+\|am\|\), \(a\in A\). The extension of
+\(t\mapsto\alpha_t\) is pointwise strictly continuous: for example,
+\[
+ \alpha_t(m)a=\alpha_t(m\alpha_{t^{-1}}(a))
+\]
+is norm continuous, by adding and subtracting the expression with its
+inner argument fixed. This does not assert norm continuity on \(M(A)\).
+
+As in Section~\ref{section:centralizers}, we define left, right, and double centralizers on the Banach algebra
 \(L^1(G,A)\), the only difference being that we \textit{assume} the continuity of the maps
 involved. For each \(x\) in \(M(A)\) and \(\mu\) in \(M(G)\) with compact support, define the linear maps \(L(x,\mu)\)
 and \(R(x,\mu)\) on \(C_C(G,A)\) by
@@ -5927,8 +6043,18 @@ and \(R(x,\mu)\) on \(C_C(G,A)\) by
   (L(x,\mu)y)(t)&=x\int\alpha_s(y(s^{-1}t))\,d\mu(s),\\
   (R(x,\mu)y)(t)&=\int y(t s^{-1})\alpha_{t s^{-1}}(x){\Delta(s)}^{-1}\,d\mu(s).
 \end{align}
-It is immediate that \(L(x,\mu)\) and \(R(x,\mu)\) are bounded (by \(\|x\|\|\mu\|\)) and thus extend by continuity to linear operators on \(L^1(G,A)\).
-Having done this, we see that the restriction that \(\mu\) has compact support is no longer necessary.
+The integrands are norm continuous in \(A\), also when \(x\in M(A)\),
+by strict continuity and boundedness. For compactly supported \(\mu\)
+they have compact support. Tonelli and the Haar change of variables give
+\[
+ \|L(x,\mu)y\|_1\leq\|x\|\|\mu\|\|y\|_1,
+ \qquad \|R(x,\mu)y\|_1\leq\|x\|\|\mu\|\|y\|_1.
+\]
+In the second estimate, \(\int\|y(ts^{-1})\|\,dt
+=\Delta(s)\|y\|_1\), which cancels the displayed modular factor.
+These maps extend to \(L^1(G,A)\). Restricting a finite Radon measure
+to compact sets approximates it in total variation; the estimates
+therefore define the same operators for every \(\mu\in M(G)\).
 \begin{lemma}\label{Petersen:763}
   For all \(x\) in \(M(A)\) and \(\mu\) in \(M(G)\), the operator \(L(x,\mu)\) (respectively, \(R(x,\mu)\)) is a left 
   (respectively, right) centralizer of \(L^1(G,A)\), and the pair \((R(x,\mu),L(x,\mu))\) is a double centralizer.
@@ -5955,135 +6081,224 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
     &=\int\int y(s)\alpha_s(x)\alpha_{sr}(z(r^{-1}s^{-1}t))\,d\mu(r)\,ds\\
     &=(y\times L(x,\mu)z)(t).
   \end{align*}
+  The norm estimates extend these identities first to \(L^1\)
+  functions and then to arbitrary finite measures, by total-variation
+  approximation with compactly supported measures.
+\end{proof}
+
+\begin{lemma}\label{lem:CrossedApproximateIdentity}
+  The algebra \(L^1(G,A)\) has a contractive two-sided approximate
+  identity \(b_{i,V}=e_i\otimes f_V\), where \((e_i)\) is a positive
+  contractive approximate identity of \(A\), \(f_V\geq0\),
+  \(\int f_V=1\), and \(\operatorname{supp}f_V\subset V\), with
+  \(V\) shrinking to the identity. Every *-representation of
+  \(L^1(G,A)\) is contractive.
+\end{lemma}
+\begin{proof}
+  The indices form the product of the approximate-identity index set
+  and the identity neighbourhoods ordered by reverse inclusion.
+  For \(y\in C_C(G,A)\), the maps
+  \(s\mapsto\alpha_s(y(s^{-1}\,\cdot))\) are \(L^1\)-continuous:
+  near the identity they have common compact support and converge
+  uniformly. Hence left convolution by the scalar bump, with this
+  twist, tends to \(y\). Multiplication by \(e_i\) on the left
+  tends uniformly to the identity on the compact range of \(y\).
+  This proves \(b_{i,V}\times y\to y\).
+
+  For the right product, first note that
+  \(y(s)\alpha_s(e_i)\to y(s)\) uniformly on the support of \(y\):
+  apply the approximate identity to the compact set
+  \(\{\alpha_{s^{-1}}(y(s)):s\in\operatorname{supp}y\}\).
+  The remaining error is ordinary right convolution by \(f_V\).
+  Explicitly it averages
+  \(y(tr^{-1})\Delta(r)^{-1}\) against \(f_V(r)\,dr\), and
+  tends to \(y(t)\) in \(L^1\) by continuity of right translations
+  and of \(\Delta\). All the convolution norms are at most one,
+  so density extends both limits to \(L^1(G,A)\).
+
+  For any *-representation \(\rho\), extend algebraically to the
+  unitization. Spectral inclusion and the Neumann series in the
+  unitized Banach algebra give
+  \[
+    \|\rho(y)\|^2=r(\rho(y^*\times y))
+      \leq r_{L^1(G,A)^{\sim}}(y^*\times y)
+      \leq\|y\|_1^2.
+  \]
+  No continuity of \(\rho\) is needed before this estimate.
 \end{proof}
 
 \begin{proposition}\label{Petersen:764}
-  If \((\pi,u,\mathcal{H})\) is a covariant representation of \((A,G,\alpha)\), then there is a nondegenerate representation \((\pi\times u,\mathcal{H})\) of \(L^1(G,A)\) such that
+  Non-degenerate covariant representations \((\pi,u)\) of
+  \((A,G,\alpha)\) correspond bijectively to non-degenerate
+  *-representations of \(L^1(G,A)\), by the integrated form
   \begin{equation}\label{eq:Pet764}
-    (\pi\times u)(y)=\int\pi(y(t))u_t\,dt
+    (\pi\times u)(y)\xi=\int_G\pi(y(t))u_t\xi\,dt.
   \end{equation}
-  for every \(y\) in \(C_C(G,A)\). Moreover, the correspondence \((\pi,u,\mathcal{H})\mapsto (\pi\times u,\mathcal{H})\)
-  is a bijection onto the set of nondegenerate representations of \(L^1(G,A)\).
+  The same formula defines a possibly degenerate representation for
+  any covariant pair.
 \end{proposition}
 \begin{proof}
-  Take \(y\) in \(C_C(G,A)\) and define \((\pi\times u)(y)\) on \(\mathcal{H}\) by (\ref{eq:Pet764}). Then
+  The integral on a vector is bounded by \(\|y\|_1\|\xi\|\).
+  Covariance, inversion of Haar measure, and Fubini give
   \begin{align*}
-    (\pi\times u)(y^*)&=\int\pi({\Delta(t)}^{-1}\alpha_t({y(t^{-1})}^*))u_t\,dt\\
-    &=\int{\Delta(t)}^{-1}u_t\pi({y(t^{-1})}^{*})\,dt\\
-    &=\int u_t^*\pi({y(t)}^{*})\,dt\\
-    &={((\pi\times u)(y))}^*,
+    (\pi\times u)(y^*)&=\int u_t^*\pi(y(t)^*)\,dt
+                         =(\pi\times u)(y)^*,\\
+    (\pi\times u)(y\times z)
+      &=\int\!\int\pi(y(s))u_s\pi(z(r))u_r\,dr\,ds
+        =(\pi\times u)(y)(\pi\times u)(z).
   \end{align*}
+  These are identities on vectors; the estimates justify their
+  extension from compactly supported functions. For the approximate
+  identity above,
+  \((\pi\times u)(b_{i,V})=\pi(e_i)\int f_V(t)u_t\,dt\to I\)
+  strongly if \(\pi\) is non-degenerate.
+
+  Conversely, let \(\rho\) be non-degenerate. Write
+  \(L_x=L(x,\delta_e)\), \(R_x=R(x,\delta_e)\),
+  \(L_t=L(1,\delta_t)\), and \(R_t=R(1,\delta_t)\).
+  The bounded operators \(\rho(Lb_{i,V})\), for any one of these
+  left centralizers, have weak operator cluster points. Every such
+  point \(T\) satisfies
   \[
-    \|(\pi\times u)(y)\|\leq\int\|\pi(y(t))u_t\|\,dt=\|y\|_1,
+    T\rho(y)=\rho(Ly),\qquad \rho(y)T=\rho(Ry),
   \]
-  \begin{align*} 
-    (\pi\times u)(y\times z)&=\int\pi\int y(s)\alpha_s(z(s^{-1}t))\,ds u_t\,dt\\
-    &=\int\int\pi(y(s))u_s \pi(z(s^{-1}t))u_s^* u_t\,ds\,dt\\
-    &=\int\int\pi(y(s))u_s\pi(z(t))u_t\,ds\,dt=(\pi\times u)(y)(\pi\times u)(z),
-  \end{align*}
-  which show that \((\pi\times u,\mathcal{H})\) extends to a representation of \(L^1(G,A)\).\par
-  Conversely, if \((\rho,\mathcal{H})\) is a nondegenerate representation of \(L^1(G,A)\), then take
-  an approximate unit \(\{y_\lambda\}\) for \(L^1(G,A)\) contained in \(C_C(G,A)\).
-  One such may be obtained putting \(y_\lambda=x_\lambda\otimes f_\lambda\), where \(\{x_\lambda\}\) and \(\{f_\lambda\}\)
-  are approximate units for \(A\) and \(L^1(G)\) respectively. Since \(\rho,\mathcal{H}\) is nondegenerate,
-  \(\{\rho(y_\lambda)\}\) converges strongly to \(1\). For all \(x\) in \(\tilde{A}\) and \(t\) in \(G\), we define
-  \begin{align*}
-    \pi(x)&=\lim\rho(L(x,\delta_e)y_\lambda)=\lim\rho(R(x,\delta_e)y_\lambda),\\
-    u_t&=\lim\rho(L(1,\delta_t)y_\lambda)=\lim\rho(R(1,\delta_t)y_\lambda),
-  \end{align*}
-  where the limits are taken in the weak topology. The existence of these limits follows as in the proof of \ref{Petersen:3123}.
-  Since \(L(xy,\delta_e)=L(x,\delta_e)L(y,\delta_e)\), we see that the map \(x\mapsto \pi(x)\) is a homomorphism of \(\tilde{A}\), which is *-preserving by
-  the first statement in \ref{Petersen:763}. Thus \((\pi,\mathcal{H})\) is a representation of \(\tilde{A}\).
-  Since \(L(1,\delta_{st})=L(1,\delta_s)L(1,\delta_t)\) and \(L(1,\delta_e)=1\), we see that the map \(t\mapsto u_t\)
-  is a unitary representation of \(G\), the continuity following from the facts that the map \(t\mapsto L(1,\delta_t)y\) is continuous in the norm \(\|\cdot\|_1\)
-  for every \(y\) in \(L^1(G,A)\) and that vectors of the form \(\rho(y)\xi\), \(\xi\in\mathcal{H}\), are dense in \(\mathcal{H}\).
-  Finally we have
-  \begin{align*}
-    u_t\pi(x)u_t^*\rho(y)&=\rho(L(1,\delta_t)(L(x,\delta_e))(L(1,\delta_{t^{-1}})))\\
-    &=\rho(L(\alpha_t(x),\delta_e)y)\\
-    &=\pi(\alpha_t(x))\rho(y)
-  \end{align*}
-  for every \(y\) in \(C_C(G,A)\). Taking \(y=y_\lambda\) and passing to the limit, we see that \((\pi,u,\mathcal{H})\) is a covariant representation of \((A,G,\alpha)\).\par
-  To show that the correspondence is bijective, take the covariant representation \((\pi,u,\mathcal{H})\) obtained from a nondegenerate
-  representation \((\rho,\mathcal{H})\) of \(L^1(G,A)\), and for \(y,z\) in \(C_C(G,A)\), note that
+  since \((Lb_{i,V})\times y=L(b_{i,V}\times y)\) and
+  \(y\times Lb_{i,V}=(Ry)\times b_{i,V}\).
+  The first identity and non-degeneracy imply uniqueness, and also
+  strong convergence on the dense span of \(\rho(L^1(G,A))H\).
+  Uniform boundedness extends that convergence to all vectors.
+  Denote the resulting operators by \(\pi(x)\) and \(u_t\).
+
+  We verify adjoints, rather than inferring them from centralization.
+  Direct substitution into the involution gives
   \[
-    (L(y(t),\delta_e)(L(1,\delta_t)z))(s)=y(t)\alpha_t(z(t^{-1}s))
+    (L_{x^*}y)^*=R_x(y^*),\qquad
+    (L_{t^{-1}}y)^*=R_t(y^*).
   \]
-  for each \(t\) in \(G\). Therefore
-  \begin{align*}
-    \int\pi(y(t))u_t\,dt\rho(z)&=\int\rho(L(y(t),\delta_e)(L(1,\delta_t)z))\,dt\\
-    &=\int\rho(y(t)\alpha_t(z(t^{-1}s)))\,dt\\
-    &=\rho(y\times z)\\
-    &=\rho(y)\rho(z).
-  \end{align*}
-  Taking \(z=y_\lambda\) and passing to the limit, we obtain 
+  For the second formula both sides at \(s\) equal
+  \(\Delta(s)^{-1}\alpha_{st^{-1}}(y(ts^{-1})^*)\).
+  The double-centralizer identity now gives
+  \(z^*\times L_x y=(L_{x^*}z)^*\times y\), and the analogous
+  identity for \(t\). Testing on \(\rho(y)\xi,\rho(z)\eta\)
+  proves \(\pi(x)^*=\pi(x^*)\) and \(u_t^*=u_{t^{-1}}\).
+  The relations
   \[
-    \int\pi(y(t))u_t\,dt=\rho(y),
+    L_xL_a=L_{xa},\qquad L_sL_t=L_{st},\qquad
+    L_tL_xL_{t^{-1}}=L_{\alpha_t(x)}
   \]
-  whence \(\rho=\pi\times u\). Conversely, if \(\rho=\pi\times u\), then take \(y_\lambda=x_\lambda\otimes f_\lambda\) as before and note that, for all \(x\) in \(A\)
-  and \(t\) in \(G\), we have
+  prove multiplication, unitarity and covariance on the same dense
+  subspace. The \(L^1\)-continuity of \(t\mapsto L_t y\) proves
+  strong continuity of \(u\). Moreover \(L_{e_i}y\to y\), so
+  \(\pi\) is non-degenerate.
+
+  Finally, for \(y,z\in C_C(G,A)\),
   \[
-    (L(x,\delta_t)y_\lambda)(s)=x\alpha_t(x_\lambda)f_\lambda(t^{-1}s).
+    \int\pi(y(t))u_t\rho(z)\,dt
+      =\rho\!\left(\int L_{y(t)}L_tz\,dt\right)
+      =\rho(y\times z)=\rho(y)\rho(z).
   \]
-  Consequently,
-  \begin{align*}
-    &\lim\rho(L(x,\delta_e)y_\lambda)=\lim\int\pi(x x_\lambda)u_s f_\lambda(s)\,ds=\pi(x),\\
-    &\lim\rho(L(1,\delta_t)y_\lambda)=\lim\int\pi(\alpha_t(x_\lambda))u_s f_\lambda(t^{-1}s)\,ds=u_t.
-  \end{align*}
-  This completes the proof.
+  Thus \(\rho=\pi\times u\). Conversely, starting with a covariant
+  pair, integration gives
+  \(\rho(L_xy)=\pi(x)\rho(y)\) and
+  \(\rho(L_ty)=u_t\rho(y)\); uniqueness of the preceding limits
+  recovers that pair. This proves the claimed bijection, in the
+  non-degenerate formulation of \cite[Proposition~2.40]{WilliamsDraft2006}.
 \end{proof}
+
 \begin{definition}
-  The \textnormal{universal representation} \((\pi_u,\mathcal{H}_u)\) of \(L^1(G,A)\) is the direct sum
-  of all nondegenerate representations of \(L^1(G,A)\), and the \textnormal{crossed product} (or the \textnormal{covariance algebra})
-  of the \(C^*\)-dynamical system \((A,G,\alpha)\) is the norm closure of \(\pi_u(L^1(G,A))\) in \(\mathcal{B}(\mathcal{H}_u)\),
-  denoted by \(A\rtimes_\alpha G\).
-  Thus by definition the identity map of \(A\rtimes_\alpha G\) into \(\mathcal{B}(\mathcal{H}_u)\) is the universal representation of \(A\rtimes_\alpha G\).
+  Choose one representative of every unitary-equivalence class of
+  nonzero cyclic representations of \(L^1(G,A)\), and let \(\rho_u\)
+  be their direct sum. The \textnormal{full crossed product}
+  \(A\rtimes_\alpha G\) is the norm closure of
+  \(\rho_u(L^1(G,A))\). Equivalently its norm on the image of
+  \(L^1(G,A)\) is
+  \[
+    \|y\|_{\mathrm u}=\sup_{(\pi,u)}\|(\pi\times u)(y)\|,
+  \]
+  with non-degenerate covariant pairs in the supremum.
 \end{definition}
+This is a set-indexed construction: a cyclic Hilbert space has a dense
+subset of cardinal at most \(\max(\aleph_0,\operatorname{dens}L^1(G,A))\).
+Realize its representations on fixed Hilbert spaces with dimension at
+most that cardinal. The possible operator assignments form a set.
+Every non-degenerate representation is a direct sum of cyclic ones:
+use a maximal orthogonal family of cyclic reducing subspaces; its
+orthogonal complement must be zero. Cyclic subspaces are reducing
+because the algebra is *-closed, and contain their generating vectors
+by the approximate identity. This also proves the equivalent norm
+formula. Degenerate pairs do not change it: their essential subspace
+\(\overline{\pi(A)H}\) is invariant under every \(u_t\), the
+integrated representation is zero on its orthogonal complement, and
+restriction to the essential subspace preserves its operator norms.
+For discrete \(G\) this recovers exactly the preceding construction.
+
 \begin{theorem}\label{Petersen:766}
-  For each \(C^*\)-dynamical system \((A,G,\alpha)\), there is a covariant representation \((\pi,u,\mathcal{H})\) such that 
+  There are canonical maps \(\pi:A\to M(A\rtimes_\alpha G)\) and
+  \(u:G\to U(M(A\rtimes_\alpha G))\), with \(\pi\) injective,
+  satisfying covariance and
   \[
-    A\rtimes_\alpha G\subset C^*(\pi(A)\cup u_G)\subset M(A\rtimes_\alpha G),\footnote{We denote \(u_G=\{u_t| t\in G\}\)}
+    A\rtimes_\alpha G=
+     \overline{\operatorname{span}}\{\pi(a)u(f):a\in A,
+                                        \ f\in C_C(G)\}.
   \]
-  and for any other nondegenerate covariant representation \((\pi',u',\mathcal{H}')\), there is a unique nondegenerate representation
-  \(\rho:A\rtimes_\alpha G\rightarrow\mathcal{B}(\mathcal{H}')\) such that
-  \[
-    \pi'=\widetilde{\rho}\circ\pi,
-    \qquad
-    u'_t=\widetilde{\rho}(u_t)\quad(t\in G),
-  \]
-  where \(\widetilde{\rho}:M(A\rtimes_\alpha G)\rightarrow\mathcal{B}(\mathcal{H}')\) is the unique extension of \(\rho\) to the multiplier algebra;
-  compare \cite[Propositions 2.34 and 2.40]{Williams2007}.
+  Here \(u(f)=\int f(t)u_t\,dt\), interpreted on vectors, is a
+  multiplier. Every non-degenerate covariant pair \((\pi',u')\)
+  factors uniquely through a non-degenerate representation \(\rho\)
+  of the crossed product, with
+  \(\pi'=\widetilde\rho\pi\) and
+  \(u'_t=\widetilde\rho(u_t)\).
 \end{theorem}
 \begin{proof}
-  The existence and universal properties of \((\pi,u,\mathcal{H})\) follow from the 
-  definition of \(A\rtimes_\alpha G\) together with \ref{Petersen:764}. The inclusion \(\pi(A)\cup u_G \subset M(A\rtimes_\alpha G)\)
-  follows from the construction of the correspondence between representations of
-  \(A\rtimes_\alpha G\) and covariant representations of \((A,G,\alpha)\) in \ref{Petersen:764}. To show that \(A\rtimes_\alpha G\)
-  is contained in the \cstar\ generated by \(\pi(A)\cup u_G\), take \(y\) in \(C_C(G,A)\). For
-  each \(\epsilon>0\), there are a compact set \(C\) in \(G\) containing the support of \(y\), a finite
-  set \(\{x_n\}\) in \(A\), and functions \(\{f_n\}\) in \(C_C(G)\) with supports in \(C\) such that 
+  Apply Proposition~\ref{Petersen:764} to \(\rho_u\).
+  Its formulas show that \(\pi(a)\) and \(u_t\), together with
+  their adjoints, multiply the dense image of \(L^1(G,A)\) into
+  itself on both sides. They are therefore multipliers. Integration
+  of \(L_t y\) and \(R_t y\) in \(L^1\) proves the same fact for
+  \(u(f)\), with \(\|u(f)\|\leq\|f\|_1\).
+  Since \(\pi(a)u(f)=\rho_u(a\otimes f)\), the tensor
+  approximation proved above gives the displayed closed span.
+
+  To check injectivity of \(\pi\), choose a faithful non-degenerate
+  representation \(\pi_0\) of \(A\). On \(L^2(G,H_0)\) put
   \[
-    \left\| y(t)-\sum f_n(t)x_n\right\| <\epsilon {\mu_G(C)}^{-1}
+    (\pi_0^r(a)\xi)(t)=\pi_0(\alpha_{t^{-1}}(a))\xi(t),
+    \qquad(\lambda_s\xi)(t)=\xi(s^{-1}t).
   \]
-  for all \(t\) in \(G\). Put
-  \[
-    h(t)=\sum_n f_n(t)x_n.
-  \]
-  The elements \(\int u_t f_n(t)\,dt\) belong to \(u(L^1(G))\), whence
-  \[
-    z=(\pi\times u)(h)
-      =\sum_n\int\pi(x_n)u_t f_n(t)\,dt
-      \in C^*(\pi(A)\cup u_G).
-  \]
-  Since \(\|y-h\|_1<\epsilon\) and the integrated representation is contractive with respect to the \(L^1\)-norm,
-  \[
-    \|(\pi\times u)(y)-z\|
-    =\|(\pi\times u)(y-h)\|
-    \leq\|y-h\|_1
-    <\epsilon.
-  \]
-  Consequently, \((\pi\times u)(y)\in C^*(\pi(A)\cup u_G)\).
+  Left invariance gives unitarity of \(\lambda\), and translation
+  continuity first on \(C_C(G,H_0)\), then by density, gives strong
+  continuity. Substitution proves covariance. The approximate identity
+  of \(A\) and dominated convergence prove non-degeneracy.
+  If \(a\ne0\), choose \(v\) with \(\pi_0(a)v\ne0\).
+  The field \(t\mapsto\pi_0(\alpha_{t^{-1}}(a))v\) stays nonzero
+  near the identity; multiplying \(v\) by a nonzero scalar bump there
+  proves \(\pi_0^r(a)\ne0\). Thus this covariant pair is faithful on
+  \(A\), and the universal pair is also faithful on \(A\).
+
+  The universal norm makes \(\pi'\times u'\) continuous on the
+  crossed product. The resulting representation \(\rho\) is
+  non-degenerate by the approximate identity. Lemma~\ref{lem:CrossedMultiplierExtension}
+  extends it to multipliers. The reconstruction identities of
+  Proposition~\ref{Petersen:764} prove the required identities there.
+  The dense span in the statement proves uniqueness.
 \end{proof}
+\begin{remark}
+  The multiplier formulation is essential. For a nondiscrete group,
+  an integrated operator need not lie in the norm-closed algebra
+  generated by the individual point unitaries. Accordingly, the first
+  inclusion written in \cite[7.6.6]{Pedersen2018}, with \(u_G\)
+  interpreted as \(\{u_t:t\in G\}\), is replaced here by the closed-span
+  formula above, as in \cite[Propositions~2.34 and 2.40]{WilliamsDraft2006}.
+  For example, for \(A=\mathbb C\), \(G=\mathbb T\), Fourier
+  transformation gives \(C^*(\mathbb T)=c_0(\mathbb Z)\), whereas
+  the point unitaries are \((t^n)_{n\in\mathbb Z}\).
+  A finite linear combination \(P(n)=\sum c_k t_k^n\) returns
+  arbitrarily close to \(P(0)\) along unbounded positive integers:
+  compactness of the finite torus gives a convergent subsequence of
+  the vectors \((t_1^n,\ldots,t_N^n)\), and quotients of sufficiently
+  separated terms approach \((1,\ldots,1)\). Hence \(P\) cannot
+  approximate \(\delta_0\) uniformly within \(1/3\).
+  But \(\delta_0\) is the Haar integral of these unitaries.
+\end{remark}
 
 \begin{proposition}[Exactness of full crossed products]
   \label{prop:exactness-full-crossed-products}
@@ -6123,7 +6338,7 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
   products.
 
   We first show that \(\iota\rtimes G\) is injective. Every
-  nondegenerate representation \(\pi\) of \(I\) extends uniquely to a
+  non-degenerate representation \(\pi\) of \(I\) extends uniquely to a
   representation \(\widetilde{\pi}\) of \(A\), characterized by
   \[
     \widetilde{\pi}(a)\pi(x)\xi
@@ -6137,6 +6352,12 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
   norm of an element of \(C_C(G,I)\) is the same whether it is
   computed in \(I\rtimes_{\alpha|_I}G\) or in
   \(A\rtimes_\alpha G\). Thus \(\iota\rtimes G\) is injective.
+  The extension exists and is bounded by
+  Lemma~\ref{lem:CrossedMultiplierExtension}. Its covariance follows
+  by testing both sides on \(\pi(x)\xi\), \(x\in I\): both
+  \(u_s\widetilde\pi(a)u_s^*\pi(x)\xi\) and
+  \(\widetilde\pi(\alpha_s(a))\pi(x)\xi\) equal
+  \(\pi(\alpha_s(a)x)\xi\).
 
   Its image is the closed ideal of \(A\rtimes_\alpha G\) generated
   by \(C_C(G,I)\). Indeed, convolution on either side by an element
@@ -6146,7 +6367,7 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
   \[
     (q\rtimes G)\circ(\iota\rtimes G)=0.
   \]
-  Conversely, a nondegenerate representation of
+  Conversely, a non-degenerate representation of
   \(A\rtimes_\alpha G\) vanishes on the image of
   \(I\rtimes_{\alpha|_I}G\) precisely when its associated covariant
   representation \((\pi,u)\) satisfies \(\pi(I)=0\). In that case
@@ -6154,6 +6375,23 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
   \(\overline{\pi}\) of \(A/I\), and
   \((\overline{\pi},u)\) is a covariant representation of
   \((A/I,G,\overline{\alpha})\).
+
+  For this equivalence, if the integrated representation annihilates
+  \(C_C(G,I)\), then, for \(x\in I\),
+  \[
+    0=(\pi\times u)(x\otimes f_V)
+      =\pi(x)\int f_V(t)u_t\,dt\longrightarrow\pi(x)
+  \]
+  strongly. The converse follows directly from integration.
+  The map \(q\rtimes G\) is surjective: approximate a function in
+  \(C_C(G,A/I)\) by finite sums \(f_k(t)c_k\) with a common compact
+  support, and lift each of the finitely many \(c_k\) to \(A\).
+  The image is dense and is closed, as the image of a *-homomorphism
+  of \cstar s. If \(J\) denotes the image of \(I\rtimes G\), take a
+  faithful non-degenerate representation of \((A\rtimes G)/J\).
+  Its pullback factors through \(q\rtimes G\) by the equivalence
+  just proved, so \(\ker(q\rtimes G)\subset J\). The reverse
+  inclusion was established above.
 
   The universal property of the full crossed product therefore gives
   \[
@@ -6164,19 +6402,69 @@ Having done this, we see that the restriction that \(\mu\) has compact support i
     (A/I)\rtimes_{\overline{\alpha}}G.
   \]
   Hence the sequence is exact; compare
-  \cite[Proposition~3.19]{Williams2007}.
+  \cite[Proposition~3.19]{WilliamsDraft2006}.
 \end{proof}
 
+\begin{lemma}[Canonical extensions of functionals]
+  \label{lem:CrossedFunctionalExtension}
+  A positive functional \(\phi\) on a \cstar\ \(B\) has a unique
+  positive extension to \(M(B)\) with the same norm. Every bounded
+  functional has a canonical linear extension, also of the same norm.
+  If states \(\phi_\lambda\) converge weak-* to a state \(\phi\)
+  on \(B\), their canonical extensions converge pointwise on \(M(B)\).
+\end{lemma}
+\begin{proof}
+  In the non-unital GNS construction write
+  \(\phi(b)=\langle\sigma(b)\xi,\xi\rangle\), with
+  \(\|\xi\|^2=\|\phi\|\), and extend \(\sigma\) by
+  Lemma~\ref{lem:CrossedMultiplierExtension}. This defines the positive
+  extension. For a positive contractive approximate identity \((e_i)\),
+  it satisfies
+  \(\widetilde\phi(m)=\lim_i\phi(e_i m e_i)\), because
+  \(\sigma(e_i)\xi\to\xi\).
+  Any other positive extension of the same norm has
+  value \(\|\phi\|\) at \(1\), and Cauchy--Schwarz gives
+  \[
+    |\widetilde\phi(m)-\phi(e_i m e_i)|
+       \leq2\|m\|\sqrt{\|\phi\|(\|\phi\|-\phi(e_i))}.
+  \]
+  Here \((1-e_i)^2\leq1-e_i\); write
+  \(m-e_i m e_i=(1-e_i)m+e_i m(1-e_i)\).
+  This proves uniqueness. Decompose a general functional into a
+  linear combination of four positive functionals, as proved in
+  Chapter~2. Their extensions sum to
+  \(\lim_i\phi(e_i m e_i)\), independently of the decomposition.
+  This formula gives \(\|\widetilde\phi\|\leq\|\phi\|\), and
+  restriction gives equality.
+
+  For states and \(0\leq e\leq1\) in \(B\), the same estimate is
+  \[
+    |\widetilde\phi_\lambda(m)-\phi_\lambda(eme)|
+       \leq2\|m\|\sqrt{1-\phi_\lambda(e)}.
+  \]
+  Choose \(e\) with \(\phi(e)\) close to one. Weak-* convergence
+  controls both \(\phi_\lambda(e)\) and \(\phi_\lambda(eme)\).
+  Apply the bound also to \(\phi\), and then let \(\phi(e)\to1\).
+\end{proof}
 We identify \(A\) with its image in \(M(A\rtimes_\alpha G)\) via the map \(x\mapsto L(x,\delta_e)\)
-and let \(t\mapsto u_t\) be the unitary representation of \(G\) into \(M(A\rtimes_\alpha G)\) described in \ref{Petersen:766}.
+and let \(t\mapsto u_t\) be the unitary representation of \(G\) into \(M(A\rtimes_\alpha G)\) described in Theorem~\ref{Petersen:766}.
 For each functional \(\phi\) on \(A\rtimes_\alpha G\), define the function \(\Phi:G\rightarrow A^*\) by
 \begin{equation}\label{Petersen:767}
-  \Phi(t)(x)=\phi(x u_t),\qquad t\in G, x\in A.
+  \Phi(t)(x)=\widetilde\phi(x u_t),\qquad t\in G, x\in A.
 \end{equation}
 The set of such functions is denoted by \(B(A\rtimes_\alpha G)\), and the elements in the generating cone 
 \(B_+(A\rtimes_\alpha G)\) arising from positive functionals are said to be \textit{positive definite} (with respect to \(\alpha\)).\par
-From Cauchy-Schwarz inequality it follows that each \(\Phi\) in \(B_+(A\rtimes_\alpha G)\) is continuous in the norm topology
-on \(A^*\) and bounded by \(\left\|\Phi(e)\right\|\). From (\ref{eq:Pet764}) we see that
+In evaluations on multipliers below, the functional always means this
+canonical extension. If \(\phi\) is positive, its GNS covariant pair
+gives \(\Phi(t)(x)=\langle\pi(x)u_t\xi,\xi\rangle\), so
+\[
+ \|\Phi(t)-\Phi(s)\|\leq\|(u_t-u_s)\xi\|\|\xi\|,
+ \qquad \|\Phi(t)\|\leq\|\xi\|^2=\|\phi\|=\|\Phi(e)\|.
+\]
+The last equality follows from the non-degeneracy of \(\pi\), by
+applying an approximate identity of \(A\) to \(\xi\).
+Linear decomposition gives norm continuity for every coefficient.
+From (\ref{eq:Pet764}) we see that
 \[
   \phi(y)=\int\Phi(t)(y(t))\,dt
 \]
@@ -6191,19 +6479,17 @@ onto \(B(A\rtimes_\alpha G)\).
     \item \(\Phi\) is positive definite;
     \item \(\sum_{ij}\Phi(s_i^{-1}s_j)(\alpha_{s_i^{-1}}(x_i^* x_j))\geq 0\) for all finite sets \(\{s_i\}\) in \(G\) and \(\{x_i\}\) in \(A\);
     \item \(\sum_{nm}\int\Phi(t)(y_n^*\alpha_t(y_m))(f^*_n\times f_m)(t)\,dt\geq 0\) for all finite sets \(\{f_n\}\) in \(C_C(G)\) and \(\{y_n\}\) in \(A\);
-    \item \(\int\Phi(t)(y^*\times y)(t)\,dt\geq 0\) for each \(y\) in \(C_C(G,A)\).
+    \item \(\int\Phi(t)((y^*\times y)(t))\,dt\geq 0\) for each \(y\) in \(C_C(G,A)\).
   \end{enumerate}
 \end{proposition}
 \begin{proof}
   \begin{itemize}
     \item (1)\(\Rightarrow\)(2). Given \(\{s_i\}\) and \(\{x_i\}\), define \(x=\sum_i x_i u_{s_i}\), in \(M(A\rtimes_\alpha G)\).
-      If \(\phi\) is the functional on \(A\rtimes_\alpha G\) corresponding to \(\Phi\).
+      Let \(\phi\) be the functional on \(A\rtimes_\alpha G\) corresponding to \(\Phi\).
       Let \(\widetilde\phi\) denote the canonical positive extension of
       \(\phi\) to \(M(A\rtimes_\alpha G)\). Then
-      \(0\leq\widetilde\phi(x^*x)=\cdots\).
-      We have
       \begin{align*}
-        0\leq\phi(x^* x)&=\phi\left(\sum_{ij}\alpha_{s_i^{-1}}(x_i^* x_j)u_{s_i^{-1}s_j}\right)\\
+        0\leq\widetilde\phi(x^* x)&=\widetilde\phi\left(\sum_{ij}\alpha_{s_i^{-1}}(x_i^* x_j)u_{s_i^{-1}s_j}\right)\\
         &=\sum_{ij}\Phi(s_i^{-1}s_j)(\alpha_{s_i^{-1}}(x_i^* x_j)).
       \end{align*}
     \item (2)\(\Rightarrow\)(3). Given \(\{f_n\}\) in \(C_C(G)\) and \(\{y_n\}\) in \(A\), take a finite set \(\{s_i\}\) in \(G\)
@@ -6211,7 +6497,14 @@ onto \(B(A\rtimes_\alpha G)\).
       \[
         0\leq\sum_{ijnm}\Phi(s_i^{-1}s_j)(y^*_n\alpha_{s_i^{-1}s_j}(y_m))\overline{f_n(s_i)}f_m(s_j).
       \]
-      It follows that 
+      To pass to the integral, partition the common compact support
+      into finitely many measurable sets of small oscillation for
+      this continuous kernel. Choose a sample \(s_i\) in each set
+      and put \(w_i=\mu_G(E_i)\). Apply (2) with
+      \(x_{in}=w_i\alpha_{s_i}(y_n)f_n(s_i)\).
+      The nonnegative sums carry exactly the weights \(w_iw_j\);
+      uniform approximation on the compact square makes them converge
+      to the double integral. It follows that
       \begin{align*}
         0&\leq\sum_{nm}\int\int\Phi(s^{-1}t)(y^*_n\alpha_{s^{-1}t}(y_m))\overline{f}_n(s)f_m(t)\,ds\,dt\\
         &=\sum_{nm}\int\int\Phi(t)(y^*_n\alpha_t(y_m))f_n^*(s^{-1}){\Delta(s)}^{-1}f_m(st)\,ds\,dt\\
@@ -6227,8 +6520,43 @@ onto \(B(A\rtimes_\alpha G)\).
       \[  
         \phi(y)=\int\Phi(t)(y(t))\,dt.
       \] 
-      From condition (4) we see that \(\phi\) is a positive functional on \(C_C(G,A)\), and as in the proof of \ref{Petersen:719}, this implies
-      that \(\phi\) has a unique extension to a positive functional on \(A\rtimes_\alpha G\).
+      We have \(|\phi(y)|\leq\|\Phi\|_\infty\|y\|_1\), so
+      \(\phi\) extends to \(B=L^1(G,A)\), positively on squares.
+      Here is the Banach *-algebra GNS argument needed to pass to the
+      universal norm. On \(B\) put
+      \(\langle y,z\rangle=\phi(z^*\times y)\), quotient by its
+      null space, and complete. Positivity on squares gives the
+      Cauchy--Schwarz inequality by applying it to \(y+\lambda z\).
+      For \(a\in B\) and \(c>\|a\|_1\), the convergent binomial
+      series in the unitization defines the self-adjoint element
+      \(d=(1-a^*\times a/c^2)^{1/2}\). Since \(dy\in B\),
+      \[
+       c^2\phi(y^*\times y)-\phi(y^*\times a^*\times a\times y)
+           =c^2\phi((dy)^*\times(dy))\geq0.
+      \]
+      Letting \(c\downarrow\|a\|_1\) proves that left multiplication
+      defines a bounded *-representation \(\rho(a)[y]=[a\times y]\).
+      This also proves invariance of the null space. The contractive
+      approximate identity \((b_\lambda)\) of
+      Lemma~\ref{lem:CrossedApproximateIdentity} satisfies
+      \(\|[b_\lambda]\|^2\leq\|\phi\|\).
+      A weak cluster point \(\xi\) therefore exists. Since
+      \([a\times b_\lambda]\to[a]\), we obtain
+      \(\rho(a)\xi=[a]\). Also, along the convergent subnet,
+      \[
+        \langle[a],\xi\rangle
+         =\lim_\lambda\phi(b_\lambda^*\times a)=\phi(a).
+      \]
+      The last limit follows from the right approximate-identity
+      property after taking adjoints. Hence
+      \(\phi(a)=\langle\rho(a)\xi,\xi\rangle\), and \(\xi\)
+      is cyclic. Left approximation proves non-degeneracy of \(\rho\).
+      Proposition~\ref{Petersen:764} makes it an integrated covariant
+      representation, so it extends to the full crossed product.
+      Its vector functional is the required positive extension.
+      Finally its coefficient function equals \(\Phi\): equality
+      of the integrals against every \(x\otimes f\), followed by
+      continuity in \(t\), determines each scalar coefficient.
   \end{itemize}
 \end{proof}
 \begin{corollary}\label{Petersen:769}
@@ -6238,12 +6566,12 @@ onto \(B(A\rtimes_\alpha G)\).
   \]
 \end{corollary}
 \begin{proof}
-  Condition (2) in \ref{Petersen:768} is equivalent to the statement that each matrix \((a_{ij})\) with
+  Condition (2) in Proposition~\ref{Petersen:768} is equivalent to the statement that each matrix \((a_{ij})\) with
   \[
     a_{ij}=\Phi(s_i^{-1}s_j)(\alpha_{{s_i}^{-1}}(x_i^* x_j))
   \]
-  is positive. Since the pointwise product of positive matrices is again positive (see the proof of \ref{Petersen:7110}), we conclude that
-  \(\Psi\cdot\Phi\) satisfies \ref{Petersen:768} (2).
+  is positive. Since the pointwise product of positive matrices is again positive (see the proof of Proposition~\ref{Petersen:7110}), we conclude that
+  \(\Psi\cdot\Phi\) satisfies condition (2) of Proposition~\ref{Petersen:768}.
 \end{proof}
 
 \begin{proposition}\label{Petersen:7610}
@@ -6253,29 +6581,47 @@ onto \(B(A\rtimes_\alpha G)\).
   \(B_+^1(A\rtimes_\alpha G)\) equipped with the topology of weak-* convergence uniformly on compact subsets of \(G\).
 \end{proposition}
 \begin{proof}
-  It is clear that the correspondence \(\phi\rightarrow\Phi\) defined in \ref{Petersen:767} is an affine isomorphism 
-  of \(S(A\rtimes_\alpha G)\) onto \(B_+^1(A\rtimes_\alpha G)\).\par
-  Let \(\{\phi_\lambda\}\) be a net in \(S(A\rtimes_\alpha G)\) that is weak-* convergent to \(\phi\) in \(S(A\rtimes_\alpha G)\),
-  and let \(\{\Phi_\lambda\}\) and \(\Phi\) be the corresponding elements in \(B_+^1(A\rtimes_\alpha G)\). Combining \ref{Petersen:768} (3) and \ref{Petersen:719} (4),
-  we see that, for each \(y\) in \(\tilde{A}\), the functions
+  The coefficient correspondence is affine, injective by integration,
+  and preserves the norm of positive functionals, as proved above.
+  Suppose \(\phi_\lambda\to\phi\) weak-* and all are states.
+  For \(y\in A+\mathbb C1\subset M(A\rtimes G)\), define
   \[
-    \Psi_\lambda:t\mapsto\Phi_\lambda(t)(y^*\alpha_t(y)),\qquad\Psi:t\mapsto\Phi(t)(y^* \alpha_t(y))
+    \Psi_\lambda(t)=\widetilde\phi_\lambda(y^*u_t y),
+    \qquad \Psi(t)=\widetilde\phi(y^*u_t y).
   \]
-  are positive definite (in the ordinary sense) and that the corresponding net of positive functionals
-  \(\{\psi_\lambda\}\) is weak-* convergent to \(\psi\) in \(C^*(G)^*\).
-  By \ref{Petersen:7111} this implies that \(\{\Psi_\lambda\}\) converges to \(\Psi\) uniformly on compact sets.
-  Using the polarization identity
+  These are ordinary positive-definite functions: they are vector
+  coefficients of the unitary representations in the respective
+  GNS spaces, with vectors \(\pi(y)\xi\). Their positive functionals
+  on \(C^*(G)\) have values
+  \(\widetilde\phi_\lambda(y^*u(f)y)\) on \(f\in C_C(G)\).
+  Lemma~\ref{lem:CrossedFunctionalExtension} proves convergence of
+  these values and of their masses
+  \(\Psi_\lambda(e)=\widetilde\phi_\lambda(y^*y)\).
+  Their norms are bounded by \(\|y\|^2\), so density gives weak-*
+  convergence on \(C^*(G)\). If the limiting mass is positive,
+  normalize by the masses and apply Proposition~\ref{Petersen:7111};
+  if it is zero, use \(|\Psi_\lambda(t)|\leq\Psi_\lambda(e)\).
+  In both cases convergence is uniform on compact subsets of \(G\).
+
+  Covariance rewrites \(y^*u_t y=y^*\alpha_t(y)u_t\).
+  Polarization gives
   \[
-    4x^*\alpha_t(y)=\sum_{k=0}^3 i^k(y+i^k x)^*\alpha_t(y+i^k x),
-  \]  
-  we see that \(\{\Phi_\lambda(t)(x^*\alpha_t(y))\}\) converges to \(\Phi(t)(x^*\alpha_t(y))\) uniformly on compact sets for all
-  \(x,y\) in \(\tilde{A}\). With \(y=1\), we obtain the desired result.\par
-  Conversely, if \(\Phi_\lambda(t)\rightarrow\Phi(t)\) weak-*, uniformly on compact subsets of \(G\),
-  then for each element \(y\) in \(A\rtimes_\alpha G\) of the form \(y=f\otimes x\), \(f\in C_C(G)\), \(x\in A\), we have
-  \[
-    \phi_\lambda(y)=\int\Phi_\lambda(t)(x)f(t)\,dt\rightarrow\int\Phi(t)(x)f(t)\,dt=\phi(y).
+    4x^*\alpha_t(y)=\sum_{k=0}^3i^k
+        (y+i^kx)^*\alpha_t(y+i^kx).
   \]
-  Since finite sums of such elements form a dense set in \(A\rtimes_\alpha G\), we conclude that \(\phi_\lambda\rightarrow \phi\) weak-*.
+  Thus the corresponding mixed coefficients converge uniformly on
+  compact sets. Taking \(y=1\) and \(x=a^*\), \(a\in A\),
+  proves the required convergence of \(\Phi_\lambda(t)(a)\).
+  This use of \(1\) takes place in the multiplier algebra, not in
+  the domain of the originally defined \(A^*\)-valued function.
+
+  Conversely, uniform weak-* convergence on compact sets gives
+  \[
+    \phi_\lambda(a\otimes f)=\int\Phi_\lambda(t)(a)f(t)\,dt
+       \longrightarrow\int\Phi(t)(a)f(t)\,dt
+  \]
+  for \(f\in C_C(G)\). Finite tensor sums are dense and all
+  functional norms are one, so convergence holds on the crossed product.
 \end{proof}
 
 \section{Regular representations of crossed products}
@@ -6291,8 +6637,9 @@ crossed product and lead to the reduced norm.
   \]
   for all \(x\) in \(A\), \(s\) in \(G\), and \(\xi\) in \(L^2(G,\mathcal{H})\).
   The \textnormal{regular representation} of \(A\rtimes_\alpha G\) induced by \((\pi,\mathcal{H})\) is the representation 
-  \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}))\) (cf. \ref{Petersen:766}).
-  From (\ref{eq:Pet764}) we see that, for all \(y\) in \(C_C(G,A)\) and \(\xi\) in \(L^2(G,\mathcal{H})\). We have
+  \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}))\) (Theorem~\ref{Petersen:766}).
+  From (\ref{eq:Pet764}), for \(y\in C_C(G,A)\) and
+  \(\xi\in L^2(G,\mathcal H)\), we have
   \begin{align*}
     (((\tilde{\pi}\times\lambda)y)\xi)(t)&=\int(\tilde{\pi}(y(s))\lambda_s\xi)(t)\,ds\\
     &=\int\pi(\alpha_{t^{-1}}(y(s)))\xi(s^{-1}t)\,ds.
@@ -6304,25 +6651,37 @@ crossed product and lead to the reduced norm.
   then the set \(\{f_j\otimes\xi_i\}\) is cyclic for \(\tilde{\pi}\times\lambda\) in \(L^2(G,\mathcal{H})\).
 \end{lemma}
 \begin{proof}
-  Suppose that \(\xi\in L^2(G,\mathcal{H})\) such that
+  Let \(K\) be the closed cyclic subspace generated by all
+  \(f_j\otimes\xi_i\) under the integrated representation.
+  This representation is non-degenerate: the cyclicity assumption on
+  \(\{\xi_i\}\) makes \(\pi\) non-degenerate, and an approximate
+  identity acts strongly as the identity on the induced representation.
+  Thus the generating vectors belong to \(K\). The subspace \(K\)
+  is invariant under the canonical multipliers: for a multiplier \(m\),
+  approximate a vector of \(K\) by finite sums \(\rho(b)\eta\),
+  with \(\eta\) one of the generating vectors, and use
+  \(\widetilde\rho(m)\rho(b)\eta=\rho(mb)\eta\).
+  In particular it is invariant under \(\lambda_s\) and
+  \(\widetilde\pi(a)\).
+
+  Cyclicity of the \(f_j\) for the regular representation therefore
+  puts \(h\otimes\xi_i\) in \(K\) for every \(h\in L^2(G)\).
+  Consequently \(K\) contains all fields
   \[
-    ((\tilde{\pi}\times\lambda)(A\rtimes_\alpha G)f_j\otimes\xi_i|\xi)=0
+     t\longmapsto h(t)\pi(\alpha_{t^{-1}}(a))\xi_i.
   \]
-  for all \(i\) and \(j\). This means that, for all \(x\) in \(A\) and \(f\) in \(C_C(G)\), we have
-  \begin{align*}
-    0&=((\tilde{\pi}\times\lambda)(x\otimes f)f_j\otimes\xi_i|\xi)\\
-    &=\int\int(\pi(\alpha_{t^{-1}}(x))f(s)f_j(s^{-1}t)\xi_i|\xi(t))\,ds\,dt\\
-    &=\int(\pi(\alpha_{t^{-1}}(x))\xi_i|\xi(t))(f\times f_j)(t)\,dt.
-  \end{align*}
-  Since \(C_C(G,\mathcal{H})\) is dense in \(L^2(G,\mathcal{H})\), we can extend Lusin's theorem to the vector-valued case.
-  Thus, for each compact set \(E\) in \(G\) and \(\epsilon>0\), there is a 
-  compact subset \(F\) of \(E\) such that \(\mu_G(E\setminus F)<\epsilon\) and 
-  \(\xi|_F\in C(F,\mathcal{H})\). From the density of the subspace spanned by 
-  \(\{f\times f_j\}\), \(f\in C_C(G)\), we see that the continuous function
-  \(t\mapsto(\pi(\alpha_{t^{-1}}(x))\xi_i|\xi(t))\), \(t\in F\), is identically zero for all \(x\) in \(A\) and all \(\xi_i\).
-  From the cyclicity of \(\{\xi_i\}\) it follows that \(\xi(t)=0\) for all \(t\) in \(F\).
-  Since \(E\) and \(\epsilon\) were arbitrary, we conclude that \(\xi=0\), whence \(\{f_j\otimes \xi_i\}\)
-  is cyclic for \(\tilde{\pi}\times\lambda\).
+  These span a dense subspace. Indeed, given a field
+  \(v\in C_C(G,H)\) and \(\epsilon>0\), at each point \(t_0\)
+  choose a finite linear combination of
+  \(\pi(\alpha_{t_0^{-1}}(a))\xi_i\) within \(\epsilon\) of
+  \(v(t_0)\). Continuity preserves this approximation in a
+  neighbourhood of \(t_0\). A finite cover of the support and a
+  compactly supported subordinate partition combine these local
+  approximations into a uniform approximation to \(v\), with all
+  supports in one compact set. The \(L^2\) error is bounded by the
+  uniform error times the square root of that compact set's measure.
+  By Theorem~\ref{thm:AppendixBochner}, \(C_C(G,H)\) is dense in
+  \(L^2(G,H)\). Hence \(K=L^2(G,H)\).
 \end{proof}
 \begin{proposition}\label{Petersen:773}
   Let \((A,G,\alpha)\) be a \(C^*\)-dynamical system. If \(\phi\) is a state of \(A\) with 
@@ -6333,31 +6692,43 @@ crossed product and lead to the reduced norm.
     \tilde{\phi}_z(y)=\phi((z^*\times y\times z)(e)),\qquad y\in C_C(G,A).
   \]
   Moreover, each vector state in \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}_\phi))\)
-  can be represented in norm by states of the form \(\tilde{\phi}_z\).
+  can be approximated in norm by states of the form \(\tilde{\phi}_z\).
 \end{proposition}
 \begin{proof}
-  If \(z\) in\ \(C_0(G,A)\) is such that the function \(t\mapsto\|z(t)\|\) belongs to \(L^2(G)\),
-  then define \(\xi_z\) in \(L^2(G,\mathcal{H}_\phi)\) by \(\xi_z(t)=\pi_\phi(\alpha_{t^{-1}}(z(t)))\xi_\phi\).
-  For \(y\) in \(C_C(G,A)\), we have
+  For \(z\in C_C(G,A)\), set
+  \(\xi_z(t)=\pi_\phi(\alpha_{t^{-1}}(z(t)))\xi_\phi\).
+  Haar inversion and the definition of the convolution give, for
+  \(w,z\in C_C(G,A)\),
   \begin{align*}
-    ((\tilde{\pi}_\phi\times\lambda)(y^*\times y)\xi_z|\xi_z)&=\left\|(\tilde{\pi}_\phi\times\lambda)(y)\xi_z\right\|^2\\
-    &=\int\Vert\int\pi_\phi(\alpha_{t^{-1}}(y(s)))\xi_z(s^{-1}t)\,ds \Vert^2\,dt\\
-    &=\int\Vert\int\pi_\phi(\alpha_{t^{-1}}(y(s))\alpha_{t^{-1}s}(z(s^{-1}t)))\xi_\phi\,ds \Vert^2\,dt\\
-    &=\int\Vert\pi_\phi(\alpha_{t^{-1}}(y\times z)(t))\xi_\phi\Vert^2\,dt\\
-    &=\int\phi(\alpha_{t^{-1}}((y\times z)(t)^*(y\times z)(t)))\,dt\\
-    &=\int\phi((y\times z)^*(t^{-1})\Delta(t^{-1})\alpha_{t^{-1}}((y\times z)(t)))\,dt\\
-    &=\int\phi((y\times z)^*(t)\alpha_t((y\times z)(t^{-1})))\,dt\\
-    &=\phi((y\times z)^*\times (y\times z)(e))=\tilde{\phi}_z(y^*\times y).
+    \langle\xi_w,\xi_z\rangle
+      &=\int\phi(\alpha_{t^{-1}}(z(t)^*w(t)))\,dt\\
+      &=\phi\!\left(\int z^*(s)\alpha_s(w(s^{-1}))\,ds\right)
+       =\phi((z^*\times w)(e)).
   \end{align*}
-  It follows that \(\tilde{\phi}_z\) is a vector state in \((\tilde{\pi}_\phi\times\lambda,L^2(G,\mathcal{H}_\phi))\).\par
-  To show that every vector state in \((\tilde{\pi}_\phi\times\lambda,L^2(G,\mathcal{H}_\phi))\) can be
-  approximated by states of the form \(\tilde{\phi}_z\), it suffices to prove that the subspace \(\{\xi_z| z\in C_C(G,A)\}\) is dense in 
-  \(L^2(G,\mathcal{H}_\phi)\), a short computation shows that, for each \(f\) in \(C_C(G)\), we have 
+  The regular representation formula also gives
   \[
-    (\tilde{\pi}_\phi\times\lambda)(z)(f\otimes\xi_\phi)=\xi_{z\times f},
+    (\widetilde\pi_\phi\times\lambda)(y)\xi_z(t)
+       =\pi_\phi(\alpha_{t^{-1}}((y\times z)(t)))\xi_\phi
+       =\xi_{y\times z}(t).
   \]
-  where \(z\times f(t)=\int z(s)f(s^{-1}t)\,ds\). Since the subset \(\{f\otimes\xi_\phi| f\in C_C(G)\}\)
-  is cyclic for \((\tilde{\pi}_\phi\times\lambda,L^2(G,\mathcal{H}_\phi))\) by \ref{Petersen:772}, the proof is complete.
+  Hence the vector functional at \(\xi_z\) has the claimed value
+  on \(y\), and
+  \(\|\xi_z\|^2=\phi((z^*\times z)(e))\). Under the stated
+  normalization it is a state.
+
+  For \(f\in C_C(G)\), direct substitution gives
+  \[
+    (\widetilde\pi_\phi\times\lambda)(z)(f\otimes\xi_\phi)
+       =\xi_{z\times f},\qquad
+    (z\times f)(t)=\int z(s)f(s^{-1}t)\,ds.
+  \]
+  Lemma~\ref{Petersen:772} makes the vectors on the left total;
+  thus the fields \(\xi_z\) are dense. Approximate a unit vector
+  by nonzero \(\xi_z\), and replace \(z\) by \(z/\|\xi_z\|\).
+  The normalized vectors still converge. The norm distance of two
+  unit-vector functionals is at most twice the distance of their
+  vectors, by expanding their difference. This proves norm approximation
+  by the specified states.
 \end{proof}
 \begin{definition}\label{Petersen:774}
   Let \((A,G,\alpha)\) be a \(C^*\)-dynamical system, and let \((\pi_u,\mathcal{H}_u)\) denote the
@@ -6365,22 +6736,27 @@ crossed product and lead to the reduced norm.
   \((\tilde{\pi}_u\times\lambda)(A\rtimes_\alpha G)\) denoted by \(A\rtimes_{\alpha,r}G\).\par
   The set of functionals \(\psi\) on \(A\rtimes_\alpha G\) of the form
   \[
-    \psi(y)=\sum((\tilde{\pi}_u\times\lambda)y\xi_n|\eta_n),
+    \psi(y)=\sum_n\langle(\tilde{\pi}_u\times\lambda)(y)\xi_n,\eta_n\rangle,
   \]
   where \(\{\xi_n\}\subset L^2(G,\mathcal{H}_u)\), \(\{\eta_n\}\subset L^2(G,\mathcal{H}_u)\),
   \(\sum\left\|\xi_n\right\|^2<\infty\), and \(\sum\left\|\eta_n\right\|^2<\infty\),
   is a norm-closed subspace of \((A\rtimes_\alpha G)^*\) and can be identified with
   \(((A\rtimes_{\alpha,r} G)'')_*\) (\(''\) denoting double commutant in \(\mathcal{B}(L^2(G,\mathcal{H}_u))\)).
   We denote by \(A(A\rtimes_\alpha G)\) the subspace of \(B(A\rtimes_\alpha G)\) 
-  consisting of \(A^*\)-valued functions whose associated functionals belong to this set (cf.\ref{Petersen:772}).\par
+  consisting of \(A^*\)-valued functions whose associated functionals belong to this set;
+  the predual and its isometric restriction are supplied by
+  Theorem~\ref{thm:AppendixVonNeumann}. Write \(A_+(A\rtimes_\alpha G)\)
+  for its positive cone and \(A_+^1(A\rtimes_\alpha G)\) for the
+  coefficients of its states.\par
 \end{definition}
 Since \((\pi_u,\mathcal{H}_u)\) is the direct sum of cyclic representations of \(A\),
-we see from \ref{Petersen:773} that \(A_+(A\rtimes_\alpha G)\) is the 
+we see from Proposition~\ref{Petersen:773} that \(A_+(A\rtimes_\alpha G)\) is the
 closure (in the norm inherited from \((A\rtimes_\alpha G)^*\)) of 
 finite sums of functions \(\Phi=\Phi(\phi,z)\) such that, for all \(x\) in \(A\) and \(t\) in \(G\),
 \begin{align*}
-  \Phi(t)(x)&=\tilde{\phi}_z(x u_t)=(\tilde{\pi}_\phi(x)\lambda_t\xi_z|\xi_z)\\
-  &=\int(\pi_\phi(\alpha_{s^{-1}}(x)\alpha_{s^{-1}t}(z(t^{-1}s)))\xi_\phi|\pi_\phi(\alpha_{t^{-1}}(z(s)))\xi_\phi)\,ds\\
+  \Phi(t)(x)&=\tilde{\phi}_z(x u_t)=\langle\tilde{\pi}_\phi(x)\lambda_t\xi_z,\xi_z\rangle\\
+  &=\int\langle\pi_\phi(\alpha_{s^{-1}}(x)\alpha_{s^{-1}t}(z(t^{-1}s)))\xi_\phi,
+              \pi_\phi(\alpha_{s^{-1}}(z(s)))\xi_\phi\rangle\,ds\\
   &=\int\phi(\alpha_{s^{-1}}(z(s)^*x\alpha_t z(t^{-1}s)))\,ds\\
   &=\int\phi(\alpha_s(z(s^{-1})^*\Delta(s)^{-1}x\alpha_t z(t^{-1}s^{-1})))\,ds\\
   &=\phi\left( \int z^*(s)\alpha_s(x)\alpha_{st}(z((st)^{-1}))\,ds\right),
@@ -6392,20 +6768,66 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   then \((\tilde{\pi}\times\lambda, L^2(G, \mathcal{H}))\) is a faithful representation of \(A\rtimes_{\alpha,r}G\).  
 \end{theorem}
 \begin{proof}
-  Let \(E\) denote the set of states of \(A\) contained in \((\pi, \mathcal{H})\), and let \(F\) denote
-  the set of functions in \(A^1_+(A\rtimes_\alpha G)\) whose associated states are contained in \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}))\).
-  Since \((\pi, \mathcal{H})\) is faithful on \(A\), we know that \(E\) is weak* dense in \(S(A)\).
-  To show that \((\tilde{\pi}\times\lambda, L^2(G,\mathcal{H}))\) is faithful on \(A\rtimes_{\alpha,r}G\), we must
-  show that the set of states contained in \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}))\) is weak* dense in the set of states contained in \((\tilde{\pi}_u\times\lambda,L^2(G,\mathcal{H}_u))\).
-  By \ref{Petersen:7610} this is equivalent to showing that \(F\) is dense in \(A^1_+(A\rtimes_\alpha G)\) in the topology of weak* convergence uniformly on compact subsets of \(G\).\par
-  By \ref{Petersen:774} it suffices to approximate functions of the form
+  Restrict \(\pi\) to its essential subspace if necessary; this
+  preserves its faithfulness and the norm of its regular representation.
+  Let \(\pi^\infty=\pi\otimes I_{\ell^2(\mathbb N)}\).
+  The tensor flip identifies its regular representation with a countable
+  amplification of \(\widetilde\pi\times\lambda\), so the two
+  regular representations have the same kernel and norm.
+
+  Let \(E\) be the convex hull of the unit-vector states of \(\pi\).
+  It is weak-* dense in \(S(A)\). Otherwise Hahn--Banach separation
+  would give \(a=a^*\in A\) and a state \(\phi\) such that
   \[
-    \Phi(t)(x)=\phi\left(\int z^*(s)\alpha_s(x)\alpha_{st}(z(t^{-1}s^{-1}))\,ds\right),
+    \phi(a)>\sup_{\|\eta\|=1}\langle\pi(a)\eta,\eta\rangle=:c.
   \]
-  where \(\phi\in S(A)\) and \(z\in C_C(G,A)\) with \(\phi((z^*\times z)(e))=1\).
-  Take a net \(\{\phi_i\}\) in \(E\) that is weak* convergent to \(\phi\) and let \(\{\Phi_i\}\) denote the corresponding net 
-  of elements in \(A_+(A\rtimes_\alpha G)\) (\(z\) remains fixed). Then \(\Phi_i(t)\rightarrow \Phi(t)\) weak*, uniformly on compact subsets
-  of \(G\). Moreover, each \(\Phi_i\) belongs to \(F\) by \ref{Petersen:773}, because the representation \((\pi_{\phi_i},\mathcal{H}_{\phi_i})\) is equivalent to a subrepresentation of \((\pi,\mathcal{H})\).
+  Faithfulness reflects positivity, also in the unitization (or in
+  \(A\) itself if it is unital). Thus \(\pi(a)\leq cI\)
+  implies \(a\leq c1\), and the norm-one positive extension of
+  \(\phi\) gives \(\phi(a)\leq c\), a contradiction.
+  A separating real weak-* continuous functional is evaluation at a
+  self-adjoint element, since all states are hermitian. Every element
+  \(\sum_{k=1}^N t_k\langle\pi(\cdot)\eta_k,\eta_k\rangle\)
+  of \(E\) is the vector state of \(\pi^\infty\) at
+  \(\sum_{k=1}^N\sqrt{t_k}\eta_k\otimes e_k\). Its GNS
+  representation is consequently a subrepresentation of \(\pi^\infty\).
+
+  Fix \(\phi\in S(A)\) and \(z\in C_C(G,A)\) with
+  \(\phi((z^*\times z)(e))=1\). Choose \(\phi_i\in E\)
+  converging weak-* to \(\phi\), and put
+  \(c_i=\phi_i((z^*\times z)(e))\). Then \(c_i\to1\), so
+  \(c_i>0\) eventually. Proposition~\ref{Petersen:773}, with
+  \(z_i=c_i^{-1/2}z\), gives states \(\psi_i\) in the regular
+  representation of \(\pi^\infty\), and, for \(y\in C_C(G,A)\),
+  \[
+    \psi_i(y)=c_i^{-1}\phi_i((z^*\times y\times z)(e))
+       \longrightarrow\phi((z^*\times y\times z)(e))
+       =\widetilde\phi_z(y).
+  \]
+  All norms are one, so convergence holds weak-* on the whole crossed
+  product. Each \(\psi_i\) annihilates the kernel \(J\) of
+  \(\widetilde\pi\times\lambda\), and hence so does
+  \(\widetilde\phi_z\).
+
+  By Proposition~\ref{Petersen:773}, every vector functional in the
+  regular representation induced from a cyclic representation of
+  \(A\) annihilates \(J\). The universal representation of \(A\)
+  is a direct sum of these cyclic representations. Finite partial
+  sums approximate each vector in that sum, so every vector
+  functional of its regular representation annihilates \(J\).
+  Applied to \(b^*b\), this proves
+  \(J\subset\ker(\widetilde\pi_u\times\lambda)\).
+  Conversely, decompose \(\pi\) into cyclic representations.
+  Each is equivalent to a summand of the universal representation;
+  the corresponding regular representations are subrepresentations
+  of its amplification. This gives the reverse kernel inclusion.
+  Equality of the kernels proves the assertion.
+
+  The amplification is necessary in this version of the argument:
+  the vector states of the identity representation of
+  \(M_2(\mathbb C)\) are not dense in all states. This corrects the
+  density step of \cite[7.7.5]{Pedersen2018}, while retaining its
+  coefficient argument; compare also \cite[Lemma~7.8]{WilliamsDraft2006}.
 \end{proof}
 
 \begin{lemma}\label{Petersen:776}
@@ -6413,7 +6835,7 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
 \end{lemma}
 \begin{proof}
   Let \(\phi\) denote the state of \(A\rtimes_\alpha G\) corresponding to \(\Phi\) and put
-  \(\psi=\Phi(e)\). From the definition of \(\Phi\) (see \ref{Petersen:767}) and the Cauchy-Schwarz
+  \(\psi=\Phi(e)\). From the definition of \(\Phi\) (see (\ref{Petersen:767})) and the Cauchy--Schwarz
   inequality we have, for each \(x\) in \(A\),
   \begin{align*}
     |\Phi(t)(\alpha_t(x))|^2&=|\phi(\alpha_t(x)u_t)|^2=|\phi(u_t x)|^2\leq\phi(x^* x)\\
@@ -6422,19 +6844,45 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   Passing to the representation \((\pi_\psi,\mathcal{H}_\psi,\xi_\psi)\) of \(A\), it follows that, 
   for each \(t\), there is a unique vector \(\xi_t\) in \(\mathcal{H}_\psi\) such that
   \[
-    \Phi(t)(\alpha_t(x))=(\pi_\psi(x)\xi_\psi|\xi_t).
+    \Phi(t)(\alpha_t(x))=\langle\pi_\psi(x)\xi_\psi,\xi_t\rangle.
   \]
-  The function \(\xi:t\mapsto\xi_t\) has compact support and is weakly continuous. It therefore 
-  belongs to \(L^2(G,\mathcal{H}_\psi)\).\par
+  To justify strong measurability without a separability hypothesis,
+  use the covariant GNS pair \((\pi,U)\) of \(\phi\), so that
+  \(\Phi(t)(a)=\langle\pi(a)U_t\zeta,\zeta\rangle\).
+  Identify \(H_\psi\) with
+  \(\overline{\pi(A)\zeta}\) and let \(P\) be the orthogonal
+  projection onto this space. Non-degeneracy puts \(\zeta\) in this
+  subspace. The defining identity for \(\xi_t\) becomes
+  \[
+    \Phi(t)(\alpha_t(x))=\langle\pi(x)\zeta,U_t^*\zeta\rangle,
+    \qquad \xi_t=P U_t^*\zeta.
+  \]
+  Hence the field is strongly continuous. It vanishes outside the
+  compact support of \(\Phi\), by its defining identity and cyclicity.
+  It is bounded, so it belongs to \(L^2(G,H_\psi)\).\par
   Take \(f_j\) in \(C_C(G)\) and, for each \(y\) in \(C_C(G,A)\), compute
   \begin{align*}
-    ((\tilde{\pi}_\psi\times\lambda)(y)f_j\otimes\xi_\psi|\xi)&=\int\left(\int\pi_\psi(\alpha_{t^{-1}}(y(s)))f_j(s^{-1}t)\xi_\psi\,ds|\xi_t\right)\,dt\\
-    &=\int(\pi_\psi(\alpha_{t^{-1}}((y\times f_j)(t)))\xi_\psi|\xi_t)\,dt\\
+    \langle(\tilde{\pi}_\psi\times\lambda)(y)(f_j\otimes\xi_\psi),\xi\rangle
+    &=\int\left\langle\int\pi_\psi(\alpha_{t^{-1}}(y(s)))f_j(s^{-1}t)\xi_\psi\,ds,\xi_t\right\rangle\,dt\\
+    &=\int\langle\pi_\psi(\alpha_{t^{-1}}((y\times f_j)(t)))\xi_\psi,\xi_t\rangle\,dt\\
     &=\int\Phi(t)((y\times f_j)(t))\,dt=\phi(y\times f_j).
   \end{align*}
   Thus the functional \(\phi(\cdot f_j)\) is contained in \((\tilde{\pi}_u\times\lambda,L^2(G,\mathcal{H}_u))\).
-  However, taking \(\{f_j\}\) as an approximate unit for \(L^1(G)\), we have \(y\times f_j\rightarrow y\) in the norm of \(L^1(G,A)\),
-  whence \(\phi(\cdot f_j)\rightarrow \phi\) in norm. It follows that \(\Phi\in A(A\rtimes_\alpha G)\).
+  Choose the nonnegative mass-one bumps \(f_j\) supported near the
+  identity. Then \(U(f_j)\zeta\to\zeta\), and for every crossed-product
+  element \(b\),
+  \[
+    |\phi(bu(f_j))-\phi(b)|
+       \leq\|b\|\,\|(U(f_j)-I)\zeta\|\,\|\zeta\|.
+  \]
+  This is convergence in functional norm, not merely pointwise
+  convergence on \(C_C(G,A)\). The predual image is norm closed,
+  so \(\Phi\in A(A\rtimes_\alpha G)\). Its normal extension is
+  positive: positive Kaplansky density approximates every positive
+  contraction in the generated von Neumann algebra by positive
+  contractions in the reduced crossed product, and normality passes
+  positivity to the limit. Its norm remains one. Thus
+  \(\Phi\in A_+^1(A\rtimes_\alpha G)\).
 \end{proof}
 
 \begin{theorem}\label{Petersen:777}
@@ -6442,108 +6890,105 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   is equal to \(A\rtimes_{\alpha,r}G\).
 \end{theorem}
 \begin{proof}
-  We must show that \(A_+(A\rtimes_\alpha G)\) is dense in \(B_+(A\rtimes_\alpha G)\).
-  Take \(\Phi\) in \(B_+(A\rtimes_\alpha G)\). Since \(G\) is amenable, there is a net \(\{\Psi_i\}\)
-  in \(B_+(G)\cap C_C(G)\) such that \(\Psi_i(t)\rightarrow 1\) uniformly on compact subsets of \(G\) (see \ref{Petersen:738}).
-  From \ref{Petersen:769} we have \(\Phi\cdot\Psi_i\in B_+(A\rtimes_\alpha G)\), and from \ref{Petersen:776} we have
+  Take \(\Phi\in B_+^1(A\rtimes_\alpha G)\); every nonzero
+  positive coefficient is a positive scalar multiple of one of these.
+  Amenability gives a net \(\Psi_i\in B_+(G)\cap C_C(G)\)
+  with \(\Psi_i(e)=1\), converging to \(1\) uniformly on compact
+  sets, by Proposition~\ref{Petersen:738}.
+  From Corollary~\ref{Petersen:769} we have \(\Phi\cdot\Psi_i\in B_+(A\rtimes_\alpha G)\), and from Lemma~\ref{Petersen:776} we have
   \(\Phi\cdot\Psi_i\in A_+(A\rtimes_\alpha G)\).
-  Since \(\Phi\cdot\Psi_i\rightarrow \Phi\) weak-* uniformly on compact subsets of \(G\), we are done.
+  Their masses remain one. Proposition~\ref{Petersen:7610} therefore
+  gives weak-* convergence of the associated states to the state of
+  \(\Phi\). If \(b\) lies in the kernel of the full-to-reduced
+  quotient, all the approximating states vanish on \(b^*b\), and
+  so does their limit. Since this holds for every state of the full
+  crossed product, \(b^*b=0\), and the quotient is injective.
 \end{proof}
 \begin{corollary}
-  If \((A,G,\alpha)\) is a (separable) \(C^*\)-dynamical system with \(G\) amenable and if \((\pi,\mathcal{H})\)
-  is a faithful (separable) representation of \(A\), then \((\tilde{\pi}\times\lambda,L^2(G,\mathcal{H}))\)
-  is a faithful (separable) representation of \(A\rtimes_\alpha G\)
+  If \(G\) is amenable and \(\pi:A\to\mathcal B(H)\) is faithful,
+  its regular representation is faithful on \(A\rtimes_\alpha G\).
+  If, in addition, \(G\) is second countable and \(H\) is separable,
+  this representation acts on the separable space \(L^2(G,H)\).
 \end{corollary}
+\begin{proof}
+  Combine Theorems~\ref{Petersen:775} and \ref{Petersen:777}.
+  For the last assertion, second countability and local compactness
+  give a countable relatively compact open base covering \(G\).
+  Finite rational linear combinations of indicators from the algebra
+  generated by this base are dense in scalar \(L^2(G)\), by Radon
+  regularity. Tensoring this countable dense set with a countable
+  dense set in \(H\) proves separability.
+\end{proof}
   
-\begin{proposition}\label{Petersen:7711}
-  Let \((A, G, \alpha)\) be a \(C^*\)-dynamical system, and let \(\tilde{\lambda}\) denote the right regular representation of \(G\) on \(L^2(G)\),
-  i.e., \((\tilde{\lambda}_t\xi)(s)=\xi(st){\Delta(t)}^{1/2}\), \(\xi\in L^2(G)\).
-  Then there is a \(C^*\)-dynamical system \((A\otimes\mathcal{K}(L^2(G)), G, \alpha\otimes\operatorname{Ad}\tilde{\lambda})\) such that
+We need only the spatial tensor product with the compact operators,
+not the general theory of tensor norms.
+\begin{definition}\label{def:CrossedCompactTensor}
+  For a faithful representation \(\pi:A\to\mathcal B(H_0)\) and a
+  Hilbert space \(H\), define
   \[
-    {(\alpha\otimes \textnormal{Ad}\tilde{\lambda})}_t(x\otimes y)=\alpha_t(x)\otimes\tilde{\lambda}_t y \tilde{\lambda}_t^*
+    A\otimes\mathcal K(H)=
+      \overline{\operatorname{span}}
+        \{\pi(a)\otimes k:a\in A,\ k\in\mathcal K(H)\}
+         \subset\mathcal B(H_0\otimes H).
   \]
-  for all \(x\) in \(A\), \(y\) in \(\mathcal{K}(L^2(G))\) and \(t\) in \(G\).
+  Here the tensor product of Hilbert spaces is the one defined in
+  Section~\ref{sec:AppendixVectorFourier}.
+\end{definition}
+This norm is independent of \(\pi\). Every finite sum with finite-rank
+second factors is supported by a finite-dimensional corner \(pH\).
+On a corner of dimension \(n\), it is a matrix \([a_{ij}]\in M_n(A)\).
+For every faithful realization its norm is between
+\(\max\|a_{ij}\|\) and \(n\max\|a_{ij}\|\). Thus each realization
+is complete and is a \cstar; the entrywise correspondence between
+two realizations is an algebraic *-isomorphism, hence isometric by
+Chapter~1. These isometries agree on overlapping finite corners.
+Finite-rank approximation of compact operators proves independence
+on the whole completion. It also proves
+\(\mathcal K(H)\otimes\mathcal K(K)=\mathcal K(H\otimes K)\):
+elementary rank-one operators tensor to rank-one operators, and
+finite sums of elementary vectors are dense in \(H\otimes K\).
+Associativity here follows from the unitary associativity map of
+Hilbert tensor products and these dense elementary tensors.
+
+\begin{proposition}\label{Petersen:7711}
+  Let \(\widetilde\lambda_t\eta(s)=\eta(st)\Delta(t)^{1/2}\)
+  be the right regular representation of \(G\). There is a
+  \(C^*\)-dynamical system
+  \((A\otimes\mathcal K(L^2(G)),G,
+                         \alpha\otimes\operatorname{Ad}\widetilde\lambda)\)
+  determined by
+  \[
+    (\alpha\otimes\operatorname{Ad}\widetilde\lambda)_t(a\otimes k)
+      =\alpha_t(a)\otimes\widetilde\lambda_t k\widetilde\lambda_t^*.
+  \]
 \end{proposition}
 \begin{proof}
-  Choose a faithful covariant representation \((\pi, u, \mathcal{H})\) of \((A, G, \alpha)\).
-  Then define a unitary representation \(w\) of \(G\) on \(\mathcal{H}\otimes L^2(G)\) by
+  Choose a covariant representation \((\pi,u,H_0)\) faithful on
+  \(A\), as constructed in Theorem~\ref{Petersen:766}.
+  The strongly continuous unitaries \(w_t=u_t\otimes\widetilde\lambda_t\)
+  satisfy
   \[
-    w_t(\xi\otimes\eta)=u_t\xi\otimes\tilde{\lambda}_t\eta,\qquad \xi\in \mathcal{H}, \eta\in L^2(G).
+    w_t(\pi(a)\otimes k)w_t^*
+      =\pi(\alpha_t(a))\otimes\widetilde\lambda_t k\widetilde\lambda_t^*.
   \]
-  Identifying \(A\) and \(\pi(A)\), we may consider \(A\otimes\mathcal{K}(L^2(G))\) as a subalgebra of
-  \(\mathcal{B}(\mathcal{H}\otimes L^2(G))\). If \(x\in A\) and \(y\in\mathcal{K}(L^2(G))\), then
+  They preserve the algebra, with inverse given by \(t^{-1}\),
+  and implement the group law. For the rank-one operator
+  \(\theta_{\eta,\zeta}(v)=\langle v,\zeta\rangle\eta\), conjugation
+  gives \(\theta_{\widetilde\lambda_t\eta,\widetilde\lambda_t\zeta}\).
+  The estimate
   \[
-    w_t(x\otimes y)w_t^*=u_t x u_t^*\otimes\tilde{\lambda}_t y\tilde{\lambda}_t^*=\alpha_t(x)\otimes \tilde{\lambda}_t y\tilde{\lambda}_t^*.
+    \|\theta_{\eta,\zeta}-\theta_{\eta',\zeta'}\|
+      \leq\|\eta-\eta'\|\|\zeta\|
+           +\|\eta'\|\|\zeta-\zeta'\|
   \]
-  It follows that
+  proves norm continuity on finite-rank tensors. These span a dense
+  subspace. If \(b_n\to b\) and the orbit of each \(b_n\) is
+  norm continuous, then
   \[
-    w_t(A\otimes\mathcal{K}(L^2(G)))w_t^*\subset A\otimes\mathcal{K}(L^2(G)),
+    \|w_t b w_t^*-w_s b w_s^*\|
+       \leq2\|b-b_n\|+\|w_t b_n w_t^*-w_s b_n w_s^*\|.
   \]
-  and furthermore we see that if \(y\) has finite rank, then the function \(t\mapsto\alpha_t(x)\otimes\tilde{\lambda}_t y\tilde{\lambda}_t^*\)
-  is norm continuous since \(t\mapsto\tilde{\lambda}_t\) is strongly continuous.
-  The elements \(z\) in \(A\otimes\mathcal{K}(L^2(G))\) for which the function \(t\mapsto w_t z w_t^*\)
-  is norm continuous form a \cstar\ \footnote{
-    \begin{lemma} 
-      Let \(B\) be a \(C^*\)-algebra, let \(G\) be a topological group, and let
-      \(\beta:G\to\operatorname{Aut}(B)\) be an action of \(G\) on \(B\).
-
-      Then the set
-      \[
-      B^c=
-      \{\,x\in B : t\mapsto \beta_t(x)
-      \text{ is norm continuous}\,\}
-      \]
-      is a \(C^*\)-subalgebra of \(B\).
-    \end{lemma}
-
-    \begin{proof}
-      If \(x,y\in B^c\) and \(\lambda\in\mathbb C\), then
-      \[
-      \beta_t(x+\lambda y)
-      =
-      \beta_t(x)+\lambda\beta_t(y),
-      \]
-      so \(t\mapsto\beta_t(x+\lambda y)\) is norm continuous.
-
-      If \(x,y\in B^c\), then
-      \[
-      \beta_t(xy)
-      =
-      \beta_t(x)\beta_t(y),
-      \]
-      and since multiplication is norm continuous in \(B\), the map
-      \(t\mapsto\beta_t(xy)\) is norm continuous.
-
-      If \(x\in B^c\), then
-      \[
-      \beta_t(x^*)
-      =
-      \beta_t(x)^*,
-      \]
-      and since the involution is norm continuous, the map
-      \(t\mapsto\beta_t(x^*)\) is norm continuous.
-
-      Finally, let \((x_n)\) be a sequence in \(B^c\) converging in norm to
-      \(x\in B\). For every \(t,s\in G\),
-      \[
-      \|\beta_t(x)-\beta_s(x)\|
-      \le
-      2\|x-x_n\|
-      +
-      \|\beta_t(x_n)-\beta_s(x_n)\|.
-      \]
-      Since \(x_n\in B^c\), the last term tends to \(0\) as \(t\to s\). It follows
-      that \(t\mapsto\beta_t(x)\) is norm continuous. Hence \(B^c\) is norm closed.
-
-      Therefore \(B^c\) is a \(C^*\)-subalgebra of \(B\).
-    \end{proof}
-  }. Since this algebra contains all elements \(x\otimes y\),
-  where \(x\in A\) and \(y\) has finite rank, it equals \(A\otimes\mathcal{K}(L^2(G))\).
-  It follows that if we define
-  \[
-    {(\alpha\otimes\textnormal{Ad}\tilde{\lambda})}_t(z)=w_t z w_t^*,\qquad z\in A\otimes\mathcal{K}(L^2(G)),
-  \]
-  then \((A\otimes\mathcal{K}(L^2(G)), G, \alpha\otimes\textnormal{Ad}\tilde{\lambda})\) is a \(C^*\)-dynamical system, as desired.
+  Hence every orbit is norm continuous, proving the assertion.
 \end{proof}
 
 \begin{theorem}\label{Petersen:7712}
@@ -6558,20 +7003,38 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   so that we obtain a \(C^*\)-dynamical system \((C_0(G,A)\rtimes_{\gamma,r}G, G, \rho)\).
   This system is covariantly isomorphic to the system
   \((A\otimes \mathcal{K}(L^2(G)), G, \alpha\otimes\operatorname{Ad}\tilde{\lambda})\)
-  defined in~\ref{Petersen:7711}; compare \cite[Section 7.1]{Williams2007}.
+  defined in Proposition~\ref{Petersen:7711}; compare \cite[Section~7.1]{WilliamsDraft2006}.
 \end{theorem}
 \begin{proof}
-  It is straightforward to verify that the definitions
+  Each map is an isometric *-automorphism, with inverse indexed by
+  \(s^{-1}\), and substitution gives the group laws. On elementary
+  functions \(f(t)a\), continuity follows from translation continuity
+  in the uniform norm and continuity of \(\alpha\). Finite tensor
+  approximation and isometry extend it to \(C_0(G,A)\).
+  The commuting identity is
   \[
-    (\rho_s(y))(t)=y(ts),\qquad (\gamma_s(y))(t)=\alpha_s(y(s^{-1}t)),\qquad y\in C_0(G, A),
+    (\rho_s\gamma_r y)(t)=\alpha_r(y(r^{-1}ts))
+                           =(\gamma_r\rho_s y)(t).
   \]
-  give \(C^*\)-dynamical systems \((C_0(G, A), G, \rho)\) and \((C_0(G, A), G, \gamma)\). Evidently, the two actions \(
-  \rho\) and \(\gamma\) commute.\par
-  Take now a faithful representation of \(A\) on some Hilbert space \(\mathcal{H}\) and define the faithful representation \((\pi, L^2(G, \mathcal{H}))\) of \(C_0(G, A)\) by
+  We shall use the following density with support control.
+  The space \(C_C(G\times G,A)\) is dense in
+  \(C_C(G,C_0(G,A))\) for the norm
+  \(\int\sup_s\|z(r,s)\|\,dr\): first approximate by finite
+  sums \(f_i(r)y_i(s)\), with all \(f_i\) in one compact set,
+  then approximate each \(y_i\in C_0(G,A)\) by a compactly
+  supported function. The finite-tensor approximation above justifies
+  the first step; cutoff functions justify the second.\par
+  Take a faithful non-degenerate representation of \(A\) on
+  \(\mathcal H\), and define the multiplication representation
+  \((\pi,L^2(G,\mathcal H))\) of \(C_0(G,A)\) by
   \[
     (\pi(y)\xi)(t)=y(t)\xi(t),\qquad y\in C_0(G,A),\qquad \xi\in L^2(G, \mathcal{H}).
   \]
-  It follows from \ref{Petersen:775} that \((\tilde{\pi}\times\lambda, L^2(G\times G, \mathcal{H}))\) is a faithful representation of \(C_0(G,A)\rtimes_{\gamma,r}G\).
+  It is faithful: if \(y(t_0)v\ne0\), continuity and a scalar bump
+  near \(t_0\) give a vector on which multiplication is nonzero.
+  Approximate identities and compactly supported vectors prove
+  non-degeneracy.
+  It follows from Theorem~\ref{Petersen:775} that \((\tilde{\pi}\times\lambda, L^2(G\times G, \mathcal{H}))\) is a faithful representation of \(C_0(G,A)\rtimes_{\gamma,r}G\).
   Moreover, regarding each \(z\) in \(C_C(G\times G, A)\) as an element of \(C_C(G, C_0(G, A))\), we have, for every \(\xi\) in \(L^2(G\times G, \mathcal{H})\),
   \begin{align*}
     (((\tilde{\pi}\times\lambda)z)\xi)(s,t)&=\left(\int\pi(\gamma_{s^{-1}}(z(r,\cdot)))\xi(r^{-1}s,\cdot)\,dr\right)(t)\\
@@ -6581,6 +7044,10 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   \[
     (w\xi)(s,t)=\xi(st,t){\Delta(t)}^{1/2}, \qquad \xi\in L^2(G\times G, \mathcal{H}).
   \]
+  Right translation gives
+  \(\int\|\xi(st,t)\|^2\,ds=\Delta(t)^{-1}\int\|\xi(s,t)\|^2\,ds\).
+  Thus \(w\) preserves the norm, and
+  \(w^*\xi(s,t)=\xi(st^{-1},t)\Delta(t)^{-1/2}\) is its inverse.
   Using the formula above, we get
   \begin{align*}
     (w^*((\tilde{\pi}\times\lambda)z)w\xi)(s,t)&=(((\tilde{\pi}\times\lambda)z)w\xi)(s t^{-1},t){\Delta(t)}^{-1/2}\\
@@ -6601,14 +7068,28 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   \[
     w^*((\tilde{\pi}\times\lambda)z)w=\check{\pi}(x)\otimes v_{fg},
   \]
-  where \(v_{fg}\) is the one-dimensional operator on \(L^2(G)\) such that \(v_{fg}\eta=(\eta|\overline{f})g\), \(\eta\in L^2(G)\).\par
+  where \(v_{fg}\) is the rank-at-most-one operator on \(L^2(G)\) such that \(v_{fg}\eta=\langle\eta,\overline f\rangle g\), \(\eta\in L^2(G)\).\par
   Since operators of the form \(v_{fg}, f,g\in C_C(G)\) generate \(\mathcal{K}(L^2(G))\), we see that
   \[
     w^*((\tilde{\pi}\times\lambda)(C_0(G,A)\rtimes_{\gamma,r}G))w\supset A\otimes\mathcal{K}(L^2(G)).
   \]
-  On the other hand, each function in \(C_C(G\times G, A)\) can be uniformly approximated by finite sums of functions of the form 
-  \((s,t)\mapsto \alpha_t(x)f(s)g(t)\), where \(x\in A\) and \(f,g\in C_C(G)\), and therefore (applying the homeomorphism \((s,t)\mapsto (s^{-1}t,t)\) of \(G\times G\)) also by functions of
-  the form (\ref{Petersen:eq*}). Since \(C_C(G\times G, A)\) generates \(C_0(G,A)\rtimes_{\gamma,r}G\), it follows that we have found a spatial isomorphism between
+  Conversely, the transformation
+  \[
+    F(u,s)\longmapsto z(r,s)
+      =\alpha_s(F(r^{-1}s,s))\Delta(r^{-1}s)
+  \]
+  is a bijection of \(C_C(G\times G,A)\), with inverse
+  \(F(u,s)=\Delta(u)^{-1}\alpha_{s^{-1}}(z(su^{-1},s))\).
+  Approximate \(F\) by finite sums \(x f(u)g(s)\), using
+  partitions on compact neighbourhoods in each variable. Their
+  supports lie in a fixed compact rectangle. On that rectangle
+  \(\Delta(u)\) is bounded; its homeomorphic image is compact.
+  The resulting approximations to \(z\) are of the form
+  (\ref{Petersen:eq*}), uniformly with a common compact support.
+  Their errors in \(\int\sup_s\|\cdot\|\,dr\) tend to zero.
+  The density proved above and the crossed-product norm bound by
+  this \(L^1\) norm now give the reverse inclusion. Thus we have
+  a spatial isomorphism between
   \(C_0(G,A)\rtimes_{\gamma,r}G\) and \(A\otimes\mathcal{K}(L^2(G))\).\par
   Consider the natural extension of \(\rho\) from \(C_0(G,A)\) to \(C_C(G,C_0(G,A))\) such that
   \(\rho_t(z)(r,s)=z(r,st)\) for each \(z\) in \(C_C(G,C_0(G,A))\). Then \(t\mapsto\rho_t\) is a representation
@@ -6625,10 +7106,10 @@ where \(\phi\) is a state of \(A\), and \(z\in C_C(G,A)\).
   \end{align*}
   Thus, identifying \(\check{\pi}(A)\) and \(A\), we have
   \[
-    w^*((\tilde{\pi}\times\lambda)\rho_p(z))w=(\alpha\otimes\textnormal{Ad}\tilde{\lambda})_p(x\otimes v_{fg}).
+    w^*((\tilde{\pi}\times\lambda)\rho_p(z))w=(\alpha\otimes\operatorname{Ad}\tilde{\lambda})_p(x\otimes v_{fg}).
   \]
   It follows that each \(\rho_p\) extends to an automorphism of \(C_0(G,A)\rtimes_{\gamma,r}G\) such that we obtain a \(C^*\)-dynamical system 
-  \((C_0(G,A)\rtimes_{\gamma,r}G, G, \rho)\) covariantly isomorphic to the system \((A\otimes\mathcal{K}(L^2(G)),G,\alpha\otimes\textnormal{Ad}\tilde{\lambda})\).
+  \((C_0(G,A)\rtimes_{\gamma,r}G, G, \rho)\) covariantly isomorphic to the system \((A\otimes\mathcal{K}(L^2(G)),G,\alpha\otimes\operatorname{Ad}\tilde{\lambda})\).
 \end{proof}
 
 \section{Crossed products with abelian groups}
@@ -6647,17 +7128,23 @@ a \(C^*\)-dynamical \textit{a-system}.
   \begin{enumerate}
     \item There is a homomorphism \(t\mapsto \lambda_t\) of \(G\) into the unitary group of \(M(B)\)
       such that each function \(t\mapsto \lambda_t y\), \(y\in B\), is continuous from \(G\) to \(B\);
-    \item There is a homomorphism \(\sigma\mapsto\hat{\alpha}_\sigma\) of \(\hat{G}\) into \(\textnormal{Aut}(B)\)
+    \item There is a homomorphism \(\sigma\mapsto\hat{\alpha}_\sigma\) of \(\hat{G}\) into \(\operatorname{Aut}(B)\)
       such that \((B,\hat{G},\hat{\alpha})\) is a \(C^*\)-dynamical system and
       \[
         \hat{\alpha}_\sigma(\lambda_t)=(t,\sigma)\lambda_t\qquad\forall t\in G,\ \sigma\in\hat{G}.
       \]
   \end{enumerate}\par
+  In the second condition the action is extended to \(M(B)\) by
+  Lemma~\ref{lem:CrossedMultiplierExtension}. Write
+  \(\lambda_f=\int f(t)\lambda_t\,dt\) for \(f\in L^1(G)\).
+  This multiplier is defined by integrating its left and right
+  products with elements of \(B\); these norm-convergent integrals
+  form a double centralizer, bounded by \(\|f\|_1\).
   Given a \(G\)-product \(B\), we say that an element \(x\) in \(M(B)\) satisfies \textnormal{Landstad's conditions} if:
   \begin{enumerate}
     \item \(\hat{\alpha}_\sigma(x)=x\) for all \(\sigma\) in \(\hat{G}\);
     \item \(x\lambda_f\in B\) and \(\lambda_f x\in B\) for every \(f\) in \(L^1(G)\);
-    \item The map \(t\mapsto \lambda_t x\lambda_{-t}\) is continuous on \(G\).
+    \item The map \(t\mapsto \lambda_t x\lambda_{-t}\) is norm continuous on \(G\).
   \end{enumerate}
 \end{definition}
 \begin{proposition}\label{Petersen:783}
@@ -6669,16 +7156,16 @@ a \(C^*\)-dynamical \textit{a-system}.
   We say that \((A\rtimes_\alpha G,\hat{G},\hat{\alpha})\) is the \textnormal{dual system} of \((A,G,\alpha)\).
 \end{proposition}
 \begin{proof}
-  As \(G\) is abelian, it is amenable. Thus by \ref{Petersen:777} we may consider
+  As \(G\) is abelian, it is amenable. Thus by Theorem~\ref{Petersen:777} we may consider
   \(A\rtimes_{\alpha} G\) as a subalgebra of \(\mathcal{B}(L^2(G,\mathcal{H}))\),
   where \(\mathcal{H}\) is the universal Hilbert space for \(A\) (so that \(A\subset \mathcal{B}(\mathcal{H})\)).
   The unitary representation \(t\mapsto \lambda_t\) of \(G\) on \(L^2(G,\mathcal{H})\)
-  (see \ref{Petersen:771}) is by \ref{Petersen:763} a homomorphism of \(G\) into \(M(A\rtimes_\alpha G)\)
+  of Definition~\ref{Petersen:771} is, by Theorem~\ref{Petersen:766}, a homomorphism of \(G\) into \(M(A\rtimes_\alpha G)\)
   such that each function \(t\mapsto\lambda_t y\), \(y\in A\rtimes_\alpha G\), is norm continuous. Moreover,
-  again from \ref{Petersen:763}, we have an injection of \(A\) into \(M(A\rtimes_\alpha G)\).
+  by the injectivity assertion in Theorem~\ref{Petersen:766}, we have an injection of \(A\) into \(M(A\rtimes_\alpha G)\).
   Note that if \(\xi\in L^2(G,\mathcal{H})\), then
   \begin{equation}\label{Petersen:eq783a}
-    (\lambda_s\xi)(t)=\xi(t-s)\qquad\textnormal{and}(x\xi)(t)=\alpha_{-t}(x)\xi(t)
+    (\lambda_s\xi)(t)=\xi(t-s)\qquad\text{and}\qquad(x\xi)(t)=\alpha_{-t}(x)\xi(t)
   \end{equation}
   for all \(s\) in \(G\) and \(x\) in \(A\).\par
   Define the unitary representation \(u\) of \(\hat{G}\) on \(L^2(G,\mathcal{H})\) by
@@ -6687,13 +7174,22 @@ a \(C^*\)-dynamical \textit{a-system}.
   \end{equation}
   For each \(y\) in \(C_C(G,A)\), we have
   \begin{align*}
-    (u_\sigma y u_{-\sigma})(t)&=(t,\sigma)(y u_{-\sigma}\xi)(t)\\
+    (u_\sigma y u_{-\sigma}\xi)(t)&=(t,\sigma)(y u_{-\sigma}\xi)(t)\\
     &=(t,\sigma)\int \alpha_{-t}(y(s))((u_{-\sigma}\xi)(t-s))\,ds\\
     &=\int(s,\sigma)\alpha_{-t}(y(s))\xi(t-s)\,ds=((\sigma y)\xi)(t),
   \end{align*}
   where \((\sigma y)(t)=(t,\sigma)y(t)\). It follows immediately from this that we can
-  define \(\hat{\alpha}_\sigma\) in \(\textnormal{Aut}(A\rtimes_\alpha G)\) by \(\hat{\alpha}_\sigma(y)=u_\sigma y u_{-\sigma}\),
-  \(y\in A\rtimes_\alpha G\), and that \((A\rtimes_\alpha G,\hat{G},\hat{\alpha})\) becomes a \(C^*\)-dynamical system. Moreover, from 
+  define \(\hat{\alpha}_\sigma\) in \(\operatorname{Aut}(A\rtimes_\alpha G)\) by \(\hat{\alpha}_\sigma(y)=u_\sigma y u_{-\sigma}\),
+  \(y\in A\rtimes_\alpha G\). Its orbits are norm continuous:
+  for \(y\in C_C(G,A)\),
+  \[
+    \|\hat\alpha_\sigma(y)-\hat\alpha_\tau(y)\|
+       \leq\int |(t,\sigma)-(t,\tau)|\,\|y(t)\|\,dt
+        \longrightarrow0
+  \]
+  by uniform convergence of characters on compact sets. Density
+  and isometry extend continuity to the whole algebra. Thus this is
+  a \(C^*\)-dynamical system. Moreover, from
   (\ref{Petersen:eq783a}) and (\ref{Petersen:eq783b}) we see that
   \[
     \hat{\alpha}_\sigma(\lambda_s)=(s,\sigma)\lambda_s\qquad\textnormal{and}\qquad\hat{\alpha}_\sigma(x)=x
@@ -6701,8 +7197,10 @@ a \(C^*\)-dynamical \textit{a-system}.
   for all \(s\) in \(G\) and \(x\) in \(A\). We have verified that \(A\rtimes_\alpha G\) is a \(G\)-product
   and that the elements of \(A\) satisfy the first and of course also the third of Landstad's conditions (as \(\lambda_t x\lambda_{-t}=\alpha_t(x)\)).\par
   A straightforward computation shows that if \(x\in A\) and \(f\in C_C(G)\), then
-  \(x\lambda_f=L(x,f)\), with \(L\) as in \ref{Petersen:762}. Moreover, in this case, \(L(x,f)\in C_C(G,A)\);
-  in fact, \(L(x,f)=x\otimes f\). It follows that \(x\lambda_f\in A\rtimes_\alpha G\)
+  \(x\lambda_f\) is the integrated image of \(x\otimes f\).
+  Its left multiplication is \(L(x,f)\) from (\ref{Petersen:762});
+  this distinguishes the algebra element from its centralizer.
+  It follows by \(L^1\) approximation that \(x\lambda_f\in A\rtimes_\alpha G\)
   for all \(f\) in \(L^1(G)\). Since \(\lambda_f x={(x^*\lambda_{f^*})}^*\in A\rtimes_\alpha G\), we have verified also the second condition. 
 \end{proof}
 
@@ -6710,10 +7208,17 @@ a \(C^*\)-dynamical \textit{a-system}.
 Duality reconstructs the original algebra, up to stabilization, from an
 abelian crossed product and its dual action.  We first examine the trivial
 action and then pass to the general form needed for Takai duality.
+We use Pontryagin duality and the dual Haar measure fixed by
+Theorem~\ref{thm:AppendixPontryaginPlancherel}, so that Fourier
+transformation is unitary. These are general harmonic-analytic
+prerequisites, distinct from the crossed-product duality proved below.
 
 Given a \cstar\ \(A\) and an abelian group \(G\) with dual group \(\hat{G}\), define a \(C^*\)-dynamical system
 \((A,\hat{G},\iota)\) by taking \(\iota_\sigma(x)=x\) for all \(\sigma\) in \(\hat{G}\) and \(x\) in \(A\).
-If \(A\subset \mathcal{B}(\mathcal{H})\), then consider the regular representation of \(A\rtimes_\iota\hat{G}\) on \(L^2(\hat{G},\mathcal{H})\), where
+Represent \(A\) faithfully and non-degenerately on \(\mathcal H\).
+Theorems~\ref{Petersen:775} and \ref{Petersen:777} make the regular
+representation of \(A\rtimes_\iota\hat G\) faithful on
+\(L^2(\hat G,\mathcal H)\), where
 \[
   (x\eta)(\tau)=\int x(\sigma)\eta(\tau-\sigma)\,d\sigma,\qquad x\in C_C(\hat{G},A),\eta\in L^2(\hat{G},\mathcal{H}).
 \]
@@ -6721,36 +7226,55 @@ Define a faithful representation of \(C_0(G,A)\) on \(L^2(G,\mathcal{H})\) by
 \[
   (y\xi)(t)=y(t)\xi(t),\qquad y\in C_0(G,A), \xi\in L^2(G,\mathcal{H}).
 \]
-Moreover, for each \(x\) in \(C_C(\hat{G},A)\), define \(\hat{x}\) in \(C_0(G,A)\) by \(\hat{x}(t)=\int x(\sigma)(t,\sigma)\,d\sigma\).\label{Petersen:791}
-Now let \(u\) be the isometry of \(L^2(G,\mathcal{H})\) onto \(L^2(\hat{G},\mathcal{H})\), where
+For \(x\in C_C(\hat G,A)\), define
+\begin{equation}\label{Petersen:791}
+  \hat x(t)=\int x(\sigma)(t,\sigma)\,d\sigma.
+\end{equation}
+Finite-tensor approximation and the scalar Fourier transform show
+that \(\hat x\in C_0(G,A)\). Let \(u=\mathcal F\otimes I_{\mathcal H}\)
+be the unitary from \(L^2(G,\mathcal H)\) onto
+\(L^2(\hat G,\mathcal H)\), with formulas
 \[
   (u\xi)(\tau)=\int\xi(t)\overline{(t,\tau)}\,dt,\qquad(u^* \eta)(t)=\int\eta(\tau)(t,\tau)\,d\tau,
 \]
-and the integrals converge in the \(L^2\)-sense. Then, for each \(x\) in \(C_C(\hat{G},A)\), we have
+in the \(L^2\) sense. To compute the intertwining identity, first
+take \(\xi\) to be a finite sum of scalar \(C_C(G)\) functions
+times vectors. All double integrals below then have integrable norm.
+For \(x\in C_C(\hat G,A)\), we obtain
 \begin{align*}
   (xu\xi)(\tau)&=\int x(\sigma)(u\xi)(\tau-\sigma)\,d\sigma\\
     &=\int\int x(\sigma)\xi(t)(t,\sigma)\overline{(t,\tau)}\,dt\,d\sigma\\
   &=\int\hat{x}\xi(t)\overline{(t,\tau)}\,dt=(u\hat{x}\xi)(\tau).
 \end{align*}
-Consequently, \(u^* x u=\hat{x}\). Since \(A\rtimes_\iota\hat{G}\) is the closure of \(C_C(\hat{G},A)\) in \(\mathcal{B}(L^2(\hat{G},\mathcal{H}))\),
-it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
+Consequently, \(u^* x u=\hat x\), first on the indicated dense
+subspace and then on all \(L^2\) vectors by boundedness.
+The transforms of scalar \(C_C(\hat G)\) functions are dense in
+\(C_0(G)\): use the identification \(C^*(\hat G)=C_0(G)\) from
+Chapter~3 and Pontryagin duality, together with the density of
+\(C_C(\hat G)\) in \(L^1(\hat G)\). Tensor approximation in
+\(C_0(G,A)\) proves that the transforms \(\hat x\) have dense
+linear span there. The image of a *-homomorphism is closed, so
+the intertwining identifies \(A\rtimes_\iota\hat G\) with
+\(C_0(G,A)\).
 \begin{lemma}\label{Petersen:792}
   Given a \(C^*\)-dynamical system \((A,G,\alpha)\), consider the dual system \((A\rtimes_\alpha G,\hat{G},\hat{\alpha})\)
-  defined in \ref{Petersen:783} and the trivial system \((A,\hat{G},\iota)\) defined above.
+  defined in Proposition~\ref{Petersen:783} and the trivial system \((A,\hat{G},\iota)\) defined above.
   There exists a \(C^*\)-dynamical system \((A\rtimes_\iota\hat{G},G,\beta)\) such that \((\beta_t(x))(\tau)=\overline{(t,\tau)}\alpha_t(x(\tau))\)
   for each \(x\) in \(C_C(\hat{G},A)\). Moreover, the \(C^*\)-algebras \((A\rtimes_\iota\hat{G})\rtimes_\beta G\) and
   \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\) are isomorphic; compare
-  \cite[Lemmas 7.2 and 7.3]{Williams2007}.
+  \cite[Lemmas~7.2 and 7.3]{WilliamsDraft2006}.
 \end{lemma}
 \begin{proof} For each \(t\in G\), define \(\beta_t\) on \(C_C(\widehat G,A)\) by
   \[ (\beta_t(x))(\tau) = \overline{(t,\tau)}\,\alpha_t(x(\tau)), \]   
   and define \(\gamma_t\) on \(C_0(G,A)\) by 
   \[ (\gamma_t(y))(s) = \alpha_t\bigl(y(s-t)\bigr). \] 
-  It is easy to verify that each \(\gamma_t\) is an automorphism of \(C_0(G,A)\) and that 
-  \[ (C_0(G,A),G,\gamma) \] is a \(C^*\)-dynamical system. Moreover, if 
-  \[ u:L^2(G,\mathcal{H})\longrightarrow L^2(\widehat G,\mathcal{H}) \] is the Fourier transform as above,
-  a short computation shows that 
-  \[ \hat{\beta_t(x)} = \gamma_t(\hat x), \qquad x\in C_C(\hat G,A). \]
+  This is the action of Theorem~\ref{Petersen:7712}, now in additive
+  notation. The Fourier transform satisfies
+  \[
+    \widehat{\beta_t(x)}(s)
+      =\int\overline{(t,\tau)}\alpha_t(x(\tau))(s,\tau)\,d\tau
+      =\alpha_t(\hat x(s-t))=\gamma_t(\hat x)(s).
+  \]
   It follows that each \(\beta_t\) extends to an automorphism of \(A\rtimes_\iota\widehat G\), and hence
   \[ (A\rtimes_\iota\widehat G,G,\beta) \] becomes a \(C^*\)-dynamical system covariantly isomorphic to
   \[ (C_0(G,A),G,\gamma). \] The regular representation of 
@@ -6758,7 +7282,8 @@ it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
   \[ L^2(G\times\widehat G,\mathcal H) \cong L^2\bigl(G,L^2(\widehat G,\mathcal H)\bigr). \]
   For \(x\in C_C(G\times\widehat G,A)\) and \(\xi\in L^2(G\times\widehat G,\mathcal H)\), we have
   \begin{align*} (x\xi)(t,\tau) &= \int_G \beta_{-t}\bigl(x(s,\cdot)\bigr) \,\xi(t-s,\cdot)(\tau)\,ds \\ 
-    &= \int_G \int_{\widehat G} \beta_{-t}\iota_{-\tau}\bigl(x(s,\sigma)\bigr) \,\xi(t-s,\tau-\sigma)\,d\sigma\,ds \\
+    &= \int_G \int_{\widehat G} (\beta_{-t}(x(s,\cdot)))(\sigma)
+          \,\xi(t-s,\tau-\sigma)\,d\sigma\,ds \\
     &= \int_G \int_{\widehat G} \alpha_{-t}\bigl(x(s,\sigma)\bigr) \,\xi(t-s,\tau-\sigma)\, (t,\sigma)\,d\sigma\,ds .
   \end{align*} 
   Similarly, the regular representation of 
@@ -6766,7 +7291,9 @@ it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
   \(y\in C_C(\widehat G\times G,A)\) and \(\eta\in L^2(\widehat G\times G,\mathcal H)\),
   \begin{align*} 
     (y\eta)(\tau,t) &= \int_{\widehat G} \hat\alpha_{-\tau}\bigl(y(\sigma,\cdot)\bigr) \,\eta(\tau-\sigma,\cdot)(t)\,d\sigma \\
-    &= \int_{\widehat G}\int_G \hat\alpha_{-\tau}\alpha_{-t} \bigl(y(\sigma,s)\bigr) \,\eta(\tau-\sigma,t-s)\,ds\,d\sigma \\
+    &= \int_{\widehat G}\int_G \alpha_{-t}
+          \bigl((\hat\alpha_{-\tau}(y(\sigma,\cdot)))(s)\bigr)
+          \,\eta(\tau-\sigma,t-s)\,ds\,d\sigma \\
     &= \int_{\widehat G}\int_G \alpha_{-t}\bigl(y(\sigma,s)\bigr) \,\eta(\tau-\sigma,t-s)\, \overline{(s,\tau)}\,ds\,d\sigma .
   \end{align*} 
   Define 
@@ -6786,29 +7313,43 @@ it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
   \end{align*}
   Hence \[ w^*(\Phi x)w=x. \] Since \(C_C(\widehat G\times G,A)\) and \(C_C(G\times\widehat G,A)\) are dense in
   \[ (A\rtimes_\alpha G)\rtimes_{\hat\alpha}\widehat G \quad\text{and}\quad (A\rtimes_\iota\widehat G)\rtimes_\beta G, \]
-  respectively, it follows that the two \(C^*\)-algebras are isomorphic. 
+  respectively, the two \(C^*\)-algebras are isomorphic.
+  Here density means density for the integrated norms: compactly
+  supported finite-tensor approximations have a common compact
+  support in the outer variable and converge in its \(L^1\) norm.
+  Both regular representations are faithful by
+  Theorems~\ref{Petersen:775} and \ref{Petersen:777}, since both
+  groups are abelian. The phase calculation therefore compares the
+  full crossed-product norms, not merely two quotient norms.
 \end{proof}
 
 
+An algebra \(B\) is \emph{stable} if
+\(B\cong B\otimes\mathcal K(\ell^2(\mathbb N))\).
+Two algebras are \emph{stably isomorphic} if their tensor products
+with \(\mathcal K(\ell^2(\mathbb N))\) are isomorphic.
 \begin{theorem}[Takai Duality]\label{theorem:Takai}\label{Petersen:793}
   Let \((A, G, \alpha)\) be a \(C^*\)-dynamical system with \(G\) abelian. Then \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}} \hat{G}\cong A\otimes \mathcal{K}(L^2(G))\).
-  So the \textit{double} crossed product is stably isomorphic to \(A\), and is stable if \(G\) is infinite (if \(G\) has \(n\) elements, it is \(M_n(A)\)).
-  Under this isomorphism, the second dual action \(\hat{\hat{\alpha}}\) of \(G\) on the second crossed product is \(\alpha\otimes\textnormal{Ad}\tilde{\lambda}\), 
-  where \(\textnormal{Ad}\tilde{\lambda}\) is the action of \(G\)
+  If \(G\) is second countable, the double crossed product is stably
+  isomorphic to \(A\). For any infinite \(G\) it is stable;
+  if \(G\) has \(n\) elements, it is \(M_n(A)\).
+  Under this isomorphism, the second dual action \(\hat{\hat{\alpha}}\) of \(G\) on the second crossed product is \(\alpha\otimes\operatorname{Ad}\tilde{\lambda}\),
+  where \(\operatorname{Ad}\tilde{\lambda}\) is the action of \(G\)
   on \(\mathcal{K}(L^2(G))\) coming from the regular representation of \(G\).
 \end{theorem}
 \begin{proof}
-  From \ref{Petersen:7712} we know that \((A\otimes\mathcal{K}(L^2(G)),G,\alpha\otimes \textnormal{Ad}\tilde{\lambda})\) is covariantly
+  From Theorem~\ref{Petersen:7712} we know that \((A\otimes\mathcal{K}(L^2(G)),G,\alpha\otimes \operatorname{Ad}\tilde{\lambda})\) is covariantly
   isomorphic to \((C_0(G,A)\rtimes_\gamma G,G,\rho)\), where \(\rho_t(z)(r,s)=z(r,s+t)\) for each 
-  \(z\) in \(C_C(G,C_0(G,A))\), and \(\gamma\) is as the proof of \ref{Petersen:792}.
+  \(z\) in \(C_C(G,C_0(G,A))\), and \(\gamma\) is as in the proof of Lemma~\ref{Petersen:792}.
   As we saw there, the system \((C_0(G,A),G,\gamma)\) is covariantly isomorphic to \((A\rtimes_\iota\hat{G},G,\beta)\), so that
-  \(C_0(G,A)\rtimes_\gamma G\) is isomorphic to \((A\rtimes_\iota\hat{G})\rtimes_\beta G\), which by \ref{Petersen:792} is isomorphic to
+  \(C_0(G,A)\rtimes_\gamma G\) is isomorphic to \((A\rtimes_\iota\hat{G})\rtimes_\beta G\), which by Lemma~\ref{Petersen:792} is isomorphic to
   \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\).\par
   Now take a function \(z\) in \(C_C(G,C_0(G,A))\) of the form \(z(s,t)=xf(s)\hat{g}(t)\),
-  where \(x\in A\), \(f\in C_C(G)\), and \(g\in C_C(\hat{G})\). Regarding \(z\) as an element of \(G\times C_0(G,A)\), its image
+  where \(x\in A\), \(f\in C_C(G)\), and \(g\in C_C(\hat{G})\). Regarding \(z\) as an element of \(C_C(G,C_0(G,A))\), its image
   in \((A\rtimes_\iota\hat{G})\rtimes_\beta G\) is the function \(\check{z}\) in \(C_C(G\times \hat{G},A)\) defined by
-  \(\check{z}(s,\sigma)=xf(s)g(\sigma)\) (cf. \ref{Petersen:791}). Furthermore,
-  the image of \(\check{z}\) in \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\) is the function \(\Phi(\check{z})\) in \(C_C(\hat{G}\times G,A)\) (cf. the proof of \ref{Petersen:792}), where
+  \(\check{z}(s,\sigma)=xf(s)g(\sigma)\), by the Fourier
+  identification (\ref{Petersen:791}). Furthermore,
+  the image of \(\check{z}\) in \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\) is the function \(\Phi(\check{z})\) in \(C_C(\hat{G}\times G,A)\) (cf. the proof of Lemma~\ref{Petersen:792}), where
   \[
     \Phi(\check{z})(\sigma,s)=(s,\sigma)\check{z}(s,\sigma)=xf(s)g(\sigma)(s,\sigma).
   \]
@@ -6817,100 +7358,57 @@ it follows that \(A\rtimes_\iota\hat{G}\) is isomorphic to \(C_0(G,A)\).
   \[
     \Phi(\check{\rho_r(z)})(\sigma,s)=xf(s)g(\sigma)(s+r,\sigma)=(\Phi(\check{z})(\sigma,s))(r,\sigma).
   \]
-  However, if \(y\in C_C(\hat{G}\times G,A)\), then regarding \(y\) as an element of \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\), we have by \ref{Petersen:783}
+  However, if \(y\in C_C(\hat{G}\times G,A)\), then regarding \(y\) as an element of \((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G}\), we have by Proposition~\ref{Petersen:783}
   \[
     \hat{\hat{\alpha}}_r(y)(\sigma,s)=(r,\sigma)y(\sigma,s).
   \]
   It follows that \(\hat{\hat{\alpha}}_r(\Phi(\check{z}))=\Phi(\check{\rho_r(z)})\), and since functions of the form \(z\) generate
   \(C_0(G,A)\rtimes_\gamma G\), we conclude that the systems \((C_0(G,A)\rtimes_\gamma G,G,\rho)\) and 
-  \(((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G},G,\hat{\hat{\alpha}})\) are covariantly isomorphic, completing the proof.
+  \(((A\rtimes_\alpha G)\rtimes_{\hat{\alpha}}\hat{G},G,\hat{\hat{\alpha}})\) are covariantly isomorphic.
+  Finally, if \(G\) is infinite, \(L^2(G)\) is infinite-dimensional:
+  for each \(N\) choose \(N\) disjoint relatively compact open
+  sets, whose nonzero bump functions are orthogonal. Every
+  infinite-dimensional Hilbert space \(H\) satisfies
+  \(H\otimes\ell^2(\mathbb N)\cong H\), by choosing orthonormal
+  bases, so the compact-tensor identity proves stability.
+  If \(G\) is second countable, \(L^2(G)\) is nonzero and
+  separable, and \(L^2(G)\otimes\ell^2(\mathbb N)\cong\ell^2(\mathbb N)\),
+  proving stable isomorphism to \(A\). For finite \(G\), its
+  \(L^2\) space has dimension \(|G|\), giving the asserted matrix
+  algebra. These additional conclusions follow from the explicit
+  tensor formula, with the indicated hypotheses.
 \end{proof}
 
-\section{The crossed product \texorpdfstring{\(C(S^1)\rtimes \mathbb{Z}\)}{CS1xZ}}
-Rotation of the circle gives the model crossed product that will become the
-noncommutative torus.  We record it here first as a dynamical construction.
+\section{The crossed product \texorpdfstring{\(C(S^1)\rtimes\mathbb Z\)}{CS1xZ}}
+Rotation of the circle gives the model crossed product that will become
+the noncommutative torus. Fix \(\theta\in\mathbb R\), put
+\(R_\theta(z)=e^{2\pi i\theta}z\), and let
+\((\alpha_\theta)_n(f)=f\circ R_\theta^{-n}\).
 
-Let \(\theta\) in \(\mathbb {R}\) and define
-\[
-R_\theta(z)=e^{2\pi i\theta}z,
-\qquad z\in S^1.
-\]
-This determines a $C^*$-dynamical system
-\[
-(C(S^1),\mathbb Z,\alpha_\theta),
-\]
-where the action is given by
-\[
-(\alpha_\theta)_n(f)=f\circ R_\theta^{-n},\qquad n\in\mathbb Z.
-\]
-Let
-\[
-u\in C(S^1)
-\]
-denote the identity function
-\[
-u(z)=z.
-\]
-\begin{lemma}
-\((\alpha_\theta)_1(u)=e^{-2\pi i\theta}u\).
-\end{lemma}
-\begin{proof}
-For every $z\in S^1$,
-\[
-(\alpha_\theta)_1(u)(z)
-=
-u(e^{-2\pi i\theta}z)
-=
-e^{-2\pi i\theta}z
-=
-e^{-2\pi i\theta}u(z).
-\]
-\end{proof}
-Let $V$ denote the unitary in the crossed product corresponding to the generator $1\in\mathbb Z$.
-\begin{proposition}
-For every $f\in C(S^1)$,
-\[
-VfV^*
-=
-(\alpha_\theta)_1(f).
-\]
+\begin{proposition}\label{corollary:344}
+  In \(C(S^1)\rtimes_{\alpha_\theta}\mathbb Z\), let
+  \(u(z)=z\), and let \(V\) be the canonical unitary corresponding
+  to \(1\in\mathbb Z\). Then
+  \[
+    VfV^*=(\alpha_\theta)_1(f)\quad(f\in C(S^1)),
+    \qquad Vu=e^{-2\pi i\theta}uV.
+  \]
 \end{proposition}
 \begin{proof}
-This is precisely the covariance relation defining the crossed product.
+  The first identity is covariance. On the coordinate function,
+  \[
+    (\alpha_\theta)_1(u)(z)=u(e^{-2\pi i\theta}z)
+       =e^{-2\pi i\theta}z.
+  \]
+  Thus \(VuV^*=e^{-2\pi i\theta}u\); multiplying on the right
+  by \(V\) proves the relation. Since the group is discrete and
+  the coefficient algebra unital, both unitaries belong to the
+  crossed product itself.
 \end{proof}
-\begin{corollary}
-\[
-VuV^*
-=
-e^{-2\pi i\theta}u.
-\]
-\end{corollary}
-\begin{proof}
-Apply the previous proposition to $u$ and use the lemma.
-\end{proof}
-\begin{corollary}\label{corollary:344}
-\[
-Vu=e^{-2\pi i\theta}uV.
-\]
-\end{corollary}
-\begin{proof}
-Multiply
-\[
-VuV^*
-=
-e^{-2\pi i\theta}u
-\]
-on the right by $V$.
-\end{proof}
-The relation
-\[
-Vu=e^{-2\pi i\theta}uV
-\]
-will motivate the definition of the noncommutative torus in the next chapter.
-
-
-
-
+The sign follows from the inverse rotation in the action. Replacing the
+canonical group unitary by its adjoint gives the positive exponent used
+in the next chapter.
+\allowdisplaybreaks[0]
 
 \chapter{The Noncommutative Torus}
 The noncommutative torus is the central example of this book.  It may be
@@ -6987,7 +7485,7 @@ C(S^1)\rtimes_{\alpha_\theta}\mathbb Z .
   \[
   z(\lambda)=\lambda.
   \]
-  Let \(W\) denote the canonical unitary in the crossed product corresponding to the generator of \(\mathbb Z\). By Corollary \ref{corollary:344},
+  Let \(W\) denote the canonical unitary in the crossed product corresponding to the generator of \(\mathbb Z\). By Proposition \ref{corollary:344},
   \[
   Wz=e^{-2\pi i\theta}zW.
   \]
@@ -54650,6 +55148,81 @@ and \cite[Theorems~1.2.5 and 1.2.7]{MGJ90}. In Chapter~1 they are applied
 only to scalar functions obtained by composing a resolvent with a
 bounded linear functional; no vector-valued integration theorem is needed.
 
+\section{Vector-valued integration and Fourier analysis}
+\label{sec:AppendixVectorFourier}
+
+We record the general analytic prerequisites used in Chapter~4.
+For Banach-valued integration see \cite[Appendix~B, Proposition~B.34
+and Theorem~B.41]{WilliamsDraft2006}; for scalar Fourier theory see
+\cite[Theorems~4.25, 4.31 and 4.32]{Folland1995}.
+
+\begin{definition}
+  A function into a Banach space \(E\) is strongly measurable if it is
+  almost everywhere a pointwise limit of measurable simple functions.
+  It is Bochner integrable if, in addition, \(\int\|f(x)\|\,d\mu(x)<\infty\).
+  Its integral is the limit in \(E\) of integrals of simple functions
+  converging to \(f\) in the integral of the norm.
+\end{definition}
+\begin{theorem}[Vector-valued integration]
+  \label{thm:AppendixBochner}
+  The Bochner integral exists under the preceding hypotheses, is
+  independent of the approximating simple functions, and satisfies
+  \[
+    \left\|\int f\,d\mu\right\|\leq\int\|f\|\,d\mu,
+    \qquad T\!\left(\int f\,d\mu\right)=\int Tf\,d\mu
+  \]
+  for every bounded linear map \(T\). Dominated convergence holds in
+  this norm. For product measures on sigma-finite measure spaces,
+  a strongly measurable function with integrable norm satisfies Fubini's
+  theorem: both iterated integrals exist almost everywhere and equal
+  the product integral.
+
+  If \(X\) is locally compact Hausdorff with a Radon measure, then
+  continuous compactly supported \(E\)-valued functions are Bochner
+  integrable and are dense in the Bochner space \(L^p(X,E)\),
+  \(1\leq p<\infty\). All integrations over a locally compact group
+  may be restricted to sigma-compact sets for an individual integrable
+  function; the preceding assertions then apply without assuming the
+  whole group sigma-compact.
+\end{theorem}
+
+\begin{definition}
+  For Hilbert spaces \(H,K\), their Hilbert tensor product
+  \(H\otimes K\) is the completion of their algebraic tensor product
+  for the inner product determined by
+  \[
+    \langle\xi\otimes\eta,\xi'\otimes\eta'\rangle
+      =\langle\xi,\xi'\rangle\langle\eta,\eta'\rangle.
+  \]
+  Inner products are linear in the first variable. In particular
+  \(L^2(X)\otimes H=L^2(X,H)\) by the isometry
+  \(f\otimes\xi\mapsto(x\mapsto f(x)\xi)\), whose range is dense
+  by simple-function approximation. Bounded operators tensor to
+  bounded operators, with \(\|S\otimes T\|=\|S\|\|T\|\).
+\end{definition}
+
+\begin{theorem}[Pontryagin duality and Plancherel]
+  \label{thm:AppendixPontryaginPlancherel}
+  Let \(G\) be a locally compact abelian group with fixed Haar measure
+  \(dt\). Its group \(\widehat G\) of continuous unitary characters
+  has the compact-open topology. The evaluation map
+  \(t\mapsto(\sigma\mapsto\sigma(t))\) is a topological group
+  isomorphism \(G\cong\widehat{\widehat G}\).
+  There is a unique Haar measure \(d\sigma\) on \(\widehat G\)
+  for which
+  \[
+    (\mathcal F f)(\sigma)=\int_G f(t)\overline{\sigma(t)}\,dt
+    \quad(f\in L^1(G)\cap L^2(G))
+  \]
+  extends to a unitary \(\mathcal F:L^2(G)\to L^2(\widehat G)\).
+  Its inverse has kernel \(\sigma(t)\). Inverse integrals are
+  understood in \(L^2\); if both \(f\) and \(\mathcal Ff\) are
+  integrable, the inversion formula holds almost everywhere and
+  everywhere for the continuous representative. Tensoring this unitary
+  with \(I_H\) gives the same statements for \(H\)-valued \(L^2\)
+  functions, initially on finite sums of elementary tensors.
+\end{theorem}
+
 \chapter{Differential-Geometric Background}
 \label{app:DifferentialGeometry}
 
@@ -55441,8 +56014,19 @@ Studies in Advanced Mathematics, CRC Press, Boca Raton, 1995.
   \textit{Crossed Products of \(C^*\)-Algebras},
   Mathematical Surveys and Monographs, vol.~134,
   American Mathematical Society,
-  2007,
+  2007.
+
+\bibitem{WilliamsDraft2006}
+  D. P. Williams,
+  \textit{Crossed Products of \(C^*\)-Algebras},
+  draft 3.1, 6 September 2006,
   \url{https://math.dartmouth.edu/~dana/cpcsa/draft3.1.pdf}.
+
+\bibitem{Pedersen2018}
+  G. K. Pedersen,
+  \textit{\(C^*\)-Algebras and Their Automorphism Groups},
+  second edition, revised by S. Eilers and D. Olesen,
+  Academic Press, 2018, ISBN 978-0-12-814122-9.
 
 \bibitem{RordamLarsenLaustsen2000}
   M. R\o rdam, F. Larsen and N. J. Laustsen,
