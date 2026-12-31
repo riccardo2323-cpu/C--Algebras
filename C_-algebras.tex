@@ -3287,8 +3287,8 @@ which reduced group \cstars\ are constructed.
 \end{definition}
 Recall that a unitary operator \(u\) satisfies \(u^*u = uu^* = I\), the identity
 operator. Hence, if \((u,\mathcal{H})\) is a unitary representation of \(G\), we have
-\(u_{g^{-1}}=u_g^{-1}=u_g^*\), for any \(g\) in \(G\). In particular, the range of the function \(u\), while
-not even a linear space, is, at least, *-closed.\\
+\(u_{g^{-1}}=u_g^{-1}=u_g^*\), for any \(g\) in \(G\). Thus the image
+\(u(G)\) is closed under adjoints.\par
 Since \(G\) is discrete, every orbit map is continuous. Continuity for
 locally compact groups will be treated in Section~\ref{section:28}.\par
 For any Hilbert space \(\mathcal{H}\), there is the trivial representation of \(G\) on \(\mathcal{H}\)
@@ -3457,9 +3457,9 @@ element \(g\) in \(G\) is a unitary in \(\mathbb{C}G\).
   any \(g,h\) in \(G\). The trace property follows from linearity.
 \end{proof}
 \begin{exercise}
-  Let \(G\) be a discrete group and \(\tau\) be the trace on the group
-  algebra as above. What is the result of applying the GNS construction to the
-  trace? (Warning: nice answer, trivial proof.)
+  Let \(G\) be a discrete group and \(\tau\) its canonical trace.
+  Which familiar representation does the GNS construction yield?
+  Hint: compute the inner products of the group elements in the GNS space.
 \end{exercise}
 
 \section{Finite groups}
@@ -3665,7 +3665,12 @@ completion is determined by the regular representation.
   implies that \(\|\pi(a)\| \leq \|a\|_1\) and so the set on the right is bounded and the
   supremum exists, for any element \(a\) of \(\mathbb{C}G\). Next, the left regular 
   representation of \(\mathbb{C}G\) is faithful and so this norm is also faithful.\par
-  To make the indexing precise, it suffices to use cyclic
+  To make the indexing precise, first restrict to nondegenerate
+  representations. Indeed, \(P=\pi(e)\) is an orthogonal projection,
+  \(\pi(a)=P\pi(a)P\) for every \(a\in\mathbb CG\), and the
+  restriction to \(P\mathcal H\) has the same operator norms.
+  The zero representation may be discarded.
+  It then suffices to use cyclic
   representations: the norm of \(\pi(a)\xi\) for a unit vector \(\xi\)
   is computed on the reducing space
   \(\overline{\pi(\mathbb CG)\xi}\), whose Hilbert dimension is at
@@ -3800,10 +3805,9 @@ commutative function algebra.
   on \(\mathbb C\). Two such representations are unitarily equivalent
   only when their scalar values agree everywhere.
 \end{proof}
-We comment that often notationally, the value of \(\chi\) in \(\hat{G}\) on an element
-\(g\) of \(G\) is written as \(\langle g,\chi\rangle\). This tends to emphasize a symmetry which
-we will explore further once we remove the hypothesis that \(G\) is discrete in
-Section~\ref{section:28}.
+We often write \(\langle g,\chi\rangle\) for \(\chi(g)\).
+This is the evaluation pairing between \(G\) and its dual.
+Section~\ref{section:28} treats the dual of a locally compact abelian group.
 \begin{theorem}
   Let \(G\) be a discrete abelian group. Its dual group, \(\hat{G}\), is a
   group when endowed with the pointwise product of functions. Moreover, the
@@ -4561,7 +4565,7 @@ with those of finite \emph{positive} regular measures.
       Let \(\phi(f)=\int_G\Phi(s)f(s)\,ds\). Density of \(C_C(G)\)
       and continuity of multiplication give \(\phi(f^*\times f)\geq0\)
       for every \(f\in L^1(G)\). Polarisation and the quadratic
-      Cauchy--Schwarz argument of Proposition~\ref{Petersen:313} show
+      Cauchy--Schwarz argument of Theorem~\ref{Petersen:313} show
       that \([f,g]=\phi(g^*\times f)\) is a positive semidefinite
       Hermitian form. Quotient by its null space and complete; write
       \(q(f)\) for the image of \(f\) in the resulting Hilbert space.
@@ -4643,7 +4647,7 @@ with those of finite \emph{positive} regular measures.
   \end{align*}
 \end{proof}
 \begin{proposition}\label{Petersen:7111}
-  The isomorphism \(\phi\rightarrow\Phi\) defined in \ref{Petersen:718} is a homeomorphism of the 
+  The isomorphism \(\phi\rightarrow\Phi\) defined by \eqref{Petersen:718} is a homeomorphism of the
   state space of \(C^*(G)\) in the weak-* topology onto the set of positive definite functions \(\Phi\) 
   with \(\Phi(e)=1\), equipped with the topology of uniform convergence on 
   compact subsets of \(G\).
@@ -4771,13 +4775,23 @@ Note that the series is uniformly convergent since \(\|f_n\times\tilde{g_n}\|_\i
 From the above we see that \(\Phi\in A_+(G)\) if and only if there is a sequence \(\{f_n\}\) in \(L^2(G)\)
 with \(\sum\|f_n\|_2^2<\infty\) such that
 \(\Phi=\sum f_n\times\widetilde{f_n}\). This uses the positive-series
-assertion in Theorem~\ref{thm:AppendixVonNeumann}; positivity on the
-norm-dense algebra also implies positivity of the normal extension,
-by positive Kaplansky density. Each coefficient satisfies
-\[
+assertion in Theorem~\ref{thm:AppendixVonNeumann}. To justify the converse,
+let \(\psi\in\mathcal M(G)_*\) and suppose that its pullback along
+\(q:C^*(G)\to C_r^*(G)\) is positive. For \(b\in C_r^*(G)_+\),
+choose \(a\in C^*(G)\) with \(q(a)=b^{1/2}\). Then
+\(\psi(b)=(\psi\circ q)(a^*a)\geq0\).
+By positive Kaplansky density, every positive contraction in
+\(\mathcal M(G)\) is a strong limit of positive contractions in
+\(C_r^*(G)\). Bounded strongly convergent nets converge ultraweakly:
+this follows by truncating the vector-functional series in
+Theorem~\ref{thm:AppendixVonNeumann} and bounding the tails uniformly
+by Cauchy--Schwarz. Normality of \(\psi\) therefore gives positivity
+on \(\mathcal M(G)\).
+Each coefficient satisfies
+\begin{equation}\label{Petersen:722}
   \|f\times\widetilde f-g\times\widetilde g\|_{B(G)}
     \leq(\|f\|_2+\|g\|_2)\|f-g\|_2.
-\]
+\end{equation}
 To verify it, subtract the two vector functionals and apply
 Cauchy--Schwarz to each of the two resulting terms on an operator of
 norm at most one. Truncate the square-summable series, whose tail norm
@@ -4787,7 +4801,7 @@ every \(\Phi\in A_+(G)\) in \(B(G)\)-norm by finite sums
 \(f\times\widetilde f\), \(f\in C_C(G)\).
 Such coefficients have support in
 \(\operatorname{supp}f(\operatorname{supp}f)^{-1}\), hence compact
-support.\label{Petersen:722}\par
+support.\par
 Define the map \(j\) on the functions on \(G\) by
 \[
   (jf)(s)=f^*(s)\Delta(s)^{1/2}=\overline{f}(s^{-1})\Delta(s)^{-1/2}.
@@ -4836,7 +4850,7 @@ Apply Proposition~\ref{Petersen:719}(4) to \(\overline f\).
 Density of \(C_C(G)\) in \(L^2(G)\) shows that
 \(\rho(\Phi)\geq0\) exactly when \(\Phi\) is positive definite.
 The domain assumption \(j\Phi\in L^1(G)\) is essential for the
-bounded operator used here.\label{Petersen:723}\par
+bounded operator used here.\par
 It is convenient to define \(\lambda(f)\) and \(\rho(f)\) also in some cases where \(f\) or \(jf\)
 does not belong to \(L^1(G)\). We say that a function \(f\) on \(G\) is \textit{left} (respectively,
 \textit{right}) \textit{bounded} if there is a bounded operator denoted by \(\lambda(f)\) (respectively,
@@ -4852,8 +4866,10 @@ respectively.
   Following \cite[Lemma~7.2.4]{PGK79}, choose the approximate identity
   \(f_V=u_V\) from Lemma~\ref{lem:GroupApproximateIdentity}; its
   functions are nonnegative, have integral one and support shrinking
-  to \(e\). We use \(V\) as the index \(\lambda\) below. From
-  \ref{Petersen:723} we know that \(\rho(\Phi)\geq0\), so that we may define \(\xi_\lambda =\rho(\Phi)^{1/2}f_\lambda\) in \(L^2(G)\).
+  to \(e\). We use \(V\) as the index \(\lambda\) below.
+  The right-convolution positivity criterion proved immediately before
+  this lemma gives \(\rho(\Phi)\geq0\), so that we may define
+  \(\xi_\lambda =\rho(\Phi)^{1/2}f_\lambda\) in \(L^2(G)\).
   Now
   \[
     \|\xi_\lambda-\xi_\mu\|_2^2=\langle\rho(\Phi)(f_\lambda-f_\mu),f_\lambda-f_\mu\rangle=
@@ -4893,9 +4909,12 @@ respectively.
   The set \(A_+(G)\) is the closure (in \(C^*(G)^*\)) of \(B_+(G)\cap C_C(G)\).
 \end{proposition}
 \begin{proof}
-  From \ref{Petersen:724} we see that \(B_+(G)\cap C_C(G)\subset A_+(G)\),
-  and in \ref{Petersen:722}, we showed that each element in \(A_+(G)\) can be approximated by elements
-  in \(B_+(G)\cap C_C(G)\), so that \(B_+(G)\cap C_C(G)\) is dense in \(A_+(G)\).
+  Lemma~\ref{Petersen:724} gives
+  \(B_+(G)\cap C_C(G)\subset A_+(G)\).
+  The coefficient estimate \eqref{Petersen:722} and the series-truncation
+  argument following it show that every element of \(A_+(G)\) can be
+  approximated in \(B(G)\)-norm by elements of \(B_+(G)\cap C_C(G)\).
+  Since \(A_+(G)\) is closed, the asserted equality follows.
 \end{proof}
 
 \section{Amenable groups}
@@ -5047,7 +5066,7 @@ through the open quotient map; thus \(G/H\) is a locally compact group.
     b(x)=\sum_{a\in A}g(xa^{-1})
   \]
   is a locally finite sum, hence continuous. It is positive somewhere
-  on every right coset, and \(\operatorname{supp}b\cap KH\) is compact
+  on every left coset, and \(\operatorname{supp}b\cap KH\) is compact
   for every compact \(K\): it is a closed subset of a finite union
   of the compact sets \(\overline V a\). Here \(KH\) is closed,
   since \(K\) is compact and \(H\) is closed: from a convergent net
@@ -5055,7 +5074,7 @@ through the open quotient map; thus \(G/H\) is a locally compact group.
   \(h_i\)'s converge to an element of \(H\).
   Put \(b_\ell(x)=b(x^{-1})\). Then
   \(\operatorname{supp}b_\ell\cap HK\) is compact, and \(b_\ell\)
-  is positive somewhere on every left coset.
+  is positive somewhere on every right coset.
 
   With left Haar measure on \(H\), define
   \[
