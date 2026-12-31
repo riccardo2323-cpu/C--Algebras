@@ -8072,10 +8072,10 @@ the ambient algebra.
     \item If \(a\) is in \(X\), we define \(v(t)=a\) for all \(t\).
       We have \(v(0)=v(1)=a\) hence \(a\thicksim_h a\).
     \item If \(a\thicksim_h b\), we have a continuous function \(v_1\) 
-    so that \(v_1(0)=a, v_1(1)=b\).\\ 
+    so that \(v_1(0)=a, v_1(1)=b\).
     Define \(v_2(t) = v_1(1-t)\).
-    \(v_2\) is continuous because it is a composition of continuous functions, 
-    \(v_2(0) =v_1(1)=b\) and \(v_2(1)=v_1(0)=a\), hence \(b\thicksim_h a\).
+    This path is continuous and satisfies \(v_2(0)=b\) and \(v_2(1)=a\).
+    Hence \(b\thicksim_h a\).
     \item Suppose that \(a\thicksim_h b\) and \(b\thicksim_h c\) via paths \(v_1, v_2\). Define
     \[u(t)=\begin{cases}v_1(2t), & 0\le t\le \frac12,\\v_2(2t-1), & \frac12\le t\le1.\end{cases}\]
     The two formulas are continuous on their respective closed subintervals and agree at \(t=1/2\), since \(v_1(1)=b=v_2(0)\). Thus \(u\) is continuous on \([0,1]\).
@@ -8098,56 +8098,17 @@ the ambient algebra.
 \end{lemma}
 \begin{proof}
   \begin{enumerate}
-    \item Let \(f:\mathbb R\to\mathbb T\) be a continuous function. Since
-      \(
-      f(x)\overline{f(x)}=1
-      \)
-      for every \(x\in\mathbb R\), Corollary~\ref{corollary:149} yields
-      \(
-      {f(h)}^*
-      =
-      \overline f(h).
-      \)
-      Therefore
-      \(
-      {f(h)}^*f(h)
-      =
-      (\overline f\,f)(h)
-      =
-      1
-      \)
-      and similarly
-      \(
-      f(h){f(h)}^*
-      =
-      1.
-      \)
-      Hence \(f(h)\) is unitary.
-      Now, for each \(t\in[0,1]\), define
+    \item For each \(t\in[0,1]\), define
       \[
       f_t(x)=e^{itx},
       \qquad x\in \operatorname{spec}(h).
       \]
-      Since \(t\mapsto f_t\) is continuous in \(C(\operatorname{spec}(h))\), the continuity of the functional calculus implies that
-      \(
-      t\mapsto f_t(h)
-      \)
-      is a continuous path in \(\mathcal{U}(A)\). Moreover,
-      \(
-      f_0(h)=1
-      \)
-      and
-      \(
-      f_1(h)=e^{ih}.
-      \)
-      Therefore
-      \(
-      e^{ih}\sim_h 1,
-      \)
-      and hence
-      \(
-      e^{ih}\in\mathcal U_0(A).
-      \)
+      Since \(\overline{f_t}f_t=f_t\overline{f_t}=1\), the continuous
+      functional calculus (Corollary~\ref{corollary:149}) gives a unitary
+      \(f_t(h)=e^{ith}\). Moreover,
+      \(\|f_t-f_s\|_\infty\leq |t-s|\|h\|\), so
+      \(t\mapsto f_t(h)\) is a continuous path from \(1\) to \(e^{ih}\).
+      Thus \(e^{ih}\in\mathcal U_0(A)\).
     \item Suppose that \(\operatorname{spec}(u)\neq\mathbb T\). Then there exists
       \(e^{i\theta}\in\mathbb T\setminus \operatorname{spec}(u)\). Let
       \(\phi:\operatorname{spec}(u)\rightarrow\mathbb R\) be defined by
@@ -8387,9 +8348,10 @@ The next proof supplies such a map for the polar retraction.
 \end{proof}
 \begin{definition}
   The factorization \(z=\omega(z)|z|\) from Proposition~\ref{prop:5111} of an invertible element \(z\) is called
-  the \textnormal{(unitary) polar decomposition} for \(z\). We shall often write \(u\) instead of \(\omega(z)\), and the point
-  of emphasis is then that each invertible element \(z\) in a unital \cstar\ \(A\) can be written as 
-  \(z=u|z|\) for a (unique) unitary element \(u\) in \(A\).
+  the \textnormal{(unitary) polar decomposition} of \(z\).
+  We often write \(u=\omega(z)\). Every invertible element \(z\) of a
+  unital \cstar\ \(A\) therefore has the factorization \(z=u|z|\),
+  where \(u\) is unitary and uniquely determined by \(u=z|z|^{-1}\).
 \end{definition}
 \Needspace{14\baselineskip}
 \begin{lemma}[Neumann series]
@@ -8418,7 +8380,7 @@ submultiplicativity also bounds the term of index zero, and hence
   \leq\sum_{n=0}^{\infty}\|1_A-a\|^n
   =\frac{1}{1-\|1_A-a\|}.
 \]
-This is the C*-algebra formulation of
+This is the \(C^*\)-algebra formulation of
 \cite[Paragraph~2.1.10]{RordamLarsenLaustsen2000}.
 \end{proof}
 \begin{proposition}\label{prop:invPerturbation}
@@ -8475,7 +8437,7 @@ stable geometry, even when they are not equal.
   \[
     d^*d=(v^*-pv^*)(v-vp)=p-2p^2+p^3=0.
   \]
-  The C*-identity gives \(d=0\), so \(v=vp\). Consequently
+  The \(C^*\)-identity gives \(d=0\), so \(v=vp\). Consequently
   \(qv=vv^*v=vp=v\), and \(qvp=v\). Moreover,
   \[
     q^*=q,\qquad q^2=vv^*vv^*=vpv^*=vv^*=q.
@@ -8571,7 +8533,8 @@ and \(wu\) if \(q=upu^*\) and \(r=wqw^*\).
   where \(K=[-\delta,\delta]\cup[1-\delta,1+\delta]\) and \(\delta=\|p-q\|/2<1/2\).\par
   Define \(f:K\rightarrow\mathbb{C}\) to be the continuous function which is zero on the 
   interval \([-\delta,\delta]\) and \(1\) on the interval \([1-\delta,1+\delta]\), which are disjoint.
-  Then \(f(a_t)\) is a projection for each \(t\) in \([0,1]\) because \(f=f^2=\overline{f}\). 
+  \par\Needspace{3\baselineskip}
+  Since \(f=f^2=\overline{f}\), functional calculus makes each \(f(a_t)\) a projection.
   Let \(\pi:\widetilde A\to\mathbb C\) be the canonical quotient.
   Naturality of functional calculus gives
   \(\pi(f(a_t))=f(\pi(a_t))=f(0)=0\), so \(f(a_t)\in A\).
@@ -8611,15 +8574,18 @@ and \(wu\) if \(q=upu^*\) and \(r=wqw^*\).
   Conversely, a continuous path from \(p\) to \(q\) is uniformly continuous
   on \([0,1]\). A sufficiently fine finite partition therefore gives
   projections \(p=p_0,p_1,\ldots,p_n=q\) with
-  \(\|p_{j+1}-p_j\|<1/2\). If each step has the form
+  \(\|p_{j+1}-p_j\|<1\). If each step has the form
   \(p_{j+1}=u_jp_ju_j^*\), with \(u_j\in\mathcal U_0(\widetilde A)\),
   then \(U=u_{n-1}\cdots u_0\) satisfies \(q=UpU^*\) and belongs to
   \(\mathcal U_0(\widetilde A)\) by Proposition~\ref{prop:517}.
-  It suffices, therefore, to treat \(\|p-q\|<1/2\).\par
+  It suffices, therefore, to treat \(\|p-q\|<1\).\par
   Put \(z=pq+(1-p)(1-q)\). Then \(z\) belongs to \(\widetilde{A}\), \(pz=pq=zq\), and
   \[
-    \|z-1\|=\|p(q-p)+(1-p)((1-q)-(1-p))\|\leq 2\|q-p\|<1.
+    z-1=2pq-p-q=(2p-1)(q-p).
   \]
+  The element \(2p-1\) is a self-adjoint unitary, since
+  \((2p-1)^2=1\). Multiplication by a unitary preserves the norm, so
+  \(\|z-1\|=\|q-p\|<1\).
   Hence \(z\) is invertible and \(z\thicksim_h 1\) in \(GL(\widetilde{A})\) by Proposition~\ref{prop:invPerturbation}.
   Let \(z=u|z|\) be the unitary polar decomposition for \(z\). Then \(p=uqu^*\) by Proposition~\ref{prop:525}.
   From the properties of the polar decomposition (Proposition~\ref{prop:5111}) we have \(u\thicksim_h z\thicksim_h 1\)
@@ -8771,7 +8737,7 @@ operation produces an abelian semigroup, the immediate precursor of
   \]
   so that \(p\oplus q\) belongs to \(\mathcal{P}_{m+n}(A)\) when \(p\) is in \(\mathcal{P}_n(A)\) and \(q\) is in \(\mathcal{P}_m(A)\).\\
   The relation \(\thicksim_0\) combines the Murray--von Neumann equivalence relation \(\thicksim\) with an identification
-  of projections in different sized matrix algebras over \(A\). If \(p\) and \(q\) both belong to \(\mathcal{P}_n(A)\) for some \(n\), then
+  of projections in matrix algebras of different sizes over \(A\). If \(p\) and \(q\) both belong to \(\mathcal{P}_n(A)\) for some \(n\), then
   \(p\thicksim_0 q\) if and only if \(p\) and \(q\) are Murray--von Neumann equivalent.\par
   The relation \(\thicksim_0\) is named after the \(K_0\)-group it will help define.
 \end{definition}
@@ -8782,6 +8748,7 @@ operation produces an abelian semigroup, the immediate precursor of
   If \(p\) belongs to \(\mathcal{P}_n(A)\), then \(p=p^*p=pp^*\), and hence \(p\thicksim_0p\).
   If \(p=v^*v\) and \(q=vv^*\) for some \(v\) in \(M_{m,n}(A)\), then
   \(q={(v^*)}^*v^*\) and \(p=v^*{(v^*)}^*\), so \(q\thicksim_0p\).
+  \par\Needspace{13\baselineskip}
   Finally, suppose that
   \[
     p=v^*v,\qquad q=vv^*=w^*w,\qquad r=ww^*
@@ -8859,9 +8826,39 @@ operation produces an abelian semigroup, the immediate precursor of
     {[p]}_{\mathcal D}+{[q]}_{\mathcal D}={[p\oplus q]}_{\mathcal D},\qquad p,q\in\mathcal{P}_\infty (A).
   \]
   It follows from Proposition~\ref{prop:232} that this operation is well-defined and that \((\mathcal{D}(A),+)\) is an Abelian semigroup.
+  All zero projections represent the same class, denoted by \([0]_{\mathcal D}\),
+  since a rectangular zero matrix implements their equivalence.
+  Proposition~\ref{prop:232}(1) gives
+  \[
+    [p]_{\mathcal D}+[0]_{\mathcal D}
+    =[p\oplus0]_{\mathcal D}=[p]_{\mathcal D}.
+  \]
+  Thus \(\mathcal D(A)\) is a commutative monoid, that is, a commutative
+  semigroup with an additive identity.
 \end{definition}
+\begin{example}[Failure of cancellation]\label{ex:ProjectionSemigroupCancellation}
+  Let \(S\) be the unilateral shift of Example~\ref{ex:UnilateralShiftSpectrum}
+  on \(\ell^2(\mathbb N_0)\), and put \(P=1-SS^*\).
+  In \(\mathcal D(\mathcal B(\ell^2(\mathbb N_0)))\) one has
+  \[
+    [1]_{\mathcal D}+[P]_{\mathcal D}=[1]_{\mathcal D},
+    \qquad [P]_{\mathcal D}\ne[0]_{\mathcal D}.
+  \]
+  Indeed, \(S^*S=1\) gives \(SS^*\sim1\), while \((SS^*)P=0\)
+  and \(SS^*+P=1\). Proposition~\ref{prop:232}(4) yields
+  \([1]_{\mathcal D}=[SS^*]_{\mathcal D}+[P]_{\mathcal D}
+  =[1]_{\mathcal D}+[P]_{\mathcal D}\).
+  The projection \(P\) is nonzero. If \(P\sim_0 0\), a rectangular
+  matrix \(v\) would satisfy \(v^*v=P\) and \(vv^*=0\); embedding
+  \(v\) as a block in a square matrix and using the \(C^*\)-identity
+  gives \(v=0\), a contradiction.
+  Hence a common summand cannot always be cancelled from an equality
+  in this monoid. In any additive map from it to an abelian group,
+  the displayed equality forces the image of \([P]_{\mathcal D}\) to be zero.
+\end{example}
 In the next chapter we shall, for each unital \cstar\ \(A\), construct an Abelian group \(K_0(A)\) from the semigroup \((\mathcal{D}(A),+)\).
 
+\Needspace{22\baselineskip}
 \section{Orthogonality and rank}
 We finish with two concrete consequences of the preceding relations.
 Orthogonality characterizes sums that are still projections; for complex
